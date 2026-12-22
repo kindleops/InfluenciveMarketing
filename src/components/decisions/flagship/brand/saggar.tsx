@@ -115,6 +115,8 @@ const FRONT: Thing = {
   },
 };
 
+/* On a studio floor: one long softbox above, a peach card to the right, and the floor's own pink coming back up. */
+const BODY = "M150 392V112Q150 74 190 72H820C874 72 902 92 926 128L982 214L1056 240Q1088 250 1090 284V392Q1090 404 1078 404H162Q150 404 150 392Z";
 const VAN: Thing = {
   id: "van",
   name: "Delivery van",
@@ -123,54 +125,122 @@ const VAN: Thing = {
   h: 520,
   mark: [462, 132, 166],
   mm: 1100,
-  set: (v) => (
-    <>
-      <rect width="1200" height="520" fill="#f3bbae" />
-      <Lin id={`${v.uid}-fl`} stops={[[0, "#d99a90"], [1, "#eab3a6"]]} />
-      <rect y="428" width="1200" height="92" fill={`url(#${v.uid}-fl)`} />
-    </>
-  ),
+  set: (v) => {
+    const u = v.uid;
+    return (
+      <>
+        {/* wall and floor are one sheet of paper: no line where they meet, only the light changing */}
+        <Lin id={`${u}-bk`} stops={[[0, "#e6aca4"], [0.5, "#f5c4b6"], [0.76, "#eeb4a8"], [0.86, "#e2a39a"], [1, "#efbcae"]]} />
+        <rect width="1200" height="520" fill={`url(#${u}-bk)`} />
+        <radialGradient id={`${u}-pl`} cx="820" cy="150" r="640" gradientTransform="translate(0 30) scale(1 .8)" gradientUnits="userSpaceOnUse">
+          <stop offset="0" stopColor="#ffece0" stopOpacity=".9" />
+          <stop offset=".5" stopColor="#ffdccb" stopOpacity=".3" />
+          <stop offset="1" stopColor="#ffdccb" stopOpacity="0" />
+        </radialGradient>
+        <rect width="1200" height="520" fill={`url(#${u}-pl)`} />
+        <Lin id={`${u}-vg`} x2={1} y2={0} stops={[[0, "#6f5a9c", 0.34], [0.3, "#6f5a9c", 0.06], [1, "#6f5a9c", 0]]} />
+        <rect width="1200" height="520" fill={`url(#${u}-vg)`} />
+        {/* the van in the floor, barely */}
+        <radialGradient id={`${u}-rf`}>
+          <stop offset="0" stopColor="#0e4538" stopOpacity=".42" />
+          <stop offset=".7" stopColor="#0e4538" stopOpacity=".16" />
+          <stop offset="1" stopColor="#0e4538" stopOpacity="0" />
+        </radialGradient>
+        <ellipse cx="620" cy="456" rx="500" ry="62" fill={`url(#${u}-rf)`} />
+      </>
+    );
+  },
   art: (v) => {
     const c = pal(v);
     const u = v.uid;
-    const body = "M150 392V112Q150 74 190 72H820C874 72 902 92 926 128L982 214L1056 240Q1088 250 1090 284V392Q1090 404 1078 404H162Q150 404 150 392Z";
     const wheel = (x: number) => (
       <g key={x}>
-        <path d={`M${x - 74} 404a74 74 0 0 1 148 0Z`} fill="#0a2a22" />
-        <circle cx={x} cy="400" r="56" fill="#1c1a24" />
-        <circle cx={x} cy="400" r="35" fill={c.tin} />
-        <circle cx={x} cy="400" r="35" fill="none" stroke="#1c1a24" strokeOpacity=".25" strokeWidth="6" />
+        <path d={`M${x - 74} 405a74 74 0 0 1 148 0Z`} fill="#061a15" />
+        <path d={`M${x - 74} 405a74 74 0 0 1 148 0`} fill="none" stroke="#5c9a86" strokeOpacity=".6" strokeWidth="1.6" />
+        <circle cx={x} cy="400" r="56" fill="#17151e" />
+        <circle cx={x} cy="400" r="52" fill="none" stroke="#3a3648" strokeWidth="1.4" />
+        <path d={`M${x - 34} 361a52 52 0 0 1 62 -6`} fill="none" stroke="#a49cc0" strokeOpacity=".45" strokeWidth="4" strokeLinecap="round" />
+        <circle cx={x} cy="400" r="37" fill="#0c0b12" />
+        <circle cx={x} cy="400" r="35" fill={`url(#${u}-rim)`} />
+        {Array.from({ length: 10 }, (_, i) => (
+          <circle key={i} cx={+(x + Math.cos((i * Math.PI) / 5) * 24).toFixed(1)} cy={+(400 + Math.sin((i * Math.PI) / 5) * 24).toFixed(1)} r="3.6" fill="#4a3f56" />
+        ))}
+        <circle cx={x} cy="400" r="15.5" fill="#b8aeb8" opacity=".5" />
+        <circle cx={x} cy="400" r="14" fill={c.tin} />
         <circle cx={x} cy="400" r="8" fill={c.bottle} />
+        <path d={`M${x - 5} 395a7 7 0 0 1 7 -2`} stroke="#fff" strokeOpacity=".7" strokeWidth="1.6" fill="none" strokeLinecap="round" />
       </g>
     );
     return (
       <>
-        <Shadow v={v} k="v" cx={620} cy={456} rx={560} ry={24} o={0.6} />
-        <path d={body} fill={c.bottle} />
-        <clipPath id={`${u}-vb`}>
-          <path d={body} />
-        </clipPath>
+        <defs>
+          <clipPath id={`${u}-vb`}>
+            <path d={BODY} />
+          </clipPath>
+          <Lin id={`${u}-rim`} x2={0.7} y2={1} stops={[[0, "#fffdf6"], [0.5, "#dcd4d2"], [1, "#e9bfb2"]]} />
+          {/* paint: the softbox across the shoulder, green in the flank, the floor below */}
+          <Lin id={`${u}-vl`} stops={[[0, "#fff", 0.5], [0.05, "#fff", 0.2], [0.13, "#fff", 0.07], [0.5, "#000", 0.02], [0.66, "#000", 0.2], [0.8, "#f3a898", 0.09], [0.9, "#f3a898", 0.17], [1, "#000", 0.4]]} />
+          <Lin id={`${u}-vx`} x2={1} y2={0} stops={[[0, "#120a30", 0.42], [0.12, "#120a30", 0.08], [0.6, "#ffe0cf", 0], [0.86, "#ffe0cf", 0.12], [1, "#ffe6d8", 0.34]]} />
+          <linearGradient id={`${u}-gw`} gradientUnits="userSpaceOnUse" x1="838" y1="100" x2="950" y2="214">
+            <stop offset="0" stopColor="#d9d3ee" />
+            <stop offset=".3" stopColor="#7d78a8" />
+            <stop offset=".62" stopColor="#35334f" />
+            <stop offset="1" stopColor="#8a6f86" />
+          </linearGradient>
+        </defs>
+        {/* soft room shade, then the tight dark where rubber meets floor */}
+        <Shadow v={v} k="v" cx={600} cy={458} rx={590} ry={30} o={0.5} />
+        <Shadow v={v} k="u" cx={632} cy={448} rx={470} ry={15} o={0.85} />
+        <Lin id={`${u}-ub`} stops={[[0, "#0f0b18"], [0.45, "#0f0b18", 0.86], [1, "#0f0b18", 0]]} />
+        <path d="M340 398H924V450H340Z" fill={`url(#${u}-ub)`} />
+        <path d={BODY} fill={c.bottle} />
         <g clipPath={`url(#${u}-vb)`}>
           <Field v={v} id="v" x={150} y={72} cols={6} rows={7} t={48} shades={{ slip: "#1b5a49", tin: "#23705c", deep: "#0b382e" }} />
-          <rect x="150" y="352" width="950" height="60" fill="#0a362c" />
+          <path d={BODY} fill={`url(#${u}-vl)`} />
+          {/* the softbox's lower edge follows the roof and falls down the pillar */}
+          <path d="M150 72H820C874 72 902 92 926 128L934 140C880 118 700 112 520 113T150 124Z" fill="#fff" opacity=".13" />
+          <path d="M150 124Q330 113 520 113T934 140" fill="none" stroke="#fff" strokeOpacity=".4" strokeWidth="1.6" />
+          {/* a crease along the flank: shade above, light below */}
+          <path d="M150 318Q560 306 1092 300" fill="none" stroke="#04201a" strokeOpacity=".6" strokeWidth="3" />
+          <path d="M150 321Q560 309 1092 303" fill="none" stroke="#9fd0bd" strokeOpacity=".45" strokeWidth="1.8" />
+          <rect x="150" y="362" width="950" height="50" fill="#0a2f27" />
+          <path d="M150 363.5H1092" stroke="#f3bbae" strokeOpacity=".34" strokeWidth="1.8" />
+          <path d={BODY} fill={`url(#${u}-vx)`} />
         </g>
-        <path d="M838 100H848C874 102 888 112 904 136L950 214H838Z" fill="#2b2a3e" />
-        <path d="M838 214V100H852L880 214Z" fill="#cfd0ee" opacity=".3" />
-        <g fill="none" stroke="#08261f" strokeWidth="3">
-          <path d="M428 80V352M812 80V400M812 232H968V352Q968 400 926 400" />
-          <path d="M440 214h372" strokeOpacity=".0" />
+        <path d={BODY} fill="none" stroke="#fff" strokeOpacity=".16" strokeWidth="1.4" />
+        {/* cab glass, with the room in it */}
+        <path d="M834 96H849C877 98 892 109 908 134L956 218H834Z" fill="#071f19" />
+        <path d="M839 101H848C873 103 887 113 903 137L947 213H839Z" fill={`url(#${u}-gw)`} />
+        <path d="M839 101H848Q858 101.6 867 105L839 176Z" fill="#fff" opacity=".42" />
+        <path d="M839 190L874 108L881 112L842 213H839Z" fill="#fff" opacity=".2" />
+        {/* doors: a dark gap and the light on its far lip */}
+        <g fill="none">
+          <path d="M428 84V362M812 84V400M812 232H968V352Q968 400 926 400" stroke="#04201a" strokeWidth="3" />
+          <path d="M430.4 84V362M814.4 84V230M814.4 235H965" stroke="#a9d6c4" strokeOpacity=".4" strokeWidth="1.3" />
+          <path d="M150 226H424" stroke="#04201a" strokeOpacity=".55" strokeWidth="3" />
         </g>
-        <rect x="826" y="250" width="34" height="8" rx="4" fill="#08261f" />
-        <rect x="440" y="296" width="8" height="34" rx="4" fill="#08261f" />
-        <path d="M1064 262q24 4 25 30h-22q-10-2-10-14 0-14 7-16Z" fill="#fdf1e2" />
-        <rect x="150" y="256" width="9" height="50" rx="3" fill="#c5412f" />
+        {[[826, 250], [768, 330]].map(([x, y]) => (
+          <g key={x}>
+            <rect x={x} y={y} width="36" height="9" rx="4.5" fill="#04201a" />
+            <path d={`M${x + 5} ${y + 1.6}h26`} stroke="#d5efe4" strokeOpacity=".7" strokeWidth="1.5" strokeLinecap="round" />
+          </g>
+        ))}
+        {/* mirror */}
+        <path d="M934 196h26q10 0 10 10v26q0 10-10 10h-12q-10 0-12-10Z" fill="#0a2f27" />
+        <path d="M938 199h21q7 0 8 6" stroke="#fff" strokeOpacity=".5" strokeWidth="1.8" fill="none" strokeLinecap="round" />
+        {/* lamps */}
+        <path d="M1062 260q27 4 28 34h-24q-12-2-12-16 0-15 8-18Z" fill="#5d5470" />
+        <path d="M1064 263q23 5 24 29h-21q-10-2-10-14 0-13 7-15Z" fill="#fff6ea" />
+        <path d="M1068 267q10 4 13 14h-14q-5-1-4-8Z" fill="#fff" />
+        <path d="M1066 289h20" stroke="#cbb6c0" strokeWidth="1.4" />
+        <rect x="150" y="256" width="9" height="50" rx="3" fill="#a92c20" />
+        <rect x="152" y="260" width="2.6" height="40" rx="1.3" fill="#ff9d84" />
         <Mk v={v} x={462} y={132} s={166} fill={c.slip} on={c.bottle} cut="large" />
         <Lines v={v} x={v.rule === "crowd" ? 606 : 660} y={v.rule === "crowd" ? 212 : 194} fs={v.rule === "crowd" ? 56 : 38} fill={inkOn(v, c.slip, c.bottle)} lines={["Saggar", "Tile", "Works"].slice(0, v.rule === "crowd" ? 2 : 3)} />
-        <Lin id={`${u}-vl`} stops={[[0, "#fff", 0.34], [0.09, "#fff", 0.05], [0.3, "#fff", 0.0], [0.62, "#000", 0], [1, "#000", 0.3]]} />
-        <path d={body} fill={`url(#${u}-vl)`} />
-        <path d="M156 130Q520 118 906 138" stroke="#fff" strokeOpacity=".22" strokeWidth="2.5" fill="none" />
         {wheel(318)}
         {wheel(946)}
+        <Shadow v={v} k="w1" cx={318} cy={456} rx={58} ry={5} o={0.95} />
+        <Shadow v={v} k="w2" cx={946} cy={456} rx={58} ry={5} o={0.95} />
       </>
     );
   },

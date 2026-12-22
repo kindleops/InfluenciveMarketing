@@ -1,4 +1,4 @@
-import { Cast, Lin, Lines, Lock, Mk, Person, Phone, Shadow, T, U, inkOn, pal, wrap, type Thing, type View } from "./parts";
+import { Cast, Grain, Lin, Lines, Lock, Mk, Person, Phone, Shadow, T, U, inkOn, pal, wrap, type Thing, type View } from "./parts";
 
 /* Harbeck Towage, applied. Elevations: the working drawings a painter and a sign maker would be given. */
 
@@ -72,73 +72,150 @@ const SHED: Thing = {
   },
 };
 
+/** The boat's outline, shared by the hull, its light and its reflection. */
+const HULL = "M118 296C300 306 620 306 820 282C930 268 1020 244 1090 222C1088 290 1062 366 1016 430C1010 440 1002 444 990 444H206C166 444 128 410 118 296Z";
+
+/* First light, low and off the bow: everything that faces right is warm, everything aft is the sky's. */
 const TUG: Thing = {
   id: "tug",
   name: "Tug No. 4",
-  about: "A harbor tug in side view: black hull, red oxide below the waterline, white deckhouse, and the mark on a yellow funnel",
+  about: "A harbor tug in side view at first light: black hull, red oxide below the waterline, white deckhouse, and the mark on a yellow funnel",
   w: 1200,
   h: 520,
   mark: [463, 88, 92],
   mm: 2600,
-  set: (v) => (
-    <>
-      {sky(v, 1200, 520, "#bdbde2", "#f8d6c2")}
-      <path d="M0 250Q200 236 420 248T860 244T1200 250V420H0Z" fill="#8f90b8" opacity=".45" />
-      <rect y="386" width="1200" height="134" fill="#6d6f9c" />
-      <path d="M-10 262Q90 330 176 300" fill="none" stroke="#efe9e2" strokeWidth="6" />
-    </>
-  ),
-  over: (v) => (
-    <>
-      <Lin id={`${v.uid}-sea`} stops={[[0, "#6466a0"], [0.25, "#4b4d86"], [1, "#2c2d58"]]} />
-      <path d="M0 398Q60 393 120 398T240 398T360 398T480 398T600 398T720 398T840 398T960 398T1080 398T1200 398V520H0Z" fill={`url(#${v.uid}-sea)`} />
-      <path d="M150 406H1010L960 470H230Z" fill="#14181b" opacity=".34" />
-      <g stroke="#f4d2c4" strokeLinecap="round">
-        <path d="M70 420h90M196 412h64M1030 414h120M880 424h70" strokeOpacity=".6" strokeWidth="2" />
-        <path d="M60 446h130M300 440h90M620 436h150M900 452h190M430 462h110" strokeOpacity=".32" strokeWidth="2.6" />
-        <path d="M130 486h200M560 490h170M880 498h150" strokeOpacity=".2" strokeWidth="3.4" />
-      </g>
-      <path d="M1008 398q40 -9 84 6M990 402q60 0 100 14" stroke="#fbeee8" strokeOpacity=".8" strokeWidth="3" fill="none" strokeLinecap="round" />
-    </>
-  ),
+  set: (v) => {
+    const u = v.uid;
+    return (
+      <>
+        <Lin id={`${u}-sky`} stops={[[0, "#a5a5d6"], [0.34, "#c9c4e4"], [0.62, "#f0d3cf"], [0.78, "#fbdcc2"]]} />
+        <rect width="1200" height="520" fill={`url(#${u}-sky)`} />
+        <radialGradient id={`${u}-sun`} cx="1085" cy="338" r="520" gradientUnits="userSpaceOnUse">
+          <stop offset="0" stopColor="#fff1dc" />
+          <stop offset=".12" stopColor="#ffe3c6" stopOpacity=".85" />
+          <stop offset=".45" stopColor="#ffd0b0" stopOpacity=".32" />
+          <stop offset="1" stopColor="#ffd0b0" stopOpacity="0" />
+        </radialGradient>
+        <rect width="1200" height="520" fill={`url(#${u}-sun)`} />
+        {/* two shores, the farther one paler */}
+        <Lin id={`${u}-far`} x2={1} y2={0} stops={[[0, "#9a99c6", 0.62], [0.7, "#c9b3c8", 0.5], [1, "#f3cdbd", 0.35]]} />
+        <path d="M0 300Q110 262 230 280T470 286Q620 252 760 284T1010 292Q1110 280 1200 300V400H0Z" fill={`url(#${u}-far)`} />
+        <Lin id={`${u}-near`} x2={1} y2={0} stops={[[0, "#6f6fa6", 0.8], [0.6, "#9a8db4", 0.66], [1, "#dcb2b4", 0.5]]} />
+        <path d="M0 346Q90 324 190 338L214 338V322H236V338H262V312H290V340Q420 330 560 348T900 350Q1060 338 1200 354V400H0Z" fill={`url(#${u}-near)`} />
+        <rect y="382" width="1200" height="138" fill="#8584b4" />
+        <path d="M-10 262Q90 330 176 300" fill="none" stroke="#efe9e2" strokeWidth="6" />
+        <path d="M-10 265Q90 333 176 303" fill="none" stroke="#6a608c" strokeOpacity=".5" strokeWidth="2" />
+      </>
+    );
+  },
+  over: (v) => {
+    const c = pal(v);
+    const u = v.uid;
+    // Ripples: level slivers, finer and closer together toward the far shore.
+    const rip = (n: number, seed: number, y0: number, y1: number, x0: number, x1: number, len: number) =>
+      Array.from({ length: n }, (_, i) => {
+        const q = Math.abs(Math.sin((i + 1) * 12.9898 * seed) * 43758.5453) % 1;
+        const z = Math.abs(Math.sin((i + 1) * 78.233 * seed) * 12543.123) % 1;
+        const t = z ** 1.5;
+        const w = len * (0.3 + t) * (0.5 + q);
+        const h = 0.5 + t * 1.7;
+        return `M${(x0 + q * (x1 - x0) - w / 2).toFixed(0)} ${(y0 + t * (y1 - y0)).toFixed(1)}q${(w / 2).toFixed(0)} ${(-h).toFixed(1)} ${w.toFixed(0)} 0q${(-w / 2).toFixed(0)} ${h.toFixed(1)} ${(-w).toFixed(0)} 0`;
+      }).join("");
+    return (
+      <>
+        <Lin id={`${u}-sea`} stops={[[0, "#a9a0c8"], [0.1, "#7f7db4"], [0.4, "#55569a"], [1, "#2c2c61"]]} />
+        <path id={`${u}-w`} d="M0 398Q60 394 120 398T240 398T360 398T480 398T600 398T720 398T840 398T960 398T1080 398T1200 398V520H0Z" fill={`url(#${u}-sea)`} />
+        {/* the boat, upside down in the water: dark first, then house and funnel, thinning out */}
+        <Lin id={`${u}-rk`} stops={[[0, "#fff", 0.92], [0.42, "#fff", 0.55], [1, "#fff", 0]]} />
+        <mask id={`${u}-rm`} maskUnits="userSpaceOnUse" x="0" y="398" width="1200" height="122">
+          <rect y="398" width="1200" height="122" fill={`url(#${u}-rk)`} />
+          <path d={rip(56, 1.37, 406, 520, 90, 1130, 190)} stroke="#000" strokeWidth="1.6" />
+        </mask>
+        <g mask={`url(#${u}-rm)`}>
+          <path d="M140 400H1036Q1066 424 1078 458Q940 446 820 440Q470 432 128 440Q124 416 140 400Z" fill="#17162c" />
+          <path d="M424 438H866L858 474H430Z" fill={c.house} opacity=".42" />
+          <path d="M604 474H810L796 512H608Z" fill={c.house} opacity=".26" />
+          <path d="M448 470H576L572 520H454Z" fill={c.funnel} opacity=".62" />
+        </g>
+        {/* the low sun on the water */}
+        <path d={rip(44, 2.11, 401, 520, 900, 1230, 92)} fill="#ffe2c8" stroke="#ffe2c8" strokeWidth=".7" opacity=".6" />
+        <path d={rip(18, 3.31, 401, 470, 1010, 1160, 60)} fill="#fff4e6" stroke="#fff4e6" strokeWidth=".6" opacity=".85" />
+        <path d={rip(26, 0.73, 404, 520, 0, 1000, 170)} fill="#d9cdf0" stroke="#d9cdf0" strokeWidth=".6" opacity=".24" />
+        {/* where hull and water meet: a dark seam, then a broken edge of light */}
+        <path d="M150 401Q400 396 640 400T1032 400" stroke="#121126" strokeOpacity=".75" strokeWidth="5" fill="none" strokeLinecap="round" />
+        <path d="M168 405h74m22 1h40m46 -1h96m30 1h30m60 -1h120m24 1h44m38 -1h90m26 1h36m20 -1h52" stroke="#efe3f4" strokeOpacity=".5" strokeWidth="1.8" fill="none" strokeLinecap="round" />
+        <path d="M1020 399q36 -8 82 5M1004 404q58 -3 104 11" stroke="#fff3e8" strokeOpacity=".85" strokeWidth="2.6" fill="none" strokeLinecap="round" />
+      </>
+    );
+  },
   art: (v) => {
     const c = pal(v);
     const u = v.uid;
     const port = (x: number, y: number, r = 9) => (
       <g key={`${x}${y}`}>
-        <circle cx={x} cy={y} r={r} fill="#34364f" stroke={c.hull} strokeWidth="2" />
-        <path d={`M${x - r * 0.55} ${y - r * 0.2}a${r * 0.6} ${r * 0.6} 0 0 1 ${r * 0.7} ${-r * 0.45}`} stroke="#fff" strokeOpacity=".5" strokeWidth="1.6" fill="none" />
+        <circle cx={x} cy={y} r={r + 1.4} fill="#8f8a9c" />
+        <circle cx={x} cy={y} r={r} fill={`url(#${u}-gl1)`} stroke={c.hull} strokeWidth="2" />
+        <path d={`M${x - r * 0.55} ${y - r * 0.2}a${r * 0.6} ${r * 0.6} 0 0 1 ${r * 0.7} ${-r * 0.45}`} stroke="#fff" strokeOpacity=".7" strokeWidth="1.6" fill="none" />
       </g>
     );
     return (
       <>
-        <Lin id={`${u}-hl`} stops={[[0, "#fff", 0.2], [0.18, "#fff", 0.03], [1, "#000", 0.25]]} />
-        <Lin id={`${u}-hs`} x2={1} y2={0} stops={[[0, "#2b2260", 0.3], [0.5, "#2b2260", 0.02], [1, "#ffd9c4", 0.22]]} />
+        {/* steel rounding away from the light: sky on the shoulder, dark in the middle, the water's own light underneath */}
+        <Lin id={`${u}-hl`} stops={[[0, "#d8d4f4", 0.34], [0.16, "#b9b5dc", 0.1], [0.36, "#000", 0.12], [0.6, "#8d86c4", 0.1], [0.68, "#f7c8b0", 0.2], [0.78, "#000", 0.1], [1, "#000", 0.4]]} />
+        <Lin id={`${u}-hx`} x2={1} y2={0} stops={[[0, "#120f2c", 0.5], [0.24, "#120f2c", 0.06], [0.7, "#ffd0b0", 0], [0.9, "#ffcfb0", 0.2], [1, "#ffe6d0", 0.42]]} />
+        <Lin id={`${u}-hs`} x2={1} y2={0} stops={[[0, "#3a3478", 0.4], [0.34, "#4a4488", 0.14], [0.66, "#ffd9c4", 0], [1, "#ffd3b4", 0.4]]} />
+        {/* the funnel is a cylinder */}
+        <Lin id={`${u}-fu`} x2={1} y2={0} stops={[[0, "#41215a", 0.5], [0.2, "#41215a", 0.16], [0.52, "#fff", 0], [0.74, "#fff3d8", 0.42], [0.88, "#fff", 0.04], [1, "#6a2b20", 0.3]]} />
+        <linearGradient id={`${u}-gl1`} x1="0" y1="0" x2=".7" y2="1">
+          <stop offset="0" stopColor="#b9b6e2" />
+          <stop offset=".45" stopColor="#5a5890" />
+          <stop offset="1" stopColor="#23223c" />
+        </linearGradient>
+        <linearGradient id={`${u}-gl2`} gradientUnits="userSpaceOnUse" x1="616" y1="128" x2="800" y2="176">
+          <stop offset="0" stopColor="#4a4980" />
+          <stop offset=".5" stopColor="#8f8cc4" />
+          <stop offset=".8" stopColor="#f2c6b8" />
+          <stop offset="1" stopColor="#ffe6ce" />
+        </linearGradient>
+        <clipPath id={`${u}-hc`}>
+          <path d={HULL} />
+        </clipPath>
         {/* mast and rig */}
         <g stroke={c.hull} strokeWidth="4" strokeLinecap="round" fill="none">
           <path d="M664 104V8M664 30h34M664 52h-24M664 8l-46 96" />
           <path d="M646 14h36" strokeWidth="7" />
         </g>
+        <path d="M666 100V12M684 12h-8" stroke="#ffd6bc" strokeOpacity=".7" strokeWidth="1.2" fill="none" />
         {/* funnel, behind the house */}
+        <path d="M478 50v-18h22v18M520 50V38h22v12" fill={c.hull} />
+        <path d="M496 34v16M538 40v10" stroke="#ffcfae" strokeOpacity=".6" strokeWidth="2" />
         <path d="M452 64L572 64L578 262H446Z" fill={c.funnel} />
         <path d="M452 64L572 64L573 88H451Z" fill={c.hull} transform="translate(0 -14)" />
-        <path d="M478 50v-18h22v18M520 50V38h22v12" fill={c.hull} />
+        <path d="M452 50L572 50L578 262H446Z" fill={`url(#${u}-fu)`} />
         <Mk v={v} x={463} y={88} s={92} fill={c.hull} on={c.funnel} cut="large" />
-        <path d="M452 50L572 50L578 262H446Z" fill={`url(#${u}-hs)`} />
+        <path d="M452 50L572 50L578 262H446Z" fill={`url(#${u}-fu)`} opacity=".22" />
+        <path d="M451 74.5H573" stroke="#6b4300" strokeOpacity=".45" strokeWidth="2" />
         {/* wheelhouse */}
         <path d="M604 116H792L812 196H604Z" fill={c.house} />
+        <path d="M604 116H792L812 196H604Z" fill={`url(#${u}-hs)`} />
+        <path d="M604 118H793L795 127H604Z" fill="#2a2450" opacity=".34" />
         <path d="M598 104H802L806 118H596Z" fill={c.hull} />
-        <g fill="#30324c">
-          <path d="M616 130H652V170H616ZM660 130H700V170H660ZM708 130H748V170H708ZM756 130H780L790 170H756Z" />
-        </g>
-        <path d="M616 170V130H636ZM660 170V130H682ZM708 170V130H730ZM756 170V130H772Z" fill="#cfd0ee" opacity=".4" />
+        <path d="M600 105H801" stroke="#cfc9ec" strokeOpacity=".7" strokeWidth="1.6" />
+        <path d="M616 130H652V170H616ZM660 130H700V170H660ZM708 130H748V170H708ZM756 130H780L790 170H756Z" fill={`url(#${u}-gl2)`} />
+        <path d="M616 130H652V139H616ZM660 130H700V139H660ZM708 130H748V139H708ZM756 130H780L782 139H756Z" fill="#1c1a36" opacity=".5" />
+        <path d="M624 170L638 139H646L632 170ZM718 170L732 139H737L723 170Z" fill="#fff" opacity=".3" />
+        <path d="M616 171.5H652M660 171.5H700M708 171.5H748M756 171.5H790" stroke="#fff" strokeWidth="2" />
         {/* deckhouse */}
-        <path d="M424 196H838Q858 196 860 214L866 272H424Z" fill={c.house} />
+        <path d="M424 196H838Q858 196 860 214L870 300H424Z" fill={c.house} />
+        <path d="M424 196H838Q858 196 860 214L870 300H424Z" fill={`url(#${u}-hs)`} />
+        <path d="M424 198H842L852 208H424Z" fill="#2a2450" opacity=".3" />
+        <path d="M424 285Q650 287 868 262L870 300H424Z" fill="#2a2450" opacity=".2" />
         <rect x="418" y="190" width="430" height="8" rx="2" fill={c.funnel} />
+        <path d="M419 191H847" stroke="#fff1c8" strokeOpacity=".8" strokeWidth="1.4" />
         {[470, 520, 640, 690, 740, 790].map((x) => port(x, 232))}
-        <path d="M566 214h34v58h-34z" fill={c.oxide} />
-        <circle cx="592" cy="244" r="2.6" fill={c.house} />
-        <path d="M424 196H838Q858 196 860 214L866 272H424ZM604 116H792L812 196H604Z" fill={`url(#${u}-hs)`} />
+        <path d="M566 214h34v74h-34z" fill={c.oxide} />
+        <path d="M566 214h34v5h-29v69h-5z" fill="#2a0d16" opacity=".5" />
+        <circle cx="592" cy="252" r="2.6" fill={c.house} />
         {/* rail */}
         <g stroke={c.house} strokeWidth="2.6" fill="none">
           <path d="M210 262H424M210 278H424" />
@@ -149,20 +226,34 @@ const TUG: Thing = {
         {/* winch and bollards aft */}
         <circle cx="330" cy="286" r="20" fill={c.hull} />
         <circle cx="330" cy="286" r="11" fill={c.funnel} />
+        <path d="M338 278a11 11 0 0 1 2 12" stroke="#fff3d0" strokeWidth="2" fill="none" />
         <path d="M168 304v-14c0-4-6-5-6-9 0-4 5-5 13-5s13 1 13 5c0 4-6 5-6 9v14Z" fill={c.hull} />
         {/* hull */}
-        <path d="M118 296C300 306 620 306 820 282C930 268 1020 244 1090 222C1088 290 1062 366 1016 430C1010 440 1002 444 990 444H206C166 444 128 410 118 296Z" fill={c.hull} />
-        <path d="M133 372H1050C1040 392 1029 412 1016 430C1010 440 1002 444 990 444H206C172 444 144 424 133 372Z" fill={c.oxide} />
-        <path d="M131 364H1054L1050 373H133Z" fill={c.house} />
-        <path d="M118 296C300 306 620 306 820 282C930 268 1020 244 1090 222C1088 290 1062 366 1016 430C1010 440 1002 444 990 444H206C166 444 128 410 118 296Z" fill={`url(#${u}-hl)`} />
+        <path d={HULL} fill={c.hull} />
+        <g clipPath={`url(#${u}-hc)`}>
+          <path d="M100 372H1100V460H100Z" fill={c.oxide} />
+          <path d="M100 364H1100V373H100Z" fill={c.house} />
+          <path d={HULL} fill={`url(#${u}-hl)`} />
+          <path d={HULL} fill={`url(#${u}-hx)`} />
+          {/* plate seams */}
+          <path d="M110 331Q520 340 840 324T1084 268M250 304V364M420 306V364M590 306V364M900 278V364" stroke="#000" strokeOpacity=".3" strokeWidth="1.2" fill="none" />
+          <path d="M110 332.4Q520 341.4 840 325.4T1084 269.4" stroke="#cdc7ee" strokeOpacity=".16" strokeWidth="1" fill="none" />
+          <Grain id={`${u}-gr`} x={110} y={220} w={990} h={230} o={0.06} k={29} />
+          <path d="M100 386Q400 380 700 385T1100 384V460H100Z" fill="#1c0b1c" opacity=".3" />
+        </g>
         {/* the fender along the sheer, and the tyres */}
+        <path d="M116 306C300 317 620 317 822 293C932 279 1022 255 1090 233" fill="none" stroke="#000" strokeOpacity=".4" strokeWidth="12" strokeLinecap="round" />
         <path d="M116 300C300 311 620 311 822 287C932 273 1022 249 1092 227" fill="none" stroke="#2c3036" strokeWidth="14" strokeLinecap="round" />
-        <path d="M116 297C300 308 620 308 822 284C932 270 1022 246 1092 224" fill="none" stroke="#6c7078" strokeWidth="2" strokeDasharray="3 13" />
+        <path d="M116 295C300 306 620 306 822 282C932 268 1022 244 1092 222" fill="none" stroke="#a9a5c6" strokeOpacity=".75" strokeWidth="1.8" />
+        <path d="M900 273C970 262 1040 241 1092 223" fill="none" stroke="#ffdcc4" strokeWidth="2.4" strokeLinecap="round" />
         {[250, 372, 494, 616].map((x) => (
           <g key={x}>
-            <path d={`M${x} 306v16`} stroke="#6c7078" strokeWidth="2" />
-            <circle cx={x} cy="340" r="15" fill="none" stroke="#2c3036" strokeWidth="10" />
-            <circle cx={x} cy="340" r="19.5" fill="none" stroke="#6c7078" strokeWidth="1" />
+            <ellipse cx={x - 5} cy="346" rx="22" ry="20" fill="#000" opacity=".34" />
+            <path d={`M${x} 306v16`} stroke="#8a8c98" strokeWidth="2" />
+            <circle cx={x} cy="340" r="15" fill="none" stroke="#25282e" strokeWidth="10" />
+            <path d={`M${x - 11} 324a19.4 19.4 0 0 1 28 6`} fill="none" stroke="#b9b5d6" strokeOpacity=".7" strokeWidth="1.8" strokeLinecap="round" />
+            <path d={`M${x + 17} 332a19 19 0 0 1 -1 18`} fill="none" stroke="#ffcfb0" strokeOpacity=".6" strokeWidth="1.8" strokeLinecap="round" />
+            <path d={`M${x - 8} 346a10 10 0 0 0 16 0`} fill="none" stroke="#6c7078" strokeWidth="1.4" />
           </g>
         ))}
         <g transform="rotate(-6.5 800 340)">
@@ -286,7 +377,7 @@ const SIGN: Thing = {
 const DOCKET: Thing = {
   id: "docket",
   name: "Tow docket",
-  about: "The tow docket: a letterhead, a form, and a note in the company’s voice",
+  about: "The tow docket: a letterhead, a form, and the company’s own sentence",
   w: 760,
   h: 700,
   mark: [112, 88, 74],
@@ -295,7 +386,8 @@ const DOCKET: Thing = {
   art: (v) => {
     const c = pal(v);
     const ink = inkOn(v, c.hull, c.house);
-    const news = wrap(v.p.says.news, 28);
+    // Printed once and used for years, so it carries the position, not the day’s news.
+    const line = wrap(v.p.line, 20);
     return (
       <>
         <rect x="118" y="76" width="590" height="760" fill={c.funnel} transform="rotate(3.4 400 400)" />
@@ -325,7 +417,7 @@ const DOCKET: Thing = {
             <path d={`M112 ${254 + i * 40}H606`} stroke={ink} strokeOpacity=".22" strokeWidth="1.5" />
           </g>
         ))}
-        <Lines v={v} x={112} y={452} fs={40} fill={ink} lines={news} />
+        <Lines v={v} x={112} y={456} fs={52} fill={ink} lines={line} />
         <clipPath id={`${v.uid}-pp`}>
           <rect x="64" y="46" width="590" height="760" />
         </clipPath>

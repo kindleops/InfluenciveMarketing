@@ -34,7 +34,7 @@ const DISCLOSURE = "Invented companies, example work";
 
 const Scene = memo(function Scene({ thing, v, set, view, className }: { thing: Thing; v: View; set?: boolean; view?: string; className?: string }) {
   return (
-    <svg viewBox={view ?? `0 0 ${thing.w} ${thing.h}`} preserveAspectRatio={set ? "xMidYMid slice" : "xMidYMid meet"} className={className} role="img" aria-label={`${v.b.name} ${v.b.trade}, example. ${thing.about}.`}>
+    <svg viewBox={view ?? `0 0 ${thing.w} ${thing.h}`} preserveAspectRatio={set ? `${thing.crop ?? "xMidYMid"} slice` : "xMidYMid meet"} className={className} role="img" aria-label={`${v.b.name} ${v.b.trade}, example. ${thing.about}.`}>
       {set && thing.set(v)}
       {thing.art(v)}
       {set && thing.over?.(v)}
@@ -146,11 +146,12 @@ function Sheet({ b, p, on, pick, uid }: { b: Identity; p: Position; on: boolean;
 
 /* ---- 2. The drawing table -------------------------------------------------- */
 
-/** The sheet runs 18 units past the mark on every side. */
-const EDGE = 18;
-const SPAN = 100 + EDGE * 2;
-const LENS = 34;
-const ZOOM = 2.6;
+/** The sheet: this much above the mark, and this tall in all. Its width follows the screen (--sx), with the mark in the middle. */
+const TOP = 16;
+const TALL = 125;
+const WIDE = 170;
+/** The lens shows this many units across. */
+const LENS = 34 / 2.6;
 
 function Table({ b, p, uid, setPosition }: Props & { setPosition: (v: string) => void }) {
   const ref = useRef<HTMLDivElement>(null);
@@ -172,12 +173,12 @@ function Table({ b, p, uid, setPosition }: Props & { setPosition: (v: string) =>
   const drag = (e: Pointer<HTMLDivElement>) => {
     const r = board.current?.getBoundingClientRect();
     if (!r) return;
-    const u = SPAN / r.width;
+    const u = TALL / r.height;
     const clamp = (x: number) => Math.min(112, Math.max(-12, x));
-    setSpot({ b: b.id, i: -1, at: [clamp((e.clientX - r.left) * u - EDGE), clamp((e.clientY - r.top) * u - EDGE)] });
+    setSpot({ b: b.id, i: -1, at: [clamp((e.clientX - r.left - r.width / 2) * u + 50), Math.min(104, clamp((e.clientY - r.top) * u - TOP))] });
   };
   const [lx, ly] = here.at;
-  const w = LENS / ZOOM;
+  const w = LENS;
   const ground = paper(v);
   const line = ink(v);
 
@@ -204,7 +205,7 @@ function Table({ b, p, uid, setPosition }: Props & { setPosition: (v: string) =>
 
       <div className={s.paper} style={{ "--paper": ground, "--line": line } as CSSProperties}>
         <div className={s.board} ref={board}>
-          <svg viewBox={`${-EDGE} ${-EDGE} ${SPAN} ${SPAN}`} className={s.drawing} role="img" aria-label={`The ${b.name} mark on its construction lines, example. ${b.idea}`}>
+          <svg viewBox={`${50 - WIDE / 2} ${-TOP} ${WIDE} ${TALL}`} preserveAspectRatio="xMidYMid slice" className={s.drawing} role="img" aria-label={`The ${b.name} mark on its construction lines, example. ${b.idea}`}>
             <Draft kind={b.kind} shape={shape} />
             <g fill={line}>
               {draw(b.kind, shape, "master", fix).map((q, i) => (
@@ -219,7 +220,7 @@ function Table({ b, p, uid, setPosition }: Props & { setPosition: (v: string) =>
             scale={46}
             aria-hidden="true"
             data-held={held ? "" : undefined}
-            style={{ left: `${((lx + EDGE) / SPAN) * 100}%`, top: `${((ly + EDGE) / SPAN) * 100}%` }}
+            style={{ left: `calc(50% + ${+(lx - 50).toFixed(2)} / var(--sx) * 100%)`, top: `${(((ly + TOP) / TALL) * 100).toFixed(2)}%` }}
             onPointerDown={(e) => {
               e.currentTarget.setPointerCapture(e.pointerId);
               setHeld(true);
@@ -273,7 +274,7 @@ function Table({ b, p, uid, setPosition }: Props & { setPosition: (v: string) =>
       </div>
 
       <div className={s.beside} key={b.id}>
-        <Scene thing={card} v={v} className={s.besideCard} />
+        <Scene thing={card} v={v} />
         <Scene thing={beside.thing} v={v} view={beside.view} className={s.besideThing} />
       </div>
     </div>
@@ -297,7 +298,7 @@ const WHY: Record<Identity["kind"], Record<Cut, string>> = {
     large: "The joint narrows by a third. At this size it looks wide on its own.",
   },
   string: {
-    micro: "Two lines. Any more would turn to grey.",
+    micro: "The whole swing as one solid stroke, the same for all three positions. Separate lines turn to grey.",
     small: "Half the lines, each of them heavier.",
     master: "The drawing every other cut is made from.",
     large: "Half as many lines again, each finer. There is room for them now.",
@@ -558,7 +559,9 @@ function Colors({ b, p, uid }: Props) {
       <div className={s.test} data-js="">
         <div className={s.sample} style={{ background: G, color: F }} aria-hidden="true">
           <MarkSvg b={b} shape={p.shape} cut="small" />
-          <b style={voice(b, p)}>{p.says.door}</b>
+          <b style={voice(b, p)}>
+            {b.name} {b.trade}
+          </b>
         </div>
         <div className={s.testSide}>
           {row("Ground", on, setOn, "on")}
@@ -652,7 +655,7 @@ function verdict(b: Identity, shape: Shape, rule: Rule): string {
     const g = (c: Cut) => Math.round((finest(b.kind, shape, c) * mm) / 100);
     if (b.kind === "hawser") return `The icon’s cut, used everywhere. On the ${big.word.toLowerCase()} the ${g("large")} mm gaps are gone, and with them the idea: a line made fast over two posts.`;
     if (b.kind === "tiles") return `The icon’s cut, used everywhere. On the ${big.word.toLowerCase()} the joint grows from ${g("large")} mm to ${g("micro")} mm, and the S falls into four pieces.`;
-    return `The icon’s cut, used everywhere. Two lines stand in for ${b.positions[0] && Math.round((shape as StringShape).lines) + Math.max(2, Math.floor((shape as StringShape).lines / 2))} on the ${big.word.toLowerCase()}, and nothing swings.`;
+    return `The icon’s cut, used everywhere. One stroke stands in for ${b.positions[0] && Math.round((shape as StringShape).lines) + Math.max(2, Math.floor((shape as StringShape).lines / 2))} lines on the ${big.word.toLowerCase()}, and nothing swings.`;
   }
   return "Each company gets the things it needs, and each is laid out by its own rules. Break one and see what goes.";
 }
@@ -694,10 +697,15 @@ const Panel = memo(function Panel({ thing, at, b, p, shape, rule, uid }: Props &
 
 /* ---- The docket ------------------------------------------------------------------ */
 
+/**
+ * The company and the position, always in reach while the table is on screen.
+ * It is the table's own edge: a solid strip with a height of its own, so
+ * nothing is read through it, and it ends where the table ends.
+ */
 function Docket({ b, p, uid, pick, setPosition }: Props & { pick: (id: Id) => void; setPosition: (v: string) => void }) {
   return (
-    <div className={`${env.dusk} ${s.docketRail}`} data-js="">
-      <Glass tier="frost" className={s.docket} radius={18}>
+    <div className={`${env.dusk} ${s.docket}`} data-js="" data-board="docket">
+      <div className={`${s.wrap} ${s.docketIn}`}>
         <div role="radiogroup" aria-label="Company on the table" className={s.docketMarks}>
           {IDENTITIES.map((x) => (
             <label key={x.id} style={vars(x)}>
@@ -715,7 +723,7 @@ function Docket({ b, p, uid, pick, setPosition }: Props & { pick: (id: Id) => vo
           <span>{DISCLOSURE}</span>
         </p>
         <Choice name={`${uid}-word`} label="Position" value={p.id} set={setPosition} items={b.positions.map((x) => ({ id: x.id, text: x.word }))} className={s.docketWords} />
-      </Glass>
+      </div>
     </div>
   );
 }

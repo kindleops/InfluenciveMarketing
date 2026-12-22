@@ -145,6 +145,85 @@ test("the mark is cut again for its size, by ruler, stop and arrow key", async (
   await expect(slider).toHaveAttribute("aria-valuetext", "Tug No. 4, 2.6 m");
 });
 
+test("the drawing, its toggle and its notes share one view, and the loupe never rests on a dimension", async ({ page }) => {
+  // Where the loupe comes to rest, without waiting for each glide.
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  for (const [width, height] of [
+    [1440, 900],
+    [390, 844],
+  ]) {
+    await open(page, width);
+    for (const b of IDENTITIES) {
+      await company(page, b.id).click({ position: { x: 60, y: 60 } });
+      const at = `${b.id} at ${width}`;
+      const table = board(page, "table");
+      const sheet = await table.locator("[class*='_paper']").boundingBox();
+      const tray = await board(page, "docket").boundingBox();
+      expect(sheet!.height + tray!.height, at).toBeLessThanOrEqual(height);
+      for (const p of b.positions) {
+        await table.locator("label").filter({ hasText: p.line }).click();
+        for (const f of b.fixes) {
+          await table.getByRole("button", { name: f.title }).click();
+          const hidden = await table.evaluate((el) => {
+            const l = el.querySelector("[class*='_loupe']")!.getBoundingClientRect();
+            const [cx, cy, r] = [l.x + l.width / 2, l.y + l.height / 2, l.width / 2 + 8];
+            return [...el.querySelectorAll("text[class*='_dim']")]
+              .filter((t) => {
+                const d = t.getBoundingClientRect();
+                return Math.hypot(Math.max(d.left - cx, 0, cx - d.right), Math.max(d.top - cy, 0, cy - d.bottom)) < r;
+              })
+              .map((t) => t.textContent);
+          });
+          expect(hidden, `${at}, ${p.word}, ${f.title}`).toEqual([]);
+        }
+      }
+    }
+  }
+});
+
+test("the tray stands on its own ground, and only inside the studio", async ({ page }) => {
+  for (const width of [1440, 390]) {
+    await open(page, width);
+    const tray = board(page, "docket");
+    // Solid: nothing is read through it.
+    const alpha = await tray.evaluate((el) => getComputedStyle(el).backgroundColor);
+    expect(alpha).toMatch(/^rgb\(/);
+    const seen = () => tray.evaluate((el) => {
+      const r = el.getBoundingClientRect();
+      return r.top < innerHeight - 1 && r.bottom > 1;
+    });
+    await page.evaluate(() => scrollTo(0, 0));
+    await expect.poll(seen).toBe(false);
+    await expect
+      .poll(() =>
+        page.locator("#included").evaluate((el) => {
+          scrollTo({ top: el.getBoundingClientRect().top + scrollY, behavior: "instant" });
+          return Math.abs(el.getBoundingClientRect().top);
+        }),
+      )
+      .toBeLessThan(2);
+    await expect.poll(seen).toBe(false);
+    // At the studio's end it lies under the last picture, not on it.
+    await expect
+      .poll(() =>
+        page.evaluate(() => {
+          const spread = document.querySelector('#demo [data-board="spread"]')!.getBoundingClientRect();
+          const t = document.querySelector('#demo [data-board="docket"]')!.getBoundingClientRect();
+          return spread.bottom - t.top;
+        }),
+      )
+      .toBeLessThanOrEqual(1);
+    // A control reached by keyboard stops clear of it.
+    const stop = board(page, "sizes").getByRole("button").last();
+    await page.evaluate(() => scrollTo(0, 0));
+    await stop.focus();
+    await page.waitForTimeout(900);
+    const box = (await stop.boundingBox())!;
+    const top = (await tray.boundingBox())!.y;
+    expect(box.y + box.height, `at ${width}`).toBeLessThanOrEqual(top + 1);
+  }
+});
+
 test("voice, color pairs and broken rules answer the visitor", async ({ page }) => {
   await open(page);
   const b = IDENTITIES[0];
@@ -231,6 +310,8 @@ test("labelled as an example, and nothing banned in the copy", async ({ page }) 
 });
 
 test("no overflow from 320 to 1440; phone targets are tall enough; axe clean", async ({ page }) => {
+  // Five widths, then axe over three companies at two of them.
+  test.setTimeout(240_000);
   for (const width of [320, 390, 768, 1024, 1440]) {
     await open(page, width);
     expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth), `at ${width}`).toBeLessThanOrEqual(0);
