@@ -165,7 +165,11 @@ export function Wall({ site }: { site: Site }) {
   const land = () =>
     requestAnimationFrame(() => {
       const el = innerWidth < 700 ? stage.current : inner.current;
-      el?.scrollIntoView({ block: "start", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+      const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const from = scrollY;
+      el?.scrollIntoView({ block: "start", behavior: still ? "instant" : "smooth" });
+      // A busy browser can drop a smooth scroll before it starts. If nothing has moved, go there at once.
+      if (!still) window.setTimeout(() => scrollY === from && el?.isConnected && el.scrollIntoView({ block: "start", behavior: "instant" }), 700);
     });
   /** Back at the wall, what happened is read above it: clear of the site's header. */
   const read = () =>
