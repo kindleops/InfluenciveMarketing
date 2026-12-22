@@ -166,11 +166,17 @@ test.describe("the page", () => {
         await open(page, w, 1000, url);
         await page.locator("[data-row] summary").nth(3).click();
         expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth), `${url} at ${w}`).toBeLessThanOrEqual(0);
-        // Nothing beside a rib runs off the screen, which clipping would hide.
-        const off = await page.locator(`${id} summary [data-side]`).evaluateAll((els) =>
-          els.flatMap((e) => [...e.querySelectorAll("em, span")].filter((x) => x.textContent && !x.children.length && x.getClientRects().length && getComputedStyle(x).clipPath === "none").map((x) => x.getBoundingClientRect())).filter((r) => r.left < 0 || r.right > innerWidth).length,
-        );
-        expect(off, `${url} labels off screen at ${w}`).toBe(0);
+        // Nothing beside a rib runs off the screen, which clipping would hide: as drafted, and with
+        // the quickest claim, which gives the longest words.
+        const off = () =>
+          page.locator(`${id} summary [data-side]`).evaluateAll((els) =>
+            els.flatMap((e) => [...e.querySelectorAll("em, span")].filter((x) => x.textContent && !x.children.length && x.getClientRects().length && getComputedStyle(x).clipPath === "none").map((x) => x.getBoundingClientRect())).filter((r) => r.left < 0 || r.right > innerWidth).length,
+          );
+        expect(await off(), `${url} labels off screen at ${w}`).toBe(0);
+        if (url === PAGE) {
+          await choose(page, "claim-3");
+          expect(await off(), `${url} labels off screen at ${w}, five minutes to claim`).toBe(0);
+        }
         if (w === 390 || w === 1440) expect(await axe(page, id)).toEqual([]);
         if (w === 390) {
           const small = await page.locator(id).evaluate((root) =>

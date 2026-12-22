@@ -69,7 +69,7 @@ export const spokane: Month = {
     merged: "mixed up",
     refused: "no consent",
     lost: "",
-    passed: "passed around",
+    passed: "passed on",
   },
   trouble: {
     lost: ["went to nobody", "went to nobody"],

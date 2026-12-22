@@ -594,6 +594,14 @@
   z-index: 3;
   bottom: 20px;
   margin-top: 28px;
+  transition:
+    opacity 0.5s,
+    visibility 0.5s;
+}
+/* The count waits for the month to start: before that it has nothing to say. */
+.root .held {
+  visibility: hidden;
+  opacity: 0;
 }
 .barIn {
   display: grid;
@@ -945,6 +953,12 @@
   }
   .axis .track b:first-child {
     display: none;
+  }
+  .axis .half[data-side="l"] b:last-child span {
+    translate: 15% 0;
+  }
+  .axis .half[data-side="r"] b:last-child span {
+    translate: -15% 0;
   }
   .rows .ask {
     display: none;

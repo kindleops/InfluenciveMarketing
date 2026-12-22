@@ -18,7 +18,7 @@ export function Replay({ month, head }: { month: Month; head: ReactNode }) {
   const was = useMemo(() => replay(month, today(month)), [month]);
   const [choice, setChoice] = useState<readonly number[]>(() => draft(month));
   // The right half as it is being played: rows above `n` are the new month, below it the last one.
-  const [run, setRun] = useState(() => {
+  const [run, setRun] = useState<{ prev: Outcome[]; next: Outcome[]; n: number; held?: boolean }>(() => {
     const next = replay(month, draft(month));
     return { prev: next, next, n: next.length };
   });
@@ -86,7 +86,7 @@ export function Replay({ month, head }: { month: Month; head: ReactNode }) {
         if (touched.current) return io.disconnect();
         if (!e!.isIntersecting && !ready) {
           ready = true;
-          setRun((r) => ({ prev: was, next: r.next, n: 0 }));
+          setRun((r) => ({ prev: was, next: r.next, n: 0, held: true }));
         } else if (e!.isIntersecting && ready) {
           io.disconnect();
           play(replay(month, draft(month)), was, 2200);
@@ -184,7 +184,7 @@ export function Replay({ month, head }: { month: Month; head: ReactNode }) {
               </ol>
             </div>
 
-            <LiquidGlass className={s.bar} contentClassName={s.barIn} bevel={16} scale={40}>
+            <LiquidGlass className={run.held ? `${s.bar} ${s.held}` : s.bar} contentClassName={s.barIn} bevel={16} scale={40}>
               <p>
                 <b>{tally(was)}</b>
                 <span>today</span>
