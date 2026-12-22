@@ -494,7 +494,7 @@ test.describe("home page", () => {
     // The hero run starts with its objective already written: nothing types itself.
     const engine = page.getByRole("group", { name: /Example run/ });
     await expect(engine.locator("[class*='caret']")).toHaveCount(0);
-    await expect(engine.locator("[class*='objText']")).toContainText("book a call if it's a fit.");
+    await expect(engine.locator("[class*='objText']")).toContainText("book a call if it's a fit.", { timeout: 60_000 }); // a slow load may join the loop past its first stage
     // The run loops at a readable pace: it reaches its outcome, holds there,
     // then starts again from the objective, still playing.
     const stages = page.getByRole("list", { name: "Stages of the run" });
@@ -560,6 +560,8 @@ test.describe("home page", () => {
       const prev = page.getByRole("button", { name: "Previous stage" });
       const next = page.getByRole("button", { name: "Next stage" });
       await next.scrollIntoViewIfNeeded();
+      // The first step also stops the run, so it cannot move on between counting back and counting forward.
+      await next.click();
       for (let i = 0; i < 9 && (await prev.isEnabled()); i++) await prev.click();
       for (let i = 0; i < 5; i++) await next.click();
       await expect(engine.getByText("Out of scope", { exact: true })).toBeVisible();

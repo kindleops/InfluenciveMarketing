@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/seo/site";
 import { capabilityLayers } from "@/content/capabilities";
 import { CapabilitiesHero } from "@/components/pages/CapabilitiesHero";
 import { CapabilityStack } from "@/components/home/CapabilityStack";
@@ -8,10 +9,11 @@ import { SectionHeading } from "@/components/ui/Typography";
 import { Section } from "@/components/ui/Surface";
 import styles from "./page.module.css";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Capabilities",
   description: "Twelve capabilities across six layers — brand, experience, acquisition, conversion, automation and intelligence — built as one machine.",
-};
+  path: "/capabilities",
+});
 
 export default function CapabilitiesPage() {
   return (

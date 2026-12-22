@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/seo/site";
 import Link from "next/link";
 import { Suspense } from "react";
 import { brand } from "@/config/brand";
@@ -11,10 +12,11 @@ import { DISCIPLINE_NEED } from "@/seo/accents";
 import { published } from "@/seo/registry";
 import styles from "./page.module.css";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Start a Project",
   description: "Tell us what you are building. A short consultation intake — about three minutes.",
-};
+  path: "/start",
+});
 
 /** /services slugs the intake can recognise in ?service=, with the need and
     pillar each one pre-selects. Computed here so the client gets a small list. */

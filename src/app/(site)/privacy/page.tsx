@@ -1,8 +1,13 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/seo/site";
 import { brand } from "@/config/brand";
 import { LegalSheet as LegalPage } from "@/components/reading/LegalSheet";
 
-export const metadata: Metadata = { title: "Privacy" };
+export const metadata: Metadata = pageMetadata({
+  title: "Privacy",
+  description: "What information this website and the client workspaces collect, how it is used, who processes it for us and the choices you have.",
+  path: "/privacy",
+});
 
 export default function PrivacyPage() {
   return (

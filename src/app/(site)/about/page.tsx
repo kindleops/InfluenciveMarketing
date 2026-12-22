@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/seo/site";
 import type { CSSProperties } from "react";
 import { brand } from "@/config/brand";
 import { AboutHero } from "@/components/pages/AboutHero";
@@ -9,10 +10,11 @@ import { SectionHeading } from "@/components/ui/Typography";
 import { AmbientGlow, Section } from "@/components/ui/Surface";
 import styles from "./page.module.css";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "About",
   description: `${brand.name} is a strategy, design and engineering company building connected growth systems.`,
-};
+  path: "/about",
+});
 
 const nature = [
   { word: "Studio", line: "The craft of a design studio.", detail: "Identity, interface and motion held to an editorial standard. Taste is not optional." },

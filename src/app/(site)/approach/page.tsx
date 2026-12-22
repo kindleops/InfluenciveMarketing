@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/seo/site";
 import type { CSSProperties } from "react";
 import { ApproachHero } from "@/components/pages/ApproachHero";
 import { process } from "@/content/process";
@@ -9,10 +10,11 @@ import { SectionHeading } from "@/components/ui/Typography";
 import { Section } from "@/components/ui/Surface";
 import styles from "./page.module.css";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Approach",
   description: "Seven stages from diagnosis to scale — methodical by design, creative by nature.",
-};
+  path: "/approach",
+});
 
 const working = [
   { title: "Senior by default", detail: "The people who shape the strategy are the people who do the work. No bait-and-switch after the pitch." },

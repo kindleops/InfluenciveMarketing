@@ -1,8 +1,13 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/seo/site";
 import { brand } from "@/config/brand";
 import { LegalSheet as LegalPage } from "@/components/reading/LegalSheet";
 
-export const metadata: Metadata = { title: "Terms" };
+export const metadata: Metadata = pageMetadata({
+  title: "Terms",
+  description: "The terms for using this website: who owns what is shown here, what is illustrative, and how client work is agreed.",
+  path: "/terms",
+});
 
 export default function TermsPage() {
   return (

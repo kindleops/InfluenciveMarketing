@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/seo/site";
 import { notFound } from "next/navigation";
 import { brand } from "@/config/brand";
 import { getInsight, insights } from "@/content/insights";
@@ -18,11 +19,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const a = getInsight((await params).slug);
   if (!a) return {};
-  return {
-    title: a.title,
-    description: a.dek,
-    openGraph: { type: "article", title: a.title, description: a.dek, publishedTime: a.date },
-  };
+  return pageMetadata({ title: a.title, description: a.dek, path: `/insights/${a.slug}`, type: "article", published: a.date });
 }
 
 export default async function InsightPage({ params }: Props) {

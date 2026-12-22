@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/seo/site";
 import { insights } from "@/content/insights";
 import { JsonLd } from "@/components/seo/blocks";
 import { Onward } from "@/components/reading/Onward";
@@ -9,10 +10,11 @@ import { coverFor } from "@/components/reading/plates";
 import { breadcrumbLd, collectionLd } from "@/seo/jsonld";
 import { allEntries } from "@/seo/registry";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Insights",
   description: "Point of view on connected systems, applied AI and the craft of building companies people choose.",
-};
+  path: "/insights",
+});
 
 const lead = "Notes on systems, intelligence and experience — written for operators who have to make these decisions, not for search engines.";
 

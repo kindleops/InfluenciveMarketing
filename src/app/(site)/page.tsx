@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import type { CSSProperties } from "react";
 import { IntelligenceEngine } from "@/components/home/IntelligenceEngine";
@@ -25,6 +26,9 @@ import { BrandLogo } from "@/components/ui/BrandLogo";
 import type { LogoSlug } from "@/content/logos";
 import s from "@/components/home/home.module.css";
 import { brand } from "@/config/brand";
+
+/* Title, description and picture come from the layout; the address is said here, so no other page inherits it. */
+export const metadata: Metadata = { alternates: { canonical: "/" } };
 
 /**
  * The home page, in the order a buyer's questions arrive:

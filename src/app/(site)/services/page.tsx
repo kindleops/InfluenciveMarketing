@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/seo/site";
 import Link from "next/link";
 import { ServiceMap } from "@/components/bench/eng/index/ServiceMap";
 import { SystemDemo } from "@/components/bench/eng/index/System";
@@ -24,10 +25,11 @@ import { allEntries, published } from "@/seo/registry";
  * then the close.
  */
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Services",
   description: "AI agents, workflow automation and software engineering, front end to back end, plus the brand and growth work around them.",
-};
+  path: "/services",
+});
 
 const GROUPS: Record<string, string> = {
   Build: "The software the work lives in.",

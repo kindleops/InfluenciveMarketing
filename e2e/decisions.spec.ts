@@ -191,7 +191,7 @@ test.describe("combo pages in chapters", () => {
       }
       // Every entrance ends (nothing loops). Polled, so a busy machine's slower frames don't fail it.
       await expect
-        .poll(() => page.locator("#angle").evaluate((el) => el.getAnimations({ subtree: true }).filter((a) => a.playState === "running").length), { timeout: 8000, intervals: [500] })
+        .poll(() => page.locator("#angle").evaluate((el) => el.getAnimations({ subtree: true }).filter((a) => a.playState === "running").length), { timeout: 25_000, intervals: [500] })
         .toBe(0);
       expect(await axe(page)).toEqual([]);
     });

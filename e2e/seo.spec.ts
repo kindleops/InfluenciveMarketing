@@ -189,6 +189,28 @@ const NO_BREADCRUMB_ROW = new Set([
 ]);
 
 test.describe("seo rendering", () => {
+  test("every page in the sitemap names its own address and has a picture and words of its own when shared", async ({ request }) => {
+    test.setTimeout(300_000);
+    const paths = [...(await (await request.get("/sitemap.xml")).text()).matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => new URL(m[1]).pathname);
+    expect(paths.length).toBeGreaterThan(200);
+    const problems: string[] = [];
+    const said = new Map<string, string>();
+    for (const path of paths) {
+      const html = await (await request.get(path)).text();
+      const meta = (key: string) => html.match(new RegExp(`<meta (?:property|name)="${key}" content="([^"]*)"`))?.[1];
+      const canonical = html.match(/<link rel="canonical" href="([^"]+)"/)?.[1];
+      if (!canonical || new URL(canonical).pathname !== path) problems.push(`${path}: canonical ${canonical}`);
+      for (const key of ["og:image", "twitter:image", "og:title", "og:description"]) if (!meta(key)) problems.push(`${path}: no ${key}`);
+      const words = `${meta("og:title")} | ${meta("og:description")}`;
+      if (said.has(words)) problems.push(`${path}: shared with the words of ${said.get(words)}`);
+      said.set(words, path);
+    }
+    expect(problems).toEqual([]);
+    const image = await request.get("/opengraph-image");
+    expect(image.status()).toBe(200);
+    expect(image.headers()["content-type"]).toContain("image/png");
+  });
+
   // Checked on the server HTML — what a crawler receives before any script runs.
   test("every page ships a canonical, one h1, valid JSON-LD and breadcrumbs", async ({ request }) => {
     test.setTimeout(300_000);
