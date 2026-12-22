@@ -1,0 +1,685 @@
+/*
+ * The manuscript (Content.tsx, Manuscript.tsx): one article set large on
+ * porcelain, with an editor's margin on its left and the lines' own notes on
+ * its right. Two inks belong to the instrument: the editor's vermilion and
+ * the violet of anything new. A line that leaves closes up in place.
+ */
+.root {
+  --red: #b0331a;
+  --new: #4b3f96;
+  --ease: cubic-bezier(0.3, 0.9, 0.2, 1);
+  --side: max(var(--k-gutter, 24px), calc((100vw - 1328px) / 2));
+  position: relative;
+  padding: clamp(80px, 9vw, 144px) var(--side) clamp(48px, 5vw, 80px);
+  overflow: clip;
+  color: var(--env-ink);
+  background:
+    radial-gradient(60% 900px at 100% 0%, rgb(var(--env-3) / 0.6), transparent 72%),
+    radial-gradient(56% 1000px at 0% 46%, rgb(var(--env-2) / 0.62), transparent 74%),
+    var(--env-page);
+}
+.intro {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: 20px 40px;
+}
+.h2 {
+  max-width: 10.5em;
+  margin: 0;
+  font-size: clamp(2.5rem, 1.3rem + 4.4vw, 5.25rem);
+  font-weight: 520;
+  letter-spacing: -0.05em;
+  line-height: 0.96;
+  text-wrap: balance;
+}
+.h2 em {
+  font-style: normal;
+  color: var(--env-em);
+}
+.lead {
+  max-width: 21em;
+  margin: 0 0 6px;
+  font-size: clamp(1rem, 0.95rem + 0.22vw, 1.125rem);
+  line-height: 1.55;
+  color: var(--env-ink-2);
+  text-wrap: pretty;
+}
+.label {
+  margin: 28px 0 0;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--env-ink-2);
+}
+.hide {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.desk {
+  display: grid;
+  grid-template-columns: 272px minmax(0, 1fr);
+  gap: 0 clamp(40px, 5.4vw, 92px);
+  margin-top: clamp(48px, 6vw, 88px);
+  scroll-margin-top: 104px;
+}
+.desk p,
+.desk fieldset {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+/* ---- The editor's margin --------------------------------------------------------- */
+.hand {
+  position: sticky;
+  top: 112px;
+  align-self: start;
+  display: grid;
+  gap: 26px;
+  padding-top: 10px;
+}
+.head {
+  font-size: 1.625rem;
+  font-weight: 540;
+  letter-spacing: -0.035em;
+  line-height: 1.14;
+  text-wrap: balance;
+  outline: none;
+}
+.mins {
+  margin: -26px 0 -6px -6px !important;
+  font-family: var(--font-newsreader);
+  font-size: 9.5rem;
+  font-weight: 360;
+  font-variant-numeric: lining-nums;
+  letter-spacing: -0.07em;
+  line-height: 0.95;
+}
+.ticks {
+  display: flex;
+  justify-content: space-between;
+  margin: 14px 0 2px;
+}
+.ticks i {
+  width: 1.5px;
+  height: 18px;
+  background: var(--env-ink);
+  transform-origin: 0 100%;
+  transition:
+    transform 500ms var(--ease),
+    background-color 300ms ease;
+}
+.ticks i:nth-child(5n + 1) {
+  height: 26px;
+  margin-top: -8px;
+}
+.ticks i[data-gone] {
+  background: rgb(18 18 25 / 0.25);
+  transform: scaleY(0.3);
+}
+.text {
+  margin-top: 10px !important;
+  font-size: 1rem;
+  line-height: 1.5;
+  color: var(--env-ink-2);
+  text-wrap: pretty;
+}
+.do {
+  display: grid;
+  justify-items: start;
+  gap: 14px;
+}
+.names legend {
+  margin-bottom: 4px;
+  padding: 0;
+  font-size: 0.875rem;
+  color: var(--env-ink-2);
+}
+.names label {
+  position: relative;
+  display: block;
+  width: fit-content;
+  cursor: pointer;
+}
+.names input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.names span {
+  display: block;
+  padding: 7px 0;
+  font-family: var(--font-newsreader);
+  font-size: 1.5rem;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+  color: var(--env-ink-2);
+  background: linear-gradient(var(--red), var(--red)) 0 calc(100% - 7px) / 0 1.5px no-repeat;
+  transition:
+    background-size 420ms var(--ease),
+    color 200ms ease;
+}
+.names label:hover span,
+.names input:checked + span {
+  color: var(--env-ink);
+}
+.names input:checked + span {
+  background-size: 100% 1.5px;
+}
+.names[data-big] span {
+  padding: 6px 0;
+  font-size: 1.75rem;
+}
+.names input:focus-visible + span {
+  outline: 2px solid rgb(var(--env-accent));
+  outline-offset: 2px;
+  border-radius: 3px;
+}
+.main {
+  height: 50px;
+  padding: 0 24px;
+  border: 0;
+  border-radius: 25px;
+  font: inherit;
+  font-size: 1rem;
+  font-weight: 540;
+  color: #fbf8ff;
+  background: linear-gradient(180deg, #34325c, #1c1b36);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.28),
+    0 18px 30px -16px rgb(30 28 70 / 0.7);
+  cursor: pointer;
+}
+.main[aria-disabled="true"] {
+  color: var(--env-ink-2);
+  background: rgb(18 18 45 / 0.09);
+  box-shadow: none;
+  cursor: default;
+}
+.why {
+  font-size: 0.9375rem;
+  line-height: 1.45;
+  color: var(--env-ink-2);
+}
+.skip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 20px;
+}
+.skip button {
+  height: 44px;
+  padding: 0;
+  border: 0;
+  font: inherit;
+  font-size: 0.9375rem;
+  color: var(--env-ink-2);
+  background: none;
+  text-decoration: underline;
+  text-decoration-color: rgb(18 18 25 / 0.3);
+  text-underline-offset: 4px;
+  cursor: pointer;
+}
+.skip button:hover {
+  color: var(--env-ink);
+}
+.main:focus-visible,
+.skip button:focus-visible,
+.asks button:focus-visible,
+.pair button:focus-visible {
+  outline: 2px solid rgb(var(--env-accent));
+  outline-offset: 3px;
+}
+
+/* ---- The article -------------------------------------------------------------------- */
+.sheet {
+  --note: 236px;
+  --gap: clamp(28px, 3.4vw, 56px);
+  min-height: 640px;
+  font-family: var(--font-newsreader);
+}
+.top {
+  max-width: calc(100% - var(--note) - var(--gap));
+  margin-bottom: 30px;
+}
+.asked {
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  color: var(--env-ink-2);
+}
+.title {
+  margin: 10px 0 18px;
+  font-size: clamp(2.375rem, 1.5rem + 3.5vw, 4.75rem);
+  font-weight: 420;
+  letter-spacing: -0.04em;
+  line-height: 0.98;
+  text-wrap: balance;
+  animation: set 700ms var(--ease) backwards;
+}
+@keyframes set {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+.by {
+  max-width: 38em;
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  line-height: 1.5;
+  color: var(--env-ink-2);
+}
+.by b {
+  display: inline-block;
+  font-weight: 560;
+  color: var(--env-ink);
+}
+.desk[data-stage="tried"] .by b {
+  color: var(--red);
+  animation: put 460ms var(--ease) backwards;
+}
+@keyframes put {
+  from {
+    opacity: 0;
+    transform: translateY(-0.7em) rotate(-3deg);
+  }
+}
+
+/* A row opens and closes on its own height. */
+.row {
+  display: grid;
+  grid-template-rows: 1fr;
+  transition:
+    grid-template-rows 760ms var(--ease),
+    opacity 420ms ease,
+    visibility 760ms;
+}
+.row[data-off] {
+  grid-template-rows: 0fr;
+  opacity: 0;
+  visibility: hidden;
+}
+.clip {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) var(--note);
+  gap: 0 var(--gap);
+  min-height: 0;
+  overflow: hidden;
+}
+.row:not([data-off]) > .clip {
+  overflow: clip;
+  overflow-clip-margin: 6px;
+}
+.line {
+  padding: 9px 0;
+}
+.line p {
+  font-size: clamp(1.75rem, 1.35rem + 0.55vw, 1.9375rem);
+  letter-spacing: -0.02em;
+  line-height: 1.34;
+  text-wrap: pretty;
+}
+
+/* The editor's stroke runs through a line and on to the next. */
+.struck {
+  text-decoration: none;
+  background: linear-gradient(var(--red), var(--red)) 0 56% / 0 2px no-repeat;
+  transition:
+    background-size 900ms cubic-bezier(0.5, 0, 0.3, 1),
+    color 700ms ease;
+}
+del.struck {
+  color: rgb(18 18 25 / 0.86);
+  background-size: 100% 2px;
+  animation: stroke 900ms cubic-bezier(0.5, 0, 0.3, 1) backwards;
+}
+.row:nth-child(even) del.struck {
+  animation-delay: 160ms;
+}
+@keyframes stroke {
+  from {
+    color: var(--env-ink);
+    background-size: 0 2px;
+  }
+}
+.own {
+  background: linear-gradient(rgb(var(--env-accent) / 0.75), rgb(var(--env-accent) / 0.75)) 0 96% / 0 2px no-repeat;
+  transition: background-size 1200ms var(--ease) 500ms;
+}
+.desk[data-stage="tried"] .own {
+  background-size: 100% 2px;
+}
+.fresh {
+  background: linear-gradient(rgb(var(--env-2) / 0.75), rgb(var(--env-2) / 0.75)) 0 0 / 100% 100% no-repeat;
+  -webkit-box-decoration-break: slice;
+  box-decoration-break: slice;
+  animation: sweep 1300ms cubic-bezier(0.4, 0, 0.2, 1) backwards;
+}
+@keyframes sweep {
+  from {
+    background-size: 0 100%;
+  }
+}
+
+/* A line's own note. */
+.note {
+  padding: 16px 0 10px;
+  font-family: var(--font-sans);
+  font-size: 0.9375rem;
+  line-height: 1.45;
+  color: var(--env-ink-2);
+  text-wrap: pretty;
+  animation: note 700ms ease 300ms backwards;
+}
+.note[data-mark] {
+  color: var(--red);
+}
+@keyframes note {
+  from {
+    opacity: 0;
+  }
+}
+.pair {
+  display: flex;
+  gap: 18px;
+  margin-top: 4px;
+}
+.pair button {
+  height: 44px;
+  padding: 0;
+  border: 0;
+  font: inherit;
+  font-size: 0.9375rem;
+  color: var(--env-ink);
+  background: linear-gradient(var(--red), var(--red)) 0 calc(100% - 9px) / 0 1.5px no-repeat;
+  cursor: pointer;
+  transition: background-size 420ms var(--ease);
+}
+.pair button:is(:hover, [aria-pressed="true"]) {
+  background-size: 100% 1.5px;
+}
+.pair button[aria-pressed="true"] {
+  font-weight: 560;
+}
+.doubt {
+  color: inherit;
+  background: none;
+  text-decoration: underline wavy var(--red) 1.5px;
+  text-decoration-skip-ink: none;
+  text-underline-offset: 6px;
+}
+.fix {
+  color: rgb(18 18 25 / 0.82);
+  text-decoration: line-through var(--red) 2px;
+}
+.ins {
+  color: var(--red);
+  text-decoration: none;
+}
+
+/* A gap: the room for an answer, and the two ways to ask for it. */
+.gap .line {
+  grid-column: 1 / -1;
+  padding: 14px 0 18px;
+}
+.blank {
+  display: block;
+  height: 40px;
+  max-width: calc(100% - var(--note) - var(--gap));
+  background: linear-gradient(90deg, rgb(var(--env-accent) / 0.45) 1.5px, transparent 0) 0 0 / 100% 100% no-repeat;
+  position: relative;
+}
+.blank::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 6px 0;
+  height: 1px;
+  background: rgb(18 18 25 / 0.22);
+}
+.gap p {
+  max-width: calc(100% - var(--note) - var(--gap));
+}
+.gap em {
+  margin-left: 12px;
+  font-family: var(--font-sans);
+  font-size: 0.9375rem;
+  font-style: normal;
+  letter-spacing: 0;
+  color: var(--red);
+}
+.asks {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 28px;
+  margin-top: 2px;
+}
+.asks button {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 18px;
+  min-height: 52px;
+  padding: 12px 0;
+  border: 0;
+  font: inherit;
+  font-size: 1.375rem;
+  font-style: italic;
+  letter-spacing: -0.01em;
+  line-height: 1.3;
+  text-align: left;
+  color: var(--new);
+  background: none;
+  cursor: pointer;
+}
+.asks button > span {
+  background: linear-gradient(var(--new), var(--new)) 0 100% / 0 1px no-repeat;
+  transition: background-size 500ms var(--ease);
+}
+.asks button:hover > span {
+  background-size: 100% 1px;
+}
+.asks i {
+  flex: none;
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  font-style: normal;
+  letter-spacing: 0;
+  color: var(--env-ink-2);
+}
+.asks button[aria-disabled="true"] {
+  color: var(--env-ink-2);
+  cursor: default;
+}
+
+/* ---- Signed: the piece as it is printed ---------------------------------------------------- */
+.plate .clip {
+  display: block;
+}
+.plate .line {
+  padding: 0 0 40px;
+}
+.desk[data-stage="out"][data-view="piece"] .title {
+  font-size: clamp(2.75rem, 1.7rem + 3.6vw, 5rem);
+}
+.desk[data-stage="out"][data-view="piece"] [data-line="own"]::first-letter {
+  float: left;
+  margin: 0.1em 0.035em 0 -0.03em;
+  font-size: 5.1em;
+  font-weight: 380;
+  line-height: 0.66;
+  color: var(--new);
+}
+.after .line p {
+  max-width: 40em;
+  padding-top: 14px;
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  letter-spacing: 0;
+  line-height: 1.55;
+  color: var(--env-ink-2);
+}
+.after b {
+  font-weight: 560;
+  color: var(--env-ink);
+}
+.new p {
+  color: var(--new);
+}
+
+/* The same lines, for somebody else. */
+.desk[data-view="reply"] .line p {
+  font-family: var(--font-sans);
+  font-size: 1.25rem;
+  letter-spacing: -0.012em;
+  line-height: 1.55;
+}
+.desk[data-view="reply"] .title {
+  font-family: var(--font-sans);
+  font-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.375rem);
+  font-weight: 560;
+  letter-spacing: -0.035em;
+  line-height: 1.1;
+}
+.desk[data-view="letter"] .title {
+  font-family: var(--font-editorial);
+  font-size: clamp(3rem, 1.6rem + 5vw, 6rem);
+  font-weight: 400;
+  letter-spacing: -0.03em;
+}
+.desk[data-view="talk"] .line p {
+  font-size: clamp(1.75rem, 1.1rem + 2.1vw, 2.75rem);
+  letter-spacing: -0.032em;
+  line-height: 1.16;
+}
+.desk[data-view="talk"] .line {
+  padding: 18px 0;
+}
+.desk[data-view="talk"] .title {
+  font-size: 1.25rem;
+  font-family: var(--font-sans);
+  font-weight: 560;
+  letter-spacing: -0.02em;
+}
+.desk:not([data-view="piece"]) .clip {
+  grid-template-columns: minmax(0, 1fr) calc(var(--note) * 0.5);
+}
+
+@media (max-width: 1100px) {
+  .desk {
+    grid-template-columns: 224px minmax(0, 1fr);
+    gap: 0 36px;
+  }
+  .sheet {
+    --note: 0px;
+    --gap: 0px;
+  }
+  .clip.clip {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .note {
+    margin-top: -4px;
+    padding: 0 0 12px;
+  }
+  .line p {
+    font-size: 1.5rem;
+  }
+  .asks {
+    grid-template-columns: 1fr;
+  }
+  .asks button {
+    min-height: 44px;
+    padding: 9px 0;
+  }
+}
+@media (max-width: 767px) {
+  .desk {
+    display: flex;
+    flex-direction: column;
+    margin-top: 40px;
+  }
+  .hand {
+    display: contents;
+  }
+  .say {
+    order: 1;
+    margin-bottom: 34px;
+  }
+  .sheet {
+    order: 2;
+    min-height: 0;
+  }
+  .do {
+    order: 3;
+    margin-top: 28px;
+    padding-top: 22px;
+    border-top: 1px solid var(--env-line);
+  }
+  /* The minutes stay in sight while the questions are read. */
+  .desk[data-stage="interview"] .say {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    align-items: end;
+    gap: 0 12px;
+  }
+  .desk[data-stage="interview"] :is(.ticks, .text) {
+    grid-column: 1 / -1;
+  }
+  .mins {
+    font-size: 6.5rem;
+    margin: -12px 0 -4px -4px !important;
+  }
+  .head {
+    font-size: 1.5rem;
+  }
+  .desk[data-stage="interview"] .head {
+    padding-bottom: 12px;
+  }
+  .line p {
+    font-size: 1.375rem;
+  }
+  .gap em {
+    display: block;
+    margin: 4px 0 0;
+  }
+  /* The first choice, and the last, belong above the page they change. */
+  .desk:is([data-stage="draft"], [data-stage="tried"], [data-stage="out"]) .do {
+    order: 1;
+    margin: -8px 0 34px;
+    padding-top: 0;
+    border-top: 0;
+  }
+  .names[data-big] {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 28px;
+  }
+  .names[data-big] legend {
+    grid-column: 1 / -1;
+  }
+  .names[data-big] span {
+    padding: 8px 0;
+    font-size: 1.5rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .root *,
+  .root *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+@media (scripting: none) {
+  .do {
+    display: none;
+  }
+}

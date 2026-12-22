@@ -1,7 +1,9 @@
 import { Orchestration } from "./ai/Orchestration";
+import { Content } from "./content/Content";
 import { LocalIntelligence } from "./local/LocalIntelligence";
 import { SearchEngineering } from "./organic/SearchEngineering";
 import { Paid } from "./paid/Paid";
+import { Web } from "./web/Web";
 
 /*
  * A service's flagship instrument: one large, interactive demonstration that
@@ -22,5 +24,7 @@ export function Flagship(p: Props) {
   if (p.service === "ai-automation" || (p.service === "ai-agent-development" && p.industry === "healthcare")) return <Orchestration {...p} />;
   // Twelve weeks of one account's money, the last four of them the visitor's.
   if (p.service === "paid-media") return <Paid {...p} />;
+  if (p.service === "web-design") return <Web industry={p.industry} />;
+  if (p.service === "content-marketing") return <Content industry={p.industry} />;
   return null;
 }
