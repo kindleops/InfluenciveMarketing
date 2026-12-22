@@ -164,6 +164,8 @@ for (const width of [1440, 390])
   test(`axe clean at ${width}, touch targets hold`, async ({ page }) => {
     await page.setViewportSize({ width, height: 900 });
     await open(page);
+    // On a phone the bulletin waits folded until it is read.
+    if (width < 761) await root(page).getByRole("button", { name: "Read Field bulletin FB-112" }).click();
     await root(page).getByRole("button", { name: "Take Field bulletin FB-112 off the shelf" }).click();
     await as(page, "customer");
     await page.addScriptTag({ path: AXE_PATH });
