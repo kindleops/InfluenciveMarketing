@@ -279,6 +279,7 @@ export function Season({ a, who }: { a: Account; who: { mark: string; name: stri
   const before = shownWeek > 0 ? a.weeks[shownWeek - 1].demand : wk.demand;
   const mood = wk.brings ?? (wk.demand > before + 0.03 ? "Demand is rising" : wk.demand < before - 0.03 ? "Demand is easing" : "A steady week");
   const room = roomIn(a, shownWeek);
+  const hint = done ? "Four weeks run. Every one of them can be opened below." : "The house ran the first eight weeks. Move the money, or run it as it stands.";
   const n = a.lines.length + 1;
 
   return (
@@ -325,6 +326,9 @@ export function Season({ a, who }: { a: Account; who: { mark: string; name: stri
                 </button>
               )}
             </div>
+            <p className={s.status} role="status">
+              {past != null ? `As it ran: ${a.weeks[past].on}. ${past < YOURS || byHouse ? a.weeks[past].say : said(a, states[past - 1], mine[past - YOURS] ?? [])}.` : note || (auto ? (auto === "intro" ? "The house’s eight weeks, one Monday at a time." : "Our four weeks, one Monday at a time.") : hint)}
+            </p>
           </div>
 
           <div className={s.loom}>
@@ -406,7 +410,6 @@ export function Season({ a, who }: { a: Account; who: { mark: string; name: stri
               free={free}
               draft={draft}
               step={step}
-              note={note}
               full={shown.booked >= room}
               claims={claims}
               onNudge={(d) => {
@@ -515,26 +518,24 @@ export function Season({ a, who }: { a: Account; who: { mark: string; name: stri
                   <b>
                     Left alone from here, the last four weeks book {plural(alone.booked, a.unit)} for {money(alone.spent)}.
                   </b>{" "}
-                  See what you can do.
+                  Your turn.
                 </>
               )}
             </p>
             <button type="button" className={s.quiet} onClick={watch} hidden={byHouse && done}>
               Watch how we would run them
             </button>
+            <p className={s.credit}>An invented account on a simple model, worked out on this page. Platforms are named as examples of where ads run; no partnership with them, or endorsement by them, is implied.</p>
           </div>
         </div>
       </Gradient>
-      <p className={s.sr} role="status">
-        {note}
-      </p>
     </div>
   );
 }
 
 /* ---- The desk ------------------------------------------------------------------ */
 
-function Desk({ a, l, r, was, last, free, draft, step, note, full, claims, onNudge, onStrike, onFlip }: { a: Account; l: Line; r: LineResult; was: LineState; last?: LineResult; free: boolean; draft: Draft; step: number; note: string; full: boolean; claims: boolean; onNudge: (d: number) => void; onStrike: (t: Term) => void; onFlip: (k: "fresh" | "page") => void }) {
+function Desk({ a, l, r, was, last, free, draft, step, full, claims, onNudge, onStrike, onFlip }: { a: Account; l: Line; r: LineResult; was: LineState; last?: LineResult; free: boolean; draft: Draft; step: number; full: boolean; claims: boolean; onNudge: (d: number) => void; onStrike: (t: Term) => void; onFlip: (k: "fresh" | "page") => void }) {
   const fresh = draft.fresh.includes(l.id);
   const page = draft.page.includes(l.id);
   const waits = a.review.weeks > 0;
@@ -559,6 +560,7 @@ function Desk({ a, l, r, was, last, free, draft, step, note, full, claims, onNud
         </button>
       </div>
       <p className={s.next}>
+        {moved && free ? "A change of more than a fifth: it learns again, and delivers less this week. " : null}
         {r.next == null ? (
           <>
             <b>No room for another.</b> {l.room && !full ? `${l.room.word}.` : `That is all the ${a.room.word.replace(/^extra /, "")}.`}
@@ -633,9 +635,6 @@ function Desk({ a, l, r, was, last, free, draft, step, note, full, claims, onNud
             <s>{a.rule.label}</s> {a.rule.why}
           </>
         )}
-      </p>
-      <p className={s.note} data-on={note || (moved && free) ? "" : undefined}>
-        {note || (moved && free ? "A change of more than a fifth starts its learning again, so it delivers less this week." : "")}
       </p>
     </div>
   );

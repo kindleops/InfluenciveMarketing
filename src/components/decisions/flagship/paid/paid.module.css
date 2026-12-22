@@ -188,7 +188,7 @@
 /* ---- The loom: desk and wall above, ledger and weave below --------------------- */
 
 .loom {
-  margin-top: 26px;
+  margin-top: 20px;
   display: grid;
   grid-template-columns: 340px minmax(0, 1fr);
   grid-template-areas: "desk wall" "ledger river";
@@ -552,15 +552,15 @@
     inset: 0 54% 0 0;
     justify-content: flex-end;
     gap: 5px;
-    padding: 44px 14px 16px;
+    padding: 44px 14px 16px 20px;
   }
   .ad[data-ad="search"] .adWords {
     inset: 0;
   }
-  .ad .adHead.adHead {
+  .root .ad .adHead.adHead.adHead {
     font-size: clamp(1rem, 6cqi, 1.625rem);
   }
-  .ad[data-ad="search"] .adHead.adHead {
+  .root .ad[data-ad="search"] .adHead.adHead.adHead {
     max-width: 14em;
     font-size: clamp(1.0625rem, 7.4cqi, 2rem);
   }
@@ -572,9 +572,23 @@
     display: none;
   }
 }
-@container (min-aspect-ratio: 1/1) and (max-height: 150px) {
+@container (min-aspect-ratio: 1/1) and (max-height: 170px) {
   .adText {
     display: none;
+  }
+}
+@container (min-aspect-ratio: 1/1) and (max-height: 140px) {
+  .sponsored i {
+    display: none;
+  }
+  /* The money is top left, so the label goes to the other side. */
+  .sponsored {
+    position: absolute;
+    right: 14px;
+    top: 15px;
+  }
+  .root .ad:not([data-ad="search"]) .adHead.adHead.adHead {
+    font-size: 1rem;
   }
 }
 @container (min-aspect-ratio: 1/1) and (max-height: 104px) {
@@ -843,8 +857,13 @@
   text-decoration-color: var(--a-warm);
   text-decoration-thickness: 1.5px;
 }
-.note {
-  display: none;
+.status {
+  grid-column: 1 / -1;
+  margin: -6px 0 0;
+  min-height: 1.5em;
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  color: var(--a-ink-2);
 }
 
 /* ---- The ledger and the weave --------------------------------------------------------------------- */
@@ -1016,6 +1035,13 @@
   line-height: 1.6;
   color: var(--a-ink-2);
 }
+.credit {
+  grid-column: 1 / -1;
+  margin: 0;
+  font-size: 0.8125rem;
+  line-height: 1.6;
+  color: var(--a-ink-3);
+}
 .keyMark {
   display: inline-block;
   width: 3px;
@@ -1108,6 +1134,25 @@
     grid-template-columns: 270px minmax(0, 1fr);
     column-gap: 26px;
   }
+  .ledger,
+  .river {
+    --lead: 88px;
+  }
+  .ledgerHead {
+    display: block;
+    padding-top: 18px;
+  }
+  .ledgerHead h3 {
+    margin: 0;
+  }
+  .say {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    white-space: normal;
+    font-size: 0.8125rem;
+    line-height: 1.2;
+  }
   .foot {
     grid-template-columns: 270px minmax(0, 1fr);
     gap: 22px 26px;
@@ -1134,6 +1179,10 @@
   }
   .drive {
     justify-content: stretch;
+    order: 1;
+  }
+  .status {
+    min-height: 3em;
   }
   .drive > button {
     width: 100%;
@@ -1225,11 +1274,7 @@
     --least-thread: 12px;
   }
   .ledgerHead {
-    display: block;
     padding-top: 22px;
-  }
-  .ledgerHead h3 {
-    margin: 0;
   }
   .weeks button {
     grid-template-columns: minmax(0, 1fr) auto;
