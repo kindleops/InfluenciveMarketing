@@ -205,16 +205,25 @@ test.describe("in the browser", () => {
     test(`with motion on, the desk stays where it landed when lines and the drawing come and go, at ${w}`, async ({ page }) => {
       await page.setViewportSize({ width: w, height: h });
       await visit(page);
+      const desktop = page.getByTestId("manuscript");
       const desk = async (at: string) =>
         expect(async () => {
-          const y = await ms(page).evaluate((e) => e.getBoundingClientRect().top);
+          const y = await desktop.evaluate((e) => e.getBoundingClientRect().top);
           expect(y, at).toBeGreaterThan(60);
           expect(y, at).toBeLessThan(100);
         }).toPass({ timeout: 5_000 });
       // Pressed in place, so that nothing but the page itself moves the page.
       const press = (n: string) => button(page, n).evaluate((e: HTMLElement) => e.click());
-      await ms(page).evaluate((e) => window.scrollBy(0, e.getBoundingClientRect().top - 84));
-      await name(page, 1).evaluate((e: HTMLElement) => e.click());
+      await page.emulateMedia({ reducedMotion: "no-preference" });
+      await page.waitForLoadState("load");
+      const place = () => desktop.evaluate((e) => (window.scrollBy({ top: e.getBoundingClientRect().top - 84, behavior: "instant" }), e.getBoundingClientRect().top));
+      // The router puts the page back at its top once after it loads: place it until it stays.
+      await expect(async () => {
+        await place();
+        await page.waitForTimeout(700);
+        expect(Math.abs((await place()) - 84)).toBeLessThan(2);
+        expect(Math.abs((await desktop.evaluate((e) => e.getBoundingClientRect().top)) - 84)).toBeLessThan(2);
+      }).toPass({ timeout: 10_000 });
       await press("Strike them");
       await page.waitForTimeout(1_200);
       await desk("the interview");
