@@ -234,3 +234,27 @@ test("no horizontal overflow at any width, and the page does not jump when the e
   await expect(root(page).getByTestId("row")).not.toHaveAttribute("data-wait", "");
   expect(await page.evaluate(() => (window as unknown as { __shift: number }).__shift)).toBeLessThan(0.02);
 });
+
+for (const where of ["service", "healthcare"] as const)
+  test(`on a phone the line pressed, the verdict and the row are on screen together (${where})`, async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await open(page, where);
+    const lines = root(page).locator("[aria-pressed]");
+    for (const from of [0.15, 0.85])
+      for (let i = 0; i < (await lines.count()); i++) {
+        const line = lines.nth(i);
+        await line.evaluate((e, f) => scrollTo({ top: scrollY + e.getBoundingClientRect().top - innerHeight * f, behavior: "instant" }), from);
+        // Pressed where it stands: Playwright would scroll it into view first.
+        await line.evaluate((e) => (e as HTMLElement).click());
+        await expect
+          .poll(() =>
+            line.evaluate((e) => {
+              const box = (x: Element) => x.getBoundingClientRect();
+              const verdict = box(document.querySelector('#limits [data-testid="verdict"]')!);
+              const row = box(document.querySelector('#limits [data-testid="row"]')!);
+              return { line: box(e).top >= 0 && box(e).bottom <= verdict.top, verdict: verdict.top >= 0, row: row.bottom <= innerHeight + 1 };
+            }),
+          )
+          .toEqual({ line: true, verdict: true, row: true });
+      }
+  });

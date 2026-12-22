@@ -22,7 +22,7 @@ export function CustomAi() {
           It can only say <em>what is on the shelf.</em>
         </h2>
         <div>
-          <p className={s.lead}>Twelve documents from an instrument maker, and an assistant that answers from them. Change who is asking. Take a document away. Ask something of your own.</p>
+          <p className={s.lead}>Twelve documents from Wrenfield Instruments, and an assistant that answers from them. Change who is asking. Take a document away. Ask something of your own.</p>
           <p className={s.label}>Example company, invented documents</p>
         </div>
       </header>

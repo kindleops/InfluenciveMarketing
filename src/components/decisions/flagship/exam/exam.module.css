@@ -57,6 +57,7 @@
   display: block;
   font-style: normal;
   color: #b4b2d6;
+  text-wrap: balance;
 }
 .lead {
   margin: 0;
@@ -316,7 +317,7 @@
 .row {
   --b: 21px;
   position: relative;
-  margin-top: 30px;
+  margin-top: 24px;
   padding: 0 var(--side);
 }
 .kinds {
@@ -534,8 +535,8 @@
   display: grid;
   grid-template-columns: minmax(0, 1.15fr) minmax(0, 1.2fr) minmax(0, 0.8fr);
   gap: 24px clamp(28px, 4vw, 64px);
-  margin: 22px var(--side) 0;
-  padding-top: 20px;
+  margin: 14px var(--side) 0;
+  padding-top: 8px;
   border-top: 1px solid var(--x-line);
 }
 .k {
@@ -549,13 +550,25 @@
 .paper:not([data-pass]) .did .k {
   color: var(--x-ember);
 }
-.asks {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  align-content: start;
-}
-.asks blockquote {
+/* Which request this is, and the way to the next, on a line of their own. */
+.which {
+  display: flex;
   grid-column: 1 / -1;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: -10px;
+  font-size: 0.9375rem;
+  color: var(--x-ink-2);
+}
+.which p {
+  margin: 0;
+}
+.which p span {
+  font-weight: 540;
+  color: #fff;
+}
+.paper blockquote {
   margin: 0;
   min-height: 3.75em;
   font-size: clamp(1.25rem, 1rem + 0.9vw, 1.6875rem);
@@ -565,10 +578,14 @@
   text-wrap: pretty;
 }
 .turn {
-  grid-area: 1 / 2;
   display: flex;
-  gap: 6px;
-  margin: -11px 0 -2px;
+  flex: none;
+  align-items: center;
+  gap: 10px;
+}
+.turn > span {
+  min-width: 4.6em;
+  text-align: center;
 }
 .turn button {
   width: 44px;
@@ -624,10 +641,8 @@
   .paper {
     grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
   }
-  .asks {
+  .paper blockquote {
     grid-column: 1 / -1;
-  }
-  .asks blockquote {
     min-height: 2.5em;
   }
 }
@@ -651,8 +666,46 @@
   .lists p > .case:nth-of-type(n + 4) {
     display: none;
   }
-  .brief {
-    gap: 22px;
+  /*
+   * From the first change on, the verdict and the row stay docked at the foot
+   * of the screen while the brief is read, and settle into their own place
+   * once the visitor has scrolled that far. Nothing is covered for good.
+   */
+  .brief,
+  .asked {
+    display: contents;
+  }
+  .force,
+  .asked > :not(.verdict) {
+    padding: 0 var(--side);
+  }
+  .asked > .who {
+    margin-top: 22px;
+  }
+  .line {
+    scroll-margin: 84px 0 calc(var(--dock) + 12px);
+  }
+  .stage {
+    --dock: 296px;
+  }
+  .stage[data-touched] :is(.verdict, .row) {
+    position: sticky;
+    z-index: 4;
+    background: #20224f;
+  }
+  .stage[data-touched] .verdict {
+    bottom: calc(var(--dock) - 94px);
+    box-shadow: 0 -1px 0 rgb(208 206 255 / 0.3);
+  }
+  .stage[data-touched] .verdict::before {
+    content: "";
+    position: absolute;
+    inset: -28px 0 calc(100% + 1px);
+    pointer-events: none;
+    background: linear-gradient(180deg, rgb(32 34 79 / 0), rgb(32 34 79 / 0.92));
+  }
+  .stage[data-touched] .row {
+    bottom: 0;
   }
   .line {
     flex-wrap: wrap;
@@ -677,12 +730,17 @@
   }
   .verdict {
     align-items: center;
-    min-height: 124px;
-    padding-top: 14px;
+    gap: 12px;
+    height: 94px;
+    min-height: 0;
+    padding: 8px var(--side);
   }
-  .acts {
-    flex-direction: column;
-    align-items: stretch;
+  .verdict p {
+    font-size: 1rem;
+  }
+  .verdict b,
+  .stage[data-held] .verdict b {
+    font-size: 1.5rem;
   }
   .go,
   .quiet {
@@ -690,8 +748,10 @@
     font-size: 0.9375rem;
   }
   .row {
-    --b: 18px;
-    margin-top: 22px;
+    --b: 14px;
+    margin-top: 0;
+    padding-bottom: 8px;
+    overflow: clip;
   }
   .kinds li {
     padding-top: 6px;
@@ -705,6 +765,9 @@
   }
   .kinds small {
     display: none;
+  }
+  .kinds {
+    padding-bottom: 0;
   }
   .kinds span {
     height: 2.5em;
@@ -732,9 +795,8 @@
     margin-top: 20px;
     padding-top: 18px;
   }
-  .asks blockquote {
-    grid-column: 1 / -1;
-    min-height: 2.5em;
+  .which {
+    margin-bottom: -6px;
   }
   .says {
     min-height: 0;

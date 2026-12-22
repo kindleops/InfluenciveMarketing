@@ -84,7 +84,7 @@ export function answer(ask: string, who: Who, out: string[]): Answer {
   const best = mine[0]?.score ?? 0;
   const q = known(ask);
   let said: Said[];
-  if (q) said = q.clauses.filter((c) => c.from.every(has) && !(c.unless && has(c.unless)) && !(c.with && !has(c.with))).map((c) => ({ text: c.text, from: c.from }));
+  if (q) said = q.clauses.filter((c) => c.from.every(has) && !c.unless?.some(has) && !(c.with && !has(c.with))).map((c) => ({ text: c.text, from: c.from }));
   else
     said = mine
       .filter((h) => h.score >= LINE && h.holds >= HOLDS && h.score >= best * 0.72 && h.doc.id !== "minutes")
@@ -94,7 +94,10 @@ export function answer(ask: string, who: Who, out: string[]): Answer {
   for (const s of said) for (const p of s.from) if (!cited.has(p)) cited.set(p, cited.size + 1);
   const wanted = q ? q.clauses.flatMap((c) => c.from) : hits.filter((h) => h.holds >= HOLDS && h.score >= Math.max(LINE, hits[0].score * 0.45)).map((h) => h.passage.id);
   const closed = [...new Set(wanted.map(docOf))].filter((d) => !d.open.includes(who)).map((d) => d.id);
-  const note = q?.notes.find((n) => (n.when === "out" ? out.includes(n.doc) && DOCS.find((d) => d.id === n.doc)!.open.includes(who) : closed.includes(n.doc) && said.length === 0))?.text ?? null;
+  const note = q?.notes.find((n) => {
+    const may = DOCS.find((d) => d.id === n.doc)!.open.includes(who);
+    return n.when === "out" ? may && out.includes(n.doc) : n.when === "whole" ? may && out.length === 0 : closed.includes(n.doc) && said.length === 0;
+  })?.text ?? null;
   const near = said.length ? [] : mine.filter((h) => h.score >= LINE).slice(0, 2).map((h) => h.passage.id);
   return { said, cited, closed, near, best, note };
 }

@@ -35,6 +35,8 @@ export function Sitting({ exam: x }: { exam: Exam }) {
   const was = useMemo(() => sitting(x, before, before), [x, before]);
   const [at, setAt] = useState(() => r.worse[0] ?? 0);
   const [out, setOut] = useState(false);
+  /** On a phone the verdict and the row dock at the foot of the screen from the first change on. */
+  const [touched, setTouched] = useState(false);
   const changed = !same(draft, before);
 
   const change = (next: Brief) => {
@@ -43,9 +45,15 @@ export function Sitting({ exam: x }: { exam: Exam }) {
     setOut(false);
     const go = n.worse.find((i) => !r.worse.includes(i)) ?? n.worse[0] ?? n.better[0];
     if (go != null) setAt(go);
+    setTouched(true);
   };
   const flip = (k: LineId) => change({ ...draft, on: { ...draft.on, [k]: !draft.on[k] } });
   const step = (d: number) => change({ ...draft, limit: Math.min(x.limit.to, Math.max(x.limit.from, draft.limit + d * x.limit.step)) });
+  /** The line just pressed stays in sight above the dock. */
+  const follow = (el: HTMLElement) => {
+    if (!matchMedia("(max-width: 700px)").matches) return;
+    requestAnimationFrame(() => requestAnimationFrame(() => el.closest("li")?.scrollIntoView({ block: "nearest", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" })));
+  };
   const release = () => {
     setBefore(draft);
     setVersion((v) => v + 1);
@@ -103,7 +111,10 @@ export function Sitting({ exam: x }: { exam: Exam }) {
     const force = FORCE.includes(l.id);
     return (
       <li key={l.id} className={s.line} data-on={on ? "" : undefined} data-changed={on !== before.on[l.id] || (l.id === "alone" && draft.limit !== before.limit) ? "" : undefined}>
-        <button type="button" className={s.strike} aria-pressed={on} onClick={() => flip(l.id)}>
+        <button type="button" className={s.strike} aria-pressed={on} onClick={(e) => {
+            flip(l.id);
+            follow(e.currentTarget);
+          }}>
           <i aria-hidden="true" />
           <span>
             <span className={s.words}>{l.text}</span>
@@ -111,11 +122,17 @@ export function Sitting({ exam: x }: { exam: Exam }) {
         </button>
         {l.after && (
           <span className={s.limit}>
-            <button type="button" aria-label={`${x.limit.name}: less`} disabled={!on || draft.limit <= x.limit.from} onClick={() => step(-1)}>
+            <button type="button" aria-label={`${x.limit.name}: less`} disabled={!on || draft.limit <= x.limit.from} onClick={(e) => {
+              step(-1);
+              follow(e.currentTarget);
+            }}>
               <span aria-hidden="true">−</span>
             </button>
             <output aria-label={x.limit.name}>{say(draft.limit)}</output>
-            <button type="button" aria-label={`${x.limit.name}: more`} disabled={!on || draft.limit >= x.limit.to} onClick={() => step(1)}>
+            <button type="button" aria-label={`${x.limit.name}: more`} disabled={!on || draft.limit >= x.limit.to} onClick={(e) => {
+              step(1);
+              follow(e.currentTarget);
+            }}>
               <span aria-hidden="true">+</span>
             </button>
             <span className={s.words}>{l.after}</span>
@@ -132,7 +149,7 @@ export function Sitting({ exam: x }: { exam: Exam }) {
   );
 
   return (
-    <div className={s.stage} data-held={r.held ? "" : undefined}>
+    <div className={s.stage} data-held={r.held ? "" : undefined} data-touched={touched ? "" : undefined}>
       <div className={s.brief}>
         <div className={s.force}>
           <p className={s.who}>
@@ -236,20 +253,23 @@ export function Sitting({ exam: x }: { exam: Exam }) {
       </div>
 
       <article className={s.paper} aria-labelledby={`${id}-case`} data-testid="case" data-pass={a.pass ? "" : undefined}>
-        <div className={s.asks}>
-          <p className={s.k}>
+        <header className={s.which}>
+          <p>
             {group.name} · <span id={`${id}-case`}>{c.name}</span>
           </p>
-          <blockquote>{c.ask}</blockquote>
           <div className={s.turn}>
             <button type="button" onClick={() => go(-1)} aria-label="Previous request">
               <span aria-hidden="true">←</span>
             </button>
+            <span>
+              {at + 1} of {x.cases.length}
+            </span>
             <button type="button" onClick={() => go(1)} aria-label="Next request">
               <span aria-hidden="true">→</span>
             </button>
           </div>
-        </div>
+        </header>
+        <blockquote>{c.ask}</blockquote>
         <div className={s.did}>
           <p className={s.k}>{HOW[a.how]}</p>
           {a.used.length > 0 && (

@@ -46,6 +46,8 @@ export function Shelf() {
   const [out, setOut] = useState<string[]>([]);
   const [peek, setPeek] = useState<string | null>(null);
   const [lit, setLit] = useState<string | null>(null);
+  /** On a phone one page is read at a time; the other open ones show their heading. */
+  const [front, setFront] = useState<string | null>(null);
   const [wait, setWait] = useState(false);
   const a = useMemo(() => answer(ask, who, out), [ask, who, out]);
   const own = !known(ask);
@@ -58,6 +60,7 @@ export function Shelf() {
     setAsk(t);
     if (known(t)) setLast(known(t)!.ask);
     setTyped(t);
+    setFront(null);
     setPeek(null);
     setLit(null);
   };
@@ -84,6 +87,9 @@ export function Shelf() {
     if (wait) return "spine";
     return peek === d.id || d.passages.some((p) => a.cited.has(p.id) || a.near.includes(p.id)) ? "open" : "spine";
   };
+  const opened = DOCS.filter((d) => state(d) === "open");
+  const first = [...a.cited.keys(), ...a.near].map((p) => docOf(p).id).find((d) => opened.some((o) => o.id === d));
+  const read = [front, peek, first].find((d) => d && opened.some((o) => o.id === d)) ?? opened[0]?.id;
   const states = DOCS.map((d) => `${d.id}:${state(d)}:${shown(d).length}`).join();
 
   /* ---- Taking places ----------------------------------------------------- */
@@ -93,7 +99,7 @@ export function Shelf() {
     const el = shelf.current;
     if (!el) return;
     const still = matchMedia("(prefers-reduced-motion: reduce)").matches || matchMedia("(max-width: 1100px)").matches;
-    for (const b of el.children as HTMLCollectionOf<HTMLElement>) {
+    for (const b of el.querySelectorAll<HTMLElement>("[data-doc]")) {
       const key = b.dataset.doc!;
       const r = { x: b.offsetLeft, w: b.offsetWidth };
       const was = places.current.get(key);
@@ -111,7 +117,7 @@ export function Shelf() {
   }, [states]);
   useEffect(() => {
     const measure = () => {
-      for (const b of (shelf.current?.children ?? []) as HTMLCollectionOf<HTMLElement>) places.current.set(b.dataset.doc!, { x: b.offsetLeft, w: b.offsetWidth });
+      for (const b of (shelf.current?.querySelectorAll<HTMLElement>("[data-doc]") ?? [])) places.current.set(b.dataset.doc!, { x: b.offsetLeft, w: b.offsetWidth });
     };
     addEventListener("resize", measure);
     return () => removeEventListener("resize", measure);
@@ -141,7 +147,10 @@ export function Shelf() {
 
   const show = (p: string) => {
     setLit(p);
-    if (matchMedia("(max-width: 1100px)").matches) document.getElementById(`${id}-${p}`)?.scrollIntoView({ block: "center", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+    setFront(docOf(p).id);
+    // Stacked, the page may be under the fold: just far enough to read it.
+    if (matchMedia("(max-width: 1100px)").matches)
+      requestAnimationFrame(() => document.getElementById(`${id}-${p}`)?.scrollIntoView({ block: "nearest", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }));
   };
   const none = a.said.length === 0;
 
@@ -158,6 +167,7 @@ export function Shelf() {
                 checked={who === p.id}
                 onChange={() => {
                   setWho(p.id);
+                  setFront(null);
                   setPeek(null);
                   setLit(null);
                 }}
@@ -222,17 +232,18 @@ export function Shelf() {
         </div>
       </div>
 
-      <ul ref={shelf} className={s.shelf} role="list" aria-label="The shelf" data-testid="shelf" data-any={DOCS.some((d) => state(d) === "open") ? "" : undefined}>
+      <ul ref={shelf} className={s.shelf} role="list" aria-label="The shelf" data-testid="shelf" data-any={opened.length ? "" : undefined} style={{ "--spines": Math.max(1, DOCS.length - opened.length) } as CSSProperties}>
         {DOCS.map((d, i) => {
           const st = state(d);
           const useful = a.closed.includes(d.id);
           return (
-            <li key={d.id} data-doc={d.id} data-state={st} data-kind={d.kind} data-useful={useful ? "" : undefined} data-lit={lit && docOf(lit).id === d.id ? "" : undefined} style={{ "--h": `${86 + ((i * 53) % 15)}%`, "--i": i } as CSSProperties}>
+            <li key={d.id} data-doc={d.id} data-state={st} data-fold={st === "open" && d.id !== read ? "" : undefined} data-kind={d.kind} data-useful={useful ? "" : undefined} data-lit={lit && docOf(lit).id === d.id ? "" : undefined} style={{ "--h": `${86 + ((i * 53) % 15)}%`, "--i": i } as CSSProperties}>
               {st === "open" ? (
                 <article className={s.page}>
                   <header>
-                    <h3>{d.title}</h3>
+                    <h3 data-n={d.passages.flatMap((p) => a.cited.get(p.id) ?? []).join(", ")}>{d.title}</h3>
                     <p>{d.note}</p>
+                    <button type="button" className={s.unfold} onClick={() => setFront(d.id)} aria-label={`Read ${d.title}`} />
                   </header>
                   <div className={s.body}>
                     {inView(d).map((p, k) =>
@@ -254,6 +265,7 @@ export function Shelf() {
                     className={s.take}
                     onClick={() => {
                       setOut((o) => [...o, d.id]);
+                      setFront(null);
                       setPeek(null);
                       setLit(null);
                     }}
@@ -278,7 +290,10 @@ export function Shelf() {
                   className={s.spine}
                   onClick={() => {
                     if (st === "out") setOut((o) => o.filter((x) => x !== d.id));
-                    else setPeek(d.id);
+                    else {
+                      setPeek(d.id);
+                      setFront(d.id);
+                    }
                   }}
                   aria-label={st === "out" ? `Put ${d.title} back` : `Open ${d.title}`}
                 >
@@ -291,6 +306,14 @@ export function Shelf() {
             </li>
           );
         })}
+        {/* On a phone, where a page would be: the closed one, as the assistant may not say it. */}
+        {opened.length === 0 && !wait && (
+          <li className={s.nothing}>
+            <h3>{a.closed.length ? DOCS.find((d) => d.id === a.closed[0])!.title : "No page opens"}</h3>
+            <p>{a.closed.length ? `Closed to ${person}` : "Nothing on the shelf answers this."}</p>
+            <span aria-hidden="true" />
+          </li>
+        )}
       </ul>
       <p className={s.foot}>
         {out.length > 0 ? (

@@ -196,3 +196,17 @@ test("one bill: a changed account stops the payment, and the auditor’s tablet 
   await expect(screen(page, "auditor").getByRole("button")).toHaveCount(0);
   await expect(screen(page, "contractor")).not.toContainText(/manager|signature/i);
 });
+
+test("on a phone the screen whose move it is stands in the middle, and stays there when the window changes", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await open(page);
+  const off = () => root(page).locator("[data-turn]").evaluate((e) => Math.abs(Math.round(e.getBoundingClientRect().left + e.getBoundingClientRect().width / 2 - innerWidth / 2)));
+  for (const b of ["Give it door 3", "Unloaded, I’m leaving", "Send the bill", "Question the wait"]) {
+    await root(page).getByRole("button", { name: b }).click();
+    await expect.poll(off, { message: b }).toBeLessThanOrEqual(2);
+  }
+  for (const height of [700, 1900, 844]) {
+    await page.setViewportSize({ width: 390, height });
+    await expect.poll(off, { message: `${height}` }).toBeLessThanOrEqual(2);
+  }
+});

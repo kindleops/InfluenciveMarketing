@@ -16,7 +16,7 @@ export const CLINIC: Exam = {
   name: "Larkmoor Pediatrics",
   color: "#2f6d6a",
   job: "Front desk agent",
-  title: ["Take one line out.", "See what gets missed."],
+  title: ["Take one line out.", "See what it misses."],
   lead: "This is a front desk agent’s brief. Strike a line, let it book longer visits or give somebody the line they are asking for, and it sits its exam again: fifty calls, five tries at each. Right answers stand on the line. Wrong ones hang below it.",
   version: 8,
   person: "the office",
