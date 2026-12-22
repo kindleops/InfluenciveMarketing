@@ -97,7 +97,12 @@ export function route(rows: readonly Lead[], desk: Desk, choice: readonly number
     if (r.dup) {
       const first = done[r.dup[0]];
       if (match >= r.dup[1] && first) {
-        log.push(`Matched to an earlier inquiry by ${desk.match[match]}. One record, one person: ${desk.name[first.to ?? desk.manager]}.`);
+        if (!first.to) {
+          // Joined to an inquiry nobody has: it is no better off than that one.
+          log.push(`Matched to an earlier inquiry by ${desk.match[match]}. Nobody has that one, so this one waits with it.`);
+          return end({ to: null, size: 2880, kind: "lost", wait: "still waiting" });
+        }
+        log.push(`Matched to an earlier inquiry by ${desk.match[match]}. One record, one person: ${desk.name[first.to]}.`);
         return end({ to: first.to, size: 3, kind: refused ? "refused" : "joined", wait: "joined" });
       }
       log.push(`Checked by ${desk.match[match]}. No match, so it became a second person.`);

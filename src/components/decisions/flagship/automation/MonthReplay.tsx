@@ -2,7 +2,6 @@
 
 import { memo, useCallback, useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import env from "../../material/environments.module.css";
-import { LiquidGlass } from "../../chapters/LiquidGlass";
 import { Note } from "./Note";
 import { draft, replay, today } from "./replay";
 import { clock, DAY, good, type Kind, type Month, type Outcome, type Person, type Row } from "./types";
@@ -25,6 +24,9 @@ export function Replay({ month, head }: { month: Month; head: ReactNode }) {
   const [mark, setMark] = useState<{ side: Side; kind: Kind } | null>(null);
   const list = useRef<HTMLOListElement>(null);
   const light = useRef<HTMLDivElement>(null);
+  // At first only the lines that end on the other side of the mark: what the draft is worth, in one screen.
+  const [all, setAll] = useState(false);
+  const [words, setWords] = useState(false);
   const raf = useRef(0);
   const touched = useRef(false);
 
@@ -44,13 +46,19 @@ export function Replay({ month, head }: { month: Month; head: ReactNode }) {
       setRun({ prev: next, next, n: next.length });
       return;
     }
-    const H = el.offsetHeight;
-    const mids = [...el.querySelectorAll<HTMLElement>("[data-row]")].map((r) => r.offsetTop + 14);
     setRun({ prev: from, next, n: 0 });
+    let H = 0;
+    let mids: number[] = [];
     let start = 0;
     let shown = 0;
     const step = (t: number) => {
-      start ||= t;
+      if (!start) {
+        start = t;
+        // Measured here, once the lines this month needs are on the page. A line put away goes with the one before it.
+        H = el.offsetHeight;
+        let y = 0;
+        mids = [...el.querySelectorAll<HTMLElement>("[data-row]")].map((r) => (y = Math.max(y, r.offsetHeight ? r.offsetTop + 20 : 0)));
+      }
       const p = Math.min(1, (t - start) / ms);
       const y = (p < 0.5 ? 2 * p * p : 1 - (2 - 2 * p) ** 2 / 2) * H;
       const n = p === 1 ? next.length : mids.filter((m) => m < y).length;
@@ -102,106 +110,124 @@ export function Replay({ month, head }: { month: Month; head: ReactNode }) {
   const people = useMemo(() => Object.fromEntries(month.people.map((p) => [p.key, p])), [month]);
   const settled = run.n === run.next.length;
   const changed = choice.some((c, i) => c !== month.rules[i]!.today);
+  const right = run.next.filter((o, i) => good(o) && !good(was[i]!)).length;
+  const wrong = run.next.filter((o, i) => !good(o) && good(was[i]!)).length;
+  const crossed = right + wrong;
+  const seen = month.rows.map((_, i) => all || good(run.next[i]!) !== good(was[i]!) || (!!mark && (mark.side === "today" ? was : run.next)[i]!.kind === mark.kind));
+  const says = !changed
+    ? "The draft is today’s rules. Change one."
+    : !crossed
+      ? "Nothing comes right, and nothing goes wrong."
+      : `${right || "None"} ${right === 1 ? "comes" : "come"} right, ${wrong || "none"} ${wrong === 1 ? "goes" : "go"} wrong.`;
 
   return (
     <>
-      <div className={`${env.nightfall} ${s.stage}`} data-wide={month.desk ? undefined : ""}>
+      <div className={`${env.nightfall} ${s.stage}`}>
         <div className={s.wrap}>
           {head}
           <div className={s.field}>
-            <div className={s.titles}>
-              <h3 id="t-today">Today’s rules</h3>
-              <p>
-                {month.business}
-                <span>{month.line}</span>
-              </p>
-              <h3 id="t-draft">The draft</h3>
-            </div>
-
-            <div className={s.rules}>
-              {month.rules.map((r, i) => (
-                <div key={r.key} className={s.rule} data-changed={choice[i] !== r.today || undefined}>
-                  <p id={`q-${r.key}`}>{r.name}</p>
-                  <p className={s.was}>
-                    <span className={s.hush}>Today: </span>
-                    {r.options[r.today]}
-                  </p>
-                  <div className={s.opts} role="radiogroup" aria-labelledby={`t-draft q-${r.key}`}>
-                    {r.options.map((o, j) => (
-                      <label key={o} data-today={j === r.today || undefined}>
-                        <input type="radio" name={`${month.id}-${r.key}`} value={`${r.key}-${j}`} checked={choice[i] === j} onChange={() => set(choice.map((c, k) => (k === i ? j : c)))} />
-                        <span>{o}</span>
-                      </label>
-                    ))}
-                  </div>
-                </div>
-              ))}
-            </div>
-            <p className={s.acts} data-js="">
-              <button type="button" onClick={() => { touched.current = true; play(run.next, was, 2200); }}>
-                Play the month again
-              </button>
-              <button type="button" disabled={!changed} onClick={() => set(today(month))}>
-                Start from today’s rules
-              </button>
-            </p>
-
-            <Axis month={month} />
-            <div className={s.month}>
-              <div className={s.lines} aria-hidden="true">
-                {(["l", "r"] as const).map((side) => (
-                  <div key={side} className={s.half} data-side={side}>
-                    <i className={s.track}>
-                      {month.ticks.map((t) => (
-                        <b key={t.label} style={{ "--at": t.at } as CSSProperties} />
+            {/* The rules and the count stay in view: a column beside the month, or a panel under it on a narrow screen. */}
+            <div className={s.panel} data-panel="">
+              <h3 id="t-rules">The rules</h3>
+              <div className={s.rules}>
+                {month.rules.map((r, i) => (
+                  <div key={r.key} className={s.rule} data-changed={choice[i] !== r.today || undefined}>
+                    <p id={`q-${r.key}`}>{r.name}</p>
+                    <p className={s.was}>Today: {r.options[r.today]}</p>
+                    <div className={s.opts} role="radiogroup" aria-labelledby={`t-draft q-${r.key}`}>
+                      {r.options.map((o, j) => (
+                        <label key={o} data-today={j === r.today || undefined}>
+                          <input type="radio" name={`${month.id}-${r.key}`} value={`${r.key}-${j}`} checked={choice[i] === j} onChange={() => set(choice.map((c, k) => (k === i ? j : c)))} />
+                          <span>{o}</span>
+                        </label>
                       ))}
-                    </i>
+                    </div>
                   </div>
                 ))}
               </div>
-              <div className={s.light} ref={light} aria-hidden="true" />
-              <ol className={s.rows} ref={list} role="list" aria-label={`${month.rows.length} ${month.noun[1]}, in the order they came`}>
-                {month.rows.map((r, i) => {
-                  const before = month.rows[i - 1];
-                  const day = Math.floor(r.t / DAY);
-                  const event = before && before.t < month.event.t && r.t >= month.event.t;
-                  return (
-                    <RowLine
-                      key={r.id}
-                      row={r}
-                      day={before && Math.floor(before.t / DAY) === day ? null : day + 1}
-                      week={!!before && Math.floor(before.t / DAY / 7) !== Math.floor(day / 7)}
-                      event={event ? month.event.text : undefined}
-                      left={was[i]!}
-                      right={now[i]!}
-                      dimL={!!mark && (mark.side !== "today" || was[i]!.kind !== mark.kind)}
-                      dimR={!!mark && (mark.side !== "draft" || now[i]!.kind !== mark.kind)}
-                      tags={month.tags}
-                      people={people}
-                    />
-                  );
-                })}
-              </ol>
+              <div className={s.count} data-held={run.held || undefined}>
+                <p>
+                  <b>{tally(was)}</b>
+                  <span>today</span>
+                </p>
+                <p aria-live="polite" aria-atomic="true" aria-busy={!settled}>
+                  <b data-tally="">{tally(now)}</b>
+                  <span>in the draft</span>
+                </p>
+                <p>
+                  of {month.rows.length} {month.noun[1]} {month.goodWords}
+                </p>
+              </div>
             </div>
 
-            <LiquidGlass className={run.held ? `${s.bar} ${s.held}` : s.bar} contentClassName={s.barIn} bevel={16} scale={40}>
-              <p>
-                <b>{tally(was)}</b>
-                <span>today</span>
+            <div className={s.body}>
+              <div className={s.titles}>
+                <h3 id="t-today">Today</h3>
+                <p>
+                  {month.business}
+                  <span>{month.line}</span>
+                </p>
+                <h3 id="t-draft">The draft</h3>
+              </div>
+              <p className={s.says}>
+                <span data-says="">{says}</span>{" "}
+                <button type="button" data-js="" aria-pressed={all} onClick={() => setAll(!all)}>
+                  {all && crossed ? `Show only ${crossed}` : `Show all ${month.rows.length}`}
+                </button>
               </p>
-              <p>
-                of {month.rows.length} {month.noun[1]} {month.goodWords}
+              <Axis month={month} />
+              <div className={s.month}>
+                <div className={s.lines} aria-hidden="true">
+                  {(["l", "r"] as const).map((side) => (
+                    <div key={side} className={s.half} data-side={side}>
+                      <i className={s.track}>
+                        {month.ticks.map((t) => (
+                          <b key={t.label} style={{ "--at": t.at } as CSSProperties} />
+                        ))}
+                      </i>
+                    </div>
+                  ))}
+                </div>
+                <div className={s.light} ref={light} aria-hidden="true" />
+                <ol className={s.rows} ref={list} role="list" aria-label={`Last month’s ${month.noun[1]}, in the order they came`}>
+                  {month.rows.map((r, i) => {
+                    const last = i ? month.rows[seen.lastIndexOf(true, i - 1)] : undefined;
+                    const day = Math.floor(r.t / DAY);
+                    return (
+                      <RowLine
+                        key={r.id}
+                        row={r}
+                        day={day + 1}
+                        put={!seen[i]}
+                        week={all && !!last && Math.floor(last.t / DAY / 7) !== Math.floor(day / 7)}
+                        event={seen[i] && last && last.t < month.event.t && r.t >= month.event.t ? month.event.text : undefined}
+                        left={was[i]!}
+                        right={now[i]!}
+                        dimL={!!mark && (mark.side !== "today" || was[i]!.kind !== mark.kind)}
+                        dimR={!!mark && (mark.side !== "draft" || now[i]!.kind !== mark.kind)}
+                        tags={month.tags}
+                        people={people}
+                      />
+                    );
+                  })}
+                </ol>
+              </div>
+              <p className={s.acts} data-js="">
+                <button type="button" onClick={() => { touched.current = true; play(run.next, was, 2200); }}>
+                  Play the month again
+                </button>
+                <button type="button" disabled={!changed} onClick={() => set(today(month))}>
+                  Start from today’s rules
+                </button>
+                <button type="button" className={s.more} aria-expanded={words} onClick={() => setWords(!words)}>
+                  What went wrong, in words
+                </button>
               </p>
-              <p aria-live="polite" aria-atomic="true" aria-busy={!settled}>
-                <b data-tally="">{tally(now)}</b>
-                <span>in the draft</span>
-              </p>
-            </LiquidGlass>
-          </div>
-
-          <div className={s.what}>
-            <Trouble month={month} side="today" out={was} mark={mark} onMark={setMark} />
-            <Trouble month={month} side="draft" out={run.next} mark={mark} onMark={setMark} />
+              <div className={s.what} data-shut={words ? undefined : ""}>
+                <Trouble month={month} side="today" out={was} mark={mark} onMark={setMark} />
+                <Trouble month={month} side="draft" out={run.next} mark={mark} onMark={setMark} />
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -240,7 +266,9 @@ function Axis({ month }: { month: Month }) {
 
 type LineProps = {
   row: Row;
-  day: number | null;
+  day: number;
+  /** Put away: it ends the same way on both sides, and only what changed is shown. */
+  put: boolean;
   week: boolean;
   event?: string;
   left: Outcome;
@@ -251,15 +279,14 @@ type LineProps = {
   people: Record<string, Person>;
 };
 
-const RowLine = memo(function RowLine({ row, day, week, event, left, right, dimL, dimR, tags, people }: LineProps) {
+const RowLine = memo(function RowLine({ row, day, put, week, event, left, right, dimL, dimR, tags, people }: LineProps) {
   return (
-    <li data-row={row.id} data-week={week || undefined} data-event={event ? "" : undefined}>
+    <li data-row={row.id} data-put={put || undefined} data-week={week || undefined} data-event={event ? "" : undefined}>
       {event && <p className={s.event}>{event}</p>}
       <details name="month-row" onToggle={(e) => e.currentTarget.open && e.currentTarget.scrollIntoView({ block: "nearest", behavior: "instant" })}>
         <summary>
           <span className={s.mid}>
-            <span className={s.day}>{day ? nth(day) : ""}</span>
-            <span className={s.who}>{row.who}</span> <span className={s.ask}>{row.ask}</span>
+            <span className={s.who}>{row.who}</span> <span className={s.day}>{nth(day)}</span> <span className={s.ask}>{row.ask}</span>
           </span>
           <Rib side="l" o={left} tag={tags[left.kind]} who={left.to ? people[left.to] : undefined} dim={dimL} />
           <Rib side="r" o={right} tag={tags[right.kind]} who={right.to ? people[right.to] : undefined} dim={dimR} />

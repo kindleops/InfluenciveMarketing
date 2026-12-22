@@ -35,7 +35,7 @@ export const filters: Month = {
   noun: ["refill", "refills"],
   lead: "A store that reminds everyone after thirty days, whoever they are. Before a rule changes, we run last month through it.",
   rules: [
-    { key: "timing", name: "Remind them", options: ["After 30 days", "After 60 days", "When theirs runs out"], today: 0, draft: 2 },
+    { key: "timing", name: "Remind them", options: ["After 30 days", "After 60 days", "When it runs out"], today: 0, draft: 2 },
     { key: "again", name: "Bought since?", options: ["Send anyway", "Stop if a filter", "Stop for any order"], today: 0, draft: 1 },
     { key: "hold", name: "A complaint is open", options: ["Send anyway", "Hold it"], today: 0, draft: 1 },
     { key: "trade", name: "Buying for a business", options: ["Same as everyone", "A person calls"], today: 0, draft: 0 },

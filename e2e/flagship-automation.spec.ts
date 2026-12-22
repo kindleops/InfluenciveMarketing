@@ -61,6 +61,11 @@ test.describe("the replay", () => {
           if (o.to) expect(people).toContain(o.to);
         }
     });
+    test(`${m.id}: a second message is never better off than the first one it was matched to`, () => {
+      const every = m.rules.reduce<number[][]>((all, r) => all.flatMap((c) => r.options.map((_, j) => [...c, j])), [[]]);
+      for (const choice of every)
+        for (const [i, o] of replay(m, choice).entries()) if (o.kind === "joined") expect(o.to, `${m.rows[i]!.id} under ${choice}`).toBeTruthy();
+    });
     test(`${m.id}: every rule changes the month, and the draft leaves work to do`, () => {
       for (const [i, r] of m.rules.entries()) {
         const seen = new Set(r.options.map((_, j) => JSON.stringify(replay(m, draft(m).map((c, k) => (k === i ? j : c))).map((o) => [o.kind, o.to, o.wait]))));
@@ -107,6 +112,60 @@ test.describe("the month", () => {
     await expect(page.getByText("No change yet.")).toBeVisible();
   });
 
+  test("at first only the lines that crossed are shown, and all of them on request", async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await open(page);
+    const crossed = (choice: readonly number[]) => {
+      const a = replay(m, today(m));
+      return replay(m, choice).filter((o, i) => good(o) !== good(a[i]!)).length;
+    };
+    const lines = page.locator("[data-row]").filter({ visible: true });
+    await expect(lines).toHaveCount(crossed(draft(m)));
+    await page.getByRole("button", { name: `Show all ${m.rows.length}` }).click();
+    await expect(lines).toHaveCount(m.rows.length);
+    await page.getByRole("button", { name: `Show only ${crossed(draft(m))}` }).click();
+    await choose(page, "claim-3");
+    await expect(lines).toHaveCount(crossed(change(m, "claim", 3)));
+    await expect(page.locator("[data-says]")).toHaveText("6 come right, 5 go wrong.");
+    await page.getByRole("button", { name: "Start from today’s rules" }).click();
+    await expect(lines).toHaveCount(0);
+    await expect(page.locator("[data-says]")).toHaveText("The draft is today’s rules. Change one.");
+  });
+
+  test("the rules and the count stay in view with the lines, and nothing covers a line", async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    for (const [w, h] of [[1440, 900], [1280, 720], [834, 1112], [390, 844]] as const) {
+      await open(page, w, h);
+      await page.getByRole("button", { name: `Show all ${m.rows.length}` }).click();
+      const rows = page.locator("[data-row]");
+      for (const i of [2, 9, 15, 21]) {
+        await rows.nth(i).evaluate((e) => window.scrollTo({ top: e.getBoundingClientRect().top + scrollY - 200, behavior: "instant" }));
+        const at = await page.evaluate(() => {
+          const box = (q: string) => document.querySelector(q)!.getBoundingClientRect();
+          const count = box("[data-tally]");
+          const panel = document.querySelector("[data-tally]")!.closest<HTMLElement>("[data-panel]")!;
+          const p = panel.getBoundingClientRect();
+          const rule = [...panel.querySelectorAll("[role=radiogroup]")].filter((e) => e.getBoundingClientRect().bottom <= innerHeight && e.getBoundingClientRect().top >= 0 && e.getBoundingClientRect().left < innerWidth).length;
+          const month = box("[data-live]");
+          return { count: count.top >= 0 && count.bottom <= innerHeight, rule, side: p.right <= month.left || p.top >= month.bottom, flush: Math.abs(p.bottom - innerHeight) < 1.5 && p.left <= 1 && p.right >= innerWidth - 1, ground: getComputedStyle(panel).backgroundColor };
+        });
+        expect(at.count, `count in view at ${w}, line ${i}`).toBe(true);
+        expect(at.rule, `rules in view at ${w}, line ${i}`).toBeGreaterThan(0);
+        // Beside the lines, below the last of them, or the solid lower edge of the screen: never floating over one.
+        expect(at.side || (at.flush && /^rgb\(/.test(at.ground)), `panel at ${w}, line ${i}`).toBe(true);
+      }
+    }
+  });
+
+  test("the lines are set to be read, and a phone gets the short version", async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await open(page, 1440, 900);
+    const small = await page.locator("[data-row] summary :is(span, em)").evaluateAll((els) => els.filter((e) => !e.children.length && e.textContent && e.getClientRects().length && getComputedStyle(e).clipPath === "none").map((e) => parseFloat(getComputedStyle(e).fontSize)).filter((x) => x < 14).length);
+    expect(small).toBe(0);
+    await open(page, 390, 844);
+    expect(await page.locator(ID).evaluate((e) => (e as HTMLElement).offsetHeight)).toBeLessThanOrEqual(2000);
+  });
+
   test("a rule answers to the keyboard", async ({ page }) => {
     await open(page);
     const on = page.locator('input[value="after-0"]');
@@ -118,6 +177,7 @@ test.describe("the month", () => {
 
   test("a line opens on the record and both sets of reasons, one at a time", async ({ page }) => {
     await open(page);
+    await page.getByRole("button", { name: `Show all ${m.rows.length}` }).click();
     const line = page.locator('[data-row="l12"]');
     await line.locator("summary").focus();
     await page.keyboard.press("Enter");
@@ -161,7 +221,7 @@ test.describe("the page", () => {
     test.slow();
     await page.emulateMedia({ reducedMotion: "reduce" });
     for (const w of [320, 390, 768, 1024, 1440])
-      for (const url of w === 320 || w === 1440 ? [PAGE, `${PAGE}/ecommerce`] : [PAGE]) {
+      for (const url of w === 320 || w === 390 || w === 1440 ? [PAGE, `${PAGE}/ecommerce`] : [PAGE]) {
         const id = url === PAGE ? ID : "#flagship";
         await open(page, w, 1000, url);
         await page.locator("[data-row] summary").nth(3).click();
@@ -205,7 +265,7 @@ test.describe("the page", () => {
     const page = await ctx.newPage();
     await page.goto(PAGE);
     const m = MONTHS[0]!;
-    await expect(page.locator("[data-row]")).toHaveCount(m.rows.length);
+    await expect(page.locator("[data-row]").filter({ visible: true })).toHaveCount(m.rows.length);
     await expect(score(page)).toHaveText(String(count(m, draft(m))));
     await page.locator('[data-row="l12"] summary').click();
     await expect(page.locator('[data-row="l12"]').getByText("410 Tanner Rd")).toBeVisible();
