@@ -333,9 +333,16 @@ export function Stage({ test, titleId, still }: { test: Test; titleId: string; s
               <Slide label="Visitors a day" value={plan.daily} min={100} max={20000} step={100} show={n0(plan.daily)} on={setP("daily")} />
               <Slide label="Versions, with the original" value={plan.versions} min={2} max={4} step={1} show={String(plan.versions)} on={setP("versions")} />
             </div>
-            <p className={s.need} aria-live="polite">
-              <b>{n0(z.long ? z.per * plan.versions : z.total)} visitors.</b> <span>{z.long ? `${z.weeks > 104 ? `${Math.round(z.weeks / 52)} years` : `${z.weeks} weeks`}.` : `${z.weeks} full ${z.weeks === 1 ? "week" : "weeks"}.`}</span>
-            </p>
+            {/* On a phone this answer stays at the foot of the screen while the sliders above it are used. */}
+            <div className={s.dock}>
+              <Rings weeks={z.weeks} part={z.long ? 0 : day / z.runDays} />
+              <p className={s.need} aria-live="polite">
+                <b>{n0(z.long ? z.per * plan.versions : z.total)} visitors.</b> <span>{z.long ? `${z.weeks > 104 ? `${Math.round(z.weeks / 52)} years` : `${z.weeks} weeks`}.` : `${z.weeks} full ${z.weeks === 1 ? "week" : "weeks"}.`}</span>
+              </p>
+              <p className={s.reads} aria-hidden="true">
+                {z.long ? "Don’t test it" : top ? signed(top.gap) : "0"} <span>{z.long ? "" : `day ${day}`}</span>
+              </p>
+            </div>
             <p className={s.small}>
               Enough to catch a change of {plan.lift} in 1,000 eight times in ten, and be fooled by nothing one time in twenty.{unit > 1 && !z.long ? ` One light is ${unit} visitors.` : ""}
             </p>
@@ -362,6 +369,13 @@ export function Stage({ test, titleId, still }: { test: Test; titleId: string; s
                 </label>
               ))}
             </fieldset>
+            {t && (
+              <div className={`${s.dock} ${s.tells}`} aria-hidden="true">
+                <p>
+                  <b>{t.wins}</b> of 1,000 {truth === "nothing" ? "found a winner that isn’t there" : "found the change"}
+                </p>
+              </div>
+            )}
           </>
         )}
       </div>
@@ -536,6 +550,19 @@ export function Stage({ test, titleId, still }: { test: Test; titleId: string; s
         {test.note ? ` ${test.note}` : ""}
       </p>
     </div>
+  );
+}
+
+/** The disc in small: a ring for each week, filled as far as the test has run. */
+function Rings({ weeks, part }: { weeks: number; part: number }) {
+  const n = Math.min(weeks, 8);
+  return (
+    <svg className={s.rings} viewBox="0 0 48 48" aria-hidden="true">
+      <circle cx="24" cy="24" r={(22 * Math.sqrt(part)).toFixed(2)} />
+      {Array.from({ length: n }, (_, i) => (
+        <circle key={i} cx="24" cy="24" r={(22 * Math.sqrt((i + 1) / n)).toFixed(2)} data-ring="" />
+      ))}
+    </svg>
   );
 }
 

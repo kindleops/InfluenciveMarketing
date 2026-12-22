@@ -9,7 +9,7 @@ export const TEA: Year = {
   she: "She",
   her: "her",
   did: "ordered",
-  lead: "A tea company’s mail, as one customer gets it, with January on the horizon. Change what is sent, then walk back through her year and read it.",
+  lead: "A tea company’s mail, as one customer gets it, January furthest off. Change what is sent, then walk back through her year.",
   act: { one: "order", many: "orders", anyway: "she would have placed without you" },
   say: { aimed: "Only when it is about tea she drinks", need: "A note when her tin runs low" },
   welcome: { subject: "Your first tin is on its way", body: "Earl Grey, 3.5 oz. Water just off the boil, four minutes, lid on. That is the whole trick.", act: "How we blend it", worth: 0.7 },

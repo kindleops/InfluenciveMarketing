@@ -17,7 +17,7 @@ export const LEDGERS: Record<string, Ledger> = {
     mark: "A",
     name: "Arvenna Cycles",
     color: "#2f5b7a",
-    lead: "A bicycle maker asks how many November orders came from its ads. Each pane of glass settles one reason the answers differ. Take one out and the light parts again.",
+    lead: "A bicycle maker asks how many November orders came from its ads. Each pane of glass settles one reason they differ. Take one out and the light parts again.",
     shop: { seed: 41, daily: 44, first: 39408, refunds: 0.07, yes: 0.88, prices: [48, 89.5, 162, 214, 640, 1240], zone: 3, mix: [22, 20, 16, 14, 28] },
     say: {
       month: "The platforms date an order by the click. Analytics was left on Pacific time and the shop runs on Eastern. We date every order by its sale, on the shop’s clock.",
@@ -29,7 +29,7 @@ export const LEDGERS: Record<string, Ledger> = {
     mark: "K",
     name: "Kelpmoor Swim",
     color: "#3b6b4f",
-    lead: "A swimwear shop asks how many November orders came from its ads, when so many are sent back. Each pane of glass settles one reason the answers differ. Take one out and the light parts again.",
+    lead: "A swimwear shop asks how many November orders came from its ads, when so many are sent back. Each pane of glass settles one reason they differ. Take one out and the light parts again.",
     shop: { seed: 7, daily: 38, first: 30108, refunds: 0.27, yes: 0.84, prices: [74, 88, 96, 148, 212], zone: -3, mix: [26, 16, 18, 16, 24] },
     say: {
       month: "The platforms date an order by the click. Analytics was left on Eastern time and the shop is in San Diego. We date every order by its sale, on the shop’s clock.",

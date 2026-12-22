@@ -335,6 +335,12 @@
   color: var(--i-ink);
 }
 
+/* For phones only: the letter's words, and the docked year (Drawer.tsx). */
+.reading,
+.dock {
+  display: none;
+}
+
 /* ---- The year ---------------------------------------------------------------- */
 
 .time {
@@ -678,35 +684,73 @@
     border: 0;
   }
   .sum {
-    min-height: 116px;
+    min-height: 88px;
   }
   .fate {
     font-size: 1rem;
   }
+  /* Two places side by side, small, with the letter's words under them. */
   .scene {
-    --in: 43;
-    --out: 57;
-    --card: 82cqw;
-    --tall: 202px;
-    height: 350px;
+    --card: 48cqw;
+    --tall: 124px;
+    height: 238px;
     min-height: 0;
+    margin-top: 0;
+  }
+  .scene::before {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 34%;
+    bottom: -30px;
+    width: 1px;
+    background: linear-gradient(180deg, rgb(52 46 104 / 0), rgb(52 46 104 / 0.26) 40%);
   }
   .month,
-  .beside,
-  .line[data-room="1"],
-  .scene[data-front="spam"] [data-lane="inbox"] .line,
-  .scene[data-front="inbox"] [data-lane="spam"] .line {
+  .line,
+  .tag,
+  .front .body {
     display: none;
   }
   .front {
-    padding: 11px 16px 12px;
+    padding: 10px 12px;
+  }
+  .meta {
+    font-size: 0.8125rem;
   }
   .subject {
-    margin-top: 6px;
-    font-size: 1.0625rem;
+    margin-top: 4px;
+    font-size: 0.9375rem;
+    line-height: 1.22;
   }
-  .body {
-    line-height: 1.4;
+  .act {
+    font-size: 0.8125rem;
+    white-space: nowrap;
+  }
+  .quiet {
+    padding: 8px 10px;
+    font-size: 0.875rem;
+    line-height: 1.35;
+    text-align: center;
+  }
+  .lanes {
+    margin-top: 8px;
+  }
+  .lanes span:first-child b {
+    color: #a34a14;
+  }
+  .reading {
+    display: block;
+    margin: 12px 0 0;
+    min-height: 4.35em;
+    font-size: 0.9375rem;
+    line-height: 1.45;
+    color: var(--i-ink-2);
+    text-wrap: pretty;
+  }
+  .reading b {
+    font-weight: 560;
+    color: var(--i-ink);
   }
   .time {
     grid-template-columns: auto minmax(0, 1fr);
@@ -738,6 +782,89 @@
     margin-top: 14px;
     padding-top: 18px;
   }
+  .big {
+    font-size: 1.5rem;
+  }
+  .panel {
+    --dock: 92px;
+    grid-template-rows: auto auto var(--dock);
+  }
+  .group {
+    grid-area: 1 / 1;
+  }
+  .group + .group {
+    grid-area: 2 / 1;
+  }
+  .panel input {
+    scroll-margin: 84px 0 calc(var(--dock) + 16px);
+  }
+  .dock {
+    grid-area: 1 / 1 / 4 / 2;
+    align-self: end;
+    position: sticky;
+    bottom: 0;
+    z-index: 1200;
+    display: grid;
+    gap: 5px;
+    align-content: start;
+    height: var(--dock);
+    margin: 0 calc(var(--side) * -1);
+    padding: 11px var(--side) 0;
+    background: #e9e8f4;
+    box-shadow: inset 0 1px 0 rgb(52 46 104 / 0.2), 0 -14px 28px -20px rgb(40 34 96 / 0.5);
+    font-size: 0.8125rem;
+    line-height: 1.3;
+    color: var(--i-ink-2);
+  }
+  .dock p {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin: 0 0 1px;
+  }
+  .dock p b {
+    font-size: 1.0625rem;
+    font-weight: 560;
+    letter-spacing: -0.02em;
+    color: var(--i-ink);
+  }
+  .lane {
+    display: grid;
+    grid-template-columns: 74px minmax(0, 1fr);
+    align-items: center;
+  }
+  .lane b {
+    font-weight: 600;
+    color: var(--i-ink);
+  }
+  .lane svg {
+    width: 100%;
+    height: 15px;
+    border-radius: 3px;
+    background: rgb(74 68 140 / 0.09);
+  }
+  .lane path {
+    fill: none;
+    stroke: #6a68a6;
+    stroke-width: 1.5;
+    vector-effect: non-scaling-stroke;
+  }
+  .lane [data-fate="opened"] path {
+    stroke: #d9692a;
+    stroke-width: 2.5;
+  }
+  .lane [data-fate="spam"] path {
+    stroke: #3f3d58;
+  }
+  /* Where in the year she stands. */
+  .dock > i {
+    position: absolute;
+    left: calc(var(--side) + 74px + (100% - 2 * var(--side) - 74px) * var(--at));
+    top: 37px;
+    width: 1.5px;
+    height: 41px;
+    background: var(--i-ink);
+  }
   .slide input {
     height: 44px;
     margin: -6px 0;
@@ -761,16 +888,10 @@
     margin-top: 20px;
   }
 }
+/* Half of a small screen holds a letter's date and subject; its link is left off. */
 @media (max-width: 360px) {
-  .scene {
-    --in: 47;
-    --out: 53;
-    --card: 93cqw;
-    --tall: 226px;
-    height: 372px;
-  }
-  .body {
-    font-size: 0.875rem;
+  .act {
+    display: none;
   }
 }
 @media (prefers-reduced-motion: reduce) {

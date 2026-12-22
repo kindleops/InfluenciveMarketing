@@ -2,7 +2,7 @@
 
 import { memo, useEffect, useMemo, useRef, useState, type CSSProperties, type MouseEvent } from "react";
 import Link from "next/link";
-import { BULK, DAYS, FIRSTS, FOUND, LIMIT, OURS, PACES, READERS, date, done, fixes, month, year, type Choices, type Mail, type Setup } from "./model";
+import { BULK, DAYS, FIRSTS, FOUND, LIMIT, OURS, PACES, READERS, date, done, fixes, month, year, type Choices, type Mail, type Outcome, type Setup } from "./model";
 import type { Letter, Year } from "./types";
 import s from "./inbox.module.css";
 
@@ -146,6 +146,7 @@ export function Drawer({ y, guide }: { y: Year; guide?: { href: string; label: s
   const list = fixes(c, o.worst);
   const [verdict, why] = says(c, o, list);
   const now = date(day);
+  const tag = front && (front.fate === "spam" ? "In spam" : front.fate === "opened" ? (front.kind === "need" ? `Opened. ${y.she} ${y.did}.` : "Opened") : "Not opened");
 
   return (
     <div className={s.stage} style={{ "--brand": y.color } as CSSProperties} data-live="">
@@ -197,7 +198,7 @@ export function Drawer({ y, guide }: { y: Year; guide?: { href: string; label: s
             <article className={`${s.front} ${s.slip}`} data-lane={front.fate === "spam" ? "spam" : "inbox"} data-fate={front.fate} key={front.id}>
               <p className={s.meta}>
                 <span>{date(front.day)}</span>
-                <span className={s.tag}>{front.fate === "spam" ? "In spam" : front.fate === "opened" ? (front.kind === "need" ? `Opened. ${y.she} ${y.did}.` : "Opened") : "Not opened"}</span>
+                <span className={s.tag}>{tag}</span>
               </p>
               <h3 className={s.subject}>{front.letter.subject}</h3>
               <p className={s.body}>{front.letter.body}</p>
@@ -221,6 +222,14 @@ export function Drawer({ y, guide }: { y: Year; guide?: { href: string; label: s
           <span>
             Spam <b>{n0(spam)}</b>
           </span>
+        </p>
+        {/* On a phone a letter is half the screen wide: its place is seen above, its words are read here. */}
+        <p className={s.reading}>
+          {front && (
+            <>
+              <b>{tag!.replace(/\.$/, "")}.</b> {front.letter.body}
+            </>
+          )}
         </p>
       </div>
 
@@ -325,11 +334,53 @@ export function Drawer({ y, guide }: { y: Year; guide?: { href: string; label: s
             )}
           </div>
         </fieldset>
+        <YearStrip o={o} day={day} line={o.door === "refused" ? "Nothing arrives." : `${n0(come.length)} ${come.length === 1 ? "letter" : "letters"}, ${n0(opened)} opened`} now={now} inbox={inbox.length} spam={spam} />
       </div>
       <p className={s.foot}>
         An invented business and simulated readers. The sender rules are Gmail’s and Yahoo’s published ones; how readers tire is a simple model. In life a provider turns against a sender by degrees, not on one day.{" "}
         {guide && <Link href={guide.href}>{guide.label}</Link>}
       </p>
+    </div>
+  );
+}
+
+/**
+ * The hall in two lines, docked at the foot of a phone's screen while the
+ * controls below it are used: every letter of the year in its place, the ones
+ * still to come paler. What it says is said above, so it is hidden from
+ * assistive technology.
+ */
+function YearStrip({ o, day, line, now, inbox, spam }: { o: Outcome; day: number; line: string; now: string; inbox: number; spam: number }) {
+  const ticks = (fates: Mail["fate"][], come: boolean) =>
+    o.mails
+      .filter((m) => fates.includes(m.fate) && m.day <= day === come)
+      .map((m) => `M${m.day} 0V10`)
+      .join("");
+  const rows: [string, number, Mail["fate"][]][] = [
+    ["Inbox", inbox, ["ignored", "opened"]],
+    ["Spam", spam, ["spam"]],
+  ];
+  return (
+    <div className={s.dock} aria-hidden="true">
+      <p>
+        <b>{line}</b> <span>by {now}</span>
+      </p>
+      {rows.map(([name, n, fates]) => (
+        <div key={name} className={s.lane}>
+          <span>
+            {name} <b>{n0(n)}</b>
+          </span>
+          <svg viewBox={`0 0 ${END} 10`} preserveAspectRatio="none">
+            {fates.map((f) => (
+              <g key={f} data-fate={f}>
+                <path d={ticks([f], false)} opacity="0.3" />
+                <path d={ticks([f], true)} />
+              </g>
+            ))}
+          </svg>
+        </div>
+      ))}
+      <i style={{ "--at": day / END } as CSSProperties} />
     </div>
   );
 }

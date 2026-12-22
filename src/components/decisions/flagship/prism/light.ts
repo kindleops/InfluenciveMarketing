@@ -10,6 +10,8 @@ import { CHANNELS, type Channel } from "./model";
 export const PANES = [196, 292, 388, 484, 580];
 export const THICK = 58;
 export const START = 128;
+/** Stood up, the drawing starts here: nothing happens before it. */
+export const TOP = 80;
 /** The prism's face, its far corner, and where the colours land. */
 export const FACE = 744;
 export const OUT = 800;
@@ -22,7 +24,7 @@ const at = (along: number, over: number, wide: boolean) => (wide ? `${along.toFi
 
 /** One system's light: level between the panes, bent inside each by the orders it settles. */
 export function beam(steps: number[], max: number, wide: boolean) {
-  const from = wide ? START : 0;
+  const from = wide ? START : TOP;
   let d = `M${at(from, across(steps[0], max, wide), wide)}`;
   PANES.forEach((p, i) => {
     d += `L${at(p, across(steps[i], max, wide), wide)}L${at(p + THICK, across(steps[i + 1], max, wide), wide)}`;
@@ -57,7 +59,10 @@ export function colours(by: Record<Channel, number>, wide: boolean) {
     const mid = (OUT + LAND) / 2;
     const curve = (y0: number, y1: number) => `C${at(mid, y0, wide)} ${at(mid - 20, y1, wide)} ${at(LAND, y1, wide)}`;
     const back = (y0: number, y1: number) => `C${at(mid - 20, y1, wide)} ${at(mid, y0, wide)} ${at(OUT, y0, wide)}`;
-    return { key: c.key, mid: (a + b) / 2, d: `M${at(OUT, s, wide)}${curve(s, a)}L${at(1000, a, wide)}L${at(1000, b, wide)}L${at(LAND, b, wide)}${back(s + 9, b)}Z` };
+    const m = (a + b) / 2;
+    // A channel with nothing still has its place: the line its colour would have taken.
+    const line = `M${at(OUT, s + 4, wide)}${curve(s + 4, m)}L${at(1000, m, wide)}`;
+    return { key: c.key, mid: m, line, d: `M${at(OUT, s, wide)}${curve(s, a)}L${at(1000, a, wide)}L${at(1000, b, wide)}L${at(LAND, b, wide)}${back(s + 9, b)}Z` };
   });
 }
 
@@ -76,5 +81,16 @@ export function spread(xs: number[], min: number, lo: number, hi: number) {
   const over = Math.max(0, order.at(-1)!.x - hi);
   const out: number[] = [];
   for (const o of order) out[o.i] = Math.min(hi, o.x + under - over);
+  return out;
+}
+
+/**
+ * Names under bands, in order, each as near its own band as the ones after it
+ * allow. `half` is half of each name's breadth and `gap` the air between two.
+ */
+export function settle(xs: number[], half: number[], gap: number) {
+  const out = [...xs];
+  for (let i = xs.length - 1; i >= 0; i--) out[i] = Math.min(out[i], i === xs.length - 1 ? 1000 - half[i] : out[i + 1] - half[i + 1] - half[i] - gap);
+  for (let i = 0; i < xs.length; i++) out[i] = Math.max(out[i], i === 0 ? half[i] : out[i - 1] + half[i - 1] + half[i] + gap);
   return out;
 }

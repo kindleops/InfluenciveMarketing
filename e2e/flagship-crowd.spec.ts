@@ -1,5 +1,5 @@
 import path from "node:path";
-import { test, expect, type Page } from "@playwright/test";
+import { test, expect, type Locator, type Page } from "@playwright/test";
 import { TESTS_BY_PAGE } from "@/components/decisions/flagship/crowd/data";
 import { MAX_WEEKS, TESTS, binomial, buyers, end, mulberry, read, run, size, tally, thousand, type Plan } from "@/components/decisions/flagship/crowd/model";
 
@@ -38,6 +38,22 @@ async function axe(page: Page) {
     const r = await run({ include: [["#tool"]] }, { resultTypes: ["violations"] });
     return r.violations.map((v) => `${v.impact} ${v.id} ${v.nodes[0]?.target}`);
   });
+}
+
+/** A phone's screen, the control in it, and what it changes: on screen together, and neither over the other. */
+async function together(page: Page, control: Locator, result: Locator, turn: () => Promise<unknown>) {
+  for (const block of ["start", "center", "end"] as const) {
+    await control.evaluate((e, b) => e.scrollIntoView({ block: b, behavior: "instant" }), block);
+    const was = await result.innerText();
+    await turn();
+    if (block === "start") await expect.poll(() => result.innerText()).not.toBe(was);
+    const c = (await control.boundingBox())!;
+    const r = (await result.boundingBox())!;
+    expect(r.y, block).toBeGreaterThanOrEqual(0);
+    expect(r.y + r.height, block).toBeLessThanOrEqual(845);
+    expect(c.y, block).toBeGreaterThanOrEqual(0);
+    expect(c.y + c.height <= r.y + 1 || r.y + r.height <= c.y + 1, `${block}: ${c.y}+${c.height} against ${r.y}+${r.height}`).toBe(true);
+  }
 }
 
 /** A busy page hands an observer several entries at once, the oldest first: always give the instrument a stale one ahead of the real one. */
@@ -237,6 +253,22 @@ test.describe("the crowd in the browser", () => {
     await open(page, HOME);
     await expect(day(page)).toHaveValue("4");
     await expect(tool(page).getByRole("button", { name: "Pause" })).toHaveCount(0);
+  });
+
+  test("on a phone, the size of the test stays on screen with the sliders, and the tally with its choices", async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await open(page, HOME);
+    const dock = tool(page).locator("[class*='_dock']");
+    for (const [name, key] of [[/per 1,000/, "ArrowRight"], [/worth shipping/, "ArrowRight"], [/Visitors a day/, "ArrowRight"], [/Versions/, "ArrowRight"]] as const) {
+      const s = slide(page, name);
+      await together(page, s, dock, () => s.press(key));
+    }
+    await open(page, HOME);
+    await tool(page).getByRole("button", { name: "A thousand of it" }).click();
+    for (const name of [/Every week/, /Once, at the end/, /in 1,000$/]) {
+      const row = tool(page).locator("label", { has: page.getByRole("radio", { name }) });
+      await together(page, row, dock, () => row.click());
+    }
   });
 
   for (const width of [320, 390, 768, 1024, 1440]) {
