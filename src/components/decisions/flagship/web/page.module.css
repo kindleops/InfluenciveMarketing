@@ -220,8 +220,8 @@
   font-size: 50px;
 }
 .hero[data-how="under"] {
-  gap: 34px;
-  padding: 26px 32px 0;
+  gap: 26px;
+  padding: 18px 32px 0;
 }
 .hero[data-how="under"] .heroText {
   grid-template-columns: 1.9fr 1fr;
@@ -234,7 +234,7 @@
 .cards {
   display: grid;
   gap: 24px;
-  padding: 50px 32px 0;
+  padding: 42px 32px 0;
 }
 .cards > div {
   display: grid;
@@ -287,7 +287,7 @@
   display: grid;
   grid-template-columns: 1fr 1.35fr;
   gap: 40px;
-  padding: 52px 32px 0;
+  padding: 40px 32px 0;
 }
 .say p {
   font-size: 22px;
@@ -298,7 +298,7 @@
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 24px;
-  margin: 44px 32px 34px;
+  margin: 34px 32px 28px;
   padding-top: 18px;
   border-top: 1px solid var(--rule);
 }
@@ -375,11 +375,11 @@
 }
 .row[data-plain] {
   grid-template-columns: 1fr auto;
-  padding: 44px 0;
+  padding: 30px 0;
 }
 .page[data-kind="who"] .band {
-  margin-top: 54px;
-  padding: 60px 32px;
+  margin-top: auto;
+  padding: 48px 32px;
 }
 .page[data-kind="who"] .band p {
   font-family: var(--face);
@@ -390,6 +390,19 @@
 }
 .shot {
   padding: 0 32px;
+}
+.page[data-kind="who"] .rows {
+  margin-top: 26px;
+}
+.page[data-kind="who"] .band + .foot {
+  margin-top: 0;
+}
+.page[data-kind="visit"] .shot {
+  margin-top: auto;
+  padding-bottom: 34px;
+}
+.page[data-kind="visit"] .shot + .foot {
+  margin-top: 0;
 }
 .main {
   display: grid;
@@ -479,21 +492,21 @@
 }
 .text {
   display: grid;
-  gap: 28px;
-  padding: 10px 32px 0 200px;
+  gap: 34px;
+  padding: 10px 60px 0 160px;
 }
 .text p {
   font-family: var(--font-newsreader);
-  font-size: 30px;
-  line-height: 1.45;
+  font-size: 40px;
+  line-height: 1.38;
   text-wrap: pretty;
 }
 .text p:first-child::first-letter {
   float: left;
-  margin: 8px 12px 0 0;
+  margin: 10px 16px 0 0;
   font-family: var(--face);
   font-weight: var(--w);
-  font-size: 122px;
+  font-size: 158px;
   line-height: 0.74;
   color: var(--brand);
 }

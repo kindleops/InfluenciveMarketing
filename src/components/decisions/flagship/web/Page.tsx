@@ -56,7 +56,7 @@ export function Page({ page, site, tk, hot, phone }: { page: PageData; site: Sit
             <Fill text={b.desc} {...c} />
           </p>
         </div>
-        {[0, 1, 2].map((i) => (
+        {[0, 1, 2, 3, 4].map((i) => (
           <div key={i} className={p.ghost}>
             <i />
             <i />
@@ -99,7 +99,7 @@ function BlockView({ b, c, site, page, phone }: { b: Block; c: Ctx; site: Site; 
   switch (b.t) {
     case "hero": {
       const how = page.kind === "new" ? "split" : site.look.hero;
-      const box = how === "full" ? (phone ? 0.8 : 1000 / 640) : how === "split" ? (phone ? 1.25 : 0.86) : phone ? 1.2 : 936 / 440;
+      const box = how === "full" ? (phone ? 0.8 : 1000 / 570) : how === "split" ? (phone ? 1.25 : 0.86) : phone ? 1.2 : 936 / 345;
       return (
         <div className={p.hero} data-how={how} data-block="hero">
           <div className={p.heroText}>
@@ -194,7 +194,7 @@ function BlockView({ b, c, site, page, phone }: { b: Block; c: Ctx; site: Site; 
     case "shot":
       return (
         <div className={p.shot} data-block="shot">
-          <Photo pic={b.pic} box={phone ? 4 / 3 : 16 / 7} />
+          <Photo pic={b.pic} box={phone ? 4 / 3 : page.kind === "entry" ? 1.6 : 2} />
         </div>
       );
     case "main":

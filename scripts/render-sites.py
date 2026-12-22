@@ -294,10 +294,10 @@ def drape(over, size, res, at, m, frames=70, thick=0.006):
     o = put(bm, m, True)
     o.location = at
     d = o.modifiers.new("cl", "CLOTH")
-    d.settings.quality = 6
+    d.settings.quality = 5
     d.settings.mass = 0.35
     d.settings.bending_stiffness = 0.6
-    d.collision_settings.use_self_collision = True
+    d.collision_settings.use_self_collision = False
     for f in range(1, frames):
         S.frame_set(f)
     dg = bpy.context.evaluated_depsgraph_get()
@@ -656,6 +656,7 @@ def suite():
     area((-2.9, 0.4, 1.6), (1, 2.6, 0.6), 1.5, 1.5, 70, "#e6eeff")
     shoot("room", (-1.0, -2.9, 1.35), (0.65, 3.6, 0.95), 28, WIDE, 0, 0.45)
     shoot("bed", (-1.9, 1.0, 1.25), (0.5, 3.5, 0.72), 34, HALF, 0, 0.45)
+    shoot("hearth", (-0.5, 0.6, 1.2), (1.9, 3.6, 0.95), 34, HALF, 0, 0.45)
 
 
 def office():
@@ -708,6 +709,8 @@ def office():
     shoot("wide", (-1.4, -2.9, 1.5), (0.6, 3.0, 1.12), 27, WIDE, 0, 0.35)
     shoot("tall", (1.6, -1.9, 1.4), (-1.35, 2.6, 1.15), 27, TALL, 0, 0.35)
     shoot("one", (-0.75, 1.3, 1.3), (0.55, 2.5, 0.84), 40, HALF, 4, 0.35)
+    shoot("two", (0.9, -1.3, 1.3), (-1.7, 1.7, 0.85), 32, HALF, 0, 0.35)
+    shoot("three", (-0.3, 0.7, 1.5), (1.5, 3.3, 1.45), 38, HALF, 0, 0.35)
 
 
 def dental():
@@ -760,6 +763,8 @@ def dental():
     shoot("wide", (-0.9, -2.7, 1.45), (0.4, 2.7, 1.0), 28, WIDE, 0, 0.15)
     shoot("tall", (2.5, -0.4, 1.5), (-0.5, 2.6, 0.95), 32, TALL, 0, 0.15)
     shoot("one", (-1.4, 1.1, 1.3), (0.9, 2.6, 1.05), 40, HALF, 4, 0.15)
+    shoot("two", (-1.2, 0.9, 1.4), (-0.3, 3.4, 1.05), 42, HALF, 0, 0.15)
+    shoot("three", (1.2, 0.4, 1.4), (-2.4, 2.9, 0.85), 34, HALF, 0, 0.15)
 
 
 def siding(x0, x1, y, z0, z1, m, step=0.16, thick=0.03):
@@ -795,8 +800,19 @@ def shingles(o0, ux, uy, n, m, cols, rows, w, h, tones):
         put(bm, t)
 
 
+# The other homes on the same books: siding, roofs, door, whether there is a dormer, and where the camera stands.
+HOMES = {
+    "house": (("#4f6152", "#566957"), ("#4a4542", "#57514c", "#3f3b39"), "#9a4b2f", True, None),
+    "alder": (("#cfcbbf", "#d8d5ca"), ("#7a7672", "#85817c", "#6d6965"), "#33536f", False, ((5.8, -12.4, 1.7), (-0.2, 0.8, 2.0), 40)),
+    "river": (("#51687a", "#5a7284"), ("#3a3d44", "#454950", "#32353b"), "#c79a3c", True, ((-2.6, -13.8, 1.8), (0.0, 0.8, 2.4), 42)),
+    "springs": (("#8d4a38", "#9a5443"), ("#5a4a40", "#66554a", "#4e4038"), "#2f5a46", True, ((8.4, -10.6, 2.0), (0.3, 0.8, 2.3), 40)),
+    "overland": (("#3f434a", "#484c54"), ("#2f3033", "#38393d", "#28292c"), "#b9bfc4", False, ((-8.2, -8.8, 1.6), (0.4, 0.4, 1.8), 40)),
+}
+
+
 def house():
     """A bungalow on a street with foothills behind."""
+    clad, tiles, door, dormer, view = HOMES[NAME]
     sky("#8fb2dc", "#f4dcc0", 1.0, mid="#c9d3e4")
     lawn = mat("#6d7f45", 0.95, c2="#87965a", scale=2.4, bump=0.8, bscale=90)
     box(-40, -14, -0.2, 40, 60, 0, lawn)
@@ -807,10 +823,10 @@ def house():
         box(-0.75, -7.6 + i * 0.98, 0, 0.75, -7.6 + i * 0.98 + 0.92, 0.055, walk, 0.01)
     for i in range(16):
         ball((-60 + i * 8 + random.random() * 3, 62 + random.random() * 12, -3), 9 + random.random() * 5, mat("#9c9268", 1, c2="#b0a47a", scale=0.3), (1.7, 1, 0.85), 0.5, 5)
-    green = mat("#4f6152", 0.8, c2="#566957", scale=6)
+    green = mat(clad[0], 0.8, c2=clad[1], scale=6)
     cream = mat("#efe9db", 0.7)
     stone = mat("#7d756c", 0.95, c2="#9a9086", scale=6, bump=0.9, bscale=9)
-    roof = [mat(c, 0.95, bump=0.6, bscale=70) for c in ("#4a4542", "#57514c", "#3f3b39")]
+    roof = [mat(c, 0.95, bump=0.6, bscale=70) for c in tiles]
     box(-4.6, 0, 0, 4.6, 8, 0.6, stone, 0.02)
     box(-4.5, 0.1, 0.6, 4.5, 8, 3.3, green)
     siding(-4.5, 4.5, 0.1, 0.6, 3.3, green)
@@ -846,7 +862,7 @@ def house():
             box(x - 0.02, -2.08, 0.7, x + 0.02, -2.04, 1.38, cream)
     lit = glow("#ffc27a", 3.6)
     box(-0.62, 0.0, 0.58, 0.62, 0.08, 2.75, cream, 0.01)
-    box(-0.48, -0.04, 0.6, 0.48, 0.04, 2.62, mat("#9a4b2f", 0.4, coat=0.4), 0.01)
+    box(-0.48, -0.04, 0.6, 0.48, 0.04, 2.62, mat(door, 0.4, coat=0.4), 0.01)
     for i in range(3):
         box(-0.36 + i * 0.26, -0.06, 2.0, -0.16 + i * 0.26, -0.03, 2.42, lit)
     for x in (-2.9, 2.9):
@@ -857,13 +873,14 @@ def house():
         box(x - 1.0, -0.06, 2.2, x + 1.0, 0.0, 2.26, cream)
     lamp((0, -1.1, 2.6), 55, "#ffb469", 0.1)
     # dormer
-    box(-1.5, 1.0, 3.9, 1.5, 3.4, 5.0, green)
-    siding(-1.5, 1.5, 1.0, 4.0, 5.0, green)
-    prism([(-1.95, 4.9), (0, 5.75), (1.95, 4.9), (1.95, 5.02), (0, 5.9), (-1.95, 5.02)], 0.6, 4.0, roof[0])
-    prism([(-1.5, 5.0), (0, 5.66), (1.5, 5.0)], 0.96, 1.0, green)
-    for x in (-0.72, 0, 0.72):
-        box(x - 0.31, 0.93, 4.22, x + 0.31, 0.98, 4.88, cream)
-        box(x - 0.25, 0.9, 4.28, x + 0.25, 0.95, 4.82, lit)
+    if dormer:
+        box(-1.5, 1.0, 3.9, 1.5, 3.4, 5.0, green)
+        siding(-1.5, 1.5, 1.0, 4.0, 5.0, green)
+        prism([(-1.95, 4.9), (0, 5.75), (1.95, 4.9), (1.95, 5.02), (0, 5.9), (-1.95, 5.02)], 0.6, 4.0, roof[0])
+        prism([(-1.5, 5.0), (0, 5.66), (1.5, 5.0)], 0.96, 1.0, green)
+        for x in (-0.72, 0, 0.72):
+            box(x - 0.31, 0.93, 4.22, x + 0.31, 0.98, 4.88, cream)
+            box(x - 0.25, 0.9, 4.28, x + 0.25, 0.95, 4.82, lit)
     trunk = mat("#4c4036", 0.95, bump=0.6, bscale=14)
     leaf = mat("#566c3a", 0.85, c2="#7f8f4e", scale=2)
     for x, y, h in ((-8.4, 1.5, 7.5), (8.9, 3, 8.5), (-13, 9, 9), (14, 9, 9.5), (6.6, 12, 9)):
@@ -874,6 +891,9 @@ def house():
         x = random.choice((-1, 1)) * (1.3 + random.random() * 3.3)
         crown((x, -2.8 - random.random() * 0.5, 0.26), 0.36 + random.random() * 0.2, bush if i % 3 else mat("#b48a9c", 0.9, c2="#7f8f62", scale=14), 900, 0.035, 0.8, 9)
     sun(228, 17, 4.6, "#ffcf9c", 0.8)
+    if view:
+        shoot("one", view[0], view[1], view[2], HALF, 0, 0.15)
+        return
     shoot("wide", (-5.4, -13.6, 1.75), (0.2, 0.8, 2.3), 34, WIDE, 0, 0.1)
     shoot("tall", (2.4, -7.4, 1.6), (0.1, 0.3, 1.95), 36, TALL, 0, 0.15)
     shoot("one", (-7.2, -4.6, 1.5), (0.6, -0.9, 1.7), 40, HALF, 0, 0.2)
@@ -918,6 +938,8 @@ def rehab():
     shoot("wide", (1.6, -3.4, 1.5), (-0.2, 3.2, 1.05), 27, WIDE, 0, 0.1)
     shoot("tall", (-2.9, -0.7, 1.3), (1.2, 3.8, 1.0), 34, TALL, 0, 0.15)
     shoot("one", (-0.1, 2.0, 0.8), (-2.0, 4.0, 0.3), 42, HALF, 3.2, 0.15)
+    shoot("two", (-2.7, 0.2, 1.15), (1.4, 2.7, 0.8), 34, HALF, 0, 0.1)
+    shoot("three", (-0.8, -2.8, 1.45), (1.9, 0.7, 0.6), 32, HALF, 0, 0.1)
 
 
 def roof():
@@ -1019,10 +1041,10 @@ def linen():
     rail = cyl((-2.1, 1.1, 1.62), (-0.55, 1.1, 1.62), 0.022, oak)
     for x in (-2.05, -0.6):
         cyl((x, 1.1, 0), (x, 1.1, 1.62), 0.018, oak)
-    drape([rail], (1.0, 2.3), 72, (-1.36, 1.02, 1.72), fab[0], 80)
+    drape([rail], (1.0, 2.3), 48, (-1.36, 1.02, 1.72), fab[0], 80)
     seat = lathe([(0.001, 0), (0.24, 0), (0.24, 0.42), (0.001, 0.42)], oak, (0.55, -0.35, 0))
     floor = box(-3, -2.4, -0.05, 3, 0.6, 0.001, mat("#cbbfae", 0.9))
-    drape([seat, floor], (1.35, 1.35), 84, (0.55, -0.35, 0.55), fab[1], 70)
+    drape([seat, floor], (1.35, 1.35), 64, (0.55, -0.35, 0.55), fab[1], 70)
     for y in (-1.8, -0.7, 0.4):
         box(-5.1, y, 0, -5, y + 0.1, 4, oak)
     sun(196, 27, 4.4, "#ffdfba", 0.9)
@@ -1076,8 +1098,9 @@ def card():
     sun(200, 33, 4.6, "#ffe0c2", 0.9)
     area((1.8, -2.4, 1.8), (0, 0, 0.3), 1.6, 1.6, 40, "#dce6ff")
     shoot("wide", (0.1, -2.35, 0.72), (0.06, 0.2, 0.3), 46, WIDE, 5, 0.1)
-    shoot("tall", (-0.5, -2.2, 0.95), (0.02, 0.0, 0.34), 62, TALL, 5, 0.1)
+    shoot("tall", (-0.5, -2.2, 0.95), (0.05, 0.0, 0.33), 46, TALL, 5, 0.1)
     shoot("one", (-0.6, -1.5, 0.75), (-0.75, -0.2, 0.05), 56, HALF, 3, 0.15)
+    shoot("two", (1.3, -1.5, 0.5), (0.5, 0.1, 0.22), 56, HALF, 4, 0.1)
 
 
 def library():
@@ -1155,6 +1178,7 @@ def library():
     shoot("tall", (-3.0, 0.9, 1.65), (1.4, 8.6, 2.35), 24, TALL, 0, 0.0)
     shoot("one", (-7.6, 1.6, 1.6), (2.4, 7.6, 1.5), 28, HALF, 0, 0.0)
     shoot("two", (5.4, -6.2, 1.5), (-1.4, 1.2, 3.6), 30, HALF, 0, 0.5)
+    shoot("three", (9.6, -9.0, 1.6), (3.0, 1.2, 3.0), 34, HALF, 0, 0.55)
 
 
 def boxes():
@@ -1210,4 +1234,5 @@ def boxes():
 
 
 SCENES = {f.__name__: f for f in (tools, adobe, suite, office, dental, house, rehab, roof, linen, card, library, boxes)}
+SCENES.update({k: house for k in HOMES})
 SCENES[NAME]()

@@ -19,7 +19,7 @@ export type Entry = {
   act?: string;
   img: ImgKey;
 };
-export type ImgKey = "wide" | "tall" | "one" | "two";
+export type ImgKey = "wide" | "tall" | "one" | "two" | "three" | "four";
 
 type Ask = {
   /** Who asks, by role, and when. */

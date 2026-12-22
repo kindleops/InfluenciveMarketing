@@ -31,6 +31,8 @@ type Log = { job: JobKey; pages: string[]; keys: string[]; say: string; then: st
 const LENSES: [Lens, string][] = [["pages", "The pages"], ["act", "The one action"], ["weight", "The weight"]];
 const TOUR: [number, "open" | "choose" | "send"][] = [[1100, "open"], [4200, "choose"], [7400, "send"]];
 const count = (n: number, one: string, many: string) => `${n === 1 ? "One" : (["No", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine", "Ten", "Eleven", "Twelve"][n] ?? n)} ${n === 1 ? one : many}`;
+/** Where the stage stops under the site's header on a phone, px: the document's scroll padding. */
+const UNDER = 90;
 const lower = (x: string) => x[0].toLowerCase() + x.slice(1);
 
 export function Wall({ site }: { site: Site }) {
@@ -45,6 +47,8 @@ export function Wall({ site }: { site: Site }) {
   const [log, setLog] = useState<Log | null>(null);
   const [done, setDone] = useState<JobKey[]>([]);
   const [cam, setCam] = useState<string | null>(null);
+  /** The sheet the camera is at. */
+  const [at, setAt] = useState<string | null>(null);
   const [tour, setTour] = useState<"wait" | "on" | "held" | "off">("wait");
   const [head, setHead] = useState<{ lines: number } | null>(null);
 
@@ -81,21 +85,23 @@ export function Wall({ site }: { site: Site }) {
       setCam(null);
       return;
     }
-    const target = view.at === "page" ? w.querySelector<HTMLElement>(`[data-sheet="${view.id}"]`) : spot(w, site, view.job, live);
+    const target = view.at === "page" ? w.querySelector<HTMLElement>(`[data-sheet="${view.id}"]`) : spot(w, site, view.job, live, el.clientWidth < 700);
     if (!target) return;
+    setAt(target.closest<HTMLElement>("[data-sheet]")?.dataset.sheet ?? null);
     const wr = w.getBoundingClientRect();
     const k0 = wr.width / w.offsetWidth;
     const r = target.getBoundingClientRect();
     const x = (r.left - wr.left) / k0;
     const y = (r.top - wr.top) / k0;
     const tw = r.width / k0;
-    const th = r.height / k0;
+    // A page being built is watched where its blocks land; its foot can wait.
+    const th = (r.height / k0) * (view.at === "job" && view.job === "page" && !asPhone ? 0.8 : 1);
     const W = el.clientWidth;
     const H = el.clientHeight;
     const tight = W < 700;
     let box: { x: number; y: number; w: number; h: number };
     if (view.at === "page") box = tight ? { x: 14, y: 14, w: W - 28, h: H - 28 } : { x: Math.max(24, (W - 900) / 2), y: 24, w: Math.min(900, W - 48), h: H - 48 };
-    else if (tight) box = { x: 14, y: 14, w: W - 28, h: Math.max(210, H - (note.current?.offsetHeight ?? 340) - 30) };
+    else if (tight) box = { x: 14, y: 14, w: W - 28, h: Math.max(180, innerHeight - UNDER - (note.current?.offsetHeight ?? 340) - 36) };
     else {
       const left = Math.max(24, (W - 1320) / 2) + (note.current?.offsetWidth ?? 380) + 44;
       box = { x: left, y: 36, w: W - left - Math.max(24, (W - 1320) / 2), h: H - 72 };
@@ -114,10 +120,11 @@ export function Wall({ site }: { site: Site }) {
       // On a phone a block taller than its room is shown from its top, at a size that can be read.
       k = Math.min(box.w / tw, tight ? 9 : box.h / th);
       tx = box.x + (box.w - tw * k) / 2 - x * k;
-      ty = (th * k > box.h ? box.y : box.y + (box.h - th * k) / 2) - y * k;
+      // A page being built is followed down as blocks are added.
+      ty = (th * k <= box.h ? box.y + (box.h - th * k) / 2 : tight && view.job === "page" ? box.y + box.h - th * k : box.y) - y * k;
     }
     setCam(`translate(${Math.round(tx + el.scrollLeft)}px, ${Math.round(ty)}px) scale(${k.toFixed(4)})`);
-  }, [view, site, live]);
+  }, [view, site, live, asPhone]);
   useLayoutEffect(() => {
     aim();
     const el = stage.current;
@@ -133,7 +140,19 @@ export function Wall({ site }: { site: Site }) {
   useEffect(() => {
     const id = requestAnimationFrame(aim);
     return () => cancelAnimationFrame(id);
-  }, [asPhone, aim]);
+  }, [asPhone, aim, draft?.page]);
+  // A request open on a phone lies over the screen's foot: scrolling away from the wall puts it back.
+  useEffect(() => {
+    const el = stage.current;
+    if (!el || !job || !small) return;
+    let seen = false;
+    const io = new IntersectionObserver(([e]) => {
+      if (e?.isIntersecting) seen = true;
+      else if (seen) back();
+    });
+    io.observe(el);
+    return () => io.disconnect();
+  }, [job, small]); // eslint-disable-line react-hooks/exhaustive-deps
 
   /* ---- Requests ------------------------------------------------------------------------- */
   const hush = useCallback(() => setTour((t) => (t === "off" ? t : "off")), []);
@@ -217,7 +236,7 @@ export function Wall({ site }: { site: Site }) {
   useEffect(() => {
     const el = stage.current;
     if (!el || tour === "off" || tour === "held") return;
-    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (matchMedia("(prefers-reduced-motion: reduce), (max-width: 699px)").matches) return;
     if (tour === "wait") {
       const io = new IntersectionObserver(([e]) => e?.isIntersecting && setTour((t) => (t === "wait" ? "on" : t)), { threshold: 0.6 });
       io.observe(el);
@@ -253,10 +272,11 @@ export function Wall({ site }: { site: Site }) {
   const heavy = Math.max(...pages.map((p) => (p ? weigh(p) : 0)));
   const total = pages.filter((p) => p && p.kind !== "search").length;
   const idle = done.length === 0 ? "Five requests are waiting. Open any of them, or go up to a page." : done.length === JOBS.length ? "That was the week." : `${count(done.length, "request is", "requests are")} done.`;
-  const line = lens === "act" ? { say: "Every page asks for one thing.", then: `“${site.act}” is on all ${total - 1} or one tap away, in the same words. A page that asks for three things is asking for none.` } : lens === "weight" ? { say: `${count(total, "page", "pages")}, and the heaviest is ${size(heavy)}.`, then: `The limit is ${BUDGET} KB. It is checked when a page is sent for review, so a new page cannot make the site slower.` } : log ? log : { say: idle, then: "A page is made of records. Change the record and every page that uses it follows." };
+  const line = lens === "act" ? { say: "Every page asks for one thing.", then: "One button to a page, where a thumb expects it, and nothing else is dressed like a button." } : lens === "weight" ? { say: `${count(total, "page", "pages")}, and the heaviest is ${size(heavy)}.`, then: `The limit is ${BUDGET} KB. It is checked when a page is sent for review, so a new page cannot make the site slower.` } : log ? log : { say: idle, then: "A page is made of records. Change the record and every page that uses it follows." };
 
   return (
     <div ref={root} className={s.wall} data-view={view.at} data-lens={lens} onKeyDown={(e) => e.key === "Escape" && view.at !== "wall" && !sent && (hush(), back())}>
+      <div className={s.inner}>
       <div className={s.top}>
         <div className={s.said}>
           <p ref={said} tabIndex={-1} aria-live="polite" data-testid="said">
@@ -295,7 +315,7 @@ export function Wall({ site }: { site: Site }) {
             const id = p?.id ?? "new";
             const on = view.at === "page" ? view.id === id : view.at === "job";
             return (
-              <div key={id} className={s.sheet} data-sheet={id} data-kind={p?.kind ?? "empty"} data-on={lit?.includes(id) || undefined} data-near={touches.includes(id) || undefined} style={{ "--i": i } as CSSProperties}>
+              <div key={id} className={s.sheet} data-sheet={id} data-kind={p?.kind ?? "empty"} data-on={lit?.includes(id) || undefined} data-near={touches.includes(id) || undefined} data-target={(job && at === id) || undefined} style={{ "--i": i } as CSSProperties}>
                 {p ? (
                   <>
                     <div className={s.face} aria-hidden={!on || undefined}>
@@ -313,7 +333,7 @@ export function Wall({ site }: { site: Site }) {
                         setView({ at: "page", id, y: e.detail ? (e.clientY - r.top) / r.height : 0 });
                       }}
                     />
-                    <span className={s.tag} aria-hidden="true">
+                    <span className={s.tag} aria-hidden="true" style={lens === "weight" ? ({ "--v": weigh(p) / BUDGET } as CSSProperties) : undefined}>
                       <b>{p.name}</b>
                       {lens === "weight" && p.kind !== "search" ? <i>{size(weigh(p))}</i> : null}
                     </span>
@@ -357,6 +377,7 @@ export function Wall({ site }: { site: Site }) {
             <div className={s.tool} inert={sent || undefined}>
               <Tool site={site} job={job} d={draft} live={live} edit={edit} lines={head?.lines ?? null} touches={touches} phone={asPhone} />
             </div>
+            <div className={s.end}>
             <div className={s.sign}>
               <button type="button" className={s.send} aria-disabled={!!why || sent} onClick={() => { hush(); send(); }}>
                 {sent ? `With the ${lower(site.jobs[job].by)}` : "Send for review"}
@@ -368,6 +389,7 @@ export function Wall({ site }: { site: Site }) {
             <p className={s.why} role="status">
               {sent ? "Checking it on the page, as it will look." : (why ?? `${count(touches.length, "page", "pages")} will change.`)}
             </p>
+            </div>
           </div>
         ) : null}
       </div>
@@ -385,17 +407,18 @@ export function Wall({ site }: { site: Site }) {
             </li>
           ))}
         </ul>
+      </div>
     </div>
   );
 }
 
 /** The block a request is about: where the camera goes. */
-function spot(w: HTMLElement, site: Site, job: JobKey, live: State): HTMLElement | null {
+function spot(w: HTMLElement, site: Site, job: JobKey, live: State, tight: boolean): HTMLElement | null {
   const sheet = (id: string) => w.querySelector<HTMLElement>(`[data-sheet="${id}"]`);
   const block = (id: string, b: string) => sheet(id)?.querySelector<HTMLElement>(`[data-block="${b}"]`) ?? null;
-  if (job === "head") return block("home", "hero");
+  if (job === "head") return tight ? (sheet("home")?.querySelector<HTMLElement>("[data-title]")?.parentElement ?? null) : block("home", "hero");
   if (job === "photo") return block(site.list.entries[0].id, "shot");
-  if (job === "page") return sheet("new");
+  if (job === "page") return tight ? block("new", "parts") : sheet("new");
   const keys = Object.keys(job === "fact" ? site.jobs.fact.options[live.fact === 0 ? 1 : live.fact].set : site.jobs.back.versions[1].set);
   const order = job === "fact" ? [...site.list.entries.map((e) => e.id), "visit"] : ["visit", site.list.entries[0].id, "who", "home"];
   for (const id of order)
@@ -455,13 +478,13 @@ function Tool({ site, job, d, live, edit, lines, phone }: ToolProps) {
         <textarea id={name} rows={4} maxLength={180} value={d.head} onChange={(e) => edit({ head: e.target.value.replace(/\n/g, " ") })} />
         <div className={s.pastes}>
           <button type="button" onClick={() => edit({ head: h.long })}>
-            Paste their line
+            Their line
           </button>
           <button type="button" onClick={() => edit({ head: h.risky })}>
-            Paste the other one
+            Their second try
           </button>
           <button type="button" onClick={() => edit({ head: h.fix })}>
-            Use the editor&rsquo;s
+            The editor&rsquo;s
           </button>
         </div>
         <dl className={s.facts}>
@@ -501,7 +524,7 @@ function Tool({ site, job, d, live, edit, lines, phone }: ToolProps) {
             <span>{b.name}</span>
           </label>
         ))}
-        <label>
+        <label className={s.wideRow}>
           <input type="checkbox" checked={d.page.film !== "no"} onChange={() => edit({ page: { ...d.page, film: d.page.film === "no" ? "plays" : "no" } })} />
           <span>Film: {lower(p.film)}</span>
         </label>
@@ -516,7 +539,7 @@ function Tool({ site, job, d, live, edit, lines, phone }: ToolProps) {
         <span>Weight</span>
         <i style={{ "--v": Math.min(1, kb / BUDGET) } as CSSProperties} />
         <b>
-          {size(kb)} of {BUDGET}
+          {size(kb)} of {BUDGET} KB
         </b>
       </div>
       <label className={s.until}>

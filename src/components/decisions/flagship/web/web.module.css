@@ -14,7 +14,6 @@
   overflow: clip;
   color: var(--env-ink);
   background: linear-gradient(180deg, var(--env-page), #17162c 34%, #17162c 72%, var(--env-page));
-  font-variant-numeric: tabular-nums;
 }
 .intro {
   display: grid;
@@ -53,8 +52,12 @@
 
 .wall {
   container: wall / inline-size;
-  position: relative;
   margin-top: clamp(40px, 5vw, 72px);
+}
+
+.inner {
+  display: flex;
+  flex-direction: column;
 }
 
 /* ---- What happened, and how to look ------------------------------------------- */
@@ -166,7 +169,7 @@
   --k: min(0.215, tan(atan2(100cqw - 56px, 8490px)));
   --cols: 8;
   position: relative;
-  height: max(690px, calc(var(--k) * 3520px + 96px));
+  height: max(700px, calc(var(--k) * 3520px + 96px));
   overflow: hidden;
   isolation: isolate;
 }
@@ -174,6 +177,10 @@
   position: absolute !important;
   inset: 0;
   z-index: -1;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  -webkit-mask: linear-gradient(180deg, transparent, #000 38%, #000 62%, transparent);
+  mask: linear-gradient(180deg, transparent, #000 38%, #000 62%, transparent);
 }
 .world {
   position: absolute;
@@ -292,22 +299,36 @@
   border-radius: 10px;
 }
 
+/* How much of the limit each page uses. */
+.wall[data-lens="weight"] .tag::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: calc(-5px / var(--k));
+  width: calc(var(--v, 0) * 100%);
+  height: calc(2.5px / var(--k));
+  background: var(--w-peach);
+}
+
 /* The pages a change reached. */
 .world[data-lit] .sheet:not([data-on]) .face {
   opacity: 0.36;
 }
 .sheet[data-on] .face {
-  translate: 0 -30px;
+  translate: 0 -12px;
   box-shadow:
     0 0 0 calc(2px / var(--k)) var(--w-peach),
     0 0 260px 40px rgb(255 196 160 / 0.5),
     0 130px 160px -40px rgb(12 10 40 / 0.7);
   transition-delay: calc(500ms + var(--i, 0) * 70ms);
 }
-.wall[data-view="job"] .sheet:not([data-near]) .face {
-  opacity: 0.55;
+.wall[data-view="job"] .sheet:not([data-target]) .face {
+  opacity: 0.16;
 }
-.wall[data-view="job"] .sheet[data-near] .face {
+.wall[data-view="job"] .stage {
+  z-index: 3;
+}
+.wall[data-view="job"] .sheet[data-near][data-target] .face {
   box-shadow:
     0 0 0 3px var(--w-peach),
     0 110px 150px -50px rgb(12 10 40 / 0.72);
@@ -336,12 +357,12 @@
 .wall[data-lens="act"][data-view="wall"] [data-act] {
   position: relative;
   z-index: 2;
-  scale: 1.7;
   color: #2b1710;
   background: var(--w-peach);
   box-shadow: 0 0 90px 10px rgb(255 196 160 / 0.55);
 }
-.wall[data-lens="act"][data-view="wall"] [data-block="nav"] [data-act] {
+.wall[data-lens="act"][data-view="wall"] [data-page]:not([data-phone]) [data-block="nav"] [data-act] {
+  scale: 1.5;
   transform-origin: 100% 0;
 }
 
@@ -397,6 +418,7 @@
   --n-2: #5d5568;
   --n-line: rgb(60 40 60 / 0.16);
   --n-accent: #4a3f93;
+  color-scheme: light;
   position: absolute;
   z-index: 4;
   left: max(24px, calc((100cqw - 1320px) / 2));
@@ -554,6 +576,13 @@
   color: #8c2a17;
   border-left: 2px solid currentcolor;
 }
+.end {
+  position: sticky;
+  bottom: -20px;
+  margin: 0 -26px -20px;
+  padding: 1px 26px 20px;
+  background: linear-gradient(180deg, transparent, #ffe6d6 18px);
+}
 .sign {
   display: flex;
   align-items: center;
@@ -598,10 +627,31 @@
 }
 
 /* The photograph. */
+.note[data-job="photo"] {
+  width: 412px;
+  padding: 20px 26px 12px;
+}
+.note[data-job="photo"] .ask {
+  margin-bottom: 12px;
+}
+.note[data-job="photo"] .tool {
+  padding: 13px 0 11px;
+}
+.note[data-job="photo"] .end {
+  bottom: -12px;
+  margin-bottom: -12px;
+  padding-bottom: 12px;
+}
+.note[data-job="photo"] .sign {
+  margin-top: 12px;
+}
+.note[data-job="photo"] .why {
+  min-height: 1.4em;
+}
 .photo {
   display: grid;
-  grid-template-columns: 168px 1fr;
-  gap: 12px 16px;
+  grid-template-columns: 156px 1fr;
+  gap: 8px 18px;
 }
 .frame {
   position: relative;
@@ -668,13 +718,12 @@
   grid-template-columns: auto 1fr;
   align-items: center;
   gap: 10px;
-  min-height: 44px;
   font-size: 0.8125rem;
   color: var(--n-2);
 }
 .axes input {
   width: 100%;
-  height: 44px;
+  height: 32px;
   margin: 0;
   accent-color: var(--n-accent);
 }
@@ -746,13 +795,13 @@
 }
 
 /* ---- The requests, waiting ---------------------------------------------------------------- */
-.asks {
+.root .asks {
   position: relative;
   z-index: 2;
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: 14px;
-  margin: 0;
+  margin: -14px 0 0;
   padding: 0 var(--side);
   list-style: none;
 }
@@ -856,7 +905,7 @@
     justify-content: space-between;
     margin-left: -13px;
   }
-  .asks {
+  .root .asks {
     grid-template-columns: repeat(6, minmax(0, 1fr));
   }
   .asks li {
@@ -876,8 +925,8 @@
 /* ---- A phone: the wall is longer than the screen, and you walk along it ------------------------- */
 @container wall (max-width: 699px) {
   .stage {
-    --k: 0.165;
-    height: 640px;
+    --k: 0.17;
+    height: 626px;
     overflow: auto hidden;
     scrollbar-width: none;
     overscroll-behavior-x: contain;
@@ -893,15 +942,56 @@
     grid-template-rows: repeat(2, 1640px);
     grid-auto-flow: column;
     grid-auto-columns: 1000px;
-    margin-right: calc(-8400px * (1 - var(--k)) + 20px);
-    transform: translate(20px, 18px) scale(var(--k));
+    margin-right: calc(-6420px * (1 - var(--k)) + 20px);
+    transform: translate(20px, 14px) scale(var(--k));
+  }
+  .sheet[data-sheet="home"] {
+    grid-column: auto;
+    grid-row: auto;
+    width: 1000px;
+    height: 1640px;
+  }
+  .sheet[data-sheet="home"] .face {
+    height: 1640px;
+    transform: none;
   }
   .top {
-    gap: 10px;
-    padding-bottom: 8px;
+    display: contents;
+  }
+  .look {
+    order: 1;
+    margin: 0 var(--side) 6px calc(var(--side) - 13px);
+  }
+  .stage {
+    order: 2;
   }
   .said {
-    min-height: 118px;
+    order: 3;
+    min-height: 132px;
+    padding: 6px var(--side) 22px;
+  }
+  .root .asks {
+    order: 4;
+  }
+  .note .end.end {
+    bottom: -12px;
+    margin: 0 -18px -12px;
+    padding: 1px 18px 12px;
+  }
+  .wideRow {
+    grid-column: 1 / -1;
+  }
+  .sheet[data-target] {
+    z-index: 1;
+  }
+  /* The page a request is about, at its full length. */
+  .wall[data-view="job"] .sheet[data-target] .face {
+    overflow: visible;
+    box-shadow: none;
+  }
+  .wall[data-view="job"] .sheet[data-target] .face > [data-phone] {
+    height: auto;
+    min-height: 640px;
   }
   .look {
     gap: 4px;
@@ -920,11 +1010,12 @@
   .asPhone {
     display: none;
   }
-  .asks {
+  .root .asks {
     grid-template-columns: 1fr;
-    gap: 0;
+    gap: 1px;
     margin: 0 var(--k-gutter, 20px);
     padding: 0;
+    background: #d8cad4;
     border-radius: 6px;
     overflow: hidden;
   }
@@ -932,9 +1023,6 @@
   .asks li:nth-child(n) {
     grid-column: auto;
     rotate: none;
-  }
-  .asks li + li {
-    border-top: 1px solid rgb(60 40 60 / 0.14);
   }
   .asks button {
     min-height: 0;
@@ -959,13 +1047,35 @@
     transform: none;
     animation-name: rise;
   }
+  .note[data-job="photo"] {
+    width: auto;
+    padding: 18px 18px 12px;
+  }
+  .axes input {
+    height: 44px;
+  }
+  .pastes button,
+  .alt button {
+    height: 44px;
+  }
   .note .ask {
     margin-bottom: 12px;
     font-size: 1.0625rem;
   }
   .bar {
-    position: fixed;
+    position: absolute;
+    left: 50%;
     bottom: 14px;
+  }
+  .build fieldset {
+    grid-template-columns: 1fr 1fr;
+    column-gap: 14px;
+  }
+  .build fieldset label {
+    font-size: 0.9375rem;
+  }
+  .tap {
+    padding-left: 0;
   }
 }
 @keyframes rise {
