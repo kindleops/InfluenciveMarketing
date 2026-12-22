@@ -122,7 +122,7 @@ test.describe("the month", () => {
     await line.locator("summary").focus();
     await page.keyboard.press("Enter");
     await expect(line.getByText("410 Tanner Rd")).toBeVisible();
-    await expect(line.getByText("The Columbus rep answered at 11:16 AM.")).toBeVisible();
+    await expect(line.getByText("The Columbus rep answered at 11:16 AM.").first()).toBeVisible();
     await page.locator('[data-row="l14"] summary').click();
     await expect(line.getByText("410 Tanner Rd")).toBeHidden();
   });

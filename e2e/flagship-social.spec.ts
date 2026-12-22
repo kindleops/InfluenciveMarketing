@@ -110,7 +110,7 @@ test.describe("the table", () => {
     await slide.focus();
     await slide.press("Home");
     await expect(bench).toHaveAttribute("data-verdict", "lost");
-    await expect(page.getByText("Find a crop that runs")).toBeVisible();
+    await expect(page.getByText("The subject falls outside this shape.")).toBeVisible();
   });
 
   test("a frame with no job says so, and going back returns to it", async ({ page }) => {
