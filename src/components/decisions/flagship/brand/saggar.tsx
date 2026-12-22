@@ -1,5 +1,5 @@
 import { tile, tileOpts, type TilesShape } from "./marks";
-import { Cast, Lin, Lines, Lock, Mk, Person, Phone, Shadow, T, U, badOn, inkOn, pal, wrap, type Thing, type View } from "./parts";
+import { Cast, Fall, Grain, Light, Lin, Lines, Lock, Mk, Person, Phone, Shadow, T, U, badOn, inkOn, pal, wrap, type Thing, type View } from "./parts";
 
 /* Saggar Tile Works, applied. Every pattern here is laid from the mark's own two tiles. */
 
@@ -48,68 +48,179 @@ export function Field({ v, id, x, y, cols, rows, t, skip, base, shades }: { v: V
   );
 }
 
+/* The same warm light from the right as the van, late in the day, so the showroom’s own lamps carry out onto the pavement. */
+const PANES: [x: number, w: number][] = [[108, 244], [372, 244], [760, 184], [964, 128]];
 const FRONT: Thing = {
   id: "front",
   name: "Showroom front",
-  about: "A showroom front clad in the company’s own tile, the mark set four tiles high in the wall",
+  about: "A showroom front at dusk, clad in the company’s own tile with the mark set four tiles high, its lamps lighting the pavement",
   w: 1200,
   h: 700,
   mark: [200, 96, 240],
   mm: 3400,
-  set: (v) => (
-    <>
-      <Lin id={`${v.uid}-sky`} stops={[[0, "#c4c4e4"], [0.7, "#ecdfe8"], [1, "#f8dccb"]]} />
-      <rect width="1200" height="700" fill={`url(#${v.uid}-sky)`} />
-      <rect x="-10" y="150" width="90" height="480" fill="#a19fbd" />
-      <rect x="1120" y="96" width="100" height="530" fill="#b5aec4" />
-      <rect y="622" width="1200" height="78" fill="#9a97b0" />
-      <rect y="622" width="1200" height="8" fill="#d8d1dc" />
-    </>
-  ),
+  set: (v) => {
+    const u = v.uid;
+    return (
+      <>
+        <Lin id={`${u}-sky`} stops={[[0, "#8d8bc8"], [0.4, "#bdb3dc"], [0.7, "#efc6c6"], [0.9, "#fbd8bf"]]} />
+        <rect width="1200" height="700" fill={`url(#${u}-sky)`} />
+        <radialGradient id={`${u}-sun`} cx="1200" cy="420" r="520" gradientUnits="userSpaceOnUse">
+          <stop offset="0" stopColor="#fff0dc" stopOpacity=".95" />
+          <stop offset=".4" stopColor="#ffd9bd" stopOpacity=".4" />
+          <stop offset="1" stopColor="#ffd9bd" stopOpacity="0" />
+        </radialGradient>
+        <rect width="1200" height="700" fill={`url(#${u}-sun)`} />
+        {/* the neighbors, in shade on one side and catching the light on the other */}
+        <Lin id={`${u}-n1`} x2={1} y2={0.4} stops={[[0, "#7371ab"], [1, "#585690"]]} />
+        <path d="M-10 160H74V150H80V630H-10Z" fill={`url(#${u}-n1)`} />
+        <path d="M12 196H44V268H12ZM12 312H44V384H12ZM12 428H44V500H12Z" fill="#46447c" opacity=".7" />
+        <Lin id={`${u}-n2`} x2={1} y2={0} stops={[[0, "#8c80ae"], [1, "#d9b1ba"]]} />
+        <path d="M1120 96H1200V630H1120Z" fill={`url(#${u}-n2)`} />
+        <path d="M1158 140H1190V222H1158ZM1158 268H1190V350H1158ZM1158 396H1190V478H1158Z" fill="#6e6496" opacity=".5" />
+        <path d="M1120 96H1200" stroke="#ffe9d6" strokeWidth="3" />
+        {/* pavement, curb, road */}
+        <Lin id={`${u}-pv`} stops={[[0, "#a29ac0"], [1, "#7774a8"]]} />
+        <rect y="622" width="1200" height="50" fill={`url(#${u}-pv)`} />
+        <rect y="670" width="1200" height="30" fill="#45447a" />
+        <Lin id={`${u}-pr`} x2={1} y2={0} stops={[[0, "#1b1452", 0.36], [0.45, "#1b1452", 0.06], [0.75, "#ffd9c4", 0.06], [1, "#ffdcc6", 0.55]]} />
+        <rect y="622" width="1200" height="78" fill={`url(#${u}-pr)`} />
+        <path d="M150 626L96 670M330 626L298 670M510 626L498 670M690 626L702 670M870 626L904 670M1050 626L1106 670" stroke="#37356c" strokeOpacity=".22" strokeWidth="1.4" />
+        {/* the wall’s own color in the stone, then the lamplight over it */}
+        <Lin id={`${u}-rf`} stops={[[0, "#0a362c", 0.6], [1, "#0a362c", 0]]} />
+        <rect x="80" y="626" width="1040" height="34" fill={`url(#${u}-rf)`} />
+        <Lin id={`${u}-sp`} stops={[[0, "#ffe6c8", 0.78], [0.55, "#ffd3ac", 0.42], [1, "#ffcba0", 0.04]]} />
+        <g fill={`url(#${u}-sp)`}>
+          {[...PANES, [652, 72] as [number, number]].map(([x, w]) => {
+            const out = (n: number) => (x + n - 600) * 0.07;
+            return (
+              <g key={x}>
+                {Array.from({ length: 6 }, (_, i) => (
+                  <path key={i} d={`M${x + 8 - i * 3} 628H${x + w - 8 + i * 3}L${(x + w - 6 + i * 9 + out(w)).toFixed(0)} 700H${(x + 6 - i * 9 + out(0)).toFixed(0)}Z`} opacity=".19" />
+                ))}
+              </g>
+            );
+          })}
+        </g>
+        <path d="M0 671H1200" stroke="#fff" strokeOpacity=".4" strokeWidth="2" />
+        <path d="M0 675H1200" stroke="#1b1840" strokeOpacity=".4" strokeWidth="6" />
+        <Lin id={`${u}-ps`} stops={[[0, "#1b1840", 0.66], [1, "#1b1840", 0.04]]} />
+        <path d="M592 633H610L600 698H560Z" fill={`url(#${u}-ps)`} />
+        <Grain id={`${u}-gg`} x={0} y={622} w={1200} h={78} o={0.045} k={31} />
+      </>
+    );
+  },
   art: (v) => {
     const c = pal(v);
     const u = v.uid;
     return (
       <>
-        <Shadow v={v} k="a" cx={600} cy={626} rx={600} ry={22} o={0.5} />
+        <Shadow v={v} k="a" cx={600} cy={627} rx={590} ry={11} o={0.8} />
         <rect x="80" y="30" width="1040" height="596" fill={c.bottle} />
         <Field v={v} id="w" x={80} y={36} cols={26} rows={9} t={40} skip={(i, j) => i >= 2 && i < 10 && j >= 1 && j < 8} shades={{ slip: "#1b5a49", tin: "#23705c", deep: "#0b382e" }} />
+        {/* glaze: every tile catches the light along two edges */}
+        <pattern id={`${u}-gl`} x="80" y="36" width="40" height="40" patternUnits="userSpaceOnUse">
+          <path d="M3 2.6H37.4V37" fill="none" stroke="#fff" strokeOpacity=".13" strokeWidth="1.2" />
+        </pattern>
+        <path d="M80 36H1120V396H80ZM160 76V356H480V76Z" fillRule="evenodd" fill={`url(#${u}-gl)`} />
+        <Lin id={`${u}-lit`} x2={1} y2={0.1} stops={[[0, "#120d44", 0.4], [0.3, "#120d44", 0.15], [0.6, "#120d44", 0], [0.84, "#ffd9c4", 0.02], [1, "#ffe0cd", 0.22]]} />
+        <radialGradient id={`${u}-sh`} cx="960" cy="110" r="330" gradientUnits="userSpaceOnUse" gradientTransform="translate(0 40) scale(1 .62)">
+          <stop offset="0" stopColor="#fff0e2" stopOpacity=".42" />
+          <stop offset=".4" stopColor="#ffdccb" stopOpacity=".16" />
+          <stop offset="1" stopColor="#ffdccb" stopOpacity="0" />
+        </radialGradient>
+        <rect x="80" y="36" width="1040" height="364" fill={`url(#${u}-lit)`} />
+        <rect x="80" y="36" width="1040" height="364" fill={`url(#${u}-sh)`} />
         <Mk v={v} x={200} y={96} s={240} fill={c.slip} on={c.bottle} cut="large" />
-        <g>
-          <rect x="60" y="22" width="1080" height="14" fill={c.tin} />
-          <rect x="80" y="400" width="1040" height="58" fill={c.tin} />
-          <T v={v} x={108} y={441} fs={40} fill={inkOn(v, c.bottle, c.tin)}>
-            {`${v.b.name} ${v.b.trade}`}
-          </T>
-          <U fine v={v} x={1092} y={436} fs={20} fill={c.plum} anchor="end">
-            Wall tile, made to order
-          </U>
-        </g>
-        <Lin id={`${u}-in`} stops={[[0, "#f9e3d3"], [1, "#e9b79c"]]} />
-        {[108, 372, 760, 964].map((x, i) => (
+        <Lin id={`${u}-dn`} stops={[[0, "#04150f", 0.6], [1, "#04150f", 0]]} />
+        <rect x="80" y="36" width="1040" height="26" fill={`url(#${u}-dn)`} />
+        <Lin id={`${u}-cp`} x2={1} y2={0} stops={[[0, "#a9a4ce"], [0.5, c.tin], [1, "#fff6ea"]]} />
+        <rect x="60" y="22" width="1080" height="14" fill={`url(#${u}-cp)`} />
+        <rect x="60" y="33" width="1080" height="3" fill="#2b2260" opacity=".34" />
+        {/* the fascia stands a hand proud of the wall */}
+        <rect x="74" y="400" width="1052" height="58" fill={c.tin} />
+        <Lin id={`${u}-fa`} x2={1} y2={0} stops={[[0, "#2b2260", 0.2], [0.45, "#2b2260", 0.02], [1, "#ffe0c8", 0.3]]} />
+        <rect x="74" y="400" width="1052" height="58" fill={`url(#${u}-fa)`} />
+        <path d="M74 401H1126" stroke="#fff" strokeWidth="2" />
+        <T v={v} x={108} y={441} fs={40} fill={inkOn(v, c.bottle, c.tin)}>
+          {`${v.b.name} ${v.b.trade}`}
+        </T>
+        <U fine v={v} x={1092} y={436} fs={20} fill={c.plum} anchor="end">
+          Wall tile, made to order
+        </U>
+        <Lin id={`${u}-wa`} x2={1} y2={0} stops={[[0, "#120d44", 0.46], [0.5, "#120d44", 0.08], [1, "#ffd9c4", 0.14]]} />
+        <rect x="80" y="458" width="1040" height="168" fill={`url(#${u}-wa)`} />
+        <rect x="80" y="458" width="1040" height="26" fill={`url(#${u}-dn)`} />
+        {/* the rooms behind the glass: lamps high, light falling down the back wall */}
+        <Lin id={`${u}-in`} stops={[[0, "#f6c9a4"], [0.3, "#ffeacd"], [0.86, "#f3c19c"], [0.87, "#c98a72"], [1, "#a96a60"]]} />
+        <radialGradient id={`${u}-lp`}>
+          <stop offset="0" stopColor="#fffaf0" />
+          <stop offset=".3" stopColor="#fff3dc" stopOpacity=".7" />
+          <stop offset="1" stopColor="#fff3dc" stopOpacity="0" />
+        </radialGradient>
+        {PANES.map(([x, w]) => (
           <g key={x}>
-            <rect x={x} y="478" width={i < 2 ? 244 : i === 2 ? 184 : 128} height="120" fill={`url(#${u}-in)`} />
+            <rect x={x - 6} y="472" width={w + 12} height="132" fill="#08271f" />
+            <rect x={x} y="478" width={w} height="120" fill={`url(#${u}-in)`} />
           </g>
         ))}
-        {/* inside: sample boards and a table */}
         <g>
-          {[128, 178, 228, 278].map((x, i) => (
-            <rect key={x} x={x} y="498" width="40" height="58" fill={[c.bottle, c.slip, c.tin, c.plum][i]} />
+          {[148, 198, 248, 298].map((x, i) => (
+            <g key={x}>
+              <rect x={x - 23} y="504" width="40" height="58" fill="#7a3f3a" opacity=".3" />
+              <rect x={x - 20} y="501" width="40" height="58" fill={[c.bottle, c.slip, c.tin, c.plum][i]} />
+              <path d={`M${x - 20} 501.8H${x + 20}`} stroke="#fff" strokeOpacity=".6" strokeWidth="1.6" />
+            </g>
           ))}
-          <path d="M392 566H596M412 566V598M576 566V598" stroke={c.plum} strokeWidth="5" />
-          <rect x="430" y="546" width="46" height="20" fill={c.bottle} />
-          <rect x="484" y="552" width="60" height="14" fill={c.slip} />
-          <Field v={v} id="i" x={780} y={494} cols={5} rows={3} t={28} shades={{ slip: c.bottle, tin: c.felt ?? "#d58f7f", deep: c.bottle }} />
+          <path d="M112 562H348" stroke="#7a3f3a" strokeOpacity=".55" strokeWidth="3" />
+          <ellipse cx="492" cy="592" rx="112" ry="6" fill="#5a2a30" opacity=".4" />
+          <path d="M392 566H596M412 566V592M576 566V592" stroke={c.plum} strokeWidth="5" />
+          <rect x="430" y="546" width="46" height="18" fill={c.bottle} />
+          <rect x="484" y="552" width="60" height="12" fill={c.slip} />
+          <path d="M430 547H476M484 553H544M392 564H596" stroke="#fff" strokeOpacity=".6" strokeWidth="1.6" />
+          <Field v={v} id="i" x={782} y={496} cols={5} rows={3} t={28} shades={{ slip: c.bottle, tin: c.felt ?? "#d58f7f", deep: c.bottle }} />
+          <rect x="985" y="503" width="80" height="80" fill="#7a3f3a" opacity=".3" />
+          <rect x="988" y="498" width="80" height="80" fill={c.bottle} />
+          <Mk v={v} x={1000} y={510} s={56} fill={c.slip} on={c.bottle} />
         </g>
-        <path d="M108 598L190 478H230L148 598ZM372 598L470 478H492L394 598ZM760 598L838 478H866L788 598Z" fill="#fff" opacity=".2" />
+        {[170, 290, 446, 538, 852, 1028].map((x, i) => (
+          <g key={x}>
+            <circle cx={x} cy="495" r={i > 3 ? 26 : 40} fill={`url(#${u}-lp)`} clipPath={`url(#${u}-gp)`} />
+            <path d={`M${x} 478V488`} stroke={c.plum} strokeWidth="1.6" />
+            <path d={`M${x - 9} 494Q${x - 8} 487 ${x} 487T${x + 9} 494Z`} fill={c.plum} />
+          </g>
+        ))}
+        <clipPath id={`${u}-gp`}>
+          {PANES.map(([x, w]) => (
+            <rect key={x} x={x} y="478" width={w} height="120" />
+          ))}
+        </clipPath>
+        {/* the reveal’s shade, the sky in the glass, a stone sill */}
+        <Lin id={`${u}-rv`} stops={[[0, "#3a2030", 0.5], [1, "#3a2030", 0]]} />
+        <Lin id={`${u}-gs`} x2={0.7} y2={1} stops={[[0, "#c9c4f0", 0.5], [0.5, "#c9c4f0", 0.1], [1, "#c9c4f0", 0]]} />
+        {PANES.map(([x, w]) => (
+          <g key={x}>
+            <rect x={x} y="478" width={w} height="9" fill={`url(#${u}-rv)`} />
+            <path d={`M${x} 598V552L${x + 62} 478H${x + 96}L${x + 8} 598Z`} fill={`url(#${u}-gs)`} />
+            <path d={`M${x + 24} 598L${x + 112} 478H${x + 120}L${x + 32} 598Z`} fill={`url(#${u}-gs)`} />
+            <rect x={x - 10} y="600" width={w + 20} height="6" fill={c.tin} />
+            <rect x={x - 10} y="606" width={w + 20} height="7" fill="#04150f" opacity=".4" />
+          </g>
+        ))}
+        {/* the door */}
+        <rect x="634" y="472" width="108" height="154" fill="#08271f" />
         <rect x="640" y="478" width="96" height="148" fill={c.slip} />
+        <rect x="649" y="487" width="78" height="98" fill="#b77f74" />
         <rect x="652" y="490" width="72" height="92" fill={`url(#${u}-in)`} />
-        <circle cx="726" cy="566" r="4" fill={c.plum} />
-        <Person x={600} y={634} h={106} />
-        <rect x="988" y="500" width="80" height="80" fill={c.bottle} />
-        <Mk v={v} x={1000} y={512} s={56} fill={c.slip} on={c.bottle} />
-        <Lin id={`${u}-lit`} x2={1} y2={0.3} stops={[[0, "#1b1452", 0.34], [0.5, "#1b1452", 0.03], [0.8, "#ffd9c4", 0.02], [1, "#ffe0cd", 0.1]]} />
-        <rect x="80" y="36" width="1040" height="590" fill={`url(#${u}-lit)`} />
+        <circle cx="690" cy="506" r="30" fill={`url(#${u}-lp)`} opacity=".8" />
+        <path d="M652 582V556L706 490H722L652 576Z" fill={`url(#${u}-gs)`} />
+        <Lin id={`${u}-ds`} x2={1} y2={0} stops={[[0, "#5b1f2c", 0.26], [0.4, "#5b1f2c", 0.02], [1, "#fff", 0.22]]} />
+        <path d="M640 478H736V626H640ZM652 490V582H724V490Z" fillRule="evenodd" fill={`url(#${u}-ds)`} />
+        <rect x="640" y="478" width="96" height="9" fill={`url(#${u}-rv)`} />
+        <path d="M730 548V584" stroke={c.plum} strokeWidth="3.6" strokeLinecap="round" />
+        <rect x="628" y="622" width="120" height="6" fill={c.tin} />
+        <Grain id={`${u}-gw`} x={80} y={36} w={1040} h={590} o={0.03} k={31} />
+        <Person x={600} y={634} h={106} fill="#1d1a34" />
+        <path d="M611 546q3 4 3.4 11l2 22M608.6 584l-1.6 40" fill="none" stroke="#ffe0cd" strokeOpacity=".85" strokeWidth="1.6" strokeLinecap="round" />
       </>
     );
   },
@@ -254,14 +365,36 @@ const CARTON: Thing = {
   h: 700,
   mark: [92, 296, 96],
   mm: 90,
-  set: () => <rect width="620" height="700" fill="#f6f4ec" />,
+  set: (v) => {
+    const u = v.uid;
+    return (
+      <>
+        {/* the van’s own paper and lamps */}
+        <Lin id={`${u}-bk`} stops={[[0, "#e6aca4"], [0.42, "#f5c4b6"], [0.62, "#eeb4a8"], [0.74, "#e2a39a"], [1, "#efbcae"]]} />
+        <rect width="620" height="700" fill={`url(#${u}-bk)`} />
+        <Light v={v} w={620} h={700} glow={0.95} shade={0} warm="#ffece0" />
+        <Lin id={`${u}-vg`} x2={1} y2={0} stops={[[0, "#6f5a9c", 0.42], [0.5, "#6f5a9c", 0.08], [1, "#6f5a9c", 0]]} />
+        <rect width="620" height="700" fill={`url(#${u}-vg)`} />
+        {/* the box in the floor, barely */}
+        <radialGradient id={`${u}-rf`}>
+          <stop offset="0" stopColor="#0e4538" stopOpacity=".5" />
+          <stop offset=".6" stopColor="#0e4538" stopOpacity=".18" />
+          <stop offset="1" stopColor="#0e4538" stopOpacity="0" />
+        </radialGradient>
+        <ellipse cx="300" cy="540" rx="300" ry="96" fill={`url(#${u}-rf)`} />
+        <Grain id={`${u}-gr`} x={0} y={0} w={620} h={700} o={0.03} k={31} />
+      </>
+    );
+  },
   art: (v) => {
     const c = pal(v);
     const u = v.uid;
     // Two faces of a box seen from its corner: a sheared front and side under a sheared lid.
     return (
       <>
-        <Shadow v={v} k="k" cx={330} cy={516} rx={330} ry={110} o={0.62} />
+        {/* away from the lamp, and tight where the box meets the floor */}
+        <Fall d="M314 567L78 466L314 372L550 466Z" x={-92} y={14} o={0.8} n={16} spread={2.2} />
+        <path d="M74 465L314 568L554 465" fill="none" stroke="#0b0a20" strokeOpacity=".5" strokeWidth="7" strokeLinejoin="round" />
         <clipPath id={`${u}-lid`}>
           <rect width="300" height="300" />
         </clipPath>
@@ -270,11 +403,17 @@ const CARTON: Thing = {
             <rect width="300" height="300" fill={c.bottle} />
             <g clipPath={`url(#${u}-lid)`}>
               <Field v={v} id="l" x={0} y={0} cols={6} rows={6} t={50} />
+              <Lin id={`${u}-ld`} x2={1} y2={0} stops={[[0, "#1b1452", 0.3], [0.4, "#1b1452", 0.04], [0.7, "#fff3e8", 0.1], [1, "#fff3e8", 0.42]]} />
+              <rect width="300" height="300" fill={`url(#${u}-ld)`} />
+              <path d="M0 147.5H300" stroke="#04150f" strokeOpacity=".5" strokeWidth="1.6" />
+              <path d="M0 149.4H300" stroke="#fff" strokeOpacity=".28" strokeWidth="1.2" />
             </g>
           </g>
         </g>
         <g transform="matrix(.8 .34 0 1 74 230)">
           <rect width="300" height="236" fill={c.bottle} />
+          <Lin id={`${u}-fc`} x2={1} y2={0.5} stops={[[0, "#120d44", 0.4], [0.6, "#120d44", 0.12], [1, "#120d44", 0.04]]} />
+          <rect width="300" height="236" fill={`url(#${u}-fc)`} />
           <Mk v={v} x={28} y={38} s={98} fill={c.slip} on={c.bottle} />
           <T v={v} x={v.rule === "crowd" ? 120 : 138} y={78} fs={v.rule === "crowd" ? 40 : 24.5} fill={inkOn(v, c.slip, c.bottle)}>
             Saggar
@@ -288,15 +427,18 @@ const CARTON: Thing = {
           </U>
         </g>
         <g transform="matrix(.8 -.34 0 1 314 332)">
-          <rect width="300" height="236" fill="#0a362c" />
-          <rect x="0" y="0" width="300" height="236" fill="#1b1452" opacity=".12" />
+          <rect width="300" height="236" fill="#155040" />
+          <Lin id={`${u}-sd`} x2={1} y2={0} stops={[[0, "#0a362c", 0.5], [0.5, "#0a362c", 0.1], [1, "#ffdccb", 0.26]]} />
+          <rect width="300" height="236" fill={`url(#${u}-sd)`} />
+          <Lin id={`${u}-ff`} stops={[[0, "#04150f", 0], [0.7, "#04150f", 0.04], [1, "#04150f", 0.4]]} />
+          <rect width="300" height="236" fill={`url(#${u}-ff)`} />
           <T v={v} x={26} y={60} fs={27} fill={c.slip}>
             This way up.
           </T>
           <path d="M40 200V120M22 140l18-22 18 22M92 200V120M74 140l18-22 18 22" stroke={c.slip} strokeWidth="7" fill="none" />
         </g>
-        <path d="M74 230L314 332V568" stroke="#fff" strokeOpacity=".25" strokeWidth="2" fill="none" />
-        <Lin id={`${u}-bx`} x2={1} y2={0.2} stops={[[0, "#fff", 0.1], [1, "#fff", 0]]} />
+        <path d="M74 230L314 332" stroke="#d9cdf0" strokeOpacity=".4" strokeWidth="2" fill="none" />
+        <path d="M554 230L314 332V568" stroke="#ffe9dc" strokeOpacity=".7" strokeWidth="2" fill="none" />
       </>
     );
   },
@@ -314,6 +456,8 @@ const APRON: Thing = {
     <>
       <rect width="620" height="700" fill="#0e4538" />
       <Field v={v} id="bg" x={-30} y={-10} cols={8} rows={9} t={86} shades={{ slip: "#125143", tin: "#175c4c", deep: "#0b392e" }} />
+      <Light v={v} w={620} h={700} glow={0.42} shade={0.5} />
+      <Grain id={`${v.uid}-gr`} x={0} y={0} w={620} h={700} o={0.035} k={31} />
     </>
   ),
   art: (v) => {
@@ -322,7 +466,7 @@ const APRON: Thing = {
     const d = "M212 160H408C414 246 438 300 508 322L520 640Q520 650 508 650H112Q100 650 100 640L112 322C182 300 206 246 212 160Z";
     return (
       <>
-        <Shadow v={v} k="p" cx={326} cy={440} rx={300} ry={290} o={0.7} />
+        <Fall d={d} x={-30} y={26} o={0.72} />
         <path d="M220 164C232 90 280 62 310 60C340 62 388 90 400 164" fill="none" stroke={c.plum} strokeWidth="13" />
         <circle cx="310" cy="58" r="11" fill={c.tin} />
         <path d={d} fill={c.slip} />
@@ -350,7 +494,13 @@ const PLANNER: Thing = {
   h: 700,
   mark: [186, 104, 38],
   mm: 7,
-  set: () => <rect width="620" height="700" fill="#3a2030" />,
+  set: (v) => (
+    <>
+      <rect width="620" height="700" fill="#3a2030" />
+      <Light v={v} w={620} h={700} glow={0.42} shade={0.4} warm="#f5b8a8" />
+      <Grain id={`${v.uid}-gr`} x={0} y={0} w={620} h={700} o={0.03} k={31} />
+    </>
+  ),
   art: (v) => {
     const c = pal(v);
     const r = (v.shape as TilesShape).soft * 5;
@@ -389,8 +539,11 @@ const BLADE: Thing = {
   mm: 480,
   set: (v) => (
     <>
-      <Lin id={`${v.uid}-bw`} x2={1} stops={[[0, "#d8d5e6"], [1, "#f6e2d8"]]} />
+      <Lin id={`${v.uid}-bw`} x2={1} y2={0.2} stops={[[0, "#8f8cc4"], [0.36, "#bab1d8"], [0.7, "#e6cbd4"], [1, "#fbdcc8"]]} />
       <rect width="620" height="700" fill={`url(#${v.uid}-bw)`} />
+      <Light v={v} w={620} h={700} glow={0.6} shade={0.12} warm="#fff0e2" />
+      <Grain id={`${v.uid}-gr`} x={0} y={0} w={620} h={700} o={0.04} k={31} />
+      <path d="M40 92H456M54 184L130 92M190 92V126M398 92V126" stroke="#1c1838" strokeOpacity=".18" strokeWidth="10" fill="none" />
     </>
   ),
   art: (v) => {
@@ -400,16 +553,17 @@ const BLADE: Thing = {
     return (
       <>
         <rect width="54" height="700" fill={c.bottle} />
+        <path d="M52.6 0V700" stroke="#ffdccb" strokeOpacity=".55" strokeWidth="2.8" />
         <path d="M54 78H470M54 168L140 78" stroke={c.plum} strokeWidth="9" fill="none" />
         <path d="M206 78V112M414 78V112" stroke={c.plum} strokeWidth="5" />
-        <Cast x={170} y={110} w={286} h={280} o={0.3} />
+        <Cast x={152} y={122} w={286} h={280} o={0.42} />
         <rect x="170" y="110" width="280" height="280" rx={r} fill={c.slip} />
-        <rect x="450" y="118" width="10" height="266" fill="#c98f84" />
+        <path d="M446 111L460 118V384L446 389Z" fill="#ffdccf" />
         <Mk v={v} x={206} y={146} s={208} fill={c.bottle} on={c.slip} />
-        <Lin id={`${u}-g`} x2={1} y2={1} stops={[[0, "#fff", 0.45], [0.4, "#fff", 0], [1, "#3a2030", 0.12]]} />
+        <Lin id={`${u}-g`} x1={1} x2={0} y2={1} stops={[[0, "#fff6ea", 0.4], [0.4, "#fff", 0], [1, "#3a2030", 0.16]]} />
         <rect x="170" y="110" width="280" height="280" rx={r} fill={`url(#${u}-g)`} />
         <path d="M206 390V432M414 390V432" stroke={c.plum} strokeWidth="5" />
-        <Cast x={92} y={432} w={436} h={(plate(v).length - 1) * 58 + 104} o={0.3} />
+        <Cast x={78} y={442} w={436} h={(plate(v).length - 1) * 58 + 104} o={0.3} />
         <rect x="92" y="432" width="436" height={(plate(v).length - 1) * 58 + 104} rx={r / 2} fill={c.tin} />
         <Lines v={v} x={122} y={501} fs={50} fill={v.rule === "pair" ? badOn(v.b, c.tin) : c.bottle} lines={plate(v)} />
       </>

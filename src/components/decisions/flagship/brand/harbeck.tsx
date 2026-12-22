@@ -1,72 +1,169 @@
-import { Cast, Grain, Lin, Lines, Lock, Mk, Person, Phone, Shadow, T, U, inkOn, pal, wrap, type Thing, type View } from "./parts";
+import { Cast, Fall, Grain, Light, Lin, Lines, Lock, Mk, Person, Phone, Shadow, T, U, inkOn, pal, wrap, type Thing } from "./parts";
 
 /* Harbeck Towage, applied. Elevations: the working drawings a painter and a sign maker would be given. */
 
-const sky = (v: View, w: number, h: number, top = "#c9c8e6", low = "#f7dccb") => (
-  <>
-    <Lin id={`${v.uid}-sky`} stops={[[0, top], [0.55, "#e4dcec"], [1, low]]} />
-    <rect width={w} height={h} fill={`url(#${v.uid}-sky)`} />
-  </>
-);
-
+/* The same first light as the tug: a low sun off to the right, the quay still wet, and the night shift’s lamp behind the door. */
 const SHED: Thing = {
   id: "shed",
   name: "Line shed",
-  about: "The line shed on the quay, its mark nearly eight meters tall",
+  about: "The line shed on the quay at first light, its mark nearly eight meters tall and the big door half up",
   w: 1200,
   h: 700,
   mark: [150, 236, 330],
   mm: 7700,
-  set: (v) => (
-    <>
-      {sky(v, 1200, 700)}
-      <rect y="596" width="1200" height="104" fill="#a9a6ba" />
-      <rect y="596" width="1200" height="5" fill="#d9d4de" />
-      <path d="M0 640H1200" stroke="#8f8ca4" strokeWidth="2" />
-    </>
-  ),
-  art: (v) => {
+  set: (v) => {
     const c = pal(v);
     const u = v.uid;
     return (
       <>
+        <Lin id={`${u}-sky`} stops={[[0, "#a5a5d6"], [0.42, "#c9c4e4"], [0.7, "#f0d3cf"], [0.86, "#fbdcc2"]]} />
+        <rect width="1200" height="700" fill={`url(#${u}-sky)`} />
+        <radialGradient id={`${u}-sun`} cx="1190" cy="540" r="640" gradientUnits="userSpaceOnUse">
+          <stop offset="0" stopColor="#fff1dc" />
+          <stop offset=".14" stopColor="#ffe3c6" stopOpacity=".85" />
+          <stop offset=".5" stopColor="#ffd0b0" stopOpacity=".3" />
+          <stop offset="1" stopColor="#ffd0b0" stopOpacity="0" />
+        </radialGradient>
+        <rect width="1200" height="700" fill={`url(#${u}-sun)`} />
+        <path d="M0 560Q40 548 90 556V600H0ZM1100 566Q1150 552 1200 560V600H1100Z" fill="#8c86b4" opacity=".55" />
+        {/* the quay */}
+        <Lin id={`${u}-q`} stops={[[0, "#b9a9c2"], [0.3, "#908bb4"], [1, "#54538a"]]} />
+        <rect y="596" width="1200" height="104" fill={`url(#${u}-q)`} />
+        <Lin id={`${u}-qr`} x2={1} y2={0} stops={[[0, "#1b1452", 0.34], [0.4, "#1b1452", 0.06], [0.72, "#ffd7bd", 0.08], [1, "#ffdcc2", 0.72]]} />
+        <rect y="596" width="1200" height="104" fill={`url(#${u}-qr)`} />
+        {/* the shed upside down in the wet, thinning out */}
+        <Lin id={`${u}-rk`} stops={[[0, "#fff", 0.5], [0.5, "#fff", 0.2], [1, "#fff", 0]]} />
+        <mask id={`${u}-rm`} maskUnits="userSpaceOnUse" x="0" y="600" width="1200" height="100">
+          <rect y="600" width="1200" height="100" fill={`url(#${u}-rk)`} />
+          <path d="M60 622h210M330 616h120M180 640h330M70 662h180M420 658h240M900 620h210M960 646h190M820 666h170" stroke="#000" strokeOpacity=".5" strokeWidth="3" strokeLinecap="round" />
+        </mask>
+        <g mask={`url(#${u}-rm)`}>
+          <path d="M80 600H1120V700H80Z" fill={c.funnel} />
+          <path d="M170 634H252V700H170ZM378 634H460V700H378Z" fill={c.hull} />
+          <path d="M590 600H870V700H590Z" fill={c.hull} />
+          <path d="M598 600H866V676H598Z" fill="#ffd89c" />
+          <path d="M944 600H1020V700H944Z" fill={c.house} />
+        </g>
+        <path d="M0 636H1200" stroke="#3b3970" strokeOpacity=".34" strokeWidth="1.6" />
+        <path d="M0 637.6H1200" stroke="#fff" strokeOpacity=".16" strokeWidth="1" />
+        <path d="M236 600L60 700M480 600L420 700M730 600L742 700M980 600L1066 700" stroke="#3b3970" strokeOpacity=".2" strokeWidth="1.4" />
+        {/* lamplight under the big door and through the small one’s glass */}
+        <Lin id={`${u}-sp`} stops={[[0, "#fff0d4", 0.8], [0.35, "#ffdba8", 0.44], [1, "#ffcf98", 0.04]]} />
+        <g fill={`url(#${u}-sp)`}>
+          {Array.from({ length: 6 }, (_, i) => (
+            <path key={i} d={`M${600 - i * 2} 600H${862 + i * 2}L${890 + i * 20} 700H${566 - i * 22}Z`} opacity=".24" />
+          ))}
+          <path d="M962 604H1008L1022 660H958Z" opacity=".6" />
+        </g>
+        {/* long shadows, away from the sun */}
+        <Lin id={`${u}-ls`} x2={1} y2={0} stops={[[0, "#1b1840", 0], [1, "#1b1840", 0.62]]} />
+        <path d="M546 603V609L330 627Q318 624 326 620L520 606Z" fill={`url(#${u}-ls)`} />
+        <path d="M1074 598V604L920 616V608ZM1160 598V604L1010 618V609Z" fill={`url(#${u}-ls)`} />
+        <Grain id={`${u}-gg`} x={0} y={596} w={1200} h={104} o={0.045} k={31} />
+      </>
+    );
+  },
+  art: (v) => {
+    const c = pal(v);
+    const u = v.uid;
+    const wall = "M80 600V214L600 128L1120 214V600Z";
+    return (
+      <>
         <defs>
           <pattern id={`${u}-cor`} width="12" height="12" patternUnits="userSpaceOnUse">
-            <rect width="4" height="12" fill="#5c3b00" opacity=".1" />
-            <rect x="8" width="1.5" height="12" fill="#fff" opacity=".16" />
+            <rect width="3" height="12" fill="#5c3b00" opacity=".1" />
+            <rect x="3" width="2" height="12" fill="#5c3b00" opacity=".17" />
+            <rect x="8.5" width="1.6" height="12" fill="#fff" opacity=".24" />
           </pattern>
-          <Lin id={`${u}-lit`} x2={1} y2={0.25} stops={[[0, "#2b2260", 0.3], [0.45, "#2b2260", 0.04], [0.75, "#ffd9c4", 0], [1, "#ffe9d6", 0.14]]} />
+          <Lin id={`${u}-lit`} x2={1} y2={0.16} stops={[[0, "#2b2260", 0.34], [0.3, "#2b2260", 0.11], [0.62, "#2b2260", 0], [0.8, "#ffe3c6", 0.06], [1, "#ffeeda", 0.42]]} />
+          <Lin id={`${u}-ft`} stops={[[0, "#2b2260", 0], [0.72, "#2b2260", 0.02], [1, "#2b2260", 0.26]]} />
+          <clipPath id={`${u}-wl`}>
+            <path d={wall} />
+          </clipPath>
+          <Lin id={`${u}-in`} stops={[[0, "#fff3d8"], [0.6, "#ffd89c"], [1, "#f1ad62"]]} />
+          <Lin id={`${u}-rd`} stops={[[0, "#060709", 0.75], [0.16, "#060709", 0.1], [0.8, "#fff", 0.02], [1, "#fff", 0.1]]} />
         </defs>
-        <Shadow v={v} k="a" cx={600} cy={602} rx={620} ry={26} o={0.5} />
-        <path d="M80 600V214L600 128L1120 214V600Z" fill={c.funnel} />
-        <path d="M80 600V214L600 128L1120 214V600Z" fill={`url(#${u}-cor)`} />
+        <Shadow v={v} k="a" cx={570} cy={602} rx={600} ry={15} o={0.75} />
+        <path d={wall} fill={c.funnel} />
+        <path d={wall} fill={`url(#${u}-cor)`} />
+        <g clipPath={`url(#${u}-wl)`}>
+          <Grain id={`${u}-gw`} x={80} y={128} w={1040} h={472} o={0.045} k={31} />
+        </g>
         <Mk v={v} x={150} y={236} s={330} fill={c.hull} on={c.funnel} cut="large" />
+        <g clipPath={`url(#${u}-wl)`}>
+          <path d={wall} fill={`url(#${u}-ft)`} />
+          <path d={wall} fill={`url(#${u}-lit)`} />
+          {/* under the eaves */}
+          {Array.from({ length: 8 }, (_, i) => (
+            <path key={i} d={`M60 214L600 125L1140 214v${8 + i * 4}L600 ${133 + i * 4}L60 ${222 + i * 4}Z`} fill="#2b1a3a" opacity=".1" />
+          ))}
+          <rect x="80" y="586" width="1040" height="14" fill="#5d587c" />
+          <rect x="80" y="586" width="1040" height="1.6" fill="#ffe3c6" opacity=".5" />
+        </g>
         <T v={v} x={v.rule === "crowd" ? 470 : 590} y={306} fs={86} fill={inkOn(v, c.hull, c.funnel)}>
           {v.b.name}
         </T>
+        {/* the big door, half up on a lit shed */}
+        <rect x="582" y="338" width="296" height="262" fill="#3a2718" opacity=".34" />
+        <rect x="590" y="346" width="280" height="254" fill={`url(#${u}-in)`} />
+        <radialGradient id={`${u}-gb`} cx="730" cy="530" r="120" gradientUnits="userSpaceOnUse" gradientTransform="translate(0 265) scale(1 .5)">
+          <stop offset="0" stopColor="#fffdf4" />
+          <stop offset="1" stopColor="#fffdf4" stopOpacity="0" />
+        </radialGradient>
+        <rect x="590" y="522" width="280" height="64" fill={`url(#${u}-gb)`} />
+        <path d="M680 522V586M790 522V586" stroke="#c98a52" strokeOpacity=".5" strokeWidth="3" />
+        <path d="M590 586H870V600H590Z" fill="#b9713a" opacity=".5" />
+        <g fill="#3b2440">
+          <path d="M612 592q0 -5 4 -5q-5 -5 0 -9q-4 -5 1 -9q-2 -7 6 -7h40q8 0 6 7q5 4 1 9q5 4 0 9q4 0 4 5Z" />
+          <path d="M786 592q0 -5 4 -5q-5 -5 0 -9q-2 -7 6 -7h46q8 0 6 7q5 4 0 9q4 0 4 5Z" />
+          <path d="M748 516H752V592H748Z" opacity=".7" />
+        </g>
+        <path d="M614 587h58M613 578h60M614 569h58M788 587h64M787 578h66" stroke="#ffd9a4" strokeOpacity=".55" strokeWidth="1.6" fill="none" />
         <g>
-          <rect x="590" y="346" width="280" height="254" fill={c.hull} />
-          {Array.from({ length: 15 }, (_, i) => (
-            <rect key={i} x="590" y={346 + i * 16.9} width="280" height="1.6" fill="#fff" opacity=".1" />
+          <rect x="590" y="346" width="280" height="176" fill={c.hull} />
+          {Array.from({ length: 10 }, (_, i) => (
+            <path key={i} d={`M590 ${362 + i * 16}H870`} stroke="#fff" strokeOpacity=".13" strokeWidth="1.4" />
           ))}
           <T v={v} x={614} y={462} fs={104} fill={c.funnel} raw>
             4
           </T>
-          <rect x="584" y="338" width="292" height="9" fill={c.house} />
+          <rect x="590" y="346" width="280" height="176" fill={`url(#${u}-rd)`} />
+          <rect x="590" y="515" width="280" height="8" fill="#2f3440" />
+          <rect x="590" y="521.6" width="280" height="2" fill="#ffe9c6" />
         </g>
+        <path d="M590 346H598V600H590Z" fill="#17131f" opacity=".55" />
+        <path d="M866 346H870V600H866Z" fill="#ffe9c6" opacity=".45" />
+        <rect x="580" y="334" width="300" height="11" fill={c.house} />
+        <rect x="580" y="342" width="300" height="3" fill="#2b2260" opacity=".3" />
+        {/* the small door, its glass lit from inside */}
+        <rect x="938" y="440" width="88" height="160" fill="#3a2718" opacity=".34" />
         <rect x="944" y="446" width="76" height="154" fill={c.house} />
-        <rect x="954" y="458" width="56" height="52" fill="#4b4a68" />
-        <path d="M954 510V458H1010Z" fill="#fff" opacity=".25" />
+        <Lin id={`${u}-sd`} x2={1} y2={0} stops={[[0, "#2b2260", 0.26], [0.5, "#2b2260", 0.05], [1, "#fff", 0.2]]} />
+        <rect x="944" y="446" width="76" height="154" fill={`url(#${u}-sd)`} />
+        <rect x="951" y="455" width="62" height="58" fill="#8d87a4" />
+        <rect x="954" y="458" width="56" height="52" fill={`url(#${u}-in)`} />
+        <path d="M954 510V486L982 458H998L954 502Z" fill="#fff" opacity=".4" />
+        <path d="M982 458V510" stroke="#8d87a4" strokeWidth="2.4" />
         <circle cx="1009" cy="534" r="3.4" fill={c.hull} />
+        <path d="M932 440H1034V456L932 462Z" fill="#2b1a3a" opacity=".3" />
         <path d="M926 430H1038L1046 440H918Z" fill={c.hull} />
+        <path d="M926 430H1038" stroke="#ffe3c6" strokeOpacity=".7" strokeWidth="1.6" />
+        {/* downpipe on the sun side */}
+        <rect x="1088" y="222" width="8" height="364" fill="#7a4b00" opacity=".34" />
+        <rect x="1095" y="214" width="9" height="374" fill={c.hull} />
+        <rect x="1101" y="214" width="2" height="374" fill="#ffe3c6" opacity=".7" />
         <path d="M66 218L600 128L1134 218V204L600 112L66 204Z" fill={c.hull} />
-        <path d="M80 600V214L600 128L1120 214V600Z" fill={`url(#${u}-lit)`} />
+        <path d="M66 204L600 112" stroke="#b9b6e6" strokeOpacity=".5" strokeWidth="2" />
+        <path d="M600 112L1134 204V217" fill="none" stroke="#ffe3c6" strokeOpacity=".95" strokeWidth="2.6" />
         <g fill={c.hull}>
           <path d="M1064 600v-22c0-4-8-5-8-12 0-5 5-7 14-7s14 2 14 7c0 7-8 8-8 12v22Z" />
           <path d="M1150 600v-22c0-4-8-5-8-12 0-5 5-7 14-7s14 2 14 7c0 7-8 8-8 12v22Z" />
         </g>
+        <path d="M1079 561q5 2 4 6q-1 5 -6 8v23M1165 561q5 2 4 6q-1 5 -6 8v23" fill="none" stroke="#ffd9bd" strokeWidth="2.2" strokeLinecap="round" />
         <path d="M1078 574Q1114 596 1144 574" fill="none" stroke={c.house} strokeWidth="4.5" />
+        <path d="M1078 576.5Q1114 598.5 1144 576.5" fill="none" stroke="#6a608c" strokeOpacity=".6" strokeWidth="1.6" />
         <Person x={540} y={606} h={76} />
+        <path d="M547.6 541q2.6 2 3 7l1.6 16M546.6 566l-1 32" fill="none" stroke="#ffd9a4" strokeOpacity=".9" strokeWidth="1.5" strokeLinecap="round" />
       </>
     );
   },
@@ -277,12 +374,39 @@ const COAT: Thing = {
   h: 700,
   mark: [232, 214, 156],
   mm: 260,
-  set: (v) => (
-    <>
-      <Lin id={`${v.uid}-w`} x2={1} stops={[[0, "#bcbad4"], [0.6, "#dcd6e2"], [1, "#f3dfd6"]]} />
-      <rect width="620" height="700" fill={`url(#${v.uid}-w)`} />
-    </>
-  ),
+  set: (v) => {
+    const u = v.uid;
+    return (
+      <>
+        {/* the changing room: painted boards, a peg rail, the same low sun coming in from the right */}
+        <Lin id={`${u}-w`} x2={1} y2={0.2} stops={[[0, "#7f7db4"], [0.34, "#a9a4ce"], [0.68, "#dcc6d6"], [1, "#fbdcc6"]]} />
+        <rect width="620" height="700" fill={`url(#${u}-w)`} />
+        <path d="M70 0V700M148 0V700M226 0V700M304 0V700M382 0V700M460 0V700M538 0V700M616 0V700" stroke="#3b3970" strokeOpacity=".2" strokeWidth="2" />
+        <path d="M71.8 0V700M149.8 0V700M227.8 0V700M305.8 0V700M383.8 0V700M461.8 0V700M539.8 0V700" stroke="#fff" strokeOpacity=".26" strokeWidth="1.4" />
+        <radialGradient id={`${u}-wl`} cx="640" cy="150" r="470" gradientUnits="userSpaceOnUse">
+          <stop offset="0" stopColor="#fff1dc" stopOpacity=".85" />
+          <stop offset=".5" stopColor="#ffdcc2" stopOpacity=".28" />
+          <stop offset="1" stopColor="#ffdcc2" stopOpacity="0" />
+        </radialGradient>
+        <rect width="620" height="700" fill={`url(#${u}-wl)`} />
+        <Lin id={`${u}-rs`} stops={[[0, "#1c1838", 0.34], [1, "#1c1838", 0]]} />
+        <rect y="60" width="620" height="22" fill={`url(#${u}-rs)`} />
+        <Lin id={`${u}-ra`} x2={1} y2={0} stops={[[0, "#c3bfdc"], [0.6, "#ece4ea"], [1, "#fff3e6"]]} />
+        <rect y="26" width="620" height="34" fill={`url(#${u}-ra)`} />
+        <rect y="26" width="620" height="2" fill="#fff" opacity=".7" />
+        <g>
+          {[106, 514].map((x) => (
+            <g key={x}>
+              <ellipse cx={x - 9} cy="55" rx="13" ry="11" fill="#1c1838" opacity=".2" />
+              <circle cx={x} cy="44" r="9" fill="#14181b" />
+              <path d={`M${x + 1} 37.6a7 7 0 0 1 5.4 6`} stroke="#ffe3c6" strokeWidth="1.8" fill="none" strokeLinecap="round" />
+            </g>
+          ))}
+        </g>
+        <Grain id={`${u}-gw`} x={0} y={0} w={620} h={700} o={0.035} k={31} />
+      </>
+    );
+  },
   art: (v) => {
     const c = pal(v);
     const u = v.uid;
@@ -291,13 +415,14 @@ const COAT: Thing = {
     const slR = "M452 120C500 138 528 168 540 230L586 560Q588 576 574 580L524 592Q510 594 507 580L492 440Z";
     return (
       <>
-        <Shadow v={v} k="b" cx={330} cy={400} rx={330} ry={330} o={0.32} />
+        <Fall d={`${body}${slL}${slR}`} x={-30} y={24} o={0.7} />
         <path d="M310 40v34M286 74q24-22 48 0" stroke="#4b4a68" strokeWidth="6" fill="none" strokeLinecap="round" />
         <path d={slL} fill={c.funnel} />
         <path d={slR} fill={c.funnel} />
-        <Lin id={`${u}-sl`} x2={1} y2={0} stops={[[0, "#3a2100", 0.3], [0.5, "#3a2100", 0.1], [1, "#3a2100", 0.34]]} />
+        <Lin id={`${u}-sl`} x2={1} y2={0} stops={[[0, "#2b2260", 0.42], [0.5, "#3a2100", 0.14], [1, "#3a2100", 0.38]]} />
+        <Lin id={`${u}-sr`} x2={1} y2={0} stops={[[0, "#3a2100", 0.3], [0.45, "#3a2100", 0.04], [0.8, "#fff3dc", 0.34], [1, "#fff3dc", 0.12]]} />
         <path d={slL} fill={`url(#${u}-sl)`} />
-        <path d={slR} fill={`url(#${u}-sl)`} />
+        <path d={slR} fill={`url(#${u}-sr)`} />
         <path d="M47 482l84 12-3 34-85-13ZM573 482l-84 12 3 34 85-13Z" fill="#dfe0e6" />
         <path d={body} fill={c.funnel} />
         <path d="M226 94C262 118 358 118 394 94L386 74C360 92 260 92 234 74Z" fill={c.hull} />
@@ -319,7 +444,7 @@ const COAT: Thing = {
         <T v={v} x={310} y={v.rule === "crowd" ? 384 : 412} fs={v.rule === "crowd" ? 46 : 32} fill={inkOn(v, c.hull, c.funnel)} anchor="middle">
           {v.b.name}
         </T>
-        <Lin id={`${u}-f`} x2={1} y2={0} stops={[[0, "#3a2100", 0.26], [0.14, "#3a2100", 0.04], [0.5, "#fff", 0.06], [0.8, "#fff", 0.1], [0.9, "#3a2100", 0.02], [1, "#3a2100", 0.2]]} />
+        <Lin id={`${u}-f`} x2={1} y2={0} stops={[[0, "#2b2260", 0.42], [0.16, "#2b2260", 0.16], [0.46, "#fff", 0.02], [0.78, "#fff3dc", 0.2], [0.93, "#fff3dc", 0.3], [1, "#3a2100", 0.16]]} />
         <path d={body} fill={`url(#${u}-f)`} />
         <path d="M172 230C190 320 170 380 176 436M462 236C444 320 456 380 450 436M178 620C182 636 176 646 178 654M250 610C246 630 252 644 248 654M402 612C398 634 404 644 400 654" stroke="#3a2100" strokeOpacity=".13" strokeWidth="5" fill="none" strokeLinecap="round" />
         <path d="M168 122C214 150 406 150 452 122" stroke="#3a2100" strokeOpacity=".3" strokeWidth="2" fill="none" />
@@ -336,14 +461,18 @@ const SIGN: Thing = {
   h: 700,
   mark: [148, 116, 104],
   mm: 100,
-  set: () => (
+  set: (v) => (
     <>
+      {/* a container side: each rib turns one face to the sun */}
       <rect width="620" height="700" fill="#8e2f1f" />
-      <g fill="#fff" opacity=".045">
-        {Array.from({ length: 12 }, (_, i) => (
-          <rect key={i} x={i * 56} width="28" height="700" />
-        ))}
-      </g>
+      <pattern id={`${v.uid}-rb`} width="56" height="56" patternUnits="userSpaceOnUse">
+        <rect width="28" height="56" fill="#fff" opacity=".05" />
+        <rect x="24" width="6" height="56" fill="#ffd9c4" opacity=".16" />
+        <rect x="-1" width="8" height="56" fill="#1b1452" opacity=".2" />
+      </pattern>
+      <rect width="620" height="700" fill={`url(#${v.uid}-rb)`} />
+      <Light v={v} w={620} h={700} glow={0.42} shade={0.5} />
+      <Grain id={`${v.uid}-gr`} x={0} y={0} w={620} h={700} o={0.045} k={31} />
     </>
   ),
   art: (v) => {
@@ -351,7 +480,7 @@ const SIGN: Thing = {
     const u = v.uid;
     return (
       <>
-        <Cast x={104} y={72} w={412} h={548} o={0.42} />
+        <Cast x={96} y={76} w={412} h={548} o={0.5} />
         <rect x="104" y="72" width="412" height="548" rx="10" fill={c.house} />
         <rect x="104" y="72" width="412" height="548" rx="10" fill="none" stroke="#fff" strokeWidth="2" />
         <Lock v={v} x={148} y={116} s={104} fill={c.hull} on={c.house} />
@@ -367,7 +496,7 @@ const SIGN: Thing = {
             <path d={`M${x - 4} ${y - 3}l8 6`} stroke="#5c5a70" strokeWidth="2" />
           </g>
         ))}
-        <Lin id={`${u}-en`} x2={1} y2={1} stops={[[0, "#fff", 0.4], [0.35, "#fff", 0], [0.7, "#2b2260", 0], [1, "#2b2260", 0.14]]} />
+        <Lin id={`${u}-en`} x1={1} x2={0} y2={1} stops={[[0, "#fff6ea", 0.2], [0.3, "#fff", 0], [0.6, "#2b2260", 0], [1, "#2b2260", 0.2]]} />
         <rect x="104" y="72" width="412" height="548" rx="10" fill={`url(#${u}-en)`} />
       </>
     );
@@ -382,7 +511,12 @@ const DOCKET: Thing = {
   h: 700,
   mark: [112, 88, 74],
   mm: 16,
-  set: () => <rect width="760" height="700" fill="#14181b" />,
+  set: (v) => (
+    <>
+      <rect width="760" height="700" fill="#14181b" />
+      <Light v={v} w={760} h={700} glow={0.3} shade={0.4} warm="#f3c6b4" />
+    </>
+  ),
   art: (v) => {
     const c = pal(v);
     const ink = inkOn(v, c.hull, c.house);
@@ -437,7 +571,13 @@ const APP: Thing = {
   h: 700,
   mark: [184, 104, 40],
   mm: 7,
-  set: () => <rect width="620" height="700" fill="#f7b90c" />,
+  set: (v) => (
+    <>
+      <rect width="620" height="700" fill="#f7b90c" />
+      <Light v={v} w={620} h={700} glow={0.6} shade={0.42} warm="#fff0d6" />
+      <Grain id={`${v.uid}-gr`} x={0} y={0} w={620} h={700} o={0.03} k={31} />
+    </>
+  ),
   art: (v) => {
     const c = pal(v);
     const sag = "sag" in v.shape ? v.shape.sag : 0;

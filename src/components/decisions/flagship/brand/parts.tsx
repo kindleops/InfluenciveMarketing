@@ -186,6 +186,34 @@ export function Cast({ x, y, w, h, o = 0.3 }: { x: number; y: number; w: number;
   );
 }
 
+/** The one light every setting shares: warm from the upper right, indigo in the shade on the left. Two painted rectangles. */
+export function Light({ v, w, h, glow = 0.4, shade = 0.34, warm = "#ffdccb" }: { v: View; w: number; h: number; glow?: number; shade?: number; warm?: string }) {
+  const id = `${v.uid}-lt`;
+  return (
+    <>
+      <radialGradient id={`${id}g`} cx={w * 0.9} cy={h * 0.14} r={w} gradientUnits="userSpaceOnUse">
+        <stop offset="0" stopColor={warm} stopOpacity={glow} />
+        <stop offset=".45" stopColor={warm} stopOpacity={glow * 0.36} />
+        <stop offset="1" stopColor={warm} stopOpacity="0" />
+      </radialGradient>
+      <Lin id={`${id}s`} x1={0} y1={1} x2={0.8} y2={0.1} stops={[[0, "#1b1452", shade], [0.45, "#1b1452", shade * 0.36], [1, "#1b1452", 0]]} />
+      <rect width={w} height={h} fill={`url(#${id}s)`} />
+      <rect width={w} height={h} fill={`url(#${id}g)`} />
+    </>
+  );
+}
+
+/** The soft shadow of any outline: the same path, drawn wider and fainter each time. */
+export function Fall({ d, x, y, o = 0.4, n = 14, spread = 4, fill = "#1c1838" }: { d: string; x: number; y: number; o?: number; n?: number; spread?: number; fill?: string }) {
+  return (
+    <g fill={fill} stroke={fill} strokeLinejoin="round">
+      {Array.from({ length: n }, (_, i) => (
+        <path key={i} d={d} transform={`translate(${+((x * (i + 1)) / n).toFixed(1)} ${+((y * (i + 1)) / n).toFixed(1)})`} strokeWidth={i * spread} opacity={((o * 2.2 * (n - i)) / (n * (n + 1))).toFixed(4)} />
+      ))}
+    </g>
+  );
+}
+
 /** 56 by 56 pixels of dust, black and white, tiling. */
 const GRAIN =
   "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADgAAAA4AgMAAADV6NONAAAADFBMVEUAAAAAAAD////////F8ns1AAAABHRSTlP/Wlr/YeuRXgAAA1NJREFUeNoBSAO3/AOlGHTV7WlzkjfyNYUBAwQ/74MFBBUI/fhA8/UBTgRBbwJ8wEDchgIAj1hKWgNWFhkZZBTOFEC4270OSAL9/K8QEXaRxj37oUWtXAPg88+aAfYp/kEIuS4ChwEoifRQCWNJVGsB+gbYHgIMuUEDfYbxqwFA8arAMAK0oEMd8BO/2O8/8EAYBgNw3hqipFoA80rAPGwY1wPzSiV+ySfxBRaqL6Pn/gKfw0TsXCz//MxAOQELegNfsT4jXI/H+Q4O+cniYwO4y3eO/hv6gO/GG8RP9gQBI2w+7zQhADVAy//+3QIMzR+U1TDh7tHQNSC8wAMtNjHmx+mG9pdcAPzf0wT//t/zI/yM7zwgbgFYXwPG5yQdOiitd/M6Cak+pwNOAjD/BrUYLh52+wYj/gJRmECsAef644XsMeaA1QG/8PZb5+gLzl2Q6ecvEgMbFv0/6wDlSZpAIPPN7QPN8S9rTw1J6zyr2FRKxwI/DEM87/wwFTzG1sTVggQicNb/IsjqncNNsHDsyALv3yD/1IBBwPmA7aLFiAT2vGD7Ff/M6IwYB4M8DwI1D1D1U5nnXNUBS/b1vQN08wISrBP8ywFXgAJiBgTPC+JjTUOEEP39RCy7IAIMySUF/C0B9xO1cP9TpwIZEc8tiRR/RTHAwOpRAAMpdffbSLsqJuMiwzPgQALp6WLMI7HxFfWLMHioGgNT192oC1yV54ULztAuNgQQwOPAI0UaAKjxVDwc7AO5FzTsrhbEIwZB5vTO4wP/5N1BtPUBqs8IefI77gJDFOEAmPEr1c43FITvrQMg60omCw5OTOrY4NfXNgRPJPASRP073xyUWsYCQQDllCba2v+VRu5B5qpH1gMvymHnN3TSWeHgC0UBrgIv8kMWBvoO//IE7DzPcwP4Cu+x02b3zdQ9Ef1D5QLxVc/LMR0B8ZT091agnwModPk0A9umE/W0KAUepwOtQ+3pHe+oS7XVHRkz5QGk+fPSh2wAsPxFd9r+GQLBzQD4AMAAAEDUrL4JqwI/+xU9FBTYYSdlkTGR+ANkH8dYvQ8Z7k/pPvn1WwK0Nvp17K7/sMEbWsQXAQTXs0JlGPM3G/QQ7bzbhQNFLfA76BgbBSi/LDzCCDG7i39ume+iAAAAAElFTkSuQmCC";
