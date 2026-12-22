@@ -420,11 +420,39 @@ def shoot(name, loc, to, lens=35, size=(1200, 750), f=0.0, exp=0.0):
     S.camera = o
     S.view_settings.exposure = exp
     S.render.resolution_x, S.render.resolution_y = size
+    S.render.resolution_percentage = int(os.environ.get("SCALE", 100))
     S.render.filepath = os.path.join(OUT, f"{NAME}-{name}.png")
     bpy.ops.render.render(write_still=True)
 
 
 WIDE, TALL, HALF = (1200, 750), (720, 960), (880, 660)
+
+
+def want(*names):
+    """Props that only some views need are built for those views."""
+    return not ONLY or any(n in ONLY for n in names)
+
+
+def torus(p, r, tube, m, a0=0.0, a1=math.tau, axis="y", seg=48):
+    """A ring, or an arc of one, standing in the plane across `axis`."""
+    pts = []
+    for i in range(seg + 1):
+        a = a0 + (a1 - a0) * i / seg
+        u, v = r * math.cos(a), r * math.sin(a)
+        pts.append(Vector(p) + (Vector((u, 0, v)) if axis == "y" else Vector((u, v, 0))))
+    for a, b in zip(pts, pts[1:]):
+        cyl(a, b, tube, m, seg=14)
+
+
+def ribbon(line, w, m, thick=0.0015):
+    """A strip of paper `w` deep in y, following (x, z) points."""
+    bm = bmesh.new()
+    v = [(bm.verts.new((x, 0, z)), bm.verts.new((x, w, z))) for x, z in line]
+    for a, b in zip(v, v[1:]):
+        bm.faces.new([a[0], b[0], b[1], a[1]])
+    o = put(bm, m, True)
+    o.modifiers.new("t", "SOLIDIFY").thickness = thick
+    return o
 
 
 # ---------- scenes ----------
@@ -534,6 +562,52 @@ def tools():
         o.modifiers.new("t", "SOLIDIFY").thickness = 0.0009
         o.location = (0.52 + random.gauss(0, 0.16), 0.06 + random.gauss(0, 0.13), 0.0)
         o.rotation_euler = (0, 0, random.random() * 6.3)
+    leather = mat("#6b3f26", 0.6, c2="#7d4d30", scale=14, bump=0.25, bscale=70)
+    if want("knife"):
+        # a marking knife on a board of pale wood, a line cut beside it, its sheath above
+        pale = wood("#d9b98a", "#e8cfa6", "x", 0.55, 4)
+        box(-1.75, -0.86, 0, -0.75, -0.34, 0.035, pale, 0.004)
+        dark = mat("#5b4028", 0.9)
+        box(-1.6, -0.715, 0.0351, -0.95, -0.713, 0.0356, dark)
+        for i in range(3):
+            box(-1.5 + i * 0.18, -0.86, 0.0351, -1.498 + i * 0.18, -0.713, 0.0356, dark)
+        prism([(-1.42, -0.62), (-1.16, -0.62), (-1.155, -0.605), (-1.16, -0.578), (-1.36, -0.578)], 0.038, 0.047, steel, bevel=0.0015).rotation_euler = (0, 0, 0)
+        k = bpy.context.scene.collection.objects[-1]
+        me = k.data
+        for v in me.vertices:
+            v.co = Vector((v.co.x, v.co.z, v.co.y))
+        cyl((-1.17, -0.599, 0.052), (-0.86, -0.599, 0.052), 0.021, rose, 0.024, bevel=0.006)
+        cyl((-1.185, -0.599, 0.05), (-1.165, -0.599, 0.052), 0.0225, brass)
+        prism([(-1.5, 0.0), (-1.2, 0.0), (-1.2, 0.012), (-1.5, 0.012)], -0.49, -0.4, leather, bevel=0.004).location = (0.06, 0, 0.037)
+        for i in range(13):
+            cyl((-1.42 + i * 0.021, -0.482, 0.05), (-1.41 + i * 0.021, -0.482, 0.05), 0.0018, pale, seg=6)
+    if want("rule"):
+        # a folding rule, half open: four boxwood legs, brass at the joints
+        boxwd = wood("#d8ab52", "#e6c274", "x", 0.4, 6, 0.3)
+        ink = mat("#2a2118", 0.8)
+        L, wd = 0.62, 0.062
+        x, y, a = 1.02, -0.74, math.radians(16)
+        for i in range(4):
+            o = box(0, -wd / 2, 0, L, wd / 2, 0.014, boxwd, 0.002)
+            z = 0.002 + 0.0145 * (i % 2)
+            c, s_ = math.cos(a), math.sin(a)
+            parts = [o, box(-0.012, -wd / 2 - 0.001, -0.0005, 0.05, wd / 2 + 0.001, 0.0148, brass, 0.002), box(L - 0.05, -wd / 2 - 0.001, -0.0005, L + 0.012, wd / 2 + 0.001, 0.0148, brass, 0.002)]
+            for k in range(35):
+                h = 0.03 if k % 4 == 0 else 0.018 if k % 2 == 0 else 0.011
+                parts.append(box(0.055 + k * 0.0148, -wd / 2 + 0.002, 0.0142, 0.0565 + k * 0.0148, -wd / 2 + 0.002 + h, 0.0145, ink))
+            for p in parts:
+                p.location, p.rotation_euler = (x, y, z), (0, 0, a)
+            x, y = x + L * c, y + L * s_
+            cyl((x, y, 0), (x, y, 0.034), 0.02, brass, bevel=0.003)
+            a += math.pi - math.radians(33) if i % 2 == 0 else -(math.pi - math.radians(33))
+    if want("handles"):
+        # turned handles, drying on their pegs
+        box(1.1, 0.1, 0.0, 2.15, 0.5, 0.05, top, 0.006)
+        woods = [ash, rose, wood("#b98654", "#d7ab78", "z", 0.45, 6)]
+        for r in range(3):
+            for i in range(9):
+                h = random.uniform(0.92, 1.08)
+                lathe([(0.001, 0), (0.017, 0), (0.021, 0.02 * h), (0.0275, 0.09 * h), (0.024, 0.16 * h), (0.017, 0.19 * h), (0.02, 0.205 * h), (0.012, 0.225 * h), (0.001, 0.227 * h)], woods[(i * 2 + r) % 3 if (i + r) % 4 else 0], (1.17 + i * 0.112, 0.17 + r * 0.125, 0.05))
     # planes on the shelf behind, out of focus
     box(-2.2, 1.2, 0.62, 2.2, 1.5, 0.66, top, 0.004)
     for i in range(7):
@@ -549,6 +623,11 @@ def tools():
     shoot("tall", (-0.62, -1.3, 0.86), (0.06, -0.1, -0.02), 50, TALL, 5.0, 0.35)
     shoot("one", (0.12, -1.35, 0.42), (0.55, -0.5, 0.0), 70, HALF, 3.6, 0.3)
     shoot("two", (-1.25, -0.8, 0.36), (-0.6, 0.2, 0.14), 58, HALF, 3.2, 0.3)
+    shoot("knife", (-1.02, -1.42, 0.62), (-1.2, -0.6, 0.02), 62, HALF, 5, 0.4)
+    shoot("rule", (1.0, -1.5, 0.75), (1.32, -0.62, 0.0), 58, HALF, 6, 0.4)
+    shoot("handles", (1.1, -0.62, 0.42), (1.62, 0.3, 0.14), 58, HALF, 3.2, 0.3)
+    shoot("near", (0.95, -0.95, 0.42), (0.03, 0.0, 0.07), 56, HALF, 4, 0.35)
+    shoot("bench", (2.05, -0.75, 0.5), (0.0, 0.0, 0.1), 40, HALF, 4, 0.35)
 
 
 def adobe():
@@ -618,6 +697,9 @@ def adobe():
     shoot("wide", (1.6, -8.4, 1.75), (0.1, 3.2, 2.35), 31, WIDE, 0, 0.75)
     shoot("tall", (2.2, -3.2, 1.5), (0.95, 5, 1.72), 36, TALL, 0, 0.85)
     shoot("one", (6.0, 2.3, 1.6), (-2.6, 4.3, 1.6), 30, HALF, 0, 0.85)
+    shoot("near", (4.0, -4.4, 1.6), (0.5, 5, 1.75), 38, HALF, 0, 0.85)
+    shoot("roofs", (11.5, -9.5, 8.6), (-1.2, 4.6, 2.6), 40, HALF, 0, 0.75)
+    shoot("door", (-3.4, 0.7, 1.45), (-3.15, 5, 1.32), 34, HALF, 0, 1.75)
 
 
 def suite():
@@ -657,6 +739,86 @@ def suite():
     shoot("room", (-1.0, -2.9, 1.35), (0.65, 3.6, 0.95), 28, WIDE, 0, 0.45)
     shoot("bed", (-1.9, 1.0, 1.25), (0.5, 3.5, 0.72), 34, HALF, 0, 0.45)
     shoot("hearth", (-0.5, 0.6, 1.2), (1.9, 3.6, 0.95), 34, HALF, 0, 0.45)
+
+
+def plaza():
+    """Another of the hotel's rooms: evening, indigo blankets, a carved headboard and a lamp each side."""
+    sky("#31487a", "#d99a7a", 0.55)
+    wall = mat("#b9674a", 0.95, c2="#c37253", scale=2, bump=0.25, bscale=18)
+    room(5.2, 3.9, 2.9, mat("#e6d8c5", 0.95, c2="#ecdfce", scale=2, bump=0.25, bscale=18), mat("#5d3a28", 0.5), [(0.6, 2.5, 0.35, 2.4)], wood("#33241a", "#4d3727", "z"), bars=(1, 2), back=wall)
+    dark = wood("#33211a", "#50362a", "z", 0.45)
+    linen = mat("#f4eee2", 0.95, c2="#fbf7ef", sheen=0.3, bump=0.1, bscale=90)
+    indigo = weave("#26345e", "#34467a")
+    ochre = weave("#c98f3c", "#d8a552")
+    for i in range(9):
+        lathe([(0.001, 0), (0.03, 0), (0.045, 0.12), (0.025, 0.24), (0.045, 0.4), (0.025, 0.52), (0.04, 0.62), (0.001, 0.63)], dark, (-0.8 + i * 0.2, 3.8, 0.72), 20)
+    box(-0.92, 3.74, 0.6, 0.92, 3.86, 0.74, dark, 0.01)
+    box(-0.92, 3.74, 1.33, 0.92, 3.86, 1.45, dark, 0.02)
+    box(-0.85, 1.7, 0.14, 0.85, 3.76, 0.36, dark, 0.02)
+    soft(-0.85, 1.7, 0.34, 0.85, 3.74, 0.66, linen, 0.015)
+    soft(-0.92, 1.64, 0.4, 0.92, 3.1, 0.75, indigo, 0.05, n=2.6)
+    soft(-0.93, 2.72, 0.5, 0.93, 3.12, 0.79, linen, 0.03, n=3)
+    soft(-0.95, 1.62, 0.44, 0.95, 2.1, 0.8, ochre, 0.04, n=3)
+    for x in (-0.82, 0.02):
+        soft(x, 3.26, 0.66, x + 0.8, 3.7, 1.1, linen, 0.05, n=3)
+    for x in (-1.38, 1.38):
+        box(x - 0.24, 3.36, 0, x + 0.24, 3.8, 0.54, dark, 0.02)
+        lathe([(0.001, 0), (0.08, 0), (0.12, 0.12), (0.05, 0.28), (0.001, 0.29)], mat("#2f5f66", 0.35, coat=0.6), (x, 3.58, 0.54))
+        lathe([(0.17, 0.32), (0.11, 0.54), (0.105, 0.54), (0.165, 0.32)], glow("#ffd59a", 3.4), (x, 3.58, 0.54))
+        lamp((x, 3.55, 1.0), 16, "#ffb86e")
+    rug = weave("#7a2f24", "#93402f")
+    box(-1.7, 0.3, 0.0, 1.7, 1.9, 0.014, rug, 0.004)
+    for k in range(4):
+        box(-1.7, 0.45 + k * 0.4, 0.012, 1.7, 0.52 + k * 0.4, 0.018, mat(["#e6d3b4", "#26345e"][k % 2], 0.95))
+    area((-2.5, 1.5, 1.5), (0.6, 2.4, 0.6), 1.8, 1.8, 26, "#9fb6ff")
+    shoot("one", (1.75, -0.9, 1.3), (-0.35, 3.2, 0.85), 32, HALF, 0, 0.75)
+
+
+def shower():
+    """The accessible room's bath: level floor, bench, bars, a shower that comes to the hand."""
+    sky("#dfe9f2", "#f4ebdd", 1.2)
+    tile = mat("#dfe6df", 0.25, c2="#e8eee6", scale=1.2, coat=0.3)
+    grout = mat("#b9c2b8", 0.9)
+    room(3.6, 2.6, 2.7, mat("#f0e9dc", 0.95), mat("#a98a72", 0.7), [(0.3, 1.2, 1.35, 2.3)], wood("#7a5a40", "#94714f", "z"), bars=(0, 1), back=grout)
+    sage = [mat(c, 0.22, coat=0.4) for c in ("#6f8f7f", "#7a9a89", "#658574", "#83a291")]
+    for i in range(24):
+        for j in range(18):
+            x, z = -1.8 + i * 0.152, 0.0 + j * 0.152
+            box(x, 2.565, z, x + 0.146, 2.6, z + 0.146, tile if z > 1.36 else sage[random.randrange(4)], 0.002)
+    for i in range(9):
+        for j in range(11):
+            box(-1.8 + i * 0.402, -1.8 + j * 0.402, 0, -1.8 + i * 0.402 + 0.396, -1.8 + j * 0.402 + 0.396, 0.006, mat("#b99a80", 0.6, c2="#c4a78d", scale=6), 0.002)
+    brass = mat("#b98c46", 0.24, 1.0)
+    teak = wood("#8a5c36", "#a87547", "x", 0.45)
+    for x0, x1, z in ((-1.35, -0.25, 0.88),):
+        cyl((x0, 2.47, z), (x1, 2.47, z), 0.02, brass)
+        for x in (x0, x1):
+            cyl((x, 2.47, z), (x, 2.57, z), 0.02, brass)
+            cyl((x, 2.555, z), (x, 2.567, z), 0.042, brass)
+    cyl((0.12, 2.47, 0.8), (0.12, 2.47, 1.9), 0.018, brass)
+    for z in (0.8, 1.9):
+        cyl((0.12, 2.47, z), (0.12, 2.57, z), 0.018, brass)
+    cyl((0.12, 2.45, 1.38), (0.12, 2.34, 1.44), 0.016, brass)
+    cyl((0.12, 2.36, 1.44), (0.12, 2.32, 1.4), 0.055, brass)
+    pts = [Vector((0.12 + 0.17 * math.sin(k / 24 * math.pi), 2.44, 1.36 - 0.52 * math.sin(k / 24 * math.pi) ** 0.7 + 0.0 * k)) for k in range(25)]
+    for a, b in zip(pts, pts[1:]):
+        cyl(a, b, 0.009, brass, seg=10)
+    cyl((0.12, 2.45, 1.08), (0.12, 2.57, 1.08), 0.05, brass)
+    for i in range(6):
+        box(-1.2, 2.06 + i * 0.075, 0.45, -0.4, 2.125 + i * 0.075, 0.48, teak, 0.004)
+    for x in (-1.12, -0.5):
+        cyl((x, 2.52, 0.2), (x, 2.12, 0.44), 0.013, brass)
+    towel = weave("#efe6d6", "#f8f2e6")
+    for i in range(3):
+        soft(-0.98, 2.14, 0.48 + i * 0.075, -0.62, 2.42, 0.56 + i * 0.075, [towel, weave("#a4553a", "#bb6a4a"), towel][i], 0.006, 2, 5)
+    box(0.85, 2.05, 0.8, 1.75, 2.56, 0.86, mat("#f4efe6", 0.25, coat=0.5), 0.02)
+    lathe([(0.001, 0), (0.12, 0), (0.2, 0.1), (0.19, 0.1), (0.11, 0.015), (0.001, 0.015)], mat("#e9e1d3", 0.3, coat=0.6), (1.3, 2.3, 0.86))
+    cyl((1.3, 2.565, 1.55), (1.3, 2.54, 1.55), 0.34, mat("#e6ecee", 0.03, 1.0), seg=64)
+    torus((1.3, 2.54, 1.55), 0.345, 0.018, teak)
+    lamp((0.2, 1.2, 2.3), 26, "#ffe0b8", 0.2)
+    sun(188, 40, 4.0, "#ffe6c4", 0.9)
+    area((0.4, -1.4, 2.3), (-0.2, 2.4, 0.9), 2, 1.4, 50, "#f2f5ff")
+    shoot("one", (0.75, -0.75, 1.35), (-0.2, 2.5, 0.98), 32, HALF, 0, 0.35)
 
 
 def office():
@@ -711,6 +873,10 @@ def office():
     shoot("one", (-0.75, 1.3, 1.3), (0.55, 2.5, 0.84), 40, HALF, 4, 0.35)
     shoot("two", (0.9, -1.3, 1.3), (-1.7, 1.7, 0.85), 32, HALF, 0, 0.35)
     shoot("three", (-0.3, 0.7, 1.5), (1.5, 3.3, 1.45), 38, HALF, 0, 0.35)
+    shoot("four", (-0.5, 1.75, 1.42), (0.12, 2.36, 0.77), 46, HALF, 4, 0.4)
+    shoot("five", (0.7, 0.7, 1.35), (-3.2, 3.2, 1.3), 34, HALF, 0, 0.3)
+    shoot("near", (-1.7, 0.5, 1.35), (0.75, 2.6, 0.95), 36, HALF, 0, 0.35)
+    shoot("six", (2.9, -0.4, 1.15), (-0.5, 1.6, 0.68), 40, HALF, 4, 0.35)
 
 
 def dental():
@@ -758,6 +924,18 @@ def dental():
     for i, c in enumerate(("#ffffff", "#dfe9e4", "#2f6d5a", "#ffffff", "#c9ad87")):
         lathe([(0.001, 0), (0.06, 0), (0.065, 0.14 + 0.04 * (i % 2)), (0.001, 0.15 + 0.04 * (i % 2))], mat(c, 0.4), (1.15 + i * 0.36, 4.25, 0.9))
     plant(-2.7, 3.75, 1.5, mat("#ffffff", 0.5), mat("#3d6b46", 0.45, c2="#588a5b"), 24)
+    if want("four"):
+        # on the tray: a milled crown on its block, a mirror, a probe
+        for i, y in enumerate((2.76, 2.82, 2.88)):
+            cyl((-0.5, y, 0.985), (-0.24, y + 0.01, 0.985), 0.005, metal, seg=12)
+            cyl((-0.24, y + 0.01, 0.985), (-0.2, y + 0.01, 0.995), 0.0025, metal, seg=8)
+        cyl((-0.2, 2.77, 0.994), (-0.198, 2.77, 0.999), 0.016, metal)
+        box(-0.14, 2.86, 0.975, -0.05, 2.95, 1.0, mat("#d9dfe6", 0.5), 0.004)
+        cream = mat("#f3ead8", 0.2, coat=0.7, sss=0.2)
+        for dx in (-0.012, 0.012):
+            for dy in (-0.011, 0.011):
+                ball((-0.095 + dx, 2.905 + dy, 1.024), 0.017, cream, (1, 1, 1.05), 0.1)
+        lathe([(0.001, 0), (0.017, 0), (0.025, 0.012), (0.026, 0.024), (0.001, 0.026)], cream, (-0.095, 2.905, 1.0))
     sun(196, 30, 4.6, "#ffeacb", 0.9)
     area((-3.3, 1.5, 1.6), (1, 2, 0.8), 3.6, 2.2, 120, "#eef4ff")
     shoot("wide", (-0.9, -2.7, 1.45), (0.4, 2.7, 1.0), 28, WIDE, 0, 0.15)
@@ -765,6 +943,10 @@ def dental():
     shoot("one", (-1.4, 1.1, 1.3), (0.9, 2.6, 1.05), 40, HALF, 4, 0.15)
     shoot("two", (-0.9, 1.3, 1.4), (0.15, 3.4, 1.05), 44, HALF, 0, 0.15)
     shoot("three", (1.2, 0.4, 1.4), (-2.4, 2.9, 0.85), 34, HALF, 0, 0.15)
+    shoot("four", (-0.05, 2.44, 1.2), (-0.17, 2.87, 0.99), 46, HALF, 6, 0.2)
+    shoot("five", (2.9, 0.1, 1.3), (1.15, 2.9, 0.72), 34, HALF, 0, 0.15)
+    shoot("near", (-2.2, 0.0, 1.5), (0.2, 2.3, 0.85), 38, HALF, 0, 0.15)
+    shoot("six", (-0.35, 0.9, 1.5), (0.95, 2.7, 1.88), 40, HALF, 0, 0.1)
 
 
 def siding(x0, x1, y, z0, z1, m, step=0.16, thick=0.03):
@@ -897,6 +1079,8 @@ def house():
     shoot("wide", (-5.4, -13.6, 1.75), (0.2, 0.8, 2.3), 34, WIDE, 0, 0.1)
     shoot("tall", (2.4, -7.4, 1.6), (0.1, 0.3, 1.95), 36, TALL, 0, 0.15)
     shoot("one", (-7.2, -4.6, 1.5), (0.6, -0.9, 1.7), 40, HALF, 0, 0.2)
+    shoot("near", (5.4, -9.6, 1.7), (0.1, 0.5, 2.2), 36, HALF, 0, 0.12)
+    shoot("two", (1.1, -5.4, 1.5), (-0.15, 0, 1.75), 42, HALF, 0, 0.25)
 
 
 def rehab():
@@ -940,6 +1124,10 @@ def rehab():
     shoot("one", (-0.1, 2.0, 0.8), (-2.0, 4.0, 0.3), 42, HALF, 3.2, 0.15)
     shoot("two", (-2.7, 0.2, 1.15), (1.4, 2.7, 0.8), 34, HALF, 0, 0.1)
     shoot("three", (-0.8, -2.8, 1.45), (1.9, 0.7, 0.6), 32, HALF, 0, 0.1)
+    shoot("four", (3.0, 1.0, 1.25), (-1.8, 2.5, 0.85), 34, HALF, 0, 0.1)
+    shoot("five", (0.3, 2.9, 1.5), (2.4, 4.9, 1.3), 34, HALF, 0, 0.1)
+    shoot("near", (-3.0, 1.9, 1.35), (1.8, 2.3, 0.8), 32, HALF, 0, 0.1)
+    shoot("six", (-0.9, -0.9, 1.2), (-2.9, 0.9, 0.3), 40, HALF, 4, 0.1)
 
 
 def roof():
@@ -1001,6 +1189,23 @@ def roof():
         p = a + uy * 2.3 + Vector((3.6 + 0.05 * i, 0, 0)) + n * (0.05 + i * 0.095)
         o.location = p
         o.rotation_euler = (ang, 0, 0.03 * i)
+    if want("skylight"):
+        # two skylights set into the slope, lit from the rooms under them
+        dk = mat("#33363b", 0.4, 0.7)
+        pane = glow("#7f97ad", 0.16)
+        pane.node_tree.nodes["Principled BSDF"].inputs["Roughness"].default_value = 0.04
+        pane.node_tree.nodes["Principled BSDF"].inputs["Coat Weight"].default_value = 1
+        for x in (-0.9, 0.75):
+            o = [box(-0.55, -0.8, 0.0, 0.55, 0.8, 0.13, dk, 0.012), box(-0.47, -0.72, 0.125, 0.47, 0.72, 0.136, pane)]
+            for p in o:
+                p.location, p.rotation_euler = a + uy * 2.7 + Vector((6.2 + x, 0, 0)), (ang, 0, 0)
+    if want("gutter"):
+        # the outlet, its bend and the pipe down the wall
+        cyl((1.9, -0.12, 2.9), (1.9, -0.12, 2.66), 0.05, white)
+        cyl((1.9, -0.12, 2.68), (1.9, 0.1, 2.42), 0.05, white)
+        cyl((1.9, 0.1, 2.44), (1.9, 0.1, 0), 0.05, white)
+        for z in (2.2, 1.2):
+            box(1.83, 0.04, z, 1.97, 0.2, z + 0.05, white, 0.004)
     trunk = mat("#4c4036", 0.95)
     leaf = mat("#5b7040", 0.85, c2="#86934f", scale=2)
     for x, y, h in ((-9.5, 6, 9), (9.5, 8, 10.5), (-15, 12, 10)):
@@ -1011,6 +1216,135 @@ def roof():
     shoot("tall", (-3.4, -5.2, 2.3), (-1.0, 1.4, 3.75), 34, TALL, 0, 0.1)
     shoot("one", (0.2, 0.4, 5.3), (2.7, 2.9, 5.0), 40, HALF, 6, 0.05)
     shoot("two", (-4.6, -1.0, 4.3), (-2.4, 1.3, 3.8), 52, HALF, 4, 0.05)
+    shoot("near", (-2.0, -4.2, 6.6), (1.5, 2.3, 4.7), 36, HALF, 0, 0.05)
+    shoot("skylight", (-3.3, -1.5, 5.9), (0.15, 2.4, 4.7), 40, HALF, 0, 0.05)
+    shoot("gutter", (-0.3, -2.7, 1.95), (1.95, 0.05, 2.85), 46, HALF, 0, 0.15)
+    shoot("street", (7.5, -11.5, 1.7), (-0.6, 1.2, 3.5), 36, HALF, 0, 0.1)
+    shoot("ladder", (-0.2, -3.4, 1.5), (-1.95, -0.3, 3.3), 38, HALF, 0, 0.15)
+
+
+def linen_table(oak, fab):
+    """A round-legged table under a long cloth, laid for two."""
+    top = box(-0.95, 0.0, 0.7, 0.95, 0.9, 0.74, oak, 0.01)
+    for x in (-0.85, 0.85):
+        for y in (0.1, 0.8):
+            cyl((x, y, 0), (x, y, 0.7), 0.03, oak)
+    drape([top], (2.75, 1.8), 84, (0, 0.45, 0.8), fab[1], 60)
+    ware = mat("#e9e4da", 0.3, coat=0.5)
+    blue = mat("#6e7d8a", 0.35, coat=0.5)
+    for x in (-0.45, 0.42):
+        lathe([(0.001, 0), (0.1, 0), (0.165, 0.018), (0.165, 0.022), (0.1, 0.007), (0.001, 0.006)], ware, (x, 0.3, 0.757))
+        lathe([(0.001, 0), (0.05, 0), (0.085, 0.045), (0.082, 0.047), (0.046, 0.006), (0.001, 0.006)], blue, (x, 0.3, 0.766))
+        soft(x + 0.2, 0.18, 0.757, x + 0.32, 0.42, 0.775, fab[2], 0.004, 2, 5)
+    lathe([(0.001, 0), (0.07, 0), (0.1, 0.09), (0.045, 0.22), (0.05, 0.25), (0.04, 0.25), (0.001, 0.05)], ware, (0.02, 0.62, 0.757))
+    twig = mat("#6f6a4a", 0.9)
+    sage = mat("#7c8a63", 0.9, c2="#9aa57c", scale=6)
+    for i in range(8):
+        q = (random.gauss(0, 0.13), random.gauss(0, 0.08))
+        cyl((0.02, 0.62, 0.98), (0.02 + q[0], 0.62 + q[1], 1.2 + random.random() * 0.18), 0.003, twig, seg=6)
+        crown((0.02 + q[0], 0.62 + q[1], 1.22 + random.random() * 0.12), 0.06, sage, 90, 0.018, 1.4, 5)
+
+
+def waffle(c, c2):
+    """A cloth of small raised squares."""
+    m, nt, b = base("waffle")
+    b.inputs["Base Color"].default_value = (*lin(c), 1)
+    b.inputs["Roughness"].default_value = 0.95
+    b.inputs["Sheen Weight"].default_value = 0.4
+    ks = nt.nodes.new("ShaderNodeMath")
+    ks.operation = "MAXIMUM"
+    for i, d in enumerate(("X", "Z")):
+        w = nt.nodes.new("ShaderNodeTexWave")
+        w.bands_direction = d
+        w.inputs["Scale"].default_value = 11
+        nt.links.new(coords(nt), w.inputs["Vector"])
+        nt.links.new(w.outputs[1], ks.inputs[i])
+    r = nt.nodes.new("ShaderNodeValToRGB")
+    r.color_ramp.elements[0].color = (*lin(c2), 1)
+    r.color_ramp.elements[1].color = (*lin(c), 1)
+    nt.links.new(ks.outputs[0], r.inputs[0])
+    nt.links.new(r.outputs[0], b.inputs["Base Color"])
+    bp = nt.nodes.new("ShaderNodeBump")
+    bp.inputs["Strength"].default_value = 0.8
+    bp.inputs["Distance"].default_value = 0.012
+    nt.links.new(ks.outputs[0], bp.inputs["Height"])
+    nt.links.new(bp.outputs[0], b.inputs["Normal"])
+    return m
+
+
+def hung(x0, x1, y, z, long, back, m, sway=0.012):
+    """A towel over a rail: two falls and the bend between them."""
+    bm = bmesh.new()
+    n, k = 40, 60
+    path = [(-0.028, -long + long * i / 24) for i in range(25)] + [(0.028 * math.sin(a / 8 * math.pi - math.pi / 2), 0.028 * math.cos(a / 8 * math.pi - math.pi / 2)) for a in range(1, 8)] + [(0.028, -back * i / 24) for i in range(25)]
+    rows = []
+    for j, (dy, dz) in enumerate(path):
+        row = []
+        for i in range(n + 1):
+            u = i / n
+            f = min(1, -min(0, dz) / long)
+            row.append(bm.verts.new((x0 + (x1 - x0) * u, y + dy + sway * f * math.sin(u * 13 + 1) * (1 if dy < 0 else -1) - (0.01 * f if dy < 0 else 0), z + dz + 0.004 * math.sin(u * 7))))
+        rows.append(row)
+    for a, b in zip(rows, rows[1:]):
+        for i in range(n):
+            bm.faces.new([a[i], a[i + 1], b[i + 1], b[i]])
+    o = put(bm, m, True)
+    o.modifiers.new("t", "SOLIDIFY").thickness = 0.012
+
+
+def linen_towel(oak, fab):
+    """Waffle towels on a rail, and a pair folded on a stool."""
+    flax, sage = waffle("#e2d3b4", "#b8a47e"), waffle("#8a9a80", "#5f6f57")
+    cyl((-0.75, 1.5, 1.5), (1.0, 1.5, 1.5), 0.02, oak)
+    for x in (-0.6, 0.85):
+        cyl((x, 1.5, 1.5), (x, 2.0, 1.5), 0.016, oak)
+    hung(-0.5, 0.12, 1.5, 1.52, 0.95, 0.8, flax)
+    hung(0.22, 0.74, 1.5, 1.52, 0.72, 0.6, sage)
+    lathe([(0.001, 0), (0.22, 0), (0.22, 0.04), (0.001, 0.04)], oak, (0.62, 0.75, 0.46))
+    for i in range(3):
+        a = i * 2.1 + 0.4
+        cyl((0.62 + 0.2 * math.cos(a), 0.75 + 0.2 * math.sin(a), 0), (0.62 + 0.13 * math.cos(a), 0.75 + 0.13 * math.sin(a), 0.47), 0.016, oak)
+    for i, m in enumerate((sage, flax)):
+        soft(0.44, 0.6, 0.5 + i * 0.075, 0.8, 0.9, 0.58 + i * 0.075, m, 0.006, 2, 5)
+
+
+def linen_rolls(oak, fab):
+    """The five colours, on the roll."""
+    box(-1.6, 0.0, 0, 1.6, 1.4, 0.05, oak, 0.006)
+    x = -0.62
+    for i, k in enumerate((0, 4, 2, 3, 1)):
+        o = cyl((x, 0.12, 0.19), (x, 1.28, 0.19), 0.135, fab[k], bevel=0.012, seg=64)
+        cyl((x, 0.09, 0.19), (x, 1.31, 0.19), 0.03, mat("#b99f7c", 0.8))
+        line = [(x + 0.135 * math.cos(t), 0.19 + 0.137 * math.sin(t)) for t in [math.pi * (0.5 - j / 24) for j in range(25)]]
+        ribbon([(px, max(0.052, pz)) for px, pz in line], 1.12, fab[k], 0.004).location = (0, 0.14, 0)
+        x += 0.285
+    for i, k in enumerate((2, 0, 1, 4)):
+        c = box(-0.16, -0.11, 0, 0.16, 0.11, 0.006, fab[k], 0.002)
+        c.location, c.rotation_euler = (-0.15 + i * 0.1, -0.35 + 0.02 * i, 0.002 + i * 0.007), (0, 0, 0.5 - i * 0.24)
+
+
+def linen_parcel(oak, fab):
+    """A parcel in brown paper and string, on the packing bench."""
+    box(-1.2, 0.2, 0.42, 1.2, 1.1, 0.47, oak, 0.01)
+    paper = mat("#b08a5c", 0.8, c2="#ba9566", scale=5, bump=0.25, bscale=14)
+    cord = mat("#efe6d2", 0.9)
+    o = box(-0.3, -0.21, 0, 0.3, 0.21, 0.17, paper, 0.012)
+    o.location, o.rotation_euler = (0.05, 0.62, 0.47), (0, 0, 0.22)
+    parts = [box(-0.305, -0.005, -0.001, 0.305, 0.003, 0.176, cord, 0.002), box(-0.08, -0.215, -0.001, -0.072, 0.215, 0.176, cord, 0.002)]
+    for s_ in (-1, 1):
+        parts.append(ball((0, 0, 0), 0.034, cord, (1.5, 0.35, 0.16), sub=3))
+        parts[-1].rotation_euler.z = s_ * 0.6
+    c, s0 = math.cos(0.22), math.sin(0.22)
+    for i, p in enumerate(parts):
+        off = Vector((-0.076 + (0.035 if i == 3 else -0.035 if i == 2 else 0), 0, 0.18)) if i > 1 else Vector((0, 0, 0))
+        p.location = (0.05 + off.x * c - off.y * s0, 0.62 + off.x * s0 + off.y * c, 0.47 + off.z)
+        p.rotation_euler.z += 0.22
+    tag = box(0.09, -0.16, 0.171, 0.25, -0.05, 0.174, mat("#f6f1e6", 0.8), 0.001)
+    tag.location, tag.rotation_euler = (0.05, 0.62, 0.47), (0, 0, 0.22)
+    for i, k in enumerate((1, 0, 2)):
+        soft(0.55, 0.46, 0.47 + i * 0.06, 0.98, 0.86, 0.535 + i * 0.06, fab[k], 0.006, 2, 5)
+    lathe([(0.001, 0), (0.05, 0), (0.05, 0.09), (0.001, 0.09)], cord, (-0.5, 0.72, 0.47))
+    cyl((-0.5, 0.72, 0.44), (-0.5, 0.72, 0.59), 0.012, oak)
 
 
 def linen():
@@ -1020,6 +1354,18 @@ def linen():
     box(-4, -3, -0.1, 4, 2.1, 0, mat("#cbbfae", 0.9, c2="#d5cabb", scale=3, bump=0.1))
     oak = wood("#a57a4c", "#c49a69", "x", 0.55)
     fab = [weave(a, b) for a, b in (("#6e7d66", "#7f8e76"), ("#e9e0d0", "#f4ede0"), ("#b4694a", "#c57c5b"), ("#8e99a0", "#a2acb1"), ("#d8c6a6", "#e4d5ba"))]
+    if ONLY and want("table", "towel", "rolls", "parcel"):
+        extras = {"table": linen_table, "towel": linen_towel, "rolls": linen_rolls, "parcel": linen_parcel}
+        for k in ONLY:
+            extras[k](oak, fab)
+        for y in (-1.8, -0.7, 0.4):
+            box(-5.1, y, 0, -5, y + 0.1, 4, oak)
+        sun(196, 27, 4.4, "#ffdfba", 0.9)
+        area((-3, -2.5, 2.6), (0.2, 0.8, 0.6), 2, 2, 90, "#e9f0ff")
+        views = {"table": ((1.5, -2.1, 1.55), (-0.05, 0.35, 0.72), 40), "towel": ((0.75, -1.5, 1.2), (0.12, 1.05, 0.98), 46), "rolls": ((-0.9, -1.15, 0.95), (0.1, 0.55, 0.16), 46), "parcel": ((-0.75, -0.95, 1.05), (0.1, 0.62, 0.58), 50)}
+        for k in ONLY:
+            shoot(k, *views[k], HALF, 0, 0.1)
+        return
     # a bench with folded linen
     box(-0.2, 0.7, 0.42, 1.9, 1.25, 0.47, oak, 0.01)
     for x in (-0.05, 1.7):
@@ -1052,6 +1398,7 @@ def linen():
     shoot("wide", (0.25, -3.6, 1.15), (-0.05, 0.9, 0.82), 36, WIDE, 0, 0.1)
     shoot("tall", (-1.1, -1.7, 1.2), (-1.3, 1.1, 0.98), 40, TALL, 0, 0.1)
     shoot("one", (0.95, -0.5, 0.95), (0.5, 1.0, 0.72), 46, HALF, 3.5, 0.1)
+    shoot("near", (-0.35, -1.0, 1.3), (-1.3, 1.1, 1.15), 42, HALF, 0, 0.1)
     shoot("two", (-0.5, -2.0, 0.95), (0.55, -0.35, 0.32), 46, HALF, 4, 0.1)
 
 
@@ -1088,6 +1435,54 @@ def card():
             p.parent = e
         e.location, e.rotation_euler = loc, rot
     gold = mat("#d8b56c", 0.25, 1.0)
+    navy = mat("#24406c", 0.3, 0.55, coat=0.5)
+    sand = mat("#d9cfc2", 0.85)
+    if want("travel"):
+        # a card and a few coins on a folded map, a notebook under them
+        o = box(-0.55, -0.4, 0, 0.55, 0.4, 0.05, mat("#7a3a34", 0.6, c2="#86453d", bump=0.1), 0.012)
+        o.location, o.rotation_euler = (-3.0, -1.4, 0), (0, 0, 0.3)
+        for k in range(5):
+            prism([(-0.62 + k * 0.28, 0.052 + 0.02 * (k % 2)), (-0.34 + k * 0.28, 0.052 + 0.02 * ((k + 1) % 2)), (-0.34 + k * 0.28, 0.055 + 0.02 * ((k + 1) % 2)), (-0.62 + k * 0.28, 0.055 + 0.02 * (k % 2))], -0.45, 0.35, [mat("#dfe5d6", 0.9), mat("#cfd9dc", 0.9)][k % 2]).location = (-2.72, -1.2, 0)
+        road = mat("#c0785a", 0.9)
+        for k in range(5):
+            box(-0.6 + k * 0.28, -0.2 + 0.05 * (k % 3), 0.075, -0.36 + k * 0.28, -0.19 + 0.05 * (k % 3), 0.0765, road).location = (-2.72, -1.2, 0)
+        pay((-2.86, -1.32, 0.088), (0, 0, math.radians(-16)), navy, mat("#dfe6f5", 0.3, 0.8), gold)
+        for x, y, r, m in ((-2.3, -1.62, 0.075, gold), (-2.17, -1.5, 0.062, mat("#c9ccd2", 0.3, 1.0)), (-2.27, -1.45, 0.055, gold)):
+            cyl((x, y, 0.0), (x, y, 0.014), r, m, bevel=0.003, seg=48)
+    if want("phone"):
+        # a phone leaning on a block, its balance page drawn plainly
+        P = [box(-0.24, -0.5, -0.022, 0.24, 0.5, 0.0, mat("#23262e", 0.35, 0.7), 0.02), box(-0.222, -0.48, 0.0, 0.222, 0.48, 0.003, glow("#eef2fb", 0.9), 0.001)]
+        ui = [(-0.17, 0.3, 0.05, 0.36, "#1d3a66"), (-0.17, 0.2, 0.17, 0.27, "#1d3a66"), (-0.18, 0.02, 0.18, 0.15, "#2b4c7e")] + [(-0.17, -0.08 - k * 0.09, -0.02 + 0.04 * (k % 3), -0.055 - k * 0.09, "#93a0b8") for k in range(4)] + [(0.09, -0.08 - k * 0.09, 0.17, -0.055 - k * 0.09, "#1d3a66") for k in range(4)]
+        P += [box(x0, y0, 0.003, x1, y1, 0.0045, glow(c, 0.7)) for x0, y0, x1, y1, c in ui]
+        e = bpy.data.objects.new("e", None)
+        S.collection.objects.link(e)
+        for p in P:
+            p.parent = e
+        e.location, e.rotation_euler = (2.6, 0.12, 0.5), (math.radians(74), 0, math.radians(-12))
+        box(2.35, 0.32, 0, 2.95, 0.85, 0.72, white, 0.012)
+        cyl((3.2, 0.3, 0), (3.2, 0.3, 0.3), 0.17, mat("#e2b59a", 0.6), bevel=0.012, seg=64)
+    if want("lock"):
+        steel = mat("#c4c9d2", 0.22, 1.0)
+        box(-3.0, 0.1, 0, -2.5, 0.42, 0.42, mat("#2b4c7e", 0.3, coat=0.5), 0.06, 6)
+        torus((-2.75, 0.26, 0.55), 0.15, 0.034, steel, 0, math.pi)
+        for x in (-2.9, -2.6):
+            cyl((x, 0.26, 0.4), (x, 0.26, 0.56), 0.034, steel)
+        cyl((-2.75, 0.092, 0.24), (-2.75, 0.1, 0.24), 0.045, gold)
+        box(-2.76, 0.088, 0.17, -2.74, 0.1, 0.24, gold, 0.002)
+        pay((-2.28, -0.2, 0.006), (0, 0, math.radians(-24)), mat("#e8e9ee", 0.35, 0.3, coat=0.4), mat("#2b4c7e", 0.4), gold)
+    if want("receipt"):
+        slip = mat("#f7f5ef", 0.85, sss=0.1)
+        pts = [(-0.75 + k * 0.03, 0.003 + 0.02 * max(0, 1 - k / 9) ** 2 * 6) for k in range(30)]
+        pts += [(0.15 + 0.16 * math.sin(k / 30 * 4.6), 0.163 - 0.16 * math.cos(k / 30 * 4.6)) for k in range(31)]
+        o = ribbon(pts, 0.42, slip, 0.002)
+        o.location, o.rotation_euler = (2.5, -1.4, 0), (0, 0, 0.5)
+        ink = mat("#3d4a63", 0.9)
+        for k in range(7):
+            for x0, w in ((0.05, 0.16 + 0.05 * (k % 3)), (0.31, 0.06)):
+                b = box(-0.5 + k * 0.075, x0, 0.0052, -0.488 + k * 0.075, x0 + w, 0.006, ink)
+                b.location, b.rotation_euler = (2.5, -1.4, 0), (0, 0, 0.5)
+        cyl((2.55, -0.62, 0), (2.55, -0.62, 0.1), 0.13, block, bevel=0.012, seg=64)
+        cyl((2.12, -1.72, 0), (2.12, -1.72, 0.014), 0.075, gold, bevel=0.003, seg=48)
     pay((0.02, -0.02, 0.268), (math.radians(76), math.radians(3), math.radians(-14)), mat("#24406c", 0.3, 0.55, coat=0.5), mat("#dfe6f5", 0.3, 0.8), gold)
     pay((-0.86, -0.36, 0.006), (0, 0, math.radians(22)), mat("#e8e9ee", 0.35, 0.3, coat=0.4), mat("#2b4c7e", 0.4), gold)
     # leaf shadow from a window plant
@@ -1099,7 +1494,16 @@ def card():
     area((1.8, -2.4, 1.8), (0, 0, 0.3), 1.6, 1.6, 40, "#dce6ff")
     shoot("wide", (0.1, -2.35, 0.72), (0.06, 0.2, 0.3), 46, WIDE, 5, 0.1)
     shoot("tall", (-0.5, -2.2, 0.95), (0.05, 0.0, 0.33), 46, TALL, 5, 0.1)
+    if want("travel"):
+        shoot("travel", (-2.95, -2.75, 1.25), (-2.68, -1.35, 0.06), 48, HALF, 6, 0.15)
+    if want("phone"):
+        shoot("phone", (2.2, -1.75, 0.8), (2.68, 0.15, 0.46), 50, HALF, 5, 0.15)
+    if want("lock"):
+        shoot("lock", (-3.1, -1.6, 0.85), (-2.6, 0.1, 0.26), 52, HALF, 5, 0.15)
+    if want("receipt"):
+        shoot("receipt", (2.1, -2.75, 1.15), (2.42, -1.15, 0.06), 50, HALF, 6, 0.15)
     shoot("one", (-0.6, -1.5, 0.75), (-0.75, -0.2, 0.05), 56, HALF, 3, 0.15)
+    shoot("near", (0.75, -1.5, 0.62), (0.05, 0.0, 0.27), 58, HALF, 4, 0.1)
     shoot("two", (1.3, -1.5, 0.5), (0.5, 0.1, 0.22), 56, HALF, 4, 0.1)
 
 
@@ -1178,6 +1582,7 @@ def library():
     shoot("tall", (-3.0, 0.9, 1.65), (1.4, 8.6, 2.35), 24, TALL, 0, 0.0)
     shoot("one", (-7.6, 1.6, 1.6), (2.4, 7.6, 1.5), 28, HALF, 0, 0.0)
     shoot("two", (5.4, -6.2, 1.5), (-1.4, 1.2, 3.6), 30, HALF, 0, 0.5)
+    shoot("near", (-3.4, -10.5, 1.7), (1.0, 1, 3.3), 34, HALF, 0, 0.5)
     shoot("three", (9.6, -9.0, 1.6), (3.0, 1.2, 3.0), 34, HALF, 0, 0.55)
 
 
@@ -1233,8 +1638,207 @@ def boxes():
     shoot("one", (-3.2, -7.5, 2.4), (-6.2, 0, 4.4), 36, HALF, 0, 0.05)
     shoot("two", (-19, -8.5, 1.7), (-5.5, 1, 4.6), 32, HALF, 0, 0.05)
     shoot("three", (9.5, -12, 12.5), (0.6, 2, 5.2), 36, HALF, 0, 0.05)
+    shoot("four", (-3.4, -8.5, 2.2), (2.8, 1.0, 9.6), 30, HALF, 0, 0.05)
+    shoot("five", (-14.7, 4.25, 1.7), (4, 4.25, 3.9), 26, HALF, 0, 0.25)
+    shoot("near", (6.5, -14, 3.0), (-0.5, 1, 5.4), 32, HALF, 0, 0.05)
+    shoot("six", (-3, -13, 25), (0.8, 4.4, 2), 40, HALF, 0, 0.05)
 
 
-SCENES = {f.__name__: f for f in (tools, adobe, suite, office, dental, house, rehab, roof, linen, card, library, boxes)}
+def ferry():
+    """A ferry landing: one long roof on two walls, a bench, and the water."""
+    sky("#7f9cc4", "#f3cfae", 0.95, mid="#c3cbdd")
+    m, nt, b = base("water")
+    b.inputs["Base Color"].default_value = (*lin("#2c4656"), 1)
+    b.inputs["Roughness"].default_value = 0.08
+    n = nt.nodes.new("ShaderNodeTexNoise")
+    n.inputs["Scale"].default_value = 0.9
+    n.inputs["Detail"].default_value = 5
+    nt.links.new(coords(nt, (0.5, 1.6, 1)), n.inputs["Vector"])
+    bp = nt.nodes.new("ShaderNodeBump")
+    bp.inputs["Strength"].default_value = 0.5
+    bp.inputs["Distance"].default_value = 0.12
+    nt.links.new(n.outputs[0], bp.inputs["Height"])
+    nt.links.new(bp.outputs[0], b.inputs["Normal"])
+    box(-90, 1.6, -1.2, 90, 160, -0.9, m)
+    conc = mat("#b8b1a6", 0.9, c2="#c4beb3", scale=1.5, bump=0.2, bscale=30)
+    timber = wood("#a9764a", "#c69464", "x", 0.6)
+    steel = mat("#2a2e33", 0.45, 0.7)
+    for i in range(30):
+        box(-9 + i * 0.6, -9, -0.12, -9 + i * 0.6 + 0.585, 1.5, 0, wood("#8d7a66", "#a59381", "y", 0.8, 5), 0.004)
+    box(-9, 1.4, -1.3, 9, 1.6, 0.0, conc)
+    box(-4.6, -1.9, 0, -4.2, 0.9, 2.7, conc, 0.01)
+    box(3.0, -1.9, 0, 3.4, 0.9, 2.7, conc, 0.01)
+    box(-6.6, -3.0, 2.7, 6.8, 1.4, 2.78, timber)
+    box(-6.7, -3.1, 2.78, 6.9, 1.5, 2.92, mat("#3a3f45", 0.5, 0.6), 0.01)
+    for i in range(23):
+        box(-6.5 + i * 0.6, -2.95, 2.56, -6.44 + i * 0.6, 1.35, 2.7, timber)
+    for i in range(5):
+        box(-4.0, 0.12 + i * 0.1, 0.44, 2.9, 0.2 + i * 0.1, 0.49, timber, 0.004)
+    for x in (-3.4, -0.6, 2.3):
+        box(x, 0.14, 0, x + 0.12, 0.6, 0.44, steel)
+    for i in range(4):
+        area((-3.2 + i * 1.9, -0.4, 2.54), (-3.2 + i * 1.9, -0.4, 0), 0.9, 0.12, 22, "#ffcf98")
+    for x in range(-9, 10, 3):
+        cyl((x, 1.35, 0), (x, 1.35, 1.0), 0.025, steel)
+    for z in (0.5, 1.0):
+        cyl((-9, 1.35, z), (9, 1.35, z), 0.018, steel)
+    # the far shore, and the boat coming
+    for i in range(14):
+        ball((-80 + i * 13, 120, -4), 11 + 4 * random.random(), mat("#6d7a86", 1), (1.9, 1, 0.7), 0.4)
+    hull = mat("#f3f1ea", 0.5)
+    prism([(-5.5, -0.9), (5.0, -0.9), (6.2, 0.7), (-6.0, 0.7)], 42, 46, hull, bevel=0.05).location = (3, 0, 0)
+    box(-1.5, 42.6, 0.7, 6.0, 45.4, 2.5, hull, 0.05)
+    box(-1.3, 42.55, 1.3, 5.8, 42.62, 2.0, mat("#2c4656", 0.2))
+    box(2.6, 43, 2.5, 5.0, 45, 4.0, hull, 0.05)
+    box(-3, 41.95, -0.5, 8, 42, -0.2, mat("#b8583c", 0.6))
+    sun(150, 16, 3.6, "#ffc99a", 0.8)
+    shoot("one", (-5.6, -7.6, 1.55), (0.4, 1.0, 1.55), 27, HALF, 0, 0.2)
+
+
+def mill():
+    """A thread mill turned to workrooms: brick, tall windows, a new timber door."""
+    sky("#86a4cf", "#f1d6b6", 1.0, mid="#c7d1e2")
+    brick = mat("#8f4a38", 0.95, c2="#a55c46", scale=14, bump=0.6, bscale=40, stretch=(1, 1, 3))
+    stone = mat("#c9beac", 0.9, bump=0.2)
+    frame = mat("#26302f", 0.45, 0.4)
+    box(-30, -20, -0.1, 30, 8, 0, mat("#8b857c", 0.9, c2="#989188", scale=2, bump=0.4, bscale=40))
+    W, H = 3.0, 3.6
+    lit = [glow("#ffcb8a", 1.7), glow("#ffdcae", 1.1), mat("#3b4b58", 0.08, 0.2, coat=1)]
+    for f in range(3):
+        for c in range(8):
+            x, z = -14 + c * W, f * H
+            door = f == 0 and c == 5
+            z0, z1 = (0.0 if door else 0.95), 3.05
+            box(x, 0, z, x + 0.6, 0.5, z + H, brick)
+            box(x + 2.4, 0, z, x + W, 0.5, z + H, brick)
+            box(x + 0.6, 0, z + z1, x + 2.4, 0.5, z + H, brick)
+            if not door:
+                box(x + 0.6, 0, z, x + 2.4, 0.5, z + z0, brick)
+                box(x + 0.5, -0.08, z + z0 - 0.12, x + 2.5, 0.3, z + z0, stone, 0.01)
+            box(x + 0.5, -0.04, z + z1, x + 2.5, 0.1, z + z1 + 0.22, stone, 0.01)
+            box(x + 0.6, 0.34, z + z0, x + 2.4, 0.36, z + z1, lit[random.choice((0, 1, 2, 2))])
+            for k in range(5):
+                box(x + 0.58 + k * 0.45, 0.24, z + z0, x + 0.62 + k * 0.45, 0.34, z + z1, frame)
+            for k in range(6):
+                zz = z + z0 + (z1 - z0) * k / 5
+                box(x + 0.6, 0.24, zz - 0.02, x + 2.4, 0.34, zz + 0.02, frame)
+        box(-14, -0.12, f * H + 3.45, 10, 0.1, f * H + 3.6, stone, 0.01)
+    box(-14.2, -0.3, 3 * H, 10.2, 0.7, 3 * H + 0.4, stone, 0.03)
+    box(-14, 0.5, 0, 10, 8, 3 * H, brick)
+    # the new door and its canopy
+    tim = wood("#b57c4a", "#cf9a66", "z", 0.5)
+    box(1.55, -0.02, 0, 3.45, 0.2, 3.0, tim, 0.01)
+    box(2.48, -0.05, 0, 2.52, 0.0, 2.9, frame)
+    box(1.1, -1.7, 3.12, 3.9, 0, 3.24, frame, 0.01)
+    lamp((2.5, -0.9, 2.9), 40, "#ffc07a", 0.1)
+    lathe([(0.001, 0), (0.95, 0), (0.95, 5), (0.7, 12), (0.6, 19), (0.75, 19.4), (0.001, 19.4)], brick, (-9, 6, 0))
+    trunk, leaf = mat("#4c4036", 0.95), mat("#6b7a42", 0.85, c2="#94994f", scale=2)
+    for x, y, h in ((-8.5, -4.0, 6.0), (7.4, -3.4, 6.6)):
+        cyl((x, y, 0), (x, y, h * 0.55), 0.1, trunk)
+        crown((x, y, h * 0.7), h * 0.26, leaf, 7000, 0.1, 1.05, 22)
+    for i in range(3):
+        box(-3.4 + i * 1.9, -1.6, 0.42, -2.2 + i * 1.9, -1.15, 0.48, tim, 0.01)
+        box(-3.3 + i * 1.9, -1.5, 0, -2.3 + i * 1.9, -1.25, 0.42, stone, 0.01)
+    sun(212, 26, 4.4, "#ffd3a0", 0.6)
+    shoot("one", (8.6, -13.5, 1.7), (-0.8, 0, 4.4), 30, HALF, 0, 0.1)
+
+
+def school():
+    """A single-storey school around a rain garden: a timber gallery, coloured doors, reeds."""
+    sky("#7ea6d8", "#f3e2c6", 1.05, mid="#c6d5e8")
+    pale = mat("#e9e4d8", 0.9, bump=0.1)
+    tim = wood("#c08a56", "#d8a871", "z", 0.55)
+    tx = wood("#c08a56", "#d8a871", "x", 0.55)
+    box(-14, -12, -0.1, 14, 16, 0, mat("#a9a59b", 0.9, c2="#b5b1a7", scale=2, bump=0.2))
+    # back wing and side wing under one eave
+    box(-11, 6, 0, 11, 12, 3.2, pale)
+    box(-11, -6, 0, -7, 6, 3.2, pale)
+    box(-11.4, 3.9, 3.2, 11.4, 12.4, 3.42, mat("#5b6a6a", 0.5, 0.5), 0.02)
+    box(-11.4, -6.4, 3.2, -4.9, 3.9, 3.42, mat("#5b6a6a", 0.5, 0.5), 0.02)
+    for i in range(34):
+        box(-6.6 + i * 0.52, 3.95, 3.02, -6.54 + i * 0.52, 6, 3.2, tx)
+    for x in range(-5, 11, 2):
+        box(x - 0.06, 4.1, 0, x + 0.06, 4.22, 3.05, tim)
+    for y in (-5.6, -3.6, -1.6, 0.4, 2.4):
+        box(-5.2, y - 0.06, 0, -5.08, y + 0.06, 3.2, tim)
+    doors = ["#d07a3c", "#2f6d7a", "#d9ae3f", "#7a4d86", "#4d7d54"]
+    glz = [glow("#ffe0b0", 1.3), mat("#6f8b99", 0.08, 0.2, coat=1)]
+    for i in range(5):
+        x = -6.0 + i * 3.4
+        box(x, 5.94, 0, x + 0.95, 6.0, 2.3, mat(doors[i], 0.45), 0.01)
+        box(x + 1.15, 5.95, 0.6, x + 3.0, 6.0, 2.5, glz[i % 2])
+        for k in range(4):
+            box(x + 1.13 + k * 0.6, 5.9, 0.6, x + 1.18 + k * 0.6, 5.98, 2.5, tim)
+        box(x + 1.1, 5.88, 0.52, x + 3.05, 6.0, 0.6, tim)
+    # the garden: a shallow basin, stones, reeds, one tree
+    box(-3.6, -4.6, -0.06, 7.2, 2.6, 0.02, mat("#5c5a42", 0.95, c2="#6e6b4e", scale=4, bump=0.6))
+    m, nt, b = base("pool")
+    b.inputs["Base Color"].default_value = (*lin("#27404a"), 1)
+    b.inputs["Roughness"].default_value = 0.04
+    o = ball((2.0, -0.9, 0.0), 1, m, (3.3, 1.7, 0.035))
+    rock = mat("#9a948a", 0.9, c2="#aca69b", bump=0.5)
+    for i in range(46):
+        a = random.random() * math.tau
+        ball((2.0 + 3.5 * math.cos(a) + random.gauss(0, 0.15), -0.9 + 1.9 * math.sin(a) + random.gauss(0, 0.12), 0.04), 0.1 + random.random() * 0.17, rock, (1.2, 1, 0.65), 0.4, 3)
+    reed = [mat(c, 0.8) for c in ("#7f8f4c", "#a39a54", "#647a42")]
+    for g in range(3):
+        bm = bmesh.new()
+        for i in range(700):
+            a = random.random() * math.tau
+            q = 1.0 + random.random() * 0.36
+            p = Vector((2.0 + 3.6 * q * math.cos(a), -0.9 + 2.0 * q * math.sin(a), 0))
+            h, lean = 0.45 + random.random() * 0.75, Vector((random.gauss(0, 0.16), random.gauss(0, 0.16), 0))
+            w = Vector((math.cos(a * 7), math.sin(a * 7), 0)) * 0.014
+            v = [bm.verts.new(p - w), bm.verts.new(p + w), bm.verts.new(p + lean + Vector((0, 0, h)))]
+            bm.faces.new(v)
+        put(bm, reed[g])
+    trunk, leaf = mat("#5a4b3e", 0.95), mat("#7d8f45", 0.85, c2="#b0a850", scale=2)
+    cyl((5.4, 1.4, 0), (5.5, 1.4, 2.6), 0.09, trunk, 0.06)
+    crown((5.5, 1.4, 3.5), 1.6, leaf, 7000, 0.085, 0.95, 22)
+    sun(214, 30, 4.6, "#ffdcae", 0.6)
+    shoot("one", (5.8, -9.6, 2.6), (0.3, 3.4, 1.0), 30, HALF, 0, 0.05)
+
+
+def model():
+    """Homes that were never built: the competition model, card and cork on a table."""
+    sky("#cfd9e6", "#efe6da", 0.55)
+    box(-4, -3, -0.9, 4, 3, 0, wood("#6f5038", "#8b684b", "x", 0.45, 2))
+    box(-6, 3.4, -2, 6, 3.6, 4, mat("#48555c", 0.95))
+    cork = mat("#b98d5e", 0.95, c2="#c79d6e", scale=40, bump=0.3, bscale=90)
+    card_ = mat("#f3f0e8", 0.85)
+    inner = mat("#e2dccf", 0.9)
+    box(-1.5, -0.9, 0, 1.5, 0.95, 0.06, cork, 0.004)
+    for r in range(2):
+        for i in range(6):
+            x, y = -1.32 + i * 0.439, -0.66 + r * 0.8
+            h = 0.2 + 0.05 * ((i + r) % 2)
+            t = 0.012
+            box(x, y, 0.06, x + 0.44, y + t, 0.06 + h, card_)
+            box(x, y + 0.5, 0.06, x + 0.44, y + 0.5 + t, 0.06 + h * 0.8, card_)
+            box(x, y, 0.06, x + t, y + 0.51, 0.06 + h, card_)
+            box(x + 0.43, y, 0.06, x + 0.44, y + 0.51, 0.06 + h, card_)
+            # an L of rooms round a court
+            box(x, y + 0.26, 0.06, x + 0.44, y + 0.26 + t, 0.06 + h, inner)
+            box(x + 0.2, y + 0.26, 0.06, x + 0.2 + t, y + 0.5, 0.06 + h, inner)
+            if (i + r) % 3:
+                prism([(x - 0.01, 0.06 + h), (x + 0.45, 0.06 + h), (x + 0.45, 0.12 + h), (x - 0.01, 0.075 + h)], y - 0.01, y + 0.27, card_)
+            if (i * 2 + r) % 2 == 0:
+                cyl((x + 0.32, y + 0.39, 0.06), (x + 0.32, y + 0.39, 0.3), 0.004, cork, seg=8)
+                crown((x + 0.32, y + 0.39, 0.35), 0.085, mat("#8f9c72", 0.95, c2="#a6b088", scale=20), 420, 0.012, 0.95, 9)
+    # a scale figure or two, a knife's worth of offcuts, a pencil
+    for x, y in ((-0.4, 0.05), (0.62, 0.02)):
+        box(x, y, 0.06, x + 0.012, y + 0.004, 0.115, mat("#b8583c", 0.8))
+    cyl((1.75, -0.95, 0.012), (2.4, -0.55, 0.012), 0.012, mat("#d9a53c", 0.4), seg=6)
+    for i in range(3):
+        o = box(-0.4, -0.28, 0, 0.4, 0.28, 0.003, mat("#fbf9f3", 0.8), 0.001)
+        o.location, o.rotation_euler = (-2.1 + 0.05 * i, -0.5 + i * 0.03, 0.001 + i * 0.004), (0, 0, 0.3 - i * 0.12)
+    for y in (-2.4, -1.2, 0.0, 1.2):
+        box(-4.6, y, 0, -4.5, y + 0.1, 4, cork)
+    sun(196, 27, 4.8, "#ffdcb0", 0.7)
+    area((1.5, -3, 2.6), (0, 0, 0), 2, 2, 60, "#e4ecff")
+    shoot("one", (1.9, -2.3, 1.45), (0.0, 0.02, 0.1), 42, HALF, 6, 0.1)
+
+
+SCENES = {f.__name__: f for f in (tools, adobe, suite, office, dental, house, rehab, roof, linen, card, library, boxes, plaza, shower, ferry, mill, school, model)}
 SCENES.update({k: house for k in HOMES})
 SCENES[NAME]()

@@ -1,9 +1,9 @@
 "use client";
 
 import { useCallback, useEffect, useId, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type MouseEvent, type PointerEvent } from "react";
-import { Gradient } from "../../gradient/Gradient";
 import { BUDGET, CROPS, JOBS, LIMIT, TALL, blocked, changed, compose, draftPage, keeps, moved, open, position, readHead, size, start, step, take, tokensOf, weigh, type State } from "./model";
 import { Page } from "./Page";
+import { glide } from "./glide";
 import type { JobKey, Site } from "./types";
 import s from "./web.module.css";
 
@@ -17,7 +17,9 @@ import s from "./web.module.css";
  *
  * The camera is one transform on the wall. On a phone the wall is wider than
  * the screen and is walked along by swiping, and the pages are drawn as
- * phone pages.
+ * phone pages. Anywhere wider, going up to a page or into a request gives
+ * the stage the whole screen: the line of text above it goes, and the
+ * waiting requests fold down to their names.
  *
  * On screen for the first time it does the first request by itself, once.
  * Anything the visitor does ends that for good, and it can be paused. The
@@ -33,6 +35,8 @@ const TOUR: [number, "open" | "choose" | "send"][] = [[1100, "open"], [4200, "ch
 const count = (n: number, one: string, many: string) => `${n === 1 ? "One" : (["No", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine", "Ten", "Eleven", "Twelve"][n] ?? n)} ${n === 1 ? one : many}`;
 /** Where the stage stops under the site's header on a phone, px: the document's scroll padding. */
 const UNDER = 90;
+/** Room at the head of the stage for the site's header, which comes down when the page is scrolled back, px. */
+const OVER = 68;
 const lower = (x: string) => x[0].toLowerCase() + x.slice(1);
 
 export function Wall({ site }: { site: Site }) {
@@ -52,7 +56,10 @@ export function Wall({ site }: { site: Site }) {
   const [tour, setTour] = useState<"wait" | "on" | "held" | "off">("wait");
   const [head, setHead] = useState<{ lines: number } | null>(null);
 
-  const root = useRef<HTMLDivElement>(null);
+  /** The wall's own height, kept while the stage inside it changes size, px. */
+  const [keep, setKeep] = useState<number | null>(null);
+
+  const inner = useRef<HTMLDivElement>(null);
   const stage = useRef<HTMLDivElement>(null);
   const world = useRef<HTMLDivElement>(null);
   const note = useRef<HTMLDivElement>(null);
@@ -102,11 +109,11 @@ export function Wall({ site }: { site: Site }) {
     const H = el.clientHeight;
     const tight = W < 700;
     let box: { x: number; y: number; w: number; h: number };
-    if (view.at === "page") box = tight ? { x: 14, y: 14, w: W - 28, h: H - 28 } : { x: Math.max(24, (W - 900) / 2), y: 24, w: Math.min(900, W - 48), h: H - 48 };
+    if (view.at === "page") box = tight ? { x: 14, y: 14, w: W - 28, h: H - 28 } : { x: Math.max(24, (W - 900) / 2), y: OVER, w: Math.min(900, W - 48), h: H - OVER - 20 };
     else if (tight) box = { x: 14, y: 14, w: W - 28, h: Math.max(180, innerHeight - UNDER - (note.current?.offsetHeight ?? 340) - 36) };
     else {
       const left = Math.max(24, (W - 1320) / 2) + (note.current?.offsetWidth ?? 380) + 44;
-      box = { x: left, y: 36, w: W - left - Math.max(24, (W - 1320) / 2), h: H - 72 };
+      box = { x: left, y: OVER, w: W - left - Math.max(24, (W - 1320) / 2), h: H - OVER - 20 };
     }
     let k: number;
     let tx: number;
@@ -114,10 +121,10 @@ export function Wall({ site }: { site: Site }) {
     if (view.at === "page") {
       k = box.w / tw;
       tx = box.x - x * k;
-      // The point that was chosen comes to the middle, without leaving the page.
+      // A page opens at its title; a point chosen in its lower part comes to the middle instead.
       const top = box.y - y * k;
       const end = box.y + box.h - (y + th) * k;
-      ty = th * k <= box.h ? top : Math.min(top, Math.max(end, el.clientHeight / 2 - (y + th * view.y) * k));
+      ty = th * k <= box.h || view.y < 0.6 ? top : Math.min(top, Math.max(end, el.clientHeight / 2 - (y + th * view.y) * k));
     } else {
       // On a phone a block taller than its room is shown from its top, at a size that can be read.
       k = Math.min(box.w / tw, tight ? 9 : box.h / th);
@@ -137,6 +144,14 @@ export function Wall({ site }: { site: Site }) {
     ro.observe(el);
     return () => ro.disconnect();
   }, [aim]);
+  // The wall hangs below the line of text over it, however many lines that takes.
+  useLayoutEffect(() => {
+    const text = said.current?.parentElement;
+    if (!text) return;
+    const ro = new ResizeObserver(() => inner.current?.style.setProperty("--said", `${text.offsetHeight}px`));
+    ro.observe(text);
+    return () => ro.disconnect();
+  }, []);
   // The phone pages stand elsewhere than the wide ones: aim again once they are drawn.
   useEffect(() => {
     const id = requestAnimationFrame(aim);
@@ -144,7 +159,18 @@ export function Wall({ site }: { site: Site }) {
   }, [asPhone, aim, draft?.page]);
   /* ---- Requests ------------------------------------------------------------------------- */
   const hush = () => setTour((t) => (t === "off" ? t : "off"));
+  const hold = () => {
+    if (view.at === "wall") setKeep(inner.current?.offsetHeight ?? null);
+  };
+  /** Brings the whole stage into the screen. */
+  const land = () => requestAnimationFrame(() => glide(innerWidth < 700 ? stage.current : inner.current));
+  /** Back at the wall, what happened is read above it: clear of the site's header. */
+  const read = () =>
+    requestAnimationFrame(() => {
+      if (innerWidth >= 700 && Math.abs(inner.current?.getBoundingClientRect().top ?? innerHeight) < 90) land();
+    });
   const begin = (j: JobKey) => {
+    hold();
     window.clearTimeout(timer.current);
     setSent(false);
     setLens("pages");
@@ -187,6 +213,7 @@ export function Wall({ site }: { site: Site }) {
       setDone((d) => (d.includes(job) ? d : [...d, job]));
       setView({ at: "wall" });
       if (note.current?.contains(document.activeElement)) said.current?.focus({ preventScroll: true });
+      if (tour === "off") read();
     }, 1300);
   };
   useEffect(() => () => window.clearTimeout(timer.current), []);
@@ -206,7 +233,7 @@ export function Wall({ site }: { site: Site }) {
     opener.current = e.currentTarget;
     begin(j);
     requestAnimationFrame(() => note.current?.focus({ preventScroll: true }));
-    if ((stage.current?.getBoundingClientRect().top ?? 0) < 70 || innerWidth < 700) stage.current?.scrollIntoView({ block: "start", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+    land();
   };
 
   // A request open on a phone lies over the screen's foot: scrolling away from the wall puts it back.
@@ -273,8 +300,8 @@ export function Wall({ site }: { site: Site }) {
   const line = lens === "act" ? { say: "Every page asks for one thing.", then: "One button to a page, where a thumb expects it, and nothing else is dressed like a button." } : lens === "weight" ? { say: `${count(total, "page", "pages")}, and the heaviest is ${size(heavy)}.`, then: `The limit is ${BUDGET} KB. It is checked when a page is sent for review, so a new page cannot make the site slower.` } : log ? log : { say: idle, then: "A page is made of records. Change the record and every page that uses it follows." };
 
   return (
-    <div ref={root} className={s.wall} data-view={view.at} data-lens={lens} onKeyDown={(e) => e.key === "Escape" && view.at !== "wall" && !sent && (hush(), back())}>
-      <div className={s.inner}>
+    <div className={s.wall} data-view={view.at} data-lens={lens} onKeyDown={(e) => e.key === "Escape" && view.at !== "wall" && !sent && (hush(), back())}>
+      <div ref={inner} className={s.inner} data-up={view.at !== "wall" || undefined} style={keep && view.at !== "wall" ? { minHeight: keep } : undefined}>
       <div className={s.top}>
         <div className={s.said}>
           <p ref={said} tabIndex={-1} aria-live="polite" data-testid="said">
@@ -288,7 +315,7 @@ export function Wall({ site }: { site: Site }) {
           ) : null}
         </div>
         <div className={s.look}>
-        <div className={s.lenses} role="group" aria-label="Look at">
+        <div className={s.lenses} role="group" aria-label="Look at" inert={view.at !== "wall" || undefined}>
           {LENSES.map(([k, label]) => (
             <button key={k} type="button" aria-pressed={lens === k} onClick={() => { hush(); setLens(k); if (view.at !== "wall") back(); }}>
               {label}
@@ -307,7 +334,6 @@ export function Wall({ site }: { site: Site }) {
       </div>
 
       <div ref={stage} className={s.stage} data-testid="wall" onPointerDown={hush}>
-        <Gradient seed={0.47} className={s.light} />
         <div ref={world} className={s.world} style={cam ? { transform: cam } : undefined} data-lit={lit ? "" : undefined}>
           {pages.map((p, i) => {
             const id = p?.id ?? "new";
@@ -328,6 +354,8 @@ export function Wall({ site }: { site: Site }) {
                         const r = e.currentTarget.getBoundingClientRect();
                         opener.current = e.currentTarget;
                         hush();
+                        hold();
+                        land();
                         setView({ at: "page", id, y: e.detail ? (e.clientY - r.top) / r.height : 0 });
                       }}
                     />
@@ -338,7 +366,8 @@ export function Wall({ site }: { site: Site }) {
                   </>
                 ) : (
                   <span className={s.empty} aria-hidden="true">
-                    Room for the next page
+                    <b>Space for a new page</b>
+                    Hung here once it is made
                   </span>
                 )}
               </div>
@@ -396,11 +425,11 @@ export function Wall({ site }: { site: Site }) {
           {JOBS.map((j) => (
             <li key={j}>
               <button type="button" onClick={openJob(j)} aria-pressed={job === j} data-done={done.includes(j) || undefined}>
-                <span>
+                <span className={s.who}>
                   {site.jobs[j].from}
                   <i>{done.includes(j) ? "Live" : site.jobs[j].day}</i>
                 </span>
-                {site.jobs[j].note}
+                <span className={s.wish}>{site.jobs[j].note}</span>
               </button>
             </li>
           ))}

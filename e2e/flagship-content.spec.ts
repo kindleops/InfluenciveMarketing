@@ -175,6 +175,68 @@ test.describe("in the browser", () => {
     await expect(ms(page).getByRole("status")).toContainText("will not sign it");
   });
 
+  for (const [w, h] of [[1440, 900], [834, 1112], [390, 844]])
+    test(`each step lands with the section's heading in view or out of it, never cut, at ${w}`, async ({ page }) => {
+      await page.setViewportSize({ width: w, height: h });
+      await page.emulateMedia({ reducedMotion: "reduce" });
+      await visit(page);
+      const heading = page.locator("#manuscript-title");
+      const whole = async (at: string) => {
+        await page.waitForTimeout(250);
+        const b = (await heading.boundingBox())!;
+        expect(b.y >= 0 || b.y + b.height <= 0, `${at}: ${Math.round(b.y)} to ${Math.round(b.y + b.height)}`).toBe(true);
+      };
+      // The reader has scrolled so far that the heading is half gone.
+      await heading.evaluate((e) => window.scrollBy(0, e.getBoundingClientRect().top + e.getBoundingClientRect().height / 2));
+      await strike(page);
+      await whole("the interview");
+      await askWell(page, "service", [0, 1, 2]);
+      await button(page, "Write it up").click();
+      await whole("the marks");
+      await button(page, "Skip to the finished piece").click();
+      await whole("the piece");
+      if (w > 767) return;
+      const title = (await ms(page).getByRole("heading", { level: 3 }).boundingBox())!;
+      const figure = (await ms(page).getByRole("img").boundingBox())!;
+      expect(title.y + title.height, "the title comes before the drawing").toBeLessThan(figure.y);
+    });
+
+  for (const [w, h] of [[1440, 900], [390, 844]])
+    test(`with motion on, the desk stays where it landed when lines and the drawing come and go, at ${w}`, async ({ page }) => {
+      await page.setViewportSize({ width: w, height: h });
+      await visit(page);
+      const desktop = page.getByTestId("manuscript");
+      const desk = async (at: string) =>
+        expect(async () => {
+          const y = await desktop.evaluate((e) => e.getBoundingClientRect().top);
+          expect(y, at).toBeGreaterThan(60);
+          expect(y, at).toBeLessThan(100);
+        }).toPass({ timeout: 5_000 });
+      // Pressed in place, so that nothing but the page itself moves the page.
+      const press = (n: string) => button(page, n).evaluate((e: HTMLElement) => e.click());
+      await page.emulateMedia({ reducedMotion: "no-preference" });
+      await page.waitForLoadState("load");
+      const place = () => desktop.evaluate((e) => (window.scrollBy({ top: e.getBoundingClientRect().top - 84, behavior: "instant" }), e.getBoundingClientRect().top));
+      // The router puts the page back at its top once after it loads: place it until it stays.
+      await expect(async () => {
+        await place();
+        await page.waitForTimeout(700);
+        expect(Math.abs((await place()) - 84)).toBeLessThan(2);
+        expect(Math.abs((await desktop.evaluate((e) => e.getBoundingClientRect().top)) - 84)).toBeLessThan(2);
+      }).toPass({ timeout: 10_000 });
+      await press("Strike them");
+      await page.waitForTimeout(1_200);
+      await desk("the interview");
+      await press("Skip to the finished piece");
+      await page.waitForTimeout(1_200);
+      await desk("the piece");
+      for (const v of ["The reply", "The newsletter", "The talk", "The article"]) {
+        await ms(page).getByRole("radio", { name: v }).evaluate((e: HTMLElement) => e.click());
+        await page.waitForTimeout(900);
+        await desk(v);
+      }
+    });
+
   test("skipping, starting again and the keyboard", async ({ page }) => {
     await visit(page);
     await button(page, "Skip to the finished piece").focus();

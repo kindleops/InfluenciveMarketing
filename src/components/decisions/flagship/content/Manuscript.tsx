@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { ENOUGH, MINUTES, START, finished, got, held, left, linesOf, marksOn, minuteOf, nameOf, put, reads, stageOf, type State, type View } from "./model";
 import { Figure } from "./Figure";
+import { glide, steady } from "../web/glide";
 import type { Gap, Piece } from "./types";
 import s from "./content.module.css";
 
@@ -48,12 +49,16 @@ export function Manuscript({ piece: p }: { piece: Piece }) {
   /* ---- What can be done ------------------------------------------------------------ */
   const go = (patch: Partial<State>, move = false) => {
     setTour("off");
+    steady();
     setSt((v) => ({ ...v, ...patch }));
     if (!move) return;
     requestAnimationFrame(() => {
       hand.current?.focus({ preventScroll: true });
       const top = root.current?.getBoundingClientRect().top ?? 0;
-      if (top < 0 || top > innerHeight * 0.5) root.current?.scrollIntoView({ block: "start", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+      const over = root.current?.previousElementSibling?.getBoundingClientRect();
+      // The section's heading is either all in view or all out of it, never cut by the screen's top.
+      const cut = !!over && over.top < 0 && over.bottom > 0;
+      if (cut || top < 0 || top > innerHeight * 0.5) glide(root.current);
     });
   };
   const ask = (key: string) => go({ asked: [...st.asked, key] });
