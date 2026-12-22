@@ -1,0 +1,112 @@
+/* The work as a ledger (WebAppsPage.tsx): what is done on the left, what stays with the owner on the right. */
+.work {
+  color: var(--env-ink);
+  background:
+    radial-gradient(44% 60% at 100% 46%, rgb(232 160 142 / 0.4), rgb(180 130 190 / 0.18) 56%, rgb(180 130 190 / 0) 100%),
+    linear-gradient(180deg, #0b0b0f, #14152f 24%, #1c1d47 60%, #0b0b0f);
+}
+.wrap {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: clamp(72px, 8vw, 120px) var(--k-gutter) clamp(72px, 8vw, 120px);
+}
+.work :is(h2, h3, p) {
+  margin: 0;
+}
+.work :is(ol, ul) {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.work h2 {
+  font-size: clamp(2.125rem, 1rem + 3.4vw, 4rem);
+  font-weight: 510;
+  letter-spacing: -0.048em;
+  line-height: 1;
+}
+.work em {
+  font-style: normal;
+  color: #b3b0da;
+}
+.work .lead {
+  max-width: 46ch;
+  margin-top: 20px;
+  font-size: 1.125rem;
+  line-height: 1.55;
+  color: #d5d4ea;
+}
+.work .ledger {
+  margin-top: clamp(36px, 4.4vw, 64px);
+}
+.ledger li {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: 6px clamp(24px, 4vw, 64px);
+  align-items: baseline;
+  padding: 22px 0;
+  border-top: 1px solid var(--env-line);
+}
+.ledger h3 {
+  font-size: clamp(1.375rem, 1.1rem + 0.7vw, 1.75rem);
+  font-weight: 520;
+  letter-spacing: -0.034em;
+  line-height: 1.15;
+}
+.ledger p {
+  font-size: 1.0625rem;
+  line-height: 1.5;
+  color: #dddcf0;
+  text-wrap: pretty;
+}
+.ledger .keep {
+  color: #fff;
+}
+.keep span {
+  display: block;
+  font-size: 0.9375rem;
+  color: #ffcdb6;
+}
+.not {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 2.15fr);
+  gap: 14px clamp(24px, 4vw, 64px);
+  padding-top: 26px;
+  border-top: 1px solid var(--env-line);
+}
+.not h3 {
+  font-size: 1.0625rem;
+  font-weight: 560;
+  line-height: 1.5;
+}
+.not li {
+  padding-bottom: 8px;
+  font-size: 1.0625rem;
+  line-height: 1.5;
+  color: #dddcf0;
+}
+.not a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: rgb(244 245 247 / 0.4);
+  text-underline-offset: 4px;
+}
+.not a:focus-visible {
+  outline: 2px solid rgb(var(--env-accent));
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+@media (max-width: 860px) {
+  .ledger li,
+  .not {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .ledger li {
+    padding: 18px 0;
+  }
+  .keep span {
+    display: inline;
+  }
+  .keep span::after {
+    content: ":";
+  }
+}

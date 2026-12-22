@@ -30,7 +30,7 @@ const root = (page: Page) => page.locator("section#access");
 const reply = (page: Page) => root(page).getByTestId("answer");
 const book = (page: Page, id: string) => root(page).locator(`[data-doc="${id}"]`);
 const box = (page: Page) => root(page).getByLabel("Your question");
-const as = (page: Page, who: Who) => root(page).getByText(PEOPLE.find((p) => p.id === who)!.name, { exact: true }).click();
+const as = (page: Page, who: Who) => root(page).getByRole("radio", { name: PEOPLE.find((p) => p.id === who)!.name, exact: true }).check({ timeout: 2_000 });
 
 async function open(page: Page, reduced = true) {
   if (reduced) await page.emulateMedia({ reducedMotion: "reduce" });
