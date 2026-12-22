@@ -167,9 +167,9 @@ for (const [key, x] of Object.entries(EXAMS)) {
       expect(bad).toEqual([]);
       if (width > 500) return;
       const small = await root(page).evaluate((r) =>
-        [...r.querySelectorAll("button")].filter((e) => {
+        [...r.querySelectorAll("button")].filter((e) => e.getClientRects().length > 0).filter((e) => {
           const b = e.getBoundingClientRect();
-          const grow = parseFloat(getComputedStyle(e, "::after").getPropertyValue("inset")) || 0;
+          const grow = parseFloat(getComputedStyle(e, "::after").top) || 0;
           return b.height - 2 * Math.min(0, grow) < 43.5;
         }).map((e) => e.getAttribute("aria-label") ?? e.textContent),
       );
@@ -229,7 +229,7 @@ test("no horizontal overflow at any width, and the page does not jump when the e
       for (const e of l.getEntries() as unknown as { value: number; hadRecentInput: boolean }[]) if (!e.hadRecentInput) w.__shift += e.value;
     }).observe({ type: "layout-shift" });
   });
-  await root(page).evaluate((e) => e.scrollIntoView());
+  await root(page).getByTestId("row").evaluate((e) => e.scrollIntoView({ block: "center" }));
   // It stands as the released version until it is seen, then takes the draft in.
   await expect(root(page).getByTestId("row")).not.toHaveAttribute("data-wait", "");
   expect(await page.evaluate(() => (window as unknown as { __shift: number }).__shift)).toBeLessThan(0.02);
