@@ -1,0 +1,114 @@
+/* The rest of /services/branding: the argument before the studio table, the steps and the fit after it. Values from the kit (--k-*). */
+.problem {
+  padding: clamp(72px, 9vw, 136px) 0 clamp(72px, 8vw, 120px);
+}
+.problem h2 {
+  max-width: 12ch;
+  font-size: clamp(2.5rem, 1rem + 6vw, 6.25rem);
+  font-weight: 540;
+  line-height: 0.98;
+  letter-spacing: -0.05em;
+  color: var(--k-ink);
+}
+.argument {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px clamp(28px, 4vw, 56px);
+  margin-top: clamp(40px, 5vw, 72px);
+}
+.argument p {
+  font-size: 1.0625rem;
+  line-height: 1.56;
+  letter-spacing: -0.008em;
+  text-wrap: pretty;
+  color: var(--k-ink-2);
+}
+
+.process {
+  padding: clamp(56px, 7vw, 104px) 0;
+  border-top: 1px solid var(--k-line);
+}
+.steps {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 32px clamp(24px, 3vw, 44px);
+  margin: clamp(32px, 4vw, 56px) 0 0;
+  padding: 0;
+  list-style: none;
+}
+.steps h3 {
+  font-size: clamp(1.375rem, 1rem + 1vw, 1.75rem);
+  font-weight: 540;
+  letter-spacing: -0.032em;
+  line-height: 1.1;
+  color: var(--k-ink);
+}
+.steps p {
+  margin-top: 12px;
+  font-size: 1rem;
+  line-height: 1.55;
+  text-wrap: pretty;
+  color: var(--k-ink-2);
+}
+
+.fit {
+  padding: clamp(56px, 7vw, 104px) 0;
+  border-top: 1px solid var(--k-line);
+}
+.fitGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr) minmax(0, 1.35fr);
+  gap: 28px clamp(28px, 4vw, 64px);
+}
+.fit h3 {
+  font-size: 1.0625rem;
+  font-weight: 560;
+  letter-spacing: -0.012em;
+  color: var(--k-ink);
+}
+.fit ul {
+  margin: 14px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.fit li {
+  padding: 12px 0;
+  border-top: 1px solid var(--k-line);
+  font-size: 1rem;
+  line-height: 1.5;
+  color: var(--k-ink-2);
+}
+.fit a {
+  color: var(--k-ink);
+  text-decoration: underline;
+  text-decoration-color: rgb(244 245 247 / 0.32);
+  text-underline-offset: 4px;
+}
+.fit a:focus-visible {
+  outline: 2px solid var(--brand-bright);
+  outline-offset: 3px;
+  border-radius: 8px;
+}
+
+@media (max-width: 1023px) {
+  .steps {
+    grid-template-columns: 1fr 1fr;
+  }
+  .fitGrid {
+    grid-template-columns: 1fr 1fr;
+  }
+  .fitGrid h2 {
+    grid-column: 1 / -1;
+  }
+}
+@media (max-width: 860px) {
+  .argument {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 640px) {
+  .steps,
+  .fitGrid {
+    grid-template-columns: 1fr;
+  }
+}
