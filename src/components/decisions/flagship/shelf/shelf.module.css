@@ -186,7 +186,7 @@
 .root .try {
   display: flex;
   flex-wrap: wrap;
-  gap: 2px 22px;
+  gap: 2px 20px;
   margin: 8px 0 0;
   padding: 0;
   list-style: none;
@@ -508,6 +508,13 @@ li[data-kind="table"] .at {
 /* ---- Smaller screens -------------------------------------------------------------------------- */
 /* Narrower, the spines stand in one short row and the open pages lie under it. */
 @media (max-width: 1100px) {
+  .who label span,
+  .try button,
+  .foot button {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+  }
   .root {
     background: linear-gradient(180deg, #0b0b0f, #181834 14%, #26264f 38%, #34346b 58%, #443e78 76%, #242348 90%, #0b0b0f);
   }

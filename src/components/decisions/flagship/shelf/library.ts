@@ -220,7 +220,7 @@ export const QUESTIONS: Question[] = [
   },
   {
     id: "recal",
-    ask: "Can a customer recalibrate it themselves?",
+    ask: "Can a customer recalibrate it?",
     clauses: [
       { text: "The monthly two-point check, yes. It takes about five minutes.", from: ["guide-3"] },
       { text: "If it fails twice, stop measuring and book a visit.", from: ["guide-4"] },
