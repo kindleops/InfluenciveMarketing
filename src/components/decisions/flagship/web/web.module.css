@@ -1043,7 +1043,7 @@
     border-radius: 0;
     box-shadow: none;
   }
-  .asks button[aria-pressed="true"] {
+  .root .asks button[aria-pressed="true"] {
     translate: none;
   }
   .note {
