@@ -1,5 +1,6 @@
 import { LocalIntelligence } from "./local/LocalIntelligence";
 import { SearchEngineering } from "./organic/SearchEngineering";
+import { Web } from "./web/Web";
 
 /*
  * A service's flagship instrument: one large, interactive demonstration that
@@ -16,5 +17,6 @@ type Props = {
 export function Flagship(p: Props) {
   if (p.service === "local-seo") return <LocalIntelligence {...p} />;
   if (p.service === "seo") return <SearchEngineering {...p} />;
+  if (p.service === "web-design") return <Web industry={p.industry} />;
   return null;
 }

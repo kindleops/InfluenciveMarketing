@@ -315,12 +315,31 @@ def drape(over, size, res, at, m, frames=70, thick=0.006):
     return q
 
 
-def tree(x, y, h, m, trunk, n=9, w=0.42):
-    cyl((x, y, 0), (x, y, h * 0.55), h * 0.022, trunk)
+def crown(p, r, m, n=2600, leaf=0.09, squash=0.8, clumps=14):
+    """Foliage: a few thousand small leaves, gathered in clumps so light falls between them."""
+    bm = bmesh.new()
+    cs = []
+    for _ in range(clumps):
+        a, q, z = random.random() * math.tau, math.sqrt(random.random()), random.uniform(-1, 1)
+        k = math.sqrt(max(0.05, 1 - z * z))
+        cs.append((Vector((math.cos(a) * q * k * r * 0.8, math.sin(a) * q * k * r * 0.8, z * r * squash * 0.8)), r * random.uniform(0.28, 0.46)))
     for i in range(n):
-        a = random.random() * math.tau
-        r = random.random() * h * w * 0.6
-        ball((x + math.cos(a) * r, y + math.sin(a) * r, h * (0.5 + random.random() * 0.42)), h * (0.13 + random.random() * 0.1), m, lump=0.75, sub=5)
+        c, cr = cs[i % clumps]
+        d = Vector((random.gauss(0, 1), random.gauss(0, 1), random.gauss(0, 1))).normalized()
+        o = c + d * cr * random.random() ** 0.35
+        u = Vector((random.gauss(0, 1), random.gauss(0, 1), random.gauss(0, 0.6))).normalized()
+        v = u.cross(d + Vector((0.01, 0.02, 0.03))).normalized()
+        s = leaf * random.uniform(0.6, 1.3)
+        vs = [bm.verts.new(o + u * s), bm.verts.new(o + v * s * 0.45), bm.verts.new(o - u * s), bm.verts.new(o - v * s * 0.45)]
+        bm.faces.new(vs)
+    me = bpy.data.meshes.new("crown")
+    bm.to_mesh(me)
+    bm.free()
+    ob = bpy.data.objects.new("crown", me)
+    S.collection.objects.link(ob)
+    me.materials.append(m)
+    ob.location = p
+    return ob
 
 
 # ---------- light and camera ----------
@@ -513,7 +532,7 @@ def tools():
             prev = q
         o = put(bm, shave, True)
         o.modifiers.new("t", "SOLIDIFY").thickness = 0.0009
-        o.location = (0.42 + random.gauss(0, 0.2), 0.02 + random.gauss(0, 0.13), 0.0)
+        o.location = (0.52 + random.gauss(0, 0.16), 0.06 + random.gauss(0, 0.13), 0.0)
         o.rotation_euler = (0, 0, random.random() * 6.3)
     # planes on the shelf behind, out of focus
     box(-2.2, 1.2, 0.62, 2.2, 1.5, 0.66, top, 0.004)
@@ -526,15 +545,15 @@ def tools():
         box(-4.1, y, 0.2, -4.0, y + 0.09, 3.6, iron)
     sun(180 + 8, 24, 5.4, "#ffd9a8", 0.5)
     area((0, -2.4, 2.2), (0, 0, 0), 2.4, 1.2, 26, "#dfe8ff")
-    shoot("wide", (0.78, -1.5, 0.66), (0.08, -0.05, 0.06), 46, WIDE, 4.0, 0.25)
-    shoot("tall", (-0.62, -1.3, 0.9), (0.06, -0.1, 0.02), 62, TALL, 5.0, 0.25)
+    shoot("wide", (0.3, -1.42, 0.52), (0.1, -0.1, 0.07), 52, WIDE, 4.0, 0.35)
+    shoot("tall", (-0.62, -1.3, 0.86), (0.06, -0.1, -0.02), 50, TALL, 5.0, 0.35)
     shoot("one", (0.12, -1.35, 0.42), (0.55, -0.5, 0.0), 70, HALF, 3.6, 0.3)
     shoot("two", (-1.25, -0.8, 0.36), (-0.6, 0.2, 0.14), 58, HALF, 3.2, 0.3)
 
 
 def adobe():
-    sky("#2f4f86", "#f0b48a", 0.75, mid="#a9a6c8")
-    wall = mat("#b9835c", 0.95, c2="#c9946c", scale=1.4, bump=0.35, bscale=22)
+    sky("#4a6aa6", "#f3c3a0", 1.15, mid="#b9b4d4")
+    wall = mat("#c2977a", 0.95, c2="#d0a88a", scale=1.4, bump=0.35, bscale=22)
     ground = mat("#a98a6e", 0.98, c2="#bfa286", scale=9, bump=0.5, bscale=40)
     beam = wood("#4d3423", "#76543a", "y", 0.8)
     door = wood("#2f5f66", "#3f7a80", "z", 0.65)
@@ -558,7 +577,7 @@ def adobe():
         cyl((-5.2 + i * 0.5, 2.9, 3.14), (-5.2 + i * 0.5, 5.1, 3.2), 0.075, beam, seg=12)
     box(-5.4, 2.95, 3.2, 6.4, 5.1, 3.44, wall, 0.08, 4)
     # doors and windows, lit
-    lit = glow("#ffb868", 5.5)
+    lit = glow("#ffbd78", 2.4)
     for x in (-3.5, 0.7, 4.0):
         box(x - 0.62, 4.93, 0, x + 0.62, 5.02, 2.2, beam, 0.02)
         box(x - 0.52, 4.88, 0, x + 0.52, 4.98, 2.1, door, 0.01)
@@ -577,7 +596,7 @@ def adobe():
         cyl((-6.4 + i * 0.9, 5.5, 5.4), (-6.4 + i * 0.9, 6.4, 5.4), 0.1, beam, seg=14)
     # lanterns under the portal
     for x in (-2.5, 1.6, 5.0):
-        lamp((x, 4.0, 2.3), 48, "#ffa95a", 0.06)
+        lamp((x, 4.0, 2.3), 34, "#ffb873", 0.06)
         cyl((x, 4.0, 2.2), (x, 4.0, 2.42), 0.09, glow("#ffc88a", 9), 0.06, 12)
     # a courtyard: a low round pool, paving, pots, cottonwoods
     stone = mat("#9b8470", 0.9, c2="#b59d86", scale=5, bump=0.4)
@@ -589,19 +608,16 @@ def adobe():
     sage = mat("#6f7f63", 0.9, c2="#8d9b7c", scale=6)
     for x, y, r in ((-2.6, 2.7, 0.34), (2.7, 2.8, 0.4), (4.2, 1.6, 0.52), (-4.2, 1.8, 0.46)):
         lathe([(0.001, 0), (r * 0.6, 0), (r, r * 0.9), (r * 0.85, r * 1.5), (r * 0.95, r * 1.6), (r * 0.8, r * 1.6), (0.001, r * 1.4)], pot, (x, y, 0))
-        for k in range(7):
-            ball((x + random.gauss(0, r * 0.4), y + random.gauss(0, r * 0.4), r * 1.9 + random.random() * r * 0.6), r * 0.42, sage, lump=0.9)
+        crown((x, y, r * 2.15), r * 1.05, sage, 1800, r * 0.09, 0.75, 12)
     trunk = mat("#5a4636", 0.95, c2="#7a6450", bump=0.7, bscale=16)
     leaf = mat("#8a8a3e", 0.8, c2="#c2a24a", scale=3)
     for x, y, h in ((-4.4, -1.4, 6.8), (4.9, -0.8, 5.6)):
         cyl((x, y, 0), (x + 0.2, y, h * 0.5), 0.2, trunk, 0.13)
-        for k in range(150):
-            a, r = random.random() * math.tau, h * 0.3 * math.sqrt(random.random())
-            ball((x + math.cos(a) * r, y + math.sin(a) * r, h * (0.5 + 0.42 * random.random())), h * 0.03 * (1 + random.random()), leaf, lump=1.3, sub=2)
-    sun(215, 13, 2.6, "#ff9d66", 1.5)
-    shoot("wide", (1.6, -9.2, 1.75), (-0.2, 3.2, 2.1), 31, WIDE, 0, 0.5)
-    shoot("tall", (1.9, -1.6, 1.5), (0.62, 5, 1.62), 40, TALL, 0, 0.6)
-    shoot("one", (6.0, 1.4, 1.6), (-2.6, 4.4, 1.5), 30, HALF, 0, 0.6)
+        crown((x, y, h * 0.68), h * 0.31, leaf, 9000, h * 0.017, 1.0, 26)
+    sun(222, 17, 2.6, "#ffb48a", 1.5)
+    shoot("wide", (1.6, -8.4, 1.75), (0.1, 3.2, 2.35), 31, WIDE, 0, 0.75)
+    shoot("tall", (2.2, -3.2, 1.5), (0.95, 5, 1.72), 36, TALL, 0, 0.85)
+    shoot("one", (6.0, 2.3, 1.6), (-2.6, 4.3, 1.6), 30, HALF, 0, 0.85)
 
 
 def suite():
@@ -690,7 +706,7 @@ def office():
     sun(192, 22, 6.0, "#ffdfb8", 0.7)
     area((-3.3, 1.0, 1.8), (0, 2, 0.8), 3, 2, 90, "#e6eeff")
     shoot("wide", (-1.4, -2.9, 1.5), (0.6, 3.0, 1.12), 27, WIDE, 0, 0.35)
-    shoot("tall", (1.9, -0.8, 1.45), (-1.9, 3.0, 1.0), 30, TALL, 0, 0.35)
+    shoot("tall", (1.6, -1.9, 1.4), (-1.35, 2.6, 1.15), 27, TALL, 0, 0.35)
     shoot("one", (-0.75, 1.3, 1.3), (0.55, 2.5, 0.84), 40, HALF, 4, 0.35)
 
 
@@ -852,13 +868,11 @@ def house():
     leaf = mat("#566c3a", 0.85, c2="#7f8f4e", scale=2)
     for x, y, h in ((-8.4, 1.5, 7.5), (8.9, 3, 8.5), (-13, 9, 9), (14, 9, 9.5), (6.6, 12, 9)):
         cyl((x, y, 0), (x, y, h * 0.55), 0.17, trunk)
-        for k in range(120):
-            a, r = random.random() * math.tau, h * 0.27 * math.sqrt(random.random())
-            ball((x + math.cos(a) * r, y + math.sin(a) * r, h * (0.42 + 0.5 * random.random())), h * 0.045 * (1 + random.random()), leaf, lump=1.3, sub=2)
+        crown((x, y, h * 0.68), h * 0.31, leaf, 9000, h * 0.017, 1.0, 26)
     bush = mat("#5f7348", 0.9, c2="#8c9a68", scale=5)
     for i in range(26):
         x = random.choice((-1, 1)) * (1.3 + random.random() * 3.3)
-        ball((x, -2.8 - random.random() * 0.5, 0.2), 0.24 + random.random() * 0.2, bush if i % 3 else mat("#b48a9c", 0.9, c2="#7f8f62", scale=14), lump=0.9, sub=4)
+        crown((x, -2.8 - random.random() * 0.5, 0.26), 0.36 + random.random() * 0.2, bush if i % 3 else mat("#b48a9c", 0.9, c2="#7f8f62", scale=14), 900, 0.035, 0.8, 9)
     sun(228, 17, 4.6, "#ffcf9c", 0.8)
     shoot("wide", (-5.4, -13.6, 1.75), (0.2, 0.8, 2.3), 34, WIDE, 0, 0.1)
     shoot("tall", (2.4, -7.4, 1.6), (0.1, 0.3, 1.95), 36, TALL, 0, 0.15)
@@ -969,9 +983,7 @@ def roof():
     leaf = mat("#5b7040", 0.85, c2="#86934f", scale=2)
     for x, y, h in ((-9.5, 6, 9), (9.5, 8, 10.5), (-15, 12, 10)):
         cyl((x, y, 0), (x, y, h * 0.5), 0.2, trunk)
-        for k in range(120):
-            q, r = random.random() * math.tau, h * 0.27 * math.sqrt(random.random())
-            ball((x + math.cos(q) * r, y + math.sin(q) * r, h * (0.42 + 0.5 * random.random())), h * 0.045 * (1 + random.random()), leaf, lump=1.3, sub=2)
+        crown((x, y, h * 0.68), h * 0.31, leaf, 9000, h * 0.017, 1.0, 26)
     sun(208, 21, 5.0, "#ffd3a2", 0.6)
     shoot("wide", (-6.9, -6.6, 5.2), (0.7, 2.2, 4.2), 33, WIDE, 0, 0.05)
     shoot("tall", (-3.4, -5.2, 2.3), (-1.0, 1.4, 3.75), 34, TALL, 0, 0.1)
@@ -1002,7 +1014,7 @@ def linen():
     for i in range(9):
         q = (random.gauss(0, 0.16), random.gauss(0, 0.1))
         cyl((1.35, 0.98, 0.7), (1.35 + q[0], 0.98 + q[1], 1.1 + random.random() * 0.25), 0.003, twig, seg=6)
-        ball((1.35 + q[0], 0.98 + q[1], 1.2 + random.random() * 0.1), 0.022, fab[4], lump=0.8, sub=2)
+        crown((1.35 + q[0], 0.98 + q[1], 1.14 + random.random() * 0.14), 0.05, fab[4], 70, 0.012, 1.6, 5)
     # cloth over a rail, and over a stool
     rail = cyl((-2.1, 1.1, 1.62), (-0.55, 1.1, 1.62), 0.022, oak)
     for x in (-2.05, -0.6):
@@ -1137,9 +1149,7 @@ def library():
     leaf = mat("#4a5a3a", 0.85, c2="#7a7a45", scale=2)
     for x, y, h in ((-14, 2, 8), (13.5, 6, 9.5), (-19, 14, 11), (20, 16, 12), (-8, 20, 11), (6, 24, 13)):
         cyl((x, y, 0), (x, y, h * 0.5), 0.17, trunk)
-        for k in range(130):
-            q, r = random.random() * math.tau, h * 0.27 * math.sqrt(random.random())
-            ball((x + math.cos(q) * r, y + math.sin(q) * r, h * (0.4 + 0.5 * random.random())), h * 0.04 * (1 + random.random()), leaf, lump=1.3, sub=2)
+        crown((x, y, h * 0.68), h * 0.31, leaf, 9000, h * 0.017, 1.0, 26)
     sun(222, 6, 1.0, "#ff9f73", 2)
     shoot("wide", (-9.4, -15.5, 1.7), (0.4, 1.5, 2.9), 33, WIDE, 0, 0.55)
     shoot("tall", (-3.0, 0.9, 1.65), (1.4, 8.6, 2.35), 24, TALL, 0, 0.0)
