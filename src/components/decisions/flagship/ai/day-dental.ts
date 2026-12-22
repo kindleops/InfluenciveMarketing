@@ -106,7 +106,7 @@ export const DENTAL: WorkDay = {
       patience: 50,
       gone: "The chair sat empty for an hour.",
       lesson: "Waitlist offers for a cleaning do not need a check first.",
-      after: { sure: 95 },
+      after: { sure: 82 },
     },
     {
       id: "swell",
@@ -200,7 +200,7 @@ export const DENTAL: WorkDay = {
       minutes: 7,
       person: "Books the longer visit and adds a note for the hygienist.",
       lesson: "Words about fear or a long gap: book the longer visit.",
-      after: { sure: 97 },
+      after: { sure: 99 },
     },
     {
       id: "bill",
@@ -221,7 +221,7 @@ export const DENTAL: WorkDay = {
       minutes: 9,
       person: "Explains the two visits and sends both receipts.",
       lesson: "Match a charge to the family member before calling it a duplicate.",
-      after: { sure: 88 },
+      after: { sure: 86 },
     },
     {
       id: "upset",

@@ -64,7 +64,7 @@ export const LAW: WorkDay = {
       patience: 70,
       gone: "No reply by nine. They booked with another firm.",
       lesson: "Consultation moves within the same week can go through.",
-      after: { sure: 98 },
+      after: { sure: 99 },
     },
     {
       id: "inquiry",
@@ -91,7 +91,7 @@ export const LAW: WorkDay = {
       patience: 120,
       gone: "Nobody replied that morning. They called the next firm.",
       lesson: "Blended family inquiries: list the former spouse as a party.",
-      after: { sure: 93 },
+      after: { sure: 91 },
     },
     {
       id: "contest",
@@ -160,7 +160,7 @@ export const LAW: WorkDay = {
       minutes: 12,
       person: "Narrows the scope to the house, then signs and sends.",
       lesson: "Retirement accounts pass by beneficiary form. Leave them out of the scope.",
-      after: { sure: 91 },
+      after: { sure: 85 },
     },
     {
       id: "reminder",
@@ -200,7 +200,7 @@ export const LAW: WorkDay = {
       minutes: 9,
       person: "Explains how the husband can sign, and arranges a notary in Denver.",
       lesson: "A signer in another state goes to the paralegal before the checklist.",
-      after: { sure: 98 },
+      after: { sure: 99 },
     },
     {
       id: "fee",
@@ -221,7 +221,7 @@ export const LAW: WorkDay = {
       minutes: 8,
       person: "Replies that the second fee was for the rental, with the receipt.",
       lesson: "Count the properties on the matter before calling a fee a duplicate.",
-      after: { sure: 87 },
+      after: { sure: 78 },
     },
     {
       id: "grief",

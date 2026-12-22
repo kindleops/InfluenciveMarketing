@@ -172,7 +172,7 @@ export const CLINIC: WorkDay = {
       patience: 430,
       gone: "Nobody had looked at it by closing.",
       lesson: "Read the date it is needed by, and the date of the last physical.",
-      after: { sure: 94 },
+      after: { sure: 96 },
     },
     {
       id: "bill",
@@ -193,7 +193,7 @@ export const CLINIC: WorkDay = {
       minutes: 8,
       person: "Passes it to billing with both codes noted.",
       lesson: "Money questions are filed for billing. It never promises an amount.",
-      after: { sure: 90 },
+      after: { sure: 82 },
     },
     {
       id: "confirm",

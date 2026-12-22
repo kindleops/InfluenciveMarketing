@@ -429,7 +429,10 @@ export function Season({ a, who }: { a: Account; who: { mark: string; name: stri
             <div className={s.ledger}>
               <div className={s.ledgerHead}>
                 <h3>The season so far</h3>
-                <button type="button" role="switch" aria-checked={claims} className={s.switch} onClick={() => setClaims((c) => !c)}>
+                <button type="button" role="switch" aria-checked={claims} className={s.switch} onClick={() => {
+                    take();
+                    setClaims((c) => !c);
+                  }}>
                   <span aria-hidden="true" />
                   Show platform claims
                 </button>

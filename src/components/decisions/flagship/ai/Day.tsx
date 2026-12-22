@@ -263,7 +263,7 @@ export function Day({ day, who }: { day: WorkDay; who: Who }) {
               <h3 className={s.zone}>
                 Always a person <span>No setting changes these</span>
               </h3>
-              <div className={s.bandRow}>{work.filter((w) => w.never).map(scrap)}</div>
+              <div className={s.bandRow}>{work.filter(always).map(scrap)}</div>
             </div>
 
             <div className={s.rules}>
@@ -281,11 +281,11 @@ export function Day({ day, who }: { day: WorkDay; who: Who }) {
             >
               <div className={s.pane} data-pane={glass ? "" : undefined} aria-hidden="true">
                 <span className={s.paneWord}>
-                  It acts alone <i>{low(result.alone)} of {low(work.filter((w) => !w.rule && !w.never).length)}</i>
+                  It acts alone <i>{low(result.alone)} of {low(work.filter((w) => !w.rule && !always(w)).length)}</i>
                 </span>
               </div>
               {work
-                .filter((w) => !w.rule && !w.never)
+                .filter((w) => !w.rule && !always(w))
                 .map(scrap)}
               <span className={s.sheen} aria-hidden="true" />
               <span className={s.corner} aria-hidden="true" onPointerDown={drag}>
@@ -408,12 +408,13 @@ function markOf(r: Result, t: number): Mark {
   if (r.state === "waiting" && t >= CLOSE) return { text: "Still waiting", tone: "gone" };
   return { text: r.held ? "Held" : "Waiting", tone: "wait" };
 }
+// Marked for a person from the start, or taught by a correction to be: below fifty sure, no setting lets it through.
+const always = (w: Work) => !!w.never || (!w.rule && w.sure < 50);
 const short = (m: number) => clock(m).replace(/ (AM|PM)/, "");
 
 function Scrap({ w, r, t, learned, onOpen }: { w: Work; r: Result; t: number; learned: boolean; onOpen: (el: HTMLElement) => void }) {
   const here = t >= w.at;
   const m = markOf(r, t);
-  // Sure below fifty always asks: it sits at the field's left edge.
   const style = { "--x": clamp((w.sure - 50) / 50), "--y": 1 - w.stake / 100, "--tilt": `${((w.at * 7) % 5) * 0.5 - 1}deg` } as CSSProperties;
   return (
     <button
@@ -436,7 +437,7 @@ function Scrap({ w, r, t, learned, onOpen }: { w: Work; r: Result; t: number; le
       <span className={s.state}>
         <i aria-hidden="true" />
         {m.text}
-        {learned ? <em>Corrected</em> : null}
+        {learned ? <em>Learned</em> : null}
       </span>
       {learned ? null : <Motif kind={w.kind} />}
     </button>
@@ -546,7 +547,7 @@ function Case({
   onLimit: (p: Partial<Limits>) => void;
 }) {
   const o = outcome(w, r, day);
-  const model = !w.rule && !w.never;
+  const model = !w.rule && !always(w);
   const alone = r.by === "alone";
   return (
     <article className={s.case} data-case={w.id} hidden={!open} aria-label={`${w.title}, read closely`}>
@@ -592,7 +593,7 @@ function Case({
               </span>
             </div>
           ) : (
-            <p className={s.fixed}>{w.rule ? `The rule: ${w.rule}` : w.never}</p>
+            <p className={s.fixed}>{w.rule ? `The rule: ${w.rule}` : (w.never ?? `Yesterday it was ${was.sure} in 100 sure. Since the correction, this kind of work always goes to the ${day.person}.`)}</p>
           )}
           <dl className={s.facts}>
             <div>

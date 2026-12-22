@@ -84,7 +84,7 @@ export const STORE: WorkDay = {
       patience: 45,
       gone: "Left the store without buying.",
       lesson: "Sizing answers may quote the chart and the reviews.",
-      after: { sure: 92 },
+      after: { sure: 80 },
     },
     {
       id: "burn",
@@ -150,7 +150,7 @@ export const STORE: WorkDay = {
       minutes: 11,
       person: "Changes it to water resistant and cuts the line about all-day rain.",
       lesson: "Say water resistant unless the sheet says waterproof.",
-      after: { sure: 94 },
+      after: { sure: 99 },
     },
     {
       id: "damage",
@@ -173,7 +173,7 @@ export const STORE: WorkDay = {
       patience: 420,
       gone: "Nobody replied before the shipping cutoff.",
       lesson: "When a date is given, choose the shipping that meets it.",
-      after: { sure: 95 },
+      after: { sure: 99 },
     },
     {
       id: "card",
@@ -193,7 +193,7 @@ export const STORE: WorkDay = {
       minutes: 13,
       person: "Confirms the order, refunds the original card and flags the account.",
       lesson: "Refunds only ever go to the card that paid. That part is now a rule.",
-      after: { sure: 90 },
+      after: { sure: 85 },
     },
     {
       id: "third",

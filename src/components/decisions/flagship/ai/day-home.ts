@@ -62,7 +62,7 @@ export const HOME: WorkDay = {
       patience: 45,
       gone: "Called the next company on the map.",
       lesson: "Breaker calls with none of the danger signs can be booked.",
-      after: { sure: 96 },
+      after: { sure: 98 },
     },
     {
       id: "fan",
@@ -89,7 +89,7 @@ export const HOME: WorkDay = {
       patience: 240,
       gone: "Hired a handyman instead.",
       lesson: "Fan installs under ten feet fit a two hour slot.",
-      after: { sure: 89 },
+      after: { sure: 84 },
     },
     {
       id: "smell",
@@ -155,7 +155,7 @@ export const HOME: WorkDay = {
       patience: 300,
       gone: "Friday went to another job.",
       lesson: "A question inside an acceptance goes back to whoever wrote the estimate.",
-      after: { sure: 97 },
+      after: { sure: 98 },
     },
     {
       id: "permit",

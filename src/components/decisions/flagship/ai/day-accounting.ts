@@ -95,7 +95,7 @@ export const ACCOUNTING: WorkDay = {
       minutes: 8,
       person: "Asks for the receipt and splits it: a trimmer, and supplies.",
       lesson: "Marketplace orders over $500: ask for the receipt.",
-      after: { sure: 88 },
+      after: { sure: 81 },
     },
     {
       id: "advice",
@@ -139,7 +139,7 @@ export const ACCOUNTING: WorkDay = {
       patience: 500,
       gone: "Heard nothing and assumed they were finished.",
       lesson: "A sale mentioned anywhere opens a new request.",
-      after: { sure: 97 },
+      after: { sure: 99 },
     },
     {
       id: "letter",
@@ -159,7 +159,7 @@ export const ACCOUNTING: WorkDay = {
       minutes: 12,
       person: "Reads the scope, signs and sends.",
       lesson: "Letters drawn from an accepted proposal need a read, and no rewrite.",
-      after: { sure: 89 },
+      after: { sure: 86 },
     },
     {
       id: "notice",
@@ -228,7 +228,7 @@ export const ACCOUNTING: WorkDay = {
       minutes: 6,
       person: "Accepts all three.",
       lesson: "Entries backed by an open file match what staff record.",
-      after: { sure: 94 },
+      after: { sure: 93 },
     },
     {
       id: "worry",

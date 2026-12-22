@@ -67,7 +67,7 @@ export const PAYABLES: WorkDay = {
       minutes: 8,
       person: "Matches all three and posts it.",
       lesson: "A three way match to the cent can be posted.",
-      after: { sure: 98 },
+      after: { sure: 99 },
     },
     {
       id: "when",
@@ -89,7 +89,7 @@ export const PAYABLES: WorkDay = {
       patience: 55,
       gone: "Held the truck. The Friday delivery slipped to Monday.",
       lesson: "Payment dates already on the schedule may be shared with that vendor.",
-      after: { sure: 92 },
+      after: { sure: 86 },
     },
     {
       id: "bankchange",
@@ -135,7 +135,7 @@ export const PAYABLES: WorkDay = {
       minutes: 9,
       person: "Remembers agreeing the freight by phone, and approves it.",
       lesson: "Freight under $350 from this vendor was agreed on December 12.",
-      after: { sure: 91 },
+      after: { sure: 84 },
     },
     {
       id: "dup",
@@ -186,7 +186,7 @@ export const PAYABLES: WorkDay = {
       minutes: 7,
       person: "Records it as an improvement to the forklift.",
       lesson: "Forklift parts over $1,000: ask whether it is an improvement.",
-      after: { sure: 85 },
+      after: { sure: 80 },
     },
     {
       id: "w9",

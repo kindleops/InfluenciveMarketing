@@ -60,7 +60,7 @@ export const REALTY: WorkDay = {
       patience: 40,
       gone: "Toured it with another agent.",
       lesson: "Questions the listing answers, plus a showing: go ahead.",
-      after: { sure: 97 },
+      after: { sure: 99 },
     },
     {
       id: "safe",
@@ -107,7 +107,7 @@ export const REALTY: WorkDay = {
       patience: 420,
       gone: "Nobody wrote until Monday.",
       lesson: "Consent is per person, so check the box on every row.",
-      after: { sure: 92 },
+      after: { sure: 87 },
     },
     {
       id: "listing",
@@ -128,7 +128,7 @@ export const REALTY: WorkDay = {
       minutes: 11,
       person: "Cuts the family line and the school, and describes the porch.",
       lesson: "Describe the property. Never the buyer, the school’s rating or the street’s character.",
-      after: { sure: 90 },
+      after: { sure: 99 },
     },
     {
       id: "dates",
@@ -175,7 +175,7 @@ export const REALTY: WorkDay = {
       patience: 60,
       gone: "Saw one house and drove home.",
       lesson: "An occupied home needs the notice in its showing notes.",
-      after: { sure: 96 },
+      after: { sure: 99 },
     },
     {
       id: "value",
@@ -196,7 +196,7 @@ export const REALTY: WorkDay = {
       minutes: 9,
       person: "Calls, and books a walkthrough for Tuesday.",
       lesson: "An owner who asks what it is worth gets a call the same day.",
-      after: { sure: 90 },
+      after: { sure: 78 },
     },
     {
       id: "lender",
