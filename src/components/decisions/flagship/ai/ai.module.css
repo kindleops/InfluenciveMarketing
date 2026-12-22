@@ -100,6 +100,14 @@
   transition: opacity 420ms ease, transform 700ms var(--settle);
 }
 /* Reading one piece, the stage is as long as that piece. */
+/* And the light steps back, so the page being read is the brightest thing in the room. */
+.stage[data-open]::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(180deg, rgb(13 12 30 / 0) 0, rgb(13 12 30 / 0.46) 160px, rgb(13 12 30 / 0.46) 80%, rgb(13 12 30 / 0) 100%);
+}
 .stage[data-open] .day {
   position: absolute;
   inset: 0 0 auto;
@@ -720,7 +728,7 @@
 }
 .now {
   position: absolute;
-  inset: -4px 0;
+  inset: -4px 0 0;
   pointer-events: none;
 }
 .now span {
@@ -1306,8 +1314,19 @@
   .stakeRange {
     left: -44px;
   }
+  /* On one line above the field, clear of the glass's handle. */
+  .field {
+    margin-top: 36px;
+  }
   .axisUp {
     left: 0;
+  }
+  .axisUp b,
+  .axisUp i:nth-of-type(1) {
+    top: -20px;
+  }
+  .axisUp i:nth-of-type(1) {
+    left: 88px;
   }
   .axisUp i:nth-of-type(2) {
     display: none;

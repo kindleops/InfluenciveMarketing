@@ -84,7 +84,7 @@
   background:
     linear-gradient(90deg, rgb(14 13 32 / 0.66) 0, rgb(14 13 32 / 0.56) 26%, rgb(14 13 32 / 0) 46%),
     /* Out of the page's black within the heading's own margin, so its first line already stands in the light. */
-    linear-gradient(180deg, #0b0b0f 0, rgb(18 16 50 / 0.68) 90px, rgb(30 25 84 / 0.56) 260px, rgb(28 24 76 / 0.46) 560px, rgb(16 14 40 / 0.24) 800px, rgb(14 13 32 / 0.2) 66%, rgb(11 11 20 / 0.76) 92%, #0b0b0f 100%);
+    linear-gradient(180deg, #0b0b0f 0, rgb(18 16 50 / 0.7) 90px, rgb(28 24 78 / 0.64) 240px, rgb(20 18 58 / 0.76) 440px, rgb(20 18 58 / 0.74) 680px, rgb(16 14 40 / 0.24) 860px, rgb(14 13 32 / 0.2) 66%, rgb(11 11 20 / 0.76) 92%, #0b0b0f 100%);
 }
 .room {
   position: relative;
@@ -1243,7 +1243,7 @@
 
 @media (max-width: 760px) {
   .dim {
-    background: linear-gradient(180deg, #0b0b0f 0, rgb(18 16 50 / 0.66) 70px, rgb(28 24 78 / 0.6) 220px, rgb(24 21 66 / 0.56) 30%, rgb(14 13 32 / 0.58) 74%, rgb(11 11 20 / 0.8) 92%, #0b0b0f 100%);
+    background: linear-gradient(180deg, #0b0b0f 0, rgb(18 16 50 / 0.7) 70px, rgb(26 22 72 / 0.68) 220px, rgb(22 19 62 / 0.68) 30%, rgb(14 13 32 / 0.58) 74%, rgb(11 11 20 / 0.8) 92%, #0b0b0f 100%);
   }
   .site {
     flex-wrap: wrap;
