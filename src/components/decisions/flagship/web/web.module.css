@@ -878,8 +878,8 @@
   font-weight: 560;
 }
 .asks button[aria-pressed="true"] {
-  translate: 0 -14px;
-  opacity: 0.45;
+  background: rgb(255 255 255 / 0.05);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.28);
 }
 /* Its words are on the open note. */
 .asks button[aria-pressed="true"],
