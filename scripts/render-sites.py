@@ -763,7 +763,7 @@ def dental():
     shoot("wide", (-0.9, -2.7, 1.45), (0.4, 2.7, 1.0), 28, WIDE, 0, 0.15)
     shoot("tall", (2.5, -0.4, 1.5), (-0.5, 2.6, 0.95), 32, TALL, 0, 0.15)
     shoot("one", (-1.4, 1.1, 1.3), (0.9, 2.6, 1.05), 40, HALF, 4, 0.15)
-    shoot("two", (-1.2, 0.9, 1.4), (-0.3, 3.4, 1.05), 42, HALF, 0, 0.15)
+    shoot("two", (-0.9, 1.3, 1.4), (0.15, 3.4, 1.05), 44, HALF, 0, 0.15)
     shoot("three", (1.2, 0.4, 1.4), (-2.4, 2.9, 0.85), 34, HALF, 0, 0.15)
 
 
@@ -1231,6 +1231,8 @@ def boxes():
     shoot("wide", (-12, -21, 4.0), (0.6, 2, 6.4), 30, WIDE, 0, 0.05)
     shoot("tall", (9.5, -13, 1.7), (2.2, 2, 7.2), 30, TALL, 0, 0.05)
     shoot("one", (-3.2, -7.5, 2.4), (-6.2, 0, 4.4), 36, HALF, 0, 0.05)
+    shoot("two", (-19, -8.5, 1.7), (-5.5, 1, 4.6), 32, HALF, 0, 0.05)
+    shoot("three", (9.5, -12, 12.5), (0.6, 2, 5.2), 36, HALF, 0, 0.05)
 
 
 SCENES = {f.__name__: f for f in (tools, adobe, suite, office, dental, house, rehab, roof, linen, card, library, boxes)}

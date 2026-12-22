@@ -313,7 +313,7 @@ export function Wall({ site }: { site: Site }) {
         <div ref={world} className={s.world} style={cam ? { transform: cam } : undefined} data-lit={lit ? "" : undefined}>
           {pages.map((p, i) => {
             const id = p?.id ?? "new";
-            const on = view.at === "page" ? view.id === id : view.at === "job";
+            const on = view.at !== "wall" && at === id;
             return (
               <div key={id} className={s.sheet} data-sheet={id} data-kind={p?.kind ?? "empty"} data-on={lit?.includes(id) || undefined} data-near={touches.includes(id) || undefined} data-target={(job && at === id) || undefined} style={{ "--i": i } as CSSProperties}>
                 {p ? (

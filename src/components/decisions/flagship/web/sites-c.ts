@@ -27,7 +27,7 @@ export const card: Site = {
       { id: "savings", name: "Savings", line: "Kept apart from what you spend.", val: "Open with $1", img: "one", spec: [["Held at", "{bank}"], ["Minimum", "$1"], ["Monthly fee", "None"], ["Take it out", "Any day, no charge"]], body: "Move money in by the day, the paycheck or the purchase. {bankLine}" },
       { id: "shared", name: "Shared savings", line: "Two names, one goal, one balance.", val: "Open with $1", img: "two", spec: [["Held at", "{bank}"], ["Owners", "Two, equal"], ["Monthly fee", "None"], ["Closing it", "Either person can"]], body: "Both of you own all of it, which is worth a conversation first. {bankLine}" },
       { id: "travel", name: "Travel", line: "The same card, somewhere else.", val: "No foreign fee", img: "one", spec: [["Foreign fee", "None"], ["Cash abroad", "$3 a time"], ["Lost card", "Frozen in the app"], ["Late fee", "{late}"]], body: "Pay in the local currency when a terminal asks. The other choice lets the shop's bank set the rate." },
-      { id: "app", name: "The app", line: "Everything, including the way out.", val: "iPhone, Android", img: "two", spec: [["Text size", "Follows your phone"], ["Screen readers", "Tested by hand"], ["Close an account", "Settings, two taps"], ["Savings held at", "{bank}"]], body: "It works at the largest text size and with the screen turned off. If something in it does not, tell us and a person will answer." },
+      { id: "app", name: "The app", line: "Everything, including the way out.", val: "Phone and tablet", img: "two", spec: [["Text size", "Follows your phone"], ["Screen readers", "Tested by hand"], ["Close an account", "Settings, two taps"], ["Savings held at", "{bank}"]], body: "It works at the largest text size and with the screen turned off. If something in it does not, tell us and a person will answer." },
     ],
   },
   who: {
@@ -112,7 +112,7 @@ export const crane: Site = {
   name: "Gantrywise",
   place: "Usage billing for software companies",
   look: { face: "grotesk", ink: "#14132b", paper: "#fcfcff", tint: "#ebeafa", brand: "#4338ca", on: "#ffffff", radius: 14, hero: "under", cards: "list" },
-  img: { wide: "boxes-wide", tall: "boxes-tall", one: "boxes-one", two: "boxes-two", three: "boxes-one", four: "boxes-one" },
+  img: { wide: "boxes-wide", tall: "boxes-tall", one: "boxes-one", two: "boxes-two", three: "boxes-three", four: "boxes-one" },
   nav: ["Product", "Pricing", "Docs"],
   act: "Start a trial",
   tokens: { team: "50 million events", teamP: "$640 a month", teamLine: "The Team plan covers 50 million events for $640 a month.", soc: "SOC 2 certified" },
@@ -133,7 +133,7 @@ export const crane: Site = {
       { id: "plans", name: "Plans", line: "Change a price without a release.", val: "No code", img: "one", spec: [["Change", "A form, with a preview"], ["Existing customers", "Keep theirs until you move them"], ["Approval", "Second person, if you ask"], ["On Team", "Unlimited plans"]], body: "See what last month's bills would have been before you switch. Customers on the old price stay on it until you decide." },
       { id: "invoices", name: "Invoices", line: "Lines a customer can check.", val: "Every line linked", img: "two", spec: [["Each line", "Opens the days behind it"], ["Credits", "Shown, with the reason"], ["Books", "Sent to your ledger"], ["On Team", "{team}"]], body: "Click a line and see the days it came from. Support stops exporting spreadsheets to explain a bill." },
       { id: "warehouse", name: "Warehouse sync", line: "Your data, back where you keep it.", val: "Hourly", img: "three", spec: [["Runs", "Every hour"], ["Checks", "Row counts and schema"], ["Fails", "Loudly, by name"], ["Security", "{soc}"]], body: "Usage, plans and invoices land in tables your analysts can read. When a column changes upstream, the sync stops and says which one." },
-      { id: "alerts", name: "Alerts", line: "Tell them before the bill does.", val: "Email, Slack", img: "one", spec: [["For customers", "At the amount they choose"], ["For you", "When usage drops"], ["On Team", "{team}"], ["Quiet hours", "Theirs, not yours"]], body: "A surprise on an invoice costs more than the invoice. Customers set their own limit and hear about it first." },
+      { id: "alerts", name: "Alerts", line: "Tell them before the bill does.", val: "Email, webhook", img: "one", spec: [["For customers", "At the amount they choose"], ["For you", "When usage drops"], ["On Team", "{team}"], ["Quiet hours", "Theirs, not yours"]], body: "A surprise on an invoice costs more than the invoice. Customers set their own limit and hear about it first." },
     ],
   },
   who: {
