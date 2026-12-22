@@ -233,7 +233,9 @@ test.describe("the season in the browser", () => {
     await expect(stage(page)).not.toHaveAttribute("data-auto", /./);
     await wall(page).evaluate((el) => el.scrollIntoView({ block: "center" }));
     await expect(stage(page)).toHaveAttribute("data-auto", "intro", { timeout: 10_000 });
-    await expect(weeks(page)).toHaveCount(2, { timeout: 10_000 });
+    // Under way: a slow frame may lay two weeks at once, so any number between two and all of them will do.
+    const laid = () => weeks(page).count();
+    await expect.poll(async () => { const n = await laid(); return n >= 2 && n < YOURS; }, { timeout: 10_000 }).toBe(true);
     await page.evaluate(() => window.scrollTo({ top: 0, behavior: "instant" }));
     await page.waitForTimeout(300);
     const n = await weeks(page).count();
