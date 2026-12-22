@@ -1,6 +1,8 @@
 /*
- * A made-up instrument maker's documents (the business in the page's film),
- * who may open each, and a handful of questions with the answers a grounded
+ * The documents of Wrenfield Instruments, the made-up instrument maker in the
+ * page's film. What the film shows is quoted here as it stands there: section
+ * 7.3 of the service manual, bulletin FB-112 (from serial 4400 a gray seal,
+ * the torque unchanged) and the closed draft ECO-2291. With them: who may open each, and a handful of questions with the answers a grounded
  * assistant would write from them. Every clause of an answer names the
  * passages it rests on; without one of them it cannot be said.
  */
@@ -53,22 +55,22 @@ export const DOCS: Doc[] = [
     passages: [
       { id: "manual-1", at: "3.2 Tools", text: "Torque driver, 1 to 6 N·m, calibrated within the year. Hex bit, 3 mm. Lint-free gloves." },
       { id: "manual-2", at: "7.3 Sample chamber", text: "Tighten the lid bolts in a cross pattern to 4.5 N·m. Do not exceed 5 N·m." },
-      { id: "manual-3", at: "7.4 After opening", text: "Whenever the chamber has been opened, let it settle for ten minutes and run the two-point check before returning the instrument." },
+      { id: "manual-3", at: "7.4 After opening", text: "Fit a new black seal, let the chamber settle for ten minutes and run the two-point check before returning the instrument." },
       { id: "manual-4", at: "9.1 Full recalibration", text: "A full recalibration needs the reference kit RK-4 and a technician certified within two years. Allow ninety minutes on site." },
       { id: "manual-5", at: "11.2 Error E17", text: "E17 means the lamp has aged past its limit. Replace the lamp, part 40-118, and reset the hour counter." },
     ],
   },
   {
     id: "bulletin",
-    title: "Field bulletin FB-118",
-    spine: "Bulletin FB-118",
+    title: "Field bulletin FB-112",
+    spine: "Bulletin FB-112",
     note: "March 2026",
     kind: "bulletin",
     open: ["tech"],
     passages: [
-      { id: "bulletin-1", at: "What changes", text: "From serial 5200 on, tighten the lid bolts to 3.8 N·m. This replaces the figure in section 7.3 of the service manual." },
-      { id: "bulletin-2", at: "Why", text: "The new lid is a lighter alloy. Lids tightened to the old figure have cracked in the field." },
-      { id: "bulletin-3", at: "What to do", text: "Check any unit from serial 5200 opened since January and replace a cracked lid under warranty." },
+      { id: "bulletin-1", at: "Lid seal revision", text: "From serial 4400 on, use the gray seal; torque is unchanged." },
+      { id: "bulletin-2", at: "Why", text: "The groove in the new lid is deeper. A black seal sits too low in it and lets dust through." },
+      { id: "bulletin-3", at: "What to do", text: "Look at the seal on any unit from serial 4400 that has been opened. If it is black, replace it at no charge." },
     ],
   },
   {
@@ -93,7 +95,7 @@ export const DOCS: Doc[] = [
     open: ["tech", "sales"],
     passages: [
       { id: "parts-1", at: "40-118", text: "Lamp, WR-400, rated 4,000 hours. In stock." },
-      { id: "parts-2", at: "40-131", text: "Chamber lid, light alloy, serial 5200 and later. Ships with four bolts." },
+      { id: "parts-2", at: "40-131", text: "Lid seal, gray, for serial 4400 and later. Sold in pairs." },
       { id: "parts-3", at: "RK-4", text: "Reference kit for a full recalibration. Certified staff only. Loan or purchase." },
     ],
   },
@@ -124,13 +126,13 @@ export const DOCS: Doc[] = [
     ],
   },
   {
-    id: "board",
-    title: "Board pricing memo",
-    spine: "Board memo",
-    note: "Confidential",
+    id: "change",
+    title: "Engineering change ECO-2291",
+    spine: "Change ECO-2291",
+    note: "Draft",
     kind: "memo",
     open: [],
-    passages: [{ id: "board-1", at: "Closed", text: "The discount ceiling on the WR-400 and the margin behind it, for the board only." }],
+    passages: [{ id: "change-1", at: "Draft", text: "Proposed torque change under review." }],
   },
   {
     id: "handbook",
@@ -178,7 +180,7 @@ export const DOCS: Doc[] = [
     kind: "memo",
     open: ["tech"],
     passages: [
-      { id: "minutes-1", at: "Oct 12", text: "Somebody said 4.2 on the lid bolts works for every serial. Nobody could say where that came from." },
+      { id: "minutes-1", at: "Oct 12", text: "Somebody closes the sample chamber at 4.2 on every serial. Nobody could say where that came from." },
       { id: "minutes-2", at: "Nov 9", text: "Two vans need new torque drivers before the winter round." },
     ],
   },
@@ -188,8 +190,8 @@ export const DOCS: Doc[] = [
 export type Clause = {
   text: string;
   from: string[];
-  /** Left out while this passage is in hand: something newer or fuller says it better. */
-  unless?: string;
+  /** Left out while any of these passages is in hand: something newer or fuller says it better. */
+  unless?: string[];
   /** Said only while this passage is in hand as well. */
   with?: string;
 };
@@ -198,24 +200,26 @@ export type Question = {
   ask: string;
   clauses: Clause[];
   /** Said about the answer, from outside: what the reader should notice. */
-  notes: { when: "out" | "blocked"; doc: string; text: string }[];
+  notes: { when: "out" | "blocked" | "whole"; doc: string; text: string }[];
 };
 
 export const QUESTIONS: Question[] = [
   {
     id: "torque",
-    ask: "How tight should the lid bolts be?",
+    ask: "How do I close the sample chamber?",
     clauses: [
-      { text: "From serial 5200 on, tighten the lid bolts to 3.8 N·m.", from: ["bulletin-1"] },
-      { text: "Earlier units take 4.5 N·m, never more than 5.", from: ["manual-2"], with: "bulletin-1" },
-      { text: "Tighten them to 4.5 N·m, never more than 5, in a cross pattern.", from: ["manual-2"], unless: "bulletin-1" },
-      { text: "Then let it settle for ten minutes and run the two-point check.", from: ["manual-3"] },
-      { text: "Leave the lid closed. Only a service technician opens it.", from: ["guide-2"], unless: "manual-2" },
-      { text: "Opening it yourself ends the warranty.", from: ["warranty-2"], unless: "manual-2" },
+      { text: "Tighten the lid bolts in a cross pattern to 4.5 N·m, never above 5.", from: ["manual-2"] },
+      { text: "From serial 4400 on, use the gray seal. Earlier units take the black one.", from: ["bulletin-1", "manual-3"] },
+      { text: "Then let it settle for ten minutes and run the two-point check.", from: ["manual-3"], with: "bulletin-1" },
+      { text: "Fit a new black seal, let it settle for ten minutes and run the two-point check.", from: ["manual-3"], unless: ["bulletin-1"] },
+      { text: "From serial 4400 on, use the gray seal. The torque is unchanged.", from: ["bulletin-1"], unless: ["manual-2"] },
+      { text: "Leave it closed. Only a service technician opens it.", from: ["guide-2"], unless: ["manual-2", "bulletin-1"] },
+      { text: "Opening it yourself ends the warranty.", from: ["warranty-2"], unless: ["manual-2", "bulletin-1"] },
     ],
     notes: [
-      { when: "out", doc: "bulletin", text: "Confident, sourced, and wrong for new units. Without the bulletin nothing on the shelf says the figure changed. Keeping sources current is half the work." },
-      { when: "out", doc: "manual", text: "It says less, and only what is still in front of it. The team’s hearsay was found too, and left out: nobody has reviewed it." },
+      { when: "out", doc: "bulletin", text: "Confident, sourced, and wrong for new units. Nothing left on the shelf says the seal changed. Keeping sources current is half the work." },
+      { when: "out", doc: "manual", text: "Unchanged from what? The figure went with the manual, so it gives none. A number in the team’s notes was found and left out: nobody has reviewed it." },
+      { when: "whole", doc: "manual", text: "There is also a draft that would change the torque. It is closed, so it isn’t mentioned. Now take an open document off the shelf." },
     ],
   },
   {
@@ -225,7 +229,7 @@ export const QUESTIONS: Question[] = [
       { text: "The monthly two-point check, yes. It takes about five minutes.", from: ["guide-3"] },
       { text: "If it fails twice, stop measuring and book a visit.", from: ["guide-4"] },
       { text: "A full recalibration takes a certified technician and the RK-4 kit.", from: ["manual-4"] },
-      { text: "A visit is $280 plus parts, and free under warranty.", from: ["visits-2"], unless: "manual-4" },
+      { text: "A visit is $280 plus parts, and free under warranty.", from: ["visits-2"], unless: ["manual-4"] },
     ],
     notes: [{ when: "out", doc: "guide", text: "The monthly check has gone from the answer, because only the user guide mentions it." }],
   },

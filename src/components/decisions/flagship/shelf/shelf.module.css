@@ -485,6 +485,10 @@ li[data-kind="table"] .at {
 .root .take:focus-visible {
   outline-color: #4346a0;
 }
+.unfold,
+.root .nothing {
+  display: none;
+}
 .foot {
   display: flex;
   justify-content: space-between;
@@ -618,15 +622,109 @@ li[data-kind="table"] .at {
     min-height: 0;
     margin-top: 16px;
   }
+  /*
+   * The stage keeps one height whatever is asked: the spines take the room
+   * the open pages leave, so nothing under the section moves. One page is
+   * read at a time and the others wait as their headings.
+   */
+  .stage {
+    display: flex;
+    flex-direction: column;
+    min-height: 1190px;
+  }
   .root .shelf {
-    gap: 3px;
+    display: grid;
+    flex: 1;
+    grid-template-columns: repeat(var(--spines), minmax(0, 1fr));
+    grid-template-rows: minmax(132px, 1fr) 8px;
+    grid-auto-rows: auto;
+    align-items: stretch;
+    gap: 0 3px;
+  }
+  .shelf::after {
+    grid-column: 1 / -1;
+    margin: 0;
   }
   .shelf[data-any] > li,
   .shelf > li {
-    height: 156px;
+    grid-row: 1;
+    height: auto;
+    align-items: stretch;
+  }
+  .spine {
+    height: auto;
+    margin-top: calc(100% * 0.14 * var(--i) / 12);
   }
   .shelf[data-any] > li[data-state="open"] {
-    flex-basis: 100%;
+    grid-column: 1 / -1;
+    grid-row: auto;
+  }
+  .page {
+    min-height: 0;
+  }
+  .root .shelf:not([data-any]) {
+    grid-template-rows: 300px 8px 1fr;
+  }
+  .root .shelf > .nothing {
+    display: flex;
+    flex-direction: column;
+    grid-column: 1 / -1;
+    grid-row: auto;
+    order: 2;
+    margin-top: 8px;
+    padding: 18px;
+    border-radius: 8px;
+    color: #fff;
+    background: linear-gradient(168deg, rgb(34 31 72 / 0.94), rgb(22 20 50 / 0.94));
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.35),
+      inset 0 0 0 1px rgb(255 255 255 / 0.08);
+  }
+  .nothing h3 {
+    margin: 0;
+    font-size: 1.0625rem;
+    font-weight: 580;
+    letter-spacing: -0.02em;
+  }
+  .nothing p {
+    margin: 4px 0 0;
+    font-size: 0.875rem;
+    color: #d4d2ea;
+  }
+  .nothing span {
+    flex: 1;
+    min-height: 60px;
+    margin-top: 18px;
+    border-top: 1px solid rgb(255 255 255 / 0.18);
+    background: repeating-linear-gradient(180deg, transparent 0 15px, rgb(226 222 255 / 0.13) 15px 20px);
+    -webkit-mask: linear-gradient(#000, transparent 92%);
+    mask: linear-gradient(#000, transparent 92%);
+  }
+  li[data-fold] .page {
+    padding: 0 18px;
+  }
+  li[data-fold] .page header {
+    display: flex;
+    align-items: center;
+    min-height: 48px;
+    padding: 0;
+    border: 0;
+  }
+  li[data-fold] h3::before {
+    content: attr(data-n) "  ";
+    white-space: pre;
+    color: #a8431f;
+  }
+  li[data-fold] :is(.body, .take, header p) {
+    display: none;
+  }
+  .root li[data-fold] .unfold {
+    display: block;
+    position: absolute;
+    inset: 0;
+    border: 0;
+    border-radius: 8px;
+    background: none;
   }
   .spine {
     padding: 10px 0;
@@ -645,8 +743,7 @@ li[data-kind="table"] .at {
   .page header {
     display: block;
   }
-  .rest:not(:first-child):not(:last-child),
-  .rest + .rest {
+  .rest:not(:first-child) {
     display: none;
   }
   .rest {
@@ -658,6 +755,22 @@ li[data-kind="table"] .at {
   .foot {
     flex-direction: column;
     align-items: flex-start;
+  }
+}
+/* Room for the fullest state at each width: three documents open, the longest answer. */
+@media (max-width: 500px) {
+  .stage {
+    min-height: 1250px;
+  }
+}
+@media (max-width: 380px) {
+  .stage {
+    min-height: 1290px;
+  }
+}
+@media (max-width: 345px) {
+  .stage {
+    min-height: 1380px;
   }
 }
 @media (prefers-reduced-motion: reduce) {

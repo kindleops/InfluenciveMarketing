@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import path from "node:path";
 import { test, expect, type Page } from "@playwright/test";
 import { DOCS, PEOPLE, QUESTIONS, type Who } from "@/components/decisions/flagship/shelf/library";
@@ -24,7 +25,7 @@ const BANNED = [
 ];
 const OWN = ["what does E17 mean", "how long is the warranty", "can i work from home", "fluid in my eye", "how do I turn it on"];
 const NOT_HERE = ["who won the world cup", "what is the salary of the ceo", "can I bring my dog to the office", "is it waterproof"];
-const TORQUE = QUESTIONS[0].ask;
+const CLOSE = QUESTIONS[0].ask;
 
 const root = (page: Page) => page.locator("section#access");
 const reply = (page: Page) => root(page).getByTestId("answer");
@@ -66,17 +67,28 @@ test.describe("the model", () => {
         }
   });
 
-  test("the board memo is open to nobody and never cited", () => {
-    for (const ask of [...every, "what is the discount ceiling", "margin on the WR-400"]) for (const p of PEOPLE) expect([...answer(ask, p.id, []).cited.keys()].map((x) => docOf(x).id)).not.toContain("board");
+  test("the draft change is open to nobody and never cited", () => {
+    for (const ask of [...every, "is there a torque change under review", "engineering change ECO-2291"]) for (const p of PEOPLE) expect([...answer(ask, p.id, []).cited.keys()].map((x) => docOf(x).id)).not.toContain("change");
   });
 
-  test("the newer figure wins, and without its bulletin the old one comes back", () => {
-    expect(answer(TORQUE, "tech", []).said[0].text).toContain("3.8 N·m");
-    const old = answer(TORQUE, "tech", ["bulletin"]);
-    expect(old.said.map((c) => c.text).join(" ")).toContain("4.5 N·m");
-    expect(old.said.map((c) => c.text).join(" ")).not.toContain("3.8");
-    expect(old.note).toMatch(/wrong for new units/);
-    expect(answer(TORQUE, "tech", ["bulletin", "manual"]).said.map((c) => c.text).join(" ")).not.toMatch(/N·m/);
+  test("the shelf tells the film’s story: same torque, the gray seal from serial 4400, the draft closed", () => {
+    // The hero's own words (src/components/bench/eng/custom-ai/Demo.tsx).
+    const film = readFileSync(path.join(process.cwd(), "src/components/bench/eng/custom-ai/Demo.tsx"), "utf8");
+    for (const id of ["manual-2", "bulletin-1", "change-1"]) expect(film).toContain(docOf(id).passages.find((p) => p.id === id)!.text);
+    expect(film.toLowerCase()).toContain(docOf("bulletin-1").title.toLowerCase());
+    expect(film).toContain(docOf("change-1").title);
+    expect(JSON.stringify(DOCS)).not.toMatch(/5200|3\.8|FB-118/);
+  });
+
+  test("the newer seal is named, and without its bulletin the old one comes back for every unit", () => {
+    const text = (out: string[]) => answer(CLOSE, "tech", out).said.map((c) => c.text).join(" ");
+    expect(text([])).toMatch(/4\.5 N·m.*From serial 4400 on, use the gray seal/);
+    expect(text(["bulletin"])).toContain("Fit a new black seal");
+    expect(text(["bulletin"])).not.toContain("gray");
+    expect(answer(CLOSE, "tech", ["bulletin"]).note).toMatch(/wrong for new units/);
+    // Without the manual there is no figure to give, and none is given.
+    expect(text(["manual"])).not.toMatch(/N·m/);
+    expect(text(["bulletin", "manual"])).not.toMatch(/N·m/);
   });
 
   test("a typed question is quoted when the documents say, and refused when they don’t", () => {
@@ -92,7 +104,7 @@ test.describe("the model", () => {
 test("the answer, its pages and the label are in the HTML, in few words", async ({ page, request }) => {
   const html = await (await request.get(URL)).text();
   expect(html).toContain('id="access"');
-  expect(html).toContain("From serial 5200 on, tighten the lid bolts to 3.8 N·m.");
+  expect(html).toContain("From serial 4400 on, use the gray seal.");
   expect(html).toContain("Example company, invented documents");
   expect(html).toContain("What you type stays on this page.");
   await open(page);
@@ -114,12 +126,12 @@ test("who is asking closes documents, and the assistant never says so", async ({
 
 test("a document taken off the shelf takes its clause with it, and comes back", async ({ page }) => {
   await open(page);
-  await expect(reply(page)).toContainText("3.8 N·m");
-  await root(page).getByRole("button", { name: "Take Field bulletin FB-118 off the shelf" }).click();
-  await expect(reply(page)).not.toContainText("3.8 N·m");
+  await expect(reply(page)).toContainText("gray seal");
+  await root(page).getByRole("button", { name: "Take Field bulletin FB-112 off the shelf" }).click();
+  await expect(reply(page)).not.toContainText("gray seal");
   await expect(reply(page)).toContainText("wrong for new units");
-  await root(page).getByRole("button", { name: "Put Field bulletin FB-118 back" }).click();
-  await expect(reply(page)).toContainText("3.8 N·m");
+  await root(page).getByRole("button", { name: "Put Field bulletin FB-112 back" }).click();
+  await expect(reply(page)).toContainText("gray seal");
   await root(page).getByRole("button", { name: "Take WR-400 service manual off the shelf" }).click();
   await root(page).getByRole("button", { name: "Put everything back" }).click();
   await expect(book(page, "manual")).toHaveAttribute("data-state", "open");
@@ -127,7 +139,7 @@ test("a document taken off the shelf takes its clause with it, and comes back", 
 
 test("a clause lights the passage it rests on, and any open document can be read", async ({ page }) => {
   await open(page);
-  await reply(page).getByRole("button", { name: /Earlier units take/ }).click();
+  await reply(page).getByRole("button", { name: /Tighten the lid bolts/ }).click();
   await expect(book(page, "manual")).toHaveAttribute("data-lit", "");
   await expect(book(page, "manual").locator("[data-cited][data-lit]")).toContainText("Do not exceed 5 N·m.");
   await root(page).getByRole("button", { name: "Open Employee handbook" }).click();
@@ -152,7 +164,9 @@ for (const width of [1440, 390])
   test(`axe clean at ${width}, touch targets hold`, async ({ page }) => {
     await page.setViewportSize({ width, height: 900 });
     await open(page);
-    await root(page).getByRole("button", { name: "Take Field bulletin FB-118 off the shelf" }).click();
+    // On a phone the bulletin waits folded until it is read.
+    if (width < 761) await root(page).getByRole("button", { name: "Read Field bulletin FB-112" }).click();
+    await root(page).getByRole("button", { name: "Take Field bulletin FB-112 off the shelf" }).click();
     await as(page, "customer");
     await page.addScriptTag({ path: AXE_PATH });
     const bad = await page.evaluate(async () => {
@@ -162,7 +176,7 @@ for (const width of [1440, 390])
     expect(bad).toEqual([]);
     if (width > 500) return;
     // The clauses are links inside a sentence; everything else is a control.
-    const small = await root(page).evaluate((r) => [...r.querySelectorAll('button:not([class*="clause"]), label')].filter((e) => e.getBoundingClientRect().height < 43.5).map((e) => e.textContent));
+    const small = await root(page).evaluate((r) => [...r.querySelectorAll('button:not([class*="clause"]), label')].filter((e) => (e as HTMLElement).offsetParent && e.getBoundingClientRect().height < 43.5).map((e) => e.textContent));
     expect(small).toEqual([]);
   });
 
@@ -190,4 +204,29 @@ test("no horizontal overflow at any width, and the page does not jump as the she
     expect(await root(page).evaluate((e) => e.getBoundingClientRect().height), q.ask).toBeCloseTo(tall, 0);
   }
   expect(await page.evaluate(() => (window as unknown as { __shift: number }).__shift)).toBeLessThan(0.02);
+});
+
+test("on a phone the section keeps its height whatever is asked, and one page is read at a time", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await open(page);
+  const tall = () => root(page).evaluate((e) => Math.round(e.getBoundingClientRect().height));
+  const was = await tall();
+  const near = async (what: string) => expect(Math.abs((await tall()) - was), what).toBeLessThanOrEqual(48);
+  for (const who of ["tech", "customer", "sales", "hr"] as const) {
+    await as(page, who);
+    for (const q of [...QUESTIONS.slice(1), QUESTIONS[0]]) {
+      await root(page).getByRole("button", { name: q.ask, exact: true }).click();
+      await near(`${who}: ${q.ask}`);
+    }
+  }
+  await as(page, "tech");
+  await expect(book(page, "bulletin")).toHaveAttribute("data-fold", "");
+  await root(page).getByRole("button", { name: "Read Field bulletin FB-112" }).click();
+  await expect(book(page, "bulletin").getByText("torque is unchanged.")).toBeVisible();
+  await expect(book(page, "manual")).toHaveAttribute("data-fold", "");
+  await near("the bulletin read");
+  await root(page).getByRole("button", { name: "Open Employee handbook" }).click();
+  await near("a third page open");
+  await root(page).getByRole("button", { name: "Take Employee handbook off the shelf" }).click();
+  await near("a document taken away");
 });

@@ -33,15 +33,20 @@ function House<S, A extends string>({ w, screens }: { w: World<S, A>; screens: R
     setRec((s) => w.act(s, a));
     setTouched(true);
   };
-  /* Where the screens stand in a strip, the one whose move it is comes into view. */
+  /* Where the screens stand in a strip, the one whose move it is comes to the middle, and is put back there when the window changes size. */
   const placed = useRef(false);
   useEffect(() => {
     const el = strip.current;
-    const li = turn && el?.querySelector<HTMLElement>(`[data-who="${turn}"]`);
-    const still = !placed.current || matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (!el) return;
+    const centre = (behavior: ScrollBehavior) => {
+      const li = turn && el.querySelector<HTMLElement>(`[data-who="${turn}"]`);
+      if (li && el.scrollWidth > el.clientWidth) el.scrollTo({ left: li.offsetLeft - (el.clientWidth - li.offsetWidth) / 2, behavior });
+    };
+    centre(!placed.current || matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth");
     placed.current = true;
-    if (!el || !li || el.scrollWidth <= el.clientWidth) return;
-    el.scrollTo({ left: li.offsetLeft - (el.clientWidth - li.offsetWidth) / 2, behavior: still ? "auto" : "smooth" });
+    const again = () => centre("auto");
+    addEventListener("resize", again);
+    return () => removeEventListener("resize", again);
   }, [turn]);
 
   const passes = r.passes(draft.n, draft.excepted);

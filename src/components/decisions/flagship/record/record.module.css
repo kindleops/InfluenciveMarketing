@@ -109,7 +109,7 @@
   align-items: center;
 }
 .person {
-  margin-bottom: 14px !important;
+  margin-bottom: 10px !important;
   font-size: 1.0625rem;
   font-weight: 580;
   letter-spacing: -0.02em;
@@ -149,17 +149,17 @@ li[data-kind="phone"] .device {
   border-radius: 36px;
 }
 li[data-kind="phone"] .glass {
-  height: 390px;
+  height: 340px;
   border-radius: 28px;
 }
 li[data-kind="tablet"] .glass {
-  height: 288px;
+  height: 266px;
 }
 li[data-kind="desk"] .device {
   border-radius: 14px;
 }
 li[data-kind="desk"] .glass {
-  height: 316px;
+  height: 288px;
   border-radius: 7px;
 }
 li[data-kind="laptop"] .device {
@@ -168,7 +168,7 @@ li[data-kind="laptop"] .device {
   padding-bottom: 7px;
 }
 li[data-kind="laptop"] .glass {
-  height: 290px;
+  height: 262px;
   border-radius: 7px;
 }
 /* What holds each one up. */
@@ -207,7 +207,7 @@ li[data-kind="laptop"] .stand {
   display: grid;
   grid-template-columns: 216px minmax(0, 1fr);
   gap: 0 24px;
-  padding: 20px var(--side) 14px;
+  padding: 16px var(--side) 8px;
 }
 .rid {
   font-size: 1.875rem;
@@ -324,7 +324,7 @@ li[data-kind="laptop"] .stand {
   grid-template-columns: 216px minmax(0, 1.36fr) minmax(0, 1fr);
   align-items: end;
   gap: 8px 24px;
-  padding: 34px var(--side) 24px;
+  padding: 26px var(--side) 16px;
 }
 .deep h3 {
   grid-column: 1 / 3;
@@ -607,9 +607,11 @@ li[data-kind="laptop"] .stand {
   .ship p {
     min-height: 0;
   }
+  /* Room at both ends, so the first and the last screen can stand in the middle too. */
   .root .screens {
     gap: 20px;
     margin-top: 28px;
+    padding: 6px calc(50vw - min(150px, 41vw)) 0 calc(50vw - 104px);
   }
   .screens > li {
     width: min(300px, 82vw);
