@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { GrowthDef } from "../GrowthPage";
+import { Paid } from "@/components/decisions/flagship/paid/Paid";
 import { BidCeiling } from "./BidCeiling";
 import { PaidFilm } from "./PaidFilm";
 
@@ -10,6 +11,7 @@ export const PAID: GrowthDef = {
   title: ["Paid media that answers", "to revenue."],
   lead: "We run search, social and shopping as one budget, and move spend toward what your own sales confirm.",
   film: <PaidFilm id="demo" />,
+  feature: <Paid industry="service" />,
   toolLink: "Work out your bid ceiling",
   tool: {
     title: "What can you pay for a click?",
