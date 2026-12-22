@@ -21,3 +21,14 @@ export function glide(el: HTMLElement | null | undefined, ms = 460) {
   };
   step();
 }
+
+let held = 0;
+/**
+ * Call before a change that adds or takes away lines: the browser's scroll
+ * anchoring would move the page to follow whatever stands below them.
+ */
+export function steady(ms = 1400) {
+  document.documentElement.style.overflowAnchor = "none";
+  window.clearTimeout(held);
+  held = window.setTimeout(() => document.documentElement.style.removeProperty("overflow-anchor"), ms);
+}

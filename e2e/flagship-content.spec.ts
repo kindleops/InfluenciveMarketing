@@ -221,7 +221,7 @@ test.describe("in the browser", () => {
       await press("Skip to the finished piece");
       await page.waitForTimeout(1_200);
       await desk("the piece");
-      for (const v of ["The talk", "The article"]) {
+      for (const v of ["The reply", "The newsletter", "The talk", "The article"]) {
         await ms(page).getByRole("radio", { name: v }).evaluate((e: HTMLElement) => e.click());
         await page.waitForTimeout(900);
         await desk(v);

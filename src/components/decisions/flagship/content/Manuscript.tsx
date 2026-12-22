@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { ENOUGH, MINUTES, START, finished, got, held, left, linesOf, marksOn, minuteOf, nameOf, put, reads, stageOf, type State, type View } from "./model";
 import { Figure } from "./Figure";
-import { glide } from "../web/glide";
+import { glide, steady } from "../web/glide";
 import type { Gap, Piece } from "./types";
 import s from "./content.module.css";
 
@@ -49,6 +49,7 @@ export function Manuscript({ piece: p }: { piece: Piece }) {
   /* ---- What can be done ------------------------------------------------------------ */
   const go = (patch: Partial<State>, move = false) => {
     setTour("off");
+    steady();
     setSt((v) => ({ ...v, ...patch }));
     if (!move) return;
     requestAnimationFrame(() => {
