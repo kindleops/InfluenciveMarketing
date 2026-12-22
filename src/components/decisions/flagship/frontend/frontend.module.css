@@ -878,3 +878,9 @@
     backdrop-filter: none;
   }
 }
+/* The narrowest phones: six names in a row, each still 44px wide. */
+@media (max-width: 359px) {
+  .views {
+    column-gap: 2px;
+  }
+}
