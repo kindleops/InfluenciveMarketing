@@ -427,7 +427,7 @@ const CARTON: Thing = {
           </U>
         </g>
         <g transform="matrix(.8 -.34 0 1 314 332)">
-          <rect width="300" height="236" fill="#1a5a4a" />
+          <rect width="300" height="236" fill="#155040" />
           <Lin id={`${u}-sd`} x2={1} y2={0} stops={[[0, "#0a362c", 0.5], [0.5, "#0a362c", 0.1], [1, "#ffdccb", 0.26]]} />
           <rect width="300" height="236" fill={`url(#${u}-sd)`} />
           <Lin id={`${u}-ff`} stops={[[0, "#04150f", 0], [0.7, "#04150f", 0.04], [1, "#04150f", 0.4]]} />
