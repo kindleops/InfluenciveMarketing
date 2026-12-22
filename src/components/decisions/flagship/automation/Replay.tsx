@@ -92,7 +92,7 @@ export function Replay({ month, head }: { month: Month; head: ReactNode }) {
           play(replay(month, draft(month)), was, 2200);
         }
       },
-      { rootMargin: "0px 0px -34% 0px" },
+      { rootMargin: "0px 0px -20% 0px" },
     );
     io.observe(el);
     return () => io.disconnect();
@@ -105,7 +105,7 @@ export function Replay({ month, head }: { month: Month; head: ReactNode }) {
 
   return (
     <>
-      <div className={`${env.nightfall} ${s.stage}`}>
+      <div className={`${env.nightfall} ${s.stage}`} data-wide={month.desk ? undefined : ""}>
         <div className={s.wrap}>
           {head}
           <div className={s.field}>

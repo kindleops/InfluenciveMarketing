@@ -67,6 +67,11 @@
   color: rgb(244 245 247 / 0.72);
 }
 
+/* A store's month says more beside each rib. */
+.stage[data-wide] {
+  --word: 182px;
+}
+
 /* ---- Three columns, all the way down -------------------------------------- */
 .titles,
 .rule,
@@ -243,6 +248,7 @@
   color: #14152c;
 }
 .half {
+  --l: max(var(--len), 0.04);
   position: relative;
   display: block;
   grid-row: 1;
@@ -391,10 +397,10 @@
   transition: transform 520ms var(--ease);
 }
 .half[data-side="l"] :is(.rib, .end) {
-  transform: translate3d(calc((1 - var(--len)) * 100%), 0, 0);
+  transform: translate3d(calc((1 - var(--l)) * 100%), 0, 0);
 }
 .half[data-side="r"] :is(.rib, .end) {
-  transform: translate3d(calc((1 - var(--len)) * -100%), 0, 0);
+  transform: translate3d(calc((1 - var(--l)) * -100%), 0, 0);
 }
 .rib {
   overflow: hidden;
@@ -407,10 +413,10 @@
   background: linear-gradient(270deg, rgb(var(--env-1)) 0%, rgb(var(--env-2)) 38%, rgb(var(--env-5)) 60%, #f6bd9e 80%, #ff8d68 100%);
 }
 .half[data-side="l"] .sky {
-  transform: translate3d(calc((1 - var(--len)) * -100%), 0, 0);
+  transform: translate3d(calc((1 - var(--l)) * -100%), 0, 0);
 }
 .half[data-side="r"] .sky {
-  transform: translate3d(calc((1 - var(--len)) * 100%), 0, 0) scaleX(-1);
+  transform: translate3d(calc((1 - var(--l)) * 100%), 0, 0) scaleX(-1);
 }
 /* Two calls: the rib is split. Passed round: it is cut where it changed hands. */
 .half[data-kind="twice"] .rib::after {
@@ -763,6 +769,12 @@
   .root {
     --word: 118px;
   }
+  .stage[data-wide] {
+    --word: 118px;
+  }
+  .stage[data-wide] .half:not([data-kind="ok"], [data-kind="joined"], [data-kind="slow"], [data-kind="early"], [data-kind="lost"]) .wait {
+    display: none;
+  }
   .field {
     --mid: 31vw;
   }
@@ -775,8 +787,18 @@
   }
 }
 @media (max-width: 900px) {
-  .root {
+  .root,
+  .stage[data-wide] {
     --word: 92px;
+  }
+  .root .half {
+    --l: max(var(--len), 0.12);
+  }
+  .half:not([data-kind="ok"], [data-kind="joined"], [data-kind="slow"], [data-kind="early"], [data-kind="lost"]) .wait {
+    display: none;
+  }
+  .label em {
+    margin: 0;
   }
   .head,
   .noteIn {
@@ -902,20 +924,15 @@
   }
 }
 @media (max-width: 640px) {
-  .root {
-    --word: 78px;
+  .root,
+  .stage[data-wide] {
+    --word: 80px;
   }
   .label {
     font-size: 0.75rem;
   }
   .axis .track b:first-child {
     display: none;
-  }
-  .half:not([data-kind="ok"], [data-kind="joined"], [data-kind="slow"], [data-kind="early"], [data-kind="lost"]) .wait {
-    display: none;
-  }
-  .label em {
-    margin: 0;
   }
   .rows .ask {
     display: none;
