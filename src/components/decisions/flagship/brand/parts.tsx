@@ -1,5 +1,4 @@
 import type { CSSProperties, ReactNode } from "react";
-import grain from "./grain.png";
 import { draw, type Cut, type Shape } from "./marks";
 import { ratio, type Identity, type Position } from "./identities";
 
@@ -187,12 +186,16 @@ export function Cast({ x, y, w, h, o = 0.3 }: { x: number; y: number; w: number;
   );
 }
 
+/** 56 by 56 pixels of dust, black and white, tiling. */
+const GRAIN =
+  "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADgAAAA4AgMAAADV6NONAAAADFBMVEUAAAAAAAD////////F8ns1AAAABHRSTlP/Wlr/YeuRXgAAA1NJREFUeNoBSAO3/AOlGHTV7WlzkjfyNYUBAwQ/74MFBBUI/fhA8/UBTgRBbwJ8wEDchgIAj1hKWgNWFhkZZBTOFEC4270OSAL9/K8QEXaRxj37oUWtXAPg88+aAfYp/kEIuS4ChwEoifRQCWNJVGsB+gbYHgIMuUEDfYbxqwFA8arAMAK0oEMd8BO/2O8/8EAYBgNw3hqipFoA80rAPGwY1wPzSiV+ySfxBRaqL6Pn/gKfw0TsXCz//MxAOQELegNfsT4jXI/H+Q4O+cniYwO4y3eO/hv6gO/GG8RP9gQBI2w+7zQhADVAy//+3QIMzR+U1TDh7tHQNSC8wAMtNjHmx+mG9pdcAPzf0wT//t/zI/yM7zwgbgFYXwPG5yQdOiitd/M6Cak+pwNOAjD/BrUYLh52+wYj/gJRmECsAef644XsMeaA1QG/8PZb5+gLzl2Q6ecvEgMbFv0/6wDlSZpAIPPN7QPN8S9rTw1J6zyr2FRKxwI/DEM87/wwFTzG1sTVggQicNb/IsjqncNNsHDsyALv3yD/1IBBwPmA7aLFiAT2vGD7Ff/M6IwYB4M8DwI1D1D1U5nnXNUBS/b1vQN08wISrBP8ywFXgAJiBgTPC+JjTUOEEP39RCy7IAIMySUF/C0B9xO1cP9TpwIZEc8tiRR/RTHAwOpRAAMpdffbSLsqJuMiwzPgQALp6WLMI7HxFfWLMHioGgNT192oC1yV54ULztAuNgQQwOPAI0UaAKjxVDwc7AO5FzTsrhbEIwZB5vTO4wP/5N1BtPUBqs8IefI77gJDFOEAmPEr1c43FITvrQMg60omCw5OTOrY4NfXNgRPJPASRP073xyUWsYCQQDllCba2v+VRu5B5qpH1gMvymHnN3TSWeHgC0UBrgIv8kMWBvoO//IE7DzPcwP4Cu+x02b3zdQ9Ef1D5QLxVc/LMR0B8ZT091agnwModPk0A9umE/W0KAUepwOtQ+3pHe+oS7XVHRkz5QGk+fPSh2wAsPxFd9r+GQLBzQD4AMAAAEDUrL4JqwI/+xU9FBTYYSdlkTGR+ANkH8dYvQ8Z7k/pPvn1WwK0Nvp17K7/sMEbWsQXAQTXs0JlGPM3G/QQ7bzbhQNFLfA76BgbBSi/LDzCCDG7i39ume+iAAAAAElFTkSuQmCC";
+
 /** The tooth of a painted or cut surface, for the inside of a <g clipPath>. One small tile, no filters. */
-export function Grain({ id, x, y, w, h, o, k = 96 }: { id: string; x: number; y: number; w: number; h: number; o: number; k?: number }) {
+export function Grain({ id, x, y, w, h, o, k = 56 }: { id: string; x: number; y: number; w: number; h: number; o: number; k?: number }) {
   return (
     <>
       <pattern id={id} width={k} height={k} patternUnits="userSpaceOnUse">
-        <image href={grain.src} width={k} height={k} />
+        <image href={GRAIN} width={k} height={k} />
       </pattern>
       <rect x={x} y={y} width={w} height={h} fill={`url(#${id})`} opacity={o} />
     </>
