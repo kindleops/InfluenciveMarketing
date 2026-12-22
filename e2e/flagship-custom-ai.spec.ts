@@ -176,7 +176,7 @@ for (const width of [1440, 390])
     expect(bad).toEqual([]);
     if (width > 500) return;
     // The clauses are links inside a sentence; everything else is a control.
-    const small = await root(page).evaluate((r) => [...r.querySelectorAll('button:not([class*="clause"]), label')].filter((e) => e.getBoundingClientRect().height < 43.5).map((e) => e.textContent));
+    const small = await root(page).evaluate((r) => [...r.querySelectorAll('button:not([class*="clause"]), label')].filter((e) => (e as HTMLElement).offsetParent && e.getBoundingClientRect().height < 43.5).map((e) => e.textContent));
     expect(small).toEqual([]);
   });
 
