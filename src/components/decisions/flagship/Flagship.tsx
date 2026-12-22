@@ -1,5 +1,6 @@
 import { Orchestration } from "./ai/Orchestration";
 import { Crowd } from "./crowd/Crowd";
+import { Inbox } from "./inbox/Inbox";
 import { LocalIntelligence } from "./local/LocalIntelligence";
 import { SearchEngineering } from "./organic/SearchEngineering";
 import { Paid } from "./paid/Paid";
@@ -25,5 +26,6 @@ export function Flagship(p: Props) {
   if (p.service === "paid-media") return <Paid {...p} />;
   // One test as a crowd, called early or not, then a thousand of it.
   if (p.service === "cro") return <Crowd {...p} />;
+  if (p.service === "email-marketing") return <Inbox {...p} />;
   return null;
 }

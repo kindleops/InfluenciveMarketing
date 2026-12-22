@@ -1,0 +1,48 @@
+import type { Year } from "./types";
+
+/* Dovecraig Realty in Richmond, from the industry page's film: a long search, a purchase, and the months after it. Listings describe houses, never who should live in them. */
+export const HOMES: Year = {
+  mark: "D",
+  name: "Dovecraig Realty",
+  color: "#5a3d2e",
+  who: "He rents in the Fan and wants three bedrooms. He is in no hurry.",
+  she: "He",
+  her: "him",
+  did: "replied",
+  lead: "A brokerage’s mail, as one buyer gets it, from an open house in January to the first winter in the home he bought. Change what is sent, then walk back through his year.",
+  act: { one: "reply to the agent", many: "replies to the agent", anyway: "he would have sent without you" },
+  say: { aimed: "Only about the streets he is looking at", need: "A letter when a house fits his search" },
+  welcome: { subject: "Good to meet you on Hanover Avenue", body: "You liked the porch and not the kitchen. I will write when something comes up with a better one.", act: "Set what you are looking for", worth: 0.72 },
+  reminder: [{ subject: "Three bedrooms on Grove Avenue, listed this morning", body: "A 1912 row house with rear parking and a kitchen redone last year. It opens on Saturday, and I can show it on Friday.", act: "See it on Friday", worth: 0.76 }],
+  last: { subject: "I’ll stop writing for now", body: "Searches pause, and yours looks paused. My number is below for the day it is not.", act: "Keep my search on", worth: 0.3 },
+  needs: [
+    { day: 24, anyway: true },
+    { day: 61, anyway: false, letter: { subject: "The one on Floyd Avenue dropped by $15,000", body: "You saw it in January and thought it was high. It is now below the last two sales on that block.", act: "Ask for a second look", worth: 0.76 } },
+    { day: 97, anyway: true, letter: { subject: "A three-bedroom, two blocks from yours", body: "Not on the market until Monday. The owner is happy to show it this week.", act: "Pick an evening", worth: 0.78 } },
+    { day: 128, anyway: false, letter: { subject: "Your rate lock has 21 days left", body: "If you want to offer on Stuart Avenue under this rate, we would need to write it by the 20th.", act: "Talk it through", worth: 0.76 } },
+    { day: 141, anyway: true, letter: { subject: "They accepted", body: "Inspection is Thursday at nine. Here is what happens each week until you have the keys.", act: "The next six weeks", worth: 0.95 } },
+    { day: 236, anyway: false, letter: { subject: "The city mails assessments this week", body: "Yours may be higher than what you paid. Here is how to read it, and the date to question it by.", act: "How to read yours", worth: 0.76 } },
+    { day: 327, anyway: false, letter: { subject: "Before your first freeze in the house", body: "The outside tap on the alley side has its shutoff in the basement, left of the stairs. The seller’s note says so.", act: "Ask me anything", worth: 0.78 } },
+  ],
+  campaigns: [
+    { subject: "Thinking of selling?", body: "He is thinking of buying. The list does not know that.", act: "Get a valuation", worth: 0.12 },
+    { subject: "Just listed!", body: "Five bedrooms, a pool, forty minutes away.", act: "View listing", worth: 0.3 },
+    { subject: "Just sold!", body: "Congratulations to us.", act: "See our sales", worth: 0.24 },
+    { subject: "Now is a great time to buy", body: "It was in the last one, too.", act: "Search homes", worth: 0.2 },
+    { subject: "Spring into a new home", body: "A tulip, a door, a phone number.", act: "Call today", worth: 0.12 },
+    { subject: "Our agents won some plaques", body: "There is a photo. There are eleven people in it.", act: "Meet them", worth: 0.1 },
+    { subject: "A recipe for fall", body: "Pumpkin bread, from our kitchen to yours.", act: "Get baking", worth: 0.18 },
+    { subject: "Just listed!", body: "A parking space.", act: "View listing", worth: 0.26 },
+    { subject: "Now is a great time to sell", body: "See also: a great time to buy.", act: "Get a valuation", worth: 0.12 },
+    { subject: "Refer a friend", body: "Do you know anyone who has, or wants, a house?", act: "Send a name", worth: 0.1 },
+    { subject: "Open houses this weekend", body: "Thirty-one of them, in order of price.", act: "See all", worth: 0.36 },
+  ],
+  aimed: [
+    { subject: "What sold in the Fan in January", body: "Nine houses, four of them with three bedrooms. What each one asked, what it got, and how long it took.", act: "The nine sales", worth: 0.58, from: 36 },
+    { subject: "Rear parking, and what it adds", body: "We compared sales on the same blocks with and without it. It matters more than the third bathroom.", act: "Read it", worth: 0.54, from: 74 },
+    { subject: "What sold in the Fan in March", body: "Fourteen houses. Three-bedrooms are taking eleven days, so it is worth having your letter ready.", act: "The fourteen", worth: 0.58, from: 108 },
+    { subject: "Moving out of a rental in Virginia", body: "How much notice, what to photograph, and when the deposit has to come back.", act: "The checklist", worth: 0.56, from: 152 },
+    { subject: "What sold on your street this summer", body: "Two houses. You did all right.", act: "See both", worth: 0.6, from: 256 },
+    { subject: "Old windows: repair or replace?", body: "Yours are original. In a historic district the answer is not only yours to give, so start here.", act: "Start here", worth: 0.55, from: 290 },
+  ],
+};

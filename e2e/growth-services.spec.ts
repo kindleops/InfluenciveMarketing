@@ -27,7 +27,7 @@ const PAGES: GrowthPage[] = [
   { slug: "local-seo", film: "Local SEO demonstration", account: "Tervale Plumbing &amp; Air", tabs: ["Business Profile", "Rank grid", "Reviews and listings"], tool: "Do your listings agree?" },
   { slug: "cro", film: "Conversion rate optimization demonstration", account: "Quenby Coffee Roasters", tabs: ["Heatmap", "Test plan", "Results"], tool: "How long does the test need?", instrument: "#tool" },
   { slug: "marketing-analytics", film: "Marketing analytics demonstration", account: "Arvenna Cycles", tabs: ["BigQuery", "Looker Studio", "Attribution"], tool: "Who gets the credit?" },
-  { slug: "email-marketing", film: "Email marketing demonstration", account: "Merrivane Tea Co.", tabs: ["Flow", "Segment", "Deliverability"], tool: "Will Gmail and Yahoo accept your mail?" },
+  { slug: "email-marketing", film: "Email marketing demonstration", account: "Merrivane Tea Co.", tabs: ["Flow", "Segment", "Deliverability"], tool: "Will Gmail and Yahoo accept your mail?", instrument: "#tool" },
 ];
 
 function watchConsole(page: Page) {
