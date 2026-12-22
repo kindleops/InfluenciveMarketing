@@ -67,7 +67,7 @@ test.describe("the example sites", () => {
       for (const [, k] of text.matchAll(/\{(\w+)\}/g)) expect(tk, k).toHaveProperty(k);
       for (const f of new Set(Object.values(site.img))) expect(existsSync(path.join("public/services/web", `${f}.webp`)), f).toBe(true);
       // Nothing can be sent before anything is done.
-      for (const j of JOBS) expect(blocked(site, j, openJob(live, j), live), j).not.toBeNull();
+      for (const j of JOBS) expect(blocked(site, j, openJob(site, live, j), live), j).not.toBeNull();
 
       // 1. A record reaches several pages.
       site.jobs.fact.options.slice(1).forEach((o, i) => expect(changed(site, live, { ...live, fact: i + 1 }).length, o.label).toBeGreaterThanOrEqual(3));
@@ -81,7 +81,7 @@ test.describe("the example sites", () => {
       const [x0, y0, x1, y1] = site.jobs.photo.subject;
       const kept: State = { ...live, photo: { on: true, at: { x: (x0 + x1) / 2, y: (y0 + y1) / 2 }, alt: site.jobs.photo.alt } };
       expect(blocked(site, "photo", kept, live)).toBeNull();
-      expect(blocked(site, "photo", { ...kept, photo: { ...kept.photo, at: { x: 0.5, y: y0 > 0.4 ? 0 : 1 } } }, live), "a far point cuts it").not.toBeNull();
+      expect(blocked(site, "photo", { ...openJob(site, live, "photo"), photo: { ...openJob(site, live, "photo").photo, alt: kept.photo.alt } }, live), "it opens with the subject cut").toMatch(/Move the point/);
       expect(blocked(site, "photo", { ...kept, photo: { ...kept.photo, alt: "" } }, live)).toMatch(/Describe/);
       // 4. A page needs blocks and has a weight limit; a film goes over it unless it waits to be tapped.
       const page = (film: State["page"]["film"]): State => ({ ...live, page: { on: true, blocks: site.jobs.page.blocks.map(() => true), film, until: 0 } });
@@ -169,7 +169,6 @@ test.describe("in the browser", () => {
     // A photograph: the point is moved by keyboard, then the description.
     await request(page, 2).click();
     const down = note(page).getByRole("slider", { name: "Down" });
-    await down.fill("0");
     await expect(note(page).getByRole("status")).toContainText("Move the point");
     const [, y0, , y1] = site.jobs.photo.subject;
     await down.fill(String(Math.round(((y0 + y1) / 2) * 100)));
@@ -227,9 +226,11 @@ test.describe("in the browser", () => {
   test("the first request plays once by itself, pauses, and ends when touched", async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto(HOTEL, { waitUntil: "load" });
-    await page.getByTestId("wall").evaluate((e) => e.scrollIntoView({ block: "center" }));
     const pause = wall(page).getByRole("button", { name: "Pause" });
-    await expect(pause).toBeVisible({ timeout: 10_000 });
+    await expect(async () => {
+      await page.getByTestId("wall").evaluate((e) => e.scrollIntoView({ block: "center" }));
+      await expect(pause).toBeVisible({ timeout: 700 });
+    }).toPass({ timeout: 15_000 });
     await expect(note(page)).toBeVisible({ timeout: 6_000 });
     await pause.click();
     await expect(wall(page).getByRole("button", { name: "Play" })).toBeVisible();

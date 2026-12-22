@@ -59,6 +59,8 @@ export function Wall({ site }: { site: Site }) {
   const said = useRef<HTMLParagraphElement>(null);
   const opener = useRef<HTMLElement | null>(null);
   const timer = useRef(0);
+  /** What the page may do by itself, as it stands now. */
+  const act = useRef<(a: "open" | "choose" | "send" | "back") => void>(() => {});
   /** The tour's own time, and how far it has got. */
   const clock = useRef(0);
   const beat = useRef(0);
@@ -126,7 +128,6 @@ export function Wall({ site }: { site: Site }) {
     setCam(`translate(${Math.round(tx + el.scrollLeft)}px, ${Math.round(ty)}px) scale(${k.toFixed(4)})`);
   }, [view, site, live, asPhone]);
   useLayoutEffect(() => {
-    aim();
     const el = stage.current;
     if (!el) return;
     const ro = new ResizeObserver(() => {
@@ -141,39 +142,23 @@ export function Wall({ site }: { site: Site }) {
     const id = requestAnimationFrame(aim);
     return () => cancelAnimationFrame(id);
   }, [asPhone, aim, draft?.page]);
-  // A request open on a phone lies over the screen's foot: scrolling away from the wall puts it back.
-  useEffect(() => {
-    const el = stage.current;
-    if (!el || !job || !small) return;
-    let seen = false;
-    const io = new IntersectionObserver(([e]) => {
-      if (e?.isIntersecting) seen = true;
-      else if (seen) back();
-    });
-    io.observe(el);
-    return () => io.disconnect();
-  }, [job, small]); // eslint-disable-line react-hooks/exhaustive-deps
-
   /* ---- Requests ------------------------------------------------------------------------- */
-  const hush = useCallback(() => setTour((t) => (t === "off" ? t : "off")), []);
-  const begin = useCallback(
-    (j: JobKey) => {
-      window.clearTimeout(timer.current);
-      setSent(false);
-      setLens("pages");
-      setDraft(open(live, j));
-      setView({ at: "job", job: j });
-    },
-    [live],
-  );
-  const back = useCallback(() => {
+  const hush = () => setTour((t) => (t === "off" ? t : "off"));
+  const begin = (j: JobKey) => {
+    window.clearTimeout(timer.current);
+    setSent(false);
+    setLens("pages");
+    setDraft(open(site, live, j));
+    setView({ at: "job", job: j });
+  };
+  const back = () => {
     window.clearTimeout(timer.current);
     setSent(false);
     setDraft(null);
     setView({ at: "wall" });
     opener.current?.focus({ preventScroll: true });
-  }, []);
-  const send = useCallback(() => {
+  };
+  const send = () => {
     if (!job || !draft || blocked(site, job, draft, live)) return;
     setSent(true);
     timer.current = window.setTimeout(() => {
@@ -203,7 +188,7 @@ export function Wall({ site }: { site: Site }) {
       setView({ at: "wall" });
       if (note.current?.contains(document.activeElement)) said.current?.focus({ preventScroll: true });
     }, 1300);
-  }, [job, draft, live, site]);
+  };
   useEffect(() => () => window.clearTimeout(timer.current), []);
   const undo = () => {
     if (!log) return;
@@ -224,13 +209,26 @@ export function Wall({ site }: { site: Site }) {
     if ((stage.current?.getBoundingClientRect().top ?? 0) < 70 || innerWidth < 700) stage.current?.scrollIntoView({ block: "start", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
   };
 
+  // A request open on a phone lies over the screen's foot: scrolling away from the wall puts it back.
+  useEffect(() => {
+    const el = stage.current;
+    if (!el || !job || !small) return;
+    let seen = false;
+    const io = new IntersectionObserver(([e]) => {
+      if (e?.isIntersecting) seen = true;
+      else if (seen) act.current("back");
+    });
+    io.observe(el);
+    return () => io.disconnect();
+  }, [job, small]);
+
   /* ---- The first request, done once by itself ---------------------------------------------- */
-  const act = useRef<(a: "open" | "choose" | "send") => void>(() => {});
   useEffect(() => {
     act.current = (a) => {
       if (a === "open") begin("fact");
       if (a === "choose") setDraft((d) => (d ? { ...d, fact: 1 } : d));
       if (a === "send") send();
+      if (a === "back") back();
     };
   });
   useEffect(() => {

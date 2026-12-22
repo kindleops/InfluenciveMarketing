@@ -220,7 +220,9 @@ export function blocked(site: Site, job: JobKey, d: State, live: State): string 
   if (kb > BUDGET) return `${size(kb)} is over the ${BUDGET} KB budget.`;
   return null;
 }
+/** Where a template crops a photograph nobody has looked at: from the wrong end of this one. */
+const unseen = (site: Site): Focus => ({ x: 0.5, y: site.jobs.photo.subject[1] + site.jobs.photo.subject[3] > 1.12 ? 0.08 : 0.92 });
 /** The state a job opens with. */
-export const open = (live: State, job: JobKey): State => (job === "photo" ? { ...live, photo: { ...live.photo, on: true } } : job === "page" ? { ...live, page: { ...live.page, on: true } } : live);
+export const open = (site: Site, live: State, job: JobKey): State => (job === "photo" ? { ...live, photo: live.photo.on ? live.photo : { ...live.photo, on: true, at: unseen(site) } } : job === "page" ? { ...live, page: { ...live.page, on: true } } : live);
 
 export const JOBS: JobKey[] = ["fact", "head", "photo", "page", "back"];
