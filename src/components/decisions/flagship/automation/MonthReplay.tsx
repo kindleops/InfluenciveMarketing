@@ -118,7 +118,7 @@ export function Replay({ month, head }: { month: Month; head: ReactNode }) {
     ? "The draft is today’s rules. Change one."
     : !crossed
       ? "Nothing comes right, and nothing goes wrong."
-      : `${right || "None"} ${right === 1 ? "comes" : "come"} right, ${wrong || "none"} ${wrong > 1 ? "go" : "goes"} wrong.`;
+      : `${right || "None"} ${right === 1 ? "comes" : "come"} right, ${wrong || "none"} ${wrong === 1 ? "goes" : "go"} wrong.`;
 
   return (
     <>
@@ -172,7 +172,7 @@ export function Replay({ month, head }: { month: Month; head: ReactNode }) {
               <p className={s.says}>
                 <span data-says="">{says}</span>{" "}
                 <button type="button" data-js="" aria-pressed={all} onClick={() => setAll(!all)}>
-                  {all && crossed ? `Show only those ${crossed}` : `Show all ${month.rows.length}`}
+                  {all && crossed ? `Show only ${crossed}` : `Show all ${month.rows.length}`}
                 </button>
               </p>
               <Axis month={month} />

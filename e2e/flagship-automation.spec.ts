@@ -61,6 +61,11 @@ test.describe("the replay", () => {
           if (o.to) expect(people).toContain(o.to);
         }
     });
+    test(`${m.id}: a second message is never better off than the first one it was matched to`, () => {
+      const every = m.rules.reduce<number[][]>((all, r) => all.flatMap((c) => r.options.map((_, j) => [...c, j])), [[]]);
+      for (const choice of every)
+        for (const [i, o] of replay(m, choice).entries()) if (o.kind === "joined") expect(o.to, `${m.rows[i]!.id} under ${choice}`).toBeTruthy();
+    });
     test(`${m.id}: every rule changes the month, and the draft leaves work to do`, () => {
       for (const [i, r] of m.rules.entries()) {
         const seen = new Set(r.options.map((_, j) => JSON.stringify(replay(m, draft(m).map((c, k) => (k === i ? j : c))).map((o) => [o.kind, o.to, o.wait]))));
@@ -118,7 +123,7 @@ test.describe("the month", () => {
     await expect(lines).toHaveCount(crossed(draft(m)));
     await page.getByRole("button", { name: `Show all ${m.rows.length}` }).click();
     await expect(lines).toHaveCount(m.rows.length);
-    await page.getByRole("button", { name: `Show only those ${crossed(draft(m))}` }).click();
+    await page.getByRole("button", { name: `Show only ${crossed(draft(m))}` }).click();
     await choose(page, "claim-3");
     await expect(lines).toHaveCount(crossed(change(m, "claim", 3)));
     await expect(page.locator("[data-says]")).toHaveText("6 come right, 5 go wrong.");
