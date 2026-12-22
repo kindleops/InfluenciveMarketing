@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useId, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type MouseEvent, type PointerEvent } from "react";
 import { BUDGET, CROPS, JOBS, LIMIT, TALL, blocked, changed, compose, draftPage, keeps, moved, open, position, readHead, size, start, step, take, tokensOf, weigh, type State } from "./model";
 import { Page } from "./Page";
+import { glide } from "./glide";
 import type { JobKey, Site } from "./types";
 import s from "./web.module.css";
 
@@ -162,15 +163,7 @@ export function Wall({ site }: { site: Site }) {
     if (view.at === "wall") setKeep(inner.current?.offsetHeight ?? null);
   };
   /** Brings the whole stage into the screen. */
-  const land = () =>
-    requestAnimationFrame(() => {
-      const el = innerWidth < 700 ? stage.current : inner.current;
-      const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
-      const from = scrollY;
-      el?.scrollIntoView({ block: "start", behavior: still ? "instant" : "smooth" });
-      // A busy browser can drop a smooth scroll before it starts. If nothing has moved, go there at once.
-      if (!still) window.setTimeout(() => scrollY === from && el?.isConnected && el.scrollIntoView({ block: "start", behavior: "instant" }), 700);
-    });
+  const land = () => requestAnimationFrame(() => glide(innerWidth < 700 ? stage.current : inner.current));
   /** Back at the wall, what happened is read above it: clear of the site's header. */
   const read = () =>
     requestAnimationFrame(() => {
