@@ -1101,7 +1101,7 @@
   }
   .noteIn {
     gap: 16px;
-    padding: 34px 0 30px;
+    padding: 30px 0 24px;
   }
   .root .noteHead p {
     margin-top: 8px;
@@ -1141,7 +1141,7 @@
   }
 }
 
-@media (max-width: 480px) {
+@media (max-width: 700px) {
   .label {
     font-size: 0.8125rem;
   }
