@@ -1182,6 +1182,10 @@
     border-left: 0;
     border-top: 1px solid var(--a-line);
   }
+  .bandRow,
+  .ruleCol {
+    min-width: 0;
+  }
   .ruleCol {
     flex: 1;
     display: flex;
@@ -1245,6 +1249,24 @@
   }
   .h2 {
     max-width: 11ch;
+  }
+  /* The row's name goes above it, and three cards fit across. */
+  .band,
+  .rules {
+    display: block;
+  }
+  .band .zone,
+  .rules .zone {
+    width: auto;
+  }
+  .band .zone span,
+  .rules .zone span {
+    display: inline;
+    margin: 0 0 0 8px;
+  }
+  .bandRow,
+  .ruleCol {
+    margin-top: 14px;
   }
 }
 
@@ -1467,6 +1489,11 @@
 
 /* The narrowest phones: what no setting changes stands in rows, one to a line. */
 @media (max-width: 360px) {
+  .controls .radios button {
+    padding: 0 3px;
+    font-size: 0.75rem;
+    letter-spacing: -0.02em;
+  }
   .bandRow,
   .ruleCol {
     flex-direction: column;

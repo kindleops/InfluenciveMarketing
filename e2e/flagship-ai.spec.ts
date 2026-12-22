@@ -249,10 +249,10 @@ test.describe("the day in the browser", () => {
 
   /* Every title can be read, today and tomorrow, wherever the glass is: no card and no handle over one, none cut short. */
   for (const k of KEYS) {
-    test(`${url(k)}: no card covers another card's title, on a desktop, a tablet or a phone`, async ({ page }) => {
+    test(`${url(k)}: no card covers another card's title, and none runs off the page, from a desktop to a small phone`, async ({ page }) => {
       test.setTimeout(90_000);
       await open(page, url(k));
-      for (const width of [1440, 834, 390]) {
+      for (const width of [1440, 834, 768, 390, 320]) {
         await page.setViewportSize({ width, height: 900 });
         for (const p of PRESETS) {
           for (const day of ["Today", "Tomorrow, corrected"]) {
@@ -263,6 +263,8 @@ test.describe("the day in the browser", () => {
               const inField = (c: Element) => !!c.parentElement?.querySelector(":scope > input[type=range]");
               const grip = el.querySelector("span:has(> svg > path[d^='M4 9V4h5'])")!.getBoundingClientRect();
               const out: string[] = [];
+              // The section clips what runs past the page, so the page's own width says nothing about it.
+              for (const b of el.querySelectorAll<HTMLElement>("button")) if (b.checkVisibility() && b.getBoundingClientRect().right > innerWidth + 1) out.push(`${b.textContent} runs off the page`);
               cards.forEach((c, i) => {
                 const title = c.querySelector<HTMLElement>("[data-title]")!;
                 if (!title.checkVisibility() || parseFloat(getComputedStyle(title).fontSize) < 14) out.push(`${c.dataset.scrap}: too small or hidden`);
