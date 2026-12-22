@@ -1,4 +1,4 @@
-import { Replay } from "./Replay";
+import { Replay } from "./MonthReplay";
 import { monthFor } from "./months";
 import s from "./twice.module.css";
 
@@ -20,7 +20,7 @@ export function Twice({ industry }: { industry?: string }) {
   return (
     <section id={industry ? "flagship" : "demo"} className={s.root} aria-labelledby="twice-title">
       <noscript>
-        <style>{`.${s.root} [data-js]{display:none!important}`}</style>
+        <style>{`.${s.root} [data-js]{display:none!important}.${s.root} [data-put]{display:block!important}.${s.root} [data-shut]{display:grid!important}`}</style>
       </noscript>
       <Replay
         month={month}

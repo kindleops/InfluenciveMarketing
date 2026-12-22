@@ -113,6 +113,22 @@ test.describe("the table", () => {
     await expect(page.getByText("The subject falls outside this shape.")).toBeVisible();
   });
 
+  test("an opened frame fits its whole decision in one screen", async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    for (const [w, h] of [[1440, 900], [1280, 720]] as const) {
+      await page.setViewportSize({ width: w, height: h });
+      await page.goto("/services/social-media");
+      await expect(page.locator("section [data-live]")).toHaveCount(1);
+      await page.locator("#shoot-title").evaluate((e) => window.scrollTo({ top: e.getBoundingClientRect().top + scrollY - 120, behavior: "instant" }));
+      await page.locator('[data-frame="parcel-b"]').click();
+      for (const place of ["reel", "map"]) {
+        await page.locator(`input[name="place"][value="${place}"]`).check({ force: true });
+        const box = await page.evaluate(() => [document.querySelector("[data-gate]")!.getBoundingClientRect().top, document.querySelector('[data-place] + [role="status"]')!.getBoundingClientRect().bottom]);
+        expect(box[0], `frame, ${place} at ${w}`).toBeGreaterThanOrEqual(0);
+        expect(box[1], `verdict, ${place} at ${w}`).toBeLessThanOrEqual(h);
+      }
+    }
+  });
   test("a frame with no job says so, and going back returns to it", async ({ page }) => {
     await open(page);
     await pick(page, "window-a");

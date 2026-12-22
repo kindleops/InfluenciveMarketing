@@ -45,8 +45,9 @@ export function Day({ shoot, frames, plan: first, head }: { shoot: Shoot; frames
       back.current = null;
       return;
     }
+    // The heading above has done its work: the bench takes the screen, so nothing it decides is under the fold.
     const top = t.getBoundingClientRect().top;
-    if (top < 0 || top > window.innerHeight * 0.45) t.scrollIntoView({ block: "start", behavior: "instant" });
+    if (top < 0 || top > 80) t.scrollIntoView({ block: "start", behavior: "instant" });
     t.querySelector<HTMLElement>("[data-bench-title]")?.focus({ preventScroll: true });
     const gate = t.querySelector<HTMLElement>("[data-gate]");
     const a = from.current;
