@@ -68,8 +68,8 @@
   position: absolute;
   inset: 0;
   background:
-    radial-gradient(40% 80px at 8% 322px, rgb(var(--env-4, 252 218 182) / 0.75), rgb(var(--env-3, 244 176 148) / 0.25) 55%, rgb(var(--env-3, 244 176 148) / 0) 100%),
-    linear-gradient(180deg, rgb(var(--sky)) 0, rgb(var(--sky)) 268px, rgb(var(--env-1, 62 76 176)) 322px, rgb(var(--env-2, 150 158 236)) 400px, rgb(var(--env-5, 222 212 252)) 540px);
+    radial-gradient(42% 120px at 8% 400px, rgb(var(--env-4, 252 218 182) / 0.5), rgb(var(--env-3, 244 176 148) / 0.16) 55%, rgb(var(--env-3, 244 176 148) / 0) 100%),
+    linear-gradient(180deg, rgb(var(--sky)) 0, rgb(var(--sky)) 300px, color-mix(in srgb, rgb(var(--sky)) 55%, rgb(var(--env-1, 62 76 176))) 380px, rgb(var(--env-1, 62 76 176)) 470px, rgb(var(--env-2, 150 158 236)) 600px, rgb(var(--env-5, 222 212 252)) 760px);
 }
 .plane {
   position: absolute;
@@ -95,16 +95,19 @@
   inset: 0;
   pointer-events: none;
   background:
-    radial-gradient(36% 70px at 6% 314px, rgb(var(--env-4, 252 218 182) / 0.55), rgb(var(--env-3, 244 176 148) / 0.2) 60%, rgb(var(--env-3, 244 176 148) / 0) 100%),
+    radial-gradient(38% 110px at 6% 372px, rgb(var(--env-4, 252 218 182) / 0.34), rgb(var(--env-3, 244 176 148) / 0.12) 60%, rgb(var(--env-3, 244 176 148) / 0) 100%),
+    /* The city emerges from the indigo over a long distance, with no edge to read as a stripe. */
     linear-gradient(
       180deg,
       rgb(var(--sky)) 0,
-      rgb(var(--sky)) 268px,
-      rgb(var(--sky) / 0.88) 288px,
-      rgb(var(--env-1, 62 76 176) / 0.6) 306px,
-      rgb(var(--env-1, 62 76 176) / 0.34) 334px,
-      rgb(var(--env-2, 150 158 236) / 0.16) 384px,
-      rgb(var(--env-2, 150 158 236) / 0) 462px
+      rgb(var(--sky)) 252px,
+      rgb(var(--sky) / 0.9) 286px,
+      rgb(var(--sky) / 0.72) 322px,
+      rgb(var(--sky) / 0.5) 362px,
+      rgb(var(--env-1, 62 76 176) / 0.34) 412px,
+      rgb(var(--env-1, 62 76 176) / 0.2) 470px,
+      rgb(var(--env-2, 150 158 236) / 0.09) 540px,
+      rgb(var(--env-2, 150 158 236) / 0) 620px
     ),
     linear-gradient(270deg, rgb(var(--env-1, 62 76 176) / 0.16) 0%, rgb(var(--env-1, 62 76 176) / 0) 26%),
     linear-gradient(0deg, rgb(var(--sky) / 0.5) 0%, rgb(var(--sky) / 0.16) 7%, rgb(var(--sky) / 0) 17%);
@@ -181,6 +184,12 @@
 .pt[data-under] .bb,
 .pt[data-under] .shadow {
   opacity: 0 !important;
+}
+/* A grid point near a panel's edge fades before the edge would slice it. */
+.pt[data-edge] .bb,
+.pt[data-edge] .shadow {
+  opacity: 0 !important;
+  transition: opacity 180ms ease;
 }
 /* A district read from the panel: its points stay, the rest step back. */
 .pt[data-fade] .bb {
@@ -862,14 +871,18 @@
   gap: 6px;
   padding: 7px;
 }
+/* The inspector fits what the step shows (Atlas sets its height from the
+   panel's, so the glass eases between steps rather than jumps). */
 .inspector {
   right: max(var(--k-gutter, 24px), calc((100% - 1200px) / 2 + var(--k-gutter, 24px)));
   top: 284px;
-  bottom: 98px;
   width: 364px;
+  max-height: calc(100% - 382px);
+  transition: height 520ms var(--ease);
 }
 .inspectorIn {
   height: 100%;
+  overflow: hidden;
 }
 
 /* A frosted well inside the glass. */
@@ -1152,24 +1165,6 @@ legend.legend + * {
   line-height: 1.1;
   font-variant-numeric: tabular-nums;
 }
-.viewNum[data-tri] {
-  display: inline-flex;
-  gap: 3px;
-  height: 19px;
-  align-items: center;
-}
-.viewNum[data-tri] i {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: var(--own);
-}
-.viewNum[data-tri] i:nth-child(2) {
-  background: var(--rival-a);
-}
-.viewNum[data-tri] i:nth-child(3) {
-  background: var(--rival-b);
-}
 .viewsKey {
   margin-top: 5px;
   font-size: 11.5px;
@@ -1301,9 +1296,7 @@ legend.legend + * {
 .panel {
   display: flex;
   flex-direction: column;
-  height: 100%;
   padding: 18px 18px 16px;
-  overflow: hidden;
 }
 .panel[hidden] {
   display: none;
@@ -1481,6 +1474,23 @@ legend.legend + * {
 }
 .dots i[data-band="low"] {
   box-shadow: inset 0 0 0 1.5px rgb(170 92 74 / 0.85);
+}
+/* Who is first: each point in its leader's colour. */
+.dots i[data-lead="own"],
+.key span[data-lead="own"]::before {
+  border-radius: 2px;
+  background: var(--own);
+  box-shadow: none;
+}
+.dots i[data-lead="a"],
+.key span[data-lead="a"]::before {
+  background: var(--rival-a);
+  box-shadow: none;
+}
+.dots i[data-lead="b"],
+.key span[data-lead="b"]::before {
+  background: var(--rival-b);
+  box-shadow: none;
 }
 .dCount {
   font-size: 12px;
@@ -1996,9 +2006,21 @@ legend.legend + * {
   .console {
     grid-area: console;
   }
+  /* All six steps share one cell, so the card is as tall as its tallest
+     step and changing steps never moves the page below it. */
   .inspector {
     grid-area: inspector;
-    height: 500px;
+    max-height: none;
+  }
+  .inspectorIn {
+    display: grid;
+  }
+  .panel {
+    grid-area: 1 / 1;
+  }
+  .panel[hidden] {
+    display: flex;
+    visibility: hidden;
   }
   .rail {
     grid-area: rail;
@@ -2031,8 +2053,13 @@ legend.legend + * {
      using the controls at the top of the sheet, the map is right above them. */
   .world {
     position: sticky;
-    top: 0;
+    top: calc(var(--header-h, 64px) + 12px);
     height: 420px;
+    transition: top 600ms var(--ease-out, var(--ease));
+  }
+  /* The site's header steps away on the way down; the map takes its place. */
+  :root:has(header[data-hidden]) .world {
+    top: 0;
   }
   .title {
     font-size: clamp(1.875rem, 1.2rem + 3.2vw, 2.375rem);
@@ -2158,30 +2185,32 @@ legend.legend + * {
   .name > span {
     font-size: 11px;
   }
-  .name[data-rank="2"]:not([data-kind="water"]) {
+  .name[data-rank="2"]:not([data-kind="water"]):not([data-focus]) {
     display: none;
   }
+  /* Six steps in two rows of three: every name whole, nothing to scroll. */
   .rail {
-    overflow-x: auto;
-    scrollbar-width: none;
-    border-radius: 22px;
-  }
-  .rail::-webkit-scrollbar {
-    display: none;
+    display: grid;
+    grid-template-columns: 44px minmax(0, 1fr);
+    align-items: center;
+    gap: 6px;
+    border-radius: 24px;
   }
   .play {
     width: 44px;
     height: 44px;
   }
   .tabs {
-    grid-auto-columns: auto;
+    grid-auto-flow: row;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 2px;
   }
   .tabNum {
     display: none;
   }
   .tab {
     min-height: 44px;
-    padding: 0 13px;
+    padding: 0 4px;
     font-size: 14px;
   }
   .tabBar {
@@ -2189,15 +2218,6 @@ legend.legend + * {
   }
   .tab[aria-selected="true"] {
     background: linear-gradient(180deg, #fff, #ece9f7);
-  }
-  .inspector {
-    height: 548px;
-  }
-}
-
-@media (max-width: 380px) {
-  .inspector {
-    height: 572px;
   }
 }
 
