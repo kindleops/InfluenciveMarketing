@@ -196,8 +196,11 @@ test("no horizontal overflow at any width, and the page does not jump as the she
     }).observe({ type: "layout-shift" });
   });
   // The books stand closed until they are seen; with the section's top at the top of the screen they are.
-  await root(page).evaluate((e) => e.scrollIntoView({ block: "start" }));
-  await expect(book(page, "manual")).toHaveAttribute("data-state", "open");
+  // A scroll made while the page is still starting can be lost, so it is made until it holds.
+  await expect(async () => {
+    await root(page).evaluate((e) => e.scrollIntoView({ block: "start" }));
+    await expect(book(page, "manual")).toHaveAttribute("data-state", "open", { timeout: 1500 });
+  }).toPass({ timeout: 20_000 });
   const tall = await root(page).evaluate((e) => e.getBoundingClientRect().height);
   for (const q of QUESTIONS.slice(1)) {
     await root(page).getByRole("button", { name: q.ask }).click();

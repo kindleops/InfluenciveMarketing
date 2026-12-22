@@ -1,0 +1,47 @@
+import type { Year } from "./types";
+
+/* Okenfold Coffee, from the industry page's film: a man who grinds his own, a bag about every sixteen days. */
+export const COFFEE: Year = {
+  mark: "O",
+  name: "Okenfold Coffee",
+  color: "#6b3f22",
+  who: "He grinds his own. A bag lasts him about sixteen days.",
+  she: "He",
+  her: "him",
+  did: "reordered",
+  lead: "A roaster’s mail, as one customer gets it, with January on the horizon. Change what is sent, then walk back through his year and read it.",
+  act: { one: "bag", many: "bags", anyway: "he would have bought without you" },
+  say: { aimed: "Only when it suits how he brews", need: "A note when his bag runs low" },
+  welcome: { subject: "Roasted this morning, posted tonight", body: "Give it four days to settle before you open the bag. Then 1 to 16, a little finer than you think.", act: "The recipe card", worth: 0.7 },
+  reminder: [
+    { subject: "About three mornings left", body: "Going by your last bag, you run out on Thursday. We roast tomorrow, so the next one would reach you in time.", act: "Send the same again", worth: 0.72 },
+    { subject: "Your usual, roasted Tuesday", body: "You are due a bag. Say yes by Monday night and yours goes in with the roast.", act: "Yes, my usual", worth: 0.72 },
+    { subject: "Same again, or something new?", body: "Your bag is near the bottom. The usual is here, and one from the same hill, washed instead of natural.", act: "Choose one", worth: 0.72 },
+  ],
+  last: { subject: "We’ll leave you to your coffee", body: "You have not opened these for a couple of months, so this is the last. Your account and your usual are still here.", act: "Keep them coming", worth: 0.3 },
+  needs: [15, 31, 47, 64, 80, 96, 113, 129, 145, 162, 178, 194, 211, 227, 243, 260, 276, 292, 309, 325, 341, 358].map((day, i) => ({ day, anyway: i % 5 !== 2 && i % 5 !== 4 })),
+  campaigns: [
+    { subject: "20 off everything", body: "Mugs, bags, bags for mugs. Ends Sunday, or possibly Monday.", act: "Shop now", worth: 0.34 },
+    { subject: "New drop", body: "Nine new coffees and a hat.", act: "See the drop", worth: 0.34 },
+    { subject: "You left something behind", body: "It was a tab. You closed it.", act: "Return to cart", worth: 0.18 },
+    { subject: "Flavored coffee is here", body: "Hazelnut. Vanilla. Something called Campfire.", act: "Taste them all", worth: 0.08 },
+    { subject: "LAST DAY", body: "Of the thing from Sunday.", act: "Shop now", worth: 0.2 },
+    { subject: "Pods, finally", body: "For people who do not grind their own coffee.", act: "Shop pods", worth: 0.06 },
+    { subject: "A message from our founder", body: "It is about the hat.", act: "Read on", worth: 0.24 },
+    { subject: "Extended: 20 off", body: "Sunday has been extended.", act: "Shop now", worth: 0.2 },
+    { subject: "Join our rewards club", body: "Collect beans. Not coffee beans. The other kind.", act: "Join", worth: 0.14 },
+    { subject: "Cold brew season", body: "It is February somewhere warm.", act: "Get cold", worth: 0.2 },
+    { subject: "How did we do?", body: "Rate your recent delivery from one to ten beans.", act: "Rate us", worth: 0.12 },
+    { subject: "It’s your half birthday", body: "Probably. Have 10 off.", act: "Celebrate", worth: 0.22 },
+    { subject: "Gift cards", body: "The gift of deciding later.", act: "Buy one", worth: 0.1 },
+  ],
+  aimed: [
+    { subject: "Why your last cup of the bag tastes flat", body: "It is the air, more than the days. Squeeze the bag before you seal it and the second week holds up.", act: "What we measured", worth: 0.56 },
+    { subject: "The new Sidama is in, and it is loud", body: "Peach and black tea. If you liked November’s bag you will like this one, and it is only here until April.", act: "Try a bag", worth: 0.56, from: 44 },
+    { subject: "Grinder tasting dusty?", body: "Two minutes and a dry brush. You bought yours from us two years ago and it is due.", act: "How to clean it", worth: 0.54, from: 104 },
+    { subject: "Iced filter without the wait", body: "Brew double strength straight onto the ice. Same bag, no overnight steeping.", act: "The recipe", worth: 0.52, from: 165 },
+    { subject: "The price is going up 40 cents", body: "Green coffee cost us more this harvest. From September 1 your usual is $18.40. Here is the invoice, near enough.", act: "Why, in full", worth: 0.6, from: 228 },
+    { subject: "We changed the bag", body: "The old seal gave up after a week. This one does not. The coffee inside is the same.", act: "See it", worth: 0.48, from: 280 },
+    { subject: "Last roast before the holidays is the 19th", body: "Order by the 18th and it is on your counter for the week everyone is home.", act: "Order for the 19th", worth: 0.56, from: 336 },
+  ],
+};

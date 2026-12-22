@@ -1,12 +1,15 @@
 import { Agents } from "./exam/Agents";
 import { Orchestration } from "./ai/Orchestration";
 import { Content } from "./content/Content";
+import { Crowd } from "./crowd/Crowd";
+import { Inbox } from "./inbox/Inbox";
 import { LocalIntelligence } from "./local/LocalIntelligence";
-import { SearchEngineering } from "./organic/SearchEngineering";
 import { Paid } from "./paid/Paid";
-import { Web } from "./web/Web";
-import { Twice } from "./automation/Twice";
+import { Prism } from "./prism/Prism";
+import { SearchEngineering } from "./organic/SearchEngineering";
 import { SocialShoot } from "./social/Shoot";
+import { Twice } from "./automation/Twice";
+import { Web } from "./web/Web";
 import { WebApps } from "./record/WebApps";
 
 /*
@@ -36,5 +39,11 @@ export function Flagship(p: Props) {
   if (p.service === "content-marketing") return <Content industry={p.industry} />;
   if (p.service === "social-media") return <SocialShoot industry={p.industry} />;
   if (p.service === "marketing-automation") return <Twice industry={p.industry} />;
+  // One test as a crowd, called early or not, then a thousand of it.
+  if (p.service === "cro") return <Crowd {...p} />;
+  // One reader's year of the business's mail, sent by the visitor.
+  if (p.service === "email-marketing") return <Inbox {...p} />;
+  // Three counts of one month as light, brought together and then split by credit.
+  if (p.service === "marketing-analytics") return <Prism {...p} />;
   return null;
 }

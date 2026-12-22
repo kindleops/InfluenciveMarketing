@@ -1,0 +1,193 @@
+/* The account of the work under the crowd (CroPage.tsx): one finding, two ways to act on it, on lavender paper. */
+.fork {
+  position: relative;
+  background:
+    radial-gradient(52% 40% at 88% 100%, rgb(246 206 190 / 0.75), rgb(246 212 198 / 0) 100%),
+    radial-gradient(60% 50% at 4% 0, rgb(196 196 238 / 0.8), rgb(198 194 238 / 0) 100%),
+    var(--env-page);
+  color: var(--env-ink);
+}
+.wrap {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: clamp(80px, 9vw, 136px) var(--k-gutter) clamp(72px, 8vw, 120px);
+}
+.first {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  gap: 28px 72px;
+  align-items: end;
+}
+.first h2 {
+  margin: 0;
+  font-size: clamp(2.125rem, 1.1rem + 3.2vw, 3.75rem);
+  font-weight: 500;
+  letter-spacing: -0.045em;
+  line-height: 1;
+  text-wrap: balance;
+}
+.first em {
+  font-style: normal;
+  color: #55536e;
+}
+.why {
+  margin: 0;
+  font-size: 1.1875rem;
+  line-height: 1.45;
+}
+.items {
+  margin: 8px 0 12px;
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  color: var(--env-ink-2);
+}
+
+.ways {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 72px;
+  margin-top: clamp(40px, 5vw, 72px);
+  padding-top: 72px;
+}
+/* The fork: one line in, two out. */
+.ways::before,
+.way::before {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+}
+.ways::before {
+  left: calc(50% - 0.75px);
+  top: 0;
+  width: 1.5px;
+  height: 25px;
+  background: #4a4ea0;
+}
+.way::before {
+  top: 24px;
+  height: 48px;
+  border-top: 1.5px solid #4a4ea0;
+}
+.way:first-child::before {
+  left: 0;
+  right: 50%;
+  border-left: 1.5px solid #4a4ea0;
+  border-top-left-radius: 24px;
+}
+.way:last-child::before {
+  left: 50%;
+  right: calc(50% - 36px);
+  border-right: 1.5px solid #4a4ea0;
+  border-top-right-radius: 24px;
+}
+.way h3 {
+  margin: 0;
+  padding-top: 18px;
+  font-size: clamp(1.375rem, 1.1rem + 0.9vw, 1.875rem);
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+}
+.way ul,
+.fit ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.way ul {
+  margin-top: 22px;
+}
+.way li {
+  padding: 20px 0 22px;
+  border-top: 1px solid var(--env-line);
+}
+.way h4 {
+  margin: 0 0 4px;
+  font-size: 1.0625rem;
+  font-weight: 560;
+  letter-spacing: -0.01em;
+}
+.way li > p:not(.items) {
+  margin: 0;
+  max-width: 44ch;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.fit {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+  gap: 8px 72px;
+  margin-top: clamp(40px, 5vw, 72px);
+  padding-top: 24px;
+  border-top: 1px solid rgb(18 18 25 / 0.28);
+}
+.fit h3 {
+  margin: 0;
+  font-size: 1.0625rem;
+  font-weight: 560;
+}
+.fit li {
+  padding: 0 0 8px;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+.fit p {
+  grid-column: 2;
+  margin: 8px 0 0;
+}
+.fit a {
+  color: inherit;
+  text-underline-offset: 4px;
+  text-decoration: underline;
+  text-decoration-color: rgb(18 18 25 / 0.4);
+}
+.fit p a {
+  display: inline-block;
+  padding: 10px 0;
+}
+.fork a:focus-visible {
+  outline: 2px solid #4a4ea0;
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+@media (max-width: 760px) {
+  .first,
+  .fit,
+  .ways {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .fit p {
+    grid-column: 1;
+  }
+  .ways {
+    padding: 0 0 0 24px;
+    gap: 40px;
+  }
+  .ways::before {
+    display: none;
+  }
+  .way {
+    position: relative;
+  }
+  .way:first-child::before,
+  .way:last-child::before {
+    left: -24px;
+    right: auto;
+    top: -20px;
+    bottom: 0;
+    width: 14px;
+    height: 52px;
+    border: 0;
+    border-left: 1.5px solid #4a4ea0;
+    border-bottom: 1.5px solid #4a4ea0;
+    border-radius: 0 0 0 14px;
+  }
+  .way:last-child::before {
+    top: calc(-40px - 100%);
+    height: auto;
+    top: -40px;
+    height: 72px;
+  }
+}
