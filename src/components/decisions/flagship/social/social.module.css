@@ -595,7 +595,7 @@
   position: absolute;
   inset: 0;
   color: #fff;
-  background: linear-gradient(180deg, rgb(8 8 20 / 0.42), transparent 18%, transparent 56%, rgb(8 8 20 / 0.78));
+  background: linear-gradient(180deg, rgb(8 8 20 / 0.62), rgb(8 8 20 / 0.5) 27%, transparent 40%, transparent 56%, rgb(8 8 20 / 0.78));
 }
 .app > b {
   position: absolute;
