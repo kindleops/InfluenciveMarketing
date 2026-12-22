@@ -4,6 +4,7 @@ import { Inbox } from "./inbox/Inbox";
 import { LocalIntelligence } from "./local/LocalIntelligence";
 import { SearchEngineering } from "./organic/SearchEngineering";
 import { Paid } from "./paid/Paid";
+import { Prism } from "./prism/Prism";
 
 /*
  * A service's flagship instrument: one large, interactive demonstration that
@@ -26,6 +27,9 @@ export function Flagship(p: Props) {
   if (p.service === "paid-media") return <Paid {...p} />;
   // One test as a crowd, called early or not, then a thousand of it.
   if (p.service === "cro") return <Crowd {...p} />;
+  // One reader's year of the business's mail, sent by the visitor.
   if (p.service === "email-marketing") return <Inbox {...p} />;
+  // Three counts of one month as light, brought together and then split by credit.
+  if (p.service === "marketing-analytics") return <Prism {...p} />;
   return null;
 }

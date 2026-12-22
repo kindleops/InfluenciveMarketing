@@ -206,7 +206,7 @@
   transform: translateY(-50%) scaleX(calc(1 / var(--k)));
   transform-origin: 0 50%;
   font-size: 0.8125rem;
-  color: var(--i-ink-3);
+  color: var(--i-ink-2);
 }
 .month[data-left] span {
   left: auto;

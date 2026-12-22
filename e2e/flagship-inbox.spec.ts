@@ -57,7 +57,7 @@ test.describe("the year's model", () => {
         expect(year(y, c)).toEqual(o);
         if (o.left?.how === "unsubscribed") expect(o.mails.at(-1)!.day).toBeLessThanOrEqual(o.left.day);
         if (o.stopped != null) expect(o.mails.at(-1)!.day).toBe(o.stopped);
-        if (o.flagged != null) for (const m of o.mails) if (m.day >= o.flagged) expect(m.fate).toBe("spam");
+        if (o.flagged != null) expect(o.mails.filter((m) => m.day >= o.flagged! && m.fate !== "spam")).toEqual([]);
         expect(o.still + 0).toBeLessThanOrEqual(READERS - o.gone - o.reported);
         const d = done(y, o, DAYS - 1);
         expect(d.anyway).toBe(y.needs.filter((n) => n.anyway).length);

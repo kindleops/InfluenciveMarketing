@@ -28,7 +28,7 @@
 }
 .first em {
   font-style: normal;
-  color: var(--env-em);
+  color: #55536e;
 }
 .why {
   margin: 0;
