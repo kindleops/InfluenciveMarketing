@@ -655,7 +655,7 @@
 }
 @media (max-width: 640px) {
   .room {
-    padding: 56px var(--side) 32px;
+    padding: 48px var(--side) 28px;
   }
   .stage {
     margin-top: 22px;
@@ -678,7 +678,7 @@
     border: 0;
   }
   .sum {
-    min-height: 98px;
+    min-height: 116px;
   }
   .fate {
     font-size: 1rem;
@@ -693,7 +693,9 @@
   }
   .month,
   .beside,
-  .line[data-room="1"] {
+  .line[data-room="1"],
+  .scene[data-front="spam"] [data-lane="inbox"] .line,
+  .scene[data-front="inbox"] [data-lane="spam"] .line {
     display: none;
   }
   .front {
@@ -726,7 +728,9 @@
   }
   .worth {
     grid-template-columns: minmax(0, 1fr);
-    gap: 14px;
+    align-content: start;
+    gap: 12px;
+    min-height: 168px;
   }
   .panel {
     grid-template-columns: minmax(0, 1fr);

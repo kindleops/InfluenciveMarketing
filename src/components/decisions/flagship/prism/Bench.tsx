@@ -122,7 +122,7 @@ export function Bench({ l, guide }: { l: Ledger; guide?: { href: string; label: 
   const ends = SYSTEMS.map((x) => b.ends[SYSTEMS.indexOf(x)]);
   const names = spread(
     SYSTEMS.map((_, i) => across(b.beams[i].steps[0], max, true)),
-    128,
+    152,
     66,
     900,
   );

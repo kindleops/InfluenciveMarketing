@@ -620,6 +620,9 @@
   }
 }
 @media (max-width: 640px) {
+  .arms {
+    min-height: 60px;
+  }
   .room {
     padding-top: 72px;
   }

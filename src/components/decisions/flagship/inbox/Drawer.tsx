@@ -121,14 +121,17 @@ export function Drawer({ y, guide }: { y: Year; guide?: { href: string; label: s
       return { m, k: Math.round(k * 1e4) / 1e4, lane, room: k < 0.32 ? 0 : gap > 0.14 ? 2 : gap > 0.06 ? 1 : 0 };
     });
     const spamFrom = come.find((m) => m.fate === "spam")?.day ?? Infinity;
+    const spamBack = slips.filter((x) => x.lane === "spam").at(-1)?.k ?? 1;
     const months: { i: number; k: number; left: boolean }[] = [];
     for (let i = FIRSTS.length - 1; i >= 0; i--) {
       const d = FIRSTS[i];
       if (d > base) continue;
       const k = Math.round(size(base - d, back.filter((m) => m.day >= d).length + lead) * 1e4) / 1e4;
       if ((months.at(-1)?.k ?? 1) - k < 0.034 || k > 0.64) continue;
-      // Named on the side where nothing stands in front of it.
-      months.push({ i, k, left: d >= spamFrom });
+      // Named on the side where nothing stands in front of it, and clear of the top of the furthest spam.
+      const left = d >= spamFrom;
+      if (!left && k > spamBack * 0.55 - 0.02) continue;
+      months.push({ i, k, left });
     }
     return { slips, months };
   }, [come, base, front]);
@@ -178,7 +181,7 @@ export function Drawer({ y, guide }: { y: Year; guide?: { href: string; label: s
           </p>
           <p className={s.fate}>{fate(y, o, day)}</p>
         </div>
-        <div ref={scene} className={s.scene} onClick={walk}>
+        <div ref={scene} className={s.scene} data-front={front?.fate === "spam" ? "spam" : "inbox"} onClick={walk}>
           <span className={s.floor} aria-hidden="true" />
           <div aria-hidden="true">
             {months.map((m) => (

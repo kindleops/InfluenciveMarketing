@@ -109,6 +109,12 @@
   display: flex;
   gap: 10px;
 }
+/* The words change as it plays; its size does not. */
+@media (min-width: 641px) {
+  .acts .second:first-child {
+    min-width: 13rem;
+  }
+}
 .second,
 .one button {
   min-height: 42px;
