@@ -30,7 +30,7 @@ export function Draft({ kind, shape, plain }: { kind: string; shape: Shape; /** 
         ))}
         <path d={`M-14 5H114M-14 95H114M-14 ${y}H114M-14 ${y + h.line}H114`} />
         <path d="M-14 50H114" data-mid="" />
-        {h.sag > 0 && <path d={`M50 ${y}V${y + h.line + h.sag}`} data-mid="" />}
+        {h.sag > 0 && <path d={`M50 ${y}V72`} data-mid="" />}
         {!plain && (
           <>
             <Dim x={at(xs[0] + h.post / 2, -8)} y={-8} mid>
@@ -40,7 +40,7 @@ export function Draft({ kind, shape, plain }: { kind: string; shape: Shape; /** 
               {f(h.line)}
             </Dim>
             {h.sag > 0 && (
-              <Dim x={50} y={y - 3} mid>{`sag ${f(h.sag)}`}</Dim>
+              <Dim x={50} y={78} mid>{`sag ${f(h.sag)}`}</Dim>
             )}
             {h.lean > 0 && (
               <Dim x={at(xs[3], 104) + 3} y={105}>{`${f(h.lean)}°`}</Dim>
