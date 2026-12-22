@@ -40,6 +40,17 @@ async function takeOut(page: Page) {
   }).toPass();
 }
 
+/** A busy page hands an observer several entries at once, the oldest first: always give the instrument a stale one ahead of the real one. */
+const late = (page: Page) =>
+  page.addInitScript(() => {
+    const Real = window.IntersectionObserver;
+    window.IntersectionObserver = class extends Real {
+      constructor(cb: IntersectionObserverCallback, o?: IntersectionObserverInit) {
+        super((all, io) => cb(all[0].target.closest("#tool") ? [{ target: all[0].target, isIntersecting: true, intersectionRatio: 0.1 } as unknown as IntersectionObserverEntry, ...all] : all, io), o);
+      }
+    };
+  });
+
 test.describe("the ledger and its three counts", () => {
   for (const { k, orders, zone, l } of PAGES) {
     test(`${k}: with every cause settled the three are the same orders, for every window`, () => {
@@ -184,6 +195,7 @@ test.describe("the bench in the browser", () => {
   });
 
   test("the panes go in one by one on screen, pause, and are in already under reduced motion", async ({ page }) => {
+    await late(page);
     await open(page, HOME.url, false);
     await pane(page, "Which month").scrollIntoViewIfNeeded();
     const pause = tool(page).getByRole("button", { name: "Pause" });

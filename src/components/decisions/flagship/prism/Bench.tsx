@@ -82,7 +82,9 @@ export function Bench({ l, guide }: { l: Ledger; guide?: { href: string; label: 
     const e = live.current;
     e.still = matchMedia("(prefers-reduced-motion: reduce)").matches;
     const io = new IntersectionObserver(
-      ([x]) => {
+      (all) => {
+        // A busy page hands over several at once; the last is where it stands.
+        const x = all[all.length - 1];
         e.seen = x.isIntersecting;
         setInView(x.isIntersecting && !document.hidden);
         if (x.intersectionRatio >= 0.55 && !touched.current && !e.still) {

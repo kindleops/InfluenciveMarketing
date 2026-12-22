@@ -41,6 +41,17 @@ async function ours(page: Page) {
   }).toPass();
 }
 
+/** A busy page hands an observer several entries at once, the oldest first: always give the instrument a stale one ahead of the real one. */
+const late = (page: Page) =>
+  page.addInitScript(() => {
+    const Real = window.IntersectionObserver;
+    window.IntersectionObserver = class extends Real {
+      constructor(cb: IntersectionObserverCallback, o?: IntersectionObserverInit) {
+        super((all, io) => cb(all[0].target.closest("#tool") ? [{ target: all[0].target, isIntersecting: true, intersectionRatio: 0.1 } as unknown as IntersectionObserverEntry, ...all] : all, io), o);
+      }
+    };
+  });
+
 test.describe("the year's model", () => {
   const all: Choices[] = [FOUND, OURS, { ...FOUND, on: OURS.on }, { ...OURS, aimed: false, pace: 5 }, { ...OURS, pace: 0 }, { ...OURS, on: { ...OURS.on, dmarc: false } }, { ...FOUND, stop: true }];
 
@@ -182,6 +193,7 @@ test.describe("the year in the browser", () => {
   });
 
   test("it walks the year once on screen, pauses, and is at rest under reduced motion", async ({ page }) => {
+    await late(page);
     await open(page, HOME, false);
     await tool(page).getByRole("article").scrollIntoViewIfNeeded();
     await expect(tool(page).getByRole("button", { name: "Pause" })).toBeVisible();

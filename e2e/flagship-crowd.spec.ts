@@ -40,6 +40,17 @@ async function axe(page: Page) {
   });
 }
 
+/** A busy page hands an observer several entries at once, the oldest first: always give the instrument a stale one ahead of the real one. */
+const late = (page: Page) =>
+  page.addInitScript(() => {
+    const Real = window.IntersectionObserver;
+    window.IntersectionObserver = class extends Real {
+      constructor(cb: IntersectionObserverCallback, o?: IntersectionObserverInit) {
+        super((all, io) => cb(all[0].target.closest("#tool") ? [{ target: all[0].target, isIntersecting: true, intersectionRatio: 0.1 } as unknown as IntersectionObserverEntry, ...all] : all, io), o);
+      }
+    };
+  });
+
 test.describe("the crowd's statistics", () => {
   test("the sample is the two-proportion formula's, and the test runs whole weeks", () => {
     const plan: Plan = { rate: 62, lift: 6, daily: 2524, versions: 2 };
@@ -213,6 +224,7 @@ test.describe("the crowd in the browser", () => {
   });
 
   test("it plays once on screen, pauses, and is at rest under reduced motion", async ({ page }) => {
+    await late(page);
     await open(page, HOME, false);
     await tool(page).getByRole("img", { name: /visitors in one disc/ }).scrollIntoViewIfNeeded();
     await expect(tool(page).getByRole("button", { name: "Pause" })).toBeVisible();

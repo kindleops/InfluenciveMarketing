@@ -206,7 +206,9 @@ export function Stage({ test, titleId, still }: { test: Test; titleId: string; s
     const e = g.current;
     e.still = matchMedia("(prefers-reduced-motion: reduce)").matches;
     const io = new IntersectionObserver(
-      ([x]) => {
+      (all) => {
+        // A busy page hands over several at once; the last is where it stands.
+        const x = all[all.length - 1];
         e.seen = !!x?.isIntersecting;
         if (e.seen) wake();
         if (x && x.intersectionRatio >= 0.55 && !touched.current && !e.still && call) {

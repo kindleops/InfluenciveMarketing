@@ -60,7 +60,9 @@ export function Drawer({ y, guide }: { y: Year; guide?: { href: string; label: s
     if (!el) return;
     const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
     const io = new IntersectionObserver(
-      ([x]) => {
+      (all) => {
+        // A busy page hands over several at once; the last is where it stands.
+        const x = all[all.length - 1];
         seen.current = x.isIntersecting;
         if (x.intersectionRatio >= 0.55 && !touched.current && !still) {
           touched.current = true;
