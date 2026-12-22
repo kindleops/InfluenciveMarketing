@@ -135,20 +135,17 @@
   user-select: none;
   -webkit-user-select: none;
 }
-/* One still picture: the porcelain field at one moment, faded into the page at
-   both ends. Nothing behind the sheets is redrawn while they move. */
+/* One still picture: the porcelain field at one moment, every spot gone before
+   the stage's upper and lower edge. Nothing behind the sheets is redrawn. */
 .light {
   position: absolute;
   inset: 0;
   background:
-    radial-gradient(38% 34% at 50% 100%, rgb(var(--env-4) / 0.8) 0%, rgb(var(--env-4) / 0.688) 18%, rgb(var(--env-4) / 0.488) 34%, rgb(var(--env-4) / 0.28) 50%, rgb(var(--env-4) / 0.128) 66%, rgb(var(--env-4) / 0.04) 82%, rgb(var(--env-4) / 0.0) 100%),
-    radial-gradient(30% 40% at 18% 12%, rgb(var(--env-5) / 0.7) 0%, rgb(var(--env-5) / 0.602) 18%, rgb(var(--env-5) / 0.427) 34%, rgb(var(--env-5) / 0.245) 50%, rgb(var(--env-5) / 0.112) 66%, rgb(var(--env-5) / 0.035) 82%, rgb(var(--env-5) / 0.0) 100%),
-    radial-gradient(62% 66% at 8% 74%, rgb(var(--env-3) / 0.85) 0%, rgb(var(--env-3) / 0.731) 18%, rgb(var(--env-3) / 0.518) 34%, rgb(var(--env-3) / 0.297) 50%, rgb(var(--env-3) / 0.136) 66%, rgb(var(--env-3) / 0.043) 82%, rgb(var(--env-3) / 0.0) 100%),
-    radial-gradient(40% 44% at 44% 4%, rgb(var(--env-2) / 0.8) 0%, rgb(var(--env-2) / 0.688) 18%, rgb(var(--env-2) / 0.488) 34%, rgb(var(--env-2) / 0.28) 50%, rgb(var(--env-2) / 0.128) 66%, rgb(var(--env-2) / 0.04) 82%, rgb(var(--env-2) / 0.0) 100%),
-    radial-gradient(62% 66% at 96% 42%, rgb(var(--env-1) / 0.85) 0%, rgb(var(--env-1) / 0.731) 18%, rgb(var(--env-1) / 0.518) 34%, rgb(var(--env-1) / 0.297) 50%, rgb(var(--env-1) / 0.136) 66%, rgb(var(--env-1) / 0.043) 82%, rgb(var(--env-1) / 0.0) 100%),
-    rgb(var(--env-0));
-  -webkit-mask: linear-gradient(transparent, #000 26%, #000 70%, transparent);
-  mask: linear-gradient(transparent, #000 26%, #000 70%, transparent);
+    radial-gradient(38% 46% at 52% 53%, rgb(var(--env-4) / 0.85) 0%, rgb(var(--env-4) / 0.731) 18%, rgb(var(--env-4) / 0.518) 34%, rgb(var(--env-4) / 0.297) 50%, rgb(var(--env-4) / 0.136) 66%, rgb(var(--env-4) / 0.043) 82%, rgb(var(--env-4) / 0.0) 100%),
+    radial-gradient(34% 40% at 18% 41%, rgb(var(--env-5) / 0.7) 0%, rgb(var(--env-5) / 0.602) 18%, rgb(var(--env-5) / 0.427) 34%, rgb(var(--env-5) / 0.245) 50%, rgb(var(--env-5) / 0.112) 66%, rgb(var(--env-5) / 0.035) 82%, rgb(var(--env-5) / 0.0) 100%),
+    radial-gradient(62% 48% at 4% 51%, rgb(var(--env-3) / 0.95) 0%, rgb(var(--env-3) / 0.817) 18%, rgb(var(--env-3) / 0.58) 34%, rgb(var(--env-3) / 0.332) 50%, rgb(var(--env-3) / 0.152) 66%, rgb(var(--env-3) / 0.048) 82%, rgb(var(--env-3) / 0.0) 100%),
+    radial-gradient(44% 42% at 46% 43%, rgb(var(--env-2) / 0.7) 0%, rgb(var(--env-2) / 0.602) 18%, rgb(var(--env-2) / 0.427) 34%, rgb(var(--env-2) / 0.245) 50%, rgb(var(--env-2) / 0.112) 66%, rgb(var(--env-2) / 0.035) 82%, rgb(var(--env-2) / 0.0) 100%),
+    radial-gradient(62% 48% at 97% 49%, rgb(var(--env-1) / 0.95) 0%, rgb(var(--env-1) / 0.817) 18%, rgb(var(--env-1) / 0.58) 34%, rgb(var(--env-1) / 0.332) 50%, rgb(var(--env-1) / 0.152) 66%, rgb(var(--env-1) / 0.048) 82%, rgb(var(--env-1) / 0.0) 100%);
 }
 .scene {
   position: absolute;
