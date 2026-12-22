@@ -13,7 +13,7 @@
   width: 100%;
   height: auto;
 }
-.figure .plate p {
+.figure.figure .plate.plate p {
   position: absolute;
   left: var(--x);
   top: var(--y);
@@ -32,10 +32,10 @@
 .plate span {
   display: block;
 }
-.figure .plate p[data-ink="red"] {
+.figure.figure .plate.plate p[data-ink="red"] {
   color: #8f2712;
 }
-.figure .plate p[data-ink="light"] {
+.figure.figure .plate.plate p[data-ink="light"] {
   color: #fff;
 }
 .figure figcaption {
@@ -57,7 +57,7 @@
   .plate:is([data-plate="roof"], [data-plate="line"]) {
     padding-top: 48px;
   }
-  .figure .plate p {
+  .figure.figure .plate.plate p {
     left: var(--px);
     top: var(--py);
     font-size: 12px;

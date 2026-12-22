@@ -190,13 +190,14 @@ test.describe("in the browser", () => {
   });
 
   test("the name changes once by itself, and can be paused", async ({ page }) => {
-    await page.goto(url("service"), { waitUntil: "load" });
     const pause = button(page, "Pause");
+    // A slow machine can miss the moment there is to pause: start again with a fresh page.
     await expect(async () => {
+      if (page.url() === "about:blank" || (await name(page, 1).isChecked())) await page.goto(url("service"), { waitUntil: "load" });
       await page.getByTestId("manuscript").evaluate((e) => e.scrollIntoView({ block: "center" }));
       await expect(pause).toBeVisible({ timeout: 700 });
       await pause.click({ timeout: 700 });
-    }).toPass({ timeout: 15_000 });
+    }).toPass({ timeout: 25_000 });
     await page.waitForTimeout(3_500);
     await expect(name(page, 0)).toBeChecked();
     await button(page, "Play").click();

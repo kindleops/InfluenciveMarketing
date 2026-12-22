@@ -108,11 +108,11 @@ function Month() {
     <svg viewBox="0 0 1000 460" preserveAspectRatio="none" aria-hidden="true">
       <defs>
         <linearGradient id="cm-a" x1="0" y1="0" x2="1" y2="0">
-          <stop offset="0" stopColor="#c9563a" />
-          <stop offset="1" stopColor="#a8301a" />
+          <stop offset="0" stopColor="#b4422a" />
+          <stop offset="1" stopColor="#94280f" />
         </linearGradient>
         <linearGradient id="cm-b" x1="0" y1="0" x2="1" y2="0">
-          <stop offset="0" stopColor="#c6431f" />
+          <stop offset="0" stopColor="#ae3814" />
           <stop offset="1" stopColor="#eab49c" />
         </linearGradient>
         <linearGradient id="cm-c" x1="0" y1="0" x2="1" y2="0">

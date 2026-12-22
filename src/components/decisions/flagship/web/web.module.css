@@ -273,8 +273,15 @@
   color: var(--env-ink);
   transition: opacity 300ms ease;
 }
+/* On a dark slip of its own, because the light behind the wall turns pale. */
+.tag :is(b, i) {
+  padding: calc(2px / var(--k)) calc(6px / var(--k));
+  border-radius: calc(4px / var(--k));
+  background: rgb(22 18 54 / 0.66);
+}
 .tag b {
   overflow: hidden;
+  margin-left: -4px;
   text-overflow: ellipsis;
   font-weight: 460;
 }
@@ -294,7 +301,7 @@
   padding: 0 calc(16px / var(--k));
   text-align: center;
   white-space: normal;
-  color: var(--env-ink-2);
+  background: rgb(22 18 54 / 0.44);
   border: calc(1px / var(--k)) dashed rgb(255 255 255 / 0.34);
   border-radius: 10px;
 }
@@ -873,6 +880,10 @@
 .asks button[aria-pressed="true"] {
   translate: 0 -14px;
   opacity: 0.45;
+}
+/* Its words are on the open note. */
+.asks button[aria-pressed="true"] * {
+  color: transparent;
 }
 @media (hover: hover) {
   .asks button:hover {
