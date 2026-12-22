@@ -388,7 +388,7 @@ export function Workbench({ head }: { head: ReactNode }) {
       </div>
 
       <div
-        ref={stage} className={s.stage} data-drag={drag ?? undefined} data-together={together ? "" : undefined} data-pick={pick ?? undefined} data-tall={tall ? "" : undefined} data-mine={mine ? "" : undefined}
+        ref={stage} className={s.stage} data-drag={drag ?? undefined} data-together={together ? "" : undefined} data-named={apart > 0.5 ? "" : undefined} data-pick={pick ?? undefined} data-tall={tall ? "" : undefined} data-mine={mine ? "" : undefined}
         onPointerDown={pullDown} onPointerMove={pullMove} onPointerUp={letGo} onPointerCancel={letGo}
       >
         <div className={s.light} aria-hidden="true" />

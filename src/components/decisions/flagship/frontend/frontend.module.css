@@ -238,6 +238,13 @@
   right: 4px;
   bottom: calc(100% + 10px);
   color: #292a63;
+  opacity: 0;
+  transition: opacity 160ms ease;
+}
+/* The names come once the sheets have parted, and go before they meet. */
+.stage[data-named] .tab {
+  opacity: 1;
+  transition: opacity 320ms ease 420ms;
 }
 .tab b {
   display: block;
@@ -827,6 +834,7 @@
     display: none;
   }
   .rail {
+    position: relative;
     gap: 8px;
     padding-inline: var(--k-gutter, 20px);
   }
@@ -846,6 +854,21 @@
     margin: 0;
     font-size: 0.9375rem;
   }
+  /* Pause and Load it again share the first row, so the screen below never moves. */
+  .pause {
+    position: absolute;
+    top: 0;
+    right: var(--k-gutter, 20px);
+    justify-content: center;
+    width: 126px;
+    padding: 0;
+  }
+  .pause + .pause {
+    display: none;
+  }
+  .rail:has(.pause) .view[data-main] {
+    margin-right: 132px;
+  }
   .about {
     flex-basis: 100%;
     min-height: 4.4em;
@@ -863,6 +886,8 @@
   .sheet,
   .stage[data-together] .sheet,
   .caption,
+  .stage[data-named] .tab,
+  .tab,
   .edge::after,
   .colors i {
     transition: none;
