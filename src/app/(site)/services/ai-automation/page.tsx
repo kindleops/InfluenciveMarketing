@@ -1,13 +1,15 @@
 import Link from "next/link";
 import { AutomationDemo } from "@/components/bench/eng/ai-automation/Demo";
 import { WorthIt } from "@/components/bench/eng/ai-automation/Feature";
+import { Orchestration } from "@/components/decisions/flagship/ai/Orchestration";
 import { ServiceBench, benchMetadata } from "@/components/bench/eng/ServiceBench";
 
 /*
  * /services/ai-automation, built to the SEO benchmark (see ServiceBench):
  * the hero plays a distributor's accounts-payable morning (inbox sorted by
  * rules and a model, one invoice checked against the books and sent to a
- * person, the bill posted); then the sum that says whether a task is worth
+ * person, the bill posted); then the same business's whole day, replayed
+ * under limits the visitor sets (flagship/ai); then the sum that says whether a task is worth
  * automating, on the visitor's own figures.
  *
  * This static segment takes /services/ai-automation from services/[slug];
@@ -30,7 +32,12 @@ export default function AiAutomationPage() {
         lead: "Inboxes, invoices and forms handled end to end, with a person on anything costly.",
         aside: { label: "Worth automating?", href: "#worth-it" },
         demo: <AutomationDemo />,
-        feature: <WorthIt />,
+        feature: (
+          <>
+            <Orchestration industry="service" />
+            <WorthIt />
+          </>
+        ),
         light: "silver",
         scope: {
           lead: "From finding the work to handing it over, with the test set and the logs that keep it honest after launch.",

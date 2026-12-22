@@ -8,7 +8,8 @@ import { pageMetadata } from "@/seo/site";
  * /services/paid-media, on the growth page template
  * (src/components/growth/GrowthPage.tsx) to the SEO benchmark's standard:
  * a brand's Google Ads, Ads Manager and GA4 with budgets, creative and
- * claimed sales moving; a bid-ceiling calculator; the scope sheet; the
+ * claimed sales moving; the same brand's season, run by the visitor
+ * (decisions/flagship/paid); a bid-ceiling calculator; the scope sheet; the
  * questions, the onward index and the close.
  *
  * This static segment takes precedence over services/[slug]; its

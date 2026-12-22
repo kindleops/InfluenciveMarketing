@@ -43,6 +43,8 @@ export type GrowthDef = {
   film: ReactNode;
   /** The in-page link beside "Start a project", to the instrument. */
   toolLink: string;
+  /** A second, larger instrument of its own, between the film and the tool. */
+  feature?: ReactNode;
   /** "wide": the question above the instrument, which takes the full width. */
   tool: { title: string; lead: string; note?: string; node: ReactNode; layout?: "wide" };
   /**
@@ -111,6 +113,8 @@ export function GrowthPage({ def }: { def: GrowthDef }) {
             </div>
           </div>
         </section>
+
+        {def.feature}
 
         <section className={s.toolSection} data-layout={def.tool.layout} id="tool" aria-labelledby="tool-title" data-light="cobalt" data-light-at="right">
           <div className={s.toolWrap}>
