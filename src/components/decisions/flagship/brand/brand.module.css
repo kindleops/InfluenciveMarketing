@@ -1367,6 +1367,8 @@
   }
   .spread {
     grid-template-columns: 1fr 1fr;
+    /* Two small pictures share a row, whichever order the company lists them in. */
+    grid-auto-flow: dense;
   }
   .panel {
     height: calc(56vw + var(--cap));

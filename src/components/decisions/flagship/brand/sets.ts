@@ -44,7 +44,7 @@ export const SETS: Record<Identity["id"], Set> = {
       { thing: SAGGAR.VAN, word: "Van", px: 138 },
       { thing: SAGGAR.FRONT, word: "Wall", px: 170 },
     ],
-    beside: { thing: SAGGAR.CARTON, view: "20 90 590 540" },
+    beside: { thing: SAGGAR.CARTON, view: "33 118 556 512" },
     spread: [
       { thing: SAGGAR.CARTON, at: "third" },
       { thing: SAGGAR.FRONT, at: "wide" },
