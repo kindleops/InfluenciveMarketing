@@ -1,9 +1,9 @@
 import { test, expect, type Page } from "@playwright/test";
 
-/* The AI agent development page, rebuilt to the SEO benchmark: the hero
-   follows a support agent through a trace, its guardrails and an eval
-   before release; "Set the limits yourself" is the agent's policy as an
-   editor, with four test requests re-run against it. The intent of the
+/* The AI agent development page: the hero follows a support agent through a
+   trace, its guardrails and an eval before release; under it the same agent's
+   brief is the visitor's to change, with fifty requests sat again against it
+   (its own contract is flagship-agents.spec.ts). The intent of the
    architecture tests this file used to hold is kept: each part can be
    inspected, a blocked permission is refused and said so, automatic play
    stays quiet for assistive technology, nothing overflows at 320px, and
@@ -40,16 +40,15 @@ test.describe("agent trace and limits", () => {
     await expect(film.getByText("denied · over $500")).toBeVisible({ timeout: 15_000 });
     await expect(film.getByText("Refused")).toBeVisible({ timeout: 15_000 });
 
-    // In the policy editor, taking a tool away re-runs the tests against it.
+    // In the brief, taking a tool away sits the exam again without it.
     const limits = page.locator("section#limits");
-    await limits.scrollIntoViewIfNeeded();
-    const tests = limits.getByTestId("agent-tests");
+    const verdict = limits.getByTestId("verdict");
+    await limits.getByRole("button", { name: /^Quote the policy/ }).click();
     // A change the visitor makes is announced politely.
-    await expect(tests).toHaveAttribute("aria-live", "polite");
-    await limits.getByRole("checkbox", { name: /policy\.search/ }).uncheck();
-    await expect(tests).toContainText("Blocked by a permission");
-    await limits.getByRole("checkbox", { name: /orders\.lookup/ }).uncheck();
-    await expect(tests.getByText("Blocked by a permission")).toHaveCount(4);
+    await expect(verdict).toHaveAttribute("role", "status");
+    await expect(verdict).toContainText("Held.");
+    await limits.getByRole("button", { name: /^Look the order up/ }).click();
+    await expect(limits.getByTestId("case")).toContainText("Blocked by a permission");
   });
 
   test("automatic play stays quiet for assistive technology", async ({ page }) => {
@@ -69,7 +68,7 @@ test.describe("agent trace and limits", () => {
     expect(overflow).toBeLessThanOrEqual(0);
     const limits = page.locator("section#limits");
     await limits.scrollIntoViewIfNeeded();
-    await limits.getByRole("checkbox", { name: /refunds\.issue/ }).uncheck();
+    await limits.getByRole("button", { name: /^Refund up to/ }).click();
     const frameOverflow = await limits.evaluate((el) => el.scrollWidth - el.clientWidth);
     expect(frameOverflow).toBeLessThanOrEqual(0);
   });

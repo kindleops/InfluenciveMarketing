@@ -5,9 +5,9 @@ import { asRead, lessons, preset, PRESETS, route, runDay, type Limits, type Pres
 
 /*
  * The AI automation flagship (src/components/decisions/flagship/ai): one
- * working day under a pane of glass, on /services/ai-automation, each of its
- * industry pages and the healthcare agent page. What is under the glass the
- * system settles by itself; what is outside waits for a person.
+ * working day under a pane of glass, on /services/ai-automation and each of its
+ * industry pages. What is under the glass the system settles by itself; what
+ * is outside waits for a person.
  *
  * The contract: a model that always gives the same day, never acts past its
  * limits, never settles what is always a person's, and pays for every setting
@@ -20,7 +20,7 @@ import { asRead, lessons, preset, PRESETS, route, runDay, type Limits, type Pres
 
 const AXE_PATH = path.join(process.cwd(), "node_modules/axe-core/axe.min.js");
 const KEYS = Object.keys(DAYS);
-const url = (k: string) => (k === "service" ? "/services/ai-automation" : k === "healthcare" ? "/services/ai-agent-development/healthcare" : `/services/ai-automation/${k}`);
+const url = (k: string) => (k === "service" ? "/services/ai-automation" : `/services/ai-automation/${k}`);
 const LAW = url("law-firms");
 const LABEL = "Example business, simulated day";
 const BANNED = [

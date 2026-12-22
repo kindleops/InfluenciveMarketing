@@ -11,8 +11,7 @@ import s from "./ai.module.css";
  * work opens to be read closely: what it read, how sure it was, what it
  * would use, what a person changed and what that taught it.
  *
- * On /services/ai-automation, on each of its industry pages and on the
- * healthcare agent page. Pages without a day in ./days render nothing.
+ * On /services/ai-automation and on each of its industry pages. Pages without a day in ./days render nothing.
  */
 type Props = {
   industry: string;

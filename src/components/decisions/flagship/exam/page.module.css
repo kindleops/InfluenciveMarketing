@@ -1,0 +1,126 @@
+/* The work under the exam (AgentsPage.tsx): terms of employment on one long sheet of lavender paper, a term to a line. */
+.terms {
+  color: var(--env-ink);
+  background:
+    radial-gradient(56% 34% at 100% 0, rgb(246 206 190 / 0.8), rgb(246 212 198 / 0) 100%),
+    radial-gradient(60% 44% at 0 100%, rgb(190 190 238 / 0.75), rgb(198 194 238 / 0) 100%),
+    var(--env-page);
+}
+.wrap {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: clamp(80px, 9vw, 136px) var(--k-gutter) clamp(72px, 8vw, 120px);
+}
+.head {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+  gap: 20px 72px;
+  align-items: end;
+}
+.head h2 {
+  margin: 0;
+  font-size: clamp(2.25rem, 1rem + 4.2vw, 4.75rem);
+  font-weight: 510;
+  letter-spacing: -0.05em;
+  line-height: 0.97;
+}
+.head em {
+  display: block;
+  font-style: normal;
+  color: var(--env-em);
+}
+.head p {
+  margin: 0;
+  font-size: 1.1875rem;
+  line-height: 1.45;
+}
+.list {
+  margin: clamp(40px, 5vw, 72px) 0 0;
+  padding: 0;
+  list-style: none;
+}
+.list li {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.3fr) minmax(0, 0.9fr);
+  gap: 6px 40px;
+  align-items: baseline;
+  padding: 22px 0 24px;
+  border-top: 1px solid rgb(18 18 25 / 0.2);
+}
+.list h3 {
+  margin: 0;
+  font-size: clamp(1.5rem, 1.1rem + 1.2vw, 2.125rem);
+  font-weight: 500;
+  letter-spacing: -0.036em;
+  line-height: 1.05;
+}
+.list h3 span {
+  display: block;
+  margin-top: 8px;
+  font-size: 0.9375rem;
+  font-weight: 440;
+  letter-spacing: -0.005em;
+  color: var(--env-em);
+}
+.list p {
+  margin: 0;
+  font-size: 1.125rem;
+  line-height: 1.45;
+  text-wrap: pretty;
+}
+.list .items {
+  font-size: 0.9375rem;
+  color: var(--env-ink-2);
+}
+.not {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 2.3fr);
+  gap: 12px 40px;
+  padding-top: 28px;
+  border-top: 2px solid #4a4ea0;
+}
+.not h3 {
+  margin: 0;
+  font-size: 1.125rem;
+  font-weight: 560;
+  letter-spacing: -0.012em;
+}
+.not ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.not li {
+  padding-bottom: 10px;
+  font-size: 1.0625rem;
+  line-height: 1.5;
+}
+.not a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: rgb(18 18 25 / 0.4);
+  text-underline-offset: 4px;
+}
+.not a:focus-visible {
+  outline: 2px solid #4a4ea0;
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+@media (max-width: 860px) {
+  .head,
+  .not {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .list li {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+    padding: 18px 0 20px;
+  }
+  .list h3 span {
+    display: inline;
+    margin-left: 8px;
+  }
+  .list p {
+    font-size: 1.0625rem;
+  }
+}
