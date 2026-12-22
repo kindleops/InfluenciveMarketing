@@ -247,6 +247,49 @@ test.describe("the day in the browser", () => {
     });
   }
 
+  /* Every title can be read, today and tomorrow, wherever the glass is: no card and no handle over one, none cut short. */
+  for (const k of KEYS) {
+    test(`${url(k)}: no card covers another card's title, on a desktop, a tablet or a phone`, async ({ page }) => {
+      test.setTimeout(90_000);
+      await open(page, url(k));
+      for (const width of [1440, 834, 390]) {
+        await page.setViewportSize({ width, height: 900 });
+        for (const p of PRESETS) {
+          for (const day of ["Today", "Tomorrow, corrected"]) {
+            await limits(page, p.label).click();
+            await root(page).getByRole("radio", { name: day }).click();
+            const wrong = await root(page).evaluate((el) => {
+              const cards = [...el.querySelectorAll<HTMLElement>("[data-scrap]")];
+              const inField = (c: Element) => !!c.parentElement?.querySelector(":scope > input[type=range]");
+              const grip = el.querySelector("span:has(> svg > path[d^='M4 9V4h5'])")!.getBoundingClientRect();
+              const out: string[] = [];
+              cards.forEach((c, i) => {
+                const title = c.querySelector<HTMLElement>("[data-title]")!;
+                if (!title.checkVisibility() || parseFloat(getComputedStyle(title).fontSize) < 14) out.push(`${c.dataset.scrap}: too small or hidden`);
+                if (title.scrollHeight > title.clientHeight + 1) out.push(`${c.dataset.scrap}: cut short`);
+                const words = document.createRange();
+                words.selectNodeContents(title);
+                for (const r of words.getClientRects()) {
+                  cards.forEach((o, j) => {
+                    if (j <= i || inField(o) !== inField(c)) return;
+                    const b = o.getBoundingClientRect();
+                    if (r.left < b.right && r.right > b.left && r.top < b.bottom - 1 && r.bottom - 2 > b.top + 1) out.push(`${o.dataset.scrap} over ${c.dataset.scrap}`);
+                  });
+                  const x = grip.left + grip.width / 2;
+                  const y = grip.top + grip.height / 2;
+                  const far = Math.hypot(Math.max(r.left - x, 0, x - r.right), Math.max(r.top + 2 - y, 0, y - r.bottom + 2));
+                  if (inField(c) && far < grip.width / 2 - 1) out.push(`the handle over ${c.dataset.scrap}`);
+                }
+              });
+              return out;
+            });
+            expect(wrong, `${width}, ${p.label}, ${day}`).toEqual([]);
+          }
+        }
+      }
+    });
+  }
+
   for (const width of [1440, 390]) {
     test(`axe finds nothing at ${width}; on a phone every control is big enough to touch`, async ({ page }) => {
       await page.setViewportSize({ width, height: width < 500 ? 844 : 900 });

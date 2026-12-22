@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties, type PointerEvent as RPointerEvent } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties, type PointerEvent as RPointerEvent, type ReactNode } from "react";
 import { Gradient } from "../../gradient/Gradient";
 import { CLOSE, FROM, NOON, ONE, OPEN, PRESETS, TO, asRead, clock, lessons, preset, runDay, type DayResult, type Limits, type PresetKey, type Result } from "./model";
 import { Glyph, KIND, Motif, Sheet } from "./parts";
@@ -34,7 +34,7 @@ const TOUR: { key: PresetKey; ms: number; hold: number }[] = [
 const COSTS = ["a nuisance", "an awkward call", "a lost afternoon", "real money", "lasting harm"];
 export const costWord = (k: number) => (k <= 0 ? "nothing" : COSTS[Math.min(4, Math.floor((k - 1) / 20))]);
 
-export function Day({ day, who }: { day: WorkDay; who: Who }) {
+export function Day({ day, who, intro }: { day: WorkDay; who: Who; intro: ReactNode }) {
   const [limits, setLimits] = useState<Limits>({ ...day.start, off: [], down: false });
   const [tomorrow, setTomorrow] = useState(false);
   const [t, setT] = useState(TO);
@@ -213,9 +213,10 @@ export function Day({ day, who }: { day: WorkDay; who: Who }) {
   };
 
   return (
-    <div ref={root} className={s.stage} data-live={live ? "" : undefined} data-open={open ? "" : undefined} role="region" aria-label={`One day of work at ${who.name}, an example business with simulated data`}>
-      <Gradient seed={0.12} className={s.sky} cap={0.5} bend={64} bevel={26}>
-        <div aria-hidden="true" className={s.dim} />
+    <Gradient seed={0.12} className={s.sky} cap={0.5} bend={64} bevel={26}>
+      <div aria-hidden="true" className={s.dim} />
+      {intro}
+      <div ref={root} className={s.stage} data-live={live ? "" : undefined} data-open={open ? "" : undefined} role="region" aria-label={`One day of work at ${who.name}, an example business with simulated data`}>
 
         <div className={s.day} inert={open ? true : undefined}>
           <div className={s.top}>
@@ -266,13 +267,6 @@ export function Day({ day, who }: { day: WorkDay; who: Who }) {
               <div className={s.bandRow}>{work.filter(always).map(scrap)}</div>
             </div>
 
-            <div className={s.rules}>
-              <h3 className={s.zone}>
-                Settled by a rule <span>No model involved</span>
-              </h3>
-              <div className={s.ruleCol}>{work.filter((w) => w.rule).map(scrap)}</div>
-            </div>
-
             <div
               ref={field}
               className={s.field}
@@ -284,8 +278,10 @@ export function Day({ day, who }: { day: WorkDay; who: Who }) {
                   It acts alone <i>{low(result.alone)} of {low(work.filter((w) => !w.rule && !always(w)).length)}</i>
                 </span>
               </div>
+              {/* The costliest first: where two meet, the lower one lies on top, under the other's title. */}
               {work
                 .filter((w) => !w.rule && !always(w))
+                .sort((a, b) => b.stake - a.stake)
                 .map(scrap)}
               <span className={s.sheen} aria-hidden="true" />
               <span className={s.corner} aria-hidden="true" onPointerDown={drag}>
@@ -331,43 +327,50 @@ export function Day({ day, who }: { day: WorkDay; who: Who }) {
                 <i>certain</i>
               </span>
             </div>
+
+            <div className={s.controls}>
+              <Radios
+                label="Limits"
+                value={on ?? null}
+                options={PRESETS.map((p) => ({ key: p.key, label: p.label }))}
+                onChange={(k) => {
+                  change(preset(day, k as PresetKey));
+                }}
+              />
+              <fieldset className={s.systems}>
+                <legend>It may use</legend>
+                {day.systems.map((sys) => {
+                  const ok = !limits.off.includes(sys.id);
+                  return (
+                    <button
+                      key={sys.id}
+                      type="button"
+                      role="switch"
+                      aria-checked={ok}
+                      className={s.system}
+                      onClick={() => change({ off: ok ? [...limits.off, sys.id] : limits.off.filter((o) => o !== sys.id) })}
+                    >
+                      <span className={s.dot} aria-hidden="true" />
+                      {sys.name}
+                    </button>
+                  );
+                })}
+              </fieldset>
+              <button type="button" role="switch" aria-checked={limits.down} className={s.system} data-warn="" onClick={() => change({ down: !limits.down })}>
+                <span className={s.dot} aria-hidden="true" />
+                {day.systems.find((q) => q.id === day.outage.system)!.name} down, {hour(day.outage.from)} to {hour(day.outage.to)}
+              </button>
+            </div>
+
+            <div className={s.rules}>
+              <h3 className={s.zone}>
+                Settled by a rule <span>No model involved</span>
+              </h3>
+              <div className={s.ruleCol}>{work.filter((w) => w.rule).map(scrap)}</div>
+            </div>
           </div>
 
           <Desk day={day} r={result} t={t} work={work} />
-
-          <div className={s.controls}>
-            <Radios
-              label="Limits"
-              value={on ?? null}
-              options={PRESETS.map((p) => ({ key: p.key, label: p.label }))}
-              onChange={(k) => {
-                change(preset(day, k as PresetKey));
-              }}
-            />
-            <fieldset className={s.systems}>
-              <legend>It may use</legend>
-              {day.systems.map((sys) => {
-                const ok = !limits.off.includes(sys.id);
-                return (
-                  <button
-                    key={sys.id}
-                    type="button"
-                    role="switch"
-                    aria-checked={ok}
-                    className={s.system}
-                    onClick={() => change({ off: ok ? [...limits.off, sys.id] : limits.off.filter((o) => o !== sys.id) })}
-                  >
-                    <span className={s.dot} aria-hidden="true" />
-                    {sys.name}
-                  </button>
-                );
-              })}
-            </fieldset>
-            <button type="button" role="switch" aria-checked={limits.down} className={s.system} data-warn="" onClick={() => change({ down: !limits.down })}>
-              <span className={s.dot} aria-hidden="true" />
-              {day.systems.find((q) => q.id === day.outage.system)!.name} down, {hour(day.outage.from)} to {hour(day.outage.to)}
-            </button>
-          </div>
         </div>
 
         {day.work.map((raw, i) => {
@@ -388,8 +391,8 @@ export function Day({ day, who }: { day: WorkDay; who: Who }) {
             />
           );
         })}
-      </Gradient>
-    </div>
+      </div>
+    </Gradient>
   );
 }
 
@@ -433,7 +436,7 @@ function Scrap({ w, r, t, learned, onOpen }: { w: Work; r: Result; t: number; le
         <span className={s.scrapKind}>{KIND[w.kind]}</span>
         <time>{short(w.at)}</time>
       </span>
-      <span className={s.scrapTitle}>{w.title}</span>
+      <span className={s.scrapTitle} data-title="">{w.title}</span>
       <span className={s.state}>
         <i aria-hidden="true" />
         {m.text}
@@ -595,33 +598,6 @@ function Case({
           ) : (
             <p className={s.fixed}>{w.rule ? `The rule: ${w.rule}` : (w.never ?? `Yesterday it was ${was.sure} in 100 sure. Since the correction, this kind of work always goes to the ${day.person}.`)}</p>
           )}
-          <dl className={s.facts}>
-            <div>
-              <dt>It would</dt>
-              <dd>{w.would}</dd>
-            </div>
-            <div>
-              <dt>If that is wrong</dt>
-              <dd>{w.risk}</dd>
-            </div>
-            <div>
-              <dt>It needs</dt>
-              <dd>
-                {w.needs.length
-                  ? w.needs.map((n) => {
-                      const off = limits.off.includes(n);
-                      const down = limits.down && day.outage.system === n && w.at >= day.outage.from && w.at < day.outage.to;
-                      return (
-                        <span key={n} className={s.tool} data-off={off || down ? "" : undefined}>
-                          {day.systems.find((q) => q.id === n)!.name}
-                          {off ? ", off limits" : down ? ", down" : ""}
-                        </span>
-                      );
-                    })
-                  : "Nothing. It only passes the message on."}
-              </dd>
-            </div>
-          </dl>
         </div>
 
         <div className={s.verdict} data-tone={o.tone}>
@@ -645,6 +621,34 @@ function Case({
             </button>
           ) : null}
         </div>
+
+        <dl className={s.facts}>
+          <div>
+            <dt>It would</dt>
+            <dd>{w.would}</dd>
+          </div>
+          <div>
+            <dt>If that is wrong</dt>
+            <dd>{w.risk}</dd>
+          </div>
+          <div>
+            <dt>It needs</dt>
+            <dd>
+              {w.needs.length
+                ? w.needs.map((n) => {
+                    const off = limits.off.includes(n);
+                    const down = limits.down && day.outage.system === n && w.at >= day.outage.from && w.at < day.outage.to;
+                    return (
+                      <span key={n} className={s.tool} data-off={off || down ? "" : undefined}>
+                        {day.systems.find((q) => q.id === n)!.name}
+                        {off ? ", off limits" : down ? ", down" : ""}
+                      </span>
+                    );
+                  })
+                : "Nothing. It only passes the message on."}
+            </dd>
+          </div>
+        </dl>
       </div>
     </article>
   );
