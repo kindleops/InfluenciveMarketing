@@ -1,7 +1,7 @@
 import path from "node:path";
-import { test, expect, type Page } from "@playwright/test";
+import { test, expect, type Locator, type Page } from "@playwright/test";
 import { ALL, CAUSES, CHANNELS, MODELS, MONTH, NONE, SYSTEMS, agreed, bench, changes, counts, credit, date, ledger, shares, visits, whole, type On } from "@/components/decisions/flagship/prism/model";
-import { across, spread } from "@/components/decisions/flagship/prism/light";
+import { across, settle, spread } from "@/components/decisions/flagship/prism/light";
 import { LEDGERS } from "@/components/decisions/flagship/prism/shops";
 
 /*
@@ -38,6 +38,22 @@ async function takeOut(page: Page) {
     if (await b.count()) await b.click();
     await expect(pane(page, "Counted twice")).toHaveAttribute("aria-pressed", "false", { timeout: 500 });
   }).toPass();
+}
+
+/** A phone's screen, the control in it, and what it changes: on screen together, and neither over the other. */
+async function together(page: Page, control: Locator, result: Locator, turn: () => Promise<unknown>) {
+  for (const block of ["start", "center", "end"] as const) {
+    await control.evaluate((e, b) => e.scrollIntoView({ block: b, behavior: "instant" }), block);
+    const was = await result.innerText();
+    await turn();
+    if (block === "start") await expect.poll(() => result.innerText()).not.toBe(was);
+    const c = (await control.boundingBox())!;
+    const r = (await result.boundingBox())!;
+    expect(r.y, block).toBeGreaterThanOrEqual(0);
+    expect(r.y + r.height, block).toBeLessThanOrEqual(845);
+    expect(c.y, block).toBeGreaterThanOrEqual(0);
+    expect(c.y + c.height <= r.y + 1 || r.y + r.height <= c.y + 1, `${block}: ${c.y}+${c.height} against ${r.y}+${r.height}`).toBe(true);
+  }
 }
 
 /** A busy page hands an observer several entries at once, the oldest first: always give the instrument a stale one ahead of the real one. */
@@ -125,6 +141,17 @@ test.describe("the ledger and its three counts", () => {
     expect(at[1] - at[0]).toBeGreaterThanOrEqual(127.9);
     expect(at[0]).toBeGreaterThanOrEqual(66);
     expect(at[2]).toBeGreaterThan(at[1]);
+    // Names under the bands: in order, never touching, and dead centre when there is room.
+    const half = [82, 68, 54, 74, 56];
+    for (const xs of [[270, 640, 860, 905, 930], [120, 330, 520, 700, 880], [90, 116, 142, 168, 194]]) {
+      const out = settle(xs, half, 22);
+      out.forEach((x, i) => {
+        expect(x - half[i]).toBeGreaterThanOrEqual(-0.01);
+        expect(x + half[i]).toBeLessThanOrEqual(1000.01);
+        if (i) expect(x - out[i - 1]).toBeGreaterThanOrEqual(half[i] + half[i - 1] + 21.9);
+      });
+    }
+    expect(settle([120, 330, 520, 700, 880], half, 22)).toEqual([120, 330, 520, 700, 880]);
   });
 });
 
@@ -156,7 +183,7 @@ test.describe("the bench in the browser", () => {
     await takeOut(page);
     const raw = bench(HOME.orders, NONE, 7, HOME.zone).ends;
     await expect(tool(page)).toContainText(`${raw[0]}, ${raw[1]} or ${raw[2]}?`);
-    await expect(tool(page)).toContainText("There is nothing to split yet.");
+    await expect(tool(page)).toContainText("nothing to split yet. Choose who gets the credit and the panes go in.");
     await tool(page).getByRole("button", { name: "Put them all in" }).click();
     await expect(tool(page)).toContainText(`All three say ${bench(HOME.orders, ALL, 7, HOME.zone).ends[0]}.`);
   });
@@ -217,6 +244,65 @@ test.describe("the bench in the browser", () => {
     await open(page, HOME.url);
     await expect(tool(page)).toContainText("All three say");
     await expect(pause).toHaveCount(0);
+  });
+
+  test("with a pane out, choosing who gets the credit puts the panes in, the one already chosen too", async ({ page }) => {
+    await open(page, HOME.url);
+    for (const name of ["Last click", "Linear"]) {
+      await takeOut(page);
+      await tool(page).getByRole("radio", { name }).click({ force: true });
+      await expect(tool(page)).toContainText(`All three say ${bench(HOME.orders, ALL, 7, HOME.zone).ends[0]}.`);
+      await expect(tool(page).getByRole("radio", { name })).toBeChecked();
+    }
+  });
+
+  test("on a phone, the counts and the split stay on screen with the window and the credit choices", async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await open(page, HOME.url);
+    const dock = tool(page).locator("[class*='_dock']");
+    const range = tool(page).getByRole("slider");
+    await together(page, range, dock, () => range.press("ArrowRight"));
+    for (const m of [...MODELS].reverse()) {
+      const chip = tool(page).locator("label", { hasText: m.label }).last();
+      await together(page, chip, dock, () => chip.click());
+    }
+  });
+
+  test("on a phone, each name hangs from its own band, whatever the model", async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    for (const { url } of PAGES) {
+      await open(page, url);
+      for (const m of MODELS) {
+        await tool(page).locator("label", { hasText: m.label }).last().click();
+        const off = await tool(page).evaluate((el) =>
+          [...el.querySelectorAll<HTMLElement>('ul[aria-label^="Credit by channel"] li')].map((li) => {
+            const thread = el.querySelector<SVGPathElement>(`[class*='_threads'] [data-ch="${li.dataset.ch}"]`)!;
+            const end = thread.getPointAtLength(thread.getTotalLength()).matrixTransform(thread.getScreenCTM()!);
+            const b = li.querySelector("b")!.getBoundingClientRect();
+            return { ch: li.dataset.ch, across: Math.abs(end.x - (b.left + b.right) / 2), down: b.top - end.y, same: getComputedStyle(thread).stroke === getComputedStyle(li.querySelector("b")!).color };
+          }),
+        );
+        expect(off).toHaveLength(5);
+        for (const o of off) {
+          expect(o.across, `${m.key} ${o.ch}`).toBeLessThan(1.5);
+          expect(o.down, `${m.key} ${o.ch}`).toBeLessThan(10);
+          expect(o.same).toBe(true);
+        }
+      }
+    }
+  });
+
+  test("at 1440 by 900 the panes, the prism, the credit choices and the order are in one view", async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    for (const { url } of PAGES) {
+      await open(page, url);
+      const top = (await tool(page).locator("[data-live]").boundingBox())!.y;
+      const choices = (await tool(page).locator("fieldset").boundingBox())!;
+      const order = (await tool(page).getByRole("listitem").filter({ hasText: "At the sale" }).boundingBox())!;
+      // Room left for the site's own bar over the choices.
+      expect(choices.y + choices.height - top).toBeLessThan(900 - 90);
+      expect(order.y + order.height - top).toBeLessThan(892);
+    }
   });
 
   for (const width of [320, 390, 768, 1024, 1440]) {

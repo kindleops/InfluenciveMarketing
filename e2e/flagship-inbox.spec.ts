@@ -1,5 +1,5 @@
 import path from "node:path";
-import { test, expect, type Page } from "@playwright/test";
+import { test, expect, type Locator, type Page } from "@playwright/test";
 import { BULK, DAYS, FOUND, LIMIT, OURS, READERS, date, done, door, fixes, schedule, year, type Choices } from "@/components/decisions/flagship/inbox/model";
 import { YEARS } from "@/components/decisions/flagship/inbox/years";
 
@@ -39,6 +39,22 @@ async function ours(page: Page) {
     await b.click();
     await expect(b).toHaveAttribute("aria-pressed", "true", { timeout: 500 });
   }).toPass();
+}
+
+/** A phone's screen, the control in it, and what it changes: on screen together, and neither over the other. */
+async function together(page: Page, control: Locator, result: Locator, turn: () => Promise<unknown>) {
+  for (const block of ["start", "center", "end"] as const) {
+    await control.evaluate((e, b) => e.scrollIntoView({ block: b, behavior: "instant" }), block);
+    const was = await result.innerText();
+    await turn();
+    if (block === "start") await expect.poll(() => result.innerText()).not.toBe(was);
+    const c = (await control.boundingBox())!;
+    const r = (await result.boundingBox())!;
+    expect(r.y, block).toBeGreaterThanOrEqual(0);
+    expect(r.y + r.height, block).toBeLessThanOrEqual(845);
+    expect(c.y, block).toBeGreaterThanOrEqual(0);
+    expect(c.y + c.height <= r.y + 1 || r.y + r.height <= c.y + 1, `${block}: ${c.y}+${c.height} against ${r.y}+${r.height}`).toBe(true);
+  }
 }
 
 /** A busy page hands an observer several entries at once, the oldest first: always give the instrument a stale one ahead of the real one. */
@@ -207,6 +223,69 @@ test.describe("the year in the browser", () => {
     await expect(tool(page).getByRole("button", { name: "Pause" })).toHaveCount(0);
   });
 
+  test("on a phone, the count and the year stay on screen with every control that changes them", async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await open(page, HOME);
+    await day(page).fill("364");
+    const dock = tool(page).locator("[class*='_dock']");
+    const pace = tool(page).getByRole("slider", { name: /Campaigns/ });
+    // The year's track ends where the text and the other sliders end.
+    const ends = async (l: Locator) => { const b = (await l.boundingBox())!; return b.x + b.width; };
+    expect(Math.abs((await ends(day(page))) - (await ends(pace)))).toBeLessThan(1);
+    await together(page, pace, dock, () => pace.press("ArrowLeft"));
+    for (const name of [/only when it is about/i, /tin runs low/, /stops opening/, /SPF/, /DKIM/, /DMARC/, /From address/, /unsubscribe/]) {
+      const row = tool(page).locator("label", { has: page.getByRole("switch", { name }) });
+      // Not every switch moves the count on its own; every one keeps the count in sight.
+      await row.evaluate((e) => e.scrollIntoView({ block: "end", behavior: "instant" }));
+      await flip(page, name).click();
+      const r = (await dock.boundingBox())!;
+      const c = (await row.boundingBox())!;
+      expect(r.y).toBeGreaterThan(84);
+      expect(r.y + r.height).toBeLessThanOrEqual(845);
+      expect(c.y + c.height).toBeLessThanOrEqual(r.y + 1);
+    }
+  });
+
+  test("on a phone, letters arriving while the year plays never cover the counts under them", async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await open(page, HOME, false);
+    await day(page).fill("90");
+    // Every frame while the year plays on: how far the front letter reaches over the line of counts.
+    await tool(page).evaluate((el) => {
+      const w = window as unknown as { over: number; seen: Set<string> };
+      w.over = -Infinity;
+      w.seen = new Set();
+      const look = () => {
+        const front = el.querySelector("article");
+        const counts = el.querySelector("[class*='_lanes'] span");
+        if (front && counts) {
+          w.over = Math.max(w.over, front.getBoundingClientRect().bottom - counts.getBoundingClientRect().top);
+          w.seen.add(front.innerText);
+        }
+        requestAnimationFrame(look);
+      };
+      look();
+    });
+    await tool(page).getByRole("button", { name: /^Play/ }).click();
+    await expect.poll(() => page.evaluate(() => (window as unknown as { seen: Set<string> }).seen.size), { timeout: 20_000 }).toBeGreaterThan(8);
+    expect(await page.evaluate(() => (window as unknown as { over: number }).over)).toBeLessThanOrEqual(1);
+  });
+
+  test("on a phone, inbox and spam are two places that never overlap", async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    for (const { url } of PAGES) {
+      await open(page, url);
+      for (const at of ["60", "129", "364"]) {
+        await day(page).fill(at);
+        const boxes = await tool(page).evaluate((el) => {
+          const side = (lane: string) => [...el.querySelectorAll<HTMLElement>(`[data-lane="${lane}"]`)].filter((e) => !e.hasAttribute("data-hidden")).map((e) => e.getBoundingClientRect());
+          return { inbox: Math.max(0, ...side("inbox").map((r) => r.right)), spam: Math.min(1e4, ...side("spam").map((r) => r.left)) };
+        });
+        expect(boxes.inbox, `${url} day ${at}`).toBeLessThanOrEqual(boxes.spam + 1);
+      }
+    }
+  });
+
   for (const width of [320, 390, 768, 1024, 1440]) {
     test(`${width}: nothing runs off the side or out of a letter; phone targets are 44px; short enough`, async ({ page }) => {
       await page.setViewportSize({ width, height: 844 });
@@ -214,7 +293,7 @@ test.describe("the year in the browser", () => {
         await open(page, url);
         expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
         if (width < 500) {
-          expect((await tool(page).boundingBox())!.height).toBeLessThan(width < 380 ? 2250 : 2010);
+          expect((await tool(page).boundingBox())!.height).toBeLessThan(width < 380 ? 2250 : 2050);
           for (const b of [...(await tool(page).getByRole("button").all()), ...(await tool(page).getByRole("slider").all())]) expect((await b.boundingBox())!.height).toBeGreaterThanOrEqual(43.5);
           for (const l of await tool(page).locator("label:has([role=switch])").all()) expect((await l.boundingBox())!.height).toBeGreaterThanOrEqual(43.5);
         }

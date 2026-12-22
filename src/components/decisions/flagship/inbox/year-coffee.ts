@@ -9,7 +9,7 @@ export const COFFEE: Year = {
   she: "He",
   her: "him",
   did: "reordered",
-  lead: "A roaster’s mail, as one customer gets it, with January on the horizon. Change what is sent, then walk back through his year and read it.",
+  lead: "A roaster’s mail, as one customer gets it, January furthest off. Change what is sent, then walk back through his year.",
   act: { one: "bag", many: "bags", anyway: "he would have bought without you" },
   say: { aimed: "Only when it suits how he brews", need: "A note when his bag runs low" },
   welcome: { subject: "Roasted this morning, posted tonight", body: "Give it four days to settle before you open the bag. Then 1 to 16, a little finer than you think.", act: "The recipe card", worth: 0.7 },

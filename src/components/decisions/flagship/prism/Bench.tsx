@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
 import Link from "next/link";
 import { ALL, CAUSES, CHANNELS, CLICK, MODELS, NONE, SYSTEMS, WINDOWS, agreed, bench, changes, clock, credit, date, ledger, shares, visits, whole, type Cause, type Change, type Model, type On, type System } from "./model";
-import { FACE, OUT, PANES, START, THICK, across, beam, colours, haze, inside, spread } from "./light";
+import { FACE, OUT, PANES, START, THICK, TOP, across, beam, colours, haze, inside, settle, spread } from "./light";
 import type { Ledger } from "./shops";
 import s from "./prism.module.css";
 
@@ -132,6 +132,9 @@ export function Bench({ l, guide }: { l: Ledger; guide?: { href: string; label: 
     60,
     940,
   );
+  // Stood up, each name goes as near under its own band as its neighbours allow, and a thread joins the two.
+  const tall = colours(shown, false).map((c) => c.mid);
+  const under = settle(tall, [82, 68, 54, 74, 56], 22);
   // One of them, followed: three visits, so the models have something to disagree about.
   const long = kept.filter((x) => visits(x).length === 3);
   const o = long[nth % Math.max(1, long.length)];
@@ -198,16 +201,20 @@ export function Bench({ l, guide }: { l: Ledger; guide?: { href: string; label: 
           const bands = joined > 0 ? colours(split, wide) : [];
           const fan = (blur: boolean) => (
             <g opacity={joined * joined}>
-              {bands.map((c) => (
-                <path key={c.key} d={c.d} fill={`url(#${wide ? "w" : "t"}${blur ? "b" : ""}-${c.key})`} />
-              ))}
+              {bands.map((c) =>
+                split[c.key] >= 0.5 ? (
+                  <path key={c.key} d={c.d} fill={`url(#${wide ? "w" : "t"}${blur ? "b" : ""}-${c.key})`} />
+                ) : (
+                  !blur && <path key={c.key} className={s.none} data-ch={c.key} d={c.line} />
+                ),
+              )}
             </g>
           );
           return (
             <div key={String(wide)} className={wide ? s.wide : s.tall} aria-hidden="true">
               {/* The same light three times: far glow, near glow, and the line itself. */}
               {(["far", "near", "line"] as const).map((g) => (
-                <svg key={g} className={s[g]} viewBox="0 0 1000 1000" preserveAspectRatio="none">
+                <svg key={g} className={s[g]} viewBox={wide ? "0 0 1000 1000" : `0 ${TOP} 1000 ${1000 - TOP}`} preserveAspectRatio="none">
                   <defs>
                     {wide &&
                       SYSTEMS.map((x) => (
@@ -234,6 +241,13 @@ export function Bench({ l, guide }: { l: Ledger; guide?: { href: string; label: 
                   {g !== "near" && joined > 0 && fan(g === "far")}
                 </svg>
               ))}
+              {!wide && b.met && (
+                <svg className={s.threads} viewBox="0 0 1000 100" preserveAspectRatio="none">
+                  {CHANNELS.map((c, i) => (
+                    <path key={c.key} data-ch={c.key} data-none={shown[c.key] === 0 || undefined} d={`M${tall[i].toFixed(1)} 0C${tall[i].toFixed(1)} 62 ${under[i].toFixed(1)} 38 ${under[i].toFixed(1)} 100`} />
+                  ))}
+                </svg>
+              )}
             </div>
           );
         })}
@@ -274,13 +288,13 @@ export function Bench({ l, guide }: { l: Ledger; guide?: { href: string; label: 
         {b.met ? (
           <ul className={s.lands} role="list" aria-label={`Credit by channel, ${MODELS.find((m) => m.key === model)!.label.toLowerCase()}`}>
             {CHANNELS.map((c, i) => (
-              <li key={c.key} data-ch={c.key} style={{ "--y": pct(lands[i]) } as CSSProperties}>
+              <li key={c.key} data-ch={c.key} data-none={shown[c.key] === 0 || undefined} style={{ "--y": pct(lands[i]), "--x": pct(under[i]) } as CSSProperties}>
                 <span>{c.label}</span> <b>{n0(shown[c.key])}</b>
               </li>
             ))}
           </ul>
         ) : (
-          <p className={s.unmet}>Three answers. There is nothing to split yet.</p>
+          <p className={s.unmet}>Three answers, so nothing to split yet. Choose who gets the credit and the panes go in.</p>
         )}
       </div>
 
@@ -327,10 +341,10 @@ export function Bench({ l, guide }: { l: Ledger; guide?: { href: string; label: 
               }}
             />
           </label>
-          <p className={s.say}>Longer finds more orders and proves less about each. No pane settles the {n0(b.unknown)} who said no to tracking, and none should.</p>
+          <p className={s.say}>Longer finds more orders and proves less. <span className={s.more}>No pane settles the {n0(b.unknown)} who said no to tracking, and none should.</span></p>
         </div>
         <div className={s.who}>
-          <fieldset className={s.models}>
+          <fieldset className={s.models} data-idle={!b.met || undefined}>
             <legend className={s.h3}>Who gets the credit?</legend>
             {MODELS.map((m) => (
               <label key={m.key}>
@@ -338,6 +352,12 @@ export function Bench({ l, guide }: { l: Ledger; guide?: { href: string; label: 
                   type="radio"
                   name="prism-model"
                   checked={model === m.key}
+                  // With a pane out there is nothing to split, so choosing puts them in; also for the one already chosen.
+                  onClick={() => {
+                    if (b.met) return;
+                    touch();
+                    setOn(ALL);
+                  }}
                   onChange={() => {
                     touch();
                     setModel(m.key);
@@ -378,6 +398,26 @@ export function Bench({ l, guide }: { l: Ledger; guide?: { href: string; label: 
             </div>
           )}
         </div>
+        {/* The bench in one line, docked at the foot of a phone's screen while the choices under it are used. All of it is said above. */}
+        <div className={s.dock} aria-hidden="true">
+          <p>
+            <b>{b.met ? `All three say ${n0(ends[0])}` : `${n0(ends[0])}, ${n0(ends[1])} or ${n0(ends[2])}`}</b> <span>{b.met ? MODELS.find((m) => m.key === model)!.label : "Not agreed"}</span>
+          </p>
+          {b.met ? (
+            <>
+              <span className={s.strip}>{CHANNELS.map((c) => shown[c.key] > 0 && <i key={c.key} data-ch={c.key} style={{ flexGrow: shown[c.key] }} />)}</span>
+              <span className={s.cells}>
+                {CHANNELS.map((c) => (
+                  <span key={c.key} data-ch={c.key}>
+                    {c.label.split(" ")[0]} <b>{n0(shown[c.key])}</b>
+                  </span>
+                ))}
+              </span>
+            </>
+          ) : (
+            <p>Choose who gets the credit and the panes go in.</p>
+          )}
+        </div>
       </div>
       <p className={s.foot}>
         An invented shop and simulated orders; no partnership with the products named is implied. No model is the truth: a holdout test, where one group sees no ads, measures what ads cause.{" "}
@@ -415,7 +455,7 @@ function examples(moved: Change[]) {
 }
 
 function story(c: Cause, { o, system }: Change, zone: number, days: number) {
-  if (c === "twice") return system === "ads" ? "Claimed by Meta and Google" : "Page loaded twice";
+  if (c === "twice") return system === "ads" ? "Claimed by both" : "Page loaded twice";
   if (c === "seen") return "Ad on screen, never clicked";
   if (c === "refunds") return o.test ? "Placed by the team, to test" : "Sent back, money returned";
   const ad = visits(o)
