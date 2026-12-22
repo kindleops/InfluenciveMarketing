@@ -1,5 +1,6 @@
 import { published } from "@/seo/registry";
-import { SERVICE_DEMO, DEMOS } from "@/components/demo/registry";
+import type { DemoId } from "@/components/demo/registry";
+import { instrumentFor, instrumentForDemo } from "@/content/instruments";
 import { workForService } from "@/content/work";
 import { MANAGED, SYSTEMS, type Readiness } from "@/content/offerings";
 import type { Db } from "../db";
@@ -51,7 +52,10 @@ export async function capabilityCatalog(db: Db | null) {
       ...(approved ? { rangeCents: { min: p!.config.minCents, max: p!.config.maxCents } } : {}),
     };
   };
-  const demoRefs = (slug: string) => (SERVICE_DEMO[slug] ?? []).map((id, n) => ({ id, title: `${DEMOS[id].title[0]} ${DEMOS[id].title[1]}`, href: `/services/${slug}#${n === 0 ? "demo" : `demo-${id}`}` }));
+  // A service's own demonstration; the SEO page also shows answer engines.
+  const demoRefs = (slug: string) => [instrumentFor(slug), slug === "seo" ? instrumentForDemo("aeo") : undefined].filter((d) => !!d);
+  // Several kinds of demonstration can now live in one place: list each place once.
+  const demosOf = (ids: DemoId[]) => [...new Map(ids.map((id) => instrumentForDemo(id)).filter((d) => !!d).map((d) => [d.href, d])).values()];
 
   const services = published.services.map((p) => {
     const row = rows.find((r) => r.key === p.slug);
@@ -86,7 +90,7 @@ export async function capabilityCatalog(db: Db | null) {
     parts: x.parts,
     services: x.services,
     qualify: x.qualify,
-    evidence: { demos: x.demos.map((id) => ({ id, title: `${DEMOS[id].title[0]} ${DEMOS[id].title[1]}` })) },
+    evidence: { demos: demosOf(x.demos) },
     readiness: x.readiness,
     dependsOn: x.dependsOn ?? null,
     pricing: policyOf(x.policy),

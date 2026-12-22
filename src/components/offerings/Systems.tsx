@@ -1,20 +1,12 @@
 import Link from "next/link";
 import type { CSSProperties } from "react";
-import { SERVICE_DEMO, DEMOS, type DemoId } from "@/components/demo/registry";
+import { instrumentForDemo } from "@/content/instruments";
 import { MANAGED, READINESS_LABEL, type BusinessSystem, type ManagedService } from "@/content/offerings";
 import { published } from "@/seo/registry";
 import { DISCIPLINES, PHASES, type DisciplineId } from "./ops-data";
 import { PATHS, STAGES } from "./arch-data";
 import s from "./offerings.module.css";
 
-/** Where a demonstration lives: the first service page that shows it. */
-function demoHref(id: DemoId): string | null {
-  for (const [slug, ids] of Object.entries(SERVICE_DEMO)) {
-    const n = ids?.indexOf(id) ?? -1;
-    if (n >= 0) return `/services/${slug}#${n === 0 ? "demo" : `demo-${id}`}`;
-  }
-  return null;
-}
 const serviceName = (slug: string) => published.services.find((p) => p.slug === slug)?.name ?? null;
 
 /* ---- /managed-services: the rack ----------------------------------------- */
@@ -135,7 +127,8 @@ export function StageStrip({ slug }: { slug: string }) {
 
 export function SystemEntry({ system, index }: { system: BusinessSystem; index: number }) {
   const services = system.services.map((slug) => ({ slug, name: serviceName(slug) })).filter((x): x is { slug: string; name: string } => !!x.name);
-  const demos = system.demos.map((id) => ({ id, href: demoHref(id), title: `${DEMOS[id].title[0]} ${DEMOS[id].title[1]}` })).filter((d) => d.href);
+  // Several kinds of demonstration can live in one place: link to each place once.
+  const demos = [...new Map(system.demos.map((id) => instrumentForDemo(id)).filter((d) => !!d).map((d) => [d.href, d])).values()];
   const follow = system.followOn.map((slug) => MANAGED.find((m) => m.slug === slug)).filter((m): m is ManagedService => !!m);
   return (
     <article className={s.entry} id={system.slug} style={{ "--accent": ACCENT[system.pillar] } as CSSProperties} aria-labelledby={`${system.slug}-name`}>
@@ -191,8 +184,8 @@ export function SystemEntry({ system, index }: { system: BusinessSystem; index: 
               <span className={s.label}>See the work</span>
               <ul>
                 {demos.map((d) => (
-                  <li key={d.id}>
-                    <Link href={d.href!}>{d.title}</Link>
+                  <li key={d.href}>
+                    <Link href={d.href}>{d.title}</Link>
                   </li>
                 ))}
               </ul>

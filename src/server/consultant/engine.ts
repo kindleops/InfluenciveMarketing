@@ -21,7 +21,7 @@ export type Offer = {
   fitFor: string[];
   notFor: string[];
   href: string;
-  demo?: { anchor: string; title: string; lead: string };
+  demo?: { anchor: string; title: string };
   terms: string[];
 };
 export type WorkRef = { slug: string; title: string; kind: string; summary: string; disciplines: string[]; href: string };

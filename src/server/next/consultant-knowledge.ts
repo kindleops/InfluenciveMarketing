@@ -1,5 +1,5 @@
 import { published } from "@/seo/registry";
-import { DEMOS, SERVICE_DEMO } from "@/components/demo/registry";
+import { instrumentFor } from "@/content/instruments";
 import { work } from "@/content/work";
 import { process as delivery } from "@/content/process";
 import { brand } from "@/config/brand";
@@ -45,8 +45,7 @@ let offersCache: Offer[] | null = null;
 export function offers(): Offer[] {
   if (offersCache) return offersCache;
   offersCache = published.services.map((p) => {
-    const demoId = SERVICE_DEMO[p.slug]?.[0];
-    const d = demoId ? DEMOS[demoId] : undefined;
+    const d = instrumentFor(p.slug);
     return {
       slug: p.slug,
       name: p.name,
@@ -56,7 +55,7 @@ export function offers(): Offer[] {
       fitFor: p.fit.for,
       notFor: p.fit.notFor,
       href: `/services/${p.slug}`,
-      demo: d ? { anchor: `/services/${p.slug}#demo`, title: `${d.title[0]} ${d.title[1]}`, lead: d.lead } : undefined,
+      demo: d ? { anchor: d.href, title: d.title } : undefined,
       terms: [...(TERMS[p.slug] ?? []), p.name.toLowerCase(), p.primaryQuery.toLowerCase()],
     };
   });
