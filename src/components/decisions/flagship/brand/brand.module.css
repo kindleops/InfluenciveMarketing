@@ -257,7 +257,7 @@
 /* ---- 2. The drawing table --------------------------------------------------- */
 .table {
   display: grid;
-  grid-template-columns: minmax(0, 344px) minmax(0, 1fr) minmax(0, 236px);
+  grid-template-columns: minmax(0, 336px) minmax(0, 1fr) minmax(0, 260px);
   gap: 0 clamp(28px, 3vw, 48px);
   align-items: start;
   padding: clamp(56px, 5.6vw, 88px) 0 clamp(80px, 9vw, 136px);
@@ -540,7 +540,7 @@
   margin-left: -9%;
 }
 .besideThing {
-  width: 113%;
+  width: 116%;
 }
 @keyframes settle {
   from {
