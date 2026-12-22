@@ -204,7 +204,7 @@ export function Light({ v, w, h, glow = 0.4, shade = 0.34, warm = "#ffdccb" }: {
 }
 
 /** The soft shadow of any outline: the same path, drawn wider and fainter each time. */
-export function Fall({ d, x, y, o = 0.4, n = 18, spread = 3, fill = "#1c1838" }: { d: string; x: number; y: number; o?: number; n?: number; spread?: number; fill?: string }) {
+export function Fall({ d, x, y, o = 0.4, n = 13, spread = 4, fill = "#1c1838" }: { d: string; x: number; y: number; o?: number; n?: number; spread?: number; fill?: string }) {
   return (
     <g fill={fill} stroke={fill} strokeLinejoin="round">
       {Array.from({ length: n }, (_, i) => (

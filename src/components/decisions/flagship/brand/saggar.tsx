@@ -393,7 +393,7 @@ const CARTON: Thing = {
     return (
       <>
         {/* away from the lamp, and tight where the box meets the floor */}
-        <Fall d="M314 567L78 466L314 372L550 466Z" x={-92} y={14} o={0.8} n={20} spread={1.8} />
+        <Fall d="M314 567L78 466L314 372L550 466Z" x={-92} y={14} o={0.8} n={16} spread={2.2} />
         <path d="M74 465L314 568L554 465" fill="none" stroke="#0b0a20" strokeOpacity=".5" strokeWidth="7" strokeLinejoin="round" />
         <clipPath id={`${u}-lid`}>
           <rect width="300" height="300" />
