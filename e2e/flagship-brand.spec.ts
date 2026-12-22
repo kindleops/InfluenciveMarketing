@@ -204,12 +204,15 @@ test("the tray stands on its own ground, and only inside the studio", async ({ p
       .toBeLessThan(2);
     await expect.poll(seen).toBe(false);
     // At the studio's end it lies under the last picture, not on it.
-    const [last, own] = await page.evaluate(() => {
-      const spread = document.querySelector('#demo [data-board="spread"]')!.getBoundingClientRect();
-      const t = document.querySelector('#demo [data-board="docket"]')!.getBoundingClientRect();
-      return [spread.bottom, t.top];
-    });
-    expect(own).toBeGreaterThanOrEqual(last - 1);
+    await expect
+      .poll(() =>
+        page.evaluate(() => {
+          const spread = document.querySelector('#demo [data-board="spread"]')!.getBoundingClientRect();
+          const t = document.querySelector('#demo [data-board="docket"]')!.getBoundingClientRect();
+          return spread.bottom - t.top;
+        }),
+      )
+      .toBeLessThanOrEqual(1);
     // A control reached by keyboard stops clear of it.
     const stop = board(page, "sizes").getByRole("button").last();
     await page.evaluate(() => scrollTo(0, 0));

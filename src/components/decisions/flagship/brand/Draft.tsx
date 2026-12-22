@@ -69,7 +69,7 @@ export function Draft({ kind, shape, plain }: { kind: string; shape: Shape; /** 
         {!plain && (
           <>
             <Dim x={50} y={-8} mid>{`joint ${f(j)}`}</Dim>
-            <Dim x={5 + u / 2} y={-8} mid>
+            <Dim x={far + u / 2 - 1} y={-8} mid>
               {f(u)}
             </Dim>
             <Dim x={117} y={-8} end>{`bite ${f(b)}`}</Dim>
