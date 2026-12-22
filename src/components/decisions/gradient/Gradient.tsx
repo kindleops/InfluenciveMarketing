@@ -22,8 +22,8 @@ import g from "./gradient.module.css";
  *
  * The field is soft everywhere, so it is drawn at half the css resolution
  * and scaled up, and at most 30 times a second (every frame while a pane
- * moves on it). It keeps flowing while the page scrolls, and pauses only
- * off screen or in a hidden tab; with reduced motion it is drawn once, as a
+ * moves on it). It keeps flowing while the page scrolls. It is made ready just
+ * before it arrives, and pauses off screen or in a hidden tab; with reduced motion it is drawn once, as a
  * still.
  */
 
@@ -64,6 +64,8 @@ export function Gradient({ seed, className, children, bevel = 16, bend = 40, dot
     const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
     let r: Renderer | null = null;
     let raf = 0;
+    // Near: within reach, so the field is made ready. Visible: on screen, so it flows.
+    let near = false;
     let visible = false;
     let time = T0;
     let last = 0;
@@ -85,7 +87,7 @@ export function Gradient({ seed, className, children, bevel = 16, bend = 40, dot
       if (!still && visible && !document.hidden) raf = requestAnimationFrame(frame);
     };
     const start = () => {
-      if (dead || raf || !visible || document.hidden) return;
+      if (dead || raf || !near || document.hidden) return;
       if (!r) {
         r = makeRenderer(canvas, root, { seed, bevel, bend, cap, flip }, dotsRef.current);
         if (!r) {
@@ -109,20 +111,26 @@ export function Gradient({ seed, className, children, bevel = 16, bend = 40, dot
         r.draw(time);
         return;
       }
-      raf = requestAnimationFrame(frame);
+      if (visible) raf = requestAnimationFrame(frame);
     };
     const stop = () => {
       cancelAnimationFrame(raf);
       raf = 0;
     };
-    const io = new IntersectionObserver(
+    const ready = new IntersectionObserver(
       ([e]) => {
-        visible = !!e?.isIntersecting;
-        if (visible) start();
-        else stop();
+        near = !!e?.isIntersecting;
+        if (near) start();
       },
       { rootMargin: "120px 0px" },
     );
+    const io = new IntersectionObserver(([e]) => {
+      visible = !!e?.isIntersecting;
+      if (visible) {
+        near = true;
+        start();
+      } else stop();
+    });
     const ro = new ResizeObserver(() => {
       if (!r) return;
       r.resize();
@@ -139,6 +147,7 @@ export function Gradient({ seed, className, children, bevel = 16, bend = 40, dot
       setGl("off");
     };
     canvas.addEventListener("webglcontextlost", lost);
+    ready.observe(root);
     io.observe(root);
     ro.observe(root);
     document.addEventListener("visibilitychange", vis);
@@ -146,6 +155,7 @@ export function Gradient({ seed, className, children, bevel = 16, bend = 40, dot
       dead = true;
       clearTimeout(liveTimer);
       stop();
+      ready.disconnect();
       io.disconnect();
       ro.disconnect();
       document.removeEventListener("visibilitychange", vis);
