@@ -181,9 +181,8 @@ test("no horizontal overflow at any width, and the page does not jump as the she
       for (const e of l.getEntries() as unknown as { value: number; hadRecentInput: boolean }[]) if (!e.hadRecentInput) w.__shift += e.value;
     }).observe({ type: "layout-shift" });
   });
-  const shelf = root(page).getByTestId("shelf");
-  await shelf.evaluate((e) => e.scrollIntoView({ block: "center" }));
-  // The books stand closed until they are seen; the answer opens them.
+  // The books stand closed until they are seen; with the section's top at the top of the screen they are.
+  await root(page).evaluate((e) => e.scrollIntoView({ block: "start" }));
   await expect(book(page, "manual")).toHaveAttribute("data-state", "open");
   const tall = await root(page).evaluate((e) => e.getBoundingClientRect().height);
   for (const q of QUESTIONS.slice(1)) {
