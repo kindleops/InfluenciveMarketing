@@ -339,6 +339,14 @@
   .stale {
     display: none;
   }
+  /* The figure whole, on the narrowest ad. */
+  .tag {
+    left: 4px;
+    max-width: calc(100% - 8px);
+    padding: 6px 5px;
+    font-size: 0.75rem;
+    letter-spacing: -0.03em;
+  }
 }
 
 /* ---- An ad ------------------------------------------------------------------------ */
@@ -529,6 +537,11 @@
 }
 
 /* As an ad is starved it loses its small print, then its words, then all but its label. */
+@container (max-width: 150px) {
+  .maker {
+    display: none;
+  }
+}
 @container (max-width: 210px) {
   .adText,
   .sponsored i {
@@ -1341,5 +1354,18 @@
   }
   .tag {
     background: #16142c;
+  }
+}
+/* With no script nothing here can be worked, so nothing offers to be. */
+@media (scripting: none) {
+  .drive,
+  .status,
+  .seam,
+  .money button,
+  .act,
+  .switch,
+  .target,
+  .foot .quiet {
+    visibility: hidden;
   }
 }
