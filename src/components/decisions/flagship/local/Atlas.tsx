@@ -655,7 +655,9 @@ export function Atlas({
     say.current = false;
     setAnnounce(
       step === 0
-        ? `${keyword.q}, ${here.name}: ${view === "own" ? data.own.name : view === "lead" ? "who is first" : nameOf(view)} in the top three at ${view === "lead" ? top.own : top[view]} of ${inCount} points within ${mi(radius)}. Simulated.`
+        ? view === "lead"
+          ? `${keyword.q}, ${here.name}: ${data.own.name} first at ${top.lead} of ${inCount} points within ${mi(radius)}. Simulated.`
+          : `${keyword.q}, ${here.name}: ${view === "own" ? data.own.name : nameOf(view)} in the top three at ${top[view]} of ${inCount} points within ${mi(radius)}. Simulated.`
         : `${STEPS[step]}.`,
     );
     // eslint-disable-next-line react-hooks/exhaustive-deps

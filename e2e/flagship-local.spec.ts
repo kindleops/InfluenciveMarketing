@@ -31,6 +31,12 @@ const stage = (page: Page) => atlas(page).locator("section").first();
 /** Click the label around a native radio, as a pointer would. */
 const pick = (page: Page, name: string | RegExp) => atlas(page).locator("label").filter({ has: page.getByRole("radio", { name }) }).click();
 const plane = (page: Page) => stage(page).locator("[class*='_plane']").first();
+/** Open a page once it is hydrated: the site's smooth scroll returns to the top on arrival, so scroll only after that. */
+async function open(page: Page, url: string) {
+  await page.goto(url, { waitUntil: "networkidle" });
+  await expect(stage(page)).toHaveAttribute("data-mode", /live|still/);
+  await page.waitForTimeout(150);
+}
 
 async function axe(page: Page) {
   await page.addScriptTag({ path: AXE_PATH });
@@ -82,7 +88,7 @@ test.describe("in the browser", () => {
 
   test("keyword, catchment, office and comparison work by pointer", async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
-    await page.goto(DENTAL, { waitUntil: "networkidle" });
+    await open(page, DENTAL);
     await atlas(page).scrollIntoViewIfNeeded();
     // Keyword: the grid is re-read.
     await pick(page, /dental implants/);
@@ -111,7 +117,7 @@ test.describe("in the browser", () => {
 
   test("the controls and the journey work by keyboard", async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
-    await page.goto(DENTAL, { waitUntil: "networkidle" });
+    await open(page, DENTAL);
     await atlas(page).scrollIntoViewIfNeeded();
     const first = atlas(page).getByRole("radio", { name: /dentist near me/ });
     await first.focus();
@@ -148,7 +154,7 @@ test.describe("in the browser", () => {
 
   test("the tour plays on its own, pauses, and stops off screen", async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
-    await page.goto(DENTAL, { waitUntil: "networkidle" });
+    await open(page, DENTAL);
     await atlas(page).evaluate((el) => window.scrollTo(0, el.getBoundingClientRect().top + window.scrollY));
     await expect(stage(page)).toHaveAttribute("data-mode", "live");
     const pause = atlas(page).getByRole("button", { name: "Pause the tour" });
@@ -177,7 +183,7 @@ test.describe("in the browser", () => {
     await page.emulateMedia({ reducedMotion: "reduce" });
     for (const width of [1440, 390]) {
       await page.setViewportSize({ width, height: 900 });
-      await page.goto(DENTAL, { waitUntil: "networkidle" });
+      await open(page, DENTAL);
       await atlas(page).scrollIntoViewIfNeeded();
       await expect(stage(page)).toHaveAttribute("data-mode", "still");
       await expect(atlas(page).getByRole("button", { name: /tour/ })).toBeHidden();
@@ -192,7 +198,7 @@ test.describe("in the browser", () => {
 
   test("with script the grid is drawn flat over the map, and on a phone the controls sit right under it", async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
-    await page.goto(DENTAL, { waitUntil: "networkidle" });
+    await open(page, DENTAL);
     await atlas(page).scrollIntoViewIfNeeded();
     await expect(stage(page)).toHaveAttribute("data-flat", "");
     // The plane holds only the map; nothing on it keeps its own 3D context.
@@ -232,7 +238,7 @@ test.describe("in the browser", () => {
 
   test("a district read from the panel is read on the map; names stand clear of the panels", async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
-    await page.goto(DENTAL, { waitUntil: "networkidle" });
+    await open(page, DENTAL);
     await atlas(page).evaluate((el) => window.scrollTo(0, el.getBoundingClientRect().top + window.scrollY));
     await atlas(page).getByRole("button", { name: "Pause the tour" }).click();
     const rows = atlas(page).locator("button[aria-pressed]");
@@ -277,7 +283,7 @@ test.describe("in the browser", () => {
 
   test("who is first is counted and read by district; the inspector fits each step", async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
-    await page.goto(DENTAL, { waitUntil: "networkidle" });
+    await open(page, DENTAL);
     await atlas(page).evaluate((el) => window.scrollTo(0, el.getBoundingClientRect().top + window.scrollY));
     await atlas(page).getByRole("button", { name: "Pause the tour" }).click();
     const panel = atlas(page).locator('[role="tabpanel"]:not([hidden])');
@@ -297,19 +303,24 @@ test.describe("in the browser", () => {
     // The inspector is as tall as the step it shows.
     for (const t of ["Coverage", "Search", "Profile", "Call"]) {
       await atlas(page).getByRole("tab", { name: new RegExp(t) }).click();
-      await page.waitForTimeout(800);
-      const [box, inner] = await atlas(page).evaluate((el) => {
-        const b = el.querySelector("[class*='_inspector']")!.getBoundingClientRect().height;
-        const p = el.querySelector<HTMLElement>('[role="tabpanel"]:not([hidden])')!.offsetHeight;
-        return [b, p];
-      });
-      expect(Math.abs(box - inner), t).toBeLessThan(3);
+      // Once the glass has eased to it.
+      await expect
+        .poll(
+          () =>
+            atlas(page).evaluate((el) => {
+              const b = el.querySelector("[class*='_inspector']")!.getBoundingClientRect().height;
+              const p = el.querySelector<HTMLElement>('[role="tabpanel"]:not([hidden])')!.offsetHeight;
+              return Math.abs(b - p);
+            }),
+          { message: t, timeout: 4000 },
+        )
+        .toBeLessThan(3);
     }
   });
 
   test("on a phone the step names are whole and a pinned district stays in the map's window", async ({ page }) => {
     await page.setViewportSize({ width: 320, height: 720 });
-    await page.goto(DENTAL, { waitUntil: "networkidle" });
+    await open(page, DENTAL);
     await atlas(page).scrollIntoViewIfNeeded();
     const clipped = await atlas(page).evaluate((el) => {
       const rail = el.querySelector('[role="tablist"]')!.closest("[class*='_rail']")!.getBoundingClientRect();
@@ -345,7 +356,7 @@ test.describe("in the browser", () => {
 
   test("on a phone every control is at least 44px high", async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
-    await page.goto(DENTAL, { waitUntil: "networkidle" });
+    await open(page, DENTAL);
     await atlas(page).scrollIntoViewIfNeeded();
     const small = await stage(page).evaluate((el) =>
       [...el.querySelectorAll<HTMLElement>("label:has(input[type=radio]), input[type=range], button")]
@@ -358,7 +369,7 @@ test.describe("in the browser", () => {
 
   test("labelled as an example everywhere it shows figures", async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
-    await page.goto(DENTAL, { waitUntil: "networkidle" });
+    await open(page, DENTAL);
     await expect(atlas(page).getByText(ATLAS["dental-medical-practices"].label)).toBeVisible();
     await expect(atlas(page).locator('[role="tabpanel"]:not([hidden])')).toContainText(/simulated/i);
     for (const t of ["Search", "Profile", "Reviews", "Call", "Booked"]) {
@@ -382,7 +393,7 @@ test.describe("in the browser", () => {
     }
     for (const width of [1440, 390]) {
       await page.setViewportSize({ width, height: 900 });
-      await page.goto(DENTAL, { waitUntil: "networkidle" });
+      await open(page, DENTAL);
       await atlas(page).scrollIntoViewIfNeeded();
       await atlas(page).getByRole("button", { name: "Pause the tour" }).click();
       expect(await axe(page), `at ${width}`).toEqual([]);
