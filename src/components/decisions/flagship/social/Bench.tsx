@@ -144,7 +144,7 @@ export function Bench({ shoot, frames, setup: key, first, plan, onBack, onPick, 
         </fieldset>
         <Print key={spot} shoot={shoot} frames={frames} setup={key} take={take} spot={spot} cut={cut} job={job} />
         <p className={s.verdict} role="status">
-          <b>{why ? "It does not run." : SAY[cut.verdict]}</b> {why ? why.why : cut.verdict === "runs" ? p.covered : cut.verdict === "covered" ? "Slide the crop, or try another exposure." : "Try another exposure, or leave this place out."}
+          <b>{why ? "It does not run." : SAY[cut.verdict as Exclude<Verdict, "private">]}</b> {why ? why.why : cut.verdict === "runs" ? p.covered : cut.verdict === "covered" ? "Slide the crop, or try another exposure." : "Try another exposure, or leave this place out."}
         </p>
       </div>
 

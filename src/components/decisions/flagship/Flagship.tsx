@@ -1,5 +1,6 @@
 import { LocalIntelligence } from "./local/LocalIntelligence";
 import { SearchEngineering } from "./organic/SearchEngineering";
+import { Twice } from "./automation/Twice";
 import { SocialShoot } from "./social/Shoot";
 
 /*
@@ -18,5 +19,6 @@ export function Flagship(p: Props) {
   if (p.service === "local-seo") return <LocalIntelligence {...p} />;
   if (p.service === "seo") return <SearchEngineering {...p} />;
   if (p.service === "social-media") return <SocialShoot industry={p.industry} />;
+  if (p.service === "marketing-automation") return <Twice industry={p.industry} />;
   return null;
 }
