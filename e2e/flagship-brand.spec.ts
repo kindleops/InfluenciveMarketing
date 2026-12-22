@@ -107,6 +107,15 @@ test("a position moves the mark, the type and the words together", async ({ page
   const at = await loupe.getAttribute("style");
   await board(page, "table").getByRole("button", { name: b.fixes[1].title }).click();
   await expect(loupe).not.toHaveAttribute("style", at!);
+  // It glides there: measured on the way, the press would land where it used to be.
+  let last = "";
+  await expect
+    .poll(async () => {
+      const was = last;
+      last = JSON.stringify(await loupe.boundingBox());
+      return last === was;
+    }, { intervals: [200] })
+    .toBe(true);
   const r = (await loupe.boundingBox())!;
   const fixed = await loupe.getAttribute("style");
   await page.mouse.move(r.x + r.width / 2, r.y + r.height / 2);
