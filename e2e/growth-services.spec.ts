@@ -20,11 +20,12 @@ import { answersForService, publishedCombos, resolveRelated } from "@/seo/regist
 const AXE_PATH = path.join(process.cwd(), "node_modules/axe-core/axe.min.js");
 const ENV_NOISE = [/swiftshader/i, /GPU stall/i, /GroupMarkerNotSet/i, /WebGL/i, /was preloaded using link preload but not used/i];
 
-type GrowthPage = { slug: string; film: string; account: string; tabs: [string, string, string]; tool: string };
+/** `instrument`: the section the page's large instrument stands in, whose words are counted apart from the page's own. */
+type GrowthPage = { slug: string; film: string; account: string; tabs: [string, string, string]; tool: string; instrument?: string };
 const PAGES: GrowthPage[] = [
-  { slug: "paid-media", film: "Paid media demonstration", account: "Kestova Outfitters", tabs: ["Google Ads", "Ads Manager", "GA4 and Looker"], tool: "What can you pay for a click?" },
+  { slug: "paid-media", film: "Paid media demonstration", account: "Kestova Outfitters", tabs: ["Google Ads", "Ads Manager", "GA4 and Looker"], tool: "What can you pay for a click?", instrument: "#season" },
   { slug: "local-seo", film: "Local SEO demonstration", account: "Tervale Plumbing &amp; Air", tabs: ["Business Profile", "Rank grid", "Reviews and listings"], tool: "Do your listings agree?" },
-  { slug: "cro", film: "Conversion rate optimization demonstration", account: "Quenby Coffee Roasters", tabs: ["Heatmap", "Test plan", "Results"], tool: "How long does the test need?" },
+  { slug: "cro", film: "Conversion rate optimization demonstration", account: "Quenby Coffee Roasters", tabs: ["Heatmap", "Test plan", "Results"], tool: "How long does the test need?", instrument: "#tool" },
   { slug: "marketing-analytics", film: "Marketing analytics demonstration", account: "Arvenna Cycles", tabs: ["BigQuery", "Looker Studio", "Attribution"], tool: "Who gets the credit?" },
   { slug: "email-marketing", film: "Email marketing demonstration", account: "Merrivane Tea Co.", tabs: ["Flow", "Segment", "Deliverability"], tool: "Will Gmail and Yahoo accept your mail?" },
 ];
@@ -339,11 +340,11 @@ test.describe("growth pages: budget, brand, fidelity", () => {
         await page.waitForTimeout(300);
         // The page's own words, and its large instrument's (labels, figures, the example's data) counted apart:
         // each has its own limit, so neither can grow unnoticed.
-        const { copy, instrument } = await page.evaluate(() => {
+        const { copy, instrument } = await page.evaluate((id) => {
           const count = (el: HTMLElement | null) => el?.innerText.split(/\s+/).filter(Boolean).length ?? 0;
-          const inside = count(document.querySelector<HTMLElement>("main #season"));
+          const inside = id ? count(document.querySelector<HTMLElement>(`main ${id}`)) : 0;
           return { copy: count(document.querySelector("main")) - inside, instrument: inside };
-        });
+        }, p.instrument);
         expect(copy, await tab.innerText()).toBeLessThanOrEqual(700);
         expect(instrument, "instrument").toBeLessThanOrEqual(400);
       }

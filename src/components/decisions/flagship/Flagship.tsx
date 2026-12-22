@@ -1,4 +1,5 @@
 import { Orchestration } from "./ai/Orchestration";
+import { Crowd } from "./crowd/Crowd";
 import { LocalIntelligence } from "./local/LocalIntelligence";
 import { SearchEngineering } from "./organic/SearchEngineering";
 import { Paid } from "./paid/Paid";
@@ -22,5 +23,7 @@ export function Flagship(p: Props) {
   if (p.service === "ai-automation" || (p.service === "ai-agent-development" && p.industry === "healthcare")) return <Orchestration {...p} />;
   // Twelve weeks of one account's money, the last four of them the visitor's.
   if (p.service === "paid-media") return <Paid {...p} />;
+  // One test as a crowd, called early or not, then a thousand of it.
+  if (p.service === "cro") return <Crowd {...p} />;
   return null;
 }

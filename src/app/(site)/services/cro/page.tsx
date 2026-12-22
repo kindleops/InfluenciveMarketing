@@ -1,16 +1,15 @@
 import type { Metadata } from "next";
-import { GrowthPage } from "@/components/growth/GrowthPage";
+import { CroPage } from "@/components/decisions/flagship/crowd/CroPage";
 import { CRO } from "@/components/growth/cro/definition";
 import { serviceBySlug } from "@/seo/registry";
 import { pageMetadata } from "@/seo/site";
 
 /*
- * /services/cro, on the growth page template
- * (src/components/growth/GrowthPage.tsx) to the SEO benchmark's standard:
- * a coffee roaster's product page in a heatmap, the test written with its
- * sample planned, and the results read at that sample; a test-length
- * calculator; the scope sheet; the questions, the onward index and the
- * close.
+ * /services/cro, composed in decisions/flagship/crowd/CroPage.tsx: a
+ * coffee roaster's product page in a heatmap, the test written with its
+ * sample planned, and the results read at that sample; the same test as a
+ * crowd the visitor sizes, watches and may call early; what gets fixed and
+ * what gets tested; the questions, the onward index and the close.
  *
  * This static segment takes precedence over services/[slug]; its
  * [industry] folder keeps /services/cro/<industry> on the shared
@@ -24,5 +23,5 @@ export function generateMetadata(): Metadata {
 }
 
 export default function CroServicePage() {
-  return <GrowthPage def={CRO} />;
+  return <CroPage />;
 }
