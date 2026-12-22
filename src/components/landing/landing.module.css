@@ -1536,10 +1536,10 @@ ol.sequence {
   z-index: calc(var(--z-header) - 1);
   width: max-content;
   max-width: calc(100vw - 24px);
-  translate: -50% 0;
   opacity: 0;
   visibility: hidden;
-  transform: translateY(24px) scale(0.96);
+  /* Centred inside transform: a separate translate is dropped by the CSS compiler when transform follows it. */
+  transform: translate(-50%, 24px) scale(0.96);
   filter: blur(6px);
   transition:
     opacity var(--m-interaction-dur) var(--m-interaction-ease),
@@ -1550,7 +1550,7 @@ ol.sequence {
 .dock[data-shown] {
   opacity: 1;
   visibility: visible;
-  transform: none;
+  transform: translateX(-50%);
   filter: none;
   transition-delay: 0s;
 }
@@ -1619,7 +1619,10 @@ ol.sequence {
     left: 12px;
     right: 12px;
     width: auto;
-    translate: none;
+    transform: translateY(24px) scale(0.96);
+  }
+  .dock[data-shown] {
+    transform: none;
   }
   .dockList {
     flex: 1;

@@ -1,4 +1,7 @@
+import { execSync } from "node:child_process";
+import { readFileSync } from "node:fs";
 import { test, expect, type Page } from "@playwright/test";
+import postcss from "postcss";
 
 /*
  * Production stylesheet integrity. A page that loads without its CSS
@@ -75,3 +78,35 @@ test("client-side navigation to managed services and solutions keeps styles", as
     expect(size, `${href}: hero heading is styled`).toBeGreaterThan(28);
   }
 });
+
+/*
+ * The CSS compiler folds translate, rotate and scale into transform. In a rule
+ * that sets one of them and a plain transform after it, the first is dropped
+ * without a word: the section dock sat half its width off centre that way.
+ */
+test("no rule sets translate, rotate or scale and then a transform that would drop it", () => {
+  const lost: string[] = [];
+  for (const file of execSync("git ls-files 'src/**/*.css'").toString().trim().split("\n")) {
+    postcss.parse(readFileSync(file, "utf8")).walkRules((rule) => {
+      const decls = rule.nodes.filter((n) => n.type === "decl");
+      const at = decls.findLastIndex((d) => d.prop === "transform" && !d.value.includes("var("));
+      decls.slice(0, Math.max(at, 0)).forEach((d) => {
+        if (/^(translate|rotate|scale)$/.test(d.prop) && d.value !== "none" && !d.value.includes("var(")) lost.push(`${file}:${d.source?.start?.line} ${rule.selector}`);
+      });
+    });
+  }
+  expect(lost).toEqual([]);
+});
+
+for (const width of [768, 1024, 1440]) {
+  test(`the section dock is centred at ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 800 });
+    await page.goto("/industries/law-firms");
+    const dock = page.getByRole("navigation", { name: "On this page" });
+    await expect(async () => {
+      await page.evaluate(() => window.scrollTo(0, 2500));
+      await expect(dock).toBeVisible({ timeout: 1500 });
+    }).toPass();
+    await expect.poll(async () => dock.evaluate((e) => { const r = e.getBoundingClientRect(); return Math.abs((r.left + r.right) / 2 - document.documentElement.clientWidth / 2); })).toBeLessThan(2);
+  });
+}

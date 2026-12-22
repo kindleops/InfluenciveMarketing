@@ -69,6 +69,7 @@
   max-width: 1440px;
 }
 .desk,
+.tablet,
 .mobile {
   display: block;
   width: 100%;
@@ -76,6 +77,7 @@
   overflow: visible;
   font-family: var(--font-mono);
 }
+.tablet,
 .mobile {
   display: none;
 }
@@ -211,6 +213,21 @@
 @media (min-width: 1000px) {
   .hub {
     margin-top: -0.25rem;
+  }
+}
+
+/* The drawing shrinks with the window; its words keep a readable size */
+@media (max-width: 1240px) {
+  .desk {
+    font-size: 17px !important;
+  }
+}
+@media (min-width: 761px) and (max-width: 1023px) {
+  .desk {
+    display: none;
+  }
+  .tablet {
+    display: block;
   }
 }
 

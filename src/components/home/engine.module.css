@@ -253,9 +253,8 @@ button.row[aria-current] {
   left: calc(var(--x) * 100%);
   width: 7px;
   height: 11px;
-  translate: -50% -50%;
   border-inline: 1px solid var(--e-ink-3);
-  transform: skewX(-20deg);
+  transform: translate(-50%, -50%) skewX(-20deg);
 }
 .axis .dur {
   color: var(--e-ink-3);

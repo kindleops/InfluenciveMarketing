@@ -202,12 +202,12 @@
   width: max-content;
   max-width: 15rem;
   padding: 0.55rem 0.75rem 0.6rem 0.6rem;
-  translate: -13px 0;
+  --tx: -13px;
   border-radius: 10px;
   background: rgb(18 15 28 / 0.9);
   box-shadow: inset 0 0 0 1px var(--em-line);
   opacity: 0.35;
-  transform: translateY(4px);
+  transform: translate(var(--tx), 4px);
   transition:
     opacity 500ms var(--ease-soft),
     transform 600ms var(--ease-out);
@@ -216,7 +216,7 @@
   top: 92px;
 }
 .msg[data-end] {
-  translate: calc(-100% + 13px) 0;
+  --tx: calc(-100% + 13px);
 }
 .msg::before {
   content: "";
@@ -243,7 +243,7 @@
 }
 .msg[data-past] {
   opacity: 1;
-  transform: none;
+  transform: translateX(var(--tx));
 }
 .glyph {
   grid-row: span 2;
@@ -436,7 +436,7 @@
     top: 22px;
     width: 14px;
     padding: 0;
-    translate: -7px 0;
+    --tx: -7px;
     background: none;
     box-shadow: none;
   }

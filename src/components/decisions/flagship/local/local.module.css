@@ -445,8 +445,7 @@
   top: var(--py);
   width: calc(var(--r) * 2);
   height: calc(var(--r) * 2);
-  translate: -50% -50%;
-  transform: translateZ(0.5px);
+  transform: translate3d(-50%, -50%, 0.5px);
   border-radius: 50%;
   background: radial-gradient(closest-side, rgb(65 70 166 / 0) 62%, rgb(65 70 166 / 0.07) 92%, rgb(65 70 166 / 0.12) 100%);
   transition:

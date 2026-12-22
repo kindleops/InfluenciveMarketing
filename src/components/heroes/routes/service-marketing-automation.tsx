@@ -44,6 +44,30 @@ const DESK: Geo = {
     { id: "nurture", label: "Nurture · no call yet", x: 960, y: 348, theta: 52 },
   ],
 };
+/* Between the two, so the words are still words on a tablet. */
+const TABLET: Geo = {
+  w: 820,
+  h: 410,
+  cx: 410,
+  cy: 188,
+  rGate: 142,
+  rRoute: 98,
+  rCore: 44,
+  crmY: 396,
+  crmX: [36, 784],
+  fs: 13,
+  sources: [
+    { id: "form", label: "Web form", x: 36, y: 64, theta: 205, side: -1 },
+    { id: "webinar", label: "Webinar list", x: 36, y: 318, theta: 155, side: -1 },
+    { id: "chat", label: "Live chat", x: 784, y: 64, theta: -25, side: 1 },
+    { id: "partner", label: "Partner referral", x: 784, y: 318, theta: 25, side: 1 },
+  ],
+  owners: [
+    { id: "dana", label: "Dana · enterprise", x: 280, y: 352, theta: 128 },
+    { id: "sam", label: "Sam · mid-market", x: 410, y: 368, theta: 90 },
+    { id: "nurture", label: "Nurture · no call yet", x: 548, y: 352, theta: 52 },
+  ],
+};
 const MOBILE: Geo = {
   w: 390,
   h: 420,
@@ -221,7 +245,7 @@ function Stage({ g, running, className }: { g: Geo; running: boolean; className:
 
       <g data-held-label="" data-on="" className={s.held}>
         <text x={hx - 14} y={hy + 26} textAnchor="end" className={s.heldText}>
-          Held · no consent recorded
+          {g.w < 500 ? "No consent" : "Held · no consent recorded"}
         </text>
       </g>
 
@@ -290,6 +314,7 @@ export default function Hero({ data }: { data: HeroData }) {
 
       <figure className={s.hub}>
         <Stage g={DESK} running={running} className={s.desk} />
+        <Stage g={TABLET} running={running} className={s.tablet} />
         <Stage g={MOBILE} running={running} className={s.mobile} />
         <figcaption className={s.cap}>
           <span>

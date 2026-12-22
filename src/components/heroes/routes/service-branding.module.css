@@ -547,6 +547,28 @@
   .strip {
     grid-template-columns: 1fr 1fr;
   }
+  /* The panel is too narrow here for its label and three tabs on one line */
+  .applied {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .switch {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.5rem;
+  }
+  .tabs {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .tabs button {
+    padding: 0 0.35rem;
+  }
+  .meta {
+    grid-template-columns: 1fr auto;
+  }
+  .metaMid {
+    display: none;
+  }
   .mod:nth-child(3) {
     border-left: 0;
     padding-left: 0;

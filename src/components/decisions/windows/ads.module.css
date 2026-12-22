@@ -298,6 +298,21 @@
   display: grid;
 }
 
+/* Beside its panel on a small laptop, the table gives up room in its names before its last column. */
+@container scene (max-width: 960px) {
+  .body {
+    grid-template-columns: minmax(0, 1fr) 220px;
+  }
+  .name {
+    max-width: 170px;
+  }
+  .goalCell {
+    max-width: 130px;
+  }
+  .table :is(td, th) {
+    padding-inline: 6px;
+  }
+}
 @container scene (max-width: 760px) {
   .body {
     grid-template-columns: minmax(0, 1fr);
