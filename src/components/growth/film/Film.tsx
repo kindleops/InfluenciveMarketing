@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type KeyboardEvent, type ReactNode } from "react";
-import { reduced } from "@/components/bench/seo/motion";
+import { Held, reduced } from "@/components/bench/seo/motion";
 import { Mark, type MarkName } from "../Mark";
 import s from "./film.module.css";
 
@@ -49,6 +49,8 @@ export function Film({ id, label, account, acts, children }: { id: string; label
   const last = (a: number) => acts[a].beats.length;
   const [film, setFilm] = useState<State>({ act: 0, beat: 0 });
   const [playing, setPlaying] = useState(false);
+  /* Stopped by the visitor, not at rest: figures under way stop too. */
+  const [paused, setPaused] = useState(false);
   const [until, setUntil] = useState(acts.length - 1);
   const [still, setStill] = useState(false);
   const [click, setClick] = useState(0);
@@ -159,6 +161,7 @@ export function Film({ id, label, account, acts, children }: { id: string; label
   const choose = useCallback(
     (act: number) => {
       touched.current = true;
+      setPaused(false);
       if (reduced()) {
         setPlaying(false);
         setFilm({ act, beat: acts[act].beats.length });
@@ -190,6 +193,7 @@ export function Film({ id, label, account, acts, children }: { id: string; label
   }, [taken]);
   const setBeat = useCallback((beat: number) => {
     setTaken(true);
+    setPaused(false);
     setPlaying(false);
     setFilm((f) => ({ ...f, beat }));
   }, []);
@@ -197,6 +201,7 @@ export function Film({ id, label, account, acts, children }: { id: string; label
   const ended = !playing && film.act === n - 1 && film.beat >= last(n - 1);
   const toggle = () => {
     touched.current = true;
+    setPaused(playing);
     if (playing) return setPlaying(false);
     if (ended) setFilm({ act: 0, beat: 0 });
     setUntil(n - 1);
@@ -306,7 +311,7 @@ export function Film({ id, label, account, acts, children }: { id: string; label
                 aria-hidden={on ? undefined : true}
                 inert={!on}
               >
-                {panels[i]}
+                <Held value={paused && on}>{panels[i]}</Held>
               </div>
             );
           })}

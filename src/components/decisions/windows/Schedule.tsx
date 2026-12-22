@@ -65,7 +65,7 @@ export function Schedule({
       <div className={s.grid} style={{ "--cols": cols.length, "--rows": rows } as CSSProperties}>
         <div className={s.corner} aria-hidden="true" />
         {cols.map((c, i) => (
-          <div key={c.name} className={s.colHead} data-col={i}>
+          <div key={`${c.name} ${i}`} className={s.colHead} data-col={i}>
             <span className={s.colName}>{c.name}</span>
             {c.sub && <span className={s.colSub}>{c.sub}</span>}
           </div>

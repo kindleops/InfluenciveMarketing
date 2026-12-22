@@ -97,7 +97,7 @@ export function Builder({
               <p className={s.pAddedTitle}>{page.added.title}</p>
               <div className={s.pCells}>
                 {page.added.cells.map((c, i) => (
-                  <div key={c.k} data-feature={i === 1 ? "" : undefined}>
+                  <div key={`${c.k} ${i}`} data-feature={i === 1 ? "" : undefined}>
                     <span>{c.k}</span>
                     <b>{c.v}</b>
                     {c.note && <small>{c.note}</small>}

@@ -6,7 +6,7 @@ import { CrawlAct } from "./CrawlAct";
 import { SearchAct } from "./SearchAct";
 import { TrackAct } from "./TrackAct";
 import { ISSUES, SITE } from "./model";
-import { reduced } from "./motion";
+import { Held, reduced } from "./motion";
 import s from "./console.module.css";
 
 /*
@@ -70,6 +70,8 @@ const SLIDE = { duration: 520, easing: "cubic-bezier(0.65, 0, 0.35, 1)" };
 export function Console({ id }: { id: string }) {
   const [film, setFilm] = useState<Film>(START);
   const [playing, setPlaying] = useState(false);
+  /* Stopped by the visitor, not at rest: figures under way stop too. */
+  const [paused, setPaused] = useState(false);
   const [until, setUntil] = useState<Act>(2);
   const [still, setStill] = useState(false);
   const root = useRef<HTMLDivElement>(null);
@@ -129,6 +131,7 @@ export function Console({ id }: { id: string }) {
 
   const choose = useCallback((act: Act) => {
     touched.current = true;
+    setPaused(false);
     if (reduced()) {
       setPlaying(false);
       setFilm((f) => endOf(act, f));
@@ -156,6 +159,7 @@ export function Console({ id }: { id: string }) {
 
   const scrub = useCallback((month: number) => {
     touched.current = true;
+    setPaused(false);
     setPlaying(false);
     setFilm((f) => ({ ...f, act: 2, month }));
   }, []);
@@ -163,6 +167,7 @@ export function Console({ id }: { id: string }) {
   const ended = !playing && film.act === 2 && film.month === 11;
   const toggle = () => {
     touched.current = true;
+    setPaused(playing);
     if (playing) return setPlaying(false);
     if (ended) setFilm(START);
     setUntil(2);
@@ -256,9 +261,11 @@ export function Console({ id }: { id: string }) {
                 aria-hidden={on ? undefined : true}
                 inert={!on}
               >
-                {i === 0 && <CrawlAct fixed={film.fixed} />}
-                {i === 1 && <SearchAct serp={film.serp} />}
-                {i === 2 && <TrackAct month={film.month} onMonth={scrub} />}
+                <Held value={paused && on}>
+                  {i === 0 && <CrawlAct fixed={film.fixed} />}
+                  {i === 1 && <SearchAct serp={film.serp} />}
+                  {i === 2 && <TrackAct month={film.month} onMonth={scrub} />}
+                </Held>
               </div>
             );
           })}

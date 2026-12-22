@@ -118,6 +118,31 @@ for (const p of PAGES) {
       expect((await request.get(`${url}/not-an-industry`)).status()).toBe(404);
     });
 
+    if (p.slug === "paid-media")
+      test("a pause in the middle of a count holds the figure, and play finishes it", async ({ page }) => {
+        await open(page, url);
+        const f = film(page, p);
+        const total = f.locator("[data-total] [role=cell]").nth(1);
+        const before = await total.textContent();
+        // Pressed from inside the page, on the count's first step: a click from out here lands after it is over.
+        await f.evaluate((el) => {
+          const row = el.querySelector("[data-total]")!;
+          const o = new MutationObserver(() => {
+            o.disconnect();
+            el.querySelector<HTMLButtonElement>('button[aria-label="Pause"]')?.click();
+          });
+          o.observe(row, { characterData: true, childList: true, subtree: true });
+        });
+        await f.scrollIntoViewIfNeeded();
+        await expect(f.getByRole("button", { name: "Play" })).toBeVisible({ timeout: 15_000 });
+        const held = await total.textContent();
+        await page.waitForTimeout(900);
+        expect(await total.textContent()).toBe(held);
+        await f.getByRole("button", { name: "Play" }).click();
+        await expect(total).not.toHaveText(held!);
+        expect(await total.textContent()).not.toBe(before);
+      });
+
     test("the film plays once in view without moving the page, pauses, resumes and ends", async ({ page }) => {
       const problems = watchConsole(page);
       await open(page, url);

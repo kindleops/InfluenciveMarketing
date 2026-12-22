@@ -1,8 +1,8 @@
 "use client";
 
-import { useLayoutEffect, useRef } from "react";
+import { use, useLayoutEffect, useRef } from "react";
 import { ANSWER, ANSWER_CITED, OUR_SOURCE, OURS, QUERY, RANK_AFTER, RANK_BEFORE, RANK_WEEKS, RESULTS, SOURCES, type Result } from "./model";
-import { EASE, reduced, useTween } from "./motion";
+import { EASE, Held, reduced, useTween } from "./motion";
 import s from "./serp.module.css";
 
 /*
@@ -138,7 +138,7 @@ function Row({ r }: { r: Result }) {
 
 /** The workspace's rank card: the number and its page always read from the same tweened value. */
 function Tracker({ serp }: { serp: 0 | 1 | 2 }) {
-  const shown = Math.round(useTween(serp === 0 ? RANK_BEFORE : RANK_AFTER, 700));
+  const shown = Math.round(useTween(serp === 0 ? RANK_BEFORE : RANK_AFTER, 700, use(Held)));
   const where = shown > 10 ? "Page 2" : shown <= 3 ? "Page 1, top 3" : "Page 1";
   return (
     <div className={s.tracker} role="group" aria-label="Rank tracking" data-up={shown <= 10 ? "" : undefined}>

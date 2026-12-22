@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { createContext, use, useEffect, useRef, useState } from "react";
 
 /* Shared by the console's acts and the live check. */
 
@@ -43,7 +43,10 @@ export function useTween(value: number, ms = 420, hold = false) {
   return shown;
 }
 
+/** True inside a film the visitor has paused: every figure in it stops where it is, not only the next beat. */
+export const Held = createContext(false);
+
 /** A tweened number as a leaf of its own, so a count re-renders nothing else. */
-export function Count({ value, format = (n: number) => String(Math.round(n)), ms = 420, hold }: { value: number; format?: (n: number) => string; ms?: number; hold?: boolean }) {
-  return <>{format(useTween(value, ms, hold))}</>;
+export function Count({ value, format = (n: number) => String(Math.round(n)), ms = 420 }: { value: number; format?: (n: number) => string; ms?: number }) {
+  return <>{format(useTween(value, ms, use(Held)))}</>;
 }
