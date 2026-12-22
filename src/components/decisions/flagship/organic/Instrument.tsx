@@ -526,6 +526,10 @@ export function Instrument({ site, identity, id }: { site: OrganicSite; identity
               </svg>
             )}
           </button>
+          {/* On a phone the stages are numbers; the current one is named here, beside the run's control. */}
+          <p className={s.now} aria-hidden="true">
+            <span>{String(st.beat + 1).padStart(2, "0")}</span> {beat.name}
+          </p>
           <div ref={tablist} role="tablist" aria-label="Stages of the work" className={s.tabs} onKeyDown={onTabKey}>
             {BEATS.map((b, i) => (
               <button

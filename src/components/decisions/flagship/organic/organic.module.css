@@ -329,7 +329,7 @@
   outline-offset: 1px;
 }
 .node[data-em="dim"] .hit {
-  opacity: 0.86;
+  opacity: 0.9;
 }
 
 .glyph {
@@ -514,6 +514,34 @@
   overflow: hidden;
   text-overflow: ellipsis;
 }
+/* The site map beside the result and the revision: names stop short of the card. */
+.instrument[data-mode="wide"]:is([data-beat="result"], [data-beat="revision"]) .labText {
+  display: inline-block;
+  max-width: calc(31cqw - var(--px) * 100cqw - 20px);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  vertical-align: bottom;
+}
+/* On a phone that map is a small band: the page in question gets a plate of
+   its own, so its name and state never sit on the map's lines. */
+.instrument[data-mode="tall"]:is([data-beat="result"], [data-beat="revision"]) .node[data-em="focus"] .lab {
+  padding: 4px 7px 4px 8px;
+  border-radius: 8px;
+  background: rgb(var(--env-shade, 8 8 28) / 0.9);
+  box-shadow: inset 0 0 0 1px var(--o-line-2);
+}
+/* Attribution: the searches are the start of every path, read at a larger size. */
+.instrument[data-mode="wide"][data-beat="attribution"] .node[data-kind="query"] .lab {
+  transform: translate(12px, -18px);
+  padding: 9px 15px 9px 13px;
+  font-size: 15px;
+}
+.instrument[data-mode="wide"][data-beat="attribution"] .node[data-kind="query"] {
+  --pill: 300px;
+}
+.instrument[data-mode="wide"][data-beat="attribution"] .node[data-kind="goal"] .lab {
+  font-size: 16px;
+}
 /* On a phone, every label is kept inside the graph. */
 .instrument[data-mode="tall"] .node:not([data-kind="query"]) .labText {
   display: inline-block;
@@ -557,7 +585,7 @@
     0 10px 24px -12px rgb(0 0 0 / 0.8);
 }
 .instrument[data-beat="attribution"] .node[data-kind="query"] {
-  --pill: 240px;
+  --pill: 260px;
 }
 .instrument[data-mode="tall"] .node[data-kind="query"] {
   --pill: 148px;
@@ -762,7 +790,7 @@
   z-index: 4;
   top: 0;
   bottom: 0;
-  left: 31%;
+  left: 32%;
   right: 0;
   display: flex;
   align-items: center;
@@ -798,8 +826,8 @@
 
 /* The result preview: a results page in dark glass. */
 .serp {
-  width: min(100%, 600px);
-  padding: 20px 24px 18px;
+  width: min(100%, 640px);
+  padding: 24px 28px 20px;
   border-radius: 20px;
   background: linear-gradient(180deg, rgb(22 21 48 / 0.82), rgb(14 14 34 / 0.86));
   -webkit-backdrop-filter: blur(22px) saturate(1.4);
@@ -814,7 +842,7 @@
   display: flex;
   align-items: center;
   gap: 10px;
-  height: 44px;
+  height: 50px;
   padding: 0 16px;
   border-radius: 999px;
   color: var(--o-ink-3);
@@ -822,7 +850,7 @@
   box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.08);
 }
 .serpQ {
-  font-size: 15px;
+  font-size: 17px;
   color: var(--o-ink);
   white-space: nowrap;
   overflow: hidden;
@@ -855,26 +883,26 @@
   box-shadow: 0 0 0 1px rgb(255 255 255 / 0.14);
 }
 .serpName {
-  font-size: 14px;
+  font-size: 15px;
   color: var(--o-ink);
 }
 .serpUrl {
-  font-size: 12.5px;
+  font-size: 13px;
   color: var(--o-ink-3);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
 .serpTitle {
-  margin: 10px 0 0;
-  font-size: 20px;
+  margin: 12px 0 0;
+  font-size: 24px;
   line-height: 1.3;
   letter-spacing: -0.01em;
   color: #b2cbff;
 }
 .serpSnippet {
-  margin: 6px 0 0;
-  font-size: 14px;
+  margin: 8px 0 0;
+  font-size: 16px;
   line-height: 1.55;
   color: var(--o-ink-2);
 }
@@ -884,7 +912,7 @@
 }
 .serpExtra {
   margin: 8px 0 0;
-  font-size: 13px;
+  font-size: 14px;
   color: var(--o-ink-2);
 }
 .serpNotes {
@@ -898,13 +926,13 @@
   display: grid;
   grid-template-columns: 140px minmax(0, 1fr);
   gap: 12px;
-  padding: 5px 0;
-  font-size: 12.5px;
+  padding: 6px 0;
+  font-size: 13.5px;
   color: var(--o-ink-2);
 }
 .serpNotes li > span:last-child {
   color: var(--o-ink-3);
-  font-size: 12px;
+  font-size: 13px;
 }
 
 /* The page under review: paper, in the ink. */
@@ -917,12 +945,12 @@
   --p-ink-2: rgb(22 24 29 / 0.74);
   --p-ink-3: rgb(22 24 29 / 0.62);
   position: relative;
-  width: min(100%, 600px);
-  max-height: 100%;
+  width: min(100%, 660px);
+  max-height: calc(100% - 16px);
   overflow: auto;
   overscroll-behavior: contain;
   scrollbar-width: thin;
-  padding: 22px 30px 20px;
+  padding: 26px 36px 22px;
   border-radius: 6px;
   color: var(--p-ink);
   background: linear-gradient(180deg, #fbf9f4, #f1eee7);
@@ -950,7 +978,7 @@
 }
 .paperMeta {
   font-family: var(--font-mono);
-  font-size: 11.5px;
+  font-size: 12px;
   color: var(--p-ink-3);
   overflow: hidden;
   text-overflow: ellipsis;
@@ -995,22 +1023,22 @@
   margin-top: 14px;
 }
 .d_h1 {
-  margin: 0 0 10px;
-  font-size: 23px;
+  margin: 0 0 12px;
+  font-size: 27px;
   font-weight: 600;
   letter-spacing: -0.025em;
   line-height: 1.15;
 }
 .d_h2 {
-  margin: 16px 0 6px;
-  font-size: 14.5px;
+  margin: 18px 0 6px;
+  font-size: 16px;
   font-weight: 600;
   letter-spacing: -0.01em;
 }
 .d_p,
 .d_li {
-  margin: 0 0 6px;
-  font-size: 14px;
+  margin: 0 0 7px;
+  font-size: 15.5px;
   line-height: 1.55;
   color: var(--p-ink-2);
 }
@@ -2079,6 +2107,22 @@ li[data-tone="ok"] .vFix {
   overflow: hidden;
   text-overflow: ellipsis;
 }
+/* The current stage, named beside the run's control (phones only). */
+.now {
+  display: none;
+  margin: 0;
+  font-size: 17px;
+  font-weight: 560;
+  letter-spacing: -0.01em;
+  color: var(--o-ink);
+}
+.now span {
+  margin-right: 6px;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 400;
+  color: rgb(var(--env-accent));
+}
 
 /* ---- Tablet: the graph above, the inspector under it ------------------------ */
 
@@ -2115,26 +2159,34 @@ li[data-tone="ok"] .vFix {
   .inspector {
     height: 520px;
   }
-  .stageCard {
-    left: 27%;
-  }
-  /* Nine names do not fit across a tablet or a phone: the stages scroll, and the
-     current one is kept in view (Instrument.tsx). */
+  /* Nine names do not fit across a tablet: the current stage is named, the
+     others are numbers, and all nine stay in view and in reach. */
   .tabs {
     display: flex;
     gap: 4px;
-    overflow-x: auto;
-    scroll-snap-type: x proximity;
-    scrollbar-width: none;
-  }
-  .tabs::-webkit-scrollbar {
-    display: none;
   }
   .tab {
-    flex: none;
-    min-width: 128px;
-    padding-right: 14px;
-    scroll-snap-align: center;
+    flex: 1 1 0;
+    min-width: 0;
+    display: flex;
+    justify-content: center;
+    align-items: baseline;
+    gap: 7px;
+    padding: 12px 6px 10px;
+  }
+  .tab[aria-selected="true"] {
+    flex: 0 0 auto;
+    padding: 12px 16px 10px;
+  }
+  .tab:not([aria-selected="true"]) .tabName {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .tabNum {
+    font-size: 13px;
   }
 }
 
@@ -2192,24 +2244,51 @@ li[data-tone="ok"] .vFix {
   }
   .rail {
     grid-template-columns: auto minmax(0, 1fr);
-    gap: 12px;
-    padding-right: 0;
+    grid-template-areas:
+      "play now"
+      "tabs tabs";
+    gap: 10px 12px;
+  }
+  .play {
+    grid-area: play;
+  }
+  .now {
+    grid-area: now;
+    display: block;
   }
   .tabs {
-    border-radius: 16px 0 0 16px;
+    grid-area: tabs;
+    display: grid;
+    grid-template-columns: repeat(9, minmax(0, 1fr));
+    gap: 2px;
+    padding: 3px;
+    border-radius: 16px;
   }
-  .tab {
-    min-height: 50px;
+  .tab,
+  .tab[aria-selected="true"] {
+    justify-content: center;
+    min-height: 48px;
+    padding: 12px 0 9px;
+    border-radius: 13px;
   }
-  .tabName {
-    font-size: 15px;
+  .tab .tabName,
+  .tab[aria-selected="true"] .tabName {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .tabBar {
+    left: 7px;
+    right: 7px;
   }
   .graph {
     height: 560px;
   }
   .stageCard {
     left: 0;
-    top: 19%;
+    top: 22%;
     bottom: 10px;
     align-items: flex-start;
   }

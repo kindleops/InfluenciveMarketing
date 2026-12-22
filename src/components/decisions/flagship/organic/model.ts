@@ -424,7 +424,7 @@ function architecture(mode: Mode): Layout {
   if (wide) {
     l.home = spot(0.04, 0.07, "r");
     l.blog = spot(0.38, 0.07, "r");
-    l.tag = spot(0.7, 0.07, "r", 0.8);
+    l.tag = spot(0.7, 0.07, "r");
     const px = [0.04, 0.35, 0.66];
     (["p1", "p2", "p3"] as Slot[]).forEach((p, i) => {
       l[p] = spot(px[i], 0.25, "r");
@@ -437,22 +437,25 @@ function architecture(mode: Mode): Layout {
     l.book = spot(0.66, 0.91, "r");
     (["dup", "redirect", "gone", "blocked"] as Slot[]).forEach((id, k) => (l[id] = spot(0.955, 0.36 + k * 0.08, "l", 0.3, false, 0.7)));
   } else {
-    l.home = spot(0.04, 0.03, "r");
+    /* Inset from the edge, so the links that bow left still have room on screen. */
+    const x0 = 0.075;
+    const x1 = 0.155;
+    l.home = spot(x0, 0.03, "r");
     const py = [0.13, 0.36, 0.55];
     (["p1", "p2", "p3"] as Slot[]).forEach((p, i) => {
-      l[p] = spot(0.04, py[i], "r");
+      l[p] = spot(x0, py[i], "r");
       const kids = [`c${i + 1}1`, `c${i + 1}2`, `c${i + 1}3`] as Slot[];
-      kids.forEach((c, k) => (l[c] = spot(0.12, py[i] + 0.05 + k * 0.046, "r")));
+      kids.forEach((c, k) => (l[c] = spot(x1, py[i] + 0.05 + k * 0.046, "r")));
     });
-    l.orphan = spot(0.12, py[0] + 0.05 + 3 * 0.046, "r");
-    l.bio = spot(0.04, 0.82, "r");
-    l.cost = spot(0.04, 0.88, "r");
-    l.book = spot(0.04, 0.94, "r");
+    l.orphan = spot(x1, py[0] + 0.05 + 3 * 0.046, "r");
+    l.bio = spot(x0, 0.82, "r");
+    l.cost = spot(x0, 0.88, "r");
+    l.book = spot(x0, 0.94, "r");
     l.blog = spot(0.4, 0.03, "r");
-    l.tag = spot(0.4, 0.075, "r", 0.8);
+    l.tag = spot(0.4, 0.075, "r");
     (["dup", "redirect", "gone", "blocked"] as Slot[]).forEach((id, k) => (l[id] = spot(0.66 + k * 0.08, 0.98, "r", 0.3, false, 0.7)));
   }
-  hide(l, [...QUERIES], () => (wide ? [0.04, 0.07] : [0.04, 0.03]));
+  hide(l, [...QUERIES], () => (wide ? [0.04, 0.07] : [0.075, 0.03]));
   hide(l, ["goal"], () => (wide ? [0.9, 0.5] : [0.5, 0.9]));
   return l as Layout;
 }
@@ -461,13 +464,11 @@ function architecture(mode: Mode): Layout {
 function index(mode: Mode, fixed: boolean): Layout {
   const wide = mode === "wide";
   const l: Partial<Layout> = {};
-  const lanes: Slot[][] = [[], [], []];
-  for (const id of SLOTS) lanes[indexOf(id, fixed).lane].push(id);
-  const tops = LANE_TOPS[mode];
+  const lanes = laneIds(fixed);
+  const { tops, rowH } = laneTops(mode, fixed);
   lanes.forEach((ids, lane) => {
     const cols = wide ? 5 : 2;
     const colW = wide ? 0.198 : 0.5;
-    const rowH = wide ? 0.088 : 0.052;
     ids.forEach((id, k) => {
       const c = k % cols;
       const r = Math.floor(k / cols);
@@ -478,7 +479,27 @@ function index(mode: Mode, fixed: boolean): Layout {
   hide(l, ["goal"], () => (wide ? [0.9, 0.5] : [0.5, 0.9]));
   return l as Layout;
 }
-export const LANE_TOPS = { wide: [0.02, 0.5, 0.76], tall: [0.0, 0.53, 0.78] };
+function laneIds(fixed: boolean) {
+  const lanes: Slot[][] = [[], [], []];
+  for (const id of SLOTS) lanes[indexOf(id, fixed).lane].push(id);
+  return lanes;
+}
+/* Where each lane starts, and its row height. On a wide graph the lanes share
+   the full height: rows open up to a limit, and what is left goes between lanes. */
+function laneTops(mode: Mode, fixed: boolean): { tops: number[]; rowH: number } {
+  if (mode === "tall") return { tops: [0.0, 0.53, 0.78], rowH: 0.052 };
+  const rows = laneIds(fixed).map((ids) => Math.max(1, Math.ceil(ids.length / 5)));
+  const head = 0.085;
+  const tail = 0.05;
+  const extra = rows.reduce((n, r) => n + r - 1, 0);
+  const rowH = Math.min(0.12, extra ? (0.94 - 3 * (head + tail) - 2 * 0.07) / extra : 0.12);
+  const size = rows.map((r) => head + (r - 1) * rowH + tail);
+  const gap = Math.max(0.04, (0.96 - size.reduce((a, b) => a + b, 0)) / 2);
+  const tops = [0.02];
+  tops.push(tops[0] + size[0] + gap);
+  tops.push(tops[1] + size[1] + gap);
+  return { tops, rowH };
+}
 
 /** Words drawn on the graph's ground in a stage: lane names, a ring's depth, a strip's title. */
 export type Mark = { x: number; y: number; text: string; rule?: boolean; tone?: "ok" | "warn" };
@@ -496,28 +517,41 @@ export function marksFor(beat: BeatKey, mode: Mode, fixed: boolean): Mark[] {
       return [{ x: 0, y: wide ? 0.82 : 0.75, text: wide ? "Shared pages, linked from every pillar" : "Shared pages", rule: true }];
     case "index":
       return [
-        ...LANES.map((l, i): Mark => ({ x: 0, y: LANE_TOPS[mode][i], text: l, rule: true, tone: i === 0 ? "ok" : i === 2 ? "warn" : undefined })),
-        ...(fixed ? [{ x: 0.012, y: LANE_TOPS[mode][2] + (wide ? 0.075 : 0.06), text: "Nothing left here after the work", tone: "ok" } as Mark] : []),
+        ...LANES.map((l, i): Mark => ({ x: 0, y: laneTops(mode, fixed).tops[i], text: l, rule: true, tone: i === 0 ? "ok" : i === 2 ? "warn" : undefined })),
+        ...(fixed ? [{ x: 0.012, y: laneTops(mode, fixed).tops[2] + (wide ? 0.075 : 0.06), text: "Nothing left here after the work", tone: "ok" } as Mark] : []),
       ];
     case "result":
     case "revision":
-      return [{ x: wide ? 0.0 : 0.04, y: wide ? 0.12 : 0.0, text: "Site map" }];
+      return [{ x: wide ? 0.0 : 0.04, y: 0.0, text: "Site map" }];
     default:
       return [];
   }
 }
 
-/* The navigator: the architecture, shrunk into a strip beside the card. */
-function navigator(mode: Mode, focus: Slot, box?: [number, number, number, number]): Layout {
+/* The site map beside the result and the revision. On a wide graph it is the
+   architecture as a file tree down the left third, every page named and the
+   page in question lit; on a phone, the architecture shrunk into a band on top. */
+function navigator(mode: Mode, focus: Slot): Layout {
   const wide = mode === "wide";
-  const base = architecture("wide");
   const l: Partial<Layout> = {};
-  const [ox, oy, sx, sy] = box ?? (wide ? [0.0, 0.2, 0.25, 0.56] : [0.09, 0.02, 0.84, 0.17]);
+  if (wide) {
+    const base = architecture("tall");
+    const [ox, oy, sx, sy] = [0, 0.06, 0.3, 0.92];
+    for (const id of NODES) {
+      const b = base[id];
+      const on = id === focus;
+      const named = b.o >= 0.8;
+      l[id] = { ...b, x: ox + b.x * sx, y: oy + b.y * sy, a: "r", lab: on || named, s: on ? 1 : named ? 0.86 : 0.62, o: b.o === 0 ? 0 : on || named ? 1 : b.o };
+    }
+    return l as Layout;
+  }
+  const base = architecture("wide");
+  const [ox, oy, sx, sy] = [0.09, 0.07, 0.84, 0.15];
   for (const id of NODES) {
     const b = base[id];
     const on = id === focus;
     const x = ox + b.x * sx;
-    l[id] = { ...b, x, y: oy + b.y * sy, lab: on, s: on ? 1 : 0.62, o: b.o === 0 ? 0 : on ? 1 : b.o * 0.6, a: wide ? "r" : x > 0.62 ? "l" : x < 0.3 ? "r" : "b" };
+    l[id] = { ...b, x, y: oy + b.y * sy, lab: on, s: on ? 1 : 0.62, o: b.o === 0 ? 0 : on ? 1 : b.o * 0.6, a: x > 0.62 ? "l" : x < 0.3 ? "r" : "b" };
   }
   return l as Layout;
 }
@@ -525,23 +559,22 @@ function navigator(mode: Mode, focus: Slot, box?: [number, number, number, numbe
 /* Attribution: query, landing page, the page it happens on, the outcome. */
 function attribution(mode: Mode, s: OrganicSite): Layout {
   const wide = mode === "wide";
-  /* The site map shrinks into a corner: the paths are the subject now. */
-  const l = { ...navigator(mode, "home", wide ? [0, 0.03, 0.15, 0.3] : undefined) } as Layout;
-  // On a phone the paths need the whole height: the site map steps out.
-  for (const id of NODES) l[id] = { ...l[id], o: wide ? l[id].o * 0.5 : 0, lab: false };
+  /* The paths are the subject: the site map steps out and they take the whole graph. */
+  const l = { ...navigator(mode, "home") } as Layout;
+  for (const id of NODES) l[id] = { ...l[id], o: 0, lab: false };
   const paths = s.attribution.paths;
   paths.forEach((p, i) => {
     const q = `q${p.cluster}` as NodeId;
     if (wide) {
-      l[q] = spot(0.19, 0.2 + i * 0.27, "r");
-      l[p.landing] = spot(0.62, 0.2 + i * 0.27, "t");
+      l[q] = spot(0.02, 0.12 + i * 0.35, "r");
+      l[p.landing] = spot(0.52, 0.12 + i * 0.35, "t");
     } else {
       l[q] = spot(0.04, 0.07 + i * 0.12, "r");
       l[p.landing] = spot(0.17 + i * 0.33, 0.52, "b");
     }
   });
   const via = s.attribution.via;
-  l[via] = wide ? spot(0.79, 0.47, "t") : spot(0.48, 0.74, "r");
+  l[via] = wide ? spot(0.75, 0.47, "t") : spot(0.48, 0.74, "r");
   l.goal = wide ? spot(0.885, 0.47, "b") : spot(0.48, 0.92, "r");
   return l;
 }
