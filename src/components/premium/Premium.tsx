@@ -96,6 +96,8 @@ export function PointerLight({
 export function Backdrop({ lightTop, lightLeft, strength }: { lightTop?: string; lightLeft?: string; strength?: number }) {
   const style = {
     ...(lightTop ? { "--pm-light-top": lightTop } : {}),
+    // The same height on a phone, as a length: headings there run to about 66rem.
+    ...(lightTop?.endsWith("%") ? { "--pm-light-phone": `${((parseFloat(lightTop) / 100) * 66).toFixed(1)}rem` } : {}),
     ...(lightLeft ? { "--pm-light-left": lightLeft } : {}),
     ...(strength !== undefined ? { "--pm-light-opacity": strength } : {}),
   } as CSSProperties;

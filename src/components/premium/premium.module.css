@@ -57,6 +57,12 @@
   opacity: var(--pm-light-opacity, 1);
   animation: pm-drift 14s ease-in-out infinite alternate;
 }
+@media (max-width: 760px) {
+  /* A phone paints the heading while the rest of it is still arriving, so a share of its height keeps moving. */
+  .backdrop::after {
+    top: calc(var(--pm-light-phone, 44rem) - 300px);
+  }
+}
 @keyframes pm-drift {
   from { transform: translate3d(-2%, 0, 0) scale(1); }
   to { transform: translate3d(2%, -3%, 0) scale(1.05); }
