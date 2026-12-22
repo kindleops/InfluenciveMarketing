@@ -66,7 +66,7 @@ const HALL: Thing = {
         <g clipPath={`url(#${u}-wc)`}>
           <path d={wall} fill={`url(#${u}-up)`} />
           <path d={wall} fill={`url(#${u}-st)`} />
-          <Grain id={`${u}-gr`} x={190} y={44} w={830} h={566} o={0.1} k={70} />
+          <Grain id={`${u}-gr`} x={190} y={44} w={830} h={566} o={0.06} k={31} />
           {LAMPS.map((x) => (
             <ellipse key={x} cx={x} cy={612} rx="104" ry="330" fill={`url(#${u}-lp)`} />
           ))}
@@ -115,9 +115,9 @@ const HALL: Thing = {
           <ellipse cx="776" cy="624" rx="13" ry="2.6" />
           <ellipse cx="250" cy="622" rx="13" ry="2.6" />
         </g>
-        <Person x={750.4} y={622} h={84} fill="#ffcf9c" />
+        <Person x={749.3} y={622} h={84} fill="#ffcf9c" />
         <Person x={748} y={622} h={84} fill="#120f1c" />
-        <Person x={778.2} y={624} h={80} fill="#ffcf9c" flip />
+        <Person x={777.2} y={624} h={80} fill="#ffcf9c" flip />
         <Person x={776} y={624} h={80} fill="#120f1c" flip />
         <Person x={250} y={622} h={86} fill="#120f1c" />
       </>

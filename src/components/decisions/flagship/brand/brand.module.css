@@ -260,7 +260,7 @@
   grid-template-columns: minmax(0, 344px) minmax(0, 1fr) minmax(0, 236px);
   gap: 0 clamp(28px, 3vw, 48px);
   align-items: start;
-  padding: clamp(72px, 8.5vw, 128px) 0 clamp(80px, 9vw, 136px);
+  padding: clamp(56px, 5.6vw, 88px) 0 clamp(80px, 9vw, 136px);
 }
 @media (min-width: 1181px) and (min-height: 760px) {
   .say,

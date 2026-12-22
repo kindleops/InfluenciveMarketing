@@ -238,7 +238,7 @@ const TUG: Thing = {
           {/* plate seams */}
           <path d="M110 331Q520 340 840 324T1084 268M250 304V364M420 306V364M590 306V364M900 278V364" stroke="#000" strokeOpacity=".3" strokeWidth="1.2" fill="none" />
           <path d="M110 332.4Q520 341.4 840 325.4T1084 269.4" stroke="#cdc7ee" strokeOpacity=".16" strokeWidth="1" fill="none" />
-          <Grain id={`${u}-gr`} x={110} y={220} w={990} h={230} o={0.07} k={44} />
+          <Grain id={`${u}-gr`} x={110} y={220} w={990} h={230} o={0.06} k={29} />
           <path d="M100 386Q400 380 700 385T1100 384V460H100Z" fill="#1c0b1c" opacity=".3" />
         </g>
         {/* the fender along the sheer, and the tyres */}
