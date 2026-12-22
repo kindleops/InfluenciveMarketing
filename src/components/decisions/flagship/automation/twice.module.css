@@ -1056,10 +1056,10 @@
   }
   .opts {
     gap: 0;
-    margin-left: -10px;
+    margin-left: -8px;
   }
   .opts label {
-    padding: 0 10px;
+    padding: 0 8px;
     font-size: 0.875rem;
   }
   .count {
@@ -1141,7 +1141,7 @@
   }
 }
 
-@media (max-width: 430px) {
+@media (max-width: 480px) {
   .label {
     font-size: 0.8125rem;
   }
