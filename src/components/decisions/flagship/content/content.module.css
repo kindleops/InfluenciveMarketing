@@ -301,11 +301,13 @@
   grid-template-rows: 1fr;
   transition:
     grid-template-rows 760ms var(--ease),
-    opacity 420ms ease;
+    opacity 420ms ease,
+    visibility 760ms;
 }
 .row[data-off] {
   grid-template-rows: 0fr;
   opacity: 0;
+  visibility: hidden;
 }
 .clip {
   display: grid;
@@ -665,6 +667,7 @@ del.struck {
     grid-column: 1 / -1;
   }
   .names[data-big] span {
+    padding: 8px 0;
     font-size: 1.5rem;
   }
 }

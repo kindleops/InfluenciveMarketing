@@ -166,7 +166,7 @@ const retirement: Piece = {
   ],
   cuts: [
     { key: "reply", name: "The reply", to: "To the bakery owner’s accountant", title: "Your client’s two shops", open: "You asked for this in writing. Two shops, two states, one answer each.", lines: ["counts", "midnight"], close: "If she would like one plan for both shops, I can show you both what the year looks like." },
-    { key: "letter", name: "The newsletter", to: "To accountants we work with, on Monday", title: "The letter in the drawer", open: "Your clients may have had one of these.", lines: ["letter", "ira"], close: "Forward the piece to anyone with staff in more than one state." },
+    { key: "letter", name: "The newsletter", to: "To accountants we work with, on Monday", title: "The letter in the drawer", open: "Somebody you advise may have had one of these.", lines: ["letter", "ira"], close: "Forward the piece to anyone with staff in more than one state." },
     { key: "talk", name: "The talk", to: "Ten minutes at a small business lunch", title: "Two shops, two states", open: "I want to tell you about a bakery.", lines: ["own", "counts", "midnight"], close: "Who here has had the letter?" },
   ],
   after: "Five employers who read it were already talking to us. Two of them chose the state program, on our advice.",

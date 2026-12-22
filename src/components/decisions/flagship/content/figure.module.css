@@ -52,8 +52,10 @@
   }
   .plate:is([data-plate="roof"], [data-plate="line"]) svg {
     height: auto;
-    margin-top: 48px;
     overflow: visible;
+  }
+  .plate:is([data-plate="roof"], [data-plate="line"]) {
+    padding-top: 48px;
   }
   .figure .plate p {
     left: var(--px);
