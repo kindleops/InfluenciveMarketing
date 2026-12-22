@@ -12,7 +12,7 @@ import { guides } from "@/content/library/guides";
 import { playbooks } from "@/content/library/playbooks";
 import { research } from "@/content/library/research";
 import { gate, textOf, type GateKind } from "@/seo/quality";
-import { allEntries, brokenRelated, publishedCombos } from "@/seo/registry";
+import { allEntries, brokenRelated, published, publishedCombos } from "@/seo/registry";
 
 /*
  * The commercial SEO and library layer. Content rules first (no network),
@@ -235,6 +235,8 @@ test.describe("seo rendering", () => {
   test("unpublished routes 404 and empty hubs are not indexed", async ({ page, request }) => {
     if (!locationPages.length) expect((await request.get("/locations")).status()).toBe(404);
     expect((await request.get("/services/not-a-service")).status()).toBe(404);
+    // Every service, whether its folder is static or shared, answers an industry it has no page for with a 404.
+    for (const p of published.services) expect((await request.get(`/services/${p.slug}/not-an-industry`)).status(), p.slug).toBe(404);
     const unbuilt = ["seo/fintech", "branding/home-services"].find((c) => !publishedCombos.some((x) => `${x.service}/${x.industry}` === c));
     if (unbuilt) expect((await request.get(`/services/${unbuilt}`)).status()).toBe(404);
     if (!research.length) {

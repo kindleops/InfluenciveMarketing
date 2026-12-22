@@ -11,6 +11,9 @@ type Props = { params: Promise<{ industry: string }> };
 
 const withSlug = async (params: Props["params"]) => ({ slug: "local-seo", industry: (await params).industry });
 
+// Only the published pairs exist: anything else is a 404, as it is under services/[slug].
+export const dynamicParams = false;
+
 export function generateStaticParams() {
   return publishedCombos.filter((c) => c.service === "local-seo").map((c) => ({ industry: c.industry }));
 }
