@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 import { usePathname } from "next/navigation";
 import Lenis from "lenis";
 import { prefersReducedMotion } from "@/lib/motion";
@@ -36,7 +36,12 @@ export function SmoothScroll() {
     };
   }, []);
 
+  // A link to another page starts at its top. The first load keeps whatever
+  // position the reader or the browser has already set.
+  const shown = useRef(pathname);
   useEffect(() => {
+    if (shown.current === pathname) return;
+    shown.current = pathname;
     if (window.location.hash) return;
     lenis?.scrollTo(0, { immediate: true, force: true });
   }, [pathname]);
