@@ -224,7 +224,7 @@ test.describe("in the browser", () => {
     test(`the text over the wall never runs into the pages at ${w}`, async ({ page }) => {
       await page.setViewportSize({ width: w, height: 1000 });
       await page.emulateMedia({ reducedMotion: "reduce" });
-      await visit(page, "fintech");
+      await visit(page, "/services/web-design/fintech");
       await request(page, 0).click();
       await note(page).getByRole("radio").nth(1).check();
       await send(page).click();
