@@ -31,6 +31,12 @@ const stage = (page: Page) => atlas(page).locator("section").first();
 /** Click the label around a native radio, as a pointer would. */
 const pick = (page: Page, name: string | RegExp) => atlas(page).locator("label").filter({ has: page.getByRole("radio", { name }) }).click();
 const plane = (page: Page) => stage(page).locator("[class*='_plane']").first();
+/** Open a page once it is hydrated: the site's smooth scroll returns to the top on arrival, so scroll only after that. */
+async function open(page: Page, url: string) {
+  await page.goto(url, { waitUntil: "networkidle" });
+  await expect(stage(page)).toHaveAttribute("data-mode", /live|still/);
+  await page.waitForTimeout(150);
+}
 
 async function axe(page: Page) {
   await page.addScriptTag({ path: AXE_PATH });
@@ -82,7 +88,7 @@ test.describe("in the browser", () => {
 
   test("keyword, catchment, office and comparison work by pointer", async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
-    await page.goto(DENTAL, { waitUntil: "networkidle" });
+    await open(page, DENTAL);
     await atlas(page).scrollIntoViewIfNeeded();
     // Keyword: the grid is re-read.
     await pick(page, /dental implants/);
@@ -111,7 +117,7 @@ test.describe("in the browser", () => {
 
   test("the controls and the journey work by keyboard", async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
-    await page.goto(DENTAL, { waitUntil: "networkidle" });
+    await open(page, DENTAL);
     await atlas(page).scrollIntoViewIfNeeded();
     const first = atlas(page).getByRole("radio", { name: /dentist near me/ });
     await first.focus();
@@ -148,7 +154,7 @@ test.describe("in the browser", () => {
 
   test("the tour plays on its own, pauses, and stops off screen", async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
-    await page.goto(DENTAL, { waitUntil: "networkidle" });
+    await open(page, DENTAL);
     await atlas(page).evaluate((el) => window.scrollTo(0, el.getBoundingClientRect().top + window.scrollY));
     await expect(stage(page)).toHaveAttribute("data-mode", "live");
     const pause = atlas(page).getByRole("button", { name: "Pause the tour" });
@@ -177,7 +183,7 @@ test.describe("in the browser", () => {
     await page.emulateMedia({ reducedMotion: "reduce" });
     for (const width of [1440, 390]) {
       await page.setViewportSize({ width, height: 900 });
-      await page.goto(DENTAL, { waitUntil: "networkidle" });
+      await open(page, DENTAL);
       await atlas(page).scrollIntoViewIfNeeded();
       await expect(stage(page)).toHaveAttribute("data-mode", "still");
       await expect(atlas(page).getByRole("button", { name: /tour/ })).toBeHidden();
@@ -192,7 +198,7 @@ test.describe("in the browser", () => {
 
   test("with script the grid is drawn flat over the map, and on a phone the controls sit right under it", async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
-    await page.goto(DENTAL, { waitUntil: "networkidle" });
+    await open(page, DENTAL);
     await atlas(page).scrollIntoViewIfNeeded();
     await expect(stage(page)).toHaveAttribute("data-flat", "");
     // The plane holds only the map; nothing on it keeps its own 3D context.
@@ -232,7 +238,7 @@ test.describe("in the browser", () => {
 
   test("a district read from the panel is read on the map; names stand clear of the panels", async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
-    await page.goto(DENTAL, { waitUntil: "networkidle" });
+    await open(page, DENTAL);
     await atlas(page).evaluate((el) => window.scrollTo(0, el.getBoundingClientRect().top + window.scrollY));
     await atlas(page).getByRole("button", { name: "Pause the tour" }).click();
     const rows = atlas(page).locator("button[aria-pressed]");
@@ -260,6 +266,14 @@ test.describe("in the browser", () => {
         .map(([t]) => t);
     });
     expect(cut).toEqual([]);
+    // No grid point is sliced by a panel's edge: near one, it has faded.
+    const sliced = await stage(page).evaluate((el) => {
+      const edges = [...el.querySelectorAll("[data-edge]")].map((x) => x.getBoundingClientRect());
+      return [...el.querySelectorAll("[data-k^='g']:not([data-under]):not([data-edge]) [data-puck]")]
+        .map((x) => x.getBoundingClientRect())
+        .filter((r) => r.width > 0 && edges.some((b) => r.right > b.left && r.left < b.right && r.bottom > b.top && r.top < b.bottom)).length;
+    });
+    expect(sliced).toBe(0);
     // Again: the district lets go.
     await rows.first().click();
     await expect(rows.first()).toHaveAttribute("aria-pressed", "false");
@@ -267,9 +281,82 @@ test.describe("in the browser", () => {
     await expect(stage(page).locator("[data-fade]")).toHaveCount(0);
   });
 
+  test("who is first is counted and read by district; the inspector fits each step", async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await open(page, DENTAL);
+    await atlas(page).evaluate((el) => window.scrollTo(0, el.getBoundingClientRect().top + window.scrollY));
+    await atlas(page).getByRole("button", { name: "Pause the tour" }).click();
+    const panel = atlas(page).locator('[role="tabpanel"]:not([hidden])');
+    // A listing's view: each district's line says something of its own.
+    const subs = await panel.locator("[class*='_dName'] small").allTextContents();
+    expect(subs.length).toBeGreaterThanOrEqual(2);
+    for (const t of subs) expect(t).toMatch(/^Average position (\d+\.\d|20\+)$/);
+    await pick(page, "Who is first");
+    // The segment carries a figure, the same one the panel reads large.
+    const seg = (await atlas(page).locator("label:has(input[value='lead']) [class*='_viewNum']").textContent())?.trim();
+    expect(seg).toMatch(/^\d+$/);
+    await expect(panel.locator("[class*='_bigNum']")).toHaveText(seg ?? "");
+    // The districts follow the view: first places, dots in each leader's colour.
+    await expect(panel.locator("[class*='_wellHead']")).toContainText("Who is first, by district");
+    expect(await panel.locator("[class*='_dots'] i[data-lead]").count()).toBeGreaterThan(5);
+    expect(await panel.locator("[class*='_dots'] i[data-band]").count()).toBe(0);
+    // The inspector is as tall as the step it shows.
+    for (const t of ["Coverage", "Search", "Profile", "Call"]) {
+      await atlas(page).getByRole("tab", { name: new RegExp(t) }).click();
+      // Once the glass has eased to it.
+      await expect
+        .poll(
+          () =>
+            atlas(page).evaluate((el) => {
+              const b = el.querySelector("[class*='_inspector']")!.getBoundingClientRect().height;
+              const p = el.querySelector<HTMLElement>('[role="tabpanel"]:not([hidden])')!.offsetHeight;
+              return Math.abs(b - p);
+            }),
+          { message: t, timeout: 4000 },
+        )
+        .toBeLessThan(3);
+    }
+  });
+
+  test("on a phone the step names are whole and a pinned district stays in the map's window", async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 720 });
+    await open(page, DENTAL);
+    await atlas(page).scrollIntoViewIfNeeded();
+    const clipped = await atlas(page).evaluate((el) => {
+      const rail = el.querySelector('[role="tablist"]')!.closest("[class*='_rail']")!.getBoundingClientRect();
+      return [...el.querySelectorAll<HTMLElement>('[role="tab"]')]
+        .filter((t) => {
+          const r = t.getBoundingClientRect();
+          return r.left < rail.left || r.right > rail.right || t.scrollWidth > t.clientWidth + 1;
+        })
+        .map((t) => t.textContent);
+    });
+    expect(clipped).toEqual([]);
+    await page.setViewportSize({ width: 390, height: 844 });
+    await atlas(page).getByRole("button", { name: "Pause the tour" }).click();
+    const rows = atlas(page).locator("button[aria-pressed]");
+    for (const i of [0, 1, 2]) {
+      await rows.nth(i).scrollIntoViewIfNeeded();
+      await rows.nth(i).click();
+      await page.waitForTimeout(2600);
+      const where = await stage(page).evaluate((el) => {
+        const f = el.querySelector<HTMLElement>("[data-focus]");
+        const label = f?.firstElementChild;
+        const w = el.querySelector("[class*='_world']")!.getBoundingClientRect();
+        const sheet = el.querySelector("[class*='_sheet']")!.getBoundingClientRect();
+        if (!f || !label || f.hasAttribute("data-under")) return "hidden";
+        const r = label.getBoundingClientRect();
+        const bottom = Math.min(w.bottom, sheet.top, window.innerHeight);
+        return r.width > 0 && r.top >= Math.max(w.top, 0) && r.bottom <= bottom && r.left >= w.left && r.right <= w.right ? "in" : `out ${Math.round(r.top)}`;
+      });
+      expect(where, `row ${i}`).toBe("in");
+      await rows.nth(i).click();
+    }
+  });
+
   test("on a phone every control is at least 44px high", async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
-    await page.goto(DENTAL, { waitUntil: "networkidle" });
+    await open(page, DENTAL);
     await atlas(page).scrollIntoViewIfNeeded();
     const small = await stage(page).evaluate((el) =>
       [...el.querySelectorAll<HTMLElement>("label:has(input[type=radio]), input[type=range], button")]
@@ -282,7 +369,7 @@ test.describe("in the browser", () => {
 
   test("labelled as an example everywhere it shows figures", async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
-    await page.goto(DENTAL, { waitUntil: "networkidle" });
+    await open(page, DENTAL);
     await expect(atlas(page).getByText(ATLAS["dental-medical-practices"].label)).toBeVisible();
     await expect(atlas(page).locator('[role="tabpanel"]:not([hidden])')).toContainText(/simulated/i);
     for (const t of ["Search", "Profile", "Reviews", "Call", "Booked"]) {
@@ -306,7 +393,7 @@ test.describe("in the browser", () => {
     }
     for (const width of [1440, 390]) {
       await page.setViewportSize({ width, height: 900 });
-      await page.goto(DENTAL, { waitUntil: "networkidle" });
+      await open(page, DENTAL);
       await atlas(page).scrollIntoViewIfNeeded();
       await atlas(page).getByRole("button", { name: "Pause the tour" }).click();
       expect(await axe(page), `at ${width}`).toEqual([]);

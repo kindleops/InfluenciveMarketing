@@ -75,6 +75,20 @@ function arc(a: Pt, b: Pt) {
  * The names on the map, set upright like a map app's labels once script runs
  * (the server draws them on the ground): town districts by rank, parks, water.
  */
+type Box = { l: number; r: number; t: number; b: number };
+/** Desktop: the glass panels and the rail over the map, relative to the overlay. */
+const edgesOf = (ov: HTMLElement | null, st: HTMLElement | null): Box[] => {
+  if (!ov || !st || !matchMedia("(min-width: 1100px)").matches) return [];
+  const o = ov.getBoundingClientRect();
+  return [...st.querySelectorAll<HTMLElement>("[data-edge]")].map((el) => {
+    const r = el.getBoundingClientRect();
+    return { l: r.left - o.left, r: r.right - o.left, t: r.top - o.top, b: r.bottom - o.top };
+  });
+};
+/** A grid point fades before a panel's edge would slice it. */
+const EDGE = 12;
+const nearEdge = (b: Box, cuts: Box[]) => cuts.some((c) => b.r > c.l - EDGE && b.l < c.r + EDGE && b.b > c.t - EDGE && b.t < c.b + EDGE);
+
 const MAJOR = new Set(["Larkfield", "Harbor Row", "Northgate", "Old Mill"]);
 const NAMES: { name: string; at: Pt; kind: "district" | "park" | "water"; rank: 1 | 2 }[] = [
   ...DISTRICTS.map((d) => ({ name: d.name, at: d.at, kind: d.park ? ("park" as const) : ("district" as const), rank: MAJOR.has(d.name) ? (1 as const) : (2 as const) })),
@@ -156,7 +170,8 @@ export function Atlas({
   const inCount = inR.filter(Boolean).length;
   const firstAt = (id: string) => points.filter((_, i) => inR[i] && ranks[id][i] === 1).length;
   const lead = view === "lead";
-  const top = lead ? { own: firstAt("own"), a: firstAt("a"), b: firstAt("b") } : { own: count("own"), a: count("a"), b: count("b") };
+  /** Each listing's segment counts its top-three points; "Who is first" counts the business's first places. */
+  const top = { own: count("own"), a: count("a"), b: count("b"), lead: firstAt("own") };
   const avg = inCount ? points.reduce((t, _, i) => t + (inR[i] ? Math.min(ranks.own[i], OUT) : 0), 0) / inCount : 0;
 
   // Districts inside the catchment: each point goes to its nearest name.
@@ -185,6 +200,7 @@ export function Atlas({
     const all = [own, ...rivals, ...others];
     return order(searcher, all, data.journey.keyword, data.keywords[data.journey.keyword].reach, seed + data.journey.keyword).slice(0, 3);
   }, [own, rivals, others, searcher, data.journey.keyword, data.keywords, seed]);
+  const who = view === "a" ? data.rivals[0].short : view === "b" ? data.rivals[1].short : data.own.short;
   const nameOf = (id: string) => (id === "own" ? data.own.name : (data.rivals.find((r) => r.id === id)?.name ?? "Another listing"));
 
   // ---- Camera ---------------------------------------------------------------
@@ -205,6 +221,9 @@ export function Atlas({
     const pinned = step === 0 && dPin ? districts.find(([d]) => d === dPin) : undefined;
     if (pinned) {
       const c = pinned[1].reduce((t, i) => ({ x: t.x + points[i].x / pinned[1].length, y: t.y + points[i].y / pinned[1].length }), { x: 0, y: 0 });
+      // A phone's map window is small: frame the district's name with its points.
+      const nm = NAMES.find((x) => x.name === pinned[0])?.at ?? c;
+      if (n === 5) return { f: { x: (nm.x * 2 + c.x) / 3, y: (nm.y * 2 + c.y) / 3 }, z: 1.14 };
       return { f: { x: (c.x * 2 + here.at.x) / 3, y: (c.y * 2 + here.at.y) / 3 }, z: 1.14 };
     }
     return shots[step];
@@ -248,7 +267,12 @@ export function Atlas({
     sweepN: 0,
     raf: 0,
     late: 0,
+    /** A grid point's puck around its ground point, per unit of scale (read at rest). */
+    pk: null as { l: number; r: number; t: number; b: number } | null,
+    at: new Map<string, { x: number; y: number; s: number }>(),
   });
+
+  const edges = () => edgesOf(flatRef.current, root.current);
 
   /**
    * Who gives way, once things are at rest: a grid point under a pin's label
@@ -277,6 +301,9 @@ export function Atlas({
     // Names stay out of the far mist, where they would read as smudges.
     const mist = world && root.current ? world.top + world.height * (parseFloat(getComputedStyle(root.current).getPropertyValue("--names-top")) || 0) : 0;
     const pucks: DOMRect[] = [];
+    const e = eng.current;
+    const cuts = edges();
+    const o = flatRef.current?.getBoundingClientRect();
     for (const [key, el] of all) {
       if (key[0] !== "g") continue;
       const puck = el.querySelector<HTMLElement>("[data-puck]");
@@ -284,7 +311,16 @@ export function Atlas({
       const r = puck.getBoundingClientRect();
       const under = boxes.some((b) => over(r, b, 2));
       el.toggleAttribute("data-under", under);
-      if (!under && !el.hasAttribute("data-fade")) pucks.push(r);
+      const rel = o ? { l: r.left - o.left, r: r.right - o.left, t: r.top - o.top, b: r.bottom - o.top } : null;
+      const edge = !!rel && nearEdge(rel, cuts);
+      el.toggleAttribute("data-edge", edge);
+      // Learn the puck's extent around its ground point, for the frames in motion.
+      const a = e.at.get(key);
+      if (rel && a && a.s > 0 && r.width > 0) {
+        const pk = { l: (rel.l - a.x) / a.s, r: (rel.r - a.x) / a.s, t: (rel.t - a.y) / a.s, b: (rel.b - a.y) / a.s };
+        e.pk = e.pk ? { l: Math.min(e.pk.l, pk.l), r: Math.max(e.pk.r, pk.r), t: Math.min(e.pk.t, pk.t), b: Math.max(e.pk.b, pk.b) } : pk;
+      }
+      if (!under && !edge && !el.hasAttribute("data-fade")) pucks.push(r);
     }
     // A name the panel is reading stands over the grid; the others give way to it.
     // The drive, while it is shown: names step off the line rather than sit on it.
@@ -346,6 +382,7 @@ export function Atlas({
         y: mix(e.cam.from.y, e.cam.to.y, kc),
         z: mix(e.cam.from.z, e.cam.to.z, kc),
       };
+      const cuts = e.pk ? edges() : [];
       const m = matrix(g, c);
       pl.style.transform = m.toString();
       for (const [key, el] of marks()) {
@@ -360,6 +397,14 @@ export function Atlas({
         const name = key[0] === "n";
         const sc = name ? Math.min(1.1, Math.max(0.84, p.k)) : g.z0 * c.z * p.k;
         el.style.transform = `translate(${p.x.toFixed(1)}px, ${p.y.toFixed(1)}px) scale(${sc.toFixed(3)})`;
+        if (key[0] === "g") {
+          e.at.set(key, { x: p.x, y: p.y, s: sc });
+          const pk = e.pk;
+          if (pk) {
+            const edge = nearEdge({ l: p.x + pk.l * sc, r: p.x + pk.r * sc, t: p.y + pk.t * sc, b: p.y + pk.b * sc }, cuts);
+            if (edge !== el.hasAttribute("data-edge")) el.toggleAttribute("data-edge", edge);
+          }
+        }
         el.style.zIndex = name ? "1" : String(Math.round(p.y) + (key[0] === "g" ? 2000 : 8000));
       }
       if (e.ring) {
@@ -610,7 +655,9 @@ export function Atlas({
     say.current = false;
     setAnnounce(
       step === 0
-        ? `${keyword.q}, ${here.name}: ${view === "own" ? data.own.name : view === "lead" ? "who is first" : nameOf(view)} in the top three at ${view === "lead" ? top.own : top[view]} of ${inCount} points within ${mi(radius)}. Simulated.`
+        ? view === "lead"
+          ? `${keyword.q}, ${here.name}: ${data.own.name} first at ${top.lead} of ${inCount} points within ${mi(radius)}. Simulated.`
+          : `${keyword.q}, ${here.name}: ${view === "own" ? data.own.name : nameOf(view)} in the top three at ${top[view]} of ${inCount} points within ${mi(radius)}. Simulated.`
         : `${STEPS[step]}.`,
     );
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -629,11 +676,38 @@ export function Atlas({
     const sh = sheetRef.current;
     const w = worldRef.current;
     if (!sh || !w || !matchMedia("(max-width: 759px)").matches) return;
-    const want = w.offsetHeight - 40;
+    // Scrolling back up brings the site's header back, and the map sits just below it.
+    const head = (parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--header-h")) || 64) + 12;
+    const want = head + w.offsetHeight - 40;
     const top = sh.getBoundingClientRect().top;
     if (top > want * 0.6) return;
     window.scrollBy({ top: top - want, behavior: mode === "live" ? "smooth" : "auto" });
   };
+
+  // Desktop: the inspector is as tall as the step it shows, easing between steps.
+  // (Tablet and phone stack the steps in one cell instead; see the stylesheet.)
+  useEffect(() => {
+    const box = root.current?.querySelector<HTMLElement>(`.${s.inspector}`);
+    if (!box) return;
+    const panels = [...box.querySelectorAll<HTMLElement>('[role="tabpanel"]')];
+    const wide = matchMedia("(min-width: 1100px)");
+    const fit = () => {
+      const p = panels.find((x) => !x.hidden);
+      if (!wide.matches || !p) {
+        box.style.height = "";
+        return;
+      }
+      box.style.height = `${p.offsetHeight}px`;
+    };
+    const ro = new ResizeObserver(fit);
+    panels.forEach((p) => ro.observe(p));
+    wide.addEventListener("change", fit);
+    fit();
+    return () => {
+      ro.disconnect();
+      wide.removeEventListener("change", fit);
+    };
+  }, []);
 
   const onTabKey = (e: KeyboardEvent<HTMLButtonElement>, i: number) => {
     const k = e.key;
@@ -853,7 +927,7 @@ export function Atlas({
 
       <div className={s.sheet} data-occ="" ref={sheetRef}>
         {/* Controls */}
-        <LiquidGlass className={`${s.glass} ${s.console}`} contentClassName={s.consoleIn} bevel={12} scale={30} data-occ="">
+        <LiquidGlass className={`${s.glass} ${s.console}`} contentClassName={s.consoleIn} bevel={12} scale={30} data-occ="" data-edge="">
           <fieldset className={s.group}>
             <legend className={s.legend}>Search</legend>
             <div className={s.kws} ref={kwsRef}>
@@ -925,7 +999,7 @@ export function Atlas({
         </LiquidGlass>
 
         {/* The journey rail and the tour control. */}
-        <div className={s.rail} ref={railRef} data-occ="">
+        <div className={s.rail} ref={railRef} data-occ="" data-edge="">
           <button
             type="button"
             className={s.play}
@@ -976,7 +1050,7 @@ export function Atlas({
         </div>
 
         {/* What the step shows. */}
-        <LiquidGlass className={`${s.glass} ${s.inspector}`} contentClassName={s.inspectorIn} bevel={12} scale={30} data-occ="">
+        <LiquidGlass className={`${s.glass} ${s.inspector}`} contentClassName={s.inspectorIn} bevel={12} scale={30} data-occ="" data-edge="">
           <div role="tabpanel" id={`${uid}-p0`} aria-labelledby={`${uid}-t0`} hidden={step !== 0} className={s.panel}>
             <p className={s.pHead}>
               <span>Simulated coverage</span>
@@ -998,22 +1072,14 @@ export function Atlas({
                       <span className={s.swatch} data-v={v} aria-hidden="true" />
                       {v === "own" ? data.own.short : v === "a" ? data.rivals[0].short : v === "b" ? data.rivals[1].short : "Who is first"}
                     </span>
-                    {v === "lead" ? (
-                      <span className={s.viewNum} data-tri="" aria-hidden="true">
-                        <i />
-                        <i />
-                        <i />
-                      </span>
-                    ) : (
-                      <Roll className={s.viewNum} v={top[v]} ms={700} />
-                    )}
+                    <Roll className={s.viewNum} v={top[v]} ms={700} />
                   </label>
                 ))}
               </div>
-              <p className={s.viewsKey}>{lead ? "Points where each is first on the map" : "Points in the map’s top three"}</p>
+              <p className={s.viewsKey}>Points in each one’s top three · {data.own.short} first</p>
             </fieldset>
             <div className={s.big}>
-              <Roll className={s.bigNum} v={view === "a" ? top.a : view === "b" ? top.b : top.own} />
+              <Roll className={s.bigNum} v={top[view]} />
               <span className={s.bigOf}>
                 {lead
                   ? `of ${inCount} points within ${mi(radius)} have ${data.own.name} first on the map.`
@@ -1028,15 +1094,17 @@ export function Atlas({
             </div>
             <div className={s.dWell}>
               <p className={s.wellHead}>
-                <span>{data.own.short} by district</span>
-                <span>Top three</span>
+                <span>{lead ? "Who is first, by district" : `${who} by district`}</span>
+                <span>{lead ? `${data.own.short} first` : "Top three"}</span>
               </p>
               <ul className={s.dList} role="list">
                 {districts.map(([name, idx]) => {
                   const firsts: Record<string, number> = {};
                   idx.forEach((i) => (firsts[leader(i)] = (firsts[leader(i)] ?? 0) + 1));
-                  const first = Object.entries(firsts).sort((a, b) => b[1] - a[1])[0][0];
-                  const inTop = idx.filter((i) => ranks.own[i] <= 3).length;
+                  const byLead = Object.entries(firsts).sort((a, b) => b[1] - a[1]);
+                  const most = byLead.length > 1 && byLead[0][1] === byLead[1][1] ? null : byLead[0][0];
+                  const hits = lead ? (firsts.own ?? 0) : idx.filter((i) => shown(i) <= 3).length;
+                  const mean = idx.reduce((t, i) => t + Math.min(shown(i), OUT), 0) / idx.length;
                   return (
                     <li key={name}>
                       <button
@@ -1047,6 +1115,7 @@ export function Atlas({
                         onClick={() => {
                           setPlaying(false);
                           setDPin((d) => (d === name ? null : name));
+                          if (dPin !== name) reveal();
                         }}
                         onPointerEnter={(e) => e.pointerType === "mouse" && setDHover(name)}
                         onPointerLeave={() => setDHover(null)}
@@ -1054,20 +1123,26 @@ export function Atlas({
                         <span className={s.dName}>
                           {name}
                           <small>
-                            First: {first === "own" ? data.own.short : first === "other" ? "another listing" : data.rivals.find((r) => r.id === first)?.short}
+                            {lead
+                              ? most === null
+                                ? "Shared lead"
+                                : most === "other"
+                                  ? "Mostly other listings"
+                                  : `Mostly ${most === "own" ? data.own.short : data.rivals.find((r) => r.id === most)?.short}`
+                              : `Average position ${mean >= 20.5 ? "20+" : mean.toFixed(1)}`}
                           </small>
                         </span>
                         <span className={s.dots} aria-hidden="true">
-                          {idx.map((i) => (
-                            <i key={i} data-band={band(ranks.own[i])} />
-                          ))}
+                          {idx.map((i) => (lead ? <i key={i} data-lead={leader(i)} /> : <i key={i} data-band={band(shown(i))} />))}
                         </span>
                         <span className={s.dCount}>
-                          <b>{inTop}</b> of {idx.length}
+                          <b>{hits}</b> of {idx.length}
                         </span>
                         <span className={s.sr}>
                           {" "}
-                          points in the top three; position at each point: {idx.map((i) => label(ranks.own[i])).join(", ")}
+                          {lead
+                            ? `points with ${data.own.short} first; first at each point: ${idx.map((i) => (leader(i) === "other" ? "another listing" : nameOf(leader(i)))).join(", ")}`
+                            : `points in the top three; position at each point: ${idx.map((i) => label(shown(i))).join(", ")}`}
                         </span>
                       </button>
                     </li>
@@ -1075,12 +1150,21 @@ export function Atlas({
                 })}
               </ul>
             </div>
-            <p className={s.key}>
-              <span data-band="top">1–3</span>
-              <span data-band="mid">4–10</span>
-              <span data-band="low">11–20</span>
-              <span data-band="out">20+</span>
-            </p>
+            {lead ? (
+              <p className={s.key}>
+                <span data-lead="own">{data.own.short}</span>
+                <span data-lead="a">{data.rivals[0].short}</span>
+                <span data-lead="b">{data.rivals[1].short}</span>
+                <span data-lead="other">Other</span>
+              </p>
+            ) : (
+              <p className={s.key}>
+                <span data-band="top">1–3</span>
+                <span data-band="mid">4–10</span>
+                <span data-band="low">11–20</span>
+                <span data-band="out">20+</span>
+              </p>
+            )}
           </div>
 
           <div role="tabpanel" id={`${uid}-p1`} aria-labelledby={`${uid}-t1`} hidden={step !== 1} className={s.panel}>
