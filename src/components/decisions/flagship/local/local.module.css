@@ -41,7 +41,7 @@
   --ink-3: #40435b;
   --line: rgb(23 24 43 / 0.1);
   --ind: #4146a6;
-  --names-top: 0.37;
+  --names-top: 0.45;
   --spruce: #1f6b58;
   --ochre: #7f520e;
   --oxide: #9a3b2b;
@@ -817,7 +817,7 @@
   --lg-bright: 1.05;
   --lg-sat: 1.25;
   /* Clearer below, denser where the glass's own words sit over the horizon. */
-  --lg-tint: linear-gradient(180deg, rgb(238 236 252 / 0.66), rgb(234 232 251 / 0.4) 96px, rgb(232 230 250 / 0.32) 200px);
+  --lg-tint: linear-gradient(180deg, rgb(240 238 252 / 0.84), rgb(236 234 251 / 0.6) 72px, rgb(234 232 251 / 0.4) 140px, rgb(232 230 250 / 0.32) 220px);
   position: absolute;
   z-index: 3;
   color: var(--ink);
@@ -1320,7 +1320,7 @@ legend.legend + * {
   padding: 0 2px;
   font-size: 12px;
   font-weight: 560;
-  color: var(--ink-3);
+  color: var(--ink-2);
 }
 .chip {
   display: inline-flex;
