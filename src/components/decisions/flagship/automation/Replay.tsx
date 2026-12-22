@@ -266,6 +266,9 @@ const RowLine = memo(function RowLine({ row, day, week, event, left, right, dimL
         </summary>
         <div className={s.open}>
           <div className={s.raw}>
+            <p className={s.full}>
+              {row.who}: {row.ask}
+            </p>
             <p>As it arrived, {clock(row.t)}</p>
             <dl>
               {row.raw.map(([k, v]) => (

@@ -69,7 +69,7 @@ export const fleet: Month = {
     merged: "mixed up",
     refused: "no consent",
     lost: "",
-    passed: "passed round",
+    passed: "passed around",
   },
   trouble: {
     lost: ["went to nobody", "went to nobody"],
@@ -77,7 +77,7 @@ export const fleet: Month = {
     refused: ["was texted without agreeing to it", "were texted without agreeing to it"],
     wrong: ["was pitched as if they were new", "were pitched as if they were new"],
     twice: ["heard from two reps", "heard from two reps"],
-    passed: ["was passed round until the manager took it", "were passed round until the manager took them"],
+    passed: ["was passed around until the manager took it", "were passed around until the manager took them"],
   },
   owner: "Revenue operations",
   first: "Fleets under twenty-five vehicles, for one week",

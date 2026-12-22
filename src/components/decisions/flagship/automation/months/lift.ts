@@ -48,8 +48,8 @@ export const lift: Month = {
   desk,
   business: "Pellworth Lift",
   line: "Lift and forklift rental · Columbus, Ohio",
-  example: "Example. Pellworth Lift is invented, and so are its enquiries, its people and its month. The replay is arithmetic on made up rows.",
-  noun: ["enquiry", "enquiries"],
+  example: "Example. Pellworth Lift is invented, and so are its inquiries, its people and its month. The replay is arithmetic on made up rows.",
+  noun: ["inquiry", "inquiries"],
   lead: "A rental company with four branches and rules nobody has touched in years. Before a rule changes, we run last month through it.",
   rules: leadRules("Someone we already know", desk.match),
   people: [
@@ -73,7 +73,7 @@ export const lift: Month = {
     merged: "mixed up",
     refused: "no consent",
     lost: "",
-    passed: "passed round",
+    passed: "passed around",
   },
   trouble: {
     lost: ["went to nobody", "went to nobody"],
@@ -81,10 +81,10 @@ export const lift: Month = {
     refused: ["was texted without agreeing to it", "were texted without agreeing to it"],
     wrong: ["had to start again with a stranger", "had to start again with a stranger"],
     twice: ["was called by two people", "were called by two people"],
-    passed: ["was passed round until the manager took it", "were passed round until the manager took them"],
+    passed: ["was passed around until the manager took it", "were passed around until the manager took them"],
   },
   owner: "Sales operations",
   first: "Toledo only, for one week",
-  watch: "Unclaimed enquiries at noon and at four",
-  undo: "Put the old rules back with one switch. New enquiries follow the old path from that minute.",
+  watch: "Unclaimed inquiries at noon and at four",
+  undo: "Put the old rules back with one switch. New inquiries follow the old path from that minute.",
 };

@@ -3,7 +3,7 @@ import { monthFor } from "./months";
 import s from "./twice.module.css";
 
 /*
- * Marketing automation's flagship: last month, twice. Every enquiry of one
+ * Marketing automation's flagship: last month, twice. Every inquiry of one
  * month runs down a spine in the order it came. To the left, what happened
  * under the rules the business has today: a rib as long as the wait, and the
  * person who ended up with it. To the right, the same month under a draft.

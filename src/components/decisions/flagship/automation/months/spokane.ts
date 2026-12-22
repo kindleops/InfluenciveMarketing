@@ -69,7 +69,7 @@ export const spokane: Month = {
     merged: "mixed up",
     refused: "no consent",
     lost: "",
-    passed: "passed round",
+    passed: "passed around",
   },
   trouble: {
     lost: ["went to nobody", "went to nobody"],
@@ -77,7 +77,7 @@ export const spokane: Month = {
     refused: ["was texted without written consent", "were texted without written consent"],
     wrong: ["was handed to a different agent than their own", "were handed to a different agent than their own"],
     twice: ["was called by two agents", "were called by two agents"],
-    passed: ["was passed round until the broker took it", "were passed round until the broker took them"],
+    passed: ["was passed around until the broker took it", "were passed around until the broker took them"],
   },
   owner: "The managing broker",
   first: "Rentals only, for one week",

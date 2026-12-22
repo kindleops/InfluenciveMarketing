@@ -37,11 +37,11 @@ const SLUG = "marketing-automation";
 
 const REGISTER: { title: string; text: string; owner: string }[] = [
   { title: "The CRM itself", text: "Objects, fields, stages and the rules for two records of one person, in HubSpot, Salesforce or the CRM you have.", owner: "Operations" },
-  { title: "Capture and routing", text: "Forms, added detail, and rules that give every enquiry an owner by place, size or product. There is always a fallback, and the first reply is timed.", owner: "Sales" },
-  { title: "Scores and stages", text: "What a good fit looks like, agreed with sales, and checked against the enquiries that went on to buy.", owner: "Sales and marketing" },
+  { title: "Capture and routing", text: "Forms, added detail, and rules that give every inquiry an owner by place, size or product. There is always a fallback, and the first reply is timed.", owner: "Sales" },
+  { title: "Scores and stages", text: "What a good fit looks like, agreed with sales, and checked against the inquiries that went on to buy.", owner: "Sales and marketing" },
   { title: "Work a model can help with", text: "Research notes, call summaries, sorting, first drafts. Instructions, inputs and outputs are written down and versioned like code.", owner: "Whoever signs the work" },
   { title: "Checks and limits", text: "Approval before a customer sees anything, a person for the uncertain cases, rules on which data may leave, and a log.", owner: "A named person" },
-  { title: "The map and the alarms", text: "Every automation with its owner and its reason, and an alert when volume drops, errors rise or enquiries stop finding a home.", owner: "Operations" },
+  { title: "The map and the alarms", text: "Every automation with its owner and its reason, and an alert when volume drops, errors rise or inquiries stop finding a home.", owner: "Operations" },
 ];
 
 export function AutomationPage() {
@@ -103,7 +103,7 @@ export function AutomationPage() {
               </li>
             </ol>
             <p className={s.why}>
-              Rules pile up one campaign at a time, until nobody can say what they all do. We treat them the way engineers treat software: written down, owned, tried on real history before they change, and watched afterwards.
+              Rules pile up one campaign at a time, until nobody can say what they all do. We treat them the way engineers treat software: written down, owned, tried on real history before they change, and watched afterward.
             </p>
           </div>
         </section>
@@ -147,7 +147,7 @@ export function AutomationPage() {
             </h2>
             <div>
               <h3>Good work for a model</h3>
-              <p>Reading up on a company before a call. Turning a call into notes. Sorting an enquiry by what it asks for. A first draft of the follow-up.</p>
+              <p>Reading up on a company before a call. Turning a call into notes. Sorting an inquiry by what it asks for. A first draft of the follow-up.</p>
             </div>
             <div>
               <h3>Never left to a model</h3>
@@ -190,8 +190,8 @@ export function AutomationPage() {
             <ol>
               <li>
                 <h3>Map</h3>
-                <p>We list every workflow, field and handoff, and follow a few real enquiries from the first touch to the sale.</p>
-                <p>You get the list, with the gaps and the doubles marked.</p>
+                <p>We list every workflow, field and handoff, and follow a few real inquiries from the first touch to the sale.</p>
+                <p>You get the list, with the gaps and the duplicates marked.</p>
               </li>
               <li>
                 <h3>Design</h3>
@@ -269,9 +269,9 @@ export function AutomationPage() {
           <div className={`${lower.wrap} ${lower.closeGrid}`}>
             <div>
               <h2 id="close-title" className={`${lower.title} ${pm.ink}`}>
-                What happened to last month’s enquiries?
+                What happened to last month’s inquiries?
               </h2>
-              <p className={lower.closeLead}>Tell us which rules you have and where enquiries go missing. We reply with what we would try first, and what we would leave alone.</p>
+              <p className={lower.closeLead}>Tell us which rules you have and where inquiries go missing. We reply with what we would try first, and what we would leave alone.</p>
             </div>
             <Button href={start} size="lg" arrow>
               Start a project

@@ -6,7 +6,7 @@ import { good, type Kind, type Month } from "@/components/decisions/flagship/aut
 
 /*
  * Marketing automation's flagship (src/components/decisions/flagship/automation):
- * one month of enquiries, played under today's rules and under a draft.
+ * one month of inquiries, played under today's rules and under a draft.
  *
  * The contract: the same rules always give the same month; every rule has a
  * consequence, and being too strict or too quick costs something; both
@@ -99,9 +99,9 @@ test.describe("the month", () => {
     await expect(page.locator('[data-row="l18"] [data-side="l"]').first()).toHaveAttribute("data-kind", "lost");
     // The note says so in words.
     await expect(page.getByText("Tell a person").last()).toBeVisible();
-    // Too quick: they are passed round.
+    // Too quick: they are passed around.
     await choose(page, "claim-3");
-    await expect(page.getByRole("button", { name: /passed round until the manager took them/ })).toBeVisible();
+    await expect(page.getByRole("button", { name: /passed around until the manager took them/ })).toBeVisible();
     await page.getByRole("button", { name: "Start from today’s rules" }).click();
     await expect(score(page)).toHaveText(String(count(m, today(m))), { timeout: 8000 });
     await expect(page.getByText("No change yet.")).toBeVisible();

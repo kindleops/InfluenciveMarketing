@@ -418,7 +418,7 @@
 .half[data-side="r"] .sky {
   transform: translate3d(calc((1 - var(--l)) * 100%), 0, 0) scaleX(-1);
 }
-/* Two calls: the rib is split. Passed round: it is cut where it changed hands. */
+/* Two calls: the rib is split. Passed around: it is cut where it changed hands. */
 .half[data-kind="twice"] .rib::after {
   content: "";
   position: absolute;
@@ -533,6 +533,14 @@
 }
 .raw p {
   color: rgb(23 24 44 / 0.74);
+}
+/* The line above is cut short on a narrower screen; here it is whole. */
+.raw .full {
+  display: none;
+  margin-bottom: 6px;
+  font-size: 0.9375rem;
+  font-weight: 560;
+  color: #17182c;
 }
 .raw dl {
   margin-top: 8px;
@@ -767,6 +775,9 @@
 
 /* ---- Narrower ------------------------------------------------------------------------- */
 @media (max-width: 1180px) {
+  .raw .full {
+    display: block;
+  }
   .root {
     --word: 118px;
   }

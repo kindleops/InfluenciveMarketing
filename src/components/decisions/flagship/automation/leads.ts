@@ -4,9 +4,9 @@ import { clock, date, DAY, type Desk, type Outcome, type Row } from "./types";
  * Routing, replayed. Used by every month that is about answering people:
  * the lift company, the software company, the brokerage.
  *
- * A person sees a new enquiry after their usual lag, inside working hours,
+ * A person sees a new inquiry after their usual lag, inside working hours,
  * and once they are free of the one before. A claim window passes an
- * enquiry on when nobody has opened it in time; every pass costs the next
+ * inquiry on when nobody has opened it in time; every pass costs the next
  * person the time to read it, and after three it goes to the manager. A
  * renamed form field empties the column the rules route on, from the 14th.
  */
@@ -50,7 +50,7 @@ export function route(rows: readonly Lead[], desk: Desk, choice: readonly number
   const [open, close] = desk.hours;
   const free: Record<string, number> = {};
   const done: Record<string, Outcome> = {};
-  // Passed on, an enquiry goes round the others in turn.
+  // Passed on, an inquiry goes around the others in turn.
   const ring = Object.keys(desk.lag).filter((k) => k !== "S");
   const inside = (t: number) => Math.floor(t / DAY) % 7 < 5 && t % DAY >= open && t % DAY < close;
   const next = (t: number): number => {
@@ -97,13 +97,13 @@ export function route(rows: readonly Lead[], desk: Desk, choice: readonly number
     if (r.dup) {
       const first = done[r.dup[0]];
       if (match >= r.dup[1] && first) {
-        log.push(`Matched to an earlier enquiry by ${desk.match[match]}. One record, one person: ${desk.name[first.to ?? desk.manager]}.`);
+        log.push(`Matched to an earlier inquiry by ${desk.match[match]}. One record, one person: ${desk.name[first.to ?? desk.manager]}.`);
         return end({ to: first.to, size: 3, kind: refused ? "refused" : "joined", wait: "joined" });
       }
       log.push(`Checked by ${desk.match[match]}. No match, so it became a second person.`);
     }
     if (r.like && match === 2) {
-      log.push(`Matched to an earlier enquiry by ${desk.match[2]}. It was somebody else, and their enquiry disappeared into the first one.`);
+      log.push(`Matched to an earlier inquiry by ${desk.match[2]}. It was somebody else, and their inquiry disappeared into the first one.`);
       return end({ to: done[r.like]?.to ?? null, size: 2880, kind: "merged", wait: "never" });
     }
 

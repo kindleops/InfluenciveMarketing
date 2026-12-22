@@ -1,5 +1,5 @@
 /*
- * Last month, twice. Thirty or so real-looking enquiries, run once under the
+ * Last month, twice. Thirty or so real-looking inquiries, run once under the
  * rules a business has today and once under a draft. The rules are ordinary
  * ones and the arithmetic is plain: people have hours, habits and one pair
  * of hands. Every business, person and record is invented.
@@ -64,12 +64,12 @@ export type Desk = {
 
 export type Month = {
   id: string;
-  /** The people who answer, for a month of enquiries. Without it the month is a store's refills. */
+  /** The people who answer, for a month of inquiries. Without it the month is a store's refills. */
   desk?: Desk;
   business: string;
   line: string;
   example: string;
-  /** "Thirty enquiries", "Thirty refills". */
+  /** "Thirty inquiries", "Thirty refills". */
   noun: readonly [one: string, many: string];
   lead: string;
   rules: readonly Rule[];

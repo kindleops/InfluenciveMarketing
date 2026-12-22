@@ -69,5 +69,5 @@ export const filters: Month = {
   owner: "The store manager",
   first: "Pitcher filters only, for two weeks",
   watch: "Replies that say stop, and orders placed twice",
-  undo: "Put the old rules back with one switch. Reminders already queued are cancelled.",
+  undo: "Put the old rules back with one switch. Reminders already queued are canceled.",
 };
