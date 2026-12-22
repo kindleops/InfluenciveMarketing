@@ -273,6 +273,16 @@ test.describe("the season in the browser", () => {
     const list = (await root(page).locator("#season-weeks").boundingBox())!;
     const cloth = (await root(page).locator("svg:has(pattern)").boundingBox())!;
     expect(Math.abs(list.y + list.height - (cloth.y + cloth.height))).toBeLessThan(3);
+    // With the platforms' figures beside ours, every week keeps its words inside its own row.
+    await root(page).getByRole("switch", { name: /platform claims/ }).click();
+    const spill = await root(page).locator("#season-weeks li button").evaluateAll((els) =>
+      els.flatMap((b) => {
+        const r = b.getBoundingClientRect();
+        const out = [...b.querySelectorAll("*")].some((c) => c.getBoundingClientRect().bottom > r.bottom + 1 || c.getBoundingClientRect().top < r.top - 1);
+        return out || r.height < 44 ? [`${b.textContent} ${Math.round(r.height)}px`] : [];
+      }),
+    );
+    expect(spill).toEqual([]);
     await root(page).getByRole("button", { name: "Show the last four weeks" }).click();
     expect(await shown()).toBe(4);
   });

@@ -1459,7 +1459,7 @@
     display: none;
   }
   .weeks[data-all] {
-    --tall: 512px;
+    --tall: 768px;
   }
   .river:has(> svg) {
     height: auto;
@@ -1474,7 +1474,7 @@
 @media (max-width: 760px) and (scripting: none) {
   .ledger,
   .river {
-    --tall: 512px;
+    --tall: 768px;
   }
 }
 

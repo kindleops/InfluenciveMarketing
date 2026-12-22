@@ -514,7 +514,7 @@ export function Season({ a, who, intro }: { a: Account; who: { mark: string; nam
               </ol>
             </div>
             <div ref={river} className={s.river}>
-              <Weave a={a} top={shown} rows={drawn} w={size.w} least={size.least} pitch={(all && size.fold ? size.tall * 2 : size.tall) / count} lead={size.lead} picked={pick} claims={claims} marked={drawn.some((x) => x.week === past) ? past : null} />
+              <Weave a={a} top={shown} rows={drawn} w={size.w} least={size.least} pitch={(all && size.fold ? size.tall * 3 : size.tall) / count} lead={size.lead} picked={pick} claims={claims} marked={drawn.some((x) => x.week === past) ? past : null} />
             </div>
             <button type="button" className={`${s.quiet} ${s.more}`} data-gone={rows.length > 4 ? undefined : ""} aria-expanded={all} aria-controls="season-weeks" onClick={() => setAll((v) => !v)}>
               {all ? "Show the last four weeks" : `Show the ${num[Math.max(2, rows.length - 4)]} weeks before`}
