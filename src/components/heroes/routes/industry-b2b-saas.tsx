@@ -4,6 +4,7 @@ import { useState } from "react";
 import { HeroCrumbs } from "@/components/landing/HeroCrumbs";
 import pm from "@/components/premium/premium.module.css";
 import { Button } from "@/components/ui/Button";
+import { HERO_SERIFS } from "@/components/pages/fonts";
 import type { HeroData } from "../types";
 import s from "./industry-b2b-saas.module.css";
 
@@ -86,7 +87,7 @@ export default function Hero({ data }: { data: HeroData }) {
   const [cohort, setCohort] = useState<Cohort>("25");
   const c = COHORTS.find((x) => x.id === cohort)!;
   return (
-    <section aria-labelledby="page-title" className={s.root}>
+    <section aria-labelledby="page-title" className={s.root} style={HERO_SERIFS}>
       <div className={`container ${s.head}`}>
         <HeroCrumbs crumbs={data.crumbs} className={s.crumbs} />
         <h1 id="page-title" className={`${s.title} ${pm.rise}`}>

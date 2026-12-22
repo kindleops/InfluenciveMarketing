@@ -4,6 +4,7 @@ import { useCallback, useEffect, useRef, useState, type ReactNode } from "react"
 import { HeroCrumbs } from "@/components/landing/HeroCrumbs";
 import pm from "@/components/premium/premium.module.css";
 import { Button } from "@/components/ui/Button";
+import { HERO_SERIFS } from "@/components/pages/fonts";
 import type { HeroData } from "../types";
 import s from "./industry-fintech.module.css";
 
@@ -85,7 +86,7 @@ export default function Hero({ data }: { data: HeroData }) {
   }, [measure]);
 
   return (
-    <section ref={ref} aria-labelledby="page-title" className={s.root}>
+    <section ref={ref} aria-labelledby="page-title" className={s.root} style={HERO_SERIFS}>
       <div className={`container ${s.page}`}>
         <HeroCrumbs crumbs={data.crumbs} className={s.crumbs} />
         <h1 id="page-title" className={`${s.title} ${pm.rise}`}>

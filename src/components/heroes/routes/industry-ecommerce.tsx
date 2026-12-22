@@ -4,6 +4,7 @@ import { useState } from "react";
 import { HeroCrumbs } from "@/components/landing/HeroCrumbs";
 import pm from "@/components/premium/premium.module.css";
 import { Button } from "@/components/ui/Button";
+import { HERO_SERIFS } from "@/components/pages/fonts";
 import type { HeroData } from "../types";
 import s from "./industry-ecommerce.module.css";
 
@@ -79,7 +80,7 @@ export default function Hero({ data }: { data: HeroData }) {
   const g = GLAZES.find((x) => x.id === glaze)!;
   const active = SPOTS.find((x) => x.id === on);
   return (
-    <section aria-labelledby="page-title" className={s.root} data-glaze={glaze}>
+    <section aria-labelledby="page-title" className={s.root} style={HERO_SERIFS} data-glaze={glaze}>
       <span className={s.beam} aria-hidden="true" />
       <div className={`container ${s.frame}`}>
         <div className={s.top}>

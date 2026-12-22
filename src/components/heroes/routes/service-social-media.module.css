@@ -626,6 +626,11 @@
   .phone[data-p="pro"] {
     transform: translateX(50%) rotate(8deg);
   }
+  /* The picture is shown before this text but arrives after it: while the page is still
+     coming in, the text waits for its place instead of being pushed down out of it. */
+  .copy:not(:has(~ .fan)) {
+    display: none;
+  }
 }
 @media (min-width: 700px) and (max-width: 1099px) {
   .slot:nth-child(n + 3) {

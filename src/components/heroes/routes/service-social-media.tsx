@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { HeroCrumbs } from "@/components/landing/HeroCrumbs";
 import { Backdrop, GlowFrame } from "@/components/premium/Premium";
 import { Button } from "@/components/ui/Button";
+import { HERO_SERIFS } from "@/components/pages/fonts";
 import { useReducedMotion } from "@/lib/useReducedMotion";
 import type { HeroData } from "../types";
 import s from "./service-social-media.module.css";
@@ -124,7 +125,7 @@ export default function Hero({ data }: { data: HeroData }) {
     });
 
   return (
-    <section ref={root} aria-labelledby="page-title" className={s.hero} data-live={inView && !reduced ? "" : undefined}>
+    <section ref={root} aria-labelledby="page-title" className={s.hero} style={HERO_SERIFS} data-live={inView && !reduced ? "" : undefined}>
       <Backdrop lightTop="46%" />
       <div className={s.wrap}>
         <HeroCrumbs crumbs={data.crumbs} />

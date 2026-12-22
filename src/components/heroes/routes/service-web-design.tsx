@@ -4,6 +4,7 @@ import { useState, type CSSProperties } from "react";
 import { HeroCrumbs } from "@/components/landing/HeroCrumbs";
 import { Backdrop, GlowFrame } from "@/components/premium/Premium";
 import { Button } from "@/components/ui/Button";
+import { HERO_SERIFS } from "@/components/pages/fonts";
 import type { HeroData } from "../types";
 import s from "./service-web-design.module.css";
 
@@ -30,7 +31,7 @@ function Page({ bp, cols }: { bp: Bp; cols: number }) {
     <div className={s.page} data-bp={bp}>
       <div className={s.layout}>
         <div className={s.nav}>
-          <b>Example &amp; Co.</b>
+          <b>Tansley &amp; Daughters</b>
           <span className={s.links}>
             <span>Tools</span>
             <span>Workshop</span>
@@ -68,7 +69,7 @@ export default function Hero({ data }: { data: HeroData }) {
   const [grid, setGrid] = useState(true);
 
   return (
-    <section aria-labelledby="page-title" className={s.hero}>
+    <section aria-labelledby="page-title" className={s.hero} style={HERO_SERIFS}>
       <Backdrop lightTop="46%" />
       <GlowFrame className={s.glow}>
       <div className={s.sheet} data-grid={grid ? "on" : "off"}>

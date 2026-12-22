@@ -4,6 +4,7 @@ import { useState, type CSSProperties } from "react";
 import { HeroCrumbs } from "@/components/landing/HeroCrumbs";
 import pm from "@/components/premium/premium.module.css";
 import { Button } from "@/components/ui/Button";
+import { HERO_SERIFS } from "@/components/pages/fonts";
 import type { HeroData } from "../types";
 import s from "./industry-dental-medical-practices.module.css";
 
@@ -83,7 +84,7 @@ export default function Hero({ data }: { data: HeroData }) {
   };
 
   return (
-    <section aria-labelledby="page-title" className={s.root}>
+    <section aria-labelledby="page-title" className={s.root} style={HERO_SERIFS}>
       <div className={s.book}>
         <div className={s.head}>
           <div className={s.headTop}>

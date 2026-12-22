@@ -25,3 +25,9 @@ const reading = localFont({
 
 /** Sets --pg-display (Instrument Serif) and --pg-text (Newsreader) on a hero root. */
 export const SERIFS = { "--pg-display": display.style.fontFamily, "--pg-text": reading.style.fontFamily } as CSSProperties;
+
+/**
+ * The same faces under the site's own names, for a hero whose styles already
+ * use them: its text is set in the preloaded copies and does not re-flow.
+ */
+export const HERO_SERIFS = { "--font-serif": display.style.fontFamily, "--font-newsreader": reading.style.fontFamily } as CSSProperties;

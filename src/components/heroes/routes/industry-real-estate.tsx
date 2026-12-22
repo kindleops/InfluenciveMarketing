@@ -2,6 +2,7 @@ import type { CSSProperties } from "react";
 import { HeroCrumbs } from "@/components/landing/HeroCrumbs";
 import pm from "@/components/premium/premium.module.css";
 import { Button } from "@/components/ui/Button";
+import { HERO_SERIFS } from "@/components/pages/fonts";
 import type { HeroData } from "../types";
 import s from "./industry-real-estate.module.css";
 
@@ -208,7 +209,7 @@ function Plat() {
 export default function Hero({ data }: { data: HeroData }) {
   const c = mid(SEL);
   return (
-    <section aria-labelledby="page-title" className={s.root} data-pause-offscreen="">
+    <section aria-labelledby="page-title" className={s.root} style={HERO_SERIFS} data-pause-offscreen="">
       <div className={s.map}>
         <div className={s.sheet}>
           <Plat />

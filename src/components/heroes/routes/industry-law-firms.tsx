@@ -5,6 +5,7 @@ import { HeroCrumbs } from "@/components/landing/HeroCrumbs";
 import { Backdrop } from "@/components/premium/Premium";
 import pm from "@/components/premium/premium.module.css";
 import { Button } from "@/components/ui/Button";
+import { HERO_SERIFS } from "@/components/pages/fonts";
 import type { HeroData } from "../types";
 import s from "./industry-law-firms.module.css";
 
@@ -72,7 +73,7 @@ export default function Hero({ data }: { data: HeroData }) {
   const vm = CALLS.length - answered;
 
   return (
-    <section aria-labelledby="page-title" className={s.root} data-live={live ? "" : undefined}>
+    <section aria-labelledby="page-title" className={s.root} style={HERO_SERIFS} data-live={live ? "" : undefined}>
       {/* The premium backdrop (src/components/premium): the grid, and its light behind the demonstration. */}
       <Backdrop />
       <div className="container">
