@@ -1,4 +1,5 @@
 import type { CSSProperties, ReactNode } from "react";
+import grain from "./grain.png";
 import { draw, type Cut, type Shape } from "./marks";
 import { ratio, type Identity, type Position } from "./identities";
 
@@ -186,6 +187,18 @@ export function Cast({ x, y, w, h, o = 0.3 }: { x: number; y: number; w: number;
   );
 }
 
+/** The tooth of a painted or cut surface, for the inside of a <g clipPath>. One small tile, no filters. */
+export function Grain({ id, x, y, w, h, o, k = 96 }: { id: string; x: number; y: number; w: number; h: number; o: number; k?: number }) {
+  return (
+    <>
+      <pattern id={id} width={k} height={k} patternUnits="userSpaceOnUse">
+        <image href={grain.src} width={k} height={k} />
+      </pattern>
+      <rect x={x} y={y} width={w} height={h} fill={`url(#${id})`} opacity={o} />
+    </>
+  );
+}
+
 /** A linear gradient by id, top to bottom unless turned. */
 export function Lin({ id, stops, x1 = 0, y1 = 0, x2 = 0, y2 = 1 }: { id: string; stops: [number, string, number?][]; x1?: number; y1?: number; x2?: number; y2?: number }) {
   return (
@@ -229,6 +242,8 @@ export type Thing = {
   h: number;
   mark: [x: number, y: number, s: number];
   mm: number;
+  /** Which part survives when its panel is wider than the drawing. The middle, unless the foot matters. */
+  crop?: "xMidYMax";
   /** The setting: a wall, a sky, a table. Left out when the object is cut out. */
   set: (v: View) => ReactNode;
   art: (v: View) => ReactNode;

@@ -133,31 +133,49 @@ export function tiles(s: TilesShape, cut: Cut = "master", fix = 1): Piece[] {
 /** How many moments of the swing a cut draws. */
 export function stringLines(s: StringShape, cut: Cut) {
   const N = Math.round(s.lines);
-  if (cut === "micro") return 2;
+  if (cut === "micro") return 1;
   if (cut === "small") return Math.max(3, Math.ceil(N / 2));
   if (cut === "large") return N + Math.max(2, Math.floor(N / 2));
   return N;
 }
 
+/**
+ * The 16 pixel cut: the whole swing as one solid stroke, full where the string
+ * swings and thin where it is held. Both bellies are four whole pixels wide
+ * with upright sides, and the ends reach the first and last row. Lines any
+ * finer than this turn to grey, so all three positions share it.
+ */
+const SWING = (() => {
+  const [out, inn, m, f, e, node] = [2, 6, 4, 1, 1.2, 1.9];
+  const p = (x: number, y: number) => `${n(x * PX)} ${n(y * PX)}`;
+  // One side of the stroke, and the same side turned half a turn about the crossing.
+  const side = (t: (x: number, y: number) => string) =>
+    `C${t(8 - e - (8 - e - out) * 0.9, (m - f) * 0.35)} ${t(out, (m - f) * 0.55)} ${t(out, m - f)}L${t(out, m + f)}` +
+    `C${t(out, m + f + (3 - f + 1) * 0.45)} ${t(out + (8 - node - out) * 0.1, m + f + (4 - f) * 0.65)} ${t(8 - node, 8)}` +
+    `C${t(8 - node + (8 - inn + node) * 0.9, 8 + (4 - f) * 0.35)} ${t(16 - inn, 8 + (4 - f) * 0.55)} ${t(16 - inn, 12 - f)}L${t(16 - inn, 12 + f)}` +
+    `C${t(16 - inn, 12 + f + (4 - f) * 0.45)} ${t(16 - inn + (inn - 8 - e) * 0.1, 12 + f + (4 - f) * 0.65)} ${t(8 - e, 16)}`;
+  return `M${p(8 - e, 0)}${side(p)}L${p(8 + e, 16)}${side((x, y) => p(16 - x, 16 - y))}Z`;
+})();
+
 /** Each line's swing and weight at a cut, outermost first. */
 function moments(s: StringShape, cut: Cut, fix: number) {
   const N = stringLines(s, cut);
-  const micro = cut === "micro";
-  const base = micro ? 10 : cut === "small" ? s.weight * 1.45 : cut === "large" ? s.weight * (s.lines / N) * 0.98 : s.weight;
-  const inner = micro ? 0.36 : s.inner;
+  const base = cut === "small" ? s.weight * 1.45 : cut === "large" ? s.weight * (s.lines / N) * 0.98 : s.weight;
   return Array.from({ length: N }, (_, i) => {
     const u = i / (N - 1);
-    return { a: s.reach * (1 - (1 - inner) * u ** 1.04) * (s.amp ?? 1), w: base * (1 + fix * (micro ? 0 : 0.4 - 0.5 * u)) };
+    return { a: s.reach * (1 - (1 - s.inner) * u ** 1.04) * (s.amp ?? 1), w: base * (1 + fix * (0.4 - 0.5 * u)) };
   });
 }
 
 /** The narrowest white between two lines at the widest point, in units of 100. */
 export function stringGap(s: StringShape, cut: Cut) {
+  if (cut === "micro") return 0;
   const m = moments({ ...s, amp: 1 }, cut, 1);
   return Math.min(...m.slice(1).map((x, i) => m[i].a - m[i].w / 2 - (x.a + x.w / 2)));
 }
 
 export function string(s: StringShape, cut: Cut = "master", fix = 1): Piece[] {
+  if (cut === "micro") return [{ d: SWING }];
   const top = 5;
   const bot = 95;
   const h = (bot - top) / 2;
@@ -170,7 +188,7 @@ export function string(s: StringShape, cut: Cut = "master", fix = 1): Piece[] {
   let d = "";
   for (const { a, w } of moments(s, cut, fix)) {
     // The lines meet at three points and would clot there; each one thins on its way in.
-    const e = w * (1 - 0.66 * fix * (cut === "micro" ? 0.45 : 1));
+    const e = w * (1 - 0.66 * fix);
     const g = (w - e) / 2;
     d += `M${n(50 - e / 2)} ${top}${half(-a - g, -e / 2, top, 1)}${half(a - g, -e / 2, top + h, 1)}L${n(50 + e / 2)} ${bot}${half(a + g, e / 2, bot, -1)}${half(-a + g, e / 2, top + h, -1)}Z`;
   }

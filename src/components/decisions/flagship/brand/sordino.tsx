@@ -1,52 +1,124 @@
-import { Cast, Lin, Lines, Lock, Mk, Person, Phone, Shadow, T, U, inkOn, pal, wrap, type Thing } from "./parts";
+import { Cast, Grain, Lin, Lines, Lock, Mk, Person, Phone, Shadow, T, U, inkOn, pal, wrap, type Thing } from "./parts";
 
 /* Sordino Hall, applied. Mostly empty, on purpose: the string needs room to move. */
 
+/* Lit only from the ground: lamps at the foot of the wall, and the foyer behind the doors. */
+const LAMPS = [282, 446, 610, 742];
 const HALL: Thing = {
   id: "hall",
   name: "The hall at night",
-  about: "The hall’s blank front wall at night with the mark cut into it, nine meters tall",
+  about: "The hall’s blank front wall at night, lit from the ground, with the mark cut into the stone nine meters tall",
   w: 1200,
   h: 700,
   mark: [360, 92, 440],
   mm: 9200,
-  set: (v) => (
-    <>
-      <Lin id={`${v.uid}-n`} stops={[[0, "#171633"], [0.6, "#3b3768"], [1, "#a77c8c"]]} />
-      <rect width="1200" height="700" fill={`url(#${v.uid}-n)`} />
-      <path d="M0 470H70V430H150V500H200V612H0ZM1010 612V456H1080V410H1160V470H1200V612Z" fill="#12112a" />
-      <rect y="606" width="1200" height="94" fill="#1a1626" />
-    </>
-  ),
-  art: (v) => {
+  crop: "xMidYMax",
+  set: (v) => {
     const c = pal(v);
     const u = v.uid;
     return (
       <>
+        <Lin id={`${u}-n`} stops={[[0, "#12112c"], [0.45, "#2c2a5e"], [0.74, "#6a5a92"], [0.87, "#c08f98"]]} />
+        <rect width="1200" height="700" fill={`url(#${u}-n)`} />
+        <path d="M0 500H46V470H112V520H200V612H0ZM1010 612V492H1064V466H1132V508H1200V612Z" fill="#4b4379" opacity=".7" />
+        <Lin id={`${u}-tn`} stops={[[0, "#141230"], [1, "#2b2450"]]} />
+        <path d="M0 536H84V452H150V546H200V612H0ZM1010 612V520H1090V436H1156V540H1200V612Z" fill={`url(#${u}-tn)`} />
+        <path d="M100 474h7v10h-7zM124 506h7v10h-7zM28 560h7v10h-7zM1106 462h7v10h-7zM1132 494h7v10h-7zM1172 562h7v10h-7z" fill="#ffd2a0" opacity=".8" />
+        {/* wet stone: the wall, the doors and the mark's red come back up in it */}
+        <Lin id={`${u}-pv`} stops={[[0, "#3a3050"], [0.16, "#231d38"], [1, "#100e20"]]} />
+        <rect y="606" width="1200" height="94" fill={`url(#${u}-pv)`} />
+        <Lin id={`${u}-wr`} stops={[[0, "#f3c9a6", 0.5], [0.5, "#d9a792", 0.16], [1, "#d9a792", 0]]} />
+        <path d="M190 610H1020L1034 690H176Z" fill={`url(#${u}-wr)`} />
+        <Lin id={`${u}-dr`} stops={[[0, "#ffe2b4", 0.95], [0.55, "#ffc98c", 0.4], [1, "#ffc98c", 0]]} />
+        <path d="M812 610H944L950 700H806Z" fill={c.felt} opacity=".34" />
+        <path d="M824 610H874L872 700H818ZM882 610H932L938 700H884Z" fill={`url(#${u}-dr)`} />
+        <path d="M0 628H1200M0 654H1200M0 686H1200" stroke="#0a0918" strokeOpacity=".5" strokeWidth="1.6" />
+        <path d="M60 610L20 700M330 610L300 700M600 610V700M1100 610L1150 700" stroke="#0a0918" strokeOpacity=".32" strokeWidth="1.4" />
+      </>
+    );
+  },
+  art: (v) => {
+    const c = pal(v);
+    const u = v.uid;
+    const wall = "M190 44H1020V610H190Z";
+    return (
+      <>
         <defs>
-          <radialGradient id={`${u}-up`} cx=".5" cy="1.02" r="1.05">
-            <stop offset="0" stopColor="#ffd6ac" stopOpacity=".75" />
-            <stop offset=".45" stopColor="#f4c4a4" stopOpacity=".2" />
-            <stop offset="1" stopColor="#1c1640" stopOpacity=".62" />
+          {/* the night lies on the wall; each lamp lifts it */}
+          <Lin id={`${u}-up`} stops={[[0, "#5b5596"], [0.4, "#a294bc"], [0.78, "#f2d5c6"], [1, "#fff0dc"]]} />
+          <Lin id={`${u}-sd`} x2={1} y2={0} stops={[[0, "#5d5798", 0.5], [0.16, "#5d5798", 0], [0.86, "#5d5798", 0], [1, "#5d5798", 0.42]]} />
+          <radialGradient id={`${u}-lp`} cx=".5" cy="1" r="1" gradientTransform="translate(0 0)">
+            <stop offset="0" stopColor="#ffe6c2" stopOpacity=".95" />
+            <stop offset=".3" stopColor="#ffd6b0" stopOpacity=".5" />
+            <stop offset="1" stopColor="#ffd6b0" stopOpacity="0" />
           </radialGradient>
+          <clipPath id={`${u}-wc`}>
+            <path d={wall} />
+          </clipPath>
+          <Lin id={`${u}-d`} stops={[[0, "#e99a5c"], [0.5, "#ffcf98"], [1, "#fff0d6"]]} />
+          <Lin id={`${u}-sp`} stops={[[0, "#ffdcae", 0.62], [1, "#ffdcae", 0]]} />
+          <pattern id={`${u}-st`} x="190" y="60" width="166" height="156" patternUnits="userSpaceOnUse">
+            <path d="M0 78H166M0 156H166M54 0V78M137 78V156" stroke="#5a4a55" strokeOpacity=".26" strokeWidth="1.5" fill="none" />
+            <path d="M0 79.4H166M0 1.4H166M55.4 1V77M138.4 79V155" stroke="#fff" strokeOpacity=".3" strokeWidth="1" fill="none" />
+            <path d="M54 0H166V78H54ZM0 78H137V156H0Z" fill="#6a5480" opacity=".035" />
+          </pattern>
         </defs>
-        <rect x="190" y="44" width="830" height="566" fill={c.ivory} />
-        {Array.from({ length: 6 }, (_, i) => (
-          <path key={i} d={`M190 ${138 + i * 78}H1020`} stroke="#8b7c74" strokeOpacity=".22" strokeWidth="1.4" />
-        ))}
-        <Mk v={v} x={360} y={92} s={440} fill={c.felt} on={c.ivory} cut="large" />
-        <rect x="190" y="44" width="830" height="566" fill={`url(#${u}-up)`} style={{ mixBlendMode: "multiply" }} />
-        {/* the doors */}
-        <Lin id={`${u}-d`} stops={[[0, "#ffcf98"], [1, "#fff0d6"]]} />
+        <g clipPath={`url(#${u}-wc)`}>
+          <path d={wall} fill={c.ivory} />
+          <path d={wall} fill={`url(#${u}-up)`} style={{ mixBlendMode: "multiply" }} />
+          <path d={wall} fill={`url(#${u}-st)`} />
+          <Grain id={`${u}-gr`} x={190} y={44} w={830} h={566} o={0.1} k={70} />
+          {LAMPS.map((x) => (
+            <ellipse key={x} cx={x} cy={612} rx="104" ry="330" fill={`url(#${u}-lp)`} />
+          ))}
+          <path d={wall} fill={`url(#${u}-sd)`} />
+          {/* cut into the stone: light catches the upper lip, the lower edge holds the shadow */}
+          <g transform="translate(0 -2.4)" opacity=".85">
+            <Mk v={v} x={360} y={92} s={440} fill="#fff1dd" on={c.ivory} cut="large" />
+          </g>
+          <g transform="translate(0 2)">
+            <Mk v={v} x={360} y={92} s={440} fill="#5a0a20" on={c.ivory} cut="large" />
+          </g>
+          <Mk v={v} x={360} y={92} s={440} fill={c.felt} on={c.ivory} cut="large" />
+          <path d="M190 44H1020V62H190Z" fill="#17132e" opacity=".42" />
+        </g>
+        {/* the doors: a red reveal, a warm foyer, a stair going up */}
+        <rect x="806" y="446" width="144" height="164" fill="#2a1020" opacity=".3" />
         <rect x="812" y="452" width="132" height="158" fill={c.felt} />
+        <path d="M812 452H944V464H824V610H812Z" fill="#4a0818" opacity=".5" />
         <rect x="824" y="464" width="50" height="146" fill={`url(#${u}-d)`} />
         <rect x="882" y="464" width="50" height="146" fill={`url(#${u}-d)`} />
-        <path d="M824 610L782 700H992L932 610Z" fill="#ffd9a8" opacity=".34" />
+        <path d="M824 588H838V574H852V560H866V546H874V610H824ZM882 540H896V526H910V512H924V498H932V610H882Z" fill="#c4713f" opacity=".4" />
+        <path d="M849 464V486M907 464V486" stroke="#8a4a28" strokeWidth="1.4" />
+        <circle cx="849" cy="491" r="6" fill="#fffaf0" />
+        <circle cx="907" cy="491" r="6" fill="#fffaf0" />
+        <path d="M824 610V540L858 464H870L824 566ZM882 580L932 470V494L882 604Z" fill="#fff" opacity=".2" />
+        <path d="M870 530V562M886 530V562" stroke={c.ebony} strokeWidth="2.6" strokeLinecap="round" />
+        <path d="M824 610L776 700H996L932 610Z" fill={`url(#${u}-sp)`} />
         <T v={v} x={806} y={430} fs={36} fill={inkOn(v, c.ebony, c.ivory)}>
           {`${v.b.name} ${v.b.trade}`}
         </T>
+        {/* coping, plinth and the lamps themselves */}
         <rect x="174" y="34" width="862" height="12" fill="#0f0d1c" />
+        <path d="M174 34.8H1036" stroke="#8a84c4" strokeOpacity=".7" strokeWidth="1.4" />
+        <path d="M190 604H812M944 604H1020" stroke="#6a4a4e" strokeOpacity=".5" strokeWidth="3" />
+        {LAMPS.map((x) => (
+          <g key={x}>
+            <rect x={x - 13} y="605" width="26" height="6" rx="2" fill="#17132a" />
+            <path d={`M${x - 9} 604.6h18`} stroke="#fff8e8" strokeWidth="2.4" strokeLinecap="round" />
+          </g>
+        ))}
+        {/* people stand on the ground and throw their shadows toward us */}
+        <g fill="#080613">
+          <path d="M740 621H756L738 690H706ZM768 623H784L776 690H746Z" opacity=".42" />
+          <path d="M242 621H258L250 690H222Z" opacity=".34" />
+          <ellipse cx="748" cy="622" rx="13" ry="2.6" />
+          <ellipse cx="776" cy="624" rx="13" ry="2.6" />
+          <ellipse cx="250" cy="622" rx="13" ry="2.6" />
+        </g>
+        <Person x={750.4} y={622} h={84} fill="#ffcf9c" />
         <Person x={748} y={622} h={84} fill="#120f1c" />
+        <Person x={778.2} y={624} h={80} fill="#ffcf9c" flip />
         <Person x={776} y={624} h={80} fill="#120f1c" flip />
         <Person x={250} y={622} h={86} fill="#120f1c" />
       </>
@@ -217,7 +289,7 @@ const DOOR: Thing = {
 const TICKET: Thing = {
   id: "ticket",
   name: "Ticket",
-  about: "The ticket on a phone: tonight’s sentence, the seat, and the string",
+  about: "The ticket on a phone: the hall’s own sentence, the seat, and the string",
   w: 620,
   h: 700,
   mark: [176, 90, 60],
@@ -231,7 +303,7 @@ const TICKET: Thing = {
           <Mk v={v} x={-70} y={60} s={520} fill={c.ivory} on={c.felt} cut="large" clean />
         </g>
         <Lock v={v} x={18} y={54} s={48} fill={c.ivory} on={c.felt} cut="small" />
-        <Lines v={v} x={24} y={216} fs={29} fill={inkOn(v, c.ivory, c.felt)} lines={wrap(v.p.says.news, 19)} />
+        <Lines v={v} x={24} y={216} fs={36} fill={inkOn(v, c.ivory, c.felt)} lines={wrap(v.p.line, 14)} />
         <rect y="452" width="300" height="168" fill={c.ivory} />
         <U v={v} x={24} y={492} fs={20.5} fill={c.ebony}>
           Row C, seat

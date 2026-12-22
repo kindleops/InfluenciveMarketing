@@ -257,8 +257,8 @@
 /* ---- 2. The drawing table --------------------------------------------------- */
 .table {
   display: grid;
-  grid-template-columns: minmax(0, 384px) minmax(0, 1fr) minmax(0, 268px);
-  gap: 0 clamp(28px, 3.4vw, 56px);
+  grid-template-columns: minmax(0, 344px) minmax(0, 1fr) minmax(0, 236px);
+  gap: 0 clamp(28px, 3vw, 48px);
   align-items: start;
   padding: clamp(72px, 8.5vw, 128px) 0 clamp(80px, 9vw, 136px);
 }
@@ -346,7 +346,9 @@
     0 26px 44px -22px rgb(44 44 92 / 0.34),
     0 90px 120px -60px rgb(44 44 92 / 0.5);
 }
+/* Units of the drawing across the sheet: wider than tall beside other things, so the notes under it stay in view. */
 .board {
+  --sx: 158;
   position: relative;
   container-type: inline-size;
 }
@@ -354,7 +356,7 @@
   display: block;
   width: 100%;
   height: auto;
-  aspect-ratio: 1;
+  aspect-ratio: var(--sx) / 125;
 }
 .draft {
   fill: none;
@@ -373,28 +375,28 @@
   fill: #45457f;
   stroke: none;
   font-family: var(--font-geist-mono), ui-monospace, monospace;
-  font-size: 2.8px;
+  font-size: calc(2.8px * var(--sx) / 136);
   letter-spacing: -0.01em;
 }
 /* The numbers are drawn with the sheet and read at the same size on every screen. */
 @container (max-width: 545px) {
   .dim {
-    font-size: 3.2px;
+    font-size: calc(3.2px * var(--sx) / 136);
   }
 }
 @container (max-width: 470px) {
   .dim {
-    font-size: 3.85px;
+    font-size: calc(3.85px * var(--sx) / 136);
   }
 }
 @container (max-width: 390px) {
   .dim {
-    font-size: 4.5px;
+    font-size: calc(4.5px * var(--sx) / 136);
   }
 }
 @container (max-width: 335px) {
   .dim {
-    font-size: 5.3px;
+    font-size: calc(5.3px * var(--sx) / 136);
   }
 }
 .ghost path {
@@ -408,9 +410,10 @@
   --lg-tint: transparent;
   --lg-frost: 0px;
   position: absolute !important;
-  width: 25%;
+  --lens: calc(34 / var(--sx) * 100%);
+  width: var(--lens);
   aspect-ratio: 1;
-  margin: -12.5% 0 0 -12.5%;
+  translate: -50% -50%;
   border-radius: 50% !important;
   cursor: grab;
   touch-action: none;
@@ -457,7 +460,7 @@
   gap: 12px 20px;
   align-items: center;
   justify-content: space-between;
-  padding: 0 26px 20px;
+  padding: 0 18px 14px;
   font-size: 0.875rem;
   color: var(--env-ink-2);
 }
@@ -482,11 +485,11 @@
 .fixes button {
   position: relative;
   display: grid;
-  gap: 6px;
+  gap: 4px;
   align-content: start;
   width: 100%;
   height: 100%;
-  padding: 18px 20px 22px;
+  padding: 14px 18px 16px;
   text-align: left;
   font-size: 0.875rem;
   line-height: 1.45;
@@ -1155,6 +1158,10 @@
   grid-column: 1 / -1;
   height: calc(clamp(300px, 43vw, 760px) + var(--cap));
 }
+/* Tall enough for the whole mark and the wet ground it is lit from. */
+.panel[data-thing="hall"] {
+  height: calc(clamp(300px, 52vw, 860px) + var(--cap));
+}
 .panel > svg {
   position: absolute;
   inset: 0;
@@ -1174,26 +1181,35 @@
 }
 
 /* ---- The docket ------------------------------------------------------------------------ */
-.docketRail {
-  position: sticky;
-  bottom: 14px;
-  z-index: 6;
-  height: 0;
-  pointer-events: none;
-}
 .docket {
-  position: absolute !important;
+  --tray: 64px;
+  position: sticky;
   bottom: 0;
-  left: 50%;
-  translate: -50% 0;
+  z-index: 6;
+  color: #f4f4f6;
+  background:
+    radial-gradient(46rem 9rem at 82% 0, rgb(255 206 178 / 0.2), transparent 70%),
+    radial-gradient(60rem 10rem at 14% 0, rgb(134 130 224 / 0.3), transparent 72%),
+    #1d1b3c;
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.2),
+    0 -14px 30px -18px rgb(28 26 62 / 0.45);
+}
+.docketIn {
   display: grid;
-  grid-template-columns: auto auto auto;
+  grid-template-columns: auto 1fr auto;
   align-items: center;
   gap: 18px;
-  padding: 8px;
-  color: #f4f4f6;
-  pointer-events: auto;
-  background: linear-gradient(180deg, rgb(34 32 70 / 0.72), rgb(20 19 44 / 0.86)) !important;
+  min-height: var(--tray);
+}
+/* A control reached by keyboard stops above the tray, not behind it. */
+.room :is(button, label, input, h3) {
+  scroll-margin-block: 96px 88px;
+}
+@media (max-height: 480px) {
+  .docket {
+    position: relative;
+  }
 }
 .docketMarks {
   display: flex;
@@ -1258,6 +1274,9 @@
 
 /* ---- Tablet ------------------------------------------------------------------------------ */
 @media (max-width: 1180px) {
+  .board {
+    --sx: 136;
+  }
   .table {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
   }
@@ -1307,9 +1326,6 @@
   }
   .sheet {
     aspect-ratio: 420 / 680;
-  }
-  .docket {
-    width: max-content;
   }
   .docketName {
     min-width: 0;
@@ -1429,8 +1445,7 @@
     margin-inline: -8px;
   }
   .loupe {
-    width: 34%;
-    margin: -17% 0 0 -17%;
+    --lens: 33%;
   }
   .legend {
     padding: 14px 16px 16px;
@@ -1440,19 +1455,16 @@
     grid-template-columns: 1fr 1fr;
     width: 100%;
   }
-  .beside {
-    grid-template-columns: 1fr;
-    gap: 28px;
-  }
-  .besideThing.besideThing {
+  /* The card comes round again as the second stop of the ruler. */
+  .beside.beside {
     display: none;
   }
   .world {
     --k: 0.46;
-    --cy: 160px;
+    --cy: 150px;
   }
   .sizesIn {
-    padding: 320px 0 24px;
+    padding: 300px 0 20px;
   }
   .cut {
     grid-template-columns: minmax(0, 1fr) 152px;
@@ -1579,15 +1591,13 @@
   .panel[data-thing="posters"] {
     --ar: 1.04;
   }
-  .docketRail {
-    bottom: 10px;
-  }
   .docket {
+    --tray: 58px;
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+  .docketIn {
     grid-template-columns: auto 1fr;
-    gap: 8px;
-    width: calc(100% - 20px);
-    max-width: 460px;
-    padding: 6px;
+    gap: 10px;
   }
   .docketMarks {
     gap: 7px;
@@ -1630,8 +1640,7 @@
   }
 }
 @media (prefers-reduced-transparency: reduce) {
-  .cut,
-  .docket {
+  .cut {
     background: #211f42 !important;
   }
 }

@@ -122,7 +122,7 @@ export const IDENTITIES: Identity[] = [
     ],
     fixes: [
       { title: "The line sits above the middle", text: "Placed at the exact middle, it looks as if it is sinking.", at: [31, 40] },
-      { title: "The line is thinner than the posts", text: "At equal weight, a horizontal stroke looks heavier than a vertical one.", at: [88, 52] },
+      { title: "The line is thinner than the posts", text: "At equal weight, a horizontal stroke looks heavier than a vertical one.", at: [69, 51] },
       { title: "The slack gains weight at its foot", text: "Drawn at one height all the way, the curve looks thin where it turns.", at: [50, 62] },
     ],
     motion: { title: "Takes up the slack", text: "Everything settles once, like a line coming tight. Nothing bounces." },

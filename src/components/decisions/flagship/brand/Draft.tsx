@@ -26,11 +26,11 @@ export function Draft({ kind, shape, plain }: { kind: string; shape: Shape; /** 
     return (
       <g className={s.draft}>
         {xs.map((x) => (
-          <path key={x} d={`M${at(x, -12)} -12L${at(x, 112)} 112`} />
+          <path key={x} d={`M${at(x, -12)} -12L${at(x, 106)} 106`} />
         ))}
         <path d={`M-14 5H114M-14 95H114M-14 ${y}H114M-14 ${y + h.line}H114`} />
         <path d="M-14 50H114" data-mid="" />
-        {h.sag > 0 && <path d={`M50 ${y}V72`} data-mid="" />}
+        {h.sag > 0 && <path d={`M50 ${y}V96`} data-mid="" />}
         {!plain && (
           <>
             <Dim x={at(xs[0] + h.post / 2, -8)} y={-8} mid>
@@ -40,10 +40,10 @@ export function Draft({ kind, shape, plain }: { kind: string; shape: Shape; /** 
               {f(h.line)}
             </Dim>
             {h.sag > 0 && (
-              <Dim x={50} y={78} mid>{`sag ${f(h.sag)}`}</Dim>
+              <Dim x={50} y={102.5} mid>{`sag ${f(h.sag)}`}</Dim>
             )}
             {h.lean > 0 && (
-              <Dim x={at(xs[3], 104) + 3} y={105}>{`${f(h.lean)}°`}</Dim>
+              <Dim x={at(xs[3], 104) + 3} y={102.5}>{`${f(h.lean)}°`}</Dim>
             )}
             <Dim x={-13} y={49}>
               middle
@@ -61,7 +61,7 @@ export function Draft({ kind, shape, plain }: { kind: string; shape: Shape; /** 
     const b = u * t.bite;
     return (
       <g className={s.draft}>
-        <path d={`M5 -12V112M95 -12V112M-14 5H114M-14 95H114M${5 + u} -12V112M${far} -12V112M-14 ${5 + u}H114M-14 ${far}H114`} />
+        <path d={`M5 -12V106M95 -12V106M-14 5H114M-14 95H114M${5 + u} -12V106M${far} -12V106M-14 ${5 + u}H114M-14 ${far}H114`} />
         <circle cx={5 + u} cy={5 + u} r={u} />
         <circle cx={far} cy={far} r={u} />
         <circle cx={far + u} cy={5 + u} r={b} />
@@ -87,7 +87,7 @@ export function Draft({ kind, shape, plain }: { kind: string; shape: Shape; /** 
   };
   return (
     <g className={s.draft}>
-      <path d={`M50 -12V112M-14 5H114M-14 50H114M-14 95H114M${50 - q.reach} -12V112M${50 + q.reach} -12V112M-14 27.5H114M-14 72.5H114`} />
+      <path d={`M50 -12V98M-14 5H114M-14 50H114M-14 95H114M${50 - q.reach} -12V106M${50 + q.reach} -12V106M-14 27.5H114M-14 72.5H114`} />
       <path d={wave(q.reach)} data-mid="" />
       <path d={wave(-q.reach)} data-mid="" />
       {[5, 50, 95].map((y) => (
@@ -95,8 +95,8 @@ export function Draft({ kind, shape, plain }: { kind: string; shape: Shape; /** 
       ))}
       {!plain && (
         <>
-          <Dim x={52} y={-8}>{`swing ${f(q.reach)}`}</Dim>
-          <Dim x={-13} y={49}>
+          <Dim x={50} y={102.5} mid>{`swing ${f(q.reach)}`}</Dim>
+          <Dim x={-13} y={54.2}>
             node
           </Dim>
           <Dim x={113} y={26} end>{`${Math.round(q.lines)} lines`}</Dim>
