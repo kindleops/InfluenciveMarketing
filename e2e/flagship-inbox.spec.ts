@@ -229,6 +229,9 @@ test.describe("the year in the browser", () => {
     await day(page).fill("364");
     const dock = tool(page).locator("[class*='_dock']");
     const pace = tool(page).getByRole("slider", { name: /Campaigns/ });
+    // The year's track ends where the text and the other sliders end.
+    const ends = async (l: Locator) => { const b = (await l.boundingBox())!; return b.x + b.width; };
+    expect(Math.abs((await ends(day(page))) - (await ends(pace)))).toBeLessThan(1);
     await together(page, pace, dock, () => pace.press("ArrowLeft"));
     for (const name of [/only when it is about/i, /tin runs low/, /stops opening/, /SPF/, /DKIM/, /DMARC/, /From address/, /unsubscribe/]) {
       const row = tool(page).locator("label", { has: page.getByRole("switch", { name }) });
@@ -241,6 +244,31 @@ test.describe("the year in the browser", () => {
       expect(r.y + r.height).toBeLessThanOrEqual(845);
       expect(c.y + c.height).toBeLessThanOrEqual(r.y + 1);
     }
+  });
+
+  test("on a phone, letters arriving while the year plays never cover the counts under them", async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await open(page, HOME, false);
+    await day(page).fill("90");
+    // Every frame while the year plays on: how far the front letter reaches over the line of counts.
+    await tool(page).evaluate((el) => {
+      const w = window as unknown as { over: number; seen: Set<string> };
+      w.over = -Infinity;
+      w.seen = new Set();
+      const look = () => {
+        const front = el.querySelector("article");
+        const counts = el.querySelector("[class*='_lanes'] span");
+        if (front && counts) {
+          w.over = Math.max(w.over, front.getBoundingClientRect().bottom - counts.getBoundingClientRect().top);
+          w.seen.add(front.innerText);
+        }
+        requestAnimationFrame(look);
+      };
+      look();
+    });
+    await tool(page).getByRole("button", { name: /^Play/ }).click();
+    await expect.poll(() => page.evaluate(() => (window as unknown as { seen: Set<string> }).seen.size), { timeout: 20_000 }).toBeGreaterThan(8);
+    expect(await page.evaluate(() => (window as unknown as { over: number }).over)).toBeLessThanOrEqual(1);
   });
 
   test("on a phone, inbox and spam are two places that never overlap", async ({ page }) => {
