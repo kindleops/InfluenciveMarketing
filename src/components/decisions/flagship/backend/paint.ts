@@ -10,7 +10,7 @@ import { CRM_ROWS, DB_ROWS, MAX_W, type Order, type Sample, type Sim, type Try }
 
 export type LaneKey = "edge" | "workers" | "db" | "queue" | "crm";
 export type Lane = { y: number; h: number };
-export type Geometry = { w: number; h: number; lanes: Record<LaneKey, Lane>; pxPerMs: number; /** Each lane's words sit above its strip (small screens). */ stacked: boolean };
+export type Geometry = { w: number; h: number; lanes: Record<LaneKey, Lane>; pxPerMs: number; /** Each lane's words sit above its strip (small screens). */ stacked: boolean; /** Below the tape: how far the beam falls, and the axis it lands on. */ beam: { h: number; left: number; right: number } };
 
 const STOPS: [number, number[]][] = [
   [0, [255, 236, 218]],
@@ -64,7 +64,7 @@ export function paint(ctx: CanvasRenderingContext2D, p: Paint) {
   const { w, lanes, pxPerMs: k } = g;
   const T0 = T - w / k;
   const X = (t: number) => w - (T - t) * k;
-  ctx.clearRect(0, 0, w, g.h);
+  ctx.clearRect(0, 0, w, g.h + g.beam.h + 1);
   ctx.lineCap = "butt";
 
   /* The seconds, ruled down the tape. */
@@ -79,6 +79,13 @@ export function paint(ctx: CanvasRenderingContext2D, p: Paint) {
     }
   }
   ctx.stroke();
+
+  /* What was done to the service, and when: a line through every lane. */
+  for (const f of sim.flags) {
+    if (f.t < T0 || f.t > T) continue;
+    ctx.fillStyle = f.tone === "bad" ? "rgb(255 141 120 / 0.34)" : "rgb(214 210 255 / 0.2)";
+    for (const L of g.stacked ? Object.values(lanes) : [{ y: lanes.edge.y, h: g.h - lanes.edge.y }]) ctx.fillRect(Math.round(X(f.t)) - 1, L.y, 1, L.h);
+  }
 
   const W = lanes.workers;
   const rowH = W.h / MAX_W;
@@ -170,7 +177,10 @@ export function paint(ctx: CanvasRenderingContext2D, p: Paint) {
     one(ctx, o, 1);
   }
   if (near) one(ctx, near, 2);
-  if (open) one(ctx, open, 3);
+  if (open) {
+    one(ctx, open, 3);
+    beam(ctx, g, X(open.tries[0].at), X(open.tries[open.tries.length - 1].end));
+  }
 
   function one(c: CanvasRenderingContext2D, o: Order, em: 1 | 2 | 3) {
     const E = lanes.edge;
@@ -304,6 +314,31 @@ export function paint(ctx: CanvasRenderingContext2D, p: Paint) {
       c.setLineDash([]);
     }
   }
+}
+
+/** The open order's light: from its few pixels on the tape to the whole axis below. */
+function beam(c: CanvasRenderingContext2D, g: Geometry, from: number, to: number) {
+  const { h, left, right } = g.beam;
+  const off = Math.max(from + 2, to) < 0 || from > g.w;
+  const a = Math.max(0, Math.min(g.w, from));
+  const b = Math.max(a + 2, Math.min(g.w, to));
+  const grad = c.createLinearGradient(0, g.h, 0, g.h + h);
+  grad.addColorStop(0, "rgb(255 227 204 / 0.85)");
+  grad.addColorStop(0.35, "rgb(242 191 192 / 0.34)");
+  grad.addColorStop(1, "rgb(169 164 242 / 0.07)");
+  c.save();
+  if (off) c.globalAlpha = 0.35;
+  c.fillStyle = grad;
+  c.beginPath();
+  c.moveTo(a, g.h);
+  c.lineTo(b, g.h);
+  c.lineTo(right, g.h + h);
+  c.lineTo(left, g.h + h);
+  c.fill();
+  c.strokeStyle = "rgb(255 226 206 / 0.36)";
+  line(c, a, g.h, left, g.h + h);
+  line(c, b, g.h, right, g.h + h);
+  c.restore();
 }
 
 /** A soft-cornered mark; square below 3px, where a corner would not show. */

@@ -127,32 +127,31 @@
 .stage {
   container: stage / size;
   position: relative;
-  height: 720px;
-  margin-top: clamp(20px, 2.4vw, 36px);
+  /* Tall enough for the screen, short enough to share a laptop's window with the rail above it. */
+  height: clamp(600px, 100svh - 212px, 720px);
+  margin-top: 10px;
   overflow: clip;
+  overflow-clip-margin: 56px;
   user-select: none;
   -webkit-user-select: none;
 }
+/* One still picture: the porcelain field at one moment, every spot gone before
+   the stage's upper and lower edge. Nothing behind the sheets is redrawn. */
 .light {
   position: absolute;
   inset: 0;
-}
-.field {
-  --g-r: 0px;
-  position: absolute !important;
-  inset: 0;
-}
-.light::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(180deg, #f5f4f9, rgb(245 244 249 / 0) 24%, rgb(242 240 247 / 0) 74%, #f0eef5);
+  background:
+    radial-gradient(38% 46% at 52% 53%, rgb(var(--env-4) / 0.85) 0%, rgb(var(--env-4) / 0.731) 18%, rgb(var(--env-4) / 0.518) 34%, rgb(var(--env-4) / 0.297) 50%, rgb(var(--env-4) / 0.136) 66%, rgb(var(--env-4) / 0.043) 82%, rgb(var(--env-4) / 0.0) 100%),
+    radial-gradient(34% 40% at 18% 41%, rgb(var(--env-5) / 0.7) 0%, rgb(var(--env-5) / 0.602) 18%, rgb(var(--env-5) / 0.427) 34%, rgb(var(--env-5) / 0.245) 50%, rgb(var(--env-5) / 0.112) 66%, rgb(var(--env-5) / 0.035) 82%, rgb(var(--env-5) / 0.0) 100%),
+    radial-gradient(62% 48% at 4% 51%, rgb(var(--env-3) / 0.95) 0%, rgb(var(--env-3) / 0.817) 18%, rgb(var(--env-3) / 0.58) 34%, rgb(var(--env-3) / 0.332) 50%, rgb(var(--env-3) / 0.152) 66%, rgb(var(--env-3) / 0.048) 82%, rgb(var(--env-3) / 0.0) 100%),
+    radial-gradient(44% 42% at 46% 43%, rgb(var(--env-2) / 0.7) 0%, rgb(var(--env-2) / 0.602) 18%, rgb(var(--env-2) / 0.427) 34%, rgb(var(--env-2) / 0.245) 50%, rgb(var(--env-2) / 0.112) 66%, rgb(var(--env-2) / 0.035) 82%, rgb(var(--env-2) / 0.0) 100%),
+    radial-gradient(62% 48% at 97% 49%, rgb(var(--env-1) / 0.95) 0%, rgb(var(--env-1) / 0.817) 18%, rgb(var(--env-1) / 0.58) 34%, rgb(var(--env-1) / 0.332) 50%, rgb(var(--env-1) / 0.152) 66%, rgb(var(--env-1) / 0.048) 82%, rgb(var(--env-1) / 0.0) 100%);
 }
 .scene {
   position: absolute;
   inset: 0;
-  perspective: 2600px;
-  perspective-origin: 50% 42%;
+  perspective: 3600px;
+  perspective-origin: 50% 46%;
 }
 .stage[data-tall] .scene {
   perspective: 1500px;
@@ -179,7 +178,7 @@
 }
 /* Before script: the scale the stage allows, worked out by the stylesheet. */
 .stack[data-auto] .live {
-  transform: scale(min(1, tan(atan2(100cqw - 112px, var(--w) * 1px))));
+  transform: scale(min(1, tan(atan2(100cqw - 112px, var(--w) * 1px)), tan(atan2(100cqh - 40px, 660px))));
 }
 .stage[data-drag] :is(.live, .sheet) {
   transition: none;
@@ -233,14 +232,28 @@
     transform 1150ms var(--f-ease),
     visibility 0s 1000ms;
 }
+/* A sheet's name, on the page above it and drawn as wide as if it faced us. */
 .tab {
   position: absolute;
-  right: 28px;
-  bottom: calc(100% + 12px);
+  right: 4px;
+  bottom: calc(100% + 10px);
+  color: #292a63;
+  opacity: 0;
+  transition: opacity 160ms ease;
+}
+/* The names come once the sheets have parted, and go before they meet. */
+.stage[data-named] .tab {
+  opacity: 1;
+  transition: opacity 320ms ease 420ms;
+}
+.tab b {
+  display: block;
   font-size: 30px;
-  font-weight: 540;
+  font-weight: 560;
   letter-spacing: -0.02em;
-  color: #34356f;
+  line-height: 1.1;
+  transform: scaleX(1.44);
+  transform-origin: 100% 100%;
 }
 .sheet[data-front] {
   background: linear-gradient(200deg, #fff, #f8f6fc 40%, #fdf4ef);
@@ -250,7 +263,10 @@
 }
 .sheet[data-front] .tab {
   right: auto;
-  left: 28px;
+  left: 24px;
+}
+.sheet[data-front] .tab b {
+  transform: none;
 }
 .stops {
   position: absolute;
@@ -406,13 +422,14 @@
   color: rgb(226 223 250 / 0.82);
 }
 
-/* ---- The rail under the table ------------------------------------------------------ */
+/* ---- The rail over the table ------------------------------------------------------ */
 .rail {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 14px 28px;
-  padding: 18px var(--side) 0;
+  margin-top: clamp(20px, 2vw, 30px);
+  padding: 0 var(--side);
 }
 .views {
   display: flex;
@@ -767,6 +784,10 @@
   .stack[data-auto] .live {
     transform: scale(min(0.909, tan(atan2(100cqw - 112px, 768px))));
   }
+  .tab b {
+    font-size: 24px;
+    transform: scaleX(1.7);
+  }
 }
 @media (max-width: 760px) {
   .intro,
@@ -780,7 +801,7 @@
 }
 @media (max-width: 699px) {
   .stage {
-    height: 660px;
+    height: 630px;
   }
   .edge {
     display: none;
@@ -789,37 +810,70 @@
     --w: 375;
   }
   .stack[data-auto] .live {
-    transform: scale(min(1, tan(atan2(100cqw - 32px, 375px)), 0.963));
+    transform: scale(min(1, tan(atan2(100cqw - 32px, 375px)), 0.918));
   }
-  /* In a pile, a sheet's name lies on the strip of it that shows. */
+  /* In a pile, a sheet's name has clear ground of its own at the left of the
+     strip that shows; what is on the sheet shows at the right of it. */
   .stage[data-tall] .tab {
-    right: auto;
-    left: 20px;
-    bottom: 16px;
-    padding: 8px 14px;
-    border-radius: 12px;
-    font-size: 24px;
-    background: rgb(255 255 255 / 0.86);
+    inset: auto auto 0 0;
+    display: flex;
+    align-items: center;
+    width: 66%;
+    height: 104px;
+    padding: 0 0 0 22px;
+    border-radius: 0 0 0 22px;
+    background: linear-gradient(90deg, #f8f6fc 76%, rgb(248 246 252 / 0));
+  }
+  .stage[data-tall] .tab b {
+    font-size: 25px;
+    letter-spacing: -0.01em;
+    transform: scaleY(1.75);
+    transform-origin: 0 50%;
   }
   .stage[data-tall] .sheet[data-front] .tab {
     display: none;
   }
+  .rail {
+    position: relative;
+    gap: 8px;
+    padding-inline: var(--k-gutter, 20px);
+  }
   .views {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 6px 4px;
     width: 100%;
   }
   .view {
+    padding: 0;
+    font-size: 0.875rem;
     background: rgb(255 255 255 / 0.55);
   }
   .view[data-main] {
     grid-column: 1 / -1;
-    margin: 0 0 4px;
+    margin: 0;
+    font-size: 0.9375rem;
+  }
+  /* Pause and Load it again share the first row, so the screen below never moves. */
+  .pause {
+    position: absolute;
+    top: 0;
+    right: var(--k-gutter, 20px);
+    justify-content: center;
+    width: 126px;
+    padding: 0;
+  }
+  .pause + .pause {
+    display: none;
+  }
+  .rail:has(.pause) .view[data-main] {
+    margin-right: 132px;
   }
   .about {
     flex-basis: 100%;
     min-height: 4.4em;
     align-items: start;
+    font-size: 0.875rem;
   }
   .caption {
     width: max-content;
@@ -832,6 +886,8 @@
   .sheet,
   .stage[data-together] .sheet,
   .caption,
+  .stage[data-named] .tab,
+  .tab,
   .edge::after,
   .colors i {
     transition: none;
@@ -845,5 +901,11 @@
     background: #232245;
     -webkit-backdrop-filter: none;
     backdrop-filter: none;
+  }
+}
+/* The narrowest phones: six names in a row, each still 44px wide. */
+@media (max-width: 359px) {
+  .views {
+    column-gap: 2px;
   }
 }

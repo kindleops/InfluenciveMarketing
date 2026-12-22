@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, type CSSProperties } from "react";
+import { memo, useMemo, type CSSProperties } from "react";
 import { FOLLOW, follow, ms, rowsOf, story, type Row } from "./copy";
 import { heat } from "./paint";
 import type { Order } from "./sim";
@@ -36,7 +36,8 @@ export function axisOf(o: Order) {
 
 const pc = (n: number) => `${(n * 100).toFixed(2)}%`;
 
-export function Magnifier({ order, now, step, onStep, uid }: { order: Order; now: number; step: string; onStep: (k: string) => void; uid: string }) {
+/* An order is one object that changes as it moves through the service: `rev` says when to draw it again. */
+export const Magnifier = memo(function Magnifier({ order, now, step, onStep, uid }: { order: Order; now: number; rev: string; step: string; onStep: (k: string) => void; uid: string }) {
   const { rows, gaps } = rowsOf(order);
   const axis = axisOf(order);
   const every = axis.total > 420 ? 100 : axis.total > 170 ? 50 : axis.total > 90 ? 20 : 10;
@@ -69,7 +70,7 @@ export function Magnifier({ order, now, step, onStep, uid }: { order: Order; now
       <After order={order} now={now} uid={uid} on={step === "after"} onStep={onStep} />
     </div>
   );
-}
+});
 
 function RowItem({ r, axis, t0, end, on, onStep, uid }: { r: Row; axis: ReturnType<typeof axisOf>; t0: number; end: number; on: boolean; onStep: (k: string) => void; uid: string }) {
   const a = axis.pos(r.a);
@@ -146,7 +147,7 @@ function After({ order, now, uid, on, onStep }: { order: Order; now: number; uid
   );
 }
 
-export function OrderHead({ order, now }: { order: Order; now: number }) {
+export const OrderHead = memo(function OrderHead({ order, now }: { order: Order; now: number; rev: string }) {
   return (
     <>
       <p className={s.req}>
@@ -157,7 +158,7 @@ export function OrderHead({ order, now }: { order: Order; now: number }) {
       <p className={s.story}>{story(order, now)}</p>
     </>
   );
-}
+});
 
 /* A light touch of colour: comments recede, strings are warm, keywords cool. */
 const TOKENS = /(--.*$|\/\/.*$)|('[^']*'|"[^"]*")|\b(begin|commit|insert|into|values|on|conflict|do|nothing|returning|update|set|where|and|select|from|for|skip|locked|limit|order|by|is|null|const|await|return|if|new)\b/gm;

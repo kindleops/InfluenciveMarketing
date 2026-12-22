@@ -156,6 +156,35 @@ test("paused, wound back by keyboard, and an order opened and read step by step"
   await expect(page.locator(`${ID} pre:visible`).first()).toBeVisible();
 });
 
+for (const width of [1440, 390]) {
+  test(`at ${width}, what was done is named on the tape and no two names touch`, async ({ page }) => {
+    await open(page, width, 900);
+    await button(page, "Send one twice").click();
+    for (const name of [/the CRM$/, "Stop a worker", "Run a migration", /the CRM$/]) {
+      await button(page, name).click();
+      const clash = await page.locator(ID).evaluate((root) => {
+        const all = [...root.querySelectorAll<HTMLElement>("i[data-row]")].filter((e) => e.getClientRects().length).map((e) => ({ t: e.textContent, r: e.getBoundingClientRect() }));
+        return { n: all.length, hits: all.flatMap((a, i) => all.slice(i + 1).filter((b) => a.r.left < b.r.right && b.r.left < a.r.right && a.r.top < b.r.bottom && b.r.top < a.r.bottom).map((b) => `${a.t} / ${b.t}`)) };
+      });
+      expect(clash.n).toBeGreaterThan(0);
+      expect(clash.hits).toEqual([]);
+    }
+  });
+}
+
+test("on a phone the count stays in view while a control is used, and never lies over it", async ({ page }) => {
+  await open(page, 390, 844);
+  for (const name of ["Send one twice", "Stop a worker", "Run a migration", /the CRM$/]) {
+    const b = button(page, name);
+    await b.evaluate((e) => e.scrollIntoView({ block: "start", behavior: "instant" }));
+    await b.focus();
+    await page.waitForTimeout(500);
+    await expect(ledger(page)).toBeInViewport({ ratio: 1 });
+    const [line, key] = [await ledger(page).boundingBox(), await b.boundingBox()];
+    expect(key!.y, String(name)).toBeGreaterThanOrEqual(line!.y + line!.height);
+  }
+});
+
 test("reduced motion: no running tape, and a control still shows what follows", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await open(page);
