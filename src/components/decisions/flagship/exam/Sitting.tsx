@@ -62,6 +62,8 @@ export function Sitting({ exam: x }: { exam: Exam }) {
     const io = new IntersectionObserver(
       ([e]) => {
         if (!e?.isIntersecting) return;
+        // Seen before the frame that would have made it wait: that frame must not come.
+        cancelAnimationFrame(raf);
         io.disconnect();
         setWait(false);
       },
