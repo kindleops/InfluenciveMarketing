@@ -882,6 +882,7 @@
   opacity: 0.45;
 }
 /* Its words are on the open note. */
+.asks button[aria-pressed="true"],
 .asks button[aria-pressed="true"] * {
   color: transparent;
 }

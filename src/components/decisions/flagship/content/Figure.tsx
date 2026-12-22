@@ -112,7 +112,8 @@ function Month() {
           <stop offset="1" stopColor="#94280f" />
         </linearGradient>
         <linearGradient id="cm-b" x1="0" y1="0" x2="1" y2="0">
-          <stop offset="0" stopColor="#ae3814" />
+          <stop offset="0" stopColor="#a63310" />
+          <stop offset="0.42" stopColor="#b8481f" />
           <stop offset="1" stopColor="#eab49c" />
         </linearGradient>
         <linearGradient id="cm-c" x1="0" y1="0" x2="1" y2="0">
@@ -209,7 +210,7 @@ function Night() {
         <linearGradient id="cn-sky" x1="0" y1="0" x2="1" y2="0">
           <stop offset="0" stopColor="#262a5c" />
           <stop offset="0.55" stopColor="#15183a" />
-          <stop offset="0.85" stopColor="#4a4a86" />
+          <stop offset="0.9" stopColor="#3f3f78" />
           <stop offset="1" stopColor="#e6a48c" />
         </linearGradient>
         <linearGradient id="cn-air" x1="0" y1="0" x2="0" y2="1">
@@ -222,7 +223,7 @@ function Night() {
       {/* Each breath, slower as sleep comes. */}
       <path d={BREATH} fill="none" stroke="#f4f4ff" strokeWidth="2.25" vectorEffect="non-scaling-stroke" />
       <path d="M92 20V340M640 20V132" stroke="#ffb59c" strokeWidth="2" strokeDasharray="3 7" strokeLinecap="round" />
-      <path d={`M92 ${air(92)}h.01M640 146h.01`} stroke="#ffb59c" strokeWidth="12" strokeLinecap="round" vectorEffect="non-scaling-stroke" />
+      <path d={`M92 ${Math.round(air(92))}h.01M640 146h.01`} stroke="#ffb59c" strokeWidth="12" strokeLinecap="round" vectorEffect="non-scaling-stroke" />
     </svg>
   );
 }
