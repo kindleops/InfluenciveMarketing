@@ -198,7 +198,7 @@
   --least: 44px;
   grid-area: wall;
   position: relative;
-  display: flex;
+  container-type: size;
   height: 620px;
   /* Off the page's right edge: next week's money comes from there. */
   margin-right: calc(-1 * var(--bleed));
@@ -208,14 +208,17 @@
 }
 .seg,
 .held {
-  position: relative;
-  flex: 0 0 calc(var(--least) + (100% - var(--least) * var(--n)) * var(--share));
-  min-width: 0;
-  min-height: 0;
-  transition: flex-basis 620ms var(--settle);
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: 100%;
+  width: calc(var(--least) + (100cqw - var(--least) * var(--n)) * var(--share));
+  /* They travel by transform: the wall re-dividing is not the page shifting. */
+  translate: calc(var(--i) * var(--least) + (100cqw - var(--least) * var(--n)) * var(--before)) 0;
+  transition: width 620ms var(--settle), height 620ms var(--settle), translate 620ms var(--settle);
 }
-.held {
-  flex: 1 1 0;
+.seg:focus-within {
+  z-index: 3;
 }
 .wall[data-drag] .seg,
 .wall[data-drag] .held {
@@ -664,8 +667,12 @@
 /* ---- The seams ---------------------------------------------------------------------------- */
 
 .seam {
-  position: relative;
-  flex: 0 0 0;
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: 100%;
+  width: 0;
+  translate: calc(var(--i) * var(--least) + (100cqw - var(--least) * var(--n)) * var(--before)) 0;
   z-index: 4;
 }
 .seam[hidden] {
@@ -1216,9 +1223,19 @@
   }
   .wall {
     --least: 46px;
-    flex-direction: column;
     height: 660px;
     margin: 0 calc(-1 * var(--bleed));
+  }
+  .seg,
+  .held {
+    width: 100%;
+    height: calc(var(--least) + (100cqh - var(--least) * var(--n)) * var(--share));
+    translate: 0 calc(var(--i) * var(--least) + (100cqh - var(--least) * var(--n)) * var(--before));
+  }
+  .seam {
+    width: 100%;
+    height: 0;
+    translate: 0 calc(var(--i) * var(--least) + (100cqh - var(--least) * var(--n)) * var(--before));
   }
   .face {
     inset: 0 0 3px 0;

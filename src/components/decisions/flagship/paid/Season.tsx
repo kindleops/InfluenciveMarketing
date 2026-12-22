@@ -240,7 +240,7 @@ export function Season({ a, who }: { a: Account; who: { mark: string; name: stri
     if (!box || !seg) return;
     e.preventDefault();
     take();
-    const tall = getComputedStyle(wall.current!).flexDirection === "column";
+    const tall = matchMedia("(max-width: 760px)").matches;
     const least = parseFloat(getComputedStyle(wall.current!).getPropertyValue("--least"));
     const n = a.lines.length + 1;
     const per = a.budget / ((tall ? box.height : box.width) - least * n);
@@ -345,10 +345,12 @@ export function Season({ a, who }: { a: Account; who: { mark: string; name: stri
               {a.lines.map((l, i) => {
                 const r = shown.lines[l.id];
                 const right = a.lines[i + 1];
+                // Money on the ads to its left: where this one starts.
+                const before = a.lines.slice(0, i).reduce((sum, x) => sum + shown.lines[x.id].spend, 0);
                 const pair = r.spend + (right ? shown.lines[right.id].spend : shown.held);
                 return (
                   <span key={l.id} className={s.pair}>
-                    <span className={s.seg} data-seg="" data-i={i} data-picked={pick === l.id ? "" : undefined} data-off={r.spend ? undefined : ""} style={{ "--share": r.spend / a.budget, "--f": r.fresh } as CSSProperties}>
+                    <span className={s.seg} data-seg="" data-i={i} data-picked={pick === l.id ? "" : undefined} data-off={r.spend ? undefined : ""} style={{ "--i": i, "--before": before / a.budget, "--share": r.spend / a.budget, "--f": r.fresh } as CSSProperties}>
                       <button
                         type="button"
                         className={s.face}
@@ -370,7 +372,7 @@ export function Season({ a, who }: { a: Account; who: { mark: string; name: stri
                         ) : null}
                       </button>
                     </span>
-                    <span className={s.seam} hidden={!free}>
+                    <span className={s.seam} hidden={!free} style={{ "--i": i + 1, "--before": (before + r.spend) / a.budget } as CSSProperties}>
                       <input
                         type="range"
                         min={0}
@@ -392,7 +394,7 @@ export function Season({ a, who }: { a: Account; who: { mark: string; name: stri
                   </span>
                 );
               })}
-              <span className={s.held} data-seg="" data-pane={live && !still ? "" : undefined} style={{ "--share": shown.held / a.budget } as CSSProperties}>
+              <span className={s.held} data-seg="" data-pane={live && !still ? "" : undefined} style={{ "--i": n - 1, "--before": 1 - shown.held / a.budget, "--share": shown.held / a.budget } as CSSProperties}>
                 <span className={s.heldWords}>
                   <b>{money(shown.held)}</b>
                   <i>held back</i>
