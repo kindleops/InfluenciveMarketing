@@ -64,8 +64,8 @@
   padding: clamp(80px, 9vw, 144px) 0 clamp(64px, 6vw, 92px);
   color: var(--env-ink);
   background:
-    radial-gradient(70% 90% at 50% 128%, rgb(var(--env-3) / 0.5), transparent 70%),
-    radial-gradient(90% 100% at 22% 118%, rgb(var(--env-2) / 0.42), transparent 72%),
+    radial-gradient(70% 74% at 50% 132%, rgb(var(--env-3) / 0.5), transparent 70%),
+    radial-gradient(90% 84% at 22% 124%, rgb(var(--env-2) / 0.4), transparent 72%),
     linear-gradient(180deg, #0b0b0f 0%, rgb(var(--env-0)) 100%);
 }
 .head {
@@ -927,7 +927,7 @@
   font-size: 0.75rem;
   font-weight: 540;
   line-height: 1.2;
-  background: linear-gradient(transparent, rgb(8 8 20 / 0.82));
+  background: linear-gradient(transparent, rgb(8 8 20 / 0.76) 24px, rgb(8 8 20 / 0.88));
 }
 .wall [data-open] button b {
   background: none;
@@ -1105,8 +1105,8 @@
   padding: clamp(80px, 9vw, 144px) 0;
   color: var(--env-ink);
   background:
-    radial-gradient(46% 74% at 10% 46%, rgb(var(--env-3) / 0.62), transparent 72%),
-    radial-gradient(60% 90% at 26% 60%, rgb(var(--env-1) / 0.62), transparent 76%),
+    radial-gradient(48% 56% at 10% 30%, rgb(var(--env-3) / 0.6), transparent 70%),
+    radial-gradient(60% 90% at 26% 56%, rgb(var(--env-1) / 0.56), transparent 76%),
     linear-gradient(90deg, rgb(var(--env-0)), #0b0b0f 78%);
 }
 .far {
@@ -1157,7 +1157,7 @@
   font-size: 0.9375rem;
   line-height: 1.52;
   text-wrap: pretty;
-  color: rgb(244 245 247 / 0.82);
+  color: rgb(244 245 247 / 0.92);
 }
 .pay {
   display: grid;
@@ -1380,8 +1380,8 @@
   }
   .falloff {
     background:
-      radial-gradient(110% 26% at 30% 14%, rgb(var(--env-3) / 0.6), transparent 74%),
-      radial-gradient(130% 44% at 40% 26%, rgb(var(--env-1) / 0.62), transparent 76%),
+      radial-gradient(110% 24% at 30% 21%, rgb(var(--env-3) / 0.54), transparent 70%),
+      radial-gradient(130% 44% at 40% 28%, rgb(var(--env-1) / 0.56), transparent 76%),
       linear-gradient(180deg, rgb(var(--env-0)), #0b0b0f 66%);
   }
   .far {

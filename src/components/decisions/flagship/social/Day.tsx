@@ -19,6 +19,7 @@ export function Day({ shoot, frames, plan: first, head }: { shoot: Shoot; frames
   const table = useRef<HTMLDivElement>(null);
   const from = useRef<DOMRect | null>(null);
   const back = useRef<string | null>(null);
+  const hand = useRef<0 | 1 | null>(null);
 
   const still = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -54,6 +55,13 @@ export function Day({ shoot, frames, plan: first, head }: { shoot: Shoot; frames
     gate.animate([{ transform: `translate(${a.left - b.left}px, ${Math.max(-400, Math.min(400, a.top - b.top))}px) scale(${a.width / b.width})` }, { transform: "none" }], { duration: 620, easing: "cubic-bezier(0.2, 0.7, 0.1, 1)" });
   }, [open]);
 
+  // Stepping from one setup to the next keeps the keyboard on the button that did it.
+  const at = picked?.setup;
+  useEffect(() => {
+    if (at && hand.current != null) table.current?.querySelector<HTMLButtonElement>(`[data-step="${hand.current}"]`)?.focus({ preventScroll: true });
+    hand.current = null;
+  }, [at]);
+
   const leads = useMemo(() => new Set(Object.values(plan)), [plan]);
 
   const put = useCallback(
@@ -87,8 +95,9 @@ export function Day({ shoot, frames, plan: first, head }: { shoot: Shoot; frames
             first={picked.take}
             plan={plan}
             onBack={() => setPicked(null)}
-            onPick={(k) => {
+            onPick={(k, step) => {
               from.current = null;
+              hand.current = step ?? null;
               back.current = k;
               setPicked({ setup: k, take: shoot.setups.find((x) => x.key === k)!.cover });
             }}

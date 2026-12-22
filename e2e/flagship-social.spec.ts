@@ -103,7 +103,8 @@ test.describe("the table", () => {
     await page.getByRole("button", { name: "Previous setup" }).click();
     await page.getByRole("button", { name: "Previous setup" }).click();
     await page.getByRole("button", { name: "Previous setup" }).click();
-    await expect(page.getByRole("heading", { name: "Half polished" })).toBeFocused();
+    await expect(page.getByRole("heading", { name: "Half polished" })).toBeVisible();
+    await expect(page.getByRole("button", { name: "Previous setup" })).toBeFocused();
     const slide = page.getByRole("slider", { name: "Slide the crop" });
     await expect(bench).toHaveAttribute("data-verdict", "runs");
     await slide.focus();

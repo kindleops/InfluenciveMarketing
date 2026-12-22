@@ -36,7 +36,7 @@ async function open(page: Page, width = 1440, height = 1000, url = PAGE) {
   await expect(page.locator("section [data-live]")).toHaveCount(1);
 }
 const choose = (page: Page, value: string) => page.locator(`section input[value="${value}"]`).check({ force: true });
-const score = (page: Page) => page.locator("[data-score]");
+const score = (page: Page) => page.locator("[data-tally]");
 async function axe(page: Page, id: string) {
   await page.addScriptTag({ path: AXE_PATH });
   const result = await page.evaluate(async (sel) => {

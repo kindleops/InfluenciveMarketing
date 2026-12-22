@@ -580,7 +580,8 @@
 /* ---- The tally: a bar of glass that stays with you ------------------------------- */
 .root .bar {
   --lg-r: 22px;
-  --lg-tint: rgb(14 15 34 / 0.74);
+  --lg-tint: rgb(14 15 34 / 0.52);
+  background: rgb(14 15 34 / 0.6);
   position: sticky;
   z-index: 3;
   bottom: 20px;

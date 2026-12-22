@@ -193,7 +193,7 @@ export function Replay({ month, head }: { month: Month; head: ReactNode }) {
                 of {month.rows.length} {month.noun[1]} {month.goodWords}
               </p>
               <p aria-live="polite" aria-atomic="true" aria-busy={!settled}>
-                <b data-score="">{tally(now)}</b>
+                <b data-tally="">{tally(now)}</b>
                 <span>in the draft</span>
               </p>
             </LiquidGlass>
@@ -296,7 +296,7 @@ function Rib({ side, o, tag, who, dim }: { side: "l" | "r"; o: Outcome; tag?: st
         <span className={s.end}>
           <span className={s.hush}>{side === "l" ? "Today: " : "Draft: "}</span>
           <span className={s.mono} aria-hidden="true">
-            {who?.mark ?? ""}
+            {o.kind === "lost" || o.kind === "merged" ? "" : who?.mark}
           </span>
           <span className={s.hush}>{who?.name ?? "nobody"}, </span>
           <span className={s.label}>

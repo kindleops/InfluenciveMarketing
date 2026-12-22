@@ -13,7 +13,7 @@ type Props = {
   first: Take;
   plan: Plan;
   onBack: () => void;
-  onPick: (setup: string) => void;
+  onPick: (setup: string, step?: 0 | 1) => void;
   onPut: (setup: string, job: Job) => void;
   onTake: (slot: number) => void;
 };
@@ -90,12 +90,12 @@ export function Bench({ shoot, frames, setup: key, first, plan, onBack, onPick, 
           {setup.name}
         </h3>
         <div className={s.step}>
-          <button type="button" aria-label="Previous setup" onClick={() => onPick(shoot.setups[(at + 7) % 8]!.key)}>
+          <button type="button" data-step="0" aria-label={`Previous setup, before ${setup.name}`} onClick={() => onPick(shoot.setups[(at + 7) % 8]!.key, 0)}>
             <svg viewBox="0 0 16 16" aria-hidden="true">
               <path d="M9.5 3.5 5 8l4.5 4.5" />
             </svg>
           </button>
-          <button type="button" aria-label="Next setup" onClick={() => onPick(shoot.setups[(at + 1) % 8]!.key)}>
+          <button type="button" data-step="1" aria-label={`Next setup, after ${setup.name}`} onClick={() => onPick(shoot.setups[(at + 1) % 8]!.key, 1)}>
             <svg viewBox="0 0 16 16" aria-hidden="true">
               <path d="M6.5 3.5 11 8l-4.5 4.5" />
             </svg>
