@@ -62,7 +62,7 @@
   font-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
   line-height: 1.5;
   text-wrap: pretty;
-  color: rgb(244 245 247 / 0.86);
+  color: rgb(244 245 247 / 0.95);
 }
 .root .example {
   margin-top: 14px;
@@ -367,7 +367,7 @@
 }
 .lines b {
   width: 1px;
-  background: linear-gradient(rgb(255 255 255 / 0.05), rgb(255 255 255 / 0.16) 60px);
+  background: linear-gradient(rgb(255 255 255 / 0.04), rgb(255 255 255 / 0.12) 60px);
 }
 .light {
   position: absolute;
@@ -842,6 +842,10 @@
     flex-direction: column;
     align-items: stretch;
   }
+  /* Here the heading reaches the light. */
+  .h2 span {
+    color: #d6d4ee;
+  }
   .panel {
     order: 2;
     top: auto;
@@ -930,6 +934,13 @@
 @media (max-width: 700px) {
   .stage {
     padding: 34px 0 0;
+    /* The same light, kept to the corner: the heading runs the whole width here. */
+    background:
+      radial-gradient(44% 96px at 104% 0, rgb(var(--env-3) / 0.5), transparent 100%),
+      radial-gradient(120% 460px at 90% -30px, rgb(var(--env-1) / 0.8), transparent 100%),
+      radial-gradient(40% 760px at -10% 62%, rgb(var(--env-1) / 0.52), transparent 100%),
+      radial-gradient(40% 700px at 110% 88%, rgb(var(--env-1) / 0.48), transparent 100%),
+      linear-gradient(180deg, #0b0b0f 0%, #0f1024 32%, #0d0e1e 100%);
   }
   .field {
     --word: 94px;
