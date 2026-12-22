@@ -932,7 +932,7 @@
     padding: 44px 0 0;
   }
   .field {
-    --word: 86px;
+    --word: 94px;
     margin-top: 18px;
   }
   .head {
@@ -1138,6 +1138,12 @@
     margin-top: 1px;
     font-size: 0.9375rem;
     line-height: 1.35;
+  }
+}
+
+@media (max-width: 430px) {
+  .label {
+    font-size: 0.8125rem;
   }
 }
 

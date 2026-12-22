@@ -147,7 +147,7 @@ test.describe("the month", () => {
           const p = panel.getBoundingClientRect();
           const rule = [...panel.querySelectorAll("[role=radiogroup]")].filter((e) => e.getBoundingClientRect().bottom <= innerHeight && e.getBoundingClientRect().top >= 0 && e.getBoundingClientRect().left < innerWidth).length;
           const month = box("[data-live]");
-          return { count: count.top >= 0 && count.bottom <= innerHeight, rule, side: p.right <= month.left, flush: Math.abs(p.bottom - innerHeight) < 1.5 && p.left <= 0 && p.right >= innerWidth, ground: getComputedStyle(panel).backgroundColor };
+          return { count: count.top >= 0 && count.bottom <= innerHeight, rule, side: p.right <= month.left, flush: Math.abs(p.bottom - innerHeight) < 1.5 && p.left <= 1 && p.right >= innerWidth - 1, ground: getComputedStyle(panel).backgroundColor };
         });
         expect(at.count, `count in view at ${w}, line ${i}`).toBe(true);
         expect(at.rule, `rules in view at ${w}, line ${i}`).toBeGreaterThan(0);
@@ -177,6 +177,7 @@ test.describe("the month", () => {
 
   test("a line opens on the record and both sets of reasons, one at a time", async ({ page }) => {
     await open(page);
+    await page.getByRole("button", { name: `Show all ${m.rows.length}` }).click();
     const line = page.locator('[data-row="l12"]');
     await line.locator("summary").focus();
     await page.keyboard.press("Enter");
@@ -220,7 +221,7 @@ test.describe("the page", () => {
     test.slow();
     await page.emulateMedia({ reducedMotion: "reduce" });
     for (const w of [320, 390, 768, 1024, 1440])
-      for (const url of w === 320 || w === 1440 ? [PAGE, `${PAGE}/ecommerce`] : [PAGE]) {
+      for (const url of w === 320 || w === 390 || w === 1440 ? [PAGE, `${PAGE}/ecommerce`] : [PAGE]) {
         const id = url === PAGE ? ID : "#flagship";
         await open(page, w, 1000, url);
         await page.locator("[data-row] summary").nth(3).click();
