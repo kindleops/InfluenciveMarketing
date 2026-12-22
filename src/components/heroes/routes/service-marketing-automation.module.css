@@ -260,7 +260,7 @@
   }
   /* The picture is shown before this text but arrives after it: while the page is still
      coming in, the text waits for its place instead of being pushed down out of it. */
-  .wrap:not(:has(~ .hub)) .lead {
+  .wrap:not(:has(~ .hub > .cap)) .lead {
     display: none;
   }
 }
