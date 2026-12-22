@@ -201,6 +201,33 @@ test.describe("in the browser", () => {
       expect(title.y + title.height, "the title comes before the drawing").toBeLessThan(figure.y);
     });
 
+  for (const [w, h] of [[1440, 900], [390, 844]])
+    test(`with motion on, the desk stays where it landed when lines and the drawing come and go, at ${w}`, async ({ page }) => {
+      await page.setViewportSize({ width: w, height: h });
+      await visit(page);
+      const desk = async (at: string) =>
+        expect(async () => {
+          const y = await ms(page).evaluate((e) => e.getBoundingClientRect().top);
+          expect(y, at).toBeGreaterThan(60);
+          expect(y, at).toBeLessThan(100);
+        }).toPass({ timeout: 5_000 });
+      // Pressed in place, so that nothing but the page itself moves the page.
+      const press = (n: string) => button(page, n).evaluate((e: HTMLElement) => e.click());
+      await ms(page).evaluate((e) => window.scrollBy(0, e.getBoundingClientRect().top - 84));
+      await name(page, 1).evaluate((e: HTMLElement) => e.click());
+      await press("Strike them");
+      await page.waitForTimeout(1_200);
+      await desk("the interview");
+      await press("Skip to the finished piece");
+      await page.waitForTimeout(1_200);
+      await desk("the piece");
+      for (const v of ["The talk", "The article"]) {
+        await ms(page).getByRole("radio", { name: v }).evaluate((e: HTMLElement) => e.click());
+        await page.waitForTimeout(900);
+        await desk(v);
+      }
+    });
+
   test("skipping, starting again and the keyboard", async ({ page }) => {
     await visit(page);
     await button(page, "Skip to the finished piece").focus();

@@ -63,6 +63,8 @@
 }
 
 .desk {
+  /* Lines come and go above the reader's place: the page must not follow them. */
+  overflow-anchor: none;
   display: grid;
   /* The space over the sheet is a little more than where a step lands, so the heading is out of sight when it does. */
   --over: clamp(88px, 6.4vw, 96px);

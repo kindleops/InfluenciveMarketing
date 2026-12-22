@@ -71,6 +71,7 @@
 
 .wall {
   container: wall / inline-size;
+  overflow-anchor: none;
   margin-top: clamp(28px, 2.6vw, 40px);
 }
 
