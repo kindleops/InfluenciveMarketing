@@ -1,0 +1,131 @@
+/* The work under the passage (WorkflowsPage.tsx): a path that steps down the page, the first step the largest. */
+.work {
+  color: #17172b;
+  background:
+    radial-gradient(50% 40% at 92% 84%, rgb(255 200 172 / 0.8), rgb(255 200 172 / 0) 100%),
+    radial-gradient(50% 44% at 4% 60%, rgb(166 162 246 / 0.5), rgb(166 162 246 / 0) 100%),
+    linear-gradient(180deg, #f7f5fd, #e3dff8 60%, #f5e3dd);
+}
+.wrap {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: clamp(72px, 8vw, 120px) var(--k-gutter) clamp(64px, 7vw, 104px);
+}
+.work :is(h2, h3, p) {
+  margin: 0;
+}
+.work :is(ol, ul) {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.head {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  gap: 20px clamp(32px, 6vw, 96px);
+  align-items: end;
+}
+.work h2 {
+  font-size: clamp(2.25rem, 1rem + 3.8vw, 4.25rem);
+  font-weight: 520;
+  letter-spacing: -0.05em;
+  line-height: 0.98;
+  text-wrap: balance;
+}
+.head p {
+  font-size: 1.125rem;
+  line-height: 1.55;
+  color: #45445f;
+}
+/* Each step stands a little further along than the one before. */
+.work .path {
+  margin-top: clamp(40px, 5vw, 72px);
+}
+.path li {
+  display: grid;
+  grid-template-columns: 232px minmax(0, 1fr);
+  gap: 4px 28px;
+  width: calc(100% - 340px);
+  padding: 18px 0 20px;
+  border-top: 2px solid #3f3da0;
+}
+.path li:nth-child(2) {
+  margin-left: 68px;
+}
+.path li:nth-child(3) {
+  margin-left: 136px;
+}
+.path li:nth-child(4) {
+  margin-left: 204px;
+}
+.path li:nth-child(5) {
+  margin-left: 272px;
+}
+.path li:nth-child(6) {
+  margin-left: 340px;
+}
+.path h3 {
+  grid-row: span 2;
+  font-size: 1.625rem;
+  font-weight: 540;
+  letter-spacing: -0.038em;
+  line-height: 1.1;
+}
+.path p {
+  font-size: 1.125rem;
+  line-height: 1.45;
+  text-wrap: pretty;
+}
+.path .items {
+  font-size: 0.9375rem;
+  color: #4f4e6a;
+}
+.not {
+  display: grid;
+  grid-template-columns: 232px minmax(0, 1fr);
+  gap: 14px 28px;
+  margin-top: clamp(40px, 5vw, 72px);
+  padding-top: 24px;
+  border-top: 1px solid rgb(40 38 90 / 0.24);
+}
+.not h3 {
+  font-size: 1.0625rem;
+  font-weight: 580;
+  line-height: 1.5;
+}
+.not li {
+  padding-bottom: 8px;
+  font-size: 1.0625rem;
+  line-height: 1.5;
+}
+.not a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: rgb(23 23 43 / 0.4);
+  text-underline-offset: 4px;
+}
+.not a:focus-visible {
+  outline: 2px solid #3f3da0;
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+@media (max-width: 1000px) {
+  .path li,
+  .path li:nth-child(n) {
+    width: auto;
+    margin-left: 0;
+  }
+}
+@media (max-width: 760px) {
+  .head,
+  .path li,
+  .not {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .path p {
+    font-size: 1.0625rem;
+  }
+  .path h3 {
+    font-size: 1.375rem;
+  }
+}

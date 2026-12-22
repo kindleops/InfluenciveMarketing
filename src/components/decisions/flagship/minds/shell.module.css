@@ -1,0 +1,56 @@
+/* What the four pages share (Shell.tsx): the hero's signature light, falling a different way on each, and the questions on lavender paper. */
+.hero {
+  --px: 84%;
+  --py: 70%;
+  --ix: 12%;
+  --iy: 66%;
+  isolation: isolate;
+  background: #0b0b0f;
+}
+.hero[data-light-from="left"] {
+  --px: 10%;
+  --py: 78%;
+  --ix: 82%;
+  --iy: 52%;
+}
+.hero[data-light-from="high"] {
+  --px: 60%;
+  --py: 34%;
+  --ix: 30%;
+  --iy: 80%;
+}
+.hero[data-light-from="low"] {
+  --px: 46%;
+  --py: 90%;
+  --ix: 70%;
+  --iy: 40%;
+}
+.light {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(180deg, #0b0b0f 0, rgb(11 11 15 / 0.3) 14%, rgb(11 11 15 / 0) 40%, rgb(11 11 15 / 0) 78%, #0b0b0f 100%),
+    radial-gradient(46% 46% at var(--px) var(--py), rgb(244 172 144 / 0.46), rgb(226 150 150 / 0.17) 52%, rgb(226 150 150 / 0) 100%),
+    radial-gradient(60% 62% at var(--ix) var(--iy), rgb(104 110 226 / 0.62), rgb(76 82 196 / 0.28) 50%, rgb(62 76 176 / 0) 100%),
+    radial-gradient(60% 46% at 52% 34%, rgb(70 66 150 / 0.42), rgb(62 60 140 / 0) 100%),
+    linear-gradient(180deg, #0d0d18, #15163a 46%, #191839 74%, #0b0b0f);
+}
+.hero .tone {
+  color: #b9b7d6;
+}
+.hero .lead {
+  color: rgb(240 239 250 / 0.88);
+}
+
+.faq {
+  background: linear-gradient(180deg, #0b0b0f, #10101f 40%, #0b0b0f);
+}
+.ask > div {
+  --g-line: rgb(30 30 70 / 0.13);
+  --g-ink: #14141f;
+  --g-ink-2: #36364a;
+  --g-ink-3: #5a5a72;
+  background: linear-gradient(158deg, #f8f7fd, #ecebf6 46%, #f3e8e6);
+}

@@ -1,0 +1,305 @@
+/* The four screens (Screens.tsx): each a different product surface on the same record. */
+.driver,
+.dock,
+.billing,
+.portal {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  letter-spacing: -0.01em;
+  line-height: 1.35;
+}
+.billing td,
+.driver dd,
+.path li {
+  font-variant-numeric: tabular-nums;
+}
+.driver button,
+.dock button,
+.billing button,
+.portal button {
+  min-height: 44px;
+  padding: 6px 14px;
+  border: 0;
+  border-radius: 10px;
+  font-size: 0.9375rem !important;
+  font-weight: 560 !important;
+  line-height: 1.2 !important;
+  color: #fff !important;
+  background: linear-gradient(180deg, #5552c4, #3f3da0);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.35);
+}
+.driver button:disabled,
+.dock button:disabled,
+.billing button:disabled,
+.portal button:disabled {
+  color: #4f4e6c !important;
+  background: rgb(60 56 130 / 0.1);
+  box-shadow: none;
+}
+.billing button[data-quiet],
+.portal button[data-quiet]:not(:disabled) {
+  color: #35338c !important;
+  background: rgb(85 82 196 / 0.14);
+  box-shadow: none;
+}
+.bar {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 0.9375rem;
+  font-weight: 580;
+}
+.bar span {
+  font-weight: 460;
+  color: #55546f;
+}
+.pair {
+  display: flex;
+  gap: 8px;
+}
+.pair button:first-child {
+  flex: 1;
+}
+
+/* A phone in a cab: one sentence, one button. */
+.driver {
+  padding: 30px 16px 16px;
+  color: #17172b;
+  background: linear-gradient(180deg, #fff, #eeebfb);
+  transition: background-color 300ms ease;
+}
+.driver[data-on] {
+  background: linear-gradient(180deg, #fff3ec, #ffd9c6);
+}
+.small {
+  font-size: 0.8125rem;
+  color: #55546f;
+}
+.huge {
+  margin-top: 8px !important;
+  font-size: 2rem;
+  font-weight: 600;
+  letter-spacing: -0.05em;
+  line-height: 1.02;
+}
+.driver dl {
+  margin-top: auto !important;
+}
+.driver dl > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 7px 0;
+  border-top: 1px solid rgb(40 38 90 / 0.14);
+  font-size: 0.875rem;
+}
+.driver dt {
+  color: #4a4968;
+}
+.driver dd {
+  font-weight: 580;
+}
+.driver button {
+  min-height: 56px;
+  margin-top: 8px;
+  border-radius: 14px;
+}
+
+/* A board on a wall, read from across the dock. */
+.dock {
+  padding: 14px;
+  color: #f3f2fb;
+  background: linear-gradient(180deg, #211f49, #15142f);
+}
+.dock .bar span {
+  color: #c5c3e2;
+}
+.doors {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+  margin: 12px 0 0 !important;
+  padding: 0;
+  list-style: none;
+}
+.doors li {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 84px;
+  padding: 8px;
+  border-radius: 7px;
+  font-size: 0.8125rem;
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+  color: #d5d3ec;
+  background: rgb(255 255 255 / 0.1);
+}
+.doors b {
+  font-size: 1.5rem;
+  font-weight: 560;
+  line-height: 1;
+  color: #fff;
+}
+.doors li[data-state="free"] {
+  color: #d9f2e6;
+  box-shadow: inset 0 0 0 1.5px #9fd9bf;
+}
+.doors li[data-state="ours"] {
+  color: #2b1410;
+  background: linear-gradient(180deg, #ffd9c6, #ffb797);
+}
+.doors li[data-state="ours"] b {
+  color: #2b1410;
+}
+.doors li[data-state="shut"] {
+  color: #b5b3d2;
+  background: repeating-linear-gradient(115deg, rgb(255 255 255 / 0.09) 0 5px, transparent 5px 11px);
+}
+.next {
+  margin-top: 12px !important;
+  font-size: 0.9375rem;
+  color: #dcdaf0;
+}
+.next b {
+  display: block;
+  font-weight: 580;
+  color: #fff;
+}
+.dock button {
+  margin-top: auto;
+}
+.dock button:not(:disabled) {
+  color: #17172b !important;
+  background: linear-gradient(180deg, #fff, #dcd9f8);
+}
+.dock button:disabled {
+  color: #c9c7e2 !important;
+  background: rgb(255 255 255 / 0.1);
+}
+.log {
+  display: grid;
+  margin: 10px 0 0 !important;
+  padding: 0;
+  list-style: none;
+}
+.log li {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 0;
+  border-top: 1px solid rgb(214 210 255 / 0.18);
+  font-size: 0.9375rem;
+  line-height: 1.25;
+  color: #dcdaf0;
+}
+.log b {
+  font-weight: 560;
+  color: #fff;
+}
+
+/* An office screen. */
+.billing {
+  padding: 18px 20px 16px;
+  color: #17172b;
+  background: #fff;
+}
+.billing .bar {
+  font-size: 1.125rem;
+  letter-spacing: -0.025em;
+}
+.billing .bar span {
+  font-size: 0.9375rem;
+}
+.billing table {
+  width: 100%;
+  margin: 8px 0 auto;
+  border-collapse: collapse;
+  font-size: 1rem;
+}
+.billing :is(th, td) {
+  padding: 9px 0;
+  border: 0;
+  border-top: 1px solid rgb(40 38 90 / 0.13);
+  font-weight: 460;
+  text-align: left;
+  vertical-align: baseline;
+}
+.billing td {
+  text-align: right;
+  white-space: nowrap;
+}
+.billing small {
+  margin-left: 6px;
+  font-size: 0.8125rem;
+  color: #5b5a76;
+}
+.billing .total :is(th, td) {
+  font-size: 1.1875rem;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+}
+.billing .inside :is(th, td) {
+  font-size: 0.875rem;
+  color: #a3431f;
+}
+
+/* The customer's own portal: calm, few words. */
+.portal {
+  padding: 16px 18px;
+  color: #17172b;
+  background: linear-gradient(180deg, #f8f7fe, #ecebfa);
+}
+.path {
+  margin: 14px 0 0 !important;
+  padding: 0;
+  list-style: none;
+}
+.path li {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  padding: 0 0 18px 26px;
+  font-size: 1rem;
+  font-weight: 540;
+  line-height: 1.25;
+  color: #5c5b79;
+}
+.path li span {
+  font-weight: 460;
+}
+.path li::before {
+  content: "";
+  position: absolute;
+  left: 2px;
+  top: 4px;
+  width: 9px;
+  height: 9px;
+  border: 1.5px solid #8482a8;
+  border-radius: 50%;
+}
+.path li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  left: 7px;
+  top: 18px;
+  bottom: -3px;
+  width: 1.5px;
+  background: rgb(85 82 160 / 0.3);
+}
+.path li[data-done] {
+  color: #17172b;
+}
+.path li[data-done]::before {
+  border-color: #4744ac;
+  background: #4744ac;
+}
+.fine {
+  font-size: 0.875rem;
+  color: #4a4968;
+}
+.portal > :is(button, .pair) {
+  margin-top: auto;
+}
