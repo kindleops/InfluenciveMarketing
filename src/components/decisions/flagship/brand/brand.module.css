@@ -535,12 +535,10 @@
 .beside [data-fine] {
   display: none;
 }
-.besideCard {
-  width: 124%;
-  margin-left: -9%;
-}
+/* A little past its column, so the lettering on it stays readable (images are capped at their column elsewhere). */
 .besideThing {
-  width: 119%;
+  width: 107%;
+  max-width: none;
 }
 @keyframes settle {
   from {
@@ -1288,10 +1286,8 @@
     margin-top: 44px;
     padding: 0 6%;
   }
-  .besideCard,
   .besideThing {
     width: 100%;
-    margin: 0;
   }
   .besideThing {
     max-height: 340px;

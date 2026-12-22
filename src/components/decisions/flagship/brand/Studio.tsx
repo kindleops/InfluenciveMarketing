@@ -274,7 +274,7 @@ function Table({ b, p, uid, setPosition }: Props & { setPosition: (v: string) =>
       </div>
 
       <div className={s.beside} key={b.id}>
-        <Scene thing={card} v={v} className={s.besideCard} />
+        <Scene thing={card} v={v} />
         <Scene thing={beside.thing} v={v} view={beside.view} className={s.besideThing} />
       </div>
     </div>
