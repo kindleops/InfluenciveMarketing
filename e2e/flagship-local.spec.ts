@@ -115,6 +115,16 @@ test.describe("in the browser", () => {
     expect(await stage(page).locator("[data-lead]").count()).toBeGreaterThan(10);
   });
 
+  test("choosing what the tour has already chosen stops the tour", async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await open(page, DENTAL);
+    await atlas(page).scrollIntoViewIfNeeded();
+    await expect(atlas(page).getByRole("button", { name: "Pause the tour" })).toBeVisible({ timeout: 20_000 });
+    // The first office is the one the tour opens on, so this click changes nothing but who is driving.
+    await atlas(page).locator("label").filter({ has: page.locator("input[type=radio][name$='-pl']:checked") }).click();
+    await expect(atlas(page).getByRole("button", { name: "Play the tour" })).toBeVisible();
+  });
+
   test("the controls and the journey work by keyboard", async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
     await open(page, DENTAL);

@@ -130,6 +130,8 @@ export function Atlas({
   const [sweep, setSweep] = useState(0);
   const [stepped, setStepped] = useState(false);
   const [playing, setPlaying] = useState(false);
+  /** Choosing what the tour has already chosen is still a choice: the tour stops there too. */
+  const hold = () => setPlaying(false);
   const [mode, setMode] = useState<"rest" | "live" | "still">("rest");
   const [announce, setAnnounce] = useState("");
   const root = useRef<HTMLElement>(null);
@@ -933,7 +935,7 @@ export function Atlas({
             <div className={s.kws} ref={kwsRef}>
               {data.keywords.map((k, i) => (
                 <label key={k.q} className={s.kw} data-on={i === kw ? "" : undefined}>
-                  <input type="radio" name={`${uid}-kw`} value={i} checked={i === kw} onChange={() => {
+                  <input type="radio" name={`${uid}-kw`} onClick={hold} value={i} checked={i === kw} onChange={() => {
                       you({ kw: i });
                       reveal();
                     }} />
@@ -986,7 +988,7 @@ export function Atlas({
               <span className={s.thumb} aria-hidden="true" />
               {data.places.map((pl, i) => (
                 <label key={pl.id} className={s.segItem} data-on={i === place ? "" : undefined}>
-                  <input type="radio" name={`${uid}-pl`} value={pl.id} checked={i === place} onChange={() => {
+                  <input type="radio" name={`${uid}-pl`} onClick={hold} value={pl.id} checked={i === place} onChange={() => {
                       you({ place: i, step: 0 });
                       reveal();
                     }} />
@@ -1067,7 +1069,7 @@ export function Atlas({
                 <span className={s.thumb} aria-hidden="true" />
                 {VIEWS.map((v) => (
                   <label key={v} className={s.viewItem} data-on={v === view ? "" : undefined}>
-                    <input type="radio" name={`${uid}-v`} value={v} checked={v === view} onChange={() => you({ view: v, step: 0 })} />
+                    <input type="radio" name={`${uid}-v`} onClick={hold} value={v} checked={v === view} onChange={() => you({ view: v, step: 0 })} />
                     <span className={s.viewName}>
                       <span className={s.swatch} data-v={v} aria-hidden="true" />
                       {v === "own" ? data.own.short : v === "a" ? data.rivals[0].short : v === "b" ? data.rivals[1].short : "Who is first"}
