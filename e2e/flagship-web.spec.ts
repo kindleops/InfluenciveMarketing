@@ -220,6 +220,23 @@ test.describe("in the browser", () => {
     }
   });
 
+  for (const w of [1440, 1120, 834])
+    test(`the text over the wall never runs into the pages at ${w}`, async ({ page }) => {
+      await page.setViewportSize({ width: w, height: 1000 });
+      await page.emulateMedia({ reducedMotion: "reduce" });
+      await visit(page, "fintech");
+      await request(page, 0).click();
+      await note(page).getByRole("radio").nth(1).check();
+      await send(page).click();
+      const undo = wall(page).getByRole("button", { name: "Take it back" });
+      await expect(async () => {
+        const line = (await undo.boundingBox())!;
+        const lens = (await wall(page).getByRole("button", { name: "The weight" }).boundingBox())!;
+        const home = (await wall(page).locator('[data-sheet="home"]').boundingBox())!;
+        expect(Math.max(line.y + line.height, lens.y + lens.height)).toBeLessThanOrEqual(home.y);
+      }).toPass({ timeout: 10_000 });
+    });
+
   test("a page is gone up to and left, and Escape leaves a request", async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
     await visit(page);

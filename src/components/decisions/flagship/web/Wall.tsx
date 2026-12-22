@@ -143,6 +143,14 @@ export function Wall({ site }: { site: Site }) {
     ro.observe(el);
     return () => ro.disconnect();
   }, [aim]);
+  // The wall hangs below the line of text over it, however many lines that takes.
+  useLayoutEffect(() => {
+    const text = said.current?.parentElement;
+    if (!text) return;
+    const ro = new ResizeObserver(() => inner.current?.style.setProperty("--said", `${text.offsetHeight}px`));
+    ro.observe(text);
+    return () => ro.disconnect();
+  }, []);
   // The phone pages stand elsewhere than the wide ones: aim again once they are drawn.
   useEffect(() => {
     const id = requestAnimationFrame(aim);
@@ -158,6 +166,11 @@ export function Wall({ site }: { site: Site }) {
     requestAnimationFrame(() => {
       const el = innerWidth < 700 ? stage.current : inner.current;
       el?.scrollIntoView({ block: "start", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+    });
+  /** Back at the wall, what happened is read above it: clear of the site's header. */
+  const read = () =>
+    requestAnimationFrame(() => {
+      if (innerWidth >= 700 && Math.abs(inner.current?.getBoundingClientRect().top ?? innerHeight) < 90) land();
     });
   const begin = (j: JobKey) => {
     hold();
@@ -203,6 +216,7 @@ export function Wall({ site }: { site: Site }) {
       setDone((d) => (d.includes(job) ? d : [...d, job]));
       setView({ at: "wall" });
       if (note.current?.contains(document.activeElement)) said.current?.focus({ preventScroll: true });
+      if (tour === "off") read();
     }, 1300);
   };
   useEffect(() => () => window.clearTimeout(timer.current), []);
