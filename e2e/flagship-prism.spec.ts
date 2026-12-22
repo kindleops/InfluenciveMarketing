@@ -224,6 +224,48 @@ test.describe("the bench in the browser", () => {
     });
   }
 
+  for (const width of [390, 834, 1000, 1440]) {
+    test(`${width}: whatever the model and window, no two labels on the bench touch and no button breaks its line`, async ({ page }) => {
+      await page.setViewportSize({ width, height: 900 });
+      for (const { url } of PAGES) {
+        await open(page, url);
+        for (const m of MODELS) {
+          await tool(page).getByRole("radio", { name: m.label }).check({ force: true });
+          await tool(page).getByRole("slider").press(m.key === "first" ? "Home" : "End");
+          const lands = tool(page).getByRole("list", { name: `Credit by channel, ${m.label.toLowerCase()}` });
+          await expect(lands.getByRole("listitem").first()).toBeVisible();
+          const hit = await tool(page).evaluate((el) => {
+            const text = [...el.querySelectorAll<HTMLElement>('ul[aria-label^="Credit by channel"] li, ul > li[data-system]')].flatMap((li) => {
+              const out: { t: string; r: DOMRect; li: Element }[] = [];
+              const w = document.createTreeWalker(li, NodeFilter.SHOW_TEXT);
+              for (let n = w.nextNode(); n; n = w.nextNode()) {
+                if (!n.textContent!.trim()) continue;
+                const range = document.createRange();
+                range.selectNodeContents(n);
+                out.push({ t: n.textContent!, r: range.getBoundingClientRect(), li });
+              }
+              return out;
+            });
+            // Line boxes carry air above and below the letters: a quarter of each is not ink.
+            const ink = (r: DOMRect) => ({ l: r.left, r: r.right, t: r.top + r.height * 0.24, b: r.bottom - r.height * 0.24 });
+            const bad: string[] = [];
+            text.forEach((a, i) =>
+              text.slice(i + 1).forEach((b) => {
+                const x = ink(a.r);
+                const y = ink(b.r);
+                if (x.l < y.r && y.l < x.r && x.t < y.b && y.t < x.b) bad.push(`${a.t} / ${b.t}`);
+              }),
+            );
+            return { bad, count: text.length, tall: [...el.querySelectorAll("button")].filter((b) => /Take|Put|Settle/.test(b.innerText) && b.getBoundingClientRect().height > 50).map((b) => b.innerText) };
+          });
+          expect(hit.count).toBeGreaterThanOrEqual(16);
+          expect(hit.bad).toEqual([]);
+          expect(hit.tall).toEqual([]);
+        }
+      }
+    });
+  }
+
   for (const width of [390, 1440]) {
     test(`${width}: axe finds nothing, met and parted; no text under 11px`, async ({ page }) => {
       await page.setViewportSize({ width, height: 900 });

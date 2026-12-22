@@ -128,9 +128,9 @@ export function Bench({ l, guide }: { l: Ledger; guide?: { href: string; label: 
   );
   const lands = spread(
     colours(shown, true).map((c) => c.mid),
-    112,
-    84,
-    916,
+    76,
+    60,
+    940,
   );
   // One of them, followed: three visits, so the models have something to disagree about.
   const long = kept.filter((x) => visits(x).length === 3);
@@ -275,8 +275,7 @@ export function Bench({ l, guide }: { l: Ledger; guide?: { href: string; label: 
           <ul className={s.lands} role="list" aria-label={`Credit by channel, ${MODELS.find((m) => m.key === model)!.label.toLowerCase()}`}>
             {CHANNELS.map((c, i) => (
               <li key={c.key} data-ch={c.key} style={{ "--y": pct(lands[i]) } as CSSProperties}>
-                {c.label}
-                <b>{n0(shown[c.key])}</b>
+                <span>{c.label}</span> <b>{n0(shown[c.key])}</b>
               </li>
             ))}
           </ul>

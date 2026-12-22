@@ -111,8 +111,11 @@
 }
 /* The words change as it plays; its size does not. */
 @media (min-width: 641px) {
+  .second {
+    white-space: nowrap;
+  }
   .acts .second:first-child {
-    min-width: 13rem;
+    min-width: 12.4rem;
   }
 }
 .second,
@@ -301,9 +304,19 @@
 }
 .lands li {
   right: 0;
-  width: 10.4%;
+  width: 12.4%;
+  padding-right: 10px;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  white-space: nowrap;
   color: #f4f2ff;
   text-shadow: 0 0 14px rgb(14 12 34 / 0.9), 0 0 4px rgb(14 12 34 / 0.8);
+}
+
+.lands b {
+  font-size: 1.375rem;
+  line-height: 1;
 }
 
 .pane {
@@ -646,6 +659,24 @@
   text-underline-offset: 3px;
 }
 
+@media (min-width: 981px) and (max-width: 1160px) {
+  .sources li {
+    width: 13%;
+    font-size: 0.875rem;
+    white-space: nowrap;
+  }
+  .lands li {
+    width: 12.8%;
+    padding-right: 4px;
+    font-size: 0.8125rem;
+  }
+  .lands b {
+    font-size: 1.125rem;
+  }
+  .lost {
+    font-size: 0.8125rem;
+  }
+}
 @media (max-width: 1100px) {
   .desk {
     grid-template-columns: 1fr 1fr;
@@ -661,7 +692,7 @@
   }
 }
 /* Stood up: the light falls from top to bottom, and more is further right. */
-@media (max-width: 900px) {
+@media (max-width: 980px) {
   .bench {
     height: 660px;
     margin: 74px 0 66px;
@@ -751,6 +782,9 @@
   .lands li {
     position: static;
     width: auto;
+    padding: 0;
+    align-items: stretch;
+    white-space: normal;
     transform: none;
     font-size: 0.8125rem;
     display: flex;
