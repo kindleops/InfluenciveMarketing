@@ -674,7 +674,9 @@ export function Atlas({
     const sh = sheetRef.current;
     const w = worldRef.current;
     if (!sh || !w || !matchMedia("(max-width: 759px)").matches) return;
-    const want = (parseFloat(getComputedStyle(w).top) || 0) + w.offsetHeight - 40;
+    // Scrolling back up brings the site's header back, and the map sits just below it.
+    const head = (parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--header-h")) || 64) + 12;
+    const want = head + w.offsetHeight - 40;
     const top = sh.getBoundingClientRect().top;
     if (top > want * 0.6) return;
     window.scrollBy({ top: top - want, behavior: mode === "live" ? "smooth" : "auto" });

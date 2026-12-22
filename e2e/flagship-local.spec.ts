@@ -330,10 +330,11 @@ test.describe("in the browser", () => {
       await page.waitForTimeout(2600);
       const where = await stage(page).evaluate((el) => {
         const f = el.querySelector<HTMLElement>("[data-focus]");
+        const label = f?.firstElementChild;
         const w = el.querySelector("[class*='_world']")!.getBoundingClientRect();
         const sheet = el.querySelector("[class*='_sheet']")!.getBoundingClientRect();
-        if (!f || f.hasAttribute("data-under")) return "hidden";
-        const r = f.getBoundingClientRect();
+        if (!f || !label || f.hasAttribute("data-under")) return "hidden";
+        const r = label.getBoundingClientRect();
         const bottom = Math.min(w.bottom, sheet.top, window.innerHeight);
         return r.width > 0 && r.top >= Math.max(w.top, 0) && r.bottom <= bottom && r.left >= w.left && r.right <= w.right ? "in" : `out ${Math.round(r.top)}`;
       });
