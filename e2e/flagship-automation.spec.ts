@@ -147,11 +147,11 @@ test.describe("the month", () => {
           const p = panel.getBoundingClientRect();
           const rule = [...panel.querySelectorAll("[role=radiogroup]")].filter((e) => e.getBoundingClientRect().bottom <= innerHeight && e.getBoundingClientRect().top >= 0 && e.getBoundingClientRect().left < innerWidth).length;
           const month = box("[data-live]");
-          return { count: count.top >= 0 && count.bottom <= innerHeight, rule, side: p.right <= month.left, flush: Math.abs(p.bottom - innerHeight) < 1.5 && p.left <= 1 && p.right >= innerWidth - 1, ground: getComputedStyle(panel).backgroundColor };
+          return { count: count.top >= 0 && count.bottom <= innerHeight, rule, side: p.right <= month.left || p.top >= month.bottom, flush: Math.abs(p.bottom - innerHeight) < 1.5 && p.left <= 1 && p.right >= innerWidth - 1, ground: getComputedStyle(panel).backgroundColor };
         });
         expect(at.count, `count in view at ${w}, line ${i}`).toBe(true);
         expect(at.rule, `rules in view at ${w}, line ${i}`).toBeGreaterThan(0);
-        // Beside the lines, or the solid lower edge of the screen: never floating over one.
+        // Beside the lines, below the last of them, or the solid lower edge of the screen: never floating over one.
         expect(at.side || (at.flush && /^rgb\(/.test(at.ground)), `panel at ${w}, line ${i}`).toBe(true);
       }
     }
