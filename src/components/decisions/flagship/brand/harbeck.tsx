@@ -129,7 +129,7 @@ const TUG: Thing = {
         <Lin id={`${u}-rk`} stops={[[0, "#fff", 0.92], [0.42, "#fff", 0.55], [1, "#fff", 0]]} />
         <mask id={`${u}-rm`} maskUnits="userSpaceOnUse" x="0" y="398" width="1200" height="122">
           <rect y="398" width="1200" height="122" fill={`url(#${u}-rk)`} />
-          <path d={rip(90, 1.37, 406, 520, 90, 1130, 190)} stroke="#000" strokeWidth="1.6" />
+          <path d={rip(56, 1.37, 406, 520, 90, 1130, 190)} stroke="#000" strokeWidth="1.6" />
         </mask>
         <g mask={`url(#${u}-rm)`}>
           <path d="M140 400H1036Q1066 424 1078 458Q940 446 820 440Q470 432 128 440Q124 416 140 400Z" fill="#17162c" />
@@ -138,9 +138,9 @@ const TUG: Thing = {
           <path d="M448 470H576L572 520H454Z" fill={c.funnel} opacity=".62" />
         </g>
         {/* the low sun on the water */}
-        <path d={rip(64, 2.11, 401, 520, 900, 1230, 92)} fill="#ffe2c8" stroke="#ffe2c8" strokeWidth=".7" opacity=".6" />
-        <path d={rip(26, 3.31, 401, 470, 1010, 1160, 60)} fill="#fff4e6" stroke="#fff4e6" strokeWidth=".6" opacity=".85" />
-        <path d={rip(44, 0.73, 404, 520, 0, 1000, 170)} fill="#d9cdf0" stroke="#d9cdf0" strokeWidth=".6" opacity=".24" />
+        <path d={rip(44, 2.11, 401, 520, 900, 1230, 92)} fill="#ffe2c8" stroke="#ffe2c8" strokeWidth=".7" opacity=".6" />
+        <path d={rip(18, 3.31, 401, 470, 1010, 1160, 60)} fill="#fff4e6" stroke="#fff4e6" strokeWidth=".6" opacity=".85" />
+        <path d={rip(26, 0.73, 404, 520, 0, 1000, 170)} fill="#d9cdf0" stroke="#d9cdf0" strokeWidth=".6" opacity=".24" />
         {/* where hull and water meet: a dark seam, then a broken edge of light */}
         <path d="M150 401Q400 396 640 400T1032 400" stroke="#121126" strokeOpacity=".75" strokeWidth="5" fill="none" strokeLinecap="round" />
         <path d="M168 405h74m22 1h40m46 -1h96m30 1h30m60 -1h120m24 1h44m38 -1h90m26 1h36m20 -1h52" stroke="#efe3f4" strokeOpacity=".5" strokeWidth="1.8" fill="none" strokeLinecap="round" />

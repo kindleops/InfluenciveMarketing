@@ -45,7 +45,7 @@ const HALL: Thing = {
       <>
         <defs>
           {/* the night lies on the wall; each lamp lifts it */}
-          <Lin id={`${u}-up`} stops={[[0, "#5b5596"], [0.4, "#a294bc"], [0.78, "#f2d5c6"], [1, "#fff0dc"]]} />
+          <Lin id={`${u}-up`} stops={[[0, "#575087"], [0.4, "#9a8ba9"], [0.78, "#e6c8b2"], [1, "#f3e1c6"]]} />
           <Lin id={`${u}-sd`} x2={1} y2={0} stops={[[0, "#5d5798", 0.5], [0.16, "#5d5798", 0], [0.86, "#5d5798", 0], [1, "#5d5798", 0.42]]} />
           <radialGradient id={`${u}-lp`} cx=".5" cy="1" r="1" gradientTransform="translate(0 0)">
             <stop offset="0" stopColor="#ffe6c2" stopOpacity=".95" />
@@ -64,8 +64,7 @@ const HALL: Thing = {
           </pattern>
         </defs>
         <g clipPath={`url(#${u}-wc)`}>
-          <path d={wall} fill={c.ivory} />
-          <path d={wall} fill={`url(#${u}-up)`} style={{ mixBlendMode: "multiply" }} />
+          <path d={wall} fill={`url(#${u}-up)`} />
           <path d={wall} fill={`url(#${u}-st)`} />
           <Grain id={`${u}-gr`} x={190} y={44} w={830} h={566} o={0.1} k={70} />
           {LAMPS.map((x) => (
