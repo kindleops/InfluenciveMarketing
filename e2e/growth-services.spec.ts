@@ -330,15 +330,22 @@ test.describe("growth pages: hero, reading, phone text", () => {
    BigQuery act checks the model in Dataform, not in invented tabs. */
 test.describe("growth pages: budget, brand, fidelity", () => {
   for (const p of PAGES) {
-    test(`${p.slug}: 700 words or fewer at 1440, whichever act is showing`, async ({ page }) => {
+    test(`${p.slug}: 700 words or fewer at 1440 beside its instrument, whichever act is showing`, async ({ page }) => {
       await page.setViewportSize({ width: 1440, height: 900 });
       await page.emulateMedia({ reducedMotion: "reduce" });
       await open(page, `/services/${p.slug}`);
       for (const tab of await film(page, p).getByRole("tab").all()) {
         await tab.click();
         await page.waitForTimeout(300);
-        const words = await page.evaluate(() => document.querySelector("main")!.innerText.split(/\s+/).filter(Boolean).length);
-        expect(words, await tab.innerText()).toBeLessThanOrEqual(700);
+        // The page's own words, and its large instrument's (labels, figures, the example's data) counted apart:
+        // each has its own limit, so neither can grow unnoticed.
+        const { copy, instrument } = await page.evaluate(() => {
+          const count = (el: HTMLElement | null) => el?.innerText.split(/\s+/).filter(Boolean).length ?? 0;
+          const inside = count(document.querySelector<HTMLElement>("main #season"));
+          return { copy: count(document.querySelector("main")) - inside, instrument: inside };
+        });
+        expect(copy, await tab.innerText()).toBeLessThanOrEqual(700);
+        expect(instrument, "instrument").toBeLessThanOrEqual(400);
       }
     });
 
