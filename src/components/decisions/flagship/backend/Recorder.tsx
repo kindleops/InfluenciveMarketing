@@ -1,8 +1,7 @@
 "use client";
 
-import { useCallback, useEffect, useId, useMemo, useRef, useState, useSyncExternalStore, type CSSProperties, type KeyboardEvent, type PointerEvent, type ReactNode } from "react";
-import { Gradient } from "../../gradient/Gradient";
-import { busyText, clock, num, sampling, verdict } from "./copy";
+import { memo, useCallback, useEffect, useId, useMemo, useRef, useState, useSyncExternalStore, type CSSProperties, type KeyboardEvent, type PointerEvent, type ReactNode } from "react";
+import { busyText, clock, num, sampling, settled, verdict } from "./copy";
 import { Magnifier, OrderHead } from "./Magnifier";
 import { hit, paint, queueScale, type Geometry, type Lane, type LaneKey, type Paint } from "./paint";
 import { stillTape, type Mark } from "./still";
@@ -30,6 +29,11 @@ import s from "./backend.module.css";
 const LANES: LaneKey[] = ["edge", "workers", "db", "queue", "crm"];
 /** The window the server draws, ms. */
 const WINDOW = 7600;
+/** The tape is drawn about thirty times a second, at no more than this many pixels. */
+const FRAME = 30;
+const PIXELS = 2_200_000;
+/** Pixels per ms assumed for the opening's labels, before the tape is measured: a phone's. */
+const NARROW = 0.049;
 /** The recorder's own interventions, ms after it comes on screen. */
 const SCRIPT: [number, (sim: Sim) => void][] = [
   [2600, (x) => setCrm(x, false)],
@@ -61,17 +65,16 @@ export function Recorder({ head }: { head: ReactNode }) {
   const [back, setBack] = useState(0);
   const [touched, setTouched] = useState(false);
   const [dragging, setDragging] = useState(false);
-  /** The tape's window, ms. */
-  const [span, setSpan] = useState(WINDOW);
+  /** The tape's window, ms, and its pixels per ms. */
+  const [view0, setSpan] = useState({ span: WINDOW, k: NARROW, rows: 3 });
 
   const root = useRef<HTMLDivElement>(null);
   const tape = useRef<HTMLDivElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
-  const beam = useRef<SVGPolygonElement>(null);
-  const beamLine = useRef<SVGPathElement>(null);
-  const beamBox = useRef<SVGSVGElement>(null);
   const flagBox = useRef<HTMLSpanElement>(null);
   const clockRef = useRef(sim.t);
+  /** The labels are laid out once, from this time, and their strip is moved. */
+  const [zero] = useState(sim.t);
   const geo = useRef<Geometry | null>(null);
   const hover = useRef<Order | null>(null);
   const scale = useRef(320);
@@ -81,6 +84,7 @@ export function Recorder({ head }: { head: ReactNode }) {
   const touchedRef = useRef(false);
   const onScreen = useRef(false);
   const last = useRef<Paint | null>(null);
+  const grab = useRef<{ x: number; y: number; back: number; moved: boolean } | null>(null);
 
   useEffect(() => {
     openRef.current = open;
@@ -92,7 +96,7 @@ export function Recorder({ head }: { head: ReactNode }) {
     playRef.current = playing;
   }, [playing]);
 
-  /** Draws the tape and the beam as they are at this instant. */
+  /** Draws the tape, and the beam that falls from it, as they are at this instant. */
   const draw = useCallback(() => {
     const c = canvas.current;
     const g = geo.current;
@@ -107,26 +111,8 @@ export function Recorder({ head }: { head: ReactNode }) {
     const dpr = c.width / Math.max(1, c.clientWidth);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     paint(ctx, p);
-    for (const f of flagBox.current?.children ?? []) (f as HTMLElement).style.left = `${(g.w - (T - Number((f as HTMLElement).dataset.t)) * g.pxPerMs).toFixed(1)}px`;
-    // The beam: from the order's few pixels on the tape to the whole axis below.
-    const o = openRef.current;
-    const x = (t: number) => g.w - (T - t) * g.pxPerMs;
-    const x0 = x(o.tries[0].at);
-    const x1 = Math.max(x0 + 2, x(o.tries[o.tries.length - 1].end));
-    const off = x1 < 0 || x0 > g.w;
-    const clampX = (v: number) => Math.max(0, Math.min(g.w, v));
-    const box = beamBox.current;
-    if (box && beam.current && beamLine.current) {
-      const h = box.clientHeight;
-      const left = Number(box.dataset.left ?? 0);
-      const right = Number(box.dataset.right ?? g.w);
-      const a = clampX(x0);
-      const b = Math.max(a + 2, clampX(x1));
-      beam.current.setAttribute("points", `${a.toFixed(1)},0 ${b.toFixed(1)},0 ${right},${h} ${left},${h}`);
-      beamLine.current.setAttribute("d", `M${a.toFixed(1)} 0L${left} ${h}M${b.toFixed(1)} 0L${right} ${h}`);
-      box.style.opacity = off ? "0.35" : "1";
-    }
-  }, [sim]);
+    if (flagBox.current) flagBox.current.style.transform = `translate3d(${((zero - T) * g.pxPerMs).toFixed(1)}px, 0, 0)`;
+  }, [sim, zero]);
 
   /** Reads the lanes' places from the page, so the canvas and the layout agree. */
   const measure = useCallback(() => {
@@ -142,19 +128,17 @@ export function Recorder({ head }: { head: ReactNode }) {
       const r = el.querySelector(`[data-lane="${k}"]`)!.getBoundingClientRect();
       lanes[k] = { y: r.top - box.top, h: r.height };
     }
-    const dpr = Math.min(2, window.devicePixelRatio || 1);
+    const dpr = Math.min(2, window.devicePixelRatio || 1, Math.max(1, Math.sqrt(PIXELS / (w * h))));
     c.width = Math.round(w * dpr);
     c.height = Math.round(h * dpr);
     // The window: about eight seconds on a wide screen, four on a phone.
     const windowMs = Math.max(4200, Math.min(9000, (w / 132) * 1000));
-    geo.current = { w, h, lanes, pxPerMs: w / windowMs, stacked: lanes.workers.y - (lanes.edge.y + lanes.edge.h) > 20 };
-    setSpan(windowMs);
-    const b = beamBox.current;
     const axis = root.current?.querySelector(`.${s.axis}`)?.getBoundingClientRect();
-    if (b && axis) {
-      b.dataset.left = String(Math.round(axis.left - box.left));
-      b.dataset.right = String(Math.round(axis.right - box.left));
-    }
+    geo.current = {
+      w, h: el.clientHeight, lanes, pxPerMs: w / windowMs, stacked: lanes.workers.y - (lanes.edge.y + lanes.edge.h) > 20,
+      beam: { h: h - el.clientHeight, left: axis ? axis.left - box.left : 0, right: axis ? axis.right - box.left : w },
+    };
+    setSpan({ span: windowMs, k: w / windowMs, rows: w < 560 ? 2 : 3 });
     draw();
   }, [draw]);
 
@@ -172,6 +156,7 @@ export function Recorder({ head }: { head: ReactNode }) {
     let done = 0;
     const loop = (t: number) => {
       raf = requestAnimationFrame(loop);
+      if (prev && t - prev < FRAME && !grab.current?.moved) return;
       const dt = prev ? Math.min(200, t - prev) : 0;
       prev = t;
       if (playRef.current) {
@@ -197,7 +182,7 @@ export function Recorder({ head }: { head: ReactNode }) {
           }
         }
       }
-      if (t - shown > 200) {
+      if (t - shown > 240) {
         shown = t;
         show();
       }
@@ -276,7 +261,6 @@ export function Recorder({ head }: { head: ReactNode }) {
   const newest = finished[finished.length - 1];
 
   /* The tape under the hand: drag to wind back, click to open an order. */
-  const grab = useRef<{ x: number; y: number; back: number; moved: boolean } | null>(null);
   const local = (e: PointerEvent) => {
     const r = canvas.current!.getBoundingClientRect();
     return [e.clientX - r.left, e.clientY - r.top] as const;
@@ -344,13 +328,16 @@ export function Recorder({ head }: { head: ReactNode }) {
   const moving = migrating(sim);
   const inFlight = sim.sent - sim.answered;
   const tape0 = useMemo(() => stillTape(sim, sim.t, WINDOW), [sim]);
-  const flags = sim.flags.filter((f) => f.t > T - 9000 && f.t <= T);
+  const flags = stack(sim.flags, view0.k, view0.rows).filter((f) => f.t > T - 9000 && f.t <= T);
+  // The open order is drawn again only while something about it can still change.
+  const seen = settled(open, view.t) ? Infinity : view.t;
+  const rev = `${open.tries.length}.${open.job.tries.length}.${open.job.state}`;
+  const onStep = useCallback((k: string) => { take(); setStep(k); }, [take]);
 
   return (
     <div ref={root} className={s.recorder} data-live={live ? "" : undefined} data-touched={touched ? "" : undefined} data-playing={live && playing && !still ? "" : undefined} data-still={still ? "" : undefined} onKeyDown={onKey}>
-      <div className={s.light} aria-hidden="true">
-        <Gradient seed={0.34} className={s.field} cap={0.3} />
-      </div>
+      <div className={s.light} aria-hidden="true" />
+      <div className={s.desk}>
       <div className={s.top}>
         {head}
         <dl className={s.ledger} data-testid="ledger">
@@ -415,19 +402,21 @@ export function Recorder({ head }: { head: ReactNode }) {
         <canvas ref={canvas} className={s.canvas} role="img" aria-label="The tape: every drawn order as a mark in each lane it passed through, newest at the right" />
         <span className={s.now} aria-hidden="true" data-back={back ? "" : undefined} />
         <div className={s.ruler}>
-          <span ref={flagBox} className={s.flags} aria-hidden="true">
+          <span className={s.flags} aria-hidden="true">
+            <span ref={flagBox}>
             {flags.map((f) => (
-              <i key={`${f.t}${f.label}`} data-t={f.t} data-tone={f.tone} style={{ left: `${(100 - ((view.at - f.t) / span) * 100).toFixed(3)}%` }}>
+              <i key={`${f.t}${f.label}`} data-row={f.row} data-tone={f.tone} style={{ right: `${(((zero - f.t) / view0.span) * 100).toFixed(3)}%` }}>
                 {f.label}
               </i>
             ))}
+            </span>
           </span>
           <p className={s.clock}>
             <time>{clock(T)}</time> AM
           </p>
         </div>
 
-        <LaneRow k="edge" name="Edge" still={tape0.edge} read={<>{sampleAt.shed ? <b data-tone="bad">{num(sampleAt.shed)} a second turned away</b> : "None turned away"} · one order drawn in {sampling(sim.rps)}</>}>
+        <LaneRow k="edge" name="Edge" still={tape0.edge} read={<>{sampleAt.shed ? <b data-tone="bad">{num(sampleAt.shed)} a second turned away</b> : <span>None turned away</span>}<span className={s.drawn}> · one order drawn in {sampling(sim.rps)}</span></>}>
           <div className={s.slide}>
             <label htmlFor={`${uid}-rps`}>
               Requests a second <output htmlFor={`${uid}-rps`}>{num(sim.rps)}</output>
@@ -472,24 +461,13 @@ export function Recorder({ head }: { head: ReactNode }) {
         </LaneRow>
       </div>
 
-      <div className={s.beamWrap} aria-hidden="true">
-        <svg ref={beamBox} className={s.beam}>
-          <defs>
-            <linearGradient id={`${uid}-b`} x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0" stopColor="#ffe3cc" stopOpacity="0.85" />
-              <stop offset="0.35" stopColor="#f2bfc0" stopOpacity="0.34" />
-              <stop offset="1" stopColor="#a9a4f2" stopOpacity="0.07" />
-            </linearGradient>
-          </defs>
-          <polygon ref={beam} fill={`url(#${uid}-b)`} />
-          <path ref={beamLine} />
-        </svg>
       </div>
+      <div className={s.beam} aria-hidden="true" />
 
       <div className={s.order} data-testid="order">
         <div className={s.orderHead}>
           <div>
-            <OrderHead order={open} now={T} />
+            <OrderHead order={open} now={settled(open, T) ? Infinity : T} rev={rev} />
           </div>
           <div className={s.orderNav} role="group" aria-label="Orders on the tape">
             <button type="button" className={s.key} disabled={idx === 0 || !finished.length} onClick={() => choose(finished[idx < 0 ? finished.length - 1 : idx - 1])}>
@@ -503,7 +481,7 @@ export function Recorder({ head }: { head: ReactNode }) {
             </button>
           </div>
         </div>
-        <Magnifier order={open} now={view.t} step={step} uid={uid} onStep={(k) => { take(); setStep(k); }} />
+        <Magnifier order={open} now={seen} rev={rev} step={step} uid={uid} onStep={onStep} />
       </div>
       <p className={s.fine}>
         An example service with simulated traffic, worked out on this page as you watch. No integration or partnership is implied.
@@ -516,11 +494,7 @@ function LaneRow({ k, name, still, read, children }: { k: LaneKey; name: string;
   return (
     <section className={s.lane} data-k={k} aria-label={name}>
       <div className={s.track} data-lane={k}>
-        <svg className={s.still} viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true">
-          {still.map((m, i) => (
-            <path key={i} d={m.d} fill={m.fill ?? "none"} stroke={m.stroke} strokeWidth={m.w} strokeDasharray={m.dash} opacity={m.o} vectorEffect={m.stroke ? "non-scaling-stroke" : undefined} />
-          ))}
-        </svg>
+        <Opening marks={still} />
       </div>
       <div className={s.head}>
         <h3 className={s.name}>{name}</h3>
@@ -529,4 +503,27 @@ function LaneRow({ k, name, still, read, children }: { k: LaneKey; name: string;
       </div>
     </section>
   );
+}
+
+/** The opening tape, as the server draws it. */
+const Opening = memo(function Opening({ marks }: { marks: Mark[] }) {
+  return (
+    <svg className={s.still} viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true">
+      {marks.map((m, i) => (
+        <path key={i} d={m.d} fill={m.fill ?? "none"} stroke={m.stroke} strokeWidth={m.w} strokeDasharray={m.dash} opacity={m.o} vectorEffect={m.stroke ? "non-scaling-stroke" : undefined} />
+      ))}
+    </svg>
+  );
+});
+
+/** Each label ends at its moment; one that would touch the last takes the next row up. With every row taken it is left out: its line is still on the tape. */
+function stack(list: Sim["flags"], k: number, rows: number) {
+  const ends = Array.from({ length: rows }, () => -Infinity);
+  return list.flatMap((f) => {
+    const from = f.t - (f.label.length * 7 + 22) / k;
+    const row = ends.findIndex((e) => e <= from);
+    if (row < 0) return [];
+    ends[row] = f.t;
+    return [{ ...f, row }];
+  });
 }

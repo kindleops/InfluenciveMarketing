@@ -22,6 +22,7 @@
   --head: 348px;
   --gap: 32px;
   --rail: calc(var(--side) + var(--head) + var(--gap));
+  --beam: clamp(72px, 7.5vw, 112px);
   position: relative;
   overflow: clip;
   color: var(--b-ink);
@@ -34,27 +35,35 @@
 }
 
 /* ---- The light: it stands behind now, and thins toward the past --------- */
+/* One still picture: the house field at one moment, the page's own colour
+   over it (it fades the light toward the past and at both ends, and keeps it
+   off the readings) and a film grain. It never moves, so the tape is the
+   only thing drawn while the service runs. */
 .light {
+  --end: linear-gradient(180deg, #0b0b0f, rgb(11 11 15 / 0) 22%, rgb(11 11 15 / 0) 62%, #0b0b0f);
+  --shade:
+    linear-gradient(90deg, transparent calc(100% - var(--rail) - 40px), rgb(12 11 24 / 0.66) calc(100% - var(--rail) + 50px), rgb(12 11 24 / 0.78)),
+    linear-gradient(90deg, #0b0b0f, rgb(11 11 15 / 0.58) 34%, rgb(11 11 15 / 0.28) 66%, rgb(11 11 15 / 0.3));
   position: absolute;
   inset: 0 0 auto;
   height: min(100%, 1240px);
   pointer-events: none;
+  background:
+    var(--end),
+    var(--shade),
+    radial-gradient(30% 26% at 78% 78%, rgb(var(--env-4) / 0.5) 0%, rgb(var(--env-4) / 0.43) 18%, rgb(var(--env-4) / 0.305) 34%, rgb(var(--env-4) / 0.175) 50%, rgb(var(--env-4) / 0.08) 66%, rgb(var(--env-4) / 0.025) 82%, rgb(var(--env-4) / 0.0) 100%),
+    radial-gradient(40% 44% at 74% 56%, rgb(var(--env-3) / 0.9) 0%, rgb(var(--env-3) / 0.774) 18%, rgb(var(--env-3) / 0.549) 34%, rgb(var(--env-3) / 0.315) 50%, rgb(var(--env-3) / 0.144) 66%, rgb(var(--env-3) / 0.045) 82%, rgb(var(--env-3) / 0.0) 100%),
+    radial-gradient(26% 46% at 67% 30%, rgb(var(--env-5) / 0.42) 0%, rgb(var(--env-5) / 0.361) 18%, rgb(var(--env-5) / 0.256) 34%, rgb(var(--env-5) / 0.147) 50%, rgb(var(--env-5) / 0.067) 66%, rgb(var(--env-5) / 0.021) 82%, rgb(var(--env-5) / 0.0) 100%),
+    radial-gradient(46% 58% at 64% 28%, rgb(var(--env-2) / 0.8) 0%, rgb(var(--env-2) / 0.688) 18%, rgb(var(--env-2) / 0.488) 34%, rgb(var(--env-2) / 0.28) 50%, rgb(var(--env-2) / 0.128) 66%, rgb(var(--env-2) / 0.04) 82%, rgb(var(--env-2) / 0.0) 100%),
+    radial-gradient(80% 80% at 42% 40%, rgb(var(--env-1) / 0.9) 0%, rgb(var(--env-1) / 0.774) 18%, rgb(var(--env-1) / 0.549) 34%, rgb(var(--env-1) / 0.315) 50%, rgb(var(--env-1) / 0.144) 66%, rgb(var(--env-1) / 0.045) 82%, rgb(var(--env-1) / 0.0) 100%),
+    rgb(var(--env-0));
 }
-.field {
-  --g-r: 0px;
-  position: absolute !important;
-  inset: 0;
-}
-/* Laid over the field, in the page's own colour: it fades the light toward
-   the past and at both ends, and keeps it off the readings. */
 .light::after {
   content: "";
   position: absolute;
   inset: 0;
-  background:
-    linear-gradient(180deg, #0b0b0f, rgb(11 11 15 / 0) 22%, rgb(11 11 15 / 0) 62%, #0b0b0f),
-    linear-gradient(90deg, transparent calc(100% - var(--rail) - 40px), rgb(12 11 24 / 0.66) calc(100% - var(--rail) + 50px), rgb(12 11 24 / 0.78)),
-    linear-gradient(90deg, #0b0b0f, rgb(11 11 15 / 0.58) 34%, rgb(11 11 15 / 0.28) 66%, rgb(11 11 15 / 0.3));
+  opacity: 0.07;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.95' numOctaves='2' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 1.6 -0.92'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
 /* ---- The heading and the count ------------------------------------------- */
@@ -276,6 +285,7 @@
   grid-column: 1 / -1;
 }
 .look output {
+  grid-area: 1 / 2;
   color: var(--b-ink);
 }
 .slide {
@@ -339,7 +349,8 @@
   top: 0;
   z-index: 1;
   width: calc(100% - var(--rail));
-  height: 100%;
+  /* The beam falls past the tape's lower edge. */
+  height: calc(100% + var(--beam));
   opacity: 0;
   cursor: grab;
 }
@@ -358,8 +369,8 @@
 /* Now. */
 .now {
   position: absolute;
-  z-index: 2;
-  top: 34px;
+  z-index: 0;
+  top: 50px;
   bottom: 0;
   left: calc(100% - var(--rail));
   width: 2px;
@@ -374,40 +385,48 @@
 .ruler {
   position: relative;
   z-index: 2;
-  height: 40px;
+  height: 58px;
   pointer-events: none;
 }
 .clock {
   position: absolute;
-  left: calc(100% - var(--rail));
-  top: 6px;
+  left: calc(100% - var(--rail) + var(--gap));
+  bottom: 9px;
   margin: 0;
-  transform: translateX(-50%);
   font-family: var(--font-mono);
   font-size: 12px;
   color: var(--b-ink);
   white-space: nowrap;
 }
+/* What was done, named on the tape. A label ends at its moment, so it is
+   whole the instant it is made, and rises a row when it would touch another. */
 .flags {
   position: absolute;
   inset: 0 var(--rail) 0 0;
   overflow: hidden;
-  -webkit-mask: linear-gradient(90deg, transparent, #000 60px, #000 calc(100% - 78px), transparent calc(100% - 50px));
-  mask: linear-gradient(90deg, transparent, #000 60px, #000 calc(100% - 78px), transparent calc(100% - 50px));
+}
+.flags > span {
+  position: absolute;
+  inset: 0;
+}
+.recorder[data-playing] .flags > span {
+  will-change: transform;
 }
 .flags i {
   position: absolute;
-  bottom: 0;
-  height: 28px;
-  padding-left: 7px;
-  border-left: 1px solid rgb(214 210 255 / 0.5);
+  bottom: 3px;
+  height: 15px;
+  padding-right: 7px;
+  border-right: 2px solid rgb(214 210 255 / 0.6);
   font-family: var(--font-mono);
   font-size: 11.5px;
   font-style: normal;
-  line-height: 16px;
+  line-height: 15px;
   white-space: nowrap;
   color: var(--b-ink-2);
 }
+.flags i[data-row="1"] { bottom: 21px; }
+.flags i[data-row="2"] { bottom: 39px; }
 .flags i[data-tone="bad"] {
   color: var(--b-bad);
   border-color: var(--b-bad);
@@ -482,23 +501,8 @@
 }
 
 /* ---- The beam, and the order it opens ------------------------------------------ */
-.beamWrap {
-  position: relative;
-  height: clamp(72px, 7.5vw, 112px);
-}
 .beam {
-  position: absolute;
-  left: 0;
-  top: 0;
-  width: calc(100% - var(--rail));
-  height: 100%;
-  overflow: visible;
-  opacity: 0;
-  transition: opacity 400ms ease;
-}
-.beam path {
-  fill: none;
-  stroke: rgb(255 226 206 / 0.36);
+  height: var(--beam);
 }
 .order {
   position: relative;
@@ -829,7 +833,8 @@
   .clock {
     left: auto;
     right: 6px;
-    transform: none;
+    bottom: auto;
+    top: 3px;
   }
   .wrap {
     --rail: 14px;
@@ -849,10 +854,9 @@
     align-items: start;
     max-width: none;
   }
-  .light::after {
-    background:
-      linear-gradient(180deg, #0b0b0f, rgb(11 11 15 / 0) 22%, rgb(11 11 15 / 0) 62%, #0b0b0f),
-      linear-gradient(90deg, rgb(11 11 18 / 0.76), rgb(11 11 18 / 0.6));
+  .light {
+    --shade: linear-gradient(90deg, rgb(11 11 18 / 0.76), rgb(11 11 18 / 0.6));
+    inset-inline: -40% -20%;
   }
   /* A lane is its reading and control, then its strip of tape. */
   .lane {
@@ -918,31 +922,76 @@
   .recorder {
     padding: 72px 0 56px;
   }
+  /* The count is one line, on ground of its own, and stays while the
+     controls below it are used. It gives way to the page's header. */
+  .top {
+    display: contents;
+  }
+  .top > :first-child {
+    position: relative;
+    padding: 0 var(--side);
+  }
   .ledger {
-    grid-template-columns: 1fr 1fr;
-    gap: 0 20px;
+    position: sticky;
+    z-index: 4;
+    top: var(--header-h);
+    grid-template-columns: 1.1fr 1fr 1.2fr 0.6fr;
+    gap: 0 12px;
+    margin-top: 28px;
+    padding: 7px var(--side) 8px;
+    background: #15142a;
+    box-shadow: inset 0 1px 0 rgb(214 210 255 / 0.16), inset 0 -1px 0 rgb(214 210 255 / 0.12), 0 14px 24px -14px rgb(8 8 28 / 0.9);
+    transition: top 320ms var(--b-ease);
+  }
+  :global(body:has(header[data-hidden])) .ledger {
+    top: 0;
+  }
+  .ledger > div {
+    padding: 0;
+    border: 0;
+  }
+  .ledger dt {
+    font-size: 0.6875rem;
+    white-space: nowrap;
   }
   .ledger dd {
-    font-size: 1.625rem;
+    margin: 0;
+    font-size: 1.125rem;
+    font-weight: 560;
+    letter-spacing: -0.02em;
+  }
+  .ledger small {
+    display: none;
+  }
+  /* Focus never lands under the line. */
+  .desk :is(button, input, label) {
+    scroll-margin-top: calc(var(--header-h) + 76px);
+  }
+  .say {
+    gap: 12px;
+    margin-top: 0;
+    padding-top: 22px;
   }
   .verdict {
-    min-height: 5.5em;
+    min-height: 5.2em;
+  }
+  .light {
+    inset-inline: -80% -35%;
+  }
+  .lane[data-k="workers"] { --h: 100px; }
+  .read b[data-tone="bad"] + .drawn {
+    display: none;
   }
   /* Room for the longest reading: the lanes keep their places as the numbers grow. */
-  .lane:is([data-k="edge"], [data-k="workers"]) .read,
+  .lane[data-k="workers"] .read,
   .rule {
     min-height: 2.9em;
-  }
-  .flags {
-    -webkit-mask: linear-gradient(90deg, transparent, #000 40px, #000 calc(100% - 112px), transparent calc(100% - 84px));
-    mask: linear-gradient(90deg, transparent, #000 40px, #000 calc(100% - 112px), transparent calc(100% - 84px));
   }
   /* No room for the fold's length and a zero beside it. */
   .axis[data-folded] span:first-child {
     display: none;
   }
-  /* The opening tape is squeezed into the width: only its last flag has room. */
-  .recorder:not([data-live]) .flags i:not(:last-child) {
+  .flags i[data-row="2"] {
     display: none;
   }
   .orderNav {
@@ -951,11 +1000,29 @@
   .orderNav .key {
     flex: 1;
   }
-  /* A step is its words, then its bar under them. */
+  /* A step is one line, its bar along the foot of it; the chosen one opens. */
   .rowBtn {
+    display: flex;
+    align-items: center;
     height: auto;
-    min-height: 52px;
-    padding: 8px 0 18px;
+    min-height: 44px;
+    padding: 2px 0 8px;
+  }
+  .rows.rows {
+    padding-top: 4px;
+  }
+  .codeHead {
+    display: none;
+  }
+  .code {
+    padding: 0 0 12px;
+  }
+  .pre {
+    padding: 8px 0 12px;
+    line-height: 1.55;
+  }
+  .note {
+    padding-top: 10px;
   }
   .what,
   .row[data-side="l"] .what,
@@ -963,6 +1030,7 @@
     position: static;
     transform: none;
     display: flex;
+    flex: 1;
     justify-content: space-between;
     align-items: baseline;
     gap: 12px;
@@ -979,19 +1047,19 @@
   .bar,
   .parts {
     top: auto;
-    bottom: 6px;
-    height: 8px;
+    bottom: 2px;
+    height: 5px;
     margin: 0;
     border-radius: 2px;
   }
   .bar[data-thin] {
-    height: 4px;
-    bottom: 8px;
+    height: 3px;
+    bottom: 3px;
     margin: 0;
   }
   .parts i[data-thin] {
-    top: 2px;
-    height: 4px;
+    top: 1px;
+    height: 3px;
   }
   .afterBtn {
     grid-template-columns: minmax(0, 1fr);
@@ -1007,7 +1075,6 @@
 @media (prefers-reduced-motion: reduce) {
   .key,
   .code,
-  .beam,
   .now {
     transition: none;
   }

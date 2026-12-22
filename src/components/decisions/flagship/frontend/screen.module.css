@@ -397,9 +397,13 @@
     display: none;
   }
 }
+/* Four across, with a squarer crop: one, two or four columns, so four cabins always fill their rows. */
 @container screen (min-width: 75em) {
   .grid.grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .photo {
+    aspect-ratio: 1 / 1.3;
   }
 }
 
@@ -463,7 +467,7 @@
   counter-reset: gap calc(var(--tk-s, 8) * 2);
 }
 .screen[data-sheet="grid"] .grid::after {
-  content: counter(gap) " px between";
+  content: counter(gap) " px gap";
   position: absolute;
   margin-top: calc(var(--s) * 1);
   inset-inline-end: calc(var(--s) * 4);

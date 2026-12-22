@@ -1,7 +1,6 @@
 "use client";
 
 import { useCallback, useEffect, useId, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type FocusEvent, type PointerEvent, type ReactNode } from "react";
-import { Gradient } from "../../gradient/Gradient";
 import { measure, spoken, stopsOf, type Measured } from "./measure";
 import { ACCENTS, MAX, MIN, PRESETS, SHEETS, SLOW, START, band, inks, served, shown, type Accent, type Data, type Hand, type Lang, type Net, type Screen as Model, type SheetKey } from "./model";
 import { Screen } from "./Screen";
@@ -17,7 +16,7 @@ import s from "./frontend.module.css";
  * the checks are read from the screen's own layout after every change.
  *
  * The server renders the screen whole, at the size it will have. Once on
- * screen it comes apart by itself, shows two sheets and rests; any touch
+ * screen it comes apart by itself, shows two sheets, closes and rests; any touch
  * takes over for good, and it can be paused. Reduced motion: it stays whole
  * until asked, and nothing travels.
  */
@@ -35,6 +34,7 @@ const TOUR: [number, { apart?: boolean; pick?: SheetKey | null }][] = [
   [4600, { pick: "focus" }],
   [8000, { pick: "script" }],
   [11_400, { pick: null }],
+  [13_400, { apart: false }],
 ];
 type Tokens = { r: number; s: number; accent: Accent; derive: boolean };
 type Token = "radius" | "space" | "accent";
@@ -232,28 +232,30 @@ export function Workbench({ head }: { head: ReactNode }) {
     return PLATES.map((key, i) => {
       if (tall) {
         // Lying in a pile, seen from the front.
-        const a = 57;
+        const a = 60;
         const g = whole * 0.96;
         const lay = H * g * Math.cos((a * Math.PI) / 180);
-        const sp = Math.min(62, (box.h * 0.8 - lay) / 6);
-        if (at >= 0) return { key, x: 0, y: i === at ? 0 : (i - at) * 60, z: i === at ? 60 : -200, rx: i === at ? 0 : a, ry: 0, k: whole, o: i === at ? 1 : 0 };
-        return { key, x: 0, y: apart * ((i - 3) * sp - 26), z: -i * 2, rx: apart * a, ry: 0, k: whole + (g - whole) * apart, o: 1 };
+        const sp = Math.min(62, (box.h * 0.9 - lay) / 6);
+        if (at >= 0) return { key, x: 0, y: i === at ? 0 : (i - at) * 60, z: i === at ? 0 : -200, rx: i === at ? 0 : a, ry: 0, k: whole, o: i === at ? 1 : 0 };
+        return { key, x: 0, y: apart * ((i - 3) * sp - 22), z: -i * 2, rx: apart * a, ry: 0, k: whole + (g - whole) * apart, o: 1 };
       }
-      // Standing side by side, like prints in a rack.
-      const a = -54;
+      // Standing side by side, like prints in a rack: as large as the names between them allow.
+      const a = box.w > 1100 ? -46 : -54;
       const cos = Math.cos((a * Math.PI) / 180);
-      const g = Math.min(whole, width > 900 ? 0.76 : 0.9, (box.w * 0.46) / (width * cos), (box.h * 0.72) / H);
+      const room = box.w > 1100 ? 0.92 : 0.88;
+      const gap = box.w > 1100 ? 100 : 58;
+      const g = Math.min(whole, width > 900 ? 0.82 : 0.9, (box.w * room - gap * 6) / (width * cos), (box.h * 0.79) / H);
       const face = width * cos * g;
       // Perspective widens the near edges: a little room is kept for it.
-      const sp = Math.min(face * 0.6 + 30, (box.w * 0.88 - face) / 6);
+      const sp = Math.min(face * 0.6 + 30, (box.w * room - face) / 6);
       if (at >= 0) {
-        const k = Math.min(whole, (box.w * 0.7) / width, (box.h - 116) / H);
-        if (i === at) return { key, x: 0, y: 18, z: 90, rx: 0, ry: 0, k, o: 1 };
+        const k = Math.min(whole, (box.w * 0.74) / width, (box.h - 92) / H);
+        if (i === at) return { key, x: 0, y: 20, z: 0, rx: 0, ry: 0, k, o: 1 };
         const d = i - at;
         const edge = (width * k) / 2 + face * 0.3;
         return { key, x: Math.sign(d) * (edge + (Math.abs(d) - 1) * 74), y: 0, z: -320 - Math.abs(d) * 50, rx: 0, ry: d < 0 ? -a : a, k: g * 0.95, o: 1 };
       }
-      return { key, x: apart * ((i - 3) * sp - box.w * 0.028), y: 0, z: -i * 2 * apart, rx: 0, ry: apart * a, k: whole + (g - whole) * apart, o: 1 };
+      return { key, x: apart * ((i - 3) * sp - box.w * 0.028), y: apart * 18, z: -i * 2 * apart, rx: 0, ry: apart * a, k: whole + (g - whole) * apart, o: 1 };
     });
   }, [box, tall, width, apart, pick]);
   const together = apart < 0.02 && !pick;
@@ -354,62 +356,6 @@ export function Workbench({ head }: { head: ReactNode }) {
         />
       </p>
 
-      <div
-        ref={stage} className={s.stage} data-drag={drag ?? undefined} data-together={together ? "" : undefined} data-pick={pick ?? undefined} data-tall={tall ? "" : undefined} data-mine={mine ? "" : undefined}
-        onPointerDown={pullDown} onPointerMove={pullMove} onPointerUp={letGo} onPointerCancel={letGo}
-      >
-        <div className={s.light} aria-hidden="true">
-          <Gradient seed={0.62} className={s.field} />
-        </div>
-        <div className={s.scene}>
-          <div ref={stack} className={s.stack} data-auto={w === null ? "" : undefined} style={w === null ? undefined : ({ "--w": width } as CSSProperties)}>
-            {PLATES.map((key, i) => {
-              const p = plates?.[i];
-              const live = key === "live";
-              if (!live && !near) return null;
-              const style = {
-                ...vars,
-                ...(p && { transform: `translate3d(${p.x.toFixed(1)}px, ${p.y.toFixed(1)}px, ${p.z.toFixed(1)}px) rotateX(${p.rx.toFixed(2)}deg) rotateY(${p.ry.toFixed(2)}deg) scale(${p.k.toFixed(4)})`, opacity: p.o }),
-              } as CSSProperties;
-              return (
-                <div
-                  key={key} className={live ? s.live : s.sheet} data-plate={key} data-front={pick === key ? "" : undefined} style={style}
-                  aria-hidden={live ? undefined : true} inert={!live} onFocus={live ? onFocus : undefined} onClick={live ? take : undefined}
-                >
-                  <div className={s.window} data-window="" onScroll={live ? follow : undefined}>
-                    <Screen m={m} sheet={live ? undefined : (key as SheetKey)} act={live ? { set, check } : undefined} innerRef={live ? page : undefined} />
-                    {key === "focus" && got && <Stops stops={got.stops} />}
-                  </div>
-                  {!live && <span className={s.tab}>{SHEETS[i - 1].name}</span>}
-                  {live && (
-                    <span className={s.edge} data-edge="" aria-hidden="true" onPointerDown={edgeDown} onPointerMove={edgeMove} onPointerUp={letGo} onPointerCancel={letGo} />
-                  )}
-                </div>
-              );
-            })}
-          </div>
-          {/* The sheets are drawings; the hands that pick them are here, one strip for each. */}
-          {!together && plates && !drag && (
-            <div className={s.hits} aria-hidden="true">
-              {PLATES.map((key, i) => {
-                const p = plates[i];
-                if (key === pick || (tall && pick)) return null;
-                return <span key={key} onClick={() => sheetClick(key)} style={tall ? { top: `calc(50% + ${p.y + (i ? 112 : -60)}px)`, left: "8%", right: "8%", height: i ? 54 : 180 } : { left: `calc(50% + ${p.x + (pick ? -30 : 20)}px)`, width: pick ? 60 : 90, top: "14%", bottom: "14%" }} />;
-              })}
-            </div>
-          )}
-        </div>
-        <p className={s.caption} data-on={caption ? "" : undefined} aria-live="polite" data-testid="spoken">
-          {caption && (
-            <>
-              {caption.n !== null && <i>{caption.n}</i>}
-              <b dir="auto">{caption.name}</b>
-              {caption.rest && <span>{caption.rest}</span>}
-            </>
-          )}
-        </p>
-      </div>
-
       <div className={s.rail}>
         <div className={s.views} role="group" aria-label="How to look at it">
           <button type="button" className={s.view} data-main="" aria-pressed={view === "whole"} onClick={() => go(view === "whole" ? "apart" : "whole")}>
@@ -441,6 +387,64 @@ export function Workbench({ head }: { head: ReactNode }) {
         )}
       </div>
 
+      <div
+        ref={stage} className={s.stage} data-drag={drag ?? undefined} data-together={together ? "" : undefined} data-pick={pick ?? undefined} data-tall={tall ? "" : undefined} data-mine={mine ? "" : undefined}
+        onPointerDown={pullDown} onPointerMove={pullMove} onPointerUp={letGo} onPointerCancel={letGo}
+      >
+        <div className={s.light} aria-hidden="true" />
+        <div className={s.scene}>
+          <div ref={stack} className={s.stack} data-auto={w === null ? "" : undefined} style={w === null ? undefined : ({ "--w": width } as CSSProperties)}>
+            {PLATES.map((key, i) => {
+              const p = plates?.[i];
+              const live = key === "live";
+              if (!live && !near) return null;
+              const style = {
+                ...vars,
+                ...(p && { transform: `translate3d(${p.x.toFixed(1)}px, ${p.y.toFixed(1)}px, ${p.z.toFixed(1)}px) rotateX(${p.rx.toFixed(2)}deg) rotateY(${p.ry.toFixed(2)}deg) scale(${p.k.toFixed(4)})`, opacity: p.o }),
+              } as CSSProperties;
+              return (
+                <div
+                  key={key} className={live ? s.live : s.sheet} data-plate={key} data-front={pick === key ? "" : undefined} style={style}
+                  aria-hidden={live ? undefined : true} inert={!live} onFocus={live ? onFocus : undefined} onClick={live ? take : undefined}
+                >
+                  <div className={s.window} data-window="" onScroll={live ? follow : undefined}>
+                    <Screen m={m} sheet={live ? undefined : (key as SheetKey)} act={live ? { set, check } : undefined} innerRef={live ? page : undefined} />
+                    {key === "focus" && got && <Stops stops={got.stops} />}
+                  </div>
+                  {!live && (
+                    <span className={s.tab}>
+                      <b>{SHEETS[i - 1].name}</b>
+                    </span>
+                  )}
+                  {live && (
+                    <span className={s.edge} data-edge="" aria-hidden="true" onPointerDown={edgeDown} onPointerMove={edgeMove} onPointerUp={letGo} onPointerCancel={letGo} />
+                  )}
+                </div>
+              );
+            })}
+          </div>
+          {/* The sheets are drawings; the hands that pick them are here, one strip for each. */}
+          {!together && plates && !drag && (
+            <div className={s.hits} aria-hidden="true">
+              {PLATES.map((key, i) => {
+                const p = plates[i];
+                if (key === pick || (tall && pick)) return null;
+                return <span key={key} onClick={() => sheetClick(key)} style={tall ? { top: `calc(50% + ${p.y + (i ? 112 : -60)}px)`, left: "8%", right: "8%", height: i ? 54 : 180 } : { left: `calc(50% + ${p.x + (pick ? -30 : 20)}px)`, width: pick ? 60 : 90, top: "14%", bottom: "14%" }} />;
+              })}
+            </div>
+          )}
+        </div>
+        <p className={s.caption} data-on={caption ? "" : undefined} aria-live="polite" data-testid="spoken">
+          {caption && (
+            <>
+              {caption.n !== null && <i>{caption.n}</i>}
+              <b dir="auto">{caption.name}</b>
+              {caption.rest && <span>{caption.rest}</span>}
+            </>
+          )}
+        </p>
+      </div>
+
       <div className={s.tools}>
         <section className={s.tool} aria-labelledby={`${uid}-w`}>
           <h3 id={`${uid}-w`}>Width</h3>
@@ -459,7 +463,7 @@ export function Workbench({ head }: { head: ReactNode }) {
             </div>
             <div>
               <dt>Columns</dt>
-              <dd data-testid="cols">{got?.cols ?? 3}</dd>
+              <dd data-testid="cols">{got?.cols ?? 4}</dd>
             </div>
             <div>
               <dt>Filters</dt>
@@ -467,7 +471,7 @@ export function Workbench({ head }: { head: ReactNode }) {
             </div>
             <div>
               <dt>Photo sent</dt>
-              <dd>{got?.card ? `${served(got.card)} px for a ${got.card} px card` : m.data === "ready" && !got ? "640 px for a 320 px card" : "None on this screen"}</dd>
+              <dd>{got?.card ? `${served(got.card)} px for a ${got.card} px card` : m.data === "ready" && !got ? "480 px for a 234 px card" : "None on this screen"}</dd>
             </div>
           </dl>
         </section>

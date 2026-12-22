@@ -220,6 +220,9 @@ export function story(o: Order, t: number) {
   if (busy) return `Turned away, then let in. ${once}`;
   return once;
 }
+/** Nothing about this order can change any more, unless it is sent again. */
+export const settled = (o: Order, t: number) =>
+  o.answered !== null && o.tries.every((x) => x.end <= t) && (o.job.state === "sent" || o.job.state === "dead") && o.job.tries.every((x) => x.b <= t);
 export function follow(o: Order, t: number) {
   const n = o.job.tries.filter((x) => x.a <= t).length;
   if (o.job.state === "none" || !n) return "Waiting in the queue";

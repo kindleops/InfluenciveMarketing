@@ -160,6 +160,9 @@ test("width: the edge, the common widths and the figures agree", async ({ page }
   await expect(live(page)).toHaveJSProperty("clientWidth", 375);
   await button(page, /Tablet 768/).click();
   await expect(page.getByTestId("cols")).toHaveText("2");
+  await button(page, /Laptop/).click();
+  await expect(page.getByTestId("cols")).toHaveText("4");
+  await button(page, /Tablet/).click();
   const edge = page.locator(`${ID} [data-edge]`);
   await edge.scrollIntoViewIfNeeded();
   const b = (await edge.boundingBox())!;
@@ -212,6 +215,19 @@ test("the tour comes apart by itself, can be paused, and never returns after a t
   await expect(button(page, "Pause")).toHaveCount(0);
   await page.waitForTimeout(6000);
   await expect(button(page, "Take it apart")).toBeVisible();
+});
+
+test("left alone, the tour ends with the screen whole; its controls and the whole screen share a laptop's window", async ({ page }) => {
+  test.setTimeout(60_000);
+  await open(page, 1440, 900, false);
+  const main = button(page, "Take it apart");
+  await main.evaluate((e) => scrollBy({ top: e.getBoundingClientRect().top - 80, behavior: "instant" }));
+  await expect(button(page, "Pause")).toBeVisible();
+  await expect(button(page, "Put it back")).toBeVisible({ timeout: 15_000 });
+  await expect(main).toBeVisible({ timeout: 40_000 });
+  await expect(button(page, "Pause")).toHaveCount(0);
+  await page.waitForTimeout(1500);
+  for (const e of [main, button(page, "Grid"), page.locator(`${ID} [data-plate="live"]`)]) await expect(e).toBeInViewport({ ratio: 0.99 });
 });
 
 test("reduced motion: whole until asked, and nothing travels", async ({ page }) => {
