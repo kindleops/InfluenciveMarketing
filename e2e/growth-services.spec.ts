@@ -24,7 +24,7 @@ const ENV_NOISE = [/swiftshader/i, /GPU stall/i, /GroupMarkerNotSet/i, /WebGL/i,
 type GrowthPage = { slug: string; film: string; account: string; tabs: [string, string, string]; tool: string; instrument?: string };
 const PAGES: GrowthPage[] = [
   { slug: "paid-media", film: "Paid media demonstration", account: "Kestova Outfitters", tabs: ["Google Ads", "Ads Manager", "GA4 and Looker"], tool: "What can you pay for a click?", instrument: "#season" },
-  { slug: "local-seo", film: "Local SEO demonstration", account: "Tervale Plumbing &amp; Air", tabs: ["Business Profile", "Rank grid", "Reviews and listings"], tool: "Do your listings agree?" },
+  { slug: "local-seo", film: "Local SEO demonstration", account: "Tervale Plumbing &amp; Air", tabs: ["Business Profile", "Rank grid", "Reviews and listings"], tool: "Do your listings agree?", instrument: "#local-intelligence" },
   { slug: "cro", film: "Conversion rate optimization demonstration", account: "Quenby Coffee Roasters", tabs: ["Heatmap", "Test plan", "Results"], tool: "How long does the test need?", instrument: "#tool" },
   { slug: "marketing-analytics", film: "Marketing analytics demonstration", account: "Arvenna Cycles", tabs: ["BigQuery", "Looker Studio", "Attribution"], tool: "Who gets the credit?", instrument: "#tool" },
   { slug: "email-marketing", film: "Email marketing demonstration", account: "Merrivane Tea Co.", tabs: ["Flow", "Segment", "Deliverability"], tool: "Will Gmail and Yahoo accept your mail?", instrument: "#tool" },
@@ -83,7 +83,10 @@ for (const p of PAGES) {
       expect(html).toContain(`aria-label="${p.film}`);
       expect(html).toContain(p.account);
       for (const t of p.tabs) expect(html, t).toContain(`>${t}</span>`);
-      expect(html.split('role="tab"').length - 1).toBe(3);
+      // The film's own tabs: those of a larger instrument after it are its spec's to count.
+      const upTo = p.instrument ? html.indexOf(`id="${p.instrument.slice(1)}"`) : html.length;
+      expect(upTo).toBeGreaterThan(0);
+      expect(html.slice(0, upTo).split('role="tab"').length - 1).toBe(3);
       // The page's own instrument, and the scope sheet.
       expect(html).toMatch(/<section[^>]*id="tool"/);
       expect(html).toContain(p.tool.replace(/'/g, "&#x27;"));

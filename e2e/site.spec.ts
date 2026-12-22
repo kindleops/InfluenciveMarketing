@@ -535,6 +535,9 @@ test.describe("home page", () => {
     await expect(next).toBeVisible();
     await expect(page.getByRole("list", { name: "Stages of the run" })).toBeHidden();
     const scene = engine.locator("[class*='sceneHead']");
+    // Step once first: that takes the run over from its autoplay, which could otherwise move on between two clicks.
+    await next.click();
+    await expect(page.getByRole("button", { name: "Play the example run" })).toBeVisible();
     for (let i = 0; i < 9 && (await prev.isEnabled()); i++) await prev.click();
     await expect(scene).toHaveText("Objective");
     for (let i = 0; i < 5; i++) await next.click();
