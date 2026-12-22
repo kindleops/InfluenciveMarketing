@@ -48,6 +48,8 @@ export type LineResult = LineState & {
   turned: number;
   /** What one more booking would cost, or null where there is no room for it. */
   next: number | null;
+  /** The same price, whether or not there is room: where this line's money stops on its curve. */
+  edge: number;
   /** 0–1: how much of the ad's first pull is left. */
   fresh: number;
   /** Dollars that went to searches that never book. */
@@ -143,6 +145,7 @@ export function measure(a: Account, state: Record<string, LineState>, week: numb
       claimed: Math.round(e.raw * e.l.claim),
       turned: Math.max(0, Math.round(e.raw) - booked),
       next: full ? null : 1 / e.slope,
+      edge: 1 / e.slope,
       fresh: e.c.fresh,
       wasted: Math.round(e.s.spend * (1 - e.c.useful)),
     };

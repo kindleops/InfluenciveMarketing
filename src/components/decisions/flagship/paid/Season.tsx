@@ -195,7 +195,7 @@ export function Season({ a, who }: { a: Account; who: { mark: string; name: stri
     }
     const from = a.lines
       .filter((l) => l.id !== id && s0[l.id] >= step)
-      .sort((x, y) => (now.lines[y.id].next ?? 1e9) - (now.lines[x.id].next ?? 1e9))[0];
+      .sort((x, y) => now.lines[y.id].edge - now.lines[x.id].edge)[0];
     if (!from) return;
     setSpend({ ...s0, [from.id]: s0[from.id] - step, [id]: s0[id] + step });
     setNote(`${money(step)} from ${from.name}, where the next ${a.unit.one} costs the most.`);
@@ -270,7 +270,7 @@ export function Season({ a, who }: { a: Account; who: { mark: string; name: stri
   const unit = mean > 600 ? 50 : mean > 120 ? 10 : mean > 40 ? 5 : 1;
   const lo = Math.max(unit, Math.round((mean * 0.4) / unit) * unit);
   const hi = Math.round((mean * 3.2) / unit) * unit;
-  const dearest = Math.max(...a.lines.map((l) => (now.lines[l.id].spend ? (now.lines[l.id].next ?? 0) : 0)));
+  const dearest = Math.max(...a.lines.map((l) => (now.lines[l.id].spend ? now.lines[l.id].edge : 0)));
   const asked = Math.max(lo, Math.min(hi, price ?? Math.round(dearest / unit) * unit));
 
   const rows = results.map((r, week) => ({ week, r })).reverse();
@@ -484,7 +484,7 @@ export function Season({ a, who }: { a: Account; who: { mark: string; name: stri
             </p>
             <div className={s.target}>
               <label htmlFor="season-price">Buy on every ad until the next {a.unit.one} costs</label>
-              <output htmlFor="season-price">{money(asked)}</output>
+              <b aria-hidden="true">{money(asked)}</b>
               <input
                 id="season-price"
                 type="range"

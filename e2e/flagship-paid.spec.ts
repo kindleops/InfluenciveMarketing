@@ -213,6 +213,8 @@ test.describe("the season in the browser", () => {
     await expect(term).toHaveAttribute("aria-pressed", "true");
 
     const price = root(page).getByLabel(/^Buy on every ad until/);
+    // The price it shows is where the money really stops, even in a week with no room left.
+    expect(+(await price.inputValue())).toBeGreaterThan(+(await price.getAttribute("min"))!);
     await price.focus();
     await page.keyboard.press("Home");
     await expect(root(page).locator("[data-seg]").last()).not.toContainText("$0");
