@@ -278,6 +278,11 @@
 .seg[data-i="4"] {
   --thread: var(--t-4);
 }
+.seg[data-off] .spine,
+.seg[data-off] .query,
+.seg[data-off] .adWords {
+  visibility: hidden;
+}
 .seg[data-off] .ad {
   filter: grayscale(0.9) brightness(0.5);
 }
@@ -963,9 +968,12 @@
   color: var(--a-ink-3);
 }
 .say {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
   overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  font-size: 0.84375rem;
+  line-height: 1.17;
 }
 .weeks button[data-yours] .say {
   color: var(--a-warm);
@@ -1146,10 +1154,6 @@
     margin: 0;
   }
   .say {
-    display: -webkit-box;
-    -webkit-line-clamp: 2;
-    -webkit-box-orient: vertical;
-    white-space: normal;
     font-size: 0.8125rem;
     line-height: 1.2;
   }

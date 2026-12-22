@@ -1240,6 +1240,10 @@
   .axisUp {
     left: 0;
   }
+  /* The glass can cover these here. */
+  .axisUp i {
+    color: var(--a-ink);
+  }
   .bandRow .scrap,
   .ruleCol .scrap {
     --sw: 0;
