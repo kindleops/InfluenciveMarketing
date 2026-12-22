@@ -290,6 +290,8 @@ test("reduced motion arrives at once, and nothing runs when still or off screen"
   await page.emulateMedia({ reducedMotion: "no-preference" });
   await page.reload({ waitUntil: "networkidle" });
   await page.evaluate(() => scrollTo(0, 0));
+  // One-shot fades may finish, however slow the frames; anything endless never reaches zero.
+  await expect.poll(running, { timeout: 15_000, intervals: [500] }).toBe(0);
   await page.waitForTimeout(1200);
   expect(await running()).toBe(0);
 });
