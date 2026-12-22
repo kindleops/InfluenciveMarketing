@@ -25,12 +25,13 @@ const PAGES: Record<string, number> = {
   // and /services/local-seo are growth pages now, like /services/paid-media:
   // each hero is a film of the client's tools with its own controls, held to
   // the same contract in growth-services.spec.ts.
-  "/services/web-design": 1,
+  // /services/web-design and /services/content-marketing carry an instrument of
+  // their own now, held to its own contract in flagship-web.spec.ts and
+  // flagship-content.spec.ts.
   "/services/branding": 1,
   // /services/paid-media is a growth page now: its film is held to the same
   // contract in growth-services.spec.ts, its own figures in paid-media.spec.ts.
   "/services/social-media": 1,
-  "/services/content-marketing": 1,
   "/services/marketing-automation": 1,
   // Industry worlds follow the same contract.
   "/industries/real-estate": 1,
@@ -143,15 +144,17 @@ test.describe("service demonstrations", () => {
 test.describe("service demonstrations · reduced motion", () => {
   test.use({ contextOptions: { reducedMotion: "reduce" } });
   test("nothing plays on its own; steps still work", async ({ page }) => {
-    // /services/web-app-development (its first demo stepped "Validate the input") is a benchmark page now; web design keeps the shell.
-    await open(page, "/services/web-design");
+    // An industry page keeps the shared demo shell; the services are leaving it.
+    await open(page, "/industries/real-estate");
     const demo = page.locator("[data-demo]").first();
     await demo.scrollIntoViewIfNeeded();
     await page.waitForTimeout(1200);
     await expect(demo.getByRole("button", { name: "Pause" })).toHaveCount(0);
     await expect(demo.getByRole("button", { name: /^Play/ })).toHaveCount(0);
-    await demo.getByRole("button", { name: "Wireframe" }).click();
-    await expect(demo.locator("[data-demo-step]")).toContainText("Wireframe");
+    const step = demo.locator("[data-demo-step]");
+    const before = (await step.textContent()) ?? "";
+    await demo.getByRole("button", { name: "Previous step" }).click();
+    await expect(step).not.toHaveText(before);
   });
 });
 

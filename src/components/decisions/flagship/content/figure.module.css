@@ -1,0 +1,64 @@
+/* The article's drawing (Figure.tsx). */
+.figure {
+  margin: 0;
+  container-type: inline-size;
+}
+.plate {
+  position: relative;
+  overflow: clip;
+  border-radius: 3px;
+}
+.plate svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.figure .plate p {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  max-width: var(--w);
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: clamp(0.8125rem, 1.75cqw, 1.0625rem);
+  letter-spacing: -0.01em;
+  line-height: 1.3;
+  color: #23232f;
+}
+.plate b {
+  display: block;
+  font-weight: 560;
+}
+.plate span {
+  display: block;
+}
+.figure .plate p[data-ink="red"] {
+  color: #8f2712;
+}
+.figure .plate p[data-ink="light"] {
+  color: #fff;
+}
+.figure figcaption {
+  margin-top: 12px;
+  font-family: var(--font-sans);
+  font-size: 0.9375rem;
+  line-height: 1.45;
+  color: var(--env-ink-2);
+}
+/* On a phone two of the drawings grow taller; the two that cannot be stretched keep their words above them. */
+@container (max-width: 480px) {
+  .plate svg {
+    height: 236px;
+  }
+  .plate:is([data-plate="roof"], [data-plate="line"]) svg {
+    height: auto;
+    margin-top: 48px;
+    overflow: visible;
+  }
+  .figure .plate p {
+    left: var(--px);
+    top: var(--py);
+    font-size: 12px;
+    line-height: 1.25;
+  }
+}

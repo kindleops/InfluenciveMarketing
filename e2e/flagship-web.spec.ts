@@ -231,7 +231,11 @@ test.describe("in the browser", () => {
       await page.getByTestId("wall").evaluate((e) => e.scrollIntoView({ block: "center" }));
       await expect(pause).toBeVisible({ timeout: 700 });
     }).toPass({ timeout: 15_000 });
-    await expect(note(page)).toBeVisible({ timeout: 6_000 });
+    // The router puts the page back at its top once after it loads; a reader would scroll again.
+    await expect(async () => {
+      await page.getByTestId("wall").evaluate((e) => e.scrollIntoView({ block: "center" }));
+      await expect(note(page)).toBeVisible({ timeout: 1_500 });
+    }).toPass({ timeout: 20_000 });
     await pause.click();
     await expect(wall(page).getByRole("button", { name: "Play" })).toBeVisible();
     await page.waitForTimeout(4_500);
