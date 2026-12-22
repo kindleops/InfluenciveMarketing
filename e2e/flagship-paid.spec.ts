@@ -22,6 +22,7 @@ const KEYS = Object.keys(ACCOUNTS);
 const url = (k: string) => (k === "service" ? "/services/paid-media" : `/services/paid-media/${k}`);
 const HOME = url("home-services");
 const LABEL = "Example business, simulated season";
+const HONEST = "These figures come from a simple invented model. They are not a forecast.";
 const BANNED = [
   /%/, /\bpercent\b/i, /\b\d+(\.\d+)?x\b/i, /guarantee/i, /trusted by/i, /award-winning/i, /industry-leading/i, /best-in-class/i, /world-class/i,
   /cutting-edge/i, /state-of-the-art/i, /revolutioni[sz]/i, /game-changing/i, /our clients?\b/i, /we've helped/i, /\bproven\b/i, /track record/i,
@@ -182,9 +183,10 @@ test.describe("the season in the browser", () => {
     const ours = total(season(a, house(a)));
     for (let w = 9; w <= 12; w++) await root(page).getByRole("button", { name: `Run week ${w}` }).click();
     await expect(root(page)).toContainText(`Your four weeks: ${alone.booked} ${a.unit.many} for ${money(alone.spent)}.`);
-    await expect(root(page)).toContainText(`Our own plan books ${ours.booked} for ${money(ours.spent)}.`);
+    await expect(root(page)).toContainText(`Our own plan books ${ours.booked} for ${money(ours.spent)}. ${HONEST}`);
     await root(page).getByRole("button", { name: "Watch how we would run them" }).click();
     await expect(root(page)).toContainText(`Our four weeks: ${ours.booked} ${a.unit.many} for ${money(ours.spent)}.`);
+    await expect(root(page)).toContainText(HONEST);
 
     await weeks(page).last().locator("button").click();
     await expect(root(page)).toContainText("Week 1 of 12");
@@ -231,7 +233,9 @@ test.describe("the season in the browser", () => {
     await expect(stage(page)).not.toHaveAttribute("data-auto", /./);
     await wall(page).evaluate((el) => el.scrollIntoView({ block: "center" }));
     await expect(stage(page)).toHaveAttribute("data-auto", "intro", { timeout: 10_000 });
-    await expect(weeks(page)).toHaveCount(2, { timeout: 10_000 });
+    // Under way: a slow frame may lay two weeks at once, so any number between two and all of them will do.
+    const laid = () => weeks(page).count();
+    await expect.poll(async () => { const n = await laid(); return n >= 2 && n < YOURS; }, { timeout: 10_000 }).toBe(true);
     await page.evaluate(() => window.scrollTo({ top: 0, behavior: "instant" }));
     await page.waitForTimeout(300);
     const n = await weeks(page).count();
@@ -247,6 +251,54 @@ test.describe("the season in the browser", () => {
     await wall(page).evaluate((el) => el.scrollIntoView({ block: "center" }));
     await page.waitForTimeout(1800);
     await expect(stage(page)).not.toHaveAttribute("data-auto", /./);
+  });
+
+  test("on a phone a tap on Run shows what it did without scrolling, and the ledger opens from four weeks to all of them", async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await open(page);
+    const a = ACCOUNTS["home-services"];
+    const shown = () => weeks(page).evaluateAll((els) => els.filter((e) => e.checkVisibility()).length);
+    await run(page).evaluate((el) => el.scrollIntoView({ block: "center" }));
+    await run(page).click();
+    const left = total(season(a, untouched(a)).slice(0, YOURS + 1));
+    const line = root(page).getByText(`You, after one week: ${left.booked} ${a.unit.many} for ${money(left.spent)}.`);
+    await expect(line).toBeInViewport({ ratio: 1 });
+    await expect(run(page)).toBeInViewport({ ratio: 1 });
+    expect(await shown()).toBe(4);
+    const more = root(page).getByRole("button", { name: "Show the five weeks before" });
+    await expect(more).toHaveAttribute("aria-expanded", "false");
+    await more.click();
+    expect(await shown()).toBe(YOURS + 1);
+    // The threads run beside every row that is shown.
+    const list = (await root(page).locator("#season-weeks").boundingBox())!;
+    const cloth = (await root(page).locator("svg:has(pattern)").boundingBox())!;
+    expect(Math.abs(list.y + list.height - (cloth.y + cloth.height))).toBeLessThan(3);
+    // With the platforms' figures beside ours, every week keeps its words inside its own row.
+    await root(page).getByRole("switch", { name: /platform claims/ }).click();
+    const spill = await root(page).locator("#season-weeks li button").evaluateAll((els) =>
+      els.flatMap((b) => {
+        const r = b.getBoundingClientRect();
+        const out = [...b.querySelectorAll("*")].some((c) => c.getBoundingClientRect().bottom > r.bottom + 1 || c.getBoundingClientRect().top < r.top - 1);
+        return out || r.height < 44 ? [`${b.textContent} ${Math.round(r.height)}px`] : [];
+      }),
+    );
+    expect(spill).toEqual([]);
+    await root(page).getByRole("button", { name: "Show the last four weeks" }).click();
+    expect(await shown()).toBe(4);
+  });
+
+  test("searches on the ads are shown whole, however narrow the ad", async ({ page }) => {
+    for (const k of KEYS) {
+      await page.setViewportSize({ width: 1440, height: 900 });
+      await open(page, url(k));
+      for (const width of [1440, 834]) {
+        await page.setViewportSize({ width, height: 900 });
+        const cut = await wall(page).evaluate((el) =>
+          [...el.querySelectorAll<HTMLElement>("button svg + i")].filter((i) => i.checkVisibility() && (i.scrollWidth > i.clientWidth + 1 || i.getBoundingClientRect().right > i.closest("button")!.getBoundingClientRect().right)).map((i) => i.textContent),
+        );
+        expect(cut, `${k} at ${width}`).toEqual([]);
+      }
+    }
   });
 
   test("reduced motion: the season is already there, and nothing plays", async ({ page }) => {

@@ -86,7 +86,7 @@ export const KESTOVA: Account = {
     { on: "Oct 5", demand: 0.8, say: "Took over the account as it stood", moves: [] },
     { on: "Oct 12", demand: 0.85, say: "Struck the cast iron questions", moves: [{ do: "strike", id: "search", q: "how to season cast iron" }] },
     { on: "Oct 19", demand: 0.9, say: "Halved spend on its own name", moves: [{ do: "spend", to: { brand: 400, shop: 1800 } }] },
-    { on: "Oct 26", demand: 0.95, say: "Sent search to a camp cookware page", moves: [{ do: "page", id: "search" }] },
+    { on: "Oct 26", demand: 0.95, say: "Gave search a cookware page", moves: [{ do: "page", id: "search" }] },
     { on: "Nov 2", demand: 1, say: "Retired the campfire ad", moves: [{ do: "fresh", id: "social" }] },
     { on: "Nov 9", demand: 1.05, say: "Moved $300 into Shopping", moves: [{ do: "spend", to: { shop: 2100, social: 1700 } }] },
     { on: "Nov 16", demand: 1.1, say: "Struck the clearance hunters", moves: [{ do: "strike", id: "search", q: "cookware set clearance" }] },

@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties, type PointerEvent as RPointerEvent } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties, type PointerEvent as RPointerEvent, type ReactNode } from "react";
 import { Gradient } from "../../gradient/Gradient";
 import { STEADY, WEEKS, YOURS, first, house, measure, money, roomIn, season, stepOf, total, turn, untouched, upTo, type LineResult, type LineState, type WeekResult } from "./model";
 import { Poster, seen } from "./Poster";
@@ -54,7 +54,7 @@ function said(a: Account, before: Record<string, LineState>, moves: Move[]): str
   return `You: ${out[0]}${out.length > 1 ? `, and ${num[out.length - 1]} more` : ""}`;
 }
 
-export function Season({ a, who }: { a: Account; who: { mark: string; name: string; color: string } }) {
+export function Season({ a, who, intro }: { a: Account; who: { mark: string; name: string; color: string }; intro: ReactNode }) {
   const [cur, setCur] = useState(YOURS);
   const [mine, setMine] = useState<Move[][]>([]);
   const [draft, setDraft] = useState<Draft>(EMPTY);
@@ -68,7 +68,9 @@ export function Season({ a, who }: { a: Account; who: { mark: string; name: stri
   const [live, setLive] = useState(false);
   const [still, setStill] = useState(false);
   const [note, setNote] = useState("");
-  const [size, setSize] = useState({ w: 1000, tall: 432, least: 44, lead: 64 });
+  // `fold`: how many weeks the ledger shows before it is asked for the rest; 0 shows them all.
+  const [size, setSize] = useState({ w: 1000, tall: 528, least: 44, lead: 64, fold: 0 });
+  const [all, setAll] = useState(false);
   const root = useRef<HTMLDivElement>(null);
   const wall = useRef<HTMLDivElement>(null);
   const river = useRef<HTMLDivElement>(null);
@@ -102,9 +104,12 @@ export function Season({ a, who }: { a: Account; who: { mark: string; name: stri
   const wk = a.weeks[shownWeek];
   const line = a.lines.find((l) => l.id === pick)!;
 
-  const alone = useMemo(() => total(season(a, untouched(a))), [a]);
+  const left = useMemo(() => season(a, untouched(a)), [a]);
+  const alone = total(left);
   const ours = useMemo(() => total(season(a, plan)), [a, plan]);
   const yours = total(results);
+  const ran = Math.max(0, cur - YOURS);
+  const soFar = total(left.slice(0, cur));
 
   useEffect(() => {
     // eslint-disable-next-line react-hooks/set-state-in-effect -- marks the hydrated page; the server's frame has no controls to work
@@ -114,7 +119,7 @@ export function Season({ a, who }: { a: Account; who: { mark: string; name: stri
     if (!el) return;
     const read = () => {
       const cs = getComputedStyle(el);
-      setSize({ w: Math.max(80, Math.round(el.getBoundingClientRect().width)), tall: parseFloat(cs.getPropertyValue("--tall")) || 432, least: parseFloat(cs.getPropertyValue("--least-thread")) || 44, lead: parseFloat(cs.getPropertyValue("--lead")) || 64 });
+      setSize({ w: Math.max(80, Math.round(el.getBoundingClientRect().width)), tall: parseFloat(cs.getPropertyValue("--tall")) || 528, least: parseFloat(cs.getPropertyValue("--least-thread")) || 44, lead: parseFloat(cs.getPropertyValue("--lead")) || 64, fold: parseInt(cs.getPropertyValue("--fold")) || 0 });
     };
     read();
     const ro = new ResizeObserver(read);
@@ -275,7 +280,9 @@ export function Season({ a, who }: { a: Account; who: { mark: string; name: stri
 
   const rows = results.map((r, week) => ({ week, r })).reverse();
   // The cloth keeps its length: eight rows fill it, and every week after draws them closer.
-  const count = Math.max(YOURS, rows.length);
+  const folded = size.fold > 0 && !all;
+  const drawn = folded ? rows.slice(0, size.fold) : rows;
+  const count = folded ? size.fold : Math.max(YOURS, rows.length);
   const before = shownWeek > 0 ? a.weeks[shownWeek - 1].demand : wk.demand;
   const mood = wk.brings ?? (wk.demand > before + 0.03 ? "Demand is rising" : wk.demand < before - 0.03 ? "Demand is easing" : "A steady week");
   const room = roomIn(a, shownWeek);
@@ -283,9 +290,10 @@ export function Season({ a, who }: { a: Account; who: { mark: string; name: stri
   const n = a.lines.length + 1;
 
   return (
-    <div ref={root} className={s.stage} data-live={live ? "" : undefined} data-auto={auto || undefined}>
-      <Gradient seed={0.34} className={s.sky} bevel={20} bend={56} cap={0.62} flip>
-        <span className={s.dim} aria-hidden="true" />
+    <Gradient seed={0.34} className={s.sky} bevel={20} bend={56} cap={0.62} flip>
+      <span className={s.dim} aria-hidden="true" />
+      {intro}
+      <div ref={root} className={s.stage} data-live={live ? "" : undefined} data-auto={auto || undefined}>
         <div className={s.room}>
           <div className={s.head}>
             <p className={s.site}>
@@ -326,9 +334,44 @@ export function Season({ a, who }: { a: Account; who: { mark: string; name: stri
                 </button>
               )}
             </div>
-            <p className={s.status} role="status">
+            <p className={s.status} role="status" data-idle={past == null && !note ? "" : undefined}>
               {past != null ? `As it ran: ${a.weeks[past].on}. ${past < YOURS || byHouse ? a.weeks[past].say : said(a, states[past - 1], mine[past - YOURS] ?? [])}.` : note || (auto ? (auto === "intro" ? "The house’s eight weeks, one Monday at a time." : "Our four weeks, one Monday at a time.") : hint)}
             </p>
+            {/* What it has come to, beside the button that changes it. */}
+            <p className={s.verdict}>
+              {done ? (
+                <>
+                  <b>
+                    {byHouse ? "Our" : "Your"} four weeks: {plural(yours.booked, a.unit)} for {money(yours.spent)}.
+                  </b>{" "}
+                  Left alone, the same ads book {alone.booked.toLocaleString("en-US")} for {money(alone.spent)}.
+                  {byHouse ? null : (
+                    <>
+                      {" "}
+                      Our own plan books {ours.booked.toLocaleString("en-US")} for {money(ours.spent)}.
+                    </>
+                  )}{" "}
+                  <i>These figures come from a simple invented model. They are not a forecast.</i>
+                </>
+              ) : ran ? (
+                <>
+                  <b>
+                    {auto === "house" ? "Our plan" : "You"}, after {num[ran]} {ran === 1 ? "week" : "weeks"}: {plural(yours.booked, a.unit)} for {money(yours.spent)}.
+                  </b>{" "}
+                  Left alone, the same ads book {soFar.booked.toLocaleString("en-US")} for {money(soFar.spent)}.
+                </>
+              ) : (
+                <>
+                  <b>
+                    Left alone from here, this simple model books {plural(alone.booked, a.unit)} for {money(alone.spent)} in the last four weeks.
+                  </b>{" "}
+                  Your turn.
+                </>
+              )}
+            </p>
+            <button type="button" className={`${s.quiet} ${s.watch}`} onClick={watch} data-gone={byHouse && done ? "" : undefined}>
+              Watch how we would run them
+            </button>
           </div>
 
           <div className={s.loom}>
@@ -439,7 +482,7 @@ export function Season({ a, who }: { a: Account; who: { mark: string; name: stri
                   Show platform claims
                 </button>
               </div>
-              <ol className={s.weeks} style={{ "--rows": count } as CSSProperties}>
+              <ol id="season-weeks" className={s.weeks} data-all={all ? "" : undefined} style={{ "--rows": count } as CSSProperties}>
                 {rows.map(({ week, r }) => {
                   const text = week < YOURS || byHouse ? a.weeks[week].say : said(a, states[week - 1], mine[week - YOURS] ?? []);
                   return (
@@ -471,8 +514,11 @@ export function Season({ a, who }: { a: Account; who: { mark: string; name: stri
               </ol>
             </div>
             <div ref={river} className={s.river}>
-              <Weave a={a} top={shown} rows={rows} w={size.w} least={size.least} pitch={size.tall / count} lead={size.lead} picked={pick} claims={claims} marked={past} />
+              <Weave a={a} top={shown} rows={drawn} w={size.w} least={size.least} pitch={(all && size.fold ? size.tall * 3 : size.tall) / count} lead={size.lead} picked={pick} claims={claims} marked={drawn.some((x) => x.week === past) ? past : null} />
             </div>
+            <button type="button" className={`${s.quiet} ${s.more}`} data-gone={rows.length > 4 ? undefined : ""} aria-expanded={all} aria-controls="season-weeks" onClick={() => setAll((v) => !v)}>
+              {all ? "Show the last four weeks" : `Show the ${num[Math.max(2, rows.length - 4)]} weeks before`}
+            </button>
           </div>
 
           <div className={s.foot}>
@@ -504,37 +550,11 @@ export function Season({ a, who }: { a: Account; who: { mark: string; name: stri
                 }}
               />
             </div>
-            <p className={s.verdict}>
-              {done ? (
-                <>
-                  <b>
-                    {byHouse ? "Our" : "Your"} four weeks: {plural(yours.booked, a.unit)} for {money(yours.spent)}.
-                  </b>{" "}
-                  Left alone, the same ads book {alone.booked.toLocaleString("en-US")} for {money(alone.spent)}.
-                  {byHouse ? null : (
-                    <>
-                      {" "}
-                      Our own plan books {ours.booked.toLocaleString("en-US")} for {money(ours.spent)}.
-                    </>
-                  )}
-                </>
-              ) : (
-                <>
-                  <b>
-                    Left alone from here, the last four weeks book {plural(alone.booked, a.unit)} for {money(alone.spent)}.
-                  </b>{" "}
-                  Your turn.
-                </>
-              )}
-            </p>
-            <button type="button" className={s.quiet} onClick={watch} hidden={byHouse && done}>
-              Watch how we would run them
-            </button>
             <p className={s.credit}>An invented account on a simple model, worked out on this page. Platforms are named as examples of where ads run; no partnership with them, or endorsement by them, is implied.</p>
           </div>
         </div>
-      </Gradient>
-    </div>
+      </div>
+    </Gradient>
   );
 }
 

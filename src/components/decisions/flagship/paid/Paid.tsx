@@ -26,13 +26,18 @@ export function Paid({ industry, identity }: Props) {
   const who = { mark: identity?.mark ?? a.mark, name: identity?.name ?? a.name, color: identity?.color ?? a.color };
   return (
     <section id="season" className={`${env.daybreak} ${s.root}`} style={{ ...FACES, "--brand": a.color } as CSSProperties} data-voice={a.voice} aria-labelledby="season-title">
-      <header className={s.intro}>
-        <h2 id="season-title" className={s.h2}>
-          Run the season. <em>The last four weeks are yours.</em>
-        </h2>
-        <p className={s.lead}>{a.lead}</p>
-      </header>
-      <Season a={a} who={who} />
+      <Season
+        a={a}
+        who={who}
+        intro={
+          <header className={s.intro}>
+            <h2 id="season-title" className={s.h2}>
+              Run the season. <em>The last four weeks are yours.</em>
+            </h2>
+            <p className={s.lead}>{a.lead}</p>
+          </header>
+        }
+      />
     </section>
   );
 }

@@ -25,13 +25,18 @@ export function Orchestration({ industry, identity }: Props) {
   const who = { mark: identity?.mark ?? day.mark, name: identity?.name ?? day.name, color: identity?.color ?? day.color };
   return (
     <section id="orchestration" className={`${env.nightfall} ${s.root}`} aria-labelledby="orchestration-title">
-      <header className={s.intro}>
-        <h2 id="orchestration-title" className={s.h2}>
-          Decide what it may do <em>without asking.</em>
-        </h2>
-        <p className={s.lead}>{day.lead}</p>
-      </header>
-      <Day day={day} who={who} />
+      <Day
+        day={day}
+        who={who}
+        intro={
+          <header className={s.intro}>
+            <h2 id="orchestration-title" className={s.h2}>
+              Decide what it may do <em>without asking.</em>
+            </h2>
+            <p className={s.lead}>{day.lead}</p>
+          </header>
+        }
+      />
     </section>
   );
 }
