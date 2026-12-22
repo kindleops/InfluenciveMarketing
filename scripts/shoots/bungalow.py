@@ -97,7 +97,7 @@ with set_("front"):
     # a neighbour's car at the curb
 with set_("car"):
     body = mat("#7f8fa8", 0.25, 0.5, coat=0.6)
-    cx, cy = -5.3, -12.4
+    cx, cy = -4.2, -11.7
     parts = [prism([(-2.1, 0.35), (2.1, 0.35), (2.12, 0.72), (1.9, 0.86), (1.0, 0.92), (0.45, 1.38), (-1.15, 1.42), (-1.85, 0.98), (-2.1, 0.92)], -0.85, 0.85, body, bevel=0.09, seg=5)]
     parts.append(prism([(0.88, 0.94), (0.42, 1.32), (-1.1, 1.35), (-1.62, 0.98)], -0.862, 0.862, mat("#10131c", 0.06, coat=1), bevel=0.02))
     for x in (-1.35, 1.35):
@@ -190,7 +190,6 @@ with set_("yard"):
     doors = box(-0.35, sy - 0.04, 0.12, 1.95, sy, 2.42, black, 0.006)
     for a, b in ((-0.29, 0.77), (0.83, 1.89)):
         box(a, sy - 0.05, 0.2, b, sy - 0.03, 2.34, glow("#e9c79a", 0.55))
-        box(a, sy - 0.055, 0.2, b, sy - 0.05, 2.34, glass("#eef4f4"))
         box(a + 0.1, sy - 0.052, 0.2, a + 0.6, sy - 0.048, 0.85, mat("#6a4a30", 1.0))
     # the tree in its pot-shaped bed
     bark = mat("#6b5a46", 0.95, bump=0.6, bscale=30)
@@ -203,8 +202,8 @@ with set_("yard"):
     R = random.Random(12)
     for i in range(46):
         a, z = R.random() * math.tau, R.uniform(-0.62, 0.55)
-        q = math.sqrt(max(0.1, 1 - (z / 0.78) ** 2)) * 0.84
-        o = ball((tx + 0.04 + q * math.cos(a), ty + q * math.sin(a), 1.62 + z), 0.036, lem2, (0.88, 0.88, 1.25), 0.04, 3)
+        q = math.sqrt(max(0.1, 1 - (z / 0.78) ** 2)) * 0.77
+        o = ball((tx + 0.04 + q * math.cos(a), ty + q * math.sin(a), 1.62 + z), 0.047, lem2, (0.88, 0.88, 1.25), 0.04, 3)
         if a > 3.4 and a < 6 and abs(z) < 0.3 and len(lmobjs) < 6:
             lmobjs.append(o)
     lathe([(0.001, 0), (0.62, 0), (0.62, 0.1), (0.5, 0.13), (0.001, 0.14)], mat("#6b5239", 0.98, c2="#7d6246", bump=0.9), (tx, ty, 0), 40)

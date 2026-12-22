@@ -1,5 +1,4 @@
-import { JOBS, TAKES, type Job, type Place, type Rect, type Setup, type Shoot, type Take } from "./types";
-import { FRAMES } from "./frames";
+import { JOBS, TAKES, type Frames, type Job, type Place, type Setup, type Shoot, type Take } from "./types";
 
 /*
  * The arithmetic of a crop, and of a month. Nothing here is drawn to taste:
@@ -39,7 +38,7 @@ const share = (r: Box, within: Box) => {
   return a ? area([Math.max(r[0], within[0]), Math.max(r[1], within[1]), Math.min(r[2], within[2]), Math.min(r[3], within[3])]) / a : 0;
 };
 
-const frame = (shoot: string, setup: string, take: Take) => FRAMES[shoot]?.[`${setup}-${take}`] ?? { keep: null, out: {} as Record<string, Rect> };
+const frame = (F: Frames, setup: string, take: Take) => F[`${setup}-${take}`] ?? { keep: null, out: {} };
 
 export function size(place: Place, zoom = 1) {
   const w = place.ratio < GATE ? place.ratio / GATE : 1;
@@ -48,26 +47,27 @@ export function size(place: Place, zoom = 1) {
 }
 
 /** Judge one window: is the subject in the clear, and is anything in it that must not be? */
-export function judge(shoot: string, setup: string, take: Take, place: Place, x: number, y: number, zoom = 1): Cut & { held: number } {
+export function judge(F: Frames, setup: string, take: Take, place: Place, x: number, y: number, zoom = 1): Cut & { held: number } {
   const { w, h } = size(place, zoom);
-  const f = frame(shoot, setup, take);
+  const f = frame(F, setup, take);
   const win: Box = [x, y, x + w, y + h];
   const c = place.clear;
   const clear: Box = [x + c[0] * w, y + c[1] * h, x + c[2] * w, y + c[3] * h];
   const out = Object.entries(f.out).find(([, r]) => share(r, win) > 0.12)?.[0];
   if (!f.keep) return { x, y, w, h, verdict: out ? "private" : "runs", out, held: 1 };
-  // A subject larger than the clear area only has to fill it.
   const k = f.keep;
   const inside = share(k, win);
-  const held = Math.max(share(k, clear), share(clear, k));
+  const whole = share(k, clear);
+  // A subject larger than the clear area only has to fill it, as long as enough of it is there to tell what it is.
+  const held = whole >= 0.4 ? Math.max(whole, share(clear, k)) : whole;
   const verdict: Verdict = out ? "private" : held >= 0.72 ? "runs" : inside >= 0.72 ? "covered" : "lost";
   return { x, y, w, h, verdict, out, held };
 }
 
 /** Where a careful editor would put the crop first: the whole height, tighter only if that saves it. */
-export function place(shoot: string, setup: string, take: Take, p: Place): Cut & { zoom: number } {
+export function place(F: Frames, setup: string, take: Take, p: Place): Cut & { zoom: number } {
   let best: (Cut & { zoom: number; score: number }) | null = null;
-  const k = frame(shoot, setup, take).keep;
+  const k = frame(F, setup, take).keep;
   const cx = k ? (k[0] + k[2]) / 2 : 0.5;
   for (const zoom of [1, 1.15, 1.3, 1.5]) {
     const { w, h } = size(p, zoom);
@@ -76,7 +76,7 @@ export function place(shoot: string, setup: string, take: Take, p: Place): Cut &
       const steps = h < 0.999 ? 12 : 0;
       for (let j = 0; j <= steps; j++) {
         const y = steps ? ((1 - h) * j) / steps : 0;
-        const c = judge(shoot, setup, take, p, x, y, zoom);
+        const c = judge(F, setup, take, p, x, y, zoom);
         const middle = Math.abs(x + w / 2 - cx);
         const score = Math.min(c.held, 0.92) * 4 - (c.verdict === "private" ? 9 : 0) - middle * 0.8 - (zoom - 1) * 2.2 - Math.abs(y + h / 2 - 0.5) * 0.1;
         if (!best || score > best.score + 1e-6) best = { x: c.x, y: c.y, w: c.w, h: c.h, verdict: c.verdict, out: c.out, zoom, score };
@@ -89,7 +89,7 @@ export function place(shoot: string, setup: string, take: Take, p: Place): Cut &
 }
 
 /** The exposures of a setup that can be shown in a place at all. */
-export const usable = (shoot: string, setup: string, p: Place) => TAKES.filter((t) => place(shoot, setup, t, p).verdict !== "private");
+export const usable = (F: Frames, setup: string, p: Place) => TAKES.filter((t) => place(F, setup, t, p).verdict !== "private");
 
 /* ---- The month ----------------------------------------------------------- */
 

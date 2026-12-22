@@ -1,11 +1,11 @@
-import type { Rect } from "./types";
+import type { Frames } from "./types";
 
 /*
  * Written by scripts/shoots, not by hand: for every frame, the box its
  * subject fills and the boxes that must stay out of the picture, projected
  * through the camera that took it. Left, top, right, bottom, 0 to 1.
  */
-export const FRAMES: Record<string, Record<string, { keep: Rect | null; out: Record<string, Rect> }>> = {
+export const FRAMES: Record<string, Frames> = {
   lamps: {
     "row-a": { keep: [0.396, 0.376, 0.604, 0.674], out: {} },
     "row-b": { keep: [0.396, 0.376, 0.604, 0.674], out: {} },
@@ -126,7 +126,41 @@ export const FRAMES: Record<string, Record<string, { keep: Rect | null; out: Rec
     "letter-a": { keep: [0.714, 0.389, 0.841, 0.577], out: { name: [0, 0.075, 0.159, 0.161] } },
     "letter-b": { keep: [0.549, 0.238, 0.823, 0.644], out: {} },
     "letter-c": { keep: [0.624, 0.302, 0.776, 0.525], out: {} },
+    "meet-a": { keep: [0.595, 0.487, 0.771, 0.708], out: {} },
+    "meet-b": { keep: [0.642, 0.383, 0.949, 0.764], out: {} },
+    "meet-c": { keep: [0.47, 0.276, 0.856, 0.829], out: {} },
+    "phone-a": { keep: [0.197, 0.244, 0.575, 0.732], out: {} },
+    "phone-b": { keep: [0.071, 0.219, 0.886, 1], out: {} },
+    "phone-c": { keep: [0, 0.033, 0.46, 0.673], out: {} },
+    "gavel-a": { keep: [0.314, 0.493, 0.546, 0.771], out: {} },
+    "gavel-b": { keep: [0.25, 0.327, 0.71, 0.71], out: {} },
+    "gavel-c": { keep: [0.332, 0.392, 0.477, 0.716], out: {} },
   },
   bungalow: {},
-  clinic: {},
+  clinic: {
+    "chair-a": { keep: [0.427, 0.411, 0.677, 0.621], out: {} },
+    "chair-b": { keep: [0.306, 0.3, 0.784, 0.859], out: {} },
+    "chair-c": { keep: [0.302, 0.307, 0.875, 0.757], out: {} },
+    "bridge-a": { keep: [0.258, 0.324, 0.58, 0.517], out: {} },
+    "bridge-b": { keep: [0, 0.266, 0.48, 0.585], out: {} },
+    "bridge-c": { keep: [0, 0.256, 0.464, 0.568], out: {} },
+    "guards-a": { keep: [0.398, 0.25, 0.599, 0.792], out: {} },
+    "guards-b": { keep: [0.326, 0.261, 0.765, 0.712], out: {} },
+    "guards-c": { keep: [0.177, 0.081, 0.772, 0.743], out: {} },
+    "quiet-a": { keep: [0.387, 0.501, 0.515, 0.573], out: {} },
+    "quiet-b": { keep: [0.367, 0.435, 0.703, 0.625], out: {} },
+    "quiet-c": { keep: null, out: {} },
+    "pouch-a": { keep: [0.352, 0.136, 0.648, 0.937], out: {} },
+    "pouch-b": { keep: [0.223, 0.176, 0.968, 1], out: {} },
+    "pouch-c": { keep: [0.083, 0, 0.67, 1], out: {} },
+    "desk-a": { keep: [0.396, 0.639, 0.422, 0.668], out: { names: [0.619, 0.463, 0.757, 0.59] } },
+    "desk-b": { keep: [0.142, 0.641, 0.194, 0.701], out: { names: [0.619, 0.317, 0.949, 0.598] } },
+    "desk-c": { keep: [0.507, 0.574, 0.576, 0.654], out: { names: [0.827, 0.158, 0.997, 0.424] } },
+    "brushes-a": { keep: [0.276, 0.124, 0.699, 0.419], out: {} },
+    "brushes-b": { keep: [0.186, 0.034, 0.808, 0.581], out: {} },
+    "brushes-c": { keep: [0.154, 0.045, 0.655, 0.356], out: {} },
+    "view-a": { keep: null, out: {} },
+    "view-b": { keep: null, out: {} },
+    "view-c": { keep: null, out: {} },
+  },
 };

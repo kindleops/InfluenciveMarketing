@@ -12,6 +12,9 @@ export const TAKES: Take[] = ["a", "b", "c"];
 /** Left, top, right, bottom, 0 to 1 from the top left of the frame. */
 export type Rect = readonly [number, number, number, number];
 
+/** Per exposure: the box its subject fills, and the boxes that must stay out of the picture. */
+export type Frames = Record<string, { keep: Rect | null; out: Record<string, Rect> }>;
+
 export type Post = {
   /** What the first second says. */
   hook: string;

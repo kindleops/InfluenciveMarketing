@@ -49,7 +49,7 @@ export const clinic: Shoot = {
     {
       key: "guards",
       name: "Six sports guards",
-      alt: ["Six mouthguards in team colors laid out in two rows.", "The orange and yellow guards, close.", "The guards and a case with a strap."],
+      alt: ["Six mouthguards in team colors laid out in two rows.", "The purple and red guards, close.", "The guards and a case with a strap."],
       cover: "a",
       posts: {
         found: {
