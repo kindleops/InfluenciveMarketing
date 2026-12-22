@@ -64,10 +64,12 @@
 
 .desk {
   display: grid;
-  grid-template-columns: 272px minmax(0, 1fr);
-  gap: 0 clamp(40px, 5.4vw, 92px);
-  margin-top: clamp(48px, 6vw, 88px);
-  scroll-margin-top: 104px;
+  /* The space over the sheet is a little more than where a step lands, so the heading is out of sight when it does. */
+  --over: clamp(88px, 6.4vw, 96px);
+  grid-template-columns: 304px minmax(0, 1fr);
+  gap: 0 clamp(40px, 4.6vw, 76px);
+  margin-top: var(--over);
+  scroll-margin-top: calc(var(--over) - 6px - var(--header-h) - var(--space-5));
 }
 .desk p,
 .desk fieldset {
@@ -86,7 +88,7 @@
   padding-top: 10px;
 }
 .head {
-  font-size: 1.625rem;
+  font-size: 1.8125rem;
   font-weight: 540;
   letter-spacing: -0.035em;
   line-height: 1.14;
@@ -126,7 +128,7 @@
 }
 .text {
   margin-top: 10px !important;
-  font-size: 1rem;
+  font-size: 1.125rem;
   line-height: 1.5;
   color: var(--env-ink-2);
   text-wrap: pretty;
@@ -139,7 +141,7 @@
 .names legend {
   margin-bottom: 4px;
   padding: 0;
-  font-size: 0.875rem;
+  font-size: 1rem;
   color: var(--env-ink-2);
 }
 .names label {
@@ -161,7 +163,7 @@
   display: block;
   padding: 7px 0;
   font-family: var(--font-newsreader);
-  font-size: 1.5rem;
+  font-size: 1.6875rem;
   letter-spacing: -0.02em;
   line-height: 1.25;
   color: var(--env-ink-2);
@@ -179,7 +181,7 @@
 }
 .names[data-big] span {
   padding: 6px 0;
-  font-size: 1.75rem;
+  font-size: 1.875rem;
 }
 .names input:focus-visible + span {
   outline: 2px solid rgb(var(--env-accent));
@@ -192,7 +194,7 @@
   border: 0;
   border-radius: 25px;
   font: inherit;
-  font-size: 1rem;
+  font-size: 1.0625rem;
   font-weight: 540;
   color: #fbf8ff;
   background: linear-gradient(180deg, #34325c, #1c1b36);
@@ -208,7 +210,7 @@
   cursor: default;
 }
 .why {
-  font-size: 0.9375rem;
+  font-size: 1.0625rem;
   line-height: 1.45;
   color: var(--env-ink-2);
 }
@@ -222,7 +224,7 @@
   padding: 0;
   border: 0;
   font: inherit;
-  font-size: 0.9375rem;
+  font-size: 1.0625rem;
   color: var(--env-ink-2);
   background: none;
   text-decoration: underline;
@@ -243,7 +245,7 @@
 
 /* ---- The article -------------------------------------------------------------------- */
 .sheet {
-  --note: 236px;
+  --note: 256px;
   --gap: clamp(28px, 3.4vw, 56px);
   min-height: 640px;
   font-family: var(--font-newsreader);
@@ -375,7 +377,7 @@ del.struck {
 .note {
   padding: 16px 0 10px;
   font-family: var(--font-sans);
-  font-size: 0.9375rem;
+  font-size: 1.0625rem;
   line-height: 1.45;
   color: var(--env-ink-2);
   text-wrap: pretty;
@@ -399,7 +401,7 @@ del.struck {
   padding: 0;
   border: 0;
   font: inherit;
-  font-size: 0.9375rem;
+  font-size: 1.0625rem;
   color: var(--env-ink);
   background: linear-gradient(var(--red), var(--red)) 0 calc(100% - 9px) / 0 1.5px no-repeat;
   cursor: pointer;
@@ -452,7 +454,7 @@ del.struck {
 .gap em {
   margin-left: 12px;
   font-family: var(--font-sans);
-  font-size: 0.9375rem;
+  font-size: 1.0625rem;
   font-style: normal;
   letter-spacing: 0;
   color: var(--red);
@@ -491,7 +493,7 @@ del.struck {
 .asks i {
   flex: none;
   font-family: var(--font-sans);
-  font-size: 0.875rem;
+  font-size: 1rem;
   font-style: normal;
   letter-spacing: 0;
   color: var(--env-ink-2);
@@ -576,8 +578,8 @@ del.struck {
 
 @media (max-width: 1100px) {
   .desk {
-    grid-template-columns: 224px minmax(0, 1fr);
-    gap: 0 36px;
+    grid-template-columns: 236px minmax(0, 1fr);
+    gap: 0 34px;
   }
   .sheet {
     --note: 0px;
@@ -605,7 +607,6 @@ del.struck {
   .desk {
     display: flex;
     flex-direction: column;
-    margin-top: 40px;
   }
   .hand {
     display: contents;
@@ -616,7 +617,13 @@ del.struck {
   }
   .sheet {
     order: 2;
+    display: flex;
+    flex-direction: column;
     min-height: 0;
+  }
+  /* The title first, then the drawing. */
+  .top {
+    order: -1;
   }
   .do {
     order: 3;

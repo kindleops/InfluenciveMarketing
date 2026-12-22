@@ -56,13 +56,21 @@ export function Page({ page, site, tk, hot, phone }: { page: PageData; site: Sit
             <Fill text={b.desc} {...c} />
           </p>
         </div>
-        {[0, 1, 2, 3, 4].map((i) => (
-          <div key={i} className={p.ghost}>
-            <i />
-            <i />
-            <i />
-          </div>
-        ))}
+        <div className={p.under}>
+          {site.nav.map((n) => (
+            <b key={n}>{n}</b>
+          ))}
+        </div>
+        <div className={p.ghost}>
+          <span>Other results</span>
+          {[0, 1].map((i) => (
+            <span key={i}>
+              <i />
+              <i />
+              <i />
+            </span>
+          ))}
+        </div>
       </div>
     );
   }

@@ -19,7 +19,8 @@ export type Entry = {
   act?: string;
   img: ImgKey;
 };
-export type ImgKey = "wide" | "tall" | "one" | "two" | "three" | "four";
+/** One for the home page, one for each entry, the photographer's tall one, and one each for the pages about people, visits and the season. */
+export type ImgKey = "wide" | "near" | "one" | "two" | "three" | "four" | "tall" | "who" | "visit" | "season";
 
 type Ask = {
   /** Who asks, by role, and when. */
@@ -51,7 +52,7 @@ export type Site = {
     hero: "full" | "split" | "under";
     cards: "photo" | "list";
   };
-  /** The photographs, by view; `at` is where a crop centres. */
+  /** The photographs, by view: no two pages share one. */
   img: Record<ImgKey, string>;
   nav: [string, string, string];
   act: string;

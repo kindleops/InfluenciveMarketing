@@ -46,7 +46,7 @@ export type Block =
 export type PageData = { id: string; kind: "home" | "index" | "entry" | "who" | "visit" | "read" | "search" | "new"; name: string; path: string; menu: string[]; foot: string; act: string; blocks: Block[] };
 
 /** Photographs that are taller than wide, by view. */
-const SHAPE: Record<ImgKey, number> = { wide: 1.6, tall: 0.75, one: 4 / 3, two: 4 / 3, three: 4 / 3, four: 4 / 3 };
+const SHAPE: Record<ImgKey, number> = { wide: 1.6, tall: 0.75, near: 4 / 3, one: 4 / 3, two: 4 / 3, three: 4 / 3, four: 4 / 3, who: 4 / 3, visit: 4 / 3, season: 4 / 3 };
 const TITLE_CUT = 60;
 
 export function tokensOf(site: Site, st: State): Record<string, string> {
@@ -94,8 +94,8 @@ export function compose(site: Site, st: State): PageData[] {
         ],
       };
     }),
-    { ...base, id: "who", kind: "who", name: who.name, path: who.path, blocks: [{ t: "head", title: who.title, lead: who.lead }, { t: "shot", pic: pic(site, "two") }, { t: "rows", items: who.rows }, { t: "band", text: home.band }] },
-    { ...base, id: "visit", kind: "visit", name: visit.name, path: visit.path, blocks: [{ t: "head", title: visit.title, lead: visit.lead }, { t: "form", rows: visit.rows, fields: visit.fields }, { t: "shot", pic: pic(site, "one") }] },
+    { ...base, id: "who", kind: "who", name: who.name, path: who.path, blocks: [{ t: "head", title: who.title, lead: who.lead }, { t: "shot", pic: pic(site, "who") }, { t: "rows", items: who.rows }, { t: "band", text: home.band }] },
+    { ...base, id: "visit", kind: "visit", name: visit.name, path: visit.path, blocks: [{ t: "head", title: visit.title, lead: visit.lead }, { t: "form", rows: visit.rows, fields: visit.fields }, { t: "shot", pic: pic(site, "visit") }] },
     { ...base, id: "read", kind: "read", name: read.title.length < 26 ? read.title : site.nav[2] === visit.name ? "Reading" : site.nav[2], path: read.path, blocks: [{ t: "head", title: read.title, lead: read.by }, { t: "text", by: read.by, paras: read.paras }, { t: "more", items: list.entries.slice(1, 3).map((x) => ({ name: x.name, line: x.line, pic: of(x) })) }] },
     { ...base, id: "search", kind: "search", name: "In search", path: "Search listing", blocks: [{ t: "serp", title: short, url: site.host, desc: site.seo.desc }] },
   ];
@@ -109,7 +109,7 @@ export function draftPage(site: Site, st: State, base?: Pick<PageData, "menu" | 
   return {
     ...b, id: "new", kind: "new", name: p.name, path: p.path,
     blocks: [
-      { t: "hero", title: p.title, lead: p.lead, pic: pic(site, "one") },
+      { t: "hero", title: p.title, lead: p.lead, pic: pic(site, "season") },
       {
         t: "parts", items: p.blocks.filter((_, i) => st.page.blocks[i]), until: p.until[st.page.until], goes: p.goes,
         ...(st.page.film === "no" ? null : { film: { name: p.film, plays: st.page.film === "plays" } }),

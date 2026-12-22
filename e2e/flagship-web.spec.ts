@@ -66,6 +66,9 @@ test.describe("the example sites", () => {
       const tk = tokensOf(site, live);
       for (const [, k] of text.matchAll(/\{(\w+)\}/g)) expect(tk, k).toHaveProperty(k);
       for (const f of new Set(Object.values(site.img))) expect(existsSync(path.join("public/services/web", `${f}.webp`)), f).toBe(true);
+      // No two pages hang the same picture: the home page's hero, then one of its own for each page with a photograph.
+      const shots = compose(site, live).flatMap((p) => p.blocks.flatMap((b) => (b.t === "hero" || b.t === "shot" ? [b.pic.src] : [])));
+      expect(new Set(shots).size).toBe(shots.length);
       // Nothing can be sent before anything is done.
       for (const j of JOBS) expect(blocked(site, j, openJob(site, live, j), live), j).not.toBeNull();
 
@@ -195,6 +198,26 @@ test.describe("in the browser", () => {
     await send(page).click();
     await expect(page.locator('#wall [data-sheet="visit"]')).toContainText(site.jobs.back.versions[1].val);
     await expect(page.getByTestId("requests")).toContainText("Live");
+  });
+
+  test("a request takes the screen: the form, its button and the words it changes are in one view", async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await visit(page);
+    const inView = async (l: ReturnType<Page["locator"]>, what: string) =>
+      expect(async () => {
+        const b = (await l.boundingBox())!;
+        expect(b.y, what).toBeGreaterThanOrEqual(0);
+        expect(b.y + b.height, what).toBeLessThanOrEqual(900);
+      }).toPass({ timeout: 5_000 });
+    for (const [i, changes] of [[0, '[data-target] [data-block="main"] [data-k]'], [1, '[data-sheet="home"][data-target] [data-title]'], [2, "[data-target] img[data-fresh]"]] as const) {
+      await request(page, i).click();
+      await inView(note(page), `form ${i}`);
+      await inView(send(page), `button ${i}`);
+      await inView(wall(page).locator(changes).first(), `change ${i}`);
+      await inView(page.getByTestId("requests"), `names ${i}`);
+      expect((await page.getByTestId("requests").boundingBox())!.height).toBeLessThan(64);
+      await page.keyboard.press("Escape");
+    }
   });
 
   test("a page is gone up to and left, and Escape leaves a request", async ({ page }) => {

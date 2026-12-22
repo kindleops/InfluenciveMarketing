@@ -10,22 +10,40 @@
   --w-peach: #ffd2b4;
   --side: max(var(--k-gutter, 24px), calc((100vw - 1328px) / 2));
   position: relative;
-  padding: clamp(80px, 9vw, 144px) 0 clamp(56px, 6vw, 96px);
+  isolation: isolate;
+  padding: clamp(64px, 5.4vw, 84px) 0 clamp(48px, 5vw, 80px);
   overflow: clip;
   color: var(--env-ink);
-  background: linear-gradient(180deg, var(--env-page), #17162c 34%, #17162c 72%, var(--env-page));
+  background: var(--env-page);
+}
+/* One light behind all of it, from over the heading to under the requests. */
+.light {
+  position: absolute !important;
+  inset: 0;
+  z-index: -1;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  -webkit-mask: linear-gradient(180deg, transparent, rgb(0 0 0 / 0.62) 90px, #000 420px, #000 74%, transparent);
+  mask: linear-gradient(180deg, transparent, rgb(0 0 0 / 0.62) 90px, #000 420px, #000 74%, transparent);
+}
+.light::after {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 420px;
+  background: linear-gradient(180deg, rgb(16 15 38 / 0.5), rgb(16 15 38 / 0.42) 60%, transparent);
 }
 .intro {
   display: grid;
-  grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
-  gap: 24px clamp(32px, 6vw, 96px);
-  align-items: end;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 18px 48px;
+  align-items: baseline;
   padding: 0 var(--side);
 }
 .h2 {
+  grid-column: 1 / -1;
   margin: 0;
-  max-width: 11em;
-  font-size: clamp(2.5rem, 1.3rem + 4.4vw, 5.25rem);
+  font-size: clamp(2.5rem, 1.1rem + 3.6vw, 4.5rem);
   font-weight: 520;
   letter-spacing: -0.05em;
   line-height: 0.96;
@@ -35,15 +53,16 @@
   font-style: normal;
   color: var(--env-em);
 }
-.lead p {
+.lead {
   margin: 0;
   font-size: clamp(1rem, 0.95rem + 0.22vw, 1.125rem);
-  line-height: 1.55;
-  color: var(--env-ink-2);
+  line-height: 1.5;
+  color: var(--env-ink);
   text-wrap: pretty;
 }
-.lead .label {
-  margin-top: 14px;
+.label {
+  margin: 0;
+  color: var(--env-ink);
   font-family: var(--font-mono);
   font-size: 11px;
   letter-spacing: 0.06em;
@@ -52,12 +71,16 @@
 
 .wall {
   container: wall / inline-size;
-  margin-top: clamp(40px, 5vw, 72px);
+  margin-top: clamp(28px, 2.6vw, 40px);
 }
 
 .inner {
+  /* The line of text over the wall, and where on the screen the stage lands. */
+  --head: 88px;
+  --land: 0px;
   display: flex;
   flex-direction: column;
+  position: relative;
 }
 
 /* ---- What happened, and how to look ------------------------------------------- */
@@ -71,12 +94,12 @@
   padding: 0 var(--side) 22px;
 }
 .said {
-  max-width: 660px;
-  min-height: 74px;
+  max-width: 900px;
+  transition: opacity 260ms ease;
 }
 .said p {
-  margin: 0 0 6px;
-  font-size: 1.25rem;
+  margin: 0 0 3px;
+  font-size: 1.1875rem;
   font-weight: 540;
   letter-spacing: -0.025em;
   line-height: 1.3;
@@ -85,7 +108,7 @@
 .said span {
   font-size: 0.9375rem;
   line-height: 1.5;
-  color: var(--env-ink-2);
+  color: rgb(244 245 247 / 0.86);
 }
 .said button {
   position: relative;
@@ -114,6 +137,7 @@
 .lenses {
   display: flex;
   gap: 2px;
+  transition: opacity 260ms ease;
 }
 .lenses button,
 .pause {
@@ -169,18 +193,9 @@
   --k: min(0.215, tan(atan2(100cqw - 56px, 8490px)));
   --cols: 8;
   position: relative;
-  height: max(700px, calc(var(--k) * 3520px + 96px));
+  height: calc(var(--head) + max(676px, var(--k) * 3520px + 66px));
   overflow: hidden;
   isolation: isolate;
-}
-.light {
-  position: absolute !important;
-  inset: 0;
-  z-index: -1;
-  border-radius: 0 !important;
-  box-shadow: none !important;
-  -webkit-mask: linear-gradient(180deg, transparent, #000 38%, #000 62%, transparent);
-  mask: linear-gradient(180deg, transparent, #000 38%, #000 62%, transparent);
 }
 .world {
   position: absolute;
@@ -191,7 +206,7 @@
   grid-auto-rows: 1640px;
   gap: 170px 70px;
   transform-origin: 0 0;
-  transform: translate(calc((100cqw - 8490px * var(--k)) / 2), 30px) scale(var(--k));
+  transform: translate(calc((100cqw - 8490px * var(--k)) / 2), calc(var(--head) + 4px)) scale(var(--k));
   transition: transform 1250ms var(--w-ease);
 }
 .sheet {
@@ -293,17 +308,42 @@
 .wall:not([data-view="wall"]) .tag {
   opacity: 0;
 }
+/* Nothing hangs here yet: two hooks, and what the space is for. */
 .empty {
   inset: 0;
-  top: 0;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: 0 calc(16px / var(--k));
+  gap: calc(5px / var(--k));
+  padding: 0 calc(14px / var(--k));
   text-align: center;
   white-space: normal;
-  background: rgb(22 18 54 / 0.44);
-  border: calc(1px / var(--k)) dashed rgb(255 255 255 / 0.34);
+  color: rgb(244 245 247 / 0.9);
+  background: linear-gradient(180deg, rgb(22 18 54 / 0.66), rgb(22 18 54 / 0.5));
   border-radius: 10px;
+  box-shadow: inset 0 calc(3px / var(--k)) calc(14px / var(--k)) rgb(10 8 34 / 0.5);
+}
+.empty b {
+  font-size: 1.12em;
+  font-weight: 560;
+  color: #fff;
+}
+.empty::before,
+.empty::after {
+  content: "";
+  position: absolute;
+  top: calc(12px / var(--k));
+  width: calc(9px / var(--k));
+  height: calc(9px / var(--k));
+  border-radius: 50%;
+  background: radial-gradient(circle at 34% 28%, #fff, #f2b99c 46%, #8d5a63);
+  box-shadow: 0 calc(5px / var(--k)) calc(6px / var(--k)) rgb(8 6 30 / 0.7);
+}
+.empty::before {
+  left: 18%;
+}
+.empty::after {
+  right: 18%;
 }
 
 /* How much of the limit each page uses. */
@@ -853,7 +893,7 @@
     linear-gradient(200deg, rgb(255 255 255 / 0.85), transparent 50%),
     linear-gradient(20deg, #dcd6f7, #f3f0fd 62%);
 }
-.asks button > span {
+.who {
   display: flex;
   justify-content: space-between;
   gap: 10px;
@@ -873,18 +913,9 @@
   border-width: 0 0 1.7px 1.7px;
   rotate: -45deg;
 }
-.asks [data-done] > span {
+.asks [data-done] .who {
   color: #235a42;
   font-weight: 560;
-}
-.root .asks button[aria-pressed="true"] {
-  background: rgb(255 255 255 / 0.05);
-  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.28);
-}
-/* Its words are on the open note. */
-.asks button[aria-pressed="true"],
-.asks button[aria-pressed="true"] * {
-  color: transparent;
 }
 @media (hover: hover) {
   .asks button:hover {
@@ -896,22 +927,121 @@
   outline-offset: 3px;
 }
 
+/* Up at a page or in a request: the stage takes the screen, the line over it goes, the requests fold to their names. */
+@container wall (min-width: 700px) {
+  .top {
+    position: absolute;
+    inset: 0 0 auto;
+    align-items: flex-start;
+    height: var(--head);
+  }
+  .inner[data-up] {
+    scroll-margin-top: calc(var(--land) - var(--header-h) - var(--space-5));
+  }
+  .inner[data-up] .stage {
+    height: calc(min(100svh, 1240px) - var(--land) - 60px);
+    min-height: 560px;
+  }
+  /* A page longer than the screen goes on under the requests. */
+  .inner[data-up] .stage::after {
+    content: "";
+    position: absolute;
+    z-index: 2;
+    inset: auto 0 0;
+    height: 64px;
+    pointer-events: none;
+    background: linear-gradient(180deg, transparent, rgb(24 21 50 / 0.86));
+  }
+  .inner[data-up] :is(.said, .lenses) {
+    opacity: 0;
+    pointer-events: none;
+  }
+  .inner[data-up] .pause {
+    position: absolute;
+    z-index: 5;
+    top: calc(min(100svh, 1240px) - var(--land) - 56px);
+    right: var(--side);
+  }
+  .inner[data-up]:has(.pause) .asks {
+    padding-right: calc(var(--side) + 92px);
+  }
+  .inner[data-up] .asks {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 0;
+    margin: 4px 0 0;
+    animation: tuck 520ms var(--w-ease);
+  }
+  .inner[data-up] .asks li:nth-child(n) {
+    grid-column: auto;
+    rotate: none;
+  }
+  .inner[data-up] .asks li button {
+    min-height: 0;
+    height: 52px;
+    justify-content: center;
+    padding: 0 14px 0 0;
+    border-radius: 0;
+    color: #fff;
+    background: none;
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.3);
+  }
+  .inner[data-up] .asks li button:hover {
+    translate: none;
+  }
+  .inner[data-up] .asks li button[aria-pressed="true"] {
+    box-shadow: inset 0 2px 0 var(--w-peach);
+  }
+  .inner[data-up] .who {
+    display: grid;
+    justify-content: start;
+    gap: 1px;
+    font-size: 0.875rem;
+    font-weight: 540;
+    line-height: 1.25;
+    white-space: nowrap;
+    color: #fff;
+  }
+  .inner[data-up] .who i {
+    font-size: 0.8125rem;
+    font-weight: 440;
+    color: rgb(244 245 247 / 0.84);
+  }
+  .inner[data-up] .wish {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+}
+@keyframes tuck {
+  from {
+    opacity: 0;
+    transform: translateY(-18px);
+  }
+}
+
 /* ---- A tablet: five across, three deep ------------------------------------------------------ */
 @container wall (max-width: 1100px) {
   .stage {
     --k: tan(atan2(100cqw - 40px, 5280px));
     --cols: 5;
-    height: max(700px, calc(var(--k) * 5330px + 84px));
+    height: calc(var(--head) + var(--k) * 5330px + 56px);
+  }
+  .inner {
+    --head: 128px;
   }
   .world {
-    transform: translate(20px, 30px) scale(var(--k));
+    transform: translate(20px, calc(var(--head) + 4px)) scale(var(--k));
   }
   .pocket {
     display: none;
   }
   .top {
     flex-direction: column;
+    justify-content: flex-start;
     align-items: stretch;
+    gap: 6px;
   }
   .look {
     justify-content: space-between;
@@ -1043,9 +1173,6 @@
     border-radius: 0;
     box-shadow: none;
   }
-  .root .asks button[aria-pressed="true"] {
-    translate: none;
-  }
   .note {
     position: fixed;
     left: 8px;
@@ -1096,10 +1223,19 @@
     transform: translateY(60px) rotate(-1deg);
   }
 }
-@media (max-width: 900px) {
+/* On a phone the line about what happened stands under the wall, so the light ends before it. */
+@media (max-width: 699px) {
+  .light {
+    -webkit-mask: linear-gradient(180deg, transparent, rgb(0 0 0 / 0.62) 90px, #000 420px, #000 760px, transparent 1000px);
+    mask: linear-gradient(180deg, transparent, rgb(0 0 0 / 0.62) 90px, #000 420px, #000 760px, transparent 1000px);
+  }
+}
+@media (max-width: 1100px) {
   .intro {
     grid-template-columns: 1fr;
-    align-items: start;
+  }
+  .h2 {
+    text-wrap: balance;
   }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -1114,5 +1250,16 @@
     background: #262449;
     -webkit-backdrop-filter: none;
     backdrop-filter: none;
+  }
+}
+
+/* Five names in a line on a tablet. */
+@container wall (min-width: 700px) and (max-width: 900px) {
+  .inner[data-up] .asks li button {
+    padding-right: 6px;
+  }
+  .inner[data-up] .who {
+    font-size: 0.8125rem;
+    letter-spacing: -0.01em;
   }
 }

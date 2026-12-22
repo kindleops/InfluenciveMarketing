@@ -567,40 +567,41 @@
 
 /* ---- How it is listed --------------------------------------------------------- */
 .serp {
-  gap: 48px;
-  padding: 48px 44px;
+  gap: 56px;
+  padding: 56px 52px;
   color: #1d1e26;
   background: #fff;
-  font-size: 23px;
-  letter-spacing: -0.005em;
+  font-size: 34px;
+  letter-spacing: -0.01em;
 }
 .serpBox {
   display: flex;
   align-items: center;
-  height: 84px;
-  padding: 0 34px;
-  border-radius: 42px;
-  font-size: 26px;
+  height: 112px;
+  padding: 0 44px;
+  border-radius: 56px;
+  font-size: 38px;
   border: 1px solid #d9dae4;
   box-shadow: 0 6px 20px rgb(30 30 70 / 0.08);
 }
 .hit {
   display: grid;
-  gap: 14px;
+  gap: 24px;
 }
 .hitTop {
   display: flex;
   align-items: center;
-  gap: 16px;
-  font-size: 19px;
+  gap: 24px;
+  font-size: 29px;
   color: #555866;
 }
 .hitTop i {
   display: grid;
   place-items: center;
-  width: 48px;
-  height: 48px;
+  width: 76px;
+  height: 76px;
   border-radius: 50%;
+  font-size: 38px;
   font-style: normal;
   font-weight: 600;
   color: #fff;
@@ -610,23 +611,43 @@
   color: #1d1e26;
 }
 .serp .hitTitle {
-  font-size: 40px;
+  font-size: 64px;
   font-weight: 460;
-  letter-spacing: -0.02em;
-  line-height: 1.15;
+  letter-spacing: -0.025em;
+  line-height: 1.12;
   color: #2c3aa8;
 }
 .hit p {
   line-height: 1.45;
   color: #484b58;
 }
+/* The site's own pages, listed under its result. */
+.under {
+  display: grid;
+  margin-top: -20px;
+}
+.under b {
+  padding: 26px 0;
+  font-size: 36px;
+  font-weight: 460;
+  color: #2c3aa8;
+  border-top: 1px solid #e2e3ec;
+}
 .ghost {
   display: grid;
-  gap: 16px;
+  gap: 40px;
+  padding-top: 34px;
+  font-size: 27px;
+  color: #6a6d7a;
+  border-top: 10px solid #f1f1f6;
+}
+.ghost span:not(:first-child) {
+  display: grid;
+  gap: 18px;
 }
 .ghost i {
-  height: 18px;
-  border-radius: 9px;
+  height: 22px;
+  border-radius: 11px;
   background: #ececf3;
 }
 .ghost i:nth-child(1) {
@@ -634,7 +655,7 @@
 }
 .ghost i:nth-child(2) {
   width: 72%;
-  height: 28px;
+  height: 34px;
 }
 .ghost i:nth-child(3) {
   width: 92%;
@@ -929,7 +950,20 @@
 .serp[data-phone] .hitTitle {
   font-size: 21px;
 }
+.serp[data-phone] .under {
+  margin-top: -10px;
+}
+.serp[data-phone] .under b {
+  padding: 12px 0;
+  font-size: 15px;
+}
 .serp[data-phone] .ghost {
+  gap: 16px;
+  padding-top: 16px;
+  font-size: 12px;
+  border-top-width: 5px;
+}
+.serp[data-phone] .ghost span:not(:first-child) {
   gap: 9px;
 }
 .serp[data-phone] .ghost i {

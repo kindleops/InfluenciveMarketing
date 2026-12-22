@@ -53,7 +53,10 @@ export function Manuscript({ piece: p }: { piece: Piece }) {
     requestAnimationFrame(() => {
       hand.current?.focus({ preventScroll: true });
       const top = root.current?.getBoundingClientRect().top ?? 0;
-      if (top < 0 || top > innerHeight * 0.5) root.current?.scrollIntoView({ block: "start", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+      const over = root.current?.previousElementSibling?.getBoundingClientRect();
+      // The section's heading is either all in view or all out of it, never cut by the screen's top.
+      const cut = !!over && over.top < 0 && over.bottom > 0;
+      if (cut || top < 0 || top > innerHeight * 0.5) root.current?.scrollIntoView({ block: "start", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
     });
   };
   const ask = (key: string) => go({ asked: [...st.asked, key] });
