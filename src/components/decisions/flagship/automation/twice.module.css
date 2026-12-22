@@ -929,7 +929,7 @@
 }
 @media (max-width: 700px) {
   .stage {
-    padding: 44px 0 0;
+    padding: 34px 0 0;
   }
   .field {
     --word: 94px;
@@ -989,12 +989,12 @@
     translate: -15% 0;
   }
   .rows summary {
-    height: 45px;
+    height: 46px;
     align-content: center;
   }
   .mid {
     grid-column: 1 / -1;
-    line-height: 19px;
+    line-height: 20px;
   }
   .day {
     position: absolute;
@@ -1012,13 +1012,14 @@
     inset: 6px 0;
   }
   .mono {
-    top: 0;
-    left: -12px;
-    width: 24px;
-    height: 24px;
+    top: 1px;
+    left: -11px;
+    width: 22px;
+    height: 22px;
+    font-size: 0.8125rem;
   }
   .half[data-side="r"] .mono {
-    right: -12px;
+    right: -11px;
   }
   .label {
     right: calc(100% + 17px);
