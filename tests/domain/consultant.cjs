@@ -34,6 +34,21 @@ module.exports = async function consultant() {
   assert.ok(r1.ask, "asks the next question");
   assert.match(r1.text, /closest fit is Workflow/);
 
+  // A second turn uses what is new and never repeats a question already asked.
+  const a1 = [v("Our team does a lot of manual work")];
+  const q1 = respond(a1, k, ctx);
+  assert.ok(q1.ask, "the first turn asks something");
+  const a2 = [...a1, { role: "consultant", text: q1.text }, v("We are a 30-person HVAC company in Raleigh. Leads come in by phone and web form and nobody follows up fast.")];
+  const q2 = respond(a2, k, ctx);
+  assert.match(q2.text, /field services business, around 30 people/);
+  assert.match(q2.text, /speed to lead/i);
+  assert.ok(!q2.text.includes(q1.ask), "the earlier question is not repeated");
+  assert.notEqual(q2.ask, q1.ask);
+  assert.doesNotMatch(q2.text, /—/);
+  const a3 = [...a2, { role: "consultant", text: q2.text }, v("Not sure")];
+  const q3 = respond(a3, k, ctx);
+  for (const q of [q1.ask, q2.ask].filter(Boolean)) assert.ok(!q3.text.includes(q), "no question is asked twice");
+
   // Pricing: no approved ranges → no number, says why, no quote.
   const t2 = [...t1, { role: "consultant", text: r1.text }, v("This quarter. I'm the COO. How much would this cost?")];
   const r2 = respond(t2, k, ctx);

@@ -33,7 +33,7 @@ export const TERMS: Record<string, string[]> = {
   branding: ["brand", "logo", "identity", "rebrand", "naming", "visual identity", "brand system"],
   cro: ["conversion", "conversions", "a/b", "ab test", "funnel", "sign-ups", "signups", "checkout"],
   "marketing-analytics": ["analytics", "attribution", "reporting", "ga4", "kpi", "kpis", "bi", "data warehouse", "dashboards", "metrics"],
-  "marketing-automation": ["nurture", "hubspot", "lifecycle", "lead scoring", "marketing automation", "drip"],
+  "marketing-automation": ["nurture", "hubspot", "lifecycle", "lead scoring", "marketing automation", "drip", "follow up", "follows up", "follow-up", "followup", "speed to lead", "missed call", "missed calls", "leads go cold", "text back"],
   // "email" alone is too common (people email about everything); require marketing intent.
   "email-marketing": ["email marketing", "email campaigns", "email list", "email sequence", "newsletter", "newsletters", "klaviyo", "mailchimp", "deliverability", "open rates"],
   "content-marketing": ["content", "blog", "articles", "thought leadership", "editorial"],

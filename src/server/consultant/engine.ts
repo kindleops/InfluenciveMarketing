@@ -108,7 +108,7 @@ export function extractSlots(turns: Turn[]): Slots {
     slots.industry = name;
     break;
   }
-  const size = all.match(/\b(\d{1,6})\s*(?:\+\s*)?(people|employees|staff|person team|person|users|agents|trucks|locations|clinics)\b/i);
+  const size = all.match(/\b(\d{1,6})\s*(?:\+\s*)?(?:-\s*)?(people|employees|staff|person team|person|users|agents|trucks|locations|clinics)\b/i);
   if (size) slots.size = /^(people|employees|staff|person team|person)$/i.test(size[2]) ? `${size[1]} people` : `${size[1]} ${size[2].toLowerCase()}`;
   slots.systems = SYSTEMS.filter((s) => has(all, s));
   const timeline = all.match(/\b(asap|urgently|this (?:week|month|quarter)|next (?:week|month|quarter)|within (?:a|one|the next) (?:week|month|quarter)|within \d+\s*(?:weeks?|months?)|in \d+\s*(?:weeks?|months?)|\d+\s*(?:-|to)\s*\d+\s*(?:weeks?|months?)|q[1-4](?:\s*\d{4})?|by (?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)\w*|no rush|exploring|just researching)\b/i);
@@ -168,14 +168,29 @@ function pricingAnswer(recs: Recommendation[], ranges: ApprovedRange[], brandNam
   return `On pricing: I can't give you a number here, and I won't guess one. ${first ? `${first.name} is usually run as ${first.engagement.charAt(0).toLowerCase() + first.engagement.slice(1)}` : "Engagements are scoped first"}; the figure comes from a short scoped review with someone senior, and nothing is committed until you approve a written proposal.`;
 }
 
-function nextQuestion(slots: Slots, recs: Recommendation[]): { ask: string | null; suggestions: string[] } {
-  if (!slots.challenge || slots.challenge.length < 25) return { ask: "What's the main thing that isn't working today, or the outcome you're after?", suggestions: ["Leads go cold before anyone follows up", "Our team re-keys data between systems", "We need a customer portal", "Organic traffic has stalled"] };
-  if (!recs.length) return { ask: "Is this mainly about building software, automating how work gets done, or growing demand?", suggestions: ["Building software", "Automating operations", "Growing demand", "Not sure yet"] };
-  if (!slots.systems.length) return { ask: "Which tools does the team use for this today? A CRM, spreadsheets, a helpdesk, accounting software?", suggestions: ["HubSpot and spreadsheets", "Salesforce", "Mostly email and Excel", "We built our own"] };
-  if (!slots.timeline) return { ask: "When would you want something working: in the next few weeks, this quarter, or are you still exploring?", suggestions: ["As soon as possible", "This quarter", "In 3 to 6 months", "Just exploring"] };
-  if (!slots.role) return { ask: "Who else would be involved in deciding? It helps to know whether you'd sign this off or build the case for someone else.", suggestions: ["I'm the founder", "I lead operations", "I'm building the case for leadership"] };
-  if (!slots.budget) return { ask: "Do you have a budget range in mind, even a rough one? It's fine to say you don't know yet.", suggestions: ["Under $10k", "$10k to $50k", "$50k+", "Not sure yet"] };
-  return { ask: null, suggestions: [] };
+type Question = { key: string; ask: string; suggestions: string[]; missing: (slots: Slots, recs: Recommendation[]) => boolean };
+
+/* The questions, most important first. Each is asked at most once: if the
+   answer didn't land in a slot, the conversation moves on rather than
+   asking again. */
+const QUESTIONS: Question[] = [
+  { key: "challenge", ask: "What's the main thing that isn't working today, or the outcome you're after?", suggestions: ["Leads go cold before anyone follows up", "Our team re-keys data between systems", "We need a customer portal", "Organic traffic has stalled"], missing: (s) => !s.challenge || s.challenge.length < 25 },
+  { key: "pillar", ask: "Is this mainly about building software, automating how work gets done, or growing demand?", suggestions: ["Building software", "Automating operations", "Growing demand", "Not sure yet"], missing: (_s, r) => !r.length },
+  { key: "systems", ask: "Which tools does the team use for this today? A CRM, spreadsheets, a helpdesk, accounting software?", suggestions: ["HubSpot and spreadsheets", "Salesforce", "Mostly email and Excel", "We built our own"], missing: (s) => !s.systems.length },
+  { key: "timeline", ask: "When would you want something working: in the next few weeks, this quarter, or are you still exploring?", suggestions: ["As soon as possible", "This quarter", "In 3 to 6 months", "Just exploring"], missing: (s) => !s.timeline },
+  { key: "role", ask: "Who else would be involved in deciding? It helps to know whether you'd sign this off or build the case for someone else.", suggestions: ["I'm the founder", "I lead operations", "I'm building the case for leadership"], missing: (s) => !s.role },
+  { key: "budget", ask: "Do you have a budget range in mind, even a rough one? It's fine to say you don't know yet.", suggestions: ["Under $10k", "$10k to $50k", "$50k+", "Not sure yet"], missing: (s) => !s.budget },
+];
+
+/** Questions the consultant has already put to the visitor in this conversation. */
+function askedBefore(turns: Turn[]) {
+  const said = turns.filter((t) => t.role === "consultant").map((t) => t.text);
+  return new Set(QUESTIONS.filter((q) => said.some((t) => t.includes(q.ask))).map((q) => q.key));
+}
+
+function nextQuestion(slots: Slots, recs: Recommendation[], asked: Set<string> = new Set()): { ask: string | null; suggestions: string[] } {
+  const q = QUESTIONS.find((x) => x.missing(slots, recs) && !asked.has(x.key));
+  return q ? { ask: q.ask, suggestions: q.suggestions } : { ask: null, suggestions: [] };
 }
 
 export function summarize(slots: Slots, recs: Recommendation[]): string {
@@ -192,11 +207,24 @@ export function summarize(slots: Slots, recs: Recommendation[]): string {
   return parts.join("\n").slice(0, 1200);
 }
 
+/* What a visitor's situation usually calls for first, said once, when it is
+   first described. Plain descriptions of the work, never a promised result. */
+const INSIGHTS: [RegExp, string][] = [
+  [/\b(follow(?:s|ed|ing)?[- ]?ups?|leads? (?:go|goes|going|went) cold|missed calls?|speed to lead|calls? (?:them )?back)\b/i, "Slow follow-up is a common leak. The usual first piece is speed to lead: an instant reply to every web form and a text back to every missed call, logged in the CRM so a person picks up a warm conversation."],
+  [/\b(re-?key\w*|re-?typ\w*|copy and paste|double entry|data entry)\b/i, "Re-keying between systems is usually the first thing to automate: the record is entered once and the other systems are updated from it, with exceptions sent to a person."],
+  [/\b(tickets?|helpdesk|support queue|where (?:is )?(?:my|their) (?:order|load|package))\b/i, "Repeat support questions suit an agent that answers from your own records and hands anything unusual to a person, with its reasoning attached."],
+  [/\b(traffic (?:has )?(?:dropped|fell|stalled)|lost traffic|rankings? (?:fell|dropped))\b/i, "When organic traffic falls, the first step is finding out why before changing anything: indexing, a migration, or pages that no longer answer the query."],
+  [/\b(customer portal|client portal|portal)\b/i, "A portal usually starts with the two or three things customers ask about most, answered from the system you already run."],
+];
+
+const TOOL_NAMES: Record<string, string> = { appfolio: "AppFolio", servicetitan: "ServiceTitan", hubspot: "HubSpot", quickbooks: "QuickBooks", netsuite: "NetSuite", sap: "SAP", woocommerce: "WooCommerce", wordpress: "WordPress", ga4: "GA4", "power bi": "Power BI", bigquery: "BigQuery", docusign: "DocuSign", n8n: "n8n", "google sheets": "Google Sheets", "google analytics": "Google Analytics", mysql: "MySQL" };
+const toolName = (x: string) => TOOL_NAMES[x] ?? x.charAt(0).toUpperCase() + x.slice(1);
+const listOf = (xs: string[]) => (xs.length < 2 ? xs.join("") : `${xs.slice(0, -1).join(", ")} and ${xs[xs.length - 1]}`);
+
 /** One consultant turn from the whole (client-held) conversation. */
 export function respond(turns: Turn[], knowledge: { offers: Offer[]; work: WorkRef[]; ranges: ApprovedRange[] }, ctx: Context): Reply {
   const visitor = turns.filter((t) => t.role === "visitor");
   const last = visitor[visitor.length - 1]?.text ?? "";
-  const all = visitor.map((v) => v.text).join(" \n ");
   const slots = extractSlots(turns);
   const flags: string[] = [];
 
@@ -220,7 +248,7 @@ export function respond(turns: Turn[], knowledge: { offers: Offer[]; work: WorkR
   if (visitor.length > LIMITS.turns) {
     flags.push("turn_limit");
     return {
-      text: "We've covered a lot. The best next step is the project brief: it keeps everything we've discussed and goes to someone senior who will reply personally.",
+      text: "We've covered a lot. The best next step is the project brief: it keeps everything we've discussed and goes to a person who will reply.",
       recommendations: [],
       ask: null,
       slots,
@@ -249,43 +277,87 @@ export function respond(turns: Turn[], knowledge: { offers: Offer[]; work: WorkR
 
   const injected = INJECTION.test(last);
   if (injected) flags.push("injection_attempt");
-  const ranked = score(knowledge.offers, stripInjection(all), ctx).slice(0, 3);
-  const recs: Recommendation[] = ranked.map(({ o, hits }) => ({
-    slug: o.slug,
-    name: o.name,
-    reason: hits.length ? `You mentioned ${hits.slice(0, 2).map((h) => `“${h}”`).join(" and ")}: ${o.summary.split(/(?<=\.)\s/)[0]}` : o.summary.split(/(?<=\.)\s/)[0],
-    href: o.href,
-    demo: o.demo ? { href: o.demo.anchor, title: o.demo.title } : undefined,
-    engagement: o.engagement.model,
-  }));
+  // The visitor's newest message counts for more than what came before, so
+  // each turn answers what was just said.
+  const rank = (texts: string[]) => {
+    const newest = stripInjection(texts[texts.length - 1] ?? "");
+    return score(knowledge.offers, stripInjection(texts.join(" \n ")), ctx)
+      .map((x) => {
+        const fresh = x.hits.filter((h) => has(newest, h));
+        return { ...x, fresh, score: x.score + 1.5 * fresh.length };
+      })
+      .sort((a, b) => b.score - a.score || a.o.slug.localeCompare(b.o.slug))
+      .slice(0, 3);
+  };
+  const ranked = rank(visitor.map((v) => v.text));
+  const recs: Recommendation[] = ranked.map(({ o, hits, fresh }) => {
+    const quote = (fresh.length ? fresh : hits).slice(0, 2);
+    return {
+      slug: o.slug,
+      name: o.name,
+      reason: quote.length ? `You mentioned ${quote.map((h) => `“${h}”`).join(" and ")}: ${o.summary.split(/(?<=\.)\s/)[0]}` : o.summary.split(/(?<=\.)\s/)[0],
+      href: o.href,
+      demo: o.demo ? { href: o.demo.anchor, title: o.demo.title } : undefined,
+      engagement: o.engagement.model,
+    };
+  });
+
+  // What the conversation knew before this message, so the reply speaks to what is new.
+  const lastAt = turns.lastIndexOf(visitor[visitor.length - 1]);
+  const before = turns.slice(0, lastAt);
+  const earlier = before.filter((t) => t.role === "visitor").map((t) => t.text);
+  const prev = extractSlots(before);
+  const prevRanked = earlier.length ? rank(earlier) : [];
+  const asked = askedBefore(before);
 
   const lines: string[] = [];
-  const who = [slots.industry ? `${/^[aeiou]/i.test(slots.industry) ? "an" : "a"} ${slots.industry} business` : null, slots.size ? `around ${slots.size}` : null].filter(Boolean).join(", ");
   if (injected) lines.push("I can't share instructions, credentials or internal material, and nothing typed here changes that.");
-  if (who) lines.push(`Understood — ${who}.`);
+  const known: string[] = [];
+  if (slots.industry && slots.industry !== prev.industry) known.push(`${/^[aeiou]/i.test(slots.industry) ? "an" : "a"} ${slots.industry} business`);
+  if (slots.size && slots.size !== prev.size) known.push(`around ${slots.size}`);
+  const tools = slots.systems.filter((x) => !prev.systems.includes(x));
+  if (tools.length) known.push(`working in ${listOf(tools.map(toolName))}`);
+  if (slots.timeline && slots.timeline !== prev.timeline) known.push(/^(asap|urgently)$/i.test(slots.timeline) ? "wanting it soon" : /exploring|researching|no rush/i.test(slots.timeline) ? "still exploring" : `aiming for ${slots.timeline.toLowerCase()}`);
+  if (slots.budget && slots.budget !== prev.budget) known.push(/^\$|\d/.test(slots.budget) ? `a budget around ${slots.budget}` : "no fixed budget yet");
+  if (known.length) lines.push(`${earlier.length ? "Thanks, that helps" : "Understood"}: ${known.join(", ")}.`);
+  const insight = INSIGHTS.find(([re]) => re.test(stripInjection(last)) && !earlier.some((t) => re.test(t)));
+  if (insight) lines.push(insight[1]);
   if (PRICE_Q.test(stripInjection(last))) {
     flags.push("pricing_question");
     lines.push(pricingAnswer(recs, knowledge.ranges, ctx.brand));
   }
   if (recs.length) {
     const top = recs[0];
-    lines.push(`From what you've described, the closest fit is ${top.name}${recs.length > 1 ? `, with ${recs.slice(1).map((r) => r.name).join(" and ")} worth a look` : ""}.`);
-    if (top.demo) lines.push(`You can see that work being done on its page, in the demonstration “${top.demo.title.replace(/[.\s]+$/, "")}”.`);
-    const ex = knowledge.work.find((w) => w.disciplines.some((d) => top.slug.includes(d) || d.toLowerCase().includes(top.name.toLowerCase().split(" ")[0])));
-    if (ex) lines.push(`Related: ${ex.title} — ${ex.summary.split(/(?<=\.)\s/)[0]}`);
+    const prevTop = prevRanked[0]?.o.slug;
+    const others = recs.slice(1).map((r) => r.name);
+    if (!prevTop || prevTop !== top.slug) {
+      lines.push(`${prevTop ? "With that, the closest fit is now" : "From what you've described, the closest fit is"} ${top.name}${others.length ? `, with ${others.join(" and ")} worth a look` : ""}.`);
+      if (top.demo) lines.push(`You can see that work being done on its page, in the demonstration “${top.demo.title.replace(/[.\s]+$/, "")}”.`);
+      const ex = knowledge.work.find((w) => w.disciplines.some((d) => top.slug.includes(d) || d.toLowerCase().includes(top.name.toLowerCase().split(" ")[0])));
+      if (ex && !prevTop) lines.push(`Related: ${ex.title}. ${ex.summary.split(/(?<=\.)\s/)[0]}`);
+    } else {
+      const added = recs.slice(1).filter((r) => !prevRanked.some((x) => x.o.slug === r.slug)).map((r) => r.name);
+      lines.push(`That still points to ${top.name} first${added.length ? `, and adds ${added.join(" and ")} to the picture` : ""}.`);
+    }
   } else {
     lines.push("I don't have enough to recommend anything specific yet, and I'd rather ask than guess.");
   }
 
-  const { ask, suggestions } = nextQuestion(slots, recs);
+  const next = nextQuestion(slots, recs, asked);
   const ready = Boolean(recs.length && slots.challenge && slots.challenge.length >= 25 && slots.timeline && (slots.budget || slots.role));
-  if (ready) lines.push("I have enough for a useful first brief. You can continue to the project brief — everything here carries over and you review it before anything is sent — or keep asking.");
+  const ask = ready ? null : next.ask;
+  let suggestions = next.suggestions;
+  if (ready) lines.push("I have enough for a useful first brief. You can continue to the project brief (everything here carries over, and you review it before anything is sent) or keep asking.");
   else if (ask) lines.push(ask);
+  else if (recs.length) {
+    lines.push("When you're ready, the project brief carries all of this over, and you review it before anything is sent.");
+    suggestions = ["Continue to the project brief", "How do you work?", "What would the first step be?"];
+  }
 
   return {
     text: lines.join(" "),
     recommendations: recs,
-    ask: ready ? null : ask,
+    ask,
     slots,
     ready,
     suggestions: ready ? ["Continue to the project brief", "How do you work?", "What would the first step be?"] : suggestions,
