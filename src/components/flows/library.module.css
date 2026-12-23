@@ -412,6 +412,52 @@
   justify-content: center;
 }
 
+/* ---- The part a phone folds away ----------------------------------------- */
+.more {
+  display: contents;
+}
+.fold {
+  display: none;
+}
+@media (max-width: 759px) and (scripting: enabled) {
+  .fold {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    min-height: 44px;
+    padding: 0;
+    border: 0;
+    border-block: 1px solid var(--border-hairline);
+    font: inherit;
+    font-size: 0.88rem;
+    text-align: left;
+    color: var(--text-primary);
+    background: transparent;
+    cursor: pointer;
+  }
+  .fold svg {
+    flex: none;
+    color: #a9b2ff;
+    transition: rotate 220ms;
+  }
+  .card[data-unfolded] .fold svg {
+    rotate: 180deg;
+  }
+  .card:not([data-unfolded]) .more {
+    display: none;
+  }
+  .card .steps {
+    border-top: 0;
+  }
+}
+@media (max-width: 759px) {
+  .selects {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+}
+
 /* ---- Narrow screens ------------------------------------------------------ */
 @media (max-width: 420px) {
   .filters {
@@ -430,6 +476,7 @@
   }
 }
 @media (prefers-reduced-motion: reduce) {
+  .fold svg,
   .cta svg {
     transition: none;
   }

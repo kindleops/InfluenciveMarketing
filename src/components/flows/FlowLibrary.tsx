@@ -13,6 +13,8 @@ import s from "./library.module.css";
  * department, industry, objective, tool and challenge; the choice is kept
  * in the query string (?department=finance) so a filtered view can be shared.
  * The server renders the full list; filters apply once the page is live.
+ * On a phone each card folds its steps behind a button, so fifteen cards can
+ * be scanned; without scripting they all stand open.
  */
 
 const KEYS = ["department", "industry", "objective", "stack", "challenge"] as const;
@@ -73,6 +75,7 @@ const plural = (n: number) => `${n} example${n === 1 ? "" : "s"}`;
 export function FlowLibrary({ flows, theaterId = "theater" }: { flows: Flow[]; theaterId?: string }) {
   const uid = useId();
   const [filters, setFilters] = useState<Filters>(EMPTY);
+  const [unfolded, setUnfolded] = useState<string[]>([]);
   const options = useMemo(() => Object.fromEntries(KEYS.map((k) => [k, optionsFor(flows, k)])) as Record<Key, string[]>, [flows]);
 
   // Read the query string once, after hydration, so the static HTML stays the full list.
@@ -165,7 +168,7 @@ export function FlowLibrary({ flows, theaterId = "theater" }: { flows: Flow[]; t
         {shown.map((f) => {
           const chain = f.steps.filter((st, i, a) => a.findIndex((x) => x.sys.name === st.sys.name) === i);
           return (
-            <li key={f.id} id={`flow-${f.id}`} className={s.card} data-pointer-light="">
+            <li key={f.id} id={`flow-${f.id}`} className={s.card} data-pointer-light="" data-unfolded={unfolded.includes(f.id) ? "" : undefined}>
               <p className={s.team}>{f.department}</p>
               <h3>{f.title}</h3>
               <ol className={s.chain} aria-label={`Tools: ${chain.map((c) => c.sys.name).join(", ")}`}>
@@ -182,6 +185,19 @@ export function FlowLibrary({ flows, theaterId = "theater" }: { flows: Flow[]; t
                 <span>The problem</span>“{f.challenge}”
               </p>
               <p className={s.summary}>{f.summary}</p>
+              <button
+                type="button"
+                className={s.fold}
+                aria-expanded={unfolded.includes(f.id)}
+                aria-controls={`${uid}-${f.id}`}
+                onClick={() => setUnfolded((u) => (u.includes(f.id) ? u.filter((x) => x !== f.id) : [...u, f.id]))}
+              >
+                {f.steps.length} steps, and where a person decides<span className="sr-only">: {f.title}</span>
+                <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true">
+                  <path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" />
+                </svg>
+              </button>
+              <div className={s.more} id={`${uid}-${f.id}`}>
               <ol className={s.steps}>
                 {f.steps.map((st, i) => (
                   <li key={i} data-kind={st.kind}>
@@ -204,6 +220,7 @@ export function FlowLibrary({ flows, theaterId = "theater" }: { flows: Flow[]; t
                   <dd>{f.industries.join(", ")}</dd>
                 </div>
               </dl>
+              </div>
               <div className={s.ctas}>
                 <Link className={s.cta} href={`/start?need=automation&flow=${f.id}`}>
                   Build a workflow like this<span className="sr-only">: {f.title}</span>
