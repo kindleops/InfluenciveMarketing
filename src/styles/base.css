@@ -456,8 +456,10 @@ main:has([data-hero-path^="/solutions/"]) { --hero-accent: 154 168 230; }
 /* On the home page the grain moves: a few stepped offsets per second read as
    emulsion, not as a texture sitting on the glass. Everywhere else it is the
    same material at rest, so a reading page never repaints for it. */
-body:has([data-grain="live"]) .grain {
-  animation: grain 0.9s steps(6) infinite;
+@media (prefers-reduced-motion: no-preference) {
+  body:has([data-grain="live"]) .grain {
+    animation: grain 0.9s steps(6) infinite;
+  }
 }
 @keyframes grain {
   0% { transform: translate3d(0, 0, 0); }

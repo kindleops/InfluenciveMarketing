@@ -68,7 +68,7 @@ test("fifteen flows fold on a phone, open one at a time, and stand open on a des
     if ((await fold.getAttribute("aria-expanded")) === "false") await fold.click();
     await expect(card.getByText(f.person)).toBeVisible({ timeout: 500 });
   }).toPass();
-  await expect(card.getByText(f.steps[0].says, { exact: true })).toBeVisible();
+  await expect(card.locator("ol").last().locator("li").filter({ hasText: f.steps[0].says })).toBeVisible();
   await page.setViewportSize({ width: 1440, height: 900 });
   await expect(fold).toBeHidden();
   await expect(page.locator(`#flow-${FLOWS[1].id}`).getByText(FLOWS[1].person)).toBeVisible();
