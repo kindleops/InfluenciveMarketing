@@ -541,7 +541,7 @@ export const AI_DEMOS: Record<string, Demo> = {
               { k: "Moved", v: "Tuesday, 10:20", tone: "good", at: 3700 },
             ]}
             slots={{ title: "Checkups, Tuesday", items: [{ t: "10:20", pick: 3400 }, { t: "11:40" }, { t: "2:15" }] }}
-            rules={["No medical advice", "Any symptom goes to a nurse", "Verifies the guardian before any detail"]}
+            rules={["No medical advice", "Trouble breathing: call 911", "Verifies the guardian before any detail"]}
           />
         ),
       },
