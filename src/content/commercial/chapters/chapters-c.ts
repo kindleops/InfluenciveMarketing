@@ -114,7 +114,7 @@ export const chaptersC: ChapterSet = {
       title: "Thin traffic on a pricing page needs bigger questions",
       body: [
         "A few thousand visitors a month cannot settle a button color. They can settle what the page asks of a buyer: a card at sign-up or none, a trial or a demo for larger teams, annual prices shown first.",
-        "Between those tests sits research: session recordings, what sales hears about price on calls, and what cancelling customers say they expected. That is where the next test comes from.",
+        "Between those tests sits research: session recordings, what sales hears about price on calls, and what canceling customers say they expected. That is where the next test comes from.",
       ],
       visual: {
         type: "annotate",
@@ -660,7 +660,7 @@ export const chaptersC: ChapterSet = {
       title: "A check-in conversion that carries no reason for visit",
       body: [
         "Measurement is designed before campaigns launch. HHS warned providers that pixels on scheduling pages and portals can send protected health information to ad platforms, and although a court vacated part of that guidance in 2024, what a patient types into a check-in form is still protected.",
-        "The working answer is a server-side event: a check-in happened, tied to the ad click, with no visit reason, through vendors that sign a business associate agreement where one is required.",
+        "The setup we propose, for your counsel to approve, is a server-side event: a check-in happened, tied to the ad click, with no visit reason, through vendors that sign a business associate agreement where one is required.",
       ],
       visual: {
         type: "ledger",

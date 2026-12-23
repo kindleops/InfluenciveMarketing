@@ -12,7 +12,7 @@ import { pageMetadata } from "@/seo/site";
 import styles from "./page.module.css";
 
 const description =
-  "Our own products and internal builds, each checked against its source and local runs, and engagement concepts, every entry labelled by kind and evidence.";
+  "Our own products and internal builds, each checked against its source and local runs, and engagement concepts, every entry labeled by kind and evidence.";
 
 export const metadata: Metadata = pageMetadata({ title: "Work: Own Products, Internal Builds, Concepts", description, path: "/work" });
 
@@ -37,7 +37,7 @@ export default function WorkPage() {
       <JsonLd data={collectionLd({ name: "Work", description, path: "/work", items: work.map((w) => ({ name: w.title, path: `/work/${w.slug}` })) })} />
       <WorkHero
         crumbs={[{ name: "Work", path: "/work" }]}
-        title={["What we build,", "labelled honestly."]}
+        title={["What we build,", "labeled honestly."]}
         lead="Our own products and internal builds, and concepts for the systems we build for recurring types of company, across software, AI automation and growth. Every entry says what kind it is, where it stands and how it was checked. Client work is published here only with the client’s approval and results they have verified."
         entries={groups.flatMap((g) => g.items).map((w, i) => ({
           slug: w.slug,

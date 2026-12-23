@@ -295,7 +295,7 @@ export default function ExperimentLab() {
 
   return (
     <DemoFrame
-      label="Conversion rate optimisation demonstration: a landing-page experiment from evidence to decision"
+      label="Conversion rate optimization demonstration: a landing-page experiment from evidence to decision"
       title="experiment-lab"
       path={["exp-142", step.id === "decide" || step.id === "end" ? `day ${D}` : i >= 5 ? "running" : "draft"]}
       status={status}

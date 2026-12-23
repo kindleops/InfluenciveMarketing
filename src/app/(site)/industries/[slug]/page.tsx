@@ -100,7 +100,7 @@ export default async function IndustryLanding({ params }: Props) {
       </Chapter>
 
       {MODEL_INDUSTRIES.has(p.slug) && <ModelChapter tone={tone} />}
-      <Convert stepAside tone={tone} title={["Tell us where", "growth is stuck."]} text="A senior strategist reads every brief and replies with a first view — before anyone talks scope." primary={start} secondary={{ label: "Read the questions first", href: "#faq" }} />
+      <Convert stepAside tone={tone} title={["Tell us where", "growth is stuck."]} text="A person reads every brief and replies with a first view — before anyone talks scope." primary={start} secondary={{ label: "Read the questions first", href: "#faq" }} />
       <QuestionsChapter items={answersForIndustry(p.slug)} />
       <FaqList faqs={p.faqs} />
       <RelatedRail entries={resolveRelated(p.related, path)} />

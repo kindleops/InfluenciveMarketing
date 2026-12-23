@@ -1323,7 +1323,7 @@ export const servicePages: ServicePage[] = [
     faqs: [
       {
         q: "Which marketing automation platforms do you work with?",
-        a: "Most often HubSpot and Salesforce with their marketing tools, plus integration platforms such as Zapier or Make, or custom code where those fall short. We recommend staying on your current platform unless it genuinely can't do the job, because migrations are costly.",
+        a: "HubSpot and Salesforce with their marketing tools, plus integration platforms such as Zapier or Make, or custom code where those fall short. We recommend staying on your current platform unless it genuinely can't do the job, because migrations are costly.",
       },
       {
         q: "How do you use AI safely in marketing workflows?",

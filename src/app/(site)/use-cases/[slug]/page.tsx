@@ -92,7 +92,7 @@ export default async function UseCaseLanding({ params }: Props) {
           ]}
         />
 
-        <Close title="In the middle of this now?" body="Tell us where things stand. Someone senior will read it and reply with what they’d do first." href={start} />
+        <Close title="In the middle of this now?" body="Tell us where things stand. A person will read it and reply with what they’d do first." href={start} />
       </Page>
     </>
   );

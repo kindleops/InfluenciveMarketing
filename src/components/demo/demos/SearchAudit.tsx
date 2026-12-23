@@ -203,7 +203,7 @@ const ISSUES: Issue[] = [
 +  fetchPriority="high"
 +  alt={hero.alt}
 +/>`,
-    model: "not modelled",
+    model: "not modeled",
   },
   {
     id: "schema", title: "Missing structured data", impact: 2, effort: 2,
@@ -228,7 +228,7 @@ const ISSUES: Issue[] = [
 --- a/src/templates/post.tsx
 +++ b/src/templates/post.tsx
 +const jsonLd = articleLd(post); // Article: headline, author, dates`,
-    model: "not modelled",
+    model: "not modeled",
   },
   {
     id: "thin", title: "Thin location pages", impact: 3, effort: 4,
@@ -837,12 +837,12 @@ export default function SearchAudit() {
                   <div className={s.modelMain}>
                     {assume ? (
                       <ul className={s.assume}>
-                        <li>Clicks added = impressions × (CTR at modelled position − CTR at current position).</li>
+                        <li>Clicks added = impressions × (CTR at modeled position − CTR at current position).</li>
                         <li>Impressions are held at the last 28 days. A higher position usually brings more; the model ignores that, so it leans low.</li>
                         <li>The CTR curve is a generic assumption, not measured on this site. Points, linear between: <code>{CURVE.filter(([x]) => [1, 3, 5, 10, 20, 30].includes(x)).map(([x, y]) => `${x} → ${y}%`).join(" · ")}</code></li>
                         <li>Position bands are analyst assumptions per query, chosen for illustration. They are not predictions.</li>
                         <li>A query counts once even when two fixes affect it (legionella: orphan page and broken links).</li>
-                        <li>Not modelled: Core Web Vitals and structured data (no position change assumed), and content gaps (pages not yet written).</li>
+                        <li>Not modeled: Core Web Vitals and structured data (no position change assumed), and content gaps (pages not yet written).</li>
                         <li>Search engines decide rankings. Changes take weeks to be re-crawled and reflected, and other sites change too.</li>
                       </ul>
                     ) : (

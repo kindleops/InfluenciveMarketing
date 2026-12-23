@@ -139,7 +139,7 @@ export default async function ServiceLanding({ params }: Props) {
           items={[
             { label: "Engagement", value: p.engagement.model },
             { label: "Timeframe", value: p.engagement.duration },
-            { label: "Team", value: p.engagement.team },
+            { label: "Skills involved", value: p.engagement.team },
           ]}
           cta={{ label: "Get a scoped proposal", href: start.href }}
         />
@@ -151,7 +151,7 @@ export default async function ServiceLanding({ params }: Props) {
       <Convert stepAside
         tone={tone}
         title={["Ready when", "you are."]}
-        text="Tell us where things stand and what needs to change. You’ll hear back from someone senior — not a sales sequence."
+        text="Tell us where things stand and what needs to change. You’ll hear back from a person — not a sales sequence."
         primary={start}
         secondary={{ label: "Read the questions first", href: "#faq" }}
       />

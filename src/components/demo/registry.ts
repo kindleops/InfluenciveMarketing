@@ -108,14 +108,14 @@ export const DEMOS: Record<DemoId, DemoCopy> = {
     id: "brand",
     eyebrow: "See the work",
     title: ["A mark, built", "from first principles."],
-    lead: "An example identity grows from its construction grid into a symbol, typography, colour, motion and real applications. Every asset here is an original demonstration, not a client's brand.",
-    try: ["Step through construction, symbol, type, colour, motion and applications.", "Switch the colour system and watch every application update.", "Replay the motion identity."],
+    lead: "An example identity grows from its construction grid into a symbol, typography, color, motion and real applications. Every asset here is an original demonstration, not a client's brand.",
+    try: ["Step through construction, symbol, type, color, motion and applications.", "Switch the color system and watch every application update.", "Replay the motion identity."],
   },
   aeo: {
     id: "aeo",
     eyebrow: "AI search visibility",
     title: ["Made easy for answer", "engines to understand."],
-    lead: "See how a business's information is reorganised into clear entities, structured data and answer-ready content — and how an illustrative AI answer could change as a result. A simulation: nobody controls what external AI systems say.",
+    lead: "See how a business's information is reorganized into clear entities, structured data and answer-ready content — and how an illustrative AI answer could change as a result. A simulation: nobody controls what external AI systems say.",
     try: ["Compare the page before and after restructuring.", "Inspect the entity graph and the structured data.", "Ask a sample question and compare the illustrative answers and citations."],
   },
   cloud: {
@@ -123,7 +123,7 @@ export const DEMOS: Record<DemoId, DemoCopy> = {
     eyebrow: "Edge deployment",
     title: ["Shipped to the edge,", "watched in production."],
     lead: "A release on Cloudflare's edge, step by step: build, checks, preview, DNS and TLS, caching, database connectivity, gradual rollout, health checks and an automatic rollback when a check fails.",
-    try: ["Start a release and follow it to the edge.", "Break a health check to see the rollback.", "Inspect environment configuration and cache behaviour."],
+    try: ["Start a release and follow it to the edge.", "Break a health check to see the rollback.", "Inspect environment configuration and cache behavior."],
   },
   paid: {
     id: "paid",
@@ -139,8 +139,8 @@ export const DEMOS: Record<DemoId, DemoCopy> = {
   lifecycle: {
     id: "lifecycle",
     eyebrow: "See the work",
-    title: ["Every message,", "triggered by behaviour."],
-    lead: "A lifecycle programme run on events, not calendars: segments that update themselves, sequences that branch on what a customer does, consent and suppression handled first, and analytics per message.",
+    title: ["Every message,", "triggered by behavior."],
+    lead: "A lifecycle program run on events, not calendars: segments that update themselves, sequences that branch on what a customer does, consent and suppression handled first, and analytics per message.",
     try: [
       "Send an event and follow a customer through the sequence it triggers.",
       "Change the segment rules and see who enters, who waits and who is suppressed.",

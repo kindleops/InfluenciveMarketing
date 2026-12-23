@@ -54,8 +54,8 @@ export const WORLDS: Record<WorldId, WorldCopy> = {
     tone: "violet",
     eyebrow: "Commerce, connected",
     title: ["One order.", "Every system in step."],
-    lead: "The storefront, the customer journey and the operations behind it as one connected system: catalogue, checkout, inventory, fulfilment, returns and the lifecycle messages that bring customers back.",
-    try: ["Place an order and follow it through payment, stock and fulfilment.", "Trigger a return and see refund, restock and the customer's next message.", "Switch to the merchandiser's view: margin and stock by collection."],
+    lead: "The storefront, the customer journey and the operations behind it as one connected system: catalog, checkout, inventory, fulfillment, returns and the lifecycle messages that bring customers back.",
+    try: ["Place an order and follow it through payment, stock and fulfillment.", "Trigger a return and see refund, restock and the customer's next message.", "Switch to the merchandiser's view: margin and stock by collection."],
   },
   hospitality: {
     id: "hospitality",

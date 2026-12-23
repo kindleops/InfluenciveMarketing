@@ -189,7 +189,7 @@ export const guides: Guide[] = [
     updated: "2026-09-29",
     body: [
       { type: "p", text: "Most agency relationships that go wrong don't fail because the agency was incompetent. They fail on fit: the company needed strategy and hired execution, needed one channel fixed and hired a generalist, or expected a partner and got a vendor. Those mismatches are visible before signing if you know where to look. This guide is about looking." },
-      { type: "callout", title: "A note on where this comes from", text: "We're an agency, so read this with that in mind. We've tried to write the guide we'd want a friend to read — including the parts that might lead you to hire someone else, or no agency at all." },
+      { type: "callout", title: "A note on where this comes from", text: "We sell this kind of work, so read this with that in mind. We've tried to write the guide we'd want a friend to read — including the parts that might lead you to hire someone else, or no agency at all." },
       { type: "h2", text: "Define the problem before you look at agencies" },
       { type: "p", text: "Agencies are good at shaping a vague need into something that fits what they sell. The defense is to arrive with a short written brief. It doesn't need to be polished; it needs to be specific. Cover:" },
       { type: "list", items: [

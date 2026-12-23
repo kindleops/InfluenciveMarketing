@@ -71,7 +71,7 @@ export const combosE: ComboPage[] = [
     faqs: [
       {
         q: "Who writes the content: your team or ours?",
-        a: "Our writers draft it, from interviews with your product, solutions and success staff. Your experts review each piece for accuracy, and your team owns the final approval.",
+        a: "We draft it, from interviews with your product, solutions and success staff. Your experts review each piece for accuracy, and your team owns the final approval.",
       },
       {
         q: "Should SaaS content be gated?",

@@ -165,7 +165,7 @@ export const comboPages: ComboPage[] = [
     faqs: [
       { q: "Does SEO matter for a firm that grows through referrals?", a: "Yes. Referred prospects almost always look up the firm and the individual before they call, and a thin bio or missing practice page can undo a strong referral. SEO also opens a second source of work that doesn't depend on who knows whom." },
       { q: "Can we mention outcomes or past matters?", a: "It depends on the professional rules where you practice, and on client confidentiality. We write about the kinds of matters you handle without promising results, and your ethics or compliance lead approves anything that describes outcomes." },
-      { q: "How much time does this take from our partners?", a: "Less than most expect. A short interview per topic and a review pass on the draft is usually enough — our writers do the drafting, structure and optimization." },
+      { q: "How much time does this take from our partners?", a: "Less than most expect. A short interview per topic and a review pass on the draft is usually enough — we do the drafting, structure and optimization." },
     ],
   },
   {

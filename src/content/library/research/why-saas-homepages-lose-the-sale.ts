@@ -27,7 +27,7 @@ export const saasHomepages: Research = {
     "Specific proof, visible pricing logic and something a champion can forward do more for pipeline than any redesign of the hero.",
   ],
   basis:
-    "An analysis drawn from how B2B software buying decisions are actually made and from the patterns we see when reviewing homepages. It is not a survey and contains no client data.",
+    "An analysis drawn from how B2B software buying decisions are actually made and from patterns anyone can see on public homepages. It is not a survey and contains no client data.",
   reviewed: false,
   body: [
     { type: "p", text: "Most B2B SaaS teams judge their homepage by the demo requests it produces. That measures the last step of a process the homepage mostly loses earlier. By the time a buyer fills in a form, the real decision has already been made: whether you are on the list at all." },

@@ -85,7 +85,7 @@ export default async function SolutionLanding({ params }: Props) {
           ]}
         />
 
-        <Close title="Tell us what’s in the way." body="Someone senior reads every brief and replies with a view on where to start, before anyone talks scope." href={start} />
+        <Close title="Tell us what’s in the way." body="A person reads every brief and replies with a view on where to start, before anyone talks scope." href={start} />
       </Page>
     </>
   );

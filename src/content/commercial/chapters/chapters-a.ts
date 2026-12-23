@@ -333,7 +333,7 @@ export const chaptersA: ChapterSet = {
       kicker: "Consent per channel",
       title: "Texts and emails each need their own permission",
       body: [
-        "Each channel answers to its own rules, so permission is recorded separately for text and email, noting where and when it was given. Under the TCPA, automated marketing texts need prior express written consent from the customer, a STOP reply ends them, and a few states, Florida and Oklahoma included, restrict their timing and frequency.",
+        "Each channel answers to its own rules, so permission is recorded separately for text and email, noting where and when it was given. FCC rules under the TCPA call for the customer's prior express written consent before automated marketing texts, a STOP reply ends them, and a few states, Florida and Oklahoma included, restrict their timing and frequency.",
         "Email follows CAN-SPAM. Shipping updates sit apart from promotions, and every flow reads the record before anything goes out.",
       ],
       visual: {

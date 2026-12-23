@@ -63,7 +63,7 @@ const DECISIONS: { n: number; stage: number; f: number; at: Anchor; title: strin
   { n: 5, stage: 3, f: 1, at: "windows", title: "Windows above the form", why: "Availability is the first thing on the page. Nobody types a name before seeing a time that works." },
   { n: 6, stage: 3, f: 2, at: "slots", title: "Arrival windows written as times", why: "08:00–10:00, not “Morning”. Two-hour windows are what the dispatch team can actually commit to." },
   { n: 7, stage: 3, f: 4, at: "dates", title: "Each day shows what is left", why: "A count under every date sets expectations before a tap, so a full day is never a surprise." },
-  { n: 8, stage: 4, f: 4, at: "sys-full", title: "Full days stay visible, labelled", why: "Hiding them made the week look broken. A muted chip that still opens the next-available prompt keeps people moving." },
+  { n: 8, stage: 4, f: 4, at: "sys-full", title: "Full days stay visible, labeled", why: "Hiding them made the week look broken. A muted chip that still opens the next-available prompt keeps people moving." },
   { n: 9, stage: 4, f: 3, at: "sys-target", title: "Every choice is 44 px tall on touch", why: "Days, windows and the primary action share one target token, sized for a thumb, not a cursor." },
   { n: 10, stage: 5, f: 2, at: "summary", title: "The chosen window sits beside Confirm", why: "The commitment is restated at the moment of commitment, in the same words as the window itself." },
   { n: 11, stage: 5, f: 3, at: "form", title: "Two fields, not nine", why: "Name and mobile only. The address comes from the postcode already used to check coverage." },

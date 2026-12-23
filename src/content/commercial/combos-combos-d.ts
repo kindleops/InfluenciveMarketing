@@ -58,7 +58,7 @@ export const combosD: ComboPage[] = [
       {
         title: "Reviews that are filtered or bought",
         detail:
-          "Asking only happy guests to post, suppressing poor reviews or paying for them breaks Google's review policy and the FTC's rule on consumer reviews. Asking every guest and answering every review works better.",
+          "Asking only happy guests to post or paying for reviews breaks Google's review policy, and suppressing poor reviews or buying positive ones can break the FTC's rule on consumer reviews. Asking every guest and answering every review works better.",
       },
     ],
     measures: [

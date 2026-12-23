@@ -36,8 +36,8 @@ export default function IntelligencePage() {
         <Checks
           items={[
             "It recommends services from our published catalog only, with the reason in your own words — and says so when nothing fits.",
-            "It never quotes a price it hasn’t been authorised to use. Pricing comes from a short scoped review with someone senior.",
-            "Your conversation stays in this browser tab. Nothing is stored or sent until you choose to continue to a project brief, which you review first.",
+            "It never quotes a price it hasn’t been authorized to use. Pricing comes from a short scoped review with a person.",
+            "Your conversation is kept in this browser tab. Each message goes to our server, and to an AI provider when AI replies are on, to write the answer. You review the project brief before it is sent.",
             "It cannot book meetings, send messages or make commitments. A person reads every brief and replies personally.",
           ]}
         />

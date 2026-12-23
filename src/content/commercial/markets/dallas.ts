@@ -122,7 +122,7 @@ export const dallas: LocationPage = {
     },
     {
       q: "Do you work with regional divisions of national companies?",
-      a: "Yes. We often work alongside a corporate marketing team, handling a region, a product line or a specific channel while following the brand and approval process already in place.",
+      a: "Yes. We can work alongside a corporate marketing team, handling a region, a product line or a specific channel while following the brand and approval process already in place.",
     },
   ],
   related: {

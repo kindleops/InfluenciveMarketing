@@ -107,7 +107,7 @@ export const localSeo: ServicePage = {
   },
   engagement: {
     model: "Monthly program after a setup sprint",
-    duration: "Setup sprint first, then month to month, reviewed each quarter",
+    duration: "Setup sprint first, then monthly work, reviewed each quarter",
     team: "Local SEO lead, listings specialist, content writer, tracking analyst",
   },
   faqs: [

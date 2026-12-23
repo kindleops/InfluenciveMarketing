@@ -506,7 +506,7 @@ export const engineeringServices: ServicePage[] = [
       {
         title: "Evaluation and model selection",
         detail:
-          "Labelled test sets, automated scoring and side-by-side comparison of models on your tasks, weighing quality against latency and cost, with the choice revisited as models and prices change.",
+          "Labeled test sets, automated scoring and side-by-side comparison of models on your tasks, weighing quality against latency and cost, with the choice revisited as models and prices change.",
       },
     ],
     approach: [
@@ -599,7 +599,7 @@ export const engineeringServices: ServicePage[] = [
     discipline: "product",
     metaTitle: "Web App Development Agency: SaaS, MVPs & Internal Tools",
     metaDescription:
-      "Senior product engineering for SaaS, MVPs and internal tools in TypeScript, React, Next.js and Postgres, tested, documented and built for your team to own after.",
+      "Product engineering for SaaS, MVPs and internal tools in TypeScript, React, Next.js and Postgres, tested, documented and built for your team to own after.",
     primaryQuery: "web app development agency",
     secondaryQueries: [
       "web app development services",
@@ -613,7 +613,7 @@ export const engineeringServices: ServicePage[] = [
       eyebrow: "Web App Development",
       title: ["Software your team can own.", "Long after it ships."],
       lead:
-        "We design and build web applications end to end: SaaS products, MVPs, customer portals and the internal tools a business runs on. A small senior team works in TypeScript across the stack, ships in short increments you can use, and leaves behind a codebase, tests and documentation your own engineers can pick up without us.",
+        "We design and build web applications end to end: SaaS products, MVPs, customer portals and the internal tools a business runs on. We work in TypeScript across the stack, ship in short increments you can use, and leave behind a codebase, tests and documentation your own engineers can pick up without us.",
     },
     problem: {
       heading: "Most rebuilds are paying for shortcuts taken in the first build.",

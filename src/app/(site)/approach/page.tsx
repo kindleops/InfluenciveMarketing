@@ -17,9 +17,9 @@ export const metadata: Metadata = pageMetadata({
 });
 
 const working = [
-  { title: "Senior by default", detail: "The people who shape the strategy are the people who do the work. No bait-and-switch after the pitch." },
-  { title: "Weekly increments", detail: "Something real ships every week — a decision, a design, a release — so progress is visible, not promised." },
-  { title: "One shared scoreboard", detail: "Targets agreed in Diagnose are tracked in a live dashboard both teams can see at any time." },
+  { title: "One team, start to finish", detail: "The people who shape the strategy are the people who do the work. No bait-and-switch after the pitch." },
+  { title: "Weekly increments", detail: "We plan for something real each week — a decision, a design, a release — so progress is visible, not promised." },
+  { title: "One shared scoreboard", detail: "Targets agreed in Diagnose are tracked on one dashboard we set up for both teams to see." },
   { title: "Built to hand over", detail: "Documentation, systems and training so your team can run what we build — with or without us." },
 ];
 
@@ -52,7 +52,7 @@ export default function ApproachPage() {
           eyebrow="Working together"
           layout="split"
           title={["How it feels", <em key="a" className="t-accent">from the inside.</em>]}
-          lead="Rigour is only useful if it is visible. These are the commitments that shape every engagement."
+          lead="Rigor is only useful if it is visible. These are the commitments that shape every engagement."
         />
         <ol className={styles.working} role="list">
           {working.map((w, i) => (

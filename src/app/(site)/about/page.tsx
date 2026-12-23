@@ -18,7 +18,7 @@ export const metadata: Metadata = pageMetadata({
 
 const nature = [
   { word: "Studio", line: "The craft of a design studio.", detail: "Identity, interface and motion held to an editorial standard. Taste is not optional." },
-  { word: "Consultancy", line: "The rigour of a strategy firm.", detail: "Diagnosis before prescription. Every recommendation traceable to evidence and a number." },
+  { word: "Consultancy", line: "The rigor of a strategy firm.", detail: "Diagnosis before prescription. Every recommendation traceable to evidence and a number." },
   { word: "Engineering", line: "The discipline of a product team.", detail: "Production-grade front-end, data and automation — built to be operated, not admired." },
 ];
 
@@ -35,7 +35,7 @@ const clients = [
   { name: "Venture-backed software", detail: "Series A to C companies whose product has outgrown their brand and site." },
   { name: "Scaling consumer brands", detail: "Businesses where acquisition costs are rising faster than revenue." },
   { name: "Professional & services firms", detail: "Teams whose growth is capped by manual operations." },
-  { name: "Established companies", detail: "Organisations modernising their digital core without pausing the business." },
+  { name: "Established companies", detail: "Organizations modernizing their digital core without pausing the business." },
 ];
 
 export default function AboutPage() {
@@ -57,7 +57,7 @@ export default function AboutPage() {
           eyebrow="What we are"
           layout="split"
           title={["Three companies,", <em key="a" className="t-accent">one standard.</em>]}
-          lead="Most firms are great at one of these. The work only compounds when all three sit at the same table."
+          lead="Many firms are strong at one of these. The work only compounds when all three sit at the same table."
         />
         <div className={styles.nature}>
           {nature.map((n, i) => (
@@ -76,7 +76,7 @@ export default function AboutPage() {
           eyebrow="Under one roof"
           layout="split"
           title={["Six disciplines.", <em key="a" className="t-accent">One team.</em>]}
-          lead="Every engagement is staffed across the disciplines it needs, led by one accountable principal."
+          lead="Every engagement draws on the disciplines it needs, with one accountable lead."
         />
         <ol className={styles.disciplines} role="list" data-stagger="">
           {disciplines.map((d, i) => (
@@ -92,7 +92,7 @@ export default function AboutPage() {
       <Section tone="raised" labelledBy="clients-title">
         <SectionHeading
           id="clients-title"
-          eyebrow="Who we work with"
+          eyebrow="Who we build for"
           layout="split"
           title={["Built for companies", <em key="a" className="t-accent">with momentum.</em>]}
         />

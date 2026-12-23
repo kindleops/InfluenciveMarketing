@@ -530,7 +530,7 @@ export default function AnswerEngine() {
       }
     >
       <div className={s.strip}>
-        <StepRail sim={sim} steps={STEPS} label="Optimisation sequence" />
+        <StepRail sim={sim} steps={STEPS} label="Optimization sequence" />
       </div>
       <div className={s.work}>
         <section className={s.doc} aria-label={`Service page, ${A ? "restructured" : "original"} version`}>

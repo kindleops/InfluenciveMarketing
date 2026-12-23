@@ -101,7 +101,7 @@ export const services: Service[] = [
     name: "Transformation",
     statement: "Rebuild the digital core — without stopping the business.",
     summary:
-      "End-to-end modernisation of how a company presents, sells and operates online. Strategy, platforms and change, sequenced.",
+      "End-to-end modernization of how a company presents, sells and operates online. Strategy, platforms and change, sequenced.",
     offerings: ["Digital strategy", "System modernization", "Growth infrastructure", "Internal platforms", "End-to-end transformation"],
     outcomes: ["A roadmap leadership can fund with confidence", "Legacy systems retired in sequence", "An operating model built to scale"],
     engagement: "Multi-phase · 6–18 months",

@@ -122,7 +122,7 @@ export const austin: LocationPage = {
     },
     {
       q: "Can you work alongside our in-house marketing team?",
-      a: "Yes, and in Austin that is the most common setup. We take a defined piece — a channel, a site rebuild, attribution — and hand over documentation so your team can own it later.",
+      a: "Yes, and with a strong in-house team it is often the right setup. We take a defined piece — a channel, a site rebuild, attribution — and hand over documentation so your team can own it later.",
     },
   ],
   related: {

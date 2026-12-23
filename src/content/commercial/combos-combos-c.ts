@@ -256,7 +256,7 @@ export const combosC: ComboPage[] = [
       "Healthcare ads run under rules most advertisers never meet: no audiences built on health, no patient details in conversions, and no copy that implies the viewer is ill. What is left is search intent, each clinic's location and capacity, and honest creative.",
     angle: [
       "Both major platforms treat health as sensitive. Google's personalized advertising policy bars targeting or remarketing on the basis of health conditions, so a list of people who read the knee pain page can't be used, and some services, addiction treatment among them, need LegitScript certification before ads run at all. Meta's advertising standards forbid ads that assert or imply a viewer has a medical condition, and since early 2025 Meta has stopped many health advertisers from optimizing toward lower-funnel events such as leads and purchases. What remains is search intent, location, schedule and creative, which for most clinics is a great deal.",
-      "Measurement is designed before the campaigns. HHS has warned providers that pixels on scheduling pages and portals can send protected health information to ad platforms, and although a federal court vacated part of that guidance in 2024, what a patient types into a booking or check-in form is still protected. The working answer is a server-side event saying a check-in or appointment happened, keyed to the ad click and carrying no reason for the visit, through vendors that sign a business associate agreement where one is required.",
+      "Measurement is designed before the campaigns. HHS has warned providers that pixels on scheduling pages and portals can send protected health information to ad platforms, and although a federal court vacated part of that guidance in 2024, what a patient types into a booking or check-in form is still protected. The setup we propose, for your counsel to approve, is a server-side event saying a check-in or appointment happened, keyed to the ad click and carrying no reason for the visit, through vendors that sign a business associate agreement where one is required.",
       "Clinics value a click differently. An urgent care network wants patients tonight at the clinic with the shortest wait; an orthopedic group wants consultations that become surgery weeks later. Campaigns are built by service line and by clinic, budgets follow capacity, and each campaign's goal is the visit it exists to produce.",
     ],
     priorities: [
@@ -312,7 +312,7 @@ export const combosC: ComboPage[] = [
       },
       {
         q: "Is tracking ad conversions a HIPAA problem?",
-        a: "It can be, if a pixel on the booking page passes what the patient chose or typed. Sending a minimal event from your server instead, with no visit reason, name or insurance, removes most of that risk. Your privacy officer and counsel decide on the setup, and we document every field that leaves your systems.",
+        a: "It can be, if a pixel on the booking page passes what the patient chose or typed. Sending a minimal event from your server instead, with no visit reason, name or insurance, reduces that risk but does not end it. Your privacy officer and counsel decide on the setup, and we document every field that leaves your systems.",
       },
       {
         q: "Do we need LegitScript certification?",

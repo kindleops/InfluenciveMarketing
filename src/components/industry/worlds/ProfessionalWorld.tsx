@@ -258,7 +258,7 @@ export function Experience() {
     <section ref={sim.ref} className={`${s.vars} ${s.desk}`} aria-label="Matter desk simulation: an enquiry to a private client workspace, with example data" data-demo="">
       <header className={s.letterhead}>
         <div className={s.firm}>
-          <b>Ashgrove Lyle Advisory</b>
+          <b>Dunstrel Advisory</b>
           <span>Matter desk · a fictional practice</span>
         </div>
         <Radios label="Choose an enquiry to submit" value={scId} onChange={choose} options={(Object.keys(SCENARIOS) as Sc[]).map((k) => ({ id: k, label: SCENARIOS[k].label }))} />
@@ -556,7 +556,7 @@ function FolioLetter({ sc, m, shown, signed }: { sc: Scenario; m: Model; shown: 
   if (sc.conflict)
     return (
       <div className={s.letter}>
-        <p className={s.letterMeta}>Ashgrove Lyle Advisory · {sc.no} · 11 December 2026</p>
+        <p className={s.letterMeta}>Dunstrel Advisory · {sc.no} · 11 December 2026</p>
         <p data-hidden={shown < 1 ? "" : undefined}>Dear {first},</p>
         <p data-hidden={shown < 2 ? "" : undefined}>Thank you for your enquiry about the earn-out dispute. Having completed our standard checks, we are not able to act for you on this matter.</p>
         <p data-hidden={shown < 3 ? "" : undefined}>For reasons of professional confidentiality we cannot say more. This is not a view on the merits of your position.</p>
@@ -567,7 +567,7 @@ function FolioLetter({ sc, m, shown, signed }: { sc: Scenario; m: Model; shown: 
     );
   return (
     <div className={s.letter}>
-      <p className={s.letterMeta}>Ashgrove Lyle Advisory · Engagement letter · {sc.no} · 11 December 2026</p>
+      <p className={s.letterMeta}>Dunstrel Advisory · Engagement letter · {sc.no} · 11 December 2026</p>
       <p data-hidden={shown < 1 ? "" : undefined}>
         Dear {first}, thank you for asking us to act for {sc.company}. This letter sets out what we will do, what we will not, and how we will charge for it.
       </p>

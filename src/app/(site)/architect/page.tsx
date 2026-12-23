@@ -62,7 +62,7 @@ export default function ArchitectPage() {
         id="describe"
         eyebrow="Project Architect 2.0"
         title={["Or describe it", "in your own words."]}
-        lead="Where it's switched on, an AI model drafts a preliminary architecture from your description: systems, agents, workflows, data and the people who approve. Every statement is labelled as provided, assumption, recommendation or unknown. No prices, no promises; you can edit it before sending."
+        lead="Where it's switched on, an AI model drafts a preliminary architecture from your description: systems, agents, workflows, data and the people who approve. Every statement is labeled as provided, assumption, recommendation or unknown. No prices, no promises; you can edit it before sending."
       >
         <AiArchitect />
       </Chapter>

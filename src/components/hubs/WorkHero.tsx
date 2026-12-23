@@ -23,7 +23,7 @@ export type LedgerEntry = {
   /** "built" (product, internal, showcase), "concept" or "client". */
   look: "built" | "concept" | "client";
   disciplines: string[];
-  duration: string;
+  duration?: string;
 };
 
 export function WorkHero({
@@ -58,7 +58,7 @@ export function WorkHero({
         <div className={s.body}>
           <div className={s.terms}>
             <p className={s.lead}>{lead}</p>
-            <ul className={s.key} aria-label="How entries are labelled">
+            <ul className={s.key} aria-label="How entries are labeled">
               {legend.map((k) => (
                 <li key={k.label}>
                   <span className={s.kind} data-k={k.look}>
@@ -101,7 +101,7 @@ export function WorkHero({
                       {e.label}
                     </span>
                     <span className={s.disc}>{e.disciplines.join(" · ")}</span>
-                    <span className={s.time}>{e.duration}</span>
+                    <span className={s.time}>{e.duration ?? ""}</span>
                     <span className={s.go} aria-hidden="true">
                       <svg width="16" height="16" viewBox="0 0 14 14" fill="none" focusable="false">
                         <path d="M1 7h11.2M7.6 2.2 12.4 7l-4.8 4.8" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round" />

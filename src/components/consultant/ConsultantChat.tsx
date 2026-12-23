@@ -253,7 +253,7 @@ export function ConsultantChat({ variant, initialPrompt, onClose }: { variant: "
               Plan it with the Project Architect
             </Link>
           </div>
-          <p className={s.fine}>The summary carries into the brief; you review and edit everything before it is sent. Someone senior replies personally.</p>
+          <p className={s.fine}>The summary carries into the brief; you review and edit everything before it is sent. A person replies.</p>
         </section>
       )}
       </div>
@@ -296,7 +296,7 @@ export function ConsultantChat({ variant, initialPrompt, onClose }: { variant: "
           </svg>
         </button>
       </form>
-      <p className={s.disclaimer}>Answers come from our published services. No prices or commitments are made here, and nothing is sent until you submit a brief. This conversation stays on your device.</p>
+      <p className={s.disclaimer}>Answers come from our published services. No prices or commitments are made here. Your messages go to our server, and to an AI provider when AI replies are on, to write each answer. No brief is sent until you submit it.</p>
     </div>
   );
 }

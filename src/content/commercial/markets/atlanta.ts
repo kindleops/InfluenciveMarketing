@@ -76,9 +76,9 @@ export const atlanta: LocationPage = {
   ],
   rules: [
     {
-      title: "No comprehensive state privacy law — yet",
+      title: "State privacy law: check the current status",
       detail:
-        "At the time of writing, Georgia has not passed a broad consumer privacy law like those in Texas or Virginia. That does not remove the obligation: companies selling across state lines still fall under other states' laws and federal rules, so consent and tracking should be set up for the strictest audience you reach.",
+        "Georgia has debated a broad consumer privacy law like those in Texas or Virginia, so check its current status with counsel. Either way, companies selling across state lines still fall under other states' laws and federal rules, so consent and tracking should be set up for the strictest audience you reach.",
     },
     {
       title: "Georgia real estate advertising",
@@ -118,7 +118,7 @@ export const atlanta: LocationPage = {
     },
     {
       q: "Can an Atlanta company market to the whole Southeast at once?",
-      a: "Yes. We often structure campaigns so one hub covers several states, with separate targeting, budgets and local pages for each market so results stay readable.",
+      a: "Yes. We can structure campaigns so one hub covers several states, with separate targeting, budgets and local pages for each market so results stay readable.",
     },
     {
       q: "Do you work with payments and fintech companies?",

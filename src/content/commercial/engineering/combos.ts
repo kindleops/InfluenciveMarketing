@@ -244,7 +244,7 @@ export const engineeringCombos: ComboPage[] = [
     ],
     measures: [
       "Calls answered, and calls abandoned during peak hours",
-      "Cancelled chair time refilled within the same week",
+      "Canceled chair time refilled within the same week",
       "Overdue recall patients reactivated each month",
       "Claims delayed or denied for eligibility or missing narratives",
       "Front desk hours spent on insurance verification",
@@ -465,7 +465,7 @@ export const engineeringCombos: ComboPage[] = [
       {
         title: "Scheduling against real availability",
         detail:
-          "New and existing patient appointments booked, moved or cancelled in the scheduling system by visit type, provider and location, with the practice’s booking rules applied, and confirmations sent by text.",
+          "New and existing patient appointments booked, moved or canceled in the scheduling system by visit type, provider and location, with the practice’s booking rules applied, and confirmations sent by text.",
       },
       {
         title: "Message routing that staff trust",

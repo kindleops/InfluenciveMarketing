@@ -47,7 +47,7 @@ export function CaseStudyPreview({
           <span className={styles.kind} data-kind={item.kind}>
             {kind.tag}
           </span>
-          <span className={styles.duration}>{item.duration}</span>
+          {item.duration ? <span className={styles.duration}>{item.duration}</span> : null}
         </div>
 
         <h3 id={titleId} className={styles.title}>

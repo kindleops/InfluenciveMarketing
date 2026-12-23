@@ -36,7 +36,7 @@ const STEPS: (Step & { pane: Pane })[] = [
   { id: "events", label: "Receive the events", ms: 4200, pane: "segment" },
   { id: "segment", label: "Update the segment", ms: 3400, pane: "segment" },
   { id: "enter", label: "Enter the journey", ms: 2200, pane: "segment" },
-  { id: "branch", label: "Branch on behaviour", ms: 2400, pane: "guards" },
+  { id: "branch", label: "Branch on behavior", ms: 2400, pane: "guards" },
   { id: "guards", label: "Check the guards", ms: 4400, pane: "guards" },
   { id: "render", label: "Render the message", ms: 3800, pane: "message" },
   { id: "send", label: "Send and track", ms: 3200, pane: "message" },

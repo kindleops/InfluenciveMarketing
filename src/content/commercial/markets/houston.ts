@@ -112,7 +112,7 @@ export const houston: LocationPage = {
     heading: "Central Time hours, bilingual sign-off, storm-ready.",
     body: [
       "Houston engagements run on Central Time, with a standing weekly working session alongside the person who owns growth on your side — often a practice administrator, an intake manager at a firm, or a business-development lead at an engineering or energy-services company. A written update follows every week: spend, calls and forms by language and by ring of the map, and what changed. Monthly reviews tie leads to signed cases, booked procedures or awarded bids; quarterly reviews reset the plan, and one of them always lands before June so hurricane-season budgets and pause rules are agreed early.",
-      "Approvals follow the industry. Law-firm ads go through the attorney responsible for State Bar filing before they run; medical copy goes to whoever signs off on clinical claims; Spanish copy is written or reviewed by a native speaker and then approved by your own bilingual staff. For technical buyers in energy and industrial services, we work from your engineers' notes and send drafts back to them for accuracy, so the content reads like it came from people who know the equipment, and your sales team gets pages they can actually send to a procurement contact.",
+      "Approvals follow the industry. Law-firm ads go through the attorney responsible for State Bar filing before they run; medical copy goes to whoever signs off on clinical claims; Spanish copy gets a native-speaker review, arranged when we scope the work, and is then approved by your own bilingual staff. For technical buyers in energy and industrial services, we work from your engineers' notes and send drafts back to them for accuracy, so the content reads like it came from people who know the equipment, and your sales team gets pages they can actually send to a procurement contact.",
     ],
   },
   services: ["paid-media", "local-seo", "seo", "cro", "marketing-analytics"],
@@ -123,7 +123,7 @@ export const houston: LocationPage = {
     },
     {
       q: "Can you run campaigns in Spanish?",
-      a: "Yes. We plan Spanish search and paid social as separate programs with their own keywords, copy and landing pages, reviewed by native speakers, and we connect them to intake that can answer in Spanish.",
+      a: "Yes. We plan Spanish search and paid social as separate programs with their own keywords, copy and landing pages, with native-speaker review arranged at scoping, and we connect them to intake that can answer in Spanish.",
     },
     {
       q: "How do you handle hurricane season?",

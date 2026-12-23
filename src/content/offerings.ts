@@ -161,13 +161,13 @@ export const SYSTEMS: BusinessSystem[] = [
     outcome: "A site that search engines and AI assistants can read and cite: technically sound, structured, and answering the questions buyers ask, location by location where it matters.",
     parts: [
       { name: "Technical", detail: "Crawlability, coverage, speed and structured data." },
-      { name: "Answers", detail: "Content organised around real questions, with entities stated consistently." },
+      { name: "Answers", detail: "Content organized around real questions, with entities stated consistently." },
       { name: "Local", detail: "Listings, reviews and location pages for every place you serve." },
       { name: "Measurement", detail: "Search Console, AI-answer monitoring and leads, read monthly." },
     ],
     services: ["seo", "local-seo", "content-marketing"],
     demos: ["seo", "aeo", "localseo"],
-    qualify: ["A site you control", "Patience for a programme measured in months"],
+    qualify: ["A site you control", "Patience for a program measured in months"],
     readiness: "available",
     policy: "seo",
     followOn: ["seo-program", "ai-visibility-monitoring", "local-listings"],
@@ -195,7 +195,7 @@ export const SYSTEMS: BusinessSystem[] = [
     pillar: "grow",
     name: "Revenue growth infrastructure",
     problem: "Marketing, sales and customer messages run in separate tools, so nobody can say what drives revenue.",
-    outcome: "Lifecycle messaging driven by behaviour, lead management with a readable scoring model, and reporting that connects spend to revenue.",
+    outcome: "Lifecycle messaging driven by behavior, lead management with a readable scoring model, and reporting that connects spend to revenue.",
     parts: [
       { name: "Data", detail: "Events and customer records joined across tools." },
       { name: "Lifecycle", detail: "Segments and sequences triggered by what customers do, with consent first." },
@@ -224,7 +224,7 @@ export const SYSTEMS: BusinessSystem[] = [
     demos: ["analytics", "customai"],
     qualify: ["Data owners who will agree definitions", "Access to the source systems"],
     readiness: "by_arrangement",
-    dependsOn: "Delivered in phases; organisation-wide programmes start with one domain and a pilot before scaling.",
+    dependsOn: "Delivered in phases; organization-wide programs start with one domain and a pilot before scaling.",
     policy: "enterprise",
     followOn: ["analytics-reporting", "ai-operations"],
   },
@@ -233,7 +233,7 @@ export const SYSTEMS: BusinessSystem[] = [
     pillar: "build",
     name: "Digital transformation",
     problem: "The business has outgrown how it operates, and the change touches people, process and software at once.",
-    outcome: "A sequenced programme: the highest-value processes rebuilt first, each wave delivered, adopted and measured before the next begins.",
+    outcome: "A sequenced program: the highest-value processes rebuilt first, each wave delivered, adopted and measured before the next begins.",
     parts: [
       { name: "Assessment", detail: "Processes, systems and costs mapped, with a ranked list of changes." },
       { name: "Waves", detail: "Each wave a scoped delivery with its own acceptance and adoption plan." },
@@ -250,19 +250,19 @@ export const SYSTEMS: BusinessSystem[] = [
 ];
 
 export const MANAGED: ManagedService[] = [
-  { slug: "edge-operations", pillar: "build", name: "Managed hosting and edge operations", summary: "Your applications run on Cloudflare's edge, watched and maintained.", includes: ["Deployments, previews and rollbacks", "Uptime and error monitoring", "DNS, TLS and caching configuration", "Monthly cost review"], cadence: "Monthly", watch: "Health checks and error rates; alerts reach the on-call engineer.", services: ["web-app-development"], readiness: "available", policy: "maintenance" },
+  { slug: "edge-operations", pillar: "build", name: "Managed hosting and edge operations", summary: "Your applications run on Cloudflare's edge, watched and maintained.", includes: ["Deployments, previews and rollbacks", "Uptime and error monitoring", "DNS, TLS and caching configuration", "Monthly cost review"], cadence: "Monthly", watch: "Health checks and error rates; alerts reach a named person.", services: ["web-app-development"], readiness: "available", policy: "maintenance" },
   { slug: "application-care", pillar: "build", name: "Application maintenance and support", summary: "Software we built, kept current, secure and improving.", includes: ["Dependency and security updates", "Bug fixes within agreed response times", "A small monthly allowance for improvements", "Quarterly architecture review"], cadence: "Monthly", watch: "Errors, vulnerabilities and performance budgets.", services: ["web-app-development", "backend-development", "frontend-development"], readiness: "available", policy: "maintenance" },
   { slug: "automation-operations", pillar: "automate", name: "Managed automation operations", summary: "Delivered automations run, monitored and tuned.", includes: ["Run monitoring and failure handling", "Dead-letter review and replays", "Changes as systems around them change", "Monthly run report"], cadence: "Monthly", watch: "Failed and retried runs; a named owner is alerted.", services: ["workflow-automation", "ai-automation"], readiness: "available", policy: "managed_automation" },
   { slug: "ai-operations", pillar: "automate", name: "AI operations", summary: "Models and AI features measured, costed and kept within limits.", includes: ["Evaluation runs on every change", "Cost and latency monitoring with caps", "Drift and flagged-case review", "Prompt and model updates"], cadence: "Monthly", watch: "Evaluation scores, spend against caps, refusals and flagged outputs.", services: ["custom-ai-development", "ai-agent-development"], readiness: "available", policy: "managed_automation" },
   { slug: "managed-agents", pillar: "automate", name: "Supervised AI agents", summary: "Agents doing defined work under your rules, supervised by us.", includes: ["Daily review of flagged runs", "Permission and policy changes", "Approval queues kept moving", "Monthly quality report"], cadence: "Monthly", watch: "Blocked actions, approvals waiting and quality scores.", services: ["ai-agent-development"], readiness: "by_arrangement", dependsOn: "Follows a delivered agent build and an agreed authority policy.", policy: "managed_automation" },
-  { slug: "seo-program", pillar: "grow", name: "SEO programme", summary: "Technical health, content and authority, worked on every month.", includes: ["Monthly technical audit and fixes", "Content planned from real queries", "Internal linking and structured data", "Monthly report on queries, traffic and leads"], cadence: "Monthly, after a fixed-scope audit", watch: "Coverage, rankings for target queries and organic leads.", services: ["seo", "content-marketing"], readiness: "available", policy: "seo" },
+  { slug: "seo-program", pillar: "grow", name: "SEO program", summary: "Technical health, content and authority, worked on every month.", includes: ["Monthly technical audit and fixes", "Content planned from real queries", "Internal linking and structured data", "Monthly report on queries, traffic and leads"], cadence: "Monthly, after a fixed-scope audit", watch: "Coverage, rankings for target queries and organic leads.", services: ["seo", "content-marketing"], readiness: "available", policy: "seo" },
   { slug: "ai-visibility-monitoring", pillar: "grow", name: "AI search visibility monitoring", summary: "How AI assistants describe and cite you, tracked and improved.", includes: ["A tracked prompt set across assistants", "Entity and structured-data upkeep", "Content changes where answers are wrong", "Monthly visibility report"], cadence: "Monthly", watch: "Mentions and citations for the tracked prompts; inclusion is never certain.", services: ["seo"], readiness: "available", policy: "seo" },
   { slug: "local-listings", pillar: "grow", name: "Local listings and reviews", summary: "Every location consistent, reviewed and answered.", includes: ["Listing consistency across directories", "Review monitoring and drafted responses for approval", "Location page upkeep", "Monthly visibility grid"], cadence: "Monthly", watch: "Listing mismatches, new reviews and visibility by location.", services: ["local-seo"], readiness: "available", policy: "seo" },
   { slug: "paid-media-management", pillar: "grow", name: "Paid media management", summary: "Campaigns run against a cost per qualified lead you set.", includes: ["Campaign and creative management", "Budget moves governed by agreed rules", "Conversion tracking upkeep", "Weekly notes, monthly review"], cadence: "Monthly retainer", watch: "Spend pacing, cost per qualified lead and tracking health.", services: ["paid-media"], readiness: "available", policy: "monthly_retainer" },
-  { slug: "lifecycle-program", pillar: "grow", name: "Lifecycle email programme", summary: "Behaviour-driven messages written, tested and kept clean.", includes: ["New sequences and tests each month", "List hygiene and deliverability checks", "Consent and suppression upkeep", "Monthly report on clicks and conversions"], cadence: "Monthly", watch: "Deliverability, complaints and conversions by message.", services: ["email-marketing", "marketing-automation"], readiness: "available", policy: "monthly_retainer" },
-  { slug: "conversion-program", pillar: "grow", name: "Conversion optimisation programme", summary: "A steady cadence of properly sized experiments.", includes: ["Research and a ranked test backlog", "Experiments designed, built and read correctly", "Decisions documented", "Quarterly review"], cadence: "Monthly retainer", watch: "Experiment health, sample ratio and guardrail metrics.", services: ["cro"], readiness: "available", policy: "monthly_retainer" },
+  { slug: "lifecycle-program", pillar: "grow", name: "Lifecycle email program", summary: "Behavior-driven messages written, tested and kept clean.", includes: ["New sequences and tests each month", "List hygiene and deliverability checks", "Consent and suppression upkeep", "Monthly report on clicks and conversions"], cadence: "Monthly", watch: "Deliverability, complaints and conversions by message.", services: ["email-marketing", "marketing-automation"], readiness: "available", policy: "monthly_retainer" },
+  { slug: "conversion-program", pillar: "grow", name: "Conversion optimization program", summary: "A steady cadence of properly sized experiments.", includes: ["Research and a ranked test backlog", "Experiments designed, built and read correctly", "Decisions documented", "Quarterly review"], cadence: "Monthly retainer", watch: "Experiment health, sample ratio and guardrail metrics.", services: ["cro"], readiness: "available", policy: "monthly_retainer" },
   { slug: "analytics-reporting", pillar: "grow", name: "Analytics and reporting", summary: "The numbers the business runs on, kept correct.", includes: ["Pipeline and dashboard upkeep", "Data-quality checks and fixes", "New reports on request within an allowance", "Monthly review with leadership"], cadence: "Monthly", watch: "Pipeline failures, data-quality checks and freshness.", services: ["marketing-analytics"], readiness: "available", policy: "monthly_retainer" },
-  { slug: "content-social", pillar: "grow", name: "Content and social programme", summary: "Content planned from what your audience asks, published on schedule.", includes: ["Monthly calendar from audience themes", "Articles and social cut-downs", "Review and approval before anything is scheduled", "Monthly engagement report"], cadence: "Monthly", watch: "Calendar delivery and engagement by theme.", services: ["content-marketing", "social-media"], readiness: "available", policy: "monthly_retainer" },
+  { slug: "content-social", pillar: "grow", name: "Content and social program", summary: "Content planned from what your audience asks, published on schedule.", includes: ["Monthly calendar from audience themes", "Articles and social cut-downs", "Review and approval before anything is scheduled", "Monthly engagement report"], cadence: "Monthly", watch: "Calendar delivery and engagement by theme.", services: ["content-marketing", "social-media"], readiness: "available", policy: "monthly_retainer" },
   { slug: "security-care", pillar: "build", name: "Security and access care", summary: "The basics that prevent most incidents, done every month.", includes: ["Dependency and secret scanning", "Access reviews for staff and services", "Backup and restore checks", "Incident response support"], cadence: "Monthly", watch: "Vulnerabilities, exposed secrets and unusual access.", services: ["backend-development", "web-app-development"], readiness: "available", policy: "maintenance" },
 ];
 

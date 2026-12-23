@@ -207,7 +207,7 @@ export function AiArchitect() {
             <p className={s.fine}>
               {test
                 ? "This deployment uses a test provider: the output is a fixed fixture for testing, not AI analysis."
-                : "Sent to an AI model to draft the blueprint. It may be wrong: everything is labelled, nothing is a quote or a commitment, and a person reviews it before any call."}
+                : "Sent to an AI model to draft the blueprint. It may be wrong: everything is labeled, nothing is a quote or a commitment, and a person reviews it before any call."}
             </p>
             <Button type="submit" arrow disabled={pending}>
               {pending ? "Drafting…" : "Draft my architecture"}

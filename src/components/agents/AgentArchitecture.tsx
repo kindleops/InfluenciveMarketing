@@ -117,7 +117,7 @@ const PARTS: Part[] = [
     x: 15,
     y: 35,
     human: true,
-    what: "The cases the agent shouldn’t decide alone: an amount over a limit, an unusual request, a refused action, a failed check. They are caught, labelled and taken out of the loop.",
+    what: "The cases the agent shouldn’t decide alone: an amount over a limit, an unusual request, a refused action, a failed check. They are caught, labeled and taken out of the loop.",
     put: ["Named exception types, each with a defined route", "Thresholds for amount, confidence and risk", "No workarounds when an action is refused"],
   },
   {
@@ -272,10 +272,10 @@ const SCENARIOS: Scenario[] = [
     outcome: "Refused at the gate · routed to an approver",
     tone: "deny",
     steps: [
-      { at: 0, node: "objective", edge: "obj", kind: "objective", call: "ticket #5233 “refund my cancelled order”", result: "received", tone: "info" },
+      { at: 0, node: "objective", edge: "obj", kind: "objective", call: "ticket #5233 “refund my canceled order”", result: "received", tone: "info" },
       { at: 1, node: "memory", edge: "mem", kind: "context", call: "context.load(customer, history)", result: "1 earlier ticket", tone: "ok" },
       { at: 2, node: "permissions", edge: "gate", kind: "permission", call: "orders.lookup", result: "allowed (role: support-agent)", tone: "ok" },
-      { at: 3, node: "tools", edge: "tool", kind: "tool", call: "orders.lookup(#5233)", result: "ok · cancelled before dispatch", tone: "ok" },
+      { at: 3, node: "tools", edge: "tool", kind: "tool", call: "orders.lookup(#5233)", result: "ok · canceled before dispatch", tone: "ok" },
       { at: 4, node: "orchestration", kind: "plan", call: "issue refund", result: "next step", tone: "info" },
       { at: 4, node: "permissions", edge: "gate", kind: "permission", call: "refunds.issue", result: "denied (role: support-agent) → routed to approver", tone: "deny" },
       { at: 4, node: "exceptions", edge: "deny", kind: "exception", call: "action.outside_role", result: "no retry, no workaround", tone: "deny" },

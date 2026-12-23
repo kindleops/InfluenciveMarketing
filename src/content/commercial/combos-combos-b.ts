@@ -97,7 +97,7 @@ export const combosB: ComboPage[] = [
       "A dental ad account runs two businesses at once. Emergencies and new patients book within the hour; implant and aligner cases take weeks of thought and a consultation before anyone says yes.",
     angle: [
       "The second business carries the economics. One full-arch implant case can be worth more than years of a family's checkups, and the searches behind it are costly and contested. Judging those campaigns on form fills rewards the cheapest leads; judging them on booked consultations, and then on treatment accepted in the practice management system, shows which searches bring patients who go ahead. Emergency campaigns work to a different clock: call ads, a tight radius around the office, and a schedule that matches when the front desk can still fit someone in today.",
-      "Tracking is where dental advertising most often goes wrong. HHS has warned that pixels on booking pages, forms and patient portals can pass protected health information to ad platforms, and although a federal court vacated part of that guidance in 2024, what a patient types into a booking form is still protected. Google's personalized ads policy restricts targeting on health, and Meta limits the events some health advertisers can share and optimize toward. The workable answer is a minimal signal sent from the server (a consultation was booked, with no reason for the visit) and no retargeting by treatment page. Ad copy answers to the state dental board, whose rules decide who may advertise as a specialist.",
+      "Tracking is where dental advertising most often goes wrong. HHS has warned that pixels on booking pages, forms and patient portals can pass protected health information to ad platforms, and although a federal court vacated part of that guidance in 2024, what a patient types into a booking form is still protected. Google's personalized ads policy restricts targeting on health, and Meta limits the events some health advertisers can share and optimize toward. The setup we propose, for your counsel to approve, is a minimal signal sent from the server (a consultation was booked, with no reason for the visit) and no retargeting by treatment page. Ad copy answers to the state dental board, whose rules decide who may advertise as a specialist.",
     ],
     priorities: [
       {
@@ -152,7 +152,7 @@ export const combosB: ComboPage[] = [
       },
       {
         q: "Is tracking conversions from ads a HIPAA problem?",
-        a: "It needn't be. The signal sent to the ad platform leaves out anything about the patient's health, and the systems that do hold it are covered by business associate agreements. Your privacy officer and counsel make the final call on the setup, and we document it for them.",
+        a: "It can be, so we plan the setup around that risk. The signal sent to the ad platform leaves out the reason for the visit, and the systems that do hold it are covered by business associate agreements. Your privacy officer and counsel make the final call on the setup, and we document it for them.",
       },
       {
         q: "Should we bid on 'dentist near me'?",

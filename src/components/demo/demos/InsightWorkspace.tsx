@@ -159,7 +159,7 @@ function recommend(sl: Slice, det: Detection): Rec {
         `extra leads   = ${a.leads} − ${a.medLeads} = ${a.leads - a.medLeads}`,
         `at median CPL = ${usd(excess)} ÷ ${usd(a.med)} ≈ ${Math.round(excess / a.med)} leads`,
       ],
-      assumptions: ["The increase was not a planned test.", "Cost per lead returns to the trailing median at the trailing budget; carry-over effects are not modelled."],
+      assumptions: ["The increase was not a planned test.", "Cost per lead returns to the trailing median at the trailing budget; carry-over effects are not modeled."],
     };
   }
   const segs = (sl.chs.length > 1 ? sl.byCh : sl.byRg).filter((x) => x.agg.customers > 0);
@@ -186,7 +186,7 @@ function recommend(sl: Slice, det: Detection): Rec {
         `lost   = ${usd(moved)} ÷ ${usd(cac(worst.agg))} = ${(moved / cac(worst.agg)).toFixed(1)}`,
         `net    = gained − lost = +${net.toFixed(1)} customers`,
       ],
-      assumptions: ["Average CAC holds for the moved budget (linear response; diminishing returns are not modelled).", `${best.name} has enough demand to absorb ${money(shift)} more a week.`],
+      assumptions: ["Average CAC holds for the moved budget (linear response; diminishing returns are not modeled).", `${best.name} has enough demand to absorb ${money(shift)} more a week.`],
     };
   }
   const own = cac(sl.t);

@@ -8,7 +8,7 @@ import { ManagedRack } from "@/components/offerings/Systems";
 import { pageMetadata } from "@/seo/site";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Managed services: hosting, automation, AI and growth programmes",
+  title: "Managed services: hosting, automation, AI and growth programs",
   description: "Fourteen managed services that keep delivered software, automations, AI features and growth channels working: what each includes, how often, and what we watch.",
   path: "/managed-services",
 });

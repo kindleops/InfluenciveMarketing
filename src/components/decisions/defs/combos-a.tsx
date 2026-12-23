@@ -161,7 +161,7 @@ export const COMBOS_A: Record<string, Demo> = {
             blocks={[
               { kind: "meta", runs: ["Draft 2 · for review by the implant dentist"] },
               { kind: "h1", runs: ["Dental implants in Madison"] },
-              { kind: "p", runs: [{ del: "Our implant specialists make the process painless.", at: 1200 }, { ins: "Implants are placed here by a general dentist with advanced implant training. Most patients describe pressure, not pain, under local anesthetic.", at: 1400 }] },
+              { kind: "p", runs: [{ del: "Our implant specialists make the process painless.", at: 1200 }, { ins: "Implants are placed here by a general dentist with advanced implant training. We use local anesthetic, and the dentist explains what you may feel.", at: 1400 }] },
               { kind: "h2", runs: ["What changes the fee"] },
               { kind: "li", runs: ["How many teeth, and whether bone grafting is needed first"] },
               { kind: "li", runs: ["The crown, bridge or denture the implants hold, and ", { hi: "what dental insurance may cover", at: 2600 }] },

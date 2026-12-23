@@ -589,7 +589,7 @@ export const chaptersE: ChapterSet = {
       title: "Creator visits and reviews that hold up",
       body: [
         "Hosting a food creator for free is a material connection under the FTC's Endorsement Guides, so their post must say so plainly, and Instagram's paid partnership label puts that disclosure on screen.",
-        "Since October 2024 the FTC's consumer review rule has outlawed buying reviews, hiding negative ones and passing staff praise off as a guest's. Google is stricter still: nothing may be offered in return for a review, good or bad.",
+        "Since October 2024 the FTC's consumer review rule has outlawed fake reviews, paying for positive ones, certain ways of hiding negative ones and passing staff praise off as a guest's. Google is stricter still: nothing may be offered in return for a review, good or bad.",
       ],
       visual: {
         type: "rulebook",

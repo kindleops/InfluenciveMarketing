@@ -265,7 +265,7 @@ export default async function ComboLanding({ params }: Props) {
 
         <Close
           title={`Tell us where ${service.name} stands today.`}
-          body="A senior strategist reads every brief and replies with a first view."
+          body="A person reads every brief and replies with a first view."
           href={start}
         />
       </Page>

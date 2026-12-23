@@ -59,10 +59,10 @@ type Order = ReturnType<typeof derive>;
 const STEPS: Step[] = [
   { id: "bag", label: "In the bag", ms: 2600 },
   { id: "order", label: "Order placed", ms: 2400 },
-  { id: "pay", label: "Payment authorised", ms: 2400 },
+  { id: "pay", label: "Payment authorized", ms: 2400 },
   { id: "stock", label: "Stock reserved", ms: 3000 },
   { id: "pick", label: "Picked", ms: 2200 },
-  { id: "label", label: "Packed and labelled", ms: 2800 },
+  { id: "label", label: "Packed and labeled", ms: 2800 },
   { id: "ship", label: "Shipped and delivered", ms: 2600 },
   { id: "return", label: "Return requested", ms: 2600 },
   { id: "refund", label: "Refund and restock", ms: 3000 },
@@ -582,7 +582,7 @@ ${o.lines.map((l) => `    { "sku": "${l.sku}", "qty": ${l.qty}, "price": ${(l.pr
     case 2:
       return (
         <>
-          {head("Payments", "Authorise now, capture on shipment")}
+          {head("Payments", "Authorize now, capture on shipment")}
           <p className={s.big}>{usd(o.total)}</p>
           <ol className={s.states}>
             {["Created", "Authorised", "Captured", "Part refunded"].map((t, n) => (
@@ -942,7 +942,7 @@ const PRIOR_RETURNS: [string, number][] = [["SHL-BWL", 1]];
 
 /** Hero wiring: y of each tile fact and each system node, in a 1000 × 1040 field. */
 const HERO = [
-  { sys: "Payments", fact: "$34.00", value: "Authorised · $34.00", row: 700, node: 170 },
+  { sys: "Payments", fact: "$34.00", value: "Authorized · $34.00", row: 700, node: 170 },
   { sys: "Inventory", fact: "8 available · 2 locations", value: "North 1 · City 7", row: 770, node: 330 },
   { sys: "Warehouse", fact: "Ships tomorrow", value: "Bin A-04-4 · wave 3", row: 840, node: 490 },
   { sys: "Carrier", fact: "Free delivery over $100", value: "Ground · 3–5 days", row: 910, node: 650 },

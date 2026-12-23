@@ -504,7 +504,7 @@ function Journey({ ctx }: { ctx: Ctx }) {
 
   if (i === 5)
     return (
-      <Page i={5} date={`${a.day} · ${a.desk}`} title="Recognised at the door." lede="Registration is filled in before she arrives. Nothing she has already told the house is asked again at the desk.">
+      <Page i={5} date={`${a.day} · ${a.desk}`} title="Recognized at the door." lede="Registration is filled in before she arrives. Nothing she has already told the house is asked again at the desk.">
         <div className={s.desk}>
           <p className={s.greet}>Good evening, Mrs Hart.</p>
           <ul className={s.checks}>
@@ -684,7 +684,7 @@ function Desk({ ctx, onFulfil }: { ctx: Ctx; onFulfil: (id: "picnic" | "table") 
           {log.map((l) => (
             <li key={l.t} data-on={l.on ? "" : undefined}>
               <span className={s.logT}>{l.t}</span>
-              <span className={s.logX}>{l.on ? l.text : "Awaiting fulfilment"}</span>
+              <span className={s.logX}>{l.on ? l.text : "Awaiting fulfillment"}</span>
             </li>
           ))}
         </ol>

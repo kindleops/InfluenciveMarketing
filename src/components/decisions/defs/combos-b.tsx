@@ -54,7 +54,7 @@ export const COMBOS_B: Record<string, Demo> = {
             ]}
             comments={[
               { who: "Managing partner", color: "#e0dcea", role: "Reviewer", text: "“Best” is a comparison we can't verify. Describe the practice instead.", at: 900, resolve: 1800 },
-              { who: "Managing partner", color: "#e0dcea", role: "Reviewer", text: "Florida keeps “expert” for board-certified lawyers. Say what we do.", at: 1800, resolve: 2700 },
+              { who: "Managing partner", color: "#e0dcea", role: "Reviewer", text: "Florida limits when a lawyer may say “expert”. Say what we do.", at: 1800, resolve: 2700 },
               { who: "Managing partner", color: "#e0dcea", role: "Reviewer", text: "Results need context an ad can't hold. The hearing deadline is true and useful.", at: 2700, resolve: 3600 },
             ]}
           />

@@ -29,7 +29,7 @@ type Rule = { target: number; min: number; max: number };
 const STEPS: (Step & { detail: string; view: View; track?: Track; acct?: AcctTab })[] = [
   { id: "events", label: "Define the conversions", detail: "qualified lead, booked call", ms: 4200, view: "tracking", track: "events" },
   { id: "forward", label: "Forward server-side", detail: "Worker · dedup by event id", ms: 5200, view: "tracking", track: "forwarding" },
-  { id: "consent", label: "Respect consent", detail: "denied → modelled, labelled", ms: 4000, view: "tracking", track: "consent" },
+  { id: "consent", label: "Respect consent", detail: "denied → modeled, labeled", ms: 4000, view: "tracking", track: "consent" },
   { id: "structure", label: "Structure the account", detail: "5 campaigns · naming check", ms: 3800, view: "account", acct: "targeting" },
   { id: "keywords", label: "Target and exclude", detail: "match types · negatives", ms: 4000, view: "account", acct: "targeting" },
   { id: "ads", label: "Write the ads", detail: "variants within limits", ms: 4000, view: "account", acct: "ads" },
@@ -821,5 +821,5 @@ const GRANTED = [
 const DENIED = [
   "No click id, no email hash, no advertising cookies: nothing identifies the visitor.",
   `The network may estimate it; reports label it "modelled" (${MODELLED_QL} qualified leads in this window).`,
-  "Modelled conversions have no journey, so the governor never acts on them.",
+  "Modeled conversions have no journey, so the governor never acts on them.",
 ];

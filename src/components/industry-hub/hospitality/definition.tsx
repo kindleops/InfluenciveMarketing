@@ -78,6 +78,6 @@ export const hospitalityHub: IndustryHub = {
   },
   close: {
     title: "Tell us what you run.",
-    body: "A hotel, a group of them, a restaurant, a club or a brand. A senior person reads every brief and replies with where we would start.",
+    body: "A hotel, a group of them, a restaurant, a club or a brand. A person reads every brief and replies with where we would start.",
   },
 };

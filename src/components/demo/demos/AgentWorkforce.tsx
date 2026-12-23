@@ -98,12 +98,12 @@ const OBJECTIVES: Obj[] = [
     sendBy: "the account owner",
     input: { ref: "form F-2087", from: "Dana Whitfield · Operations Director, Varnholt Facilities", text: "We maintain 14 sites and our work orders live in spreadsheets. We need to dispatch technicians and report to clients, ideally from next quarter. Call me on {pii}.", pii: "+1 555 0142" },
     tasks: [["res", "Profile the company and check the CRM"], ["ana", "Score fit against the ICP rubric"], ["wri", "Draft a reply and a CRM note"], ["ver", "Check every claim against its source"]],
-    sources: [["S1", "Inbound form F-2087 (redacted)"], ["S2", "varnholt-facilities.example/about"], ["S3", "CRM search: no prior record"], ["S4", "Service catalogue · ops-platforms.md"]],
+    sources: [["S1", "Inbound form F-2087 (redacted)"], ["S2", "varnholt-facilities.example/about"], ["S3", "CRM search: no prior record"], ["S4", "Service catalog · ops-platforms.md"]],
     research: [
       { a: "res", tool: "crm.search", args: { domain: "varnholt-facilities.example" }, out: { matches: 0, openDeals: 0, lastContact: null }, ms: 420, tok: 380, does: "Checking the CRM for a prior record", facts: [["crm.prior_record", "none", "S3"]] },
       { a: "guard", tool: "pii.redact", args: { source: "form F-2087", fields: ["phone", "email"] }, out: { redacted: 2, kept: ["name", "role", "company"] }, ms: 60, tok: 0, does: "Redacting personal data before it is shared", facts: [["contact", "Dana Whitfield, Operations Director · {phone, email redacted}", "S1"]] },
       { a: "res", tool: "web.read", args: { url: "https://varnholt-facilities.example/about" }, out: { sites: 14, staff: "about 220", trades: ["HVAC", "electrical", "grounds"] }, ms: 1840, tok: 2650, does: "Reading the company's public site", facts: [["company.sites", "14 maintained sites", "S2"], ["company.trades", "HVAC, electrical, grounds", "S2"]] },
-      { a: "res", tool: "kb.search", args: { q: "technician dispatch and client reporting", k: 3 }, out: { hits: [{ doc: "ops-platforms.md", section: "Dispatch and work orders", score: 0.82 }, { doc: "ops-platforms.md", section: "Client reporting", score: 0.77 }] }, ms: 610, tok: 1120, does: "Matching the need to the service catalogue", facts: [["need", "dispatch and client reporting, now in spreadsheets", "S1"], ["fit.service", "Operations platform: dispatch, work orders, reports", "S4"]] },
+      { a: "res", tool: "kb.search", args: { q: "technician dispatch and client reporting", k: 3 }, out: { hits: [{ doc: "ops-platforms.md", section: "Dispatch and work orders", score: 0.82 }, { doc: "ops-platforms.md", section: "Client reporting", score: 0.77 }] }, ms: 610, tok: 1120, does: "Matching the need to the service catalog", facts: [["need", "dispatch and client reporting, now in spreadsheets", "S1"], ["fit.service", "Operations platform: dispatch, work orders, reports", "S4"]] },
     ],
     analyse: [
       { a: "ana", tool: "score.fit", args: { rubric: "icp-v3", signals: ["company.sites", "need", "timing"] }, out: { size: "24/30", need: "27/30", timing: "14/20", budget: "8/20", total: "73/100", threshold: 60, qualified: true }, ms: 1260, tok: 1980, does: "Scoring fit against the rubric", facts: [["fit.score", "73 / 100 · qualified (threshold 60)", "S1 S2"], ["timing", "next quarter", "S1"]] },
@@ -127,8 +127,8 @@ const OBJECTIVES: Obj[] = [
       attach: "CRM note (draft): qualified · fit 73/100 · next step: discovery call",
     },
     checks: [
-      [["14 maintained sites", "S2"], ["Dispatch and reporting fit the catalogue", "S4"], ["Start next quarter", "S1"], ["No price, discount or commitment", "policy"]],
-      [["14 maintained sites", "S2"], ["Dispatch and reporting fit the catalogue", "S4"], ["Start next quarter", "S1"], ["Two specific times offered", "note"]],
+      [["14 maintained sites", "S2"], ["Dispatch and reporting fit the catalog", "S4"], ["Start next quarter", "S1"], ["No price, discount or commitment", "policy"]],
+      [["14 maintained sites", "S2"], ["Dispatch and reporting fit the catalog", "S4"], ["Start next quarter", "S1"], ["Two specific times offered", "note"]],
     ],
     note: "Make it shorter and offer two specific times.",
   },

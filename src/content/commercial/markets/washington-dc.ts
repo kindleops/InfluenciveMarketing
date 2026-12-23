@@ -127,7 +127,7 @@ export const washingtonDc: LocationPage = {
     },
     {
       q: "Do you work with associations and membership organizations?",
-      a: "Yes, especially on membership growth, renewals and events. We usually start with the online member journey, since that's where many associations lose people.",
+      a: "Yes, especially on membership growth, renewals and events. We would start with the online member journey, since that's where many associations lose people.",
     },
     {
       q: "Can we advertise directly to federal employees?",

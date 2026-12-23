@@ -60,7 +60,7 @@ export const process: Stage[] = [
     name: "Scale",
     line: "Extend what works. Automate what repeats.",
     detail:
-      "New channels, markets and automations layered onto a proven system — with the documentation and ownership your team needs to run it without us.",
+      "New channels, markets and automations layered onto a system that already works — with the documentation and ownership your team needs to run it without us.",
     outputs: ["Scale roadmap", "Automation layer", "Team enablement"],
   },
 ];

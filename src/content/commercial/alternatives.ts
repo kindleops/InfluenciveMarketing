@@ -64,7 +64,7 @@ export const alternativePages: AlternativePage[] = [
           "Usually the lowest cost per unit of work, but someone internal has to plan, brief, coordinate and review. Quality and availability vary, and a connected program is hard to assemble from several independent people.",
       },
       {
-        name: "A senior agency or studio, like us",
+        name: "An agency or studio, like us",
         bestFor:
           "Companies that need several disciplines — brand, web, growth, analytics, automation — working together without hiring each one.",
         tradeoffs:

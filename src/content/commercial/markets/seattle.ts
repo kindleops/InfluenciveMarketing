@@ -48,7 +48,7 @@ export const seattle: LocationPage = {
     {
       title: "Health advertisers work with fewer pixels",
       detail:
-        "Since Washington's health-data law took effect, many clinics, dental groups and wellness brands have removed or restricted third-party tags on health-related pages. Campaigns lean on consented, server-side measurement and on search, where intent is stated outright.",
+        "Since Washington's health-data law took effect, clinics, dental groups and wellness brands have had reason to remove or restrict third-party tags on health-related pages. Campaigns lean on consented, server-side measurement and on search, where intent is stated outright.",
     },
     {
       title: "Enterprise buyers want the architecture",

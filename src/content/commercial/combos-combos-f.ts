@@ -104,7 +104,7 @@ export const combosF: ComboPage[] = [
     angle: [
       "In hospitality, social media is often the first menu a guest reads. People look a restaurant up on Instagram and TikTok before they book, trust tagged photos more than the official ones, and message the account about a birthday, an allergy or the patio. The posts that fill tables are specific and timely: tonight's crudo, the first patio night, the private room set for twelve, the bartender building a drink. An account that answers its messages with a reservation link turns that interest into covers; one that posts beautiful photos and leaves the inbox unread mostly entertains.",
       "Alcohol is where the rules sit. Meta requires ads that promote alcohol to target people 21 and over in the US and to follow local law, and lets an Instagram professional account or a Facebook Page set a minimum age so its posts reach adults only. State liquor law reaches marketing as well. Massachusetts bans happy-hour drink discounts and the advertising of them, so a 'half-price martinis' post from a Boston bar is a violation even with no ad spend behind it. A spirits brand paying for a post, or supplying the drinks in it, can run into federal and state tied-house rules, which restrict what alcohol suppliers may give to bars and restaurants.",
-      "Creators and reviews carry their own rules. A comped dinner for a food creator is a material connection under the FTC's Endorsement Guides, so the creator's post needs a clear disclosure, and Instagram's paid partnership label makes it visible. The FTC's rule on consumer reviews, in force since October 2024, bans buying reviews, suppressing bad ones and passing off staff praise as a guest's, and Google prohibits offering anything in exchange for a review at all.",
+      "Creators and reviews carry their own rules. A comped dinner for a food creator is a material connection under the FTC's Endorsement Guides, so the creator's post needs a clear disclosure, and Instagram's paid partnership label makes it visible. The FTC's rule on consumer reviews, in force since October 2024, bans fake reviews, paying for positive ones, certain ways of suppressing bad ones and passing off staff praise as a guest's, and Google prohibits offering anything in exchange for a review at all.",
     ],
     priorities: [
       {
@@ -324,7 +324,7 @@ export const combosF: ComboPage[] = [
       },
       {
         q: "Can we offer clients a gift card for a Google review?",
-        a: "No. Google prohibits incentives for reviews, and the FTC's rule on consumer reviews bars buying them or asking only satisfied clients. Ask every client after closing, with a direct link, and answer every review that comes in.",
+        a: "No. Google prohibits incentives for reviews, and the FTC's rule on consumer reviews bars fake reviews and paying for positive ones. Google's policy also rules out asking only satisfied clients. Ask every client after closing, with a direct link, and answer every review that comes in.",
       },
     ],
   },

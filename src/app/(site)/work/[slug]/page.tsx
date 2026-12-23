@@ -111,7 +111,7 @@ export default async function WorkDetail({ params }: Props) {
         accent={item.accent}
         fields={[
           { label: "Kind", value: kind.label, w: 1 },
-          { label: "Timeline", value: item.duration, w: 1.3 },
+          ...(item.duration ? [{ label: "Timeline", value: item.duration, w: 1.3 }] : []),
           { label: item.kind === "concept" ? "For" : "What", value: item.archetype, w: 2 },
           { label: "System", value: item.engagement, w: 2.4 },
           { label: "Disciplines", value: item.disciplines.join(" · "), w: 1.7 },

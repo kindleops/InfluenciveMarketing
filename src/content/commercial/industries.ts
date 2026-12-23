@@ -73,7 +73,7 @@ export const industryPages: IndustryPage[] = [
     faqs: [
       {
         q: "Do you work on Shopify?",
-        a: "Yes — Shopify and Shopify Plus are the most common platforms we see, and we also work with headless builds and other commerce platforms. The strategy doesn't change with the platform; the implementation does.",
+        a: "Yes — we work with Shopify and Shopify Plus, and also with headless builds and other commerce platforms. The strategy doesn't change with the platform; the implementation does.",
       },
       {
         q: "Can you take over our paid media from another agency?",
@@ -176,7 +176,7 @@ export const industryPages: IndustryPage[] = [
       },
       {
         q: "Do you work inside our CRM?",
-        a: "Yes — most often HubSpot or Salesforce. We work with your RevOps or sales ops team on stages, routing and fields, because marketing measurement is only as good as the CRM data underneath it.",
+        a: "Yes, including HubSpot and Salesforce. We work with your RevOps or sales ops team on stages, routing and fields, because marketing measurement is only as good as the CRM data underneath it.",
       },
       {
         q: "Is there such a thing as too early for this?",

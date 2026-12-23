@@ -157,7 +157,7 @@ function Instrument({ id }: { id: DisciplineId }) {
         <ul className={c.runs} aria-label="Workflow runs, days 1–14">
           {[
             ["Invoice sync", "412 runs · 3 retried", "ooorooooooooo o"],
-            ["Order to fulfilment", "1,208 runs · all clean", "oooooooooooooo"],
+            ["Order to fulfillment", "1,208 runs · all clean", "oooooooooooooo"],
             ["New client onboarding", "96 runs · 1 replayed", "ooooooodoooooo"],
           ].map(([n, s, cells]) => (
             <li key={n}>

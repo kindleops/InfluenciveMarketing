@@ -100,7 +100,7 @@ export const combosG: ComboPage[] = [
       "An online store's second order is usually cheaper to win than its next first one. Ecommerce marketing automation connects the store, the email and SMS platform and the people who sell, so each customer hears from you when their own order says they should.",
     angle: [
       "Timing belongs to the product, not the calendar. Consumables run out at a rate the store can work out: a water filter after so many gallons, a bag of dog food after so many weeks, a refill after so many uses. Automation reads the line items and quantities on each order, works out when that customer is likely to run low, and suppresses the reminder for anyone who has already reordered or subscribed. When a customer orders early, the next reminder moves with them. The data usually exists already: order lines in BigCommerce, Shopify or WooCommerce, a usage life stored on each product, and a household or team size from a sign-up quiz.",
-      "Each channel carries its own consent. Marketing texts sent with automated tools need the customer's prior express written consent under the Telephone Consumer Protection Act, opt-outs such as STOP must be honored, and some states, such as Florida and Oklahoma, add their own limits on the hours and frequency of marketing texts. Email falls under CAN-SPAM, with a working unsubscribe and a postal address on marketing messages. Order confirmations and shipping notices are treated differently from promotions. Consent is stored per channel with its source and date, so every automation can check it before it sends.",
+      "Each channel carries its own consent. For marketing texts sent with automated tools, FCC rules under the Telephone Consumer Protection Act call for the customer's prior express written consent, opt-outs such as STOP must be honored, and some states, such as Florida and Oklahoma, add their own limits on the hours and frequency of marketing texts. Email falls under CAN-SPAM, with a working unsubscribe and a postal address on marketing messages. Order confirmations and shipping notices are treated differently from promotions. Consent is stored per channel with its source and date, so every automation can check it before it sends.",
       "Much of the value sits outside the email platform. An office manager ordering twenty filters is a business account and belongs with a salesperson, not in a consumer reminder flow. A customer with an open return or complaint should not get a cheerful upsell the same afternoon. Review requests work better after delivery than after purchase. These rules connect the store, the support desk, the CRM and the messaging platform through native integrations or a workflow tool such as n8n, and each one is documented, owned and tested against a holdout group so it earns its place.",
     ],
     priorities: [
@@ -156,7 +156,7 @@ export const combosG: ComboPage[] = [
       },
       {
         q: "Do we need separate consent for text messages?",
-        a: "Yes. Marketing texts sent with automated tools need prior express written consent under federal law, separate from email consent, and some states add rules on timing and frequency. Have your counsel confirm the wording and the states you sell into.",
+        a: "Yes. FCC rules call for prior express written consent for marketing texts sent with automated tools, separate from email consent, and some states add rules on timing and frequency. Have your counsel confirm the wording and the states you sell into.",
       },
       {
         q: "Which tools do you use?",
@@ -388,7 +388,7 @@ export const combosG: ComboPage[] = [
       },
       {
         q: "Who writes the content?",
-        a: "Our writers, from interviews with your product, sales and compliance staff. Specialists check technical accuracy, your compliance reviewer approves each piece, and the approval record is kept with the published version.",
+        a: "We do, from interviews with your product, sales and compliance staff. Specialists check technical accuracy, your compliance reviewer approves each piece, and the approval record is kept with the published version.",
       },
       {
         q: "Can we use customer stories?",

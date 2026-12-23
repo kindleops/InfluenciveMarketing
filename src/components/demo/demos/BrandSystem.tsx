@@ -29,7 +29,7 @@ const STEPS: (Step & { short: string })[] = [
   { id: "draw", label: "Draw the symbol", short: "Construct", ms: 6200 },
   { id: "symbol", label: "Symbol rules", short: "Symbol", ms: 3800 },
   { id: "type", label: "Typography", short: "Type", ms: 4200 },
-  { id: "colour", label: "Colour system", short: "Colour", ms: 4600 },
+  { id: "colour", label: "Color system", short: "Colour", ms: 4600 },
   { id: "material", label: "Material exploration", short: "Material", ms: 3800 },
   { id: "motion", label: "Motion identity", short: "Motion", ms: 4200 },
   { id: "apps", label: "Applications", short: "Applications", ms: 4800 },
@@ -185,7 +185,7 @@ const contrast = (a: RGB, b: RGB) => {
 const KEYS = ["900", "700", "500", "300", "100"];
 const LIGHT: Record<RampId, number[]> = { primary: [15, 27, 42, 62, 88], secondary: [22, 38, 55, 70, 90], neutral: [10, 26, 48, 82, 97] };
 const DIRECTIONS: { id: PaletteId; label: string; note: string; hue: Record<RampId, [number, number]> }[] = [
-  { id: "tide", label: "Tidewater", note: "Deep sea blue with a signal orange: the colours of buoys and charts.", hue: { primary: [205, 58], secondary: [24, 88], neutral: [208, 12] } },
+  { id: "tide", label: "Tidewater", note: "Deep sea blue with a signal orange: the colors of buoys and charts.", hue: { primary: [205, 58], secondary: [24, 88], neutral: [208, 12] } },
   { id: "moor", label: "Moorland", note: "Lichen green and ochre on warm stone: quieter, closer to the land.", hue: { primary: [152, 34], secondary: [42, 82], neutral: [38, 14] } },
   { id: "dusk", label: "Dusk", note: "Indigo and a coral flare: the station at last light.", hue: { primary: [248, 38], secondary: [350, 72], neutral: [240, 9] } },
 ];
@@ -405,7 +405,7 @@ export default function BrandSystem() {
               </figure>
             ))}
           </div>
-          <p className={s.note}>Never rotate, outline, stretch or recolour the symbol outside the colour system.</p>
+          <p className={s.note}>Never rotate, outline, stretch or recolor the symbol outside the color system.</p>
         </div>
       );
     }
@@ -631,7 +631,7 @@ export default function BrandSystem() {
     const pad = (k: string) => `--ov-${k}:`.padEnd(14);
     spec = (
       <div className={s.stack}>
-        <p className={s.specLead}>Every application reads the same tokens. Switching the colour system rewrites this file, and nothing else.</p>
+        <p className={s.specLead}>Every application reads the same tokens. Switching the color system rewrites this file, and nothing else.</p>
         <div className={s.codeBox}>
           <CodeView
             lang="css"
@@ -669,9 +669,9 @@ export default function BrandSystem() {
       sim={sim}
       toolbar={
         <>
-          <span className={s.tbLabel}>Colour system</span>
+          <span className={s.tbLabel}>Color system</span>
           <Segmented
-            label="Colour system"
+            label="Color system"
             options={DIRECTIONS.map((x) => ({ id: x.id, label: x.label }))}
             value={pal}
             onChange={(v) => {
@@ -709,7 +709,7 @@ export default function BrandSystem() {
           </div>
         </div>
       </div>
-      <p className={d.sr}>Orrin &amp; Vale is a fictional company invented for this demonstration. Choose a stage to look at it; the colour system applies from the colour stage onward.</p>
+      <p className={d.sr}>Orrin &amp; Vale is a fictional company invented for this demonstration. Choose a stage to look at it; the color system applies from the color stage onward.</p>
     </DemoFrame>
   );
 }

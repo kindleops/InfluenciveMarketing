@@ -764,7 +764,7 @@ const THEMES: Record<ThemeId, Theme> = {
     title: "Fragrance-free, low-irritant cleaning: what we use in your office and why", reader: "Office managers and HR leads", length: "1,500–1,800 words",
     outline: ["What “eco” means on our product list, and what it does not", "Fragrance-free by default: when and why", "Safety data sheets: how to request them before a first visit", "Ventilation and dwell times in occupied offices", "How to flag an allergy or sensitivity for your site"],
     sources: ["Approved Products Register 2026 (internal, example)", "Safety data sheet index (internal, example)", "Site Sensitivity Request Form (internal, example)"],
-    heroAlt: "Unlabelled refill bottles and microfibre cloths on a trolley beside an open office window.", slug: "fragrance-free",
+    heroAlt: "Unlabeled refill bottles and microfibre cloths on a trolley beside an open office window.", slug: "fragrance-free",
     cuts: {
       img: { slides: ["Fragrance-free by default", "Safety data sheets on request", "Tell us about sensitivities"], copy: "Three things to know about the products we use in your office. Swipe through, then read the full guide via the link in our profile. #HealthyWorkplace #FragranceFree", alt: "Slide 1 of 3: a leaf icon above the words 'Fragrance-free by default' on dark green. Slides 2 and 3 repeat the layout for the other two points." },
       vid: { cards: ["Headaches after the cleaners leave?", "We use fragrance-free products by default in every single office that we look after.", "Safety data sheets are yours on request.", "Read the full guide."], captions: true, copy: "Fragrance-free by default, and the data sheets to back it up. Full guide in the link." },
@@ -788,11 +788,11 @@ const THEMES: Record<ThemeId, Theme> = {
     code: "T4", label: "Shared-space hygiene", short: "Shared-space hygiene", pillar: "health", bg: "#1e2152",
     counts: { pro: 4, img: 5, vid: 4, forum: 3 }, keywords: ["kitchens", "washrooms", "touch points", "how often"],
     title: "Kitchens, washrooms and touch points: a practical hygiene schedule for shared offices", reader: "Office and workplace managers", length: "1,300–1,600 words",
-    outline: ["Where shared offices pick up the most contact: a touch-point map", "Daily, midday and weekly tasks by room", "Colour-coded cloths and why they matter", "Restocking and the washroom check sheet", "Adjusting frequency as occupancy changes"],
-    sources: ["Touch-Point Map, template (internal, example)", "Colour-Coding Standard (internal, example)", "Washroom Check Sheet v2 (internal, example)"],
+    outline: ["Where shared offices pick up the most contact: a touch-point map", "Daily, midday and weekly tasks by room", "Color-coded cloths and why they matter", "Restocking and the washroom check sheet", "Adjusting frequency as occupancy changes"],
+    sources: ["Touch-Point Map, template (internal, example)", "Color-Coding Standard (internal, example)", "Washroom Check Sheet v2 (internal, example)"],
     heroAlt: "An office kitchen with numbered markers on the kettle, fridge handle, tap and light switch.", slug: "hygiene-schedule",
     cuts: {
-      img: { slides: ["Map the touch points", "Midday checks where it counts", "Colour-coded, never mixed"], copy: "Kitchens, washrooms and touch points: our three-part hygiene schedule for shared offices. Full guide via the link in our profile. #WorkplaceHygiene", alt: "Clean kitchen." },
+      img: { slides: ["Map the touch points", "Midday checks where it counts", "Color-coded, never mixed"], copy: "Kitchens, washrooms and touch points: our three-part hygiene schedule for shared offices. Full guide via the link in our profile. #WorkplaceHygiene", alt: "Clean kitchen." },
       pro: { headline: "A hygiene schedule for shared offices", copy: "How often should kitchen surfaces be wiped, and when does a midday washroom check make sense? Our guide sets out daily, midday and weekly tasks by room, with a touch-point map you can adapt. varnholt.example.com/insights/hygiene-schedule #OfficeManagement", alt: "Graphic with a floor-plan icon marking touch points and the headline 'A hygiene schedule for shared offices' on dark indigo." },
       vid: { cards: ["Door handles. Lift buttons. Kettles.", "We map every touch point.", "Then set a check for each one.", "Full schedule in the link."], captions: true, copy: "The touch points shared offices miss. Full schedule in the link." },
     },

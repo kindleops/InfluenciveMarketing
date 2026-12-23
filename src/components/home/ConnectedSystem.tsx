@@ -39,7 +39,7 @@ const CIRC = 2 * Math.PI * R;
 const ACTS = [
   {
     label: "I — Disconnected",
-    title: ["Most agencies sell", "disconnected services."],
+    title: ["Many agencies sell", "disconnected services."],
     body: "Brand here. Website there. Ads, SEO and automation somewhere else. Every handoff loses signal — and no one owns the whole.",
   },
   {
@@ -121,7 +121,7 @@ export function ConnectedSystem({ index = "03" }: { index?: string }) {
               <span className={styles.eyebrowIdx}>({index})</span> The difference
             </p>
             <h2 id="difference-title" className="sr-only">
-              Most agencies sell disconnected services. We build connected systems.
+              Many agencies sell disconnected services. We build connected systems.
             </h2>
             <div ref={actsRef} className={styles.acts}>
               {ACTS.map((a, i) => (

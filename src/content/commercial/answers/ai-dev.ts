@@ -659,7 +659,7 @@ export const aiDevAnswers: AnswerPage[] = [
       "Zapier is the easiest to start with and has the largest library of prebuilt integrations.",
       "Make's visual canvas handles branching, loops and data mapping well, and suits multi-step scenarios built by operations teams.",
       "n8n's source code is public under a fair-code license, it can be self-hosted, and it allows real code inside workflows.",
-      "Each meters usage differently: Zapier counts tasks, Make counts module runs, n8n Cloud counts whole workflow executions.",
+      "Each meters usage differently: Zapier counts tasks, Make counts credits, usually one per module run, n8n Cloud counts whole workflow executions.",
       "The tool matters less than the design: error handling, logging and clear ownership decide whether automations last.",
     ],
     sections: [
@@ -674,7 +674,7 @@ export const aiDevAnswers: AnswerPage[] = [
           rows: [
             ["Where it runs", "Zapier's cloud only", "Make's cloud only", "Your own servers, or n8n Cloud"],
             ["License", "Proprietary", "Proprietary", "Fair-code (Sustainable Use License); source available"],
-            ["Usage is metered by", "Tasks: each action step that runs", "Each module that runs in a scenario", "Cloud: each workflow execution, whatever its length; self-hosted: no usage fee"],
+            ["Usage is metered by", "Tasks: each action step that runs", "Credits: usually one for each module that runs, more for some AI features", "Cloud: each workflow execution, whatever its length; self-hosted: no usage fee"],
             ["Prebuilt integrations", "Largest catalog", "Large catalog", "Smaller catalog; a generic HTTP node and community nodes fill gaps"],
             ["Custom code", "Code steps in JavaScript or Python, with limits", "Built-in functions, HTTP calls and custom apps; code support is more limited", "Code nodes in JavaScript and Python, plus custom nodes"],
             ["AI features", "AI steps and a separate agents product", "AI modules and agents", "Agent and LangChain-based nodes, vector stores, many model providers"],
@@ -687,7 +687,7 @@ export const aiDevAnswers: AnswerPage[] = [
         heading: "How does pricing differ between n8n, Zapier and Make?",
         body: [
           "Sticker prices change often and plans get reshuffled, so compare the unit each tool charges for, using your own volume. The units are where the real difference lies.",
-          "For example, a workflow with a trigger and ten action steps that runs 1,000 times a month uses roughly 10,000 Zapier tasks, roughly 11,000 Make module runs because Make also counts the trigger, and 1,000 executions on n8n Cloud. Long workflows favor n8n's model; short, simple ones narrow the gap.",
+          "For example, a workflow with a trigger and ten action steps that runs 1,000 times a month uses roughly 10,000 Zapier tasks, roughly 11,000 Make credits at one per module run, because Make also counts the trigger, and 1,000 executions on n8n Cloud. Long workflows favor n8n's model; short, simple ones narrow the gap.",
           "Self-hosted n8n has no per-execution charge from n8n, but it isn't free to run. You pay for the server and database, and for the time to patch, back up and monitor it.",
         ],
       },

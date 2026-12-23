@@ -75,7 +75,7 @@ export const localSeoCombos: ComboPage[] = [
       },
       {
         q: "Where do Local Services Ads fit for a firm?",
-        a: "In many legal categories and markets, Google shows Local Services Ads carrying a Google Screened badge above the map. They are paid and billed per lead. The reviews and profile strength earned through local SEO support them too.",
+        a: "In many legal categories and markets, Google shows Local Services Ads carrying a Google Verified badge above the map. They are paid and billed per lead. The reviews and profile strength earned through local SEO support them too.",
       },
     ],
   },
