@@ -402,7 +402,8 @@ const hour = (m: number) => `${((m / 60 + 11) % 12) + 1}`;
 /* ---- A piece of work on the plane --------------------------------------- */
 
 type Mark = { text: string; tone: "ok" | "ask" | "bad" | "gone" | "wait" };
-function markOf(r: Result, t: number): Mark {
+function markOf(w: Work, r: Result, t: number): Mark {
+  if (w.first && t >= w.at) return { text: w.first.mark, tone: "ask" };
   if (r.lost != null && t >= r.lost) return { text: `Gave up ${short(r.lost)}`, tone: "gone" };
   if (r.done != null && t >= r.done) {
     if (r.state === "mistake") return { text: r.by === "person" ? "Waved through" : "Mistake", tone: "bad" };
@@ -417,7 +418,7 @@ const short = (m: number) => clock(m).replace(/ (AM|PM)/, "");
 
 function Scrap({ w, r, t, learned, onOpen }: { w: Work; r: Result; t: number; learned: boolean; onOpen: (el: HTMLElement) => void }) {
   const here = t >= w.at;
-  const m = markOf(r, t);
+  const m = markOf(w, r, t);
   const style = { "--x": clamp((w.sure - 50) / 50), "--y": 1 - w.stake / 100, "--tilt": `${((w.at * 7) % 5) * 0.5 - 1}deg` } as CSSProperties;
   return (
     <button
@@ -524,6 +525,7 @@ function outcome(w: Work, r: Result, day: WorkDay): { head: string; text: string
     return r.by === "person"
       ? { head: `Waved through at ${clock(r.done!)}`, text: `Too much was waiting to read it properly. ${w.harm}`, tone: "bad" }
       : { head: `Done at ${clock(r.done!)}, and wrong`, text: w.harm!, tone: "bad" };
+  if (r.by === "person" && w.first) return { head: w.first.head, text: w.person, tone: "ask" };
   if (r.by === "person") return { head: `Answered at ${clock(r.done!)}`, text: `${w.person}${r.slow ? " The system was down, so it took twice as long by hand." : ""}`, tone: "ask" };
   return { head: `Done at ${clock(r.done!)}`, text: `${r.held ? "Held until the system came back. " : ""}${w.would}`, tone: "ok" };
 }

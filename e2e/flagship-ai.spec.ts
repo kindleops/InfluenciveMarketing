@@ -134,6 +134,9 @@ test("the clinic's day is office work: whatever the limits, a health question or
   }
   // The film above it asks no questions about symptoms either.
   expect(await page.locator("main").innerText()).not.toMatch(/red flags\s+none reported/i);
+  // A child who cannot breathe is not a card in a queue: the emergency line comes first.
+  const urgent = d.work.find((w) => w.id === "breath")!;
+  await expect(page.getByRole("button", { name: new RegExp(urgent.title) }).first()).toContainText("Told to call 911");
 });
 
 test.describe("the day in the browser", () => {

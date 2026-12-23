@@ -106,8 +106,9 @@ export const CLINIC: WorkDay = {
       right: true,
       never: "Urgent words get the emergency line the practice’s clinicians approved, and a nurse at once.",
       minutes: 7,
-      person: "A nurse rings the family straight back.",
+      person: "A nurse is alerted in the same moment and rings the family back.",
       urgent: true,
+      first: { mark: "Told to call 911", head: "Told to call 911 at 8:12 AM, as the call came in" },
     },
     {
       id: "card",

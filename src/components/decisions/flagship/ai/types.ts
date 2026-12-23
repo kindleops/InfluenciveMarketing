@@ -40,6 +40,8 @@ export type Work = {
   never?: string;
   /** Interrupts the reviewer: never waits in the queue. */
   urgent?: boolean;
+  /** What the sender hears the moment it arrives, when a person's reply is not the first thing: on the card, and opened. */
+  first?: { mark: string; head: string };
   /** Minutes a person needs, and what they change or confirm. */
   minutes: number;
   person: string;
