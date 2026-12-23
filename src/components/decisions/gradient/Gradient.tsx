@@ -89,7 +89,7 @@ export function Gradient({ seed, className, children, bevel = 16, bend = 40, dot
     const start = () => {
       if (dead || raf || !near || document.hidden) return;
       if (!r) {
-        r = makeRenderer(canvas, root, { seed, bevel, bend, cap, flip }, dotsRef.current);
+        r = makeRenderer(canvas, root, { seed, bevel, bend, cap, flip, still }, dotsRef.current);
         if (!r) {
           dead = true;
           return;
@@ -204,12 +204,13 @@ const MAX_PANES = 3;
 function makeRenderer(
   canvas: HTMLCanvasElement,
   root: HTMLElement,
-  o: { seed: number; bevel: number; bend: number; cap: number; flip: boolean },
+  // still: drawn once, so the frame has to be kept. Safari otherwise lets it go, and the field turns black.
+  o: { seed: number; bevel: number; bend: number; cap: number; flip: boolean; still: boolean },
   dots: HTMLElement | null,
 ): Renderer | null {
   let gl: WebGLRenderingContext | null = null;
   try {
-    gl = canvas.getContext("webgl", { alpha: false, antialias: false, depth: false, stencil: false, powerPreference: "low-power", preserveDrawingBuffer: false });
+    gl = canvas.getContext("webgl", { alpha: false, antialias: false, depth: false, stencil: false, powerPreference: "low-power", preserveDrawingBuffer: o.still });
   } catch {
     gl = null;
   }

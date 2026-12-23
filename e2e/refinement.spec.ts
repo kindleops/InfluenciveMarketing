@@ -106,3 +106,12 @@ test("no stylesheet divides container units through an angle: Firefox drops it a
   const wrong = files.filter((f) => /atan2\([^;]*\b[\d.]+(cq|v)[a-z]+/.test(readFileSync(join("src", f), "utf8").replace(/\/\*[\s\S]*?\*\//g, "")));
   expect(wrong).toEqual([]);
 });
+
+test("with reduced motion the gradient's one frame is kept, so it cannot turn black", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/services/web-design");
+  const field = page.locator('[data-gl="live"] canvas').first();
+  await page.locator("#wall").scrollIntoViewIfNeeded();
+  await expect(field).toBeAttached({ timeout: 15_000 });
+  expect(await field.evaluate((c: HTMLCanvasElement) => c.getContext("webgl")!.getContextAttributes()!.preserveDrawingBuffer)).toBe(true);
+});
