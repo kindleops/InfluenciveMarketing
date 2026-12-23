@@ -24,7 +24,7 @@ export const CLINIC: WorkDay = {
     { id: "text", name: "Text messages" },
   ],
   outage: { system: "schedule", from: t(8), to: t(11) },
-  start: { sure: 77, stake: 52 },
+  start: { sure: 77, stake: 58 },
   work: [
     {
       id: "refill",
