@@ -79,3 +79,21 @@ test("fifteen flows fold on a phone, open one at a time, and stand open on a des
   for (const x of FLOWS) await expect(bare.locator(`#flow-${x.id}`).getByText(x.person)).toBeVisible();
   await ctx.close();
 });
+
+test("the crowd is painted as pixels: a call per dot froze Safari's engine", async ({ page }) => {
+  await page.addInitScript(() => {
+    const proto = CanvasRenderingContext2D.prototype;
+    const fill = proto.fillRect;
+    const w = window as unknown as { calls: number };
+    w.calls = 0;
+    proto.fillRect = function (...a) {
+      w.calls++;
+      return fill.apply(this, a);
+    };
+  });
+  await page.goto("/services/cro");
+  const crowd = page.locator("#main canvas, main canvas").last();
+  await crowd.scrollIntoViewIfNeeded();
+  await expect.poll(() => crowd.evaluate((c: HTMLCanvasElement) => c.getContext("2d")!.getImageData(c.width / 2, c.height / 2, 1, 1).data[3]), { timeout: 15_000 }).toBeGreaterThan(0);
+  expect(await page.evaluate(() => (window as unknown as { calls: number }).calls)).toBeLessThan(2000);
+});

@@ -38,6 +38,29 @@ const sprite = (px: number, core: string, halo: string) => {
   return c;
 };
 
+/** A square `d` px wide centred on (x, y), its edges softened by how much of each pixel it covers, laid over what is there. */
+function stamp(im: ImageData, x: number, y: number, d: number, r: number, g: number, b: number, alpha: number) {
+  const { data, width } = im;
+  const x0 = x - d / 2;
+  const y0 = y - d / 2;
+  const x1 = x0 + d;
+  const y1 = y0 + d;
+  for (let py = Math.max(0, Math.floor(y0)); py < Math.min(im.height, y1); py++) {
+    const tall = Math.min(py + 1, y1) - Math.max(py, y0);
+    for (let px = Math.max(0, Math.floor(x0)); px < Math.min(width, x1); px++) {
+      const sa = alpha * tall * (Math.min(px + 1, x1) - Math.max(px, x0));
+      const k = (py * width + px) * 4;
+      const under = (data[k + 3] / 255) * (1 - sa);
+      const oa = sa + under;
+      if (oa <= 0) continue;
+      data[k] = (r * sa + data[k] * under) / oa;
+      data[k + 1] = (g * sa + data[k + 1] * under) / oa;
+      data[k + 2] = (b * sa + data[k + 2] * under) / oa;
+      data[k + 3] = oa * 255;
+    }
+  }
+}
+
 /** The disc for one test, `r` css px in radius. */
 export function disc(run: Run, z: Size, r: number, dpr: number): Disc {
   const unit = perMark(z.total);
@@ -116,22 +139,22 @@ export function disc(run: Run, z: Size, r: number, dpr: number): Disc {
       bins[Math.max(0, Math.min(6, Math.floor(light * 7)))].push(x, y);
     }
   }
+  // Written as pixels, not as a hundred thousand fillRects: Safari keeps every call and replays them all each time the disc is drawn.
+  const full = a.createImageData(side, side);
+  const faint = b.createImageData(side, side);
   bins.forEach((pts, i) => {
     const [cr, cg, cb, ca] = shades[i];
-    a.fillStyle = `rgb(${cr} ${cg} ${cb} / ${ca})`;
-    b.fillStyle = `rgb(${cr} ${cg} ${cb} / 0.2)`;
     for (let j = 0; j < pts.length; j += 2) {
-      a.fillRect(pts[j] - dot / 2, pts[j + 1] - dot / 2, dot, dot);
-      b.fillRect(pts[j] - dot / 2, pts[j + 1] - dot / 2, dot, dot);
+      stamp(full, pts[j], pts[j + 1], dot, cr, cg, cb, ca);
+      stamp(faint, pts[j], pts[j + 1], dot, cr, cg, cb, 0.2);
     }
   });
+  for (let j = 0; j < buys.length; j += 2) stamp(faint, buys[j], buys[j + 1], dot, 150, 150, 230, 0.2);
+  a.putImageData(full, 0, 0);
+  b.putImageData(faint, 0, 0);
   const glow = Math.max(2.6 * px, Math.min(5.5 * px, pitch * 1.7));
   const spr = sprite(glow, "rgb(255 236 214)", "rgb(255 176 128 / 0.5)");
-  for (let j = 0; j < buys.length; j += 2) {
-    a.drawImage(spr, buys[j] - spr.width / 2, buys[j + 1] - spr.height / 2);
-    b.fillStyle = "rgb(150 150 230 / 0.2)";
-    b.fillRect(buys[j] - dot / 2, buys[j + 1] - dot / 2, dot, dot);
-  }
+  for (let j = 0; j < buys.length; j += 2) a.drawImage(spr, buys[j] - spr.width / 2, buys[j + 1] - spr.height / 2);
   return { lit, dim, r, unit };
 }
 
