@@ -3,7 +3,8 @@ node_modules
 out
 *.tsbuildinfo
 next-env.d.ts
-.env*.local
+.env.*
+!.env.example
 .env
 .DS_Store
 .vercel
@@ -18,4 +19,4 @@ next-env.d.ts
 # Cloudflare (OpenNext)
 /.open-next/
 /.wrangler/
-.dev.vars
+.dev.vars*
