@@ -14,13 +14,14 @@ import s from "./service-local-seo.module.css";
  * where the searcher stands.
  */
 
-/* Serif faces preloaded for this route, so the cartouche does not re-flow. */
+/* Serif faces, not preloaded (see pages/fonts.ts). */
 const display = localFont({
   src: [
     { path: "../../../fonts/instrument-serif-latin-400-normal.woff2", style: "normal", weight: "400" },
     { path: "../../../fonts/instrument-serif-latin-400-italic.woff2", style: "italic", weight: "400" },
   ],
   display: "swap",
+  preload: false,
   adjustFontFallback: "Times New Roman",
 });
 const reading = localFont({
@@ -29,6 +30,7 @@ const reading = localFont({
     { path: "../../../fonts/newsreader-latin-var-italic.woff2", style: "italic", weight: "200 800" },
   ],
   display: "swap",
+  preload: false,
   adjustFontFallback: "Times New Roman",
 });
 const FONTS = { "--ls-display": display.style.fontFamily, "--ls-text": reading.style.fontFamily } as CSSProperties;

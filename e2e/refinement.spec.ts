@@ -115,3 +115,11 @@ test("with reduced motion the gradient's one frame is kept, so it cannot turn bl
   await expect(field).toBeAttached({ timeout: 15_000 });
   expect(await field.evaluate((c: HTMLCanvasElement) => c.getContext("webgl")!.getContextAttributes()!.preserveDrawingBuffer)).toBe(true);
 });
+
+test("no page fetches a reading or display serif ahead of its own styles", async ({ request }) => {
+  for (const p of ["/", "/start", "/insights", "/services/content-marketing", "/industries/hospitality-luxury"]) {
+    const fonts = (await (await request.get(p)).text()).match(/<link[^>]*as="font"[^>]*>/g) ?? [];
+    expect(fonts.length, p).toBeGreaterThan(0);
+    expect(fonts.join(" "), p).not.toMatch(/newsreader|instrument_serif/);
+  }
+});

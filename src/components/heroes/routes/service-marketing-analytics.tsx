@@ -14,13 +14,14 @@ import s from "./service-marketing-analytics.module.css";
  * against the order system, every order is counted once.
  */
 
-/* The figure's subtitle face, preloaded for this route so it does not re-flow. */
+/* The figure's subtitle face, not preloaded (see pages/fonts.ts). */
 const reading = localFont({
   src: [
     { path: "../../../fonts/newsreader-latin-var.woff2", style: "normal", weight: "200 800" },
     { path: "../../../fonts/newsreader-latin-var-italic.woff2", style: "italic", weight: "200 800" },
   ],
   display: "swap",
+  preload: false,
   adjustFontFallback: "Times New Roman",
 });
 const FONTS = { "--ma-text": reading.style.fontFamily } as CSSProperties;

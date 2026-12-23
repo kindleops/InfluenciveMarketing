@@ -2,9 +2,8 @@ import localFont from "next/font/local";
 
 /*
  * The serif the hospitality hub speaks in: the repository's Instrument
- * Serif, preloaded on this route so the moments and the offer's headings
- * are set in it from the first paint. No new font files. The hub reads it
- * as --hub-serif.
+ * Serif, not preloaded (see pages/fonts.ts). No new font files. The hub
+ * reads it as --hub-serif.
  */
 export const houseSerif = localFont({
   src: [
@@ -13,5 +12,6 @@ export const houseSerif = localFont({
   ],
   variable: "--hub-serif",
   display: "swap",
+  preload: false,
   adjustFontFallback: "Times New Roman",
 });
