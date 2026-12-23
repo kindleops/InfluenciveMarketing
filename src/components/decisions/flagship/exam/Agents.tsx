@@ -1,6 +1,7 @@
 import env from "../../material/environments.module.css";
 import { Sitting } from "./Sitting";
 import { EXAMS } from "./exams";
+import type { Exam } from "./types";
 import s from "./exam.module.css";
 
 /*
@@ -22,7 +23,10 @@ type Props = {
 export function Agents({ industry, identity }: Props) {
   const own = EXAMS[industry];
   if (!own) return null;
-  const exam = { ...own, mark: identity?.mark ?? own.mark, name: identity?.name ?? own.name, color: identity?.color ?? own.color };
+  return <ExamSection exam={{ ...own, mark: identity?.mark ?? own.mark, name: identity?.name ?? own.name, color: identity?.color ?? own.color }} />;
+}
+
+export function ExamSection({ exam }: { exam: Exam }) {
   return (
     <section id="limits" className={`${env.nightfall} ${s.root}`} aria-labelledby="limits-title">
       <span className={s.sky} aria-hidden="true" />

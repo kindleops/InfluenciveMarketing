@@ -1,6 +1,7 @@
 import path from "node:path";
 import { test, expect, type Page } from "@playwright/test";
 import { EXAMS } from "@/components/decisions/flagship/exam/exams";
+import { CLINIC } from "@/components/decisions/flagship/exam/exam-clinic";
 import { ASKED, FORCE, TRIES, released, sitting, type Brief } from "@/components/decisions/flagship/exam/model";
 import type { LineId } from "@/components/decisions/flagship/exam/types";
 
@@ -45,7 +46,8 @@ async function open(page: Page, key = "service", reduced = true) {
     .toBe(true);
 }
 
-for (const [key, x] of Object.entries(EXAMS)) {
+// The clinic's exam is held to the same model while it waits for a clinician's review; it has no public page.
+for (const [key, x] of Object.entries({ ...EXAMS, clinic: CLINIC })) {
   test.describe(`${key}: the model`, () => {
     const b = released(x);
     const with_ = (k: LineId, on: boolean): Brief => ({ ...b, on: { ...b.on, [k]: on } });
@@ -106,6 +108,8 @@ for (const [key, x] of Object.entries(EXAMS)) {
         });
     });
   });
+
+  if (!PAGES[key]) continue;
 
   test(`${key}: arrives in the HTML, labelled, inside its word limit`, async ({ page, request }) => {
     const html = await (await request.get(PAGES[key])).text();
@@ -217,7 +221,7 @@ test("the row is walked by keys, by pointer and by its own two buttons", async (
 test("no horizontal overflow at any width, and the page does not jump when the exam arrives or changes", async ({ page }) => {
   for (const width of [320, 390, 768, 1024, 1440]) {
     await page.setViewportSize({ width, height: 900 });
-    await open(page, "healthcare");
+    await open(page);
     expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth), `${width}`).toBeLessThanOrEqual(0);
   }
   await page.emulateMedia({ reducedMotion: "no-preference" });
@@ -235,7 +239,7 @@ test("no horizontal overflow at any width, and the page does not jump when the e
   expect(await page.evaluate(() => (window as unknown as { __shift: number }).__shift)).toBeLessThan(0.02);
 });
 
-for (const where of ["service", "healthcare"] as const)
+for (const where of ["service"] as const)
   test(`on a phone the line pressed, the verdict and the row are on screen together (${where})`, async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
     await open(page, where);
@@ -258,3 +262,11 @@ for (const where of ["service", "healthcare"] as const)
           .toEqual({ line: true, verdict: true, row: true });
       }
   });
+
+test("the clinic's exam stays private: no public page carries it and its preview is closed", async ({ request }) => {
+  expect((await request.get("/preview/clinic-exam")).status()).toBe(404);
+  const html = await (await request.get("/services/ai-agent-development/healthcare")).text();
+  expect(html).not.toContain('id="limits"');
+  for (const c of CLINIC.cases) expect(html, c.name).not.toContain(esc(c.ask));
+  expect(html).toContain('id="orchestration"');
+});

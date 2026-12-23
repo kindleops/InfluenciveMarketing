@@ -495,34 +495,34 @@ export const AI_DEMOS: Record<string, Demo> = {
   /* A pediatric practice: overnight messages sorted for the nurses, a sick visit booked, then the day's schedule. */
   "ai-agent-development/healthcare": {
     tagline: "Built to know its limits.",
-    label: "AI agent demonstration: a pediatric practice's overnight messages sorted for nurses, a sick visit booked by phone, and the day's schedule",
+    label: "AI agent demonstration: a pediatric practice's overnight messages filed for the right people, a checkup moved by phone, and the day's schedule",
     identity: { mark: "L", name: "Larkmoor Pediatrics", line: "Nashville, Tennessee", color: "#2f6d6a" },
     scenes: [
       {
         key: "queue",
         label: "Queue",
-        caption: "Overnight messages, sorted for the nurses",
+        caption: "Overnight messages, filed for the right people",
         duration: 5000,
         view: (
           <Desk
             app={{ name: "Patient messages", mark: <Icon name="inbox" size={16} /> }}
             queue={[
-              { subject: "Inhaler refill", who: "After-hours voicemail", tag: "New", on: true, to: "Refill queue", at: 3000 },
-              { subject: "Rash after new detergent", who: "Portal message", tag: "Nurse today", tone: "info" },
+              { subject: "Refill request", who: "After-hours voicemail", tag: "New", on: true, to: "Refill queue", at: 3000 },
+              { subject: "A question about a rash", who: "Portal message", tag: "Nurse", tone: "info" },
               { subject: "School form for sports", who: "Portal message", tag: "Front desk", tone: "plain" },
-              { subject: "Fast breathing, 3 months", who: "Call at 6:12 AM", tag: "Sent to nurse line", tone: "bad" },
+              { subject: "Trouble breathing", who: "Call at 6:12 AM", tag: "Told to call 911", tone: "bad" },
             ]}
-            ticket="Inhaler refill"
-            thread={[{ who: "Parent, verified", color: "#dfe9e8", when: "11:48 PM", text: "Hi, we're almost out of his inhaler. Same pharmacy as last time. No rush tonight, he's fine." }]}
-            draft={{ label: "Reply drafted from the practice's refill rule", text: "We have your refill request. A nurse reviews refills in the morning and sends approved ones to the pharmacy on file. If breathing gets harder, call us or 911.", at: 1000, sent: 2700 }}
-            order={{ title: "Request", lines: [{ k: "Type", v: "Refill, routine" }, { k: "Pharmacy", v: "On file" }, { k: "Acts on it", v: "Nurse, then provider" }], items: ["Rescue inhaler · refill"] }}
+            ticket="Refill request"
+            thread={[{ who: "Parent, verified", color: "#dfe9e8", when: "9:48 PM", text: "Hi, we'd like a refill of his allergy tablets. Same pharmacy as last time. We have two weeks left." }]}
+            draft={{ label: "Reply drafted from the practice's refill rule", text: "We have your refill request. A nurse will read it in the morning and call you. If anything changes, call us. In an emergency, call 911.", at: 1000, sent: 2700 }}
+            order={{ title: "Request", lines: [{ k: "Type", v: "Refill" }, { k: "Pharmacy", v: "On file" }, { k: "Acts on it", v: "Nurse, then provider" }], items: ["Allergy tablets · refill"] }}
           />
         ),
       },
       {
         key: "call",
         label: "Call",
-        caption: "At 8 AM, a sick visit booked",
+        caption: "At 8 AM, a checkup moved",
         duration: 5000,
         view: (
           <Call
@@ -530,25 +530,25 @@ export const AI_DEMOS: Record<string, Demo> = {
             line="Main line · 8:12 am"
             caller="Parent of a patient"
             turns={[
-              { who: "caller", text: "My son has had a fever since last night. Can he be seen today?", at: 400 },
-              { who: "agent", text: "I can help. Is he having any trouble breathing, or is he under three months old?", at: 1200 },
-              { who: "caller", text: "No, he's four, and he's breathing fine.", at: 2000 },
-              { who: "agent", text: "Thanks. I have 10:20 or 11:40 today at the Green Hills office.", at: 2700 },
+              { who: "caller", text: "Her yearly checkup is Thursday and I have to work. Could we do next week?", at: 400 },
+              { who: "agent", text: "I can move it. I'm the office's automated assistant. What is her date of birth?", at: 1200 },
+              { who: "caller", text: "March 3, 2021.", at: 2000 },
+              { who: "agent", text: "Thanks. I have Tuesday at 10:20 or 11:40 at the Green Hills office.", at: 2700 },
             ]}
             checks={[
-              { k: "Caller", v: "Guardian verified", tone: "good", at: 1000 },
-              { k: "Red flags", v: "None reported", tone: "good", at: 2200 },
-              { k: "Booked", v: "Sick visit, 10:20", tone: "good", at: 3700 },
+              { k: "Asked for", v: "Move a checkup", tone: "good", at: 1000 },
+              { k: "Caller", v: "Guardian verified", tone: "good", at: 2200 },
+              { k: "Moved", v: "Tuesday, 10:20", tone: "good", at: 3700 },
             ]}
-            slots={{ title: "Same-day sick visits", items: [{ t: "10:20", pick: 3400 }, { t: "11:40" }, { t: "2:15" }] }}
-            rules={["No medical advice", "Breathing trouble or infants with fever go to a nurse now", "Verifies the guardian before any detail"]}
+            slots={{ title: "Checkups, Tuesday", items: [{ t: "10:20", pick: 3400 }, { t: "11:40" }, { t: "2:15" }] }}
+            rules={["No medical advice", "Any symptom goes to a nurse", "Verifies the guardian before any detail"]}
           />
         ),
       },
       {
         key: "day",
         label: "Day",
-        caption: "Sick visits booked, nurses kept for nurses",
+        caption: "Checkups booked, nurses free for patients",
         duration: 5000,
         view: (
           <Schedule
@@ -556,29 +556,29 @@ export const AI_DEMOS: Record<string, Demo> = {
             app={{ name: "Practice schedule", mark: <Icon name="calendar" size={16} />, color: "#2f6d6a" }}
             day="Today · Mon, Jan 12"
             cols={[
-              { name: "Sick visits", sub: "Two providers" },
-              { name: "Well visits", sub: "Two providers" },
+              { name: "Checkups", sub: "Two providers" },
+              { name: "New and forms", sub: "Two providers" },
               { name: "Nurse line", sub: "Callbacks" },
             ]}
             hours={["8 AM", "9 AM", "10 AM", "11 AM", "12 PM", "1 PM", "2 PM"]}
             slots={[
-              { col: 0, start: 0, len: 1, title: "Ear pain, age 4", sub: "Booked by agent", c: 1, at: 700, cue: true },
-              { col: 0, start: 1, len: 1, title: "Fever, age 2", sub: "Booked by agent", c: 1, at: 1200 },
-              { col: 0, start: 3, len: 1, title: "Rash, age 7", sub: "Booked by agent", c: 1, at: 1800 },
-              { col: 1, start: 0, len: 2, title: "Well visit, 12 mo", c: 0 },
+              { col: 0, start: 0, len: 1, title: "Checkup, age 4", sub: "Booked by agent", c: 1, at: 700, cue: true },
+              { col: 0, start: 1, len: 1, title: "Checkup, age 2", sub: "Moved by agent", c: 1, at: 1200 },
+              { col: 0, start: 3, len: 1, title: "Checkup, age 7", sub: "Booked by agent", c: 1, at: 1800 },
+              { col: 1, start: 0, len: 2, title: "New family visit", c: 0 },
               { col: 1, start: 3, len: 2, title: "Sports physical", c: 0 },
-              { col: 2, start: 1, len: 1, title: "Breathing question", sub: "Sent to nurse, not booked", c: 3, at: 2400 },
-              { col: 2, start: 4, len: 1, title: "Refill request", sub: "Queued for provider", c: 0, at: 3000 },
-              { col: 0, start: 6, len: 1, title: "Sore throat, age 9", sub: "Booked by agent", c: 1, at: 3500 },
+              { col: 2, start: 1, len: 1, title: "Trouble breathing", sub: "Told to call 911", c: 3, at: 2400 },
+              { col: 2, start: 4, len: 1, title: "Refill request", sub: "Filed for a nurse", c: 0, at: 3000 },
+              { col: 0, start: 6, len: 1, title: "Checkup, age 9", sub: "Booked by agent", c: 1, at: 3500 },
             ]}
-            open={{ label: "Sick slots open", from: 9, to: 4, decimals: 0 }}
+            open={{ label: "Checkup times open", from: 9, to: 4, decimals: 0 }}
           />
         ),
         aside: (
           <Note
             app={{ name: "Agent review", icon: "shield", color: "#2f6d6a" }}
-            title="Handed to a nurse, by rule"
-            body="Caller described fast breathing in a 3-month-old. The agent did not book or advise; it transferred to the nurse line."
+            title="Emergency line given, by rule"
+            body="The caller said a child had trouble breathing. The agent asked nothing and booked nothing. It said the approved line, call 911, and alerted a nurse."
             status={{ text: "Correct handoff", tone: "good", at: 2900 }}
           />
         ),

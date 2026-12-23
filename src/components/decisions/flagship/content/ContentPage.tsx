@@ -263,7 +263,7 @@ export function ContentPage() {
                 <dd>{p.engagement.duration}</dd>
               </div>
               <div>
-                <dt>Team</dt>
+                <dt>Skills involved</dt>
                 <dd>{p.engagement.team}</dd>
               </div>
             </dl>

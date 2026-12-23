@@ -29,8 +29,9 @@ export function Flagship(p: Props) {
   if (p.service === "seo") return <SearchEngineering {...p} />;
   // One working day and how far the system may act alone.
   if (p.service === "ai-automation") return <Orchestration {...p} />;
-  // The exam an agent sits before it meets a customer.
-  if (p.service === "ai-agent-development") return <Agents {...p} />;
+  // The exam an agent sits before it meets a customer. A medical office gets
+  // its working day instead: office work, and people on everything else.
+  if (p.service === "ai-agent-development") return p.industry === "healthcare" ? <Orchestration {...p} /> : <Agents {...p} />;
   // Four people's screens on one record, and the repository under them.
   if (p.service === "web-app-development") return <WebApps {...p} />;
   // Twelve weeks of one account's money, the last four of them the visitor's.

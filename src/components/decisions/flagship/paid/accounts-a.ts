@@ -205,7 +205,7 @@ export const STACKMOOR: Account = {
   dot: 1,
   room: { n: 17, word: "demos two account executives can run in a week" },
   review: { weeks: 0, word: "" },
-  rule: { label: "Optimise for form fills", why: "The platforms are only told when sales accepts an opportunity. Told about forms, they find people who fill in forms." },
+  rule: { label: "Optimize for form fills", why: "The platforms are only told when sales accepts an opportunity. Told about forms, they find people who fill in forms." },
   lines: [
     {
       id: "category",

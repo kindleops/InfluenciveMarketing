@@ -118,7 +118,7 @@ export const dental: OrganicSite = {
         runs: [
           {
             del: "Our implant specialists make the process painless.",
-            ins: "Implants are placed here by a general dentist with advanced implant training. Most patients describe pressure, not pain, under local anesthetic.",
+            ins: "Implants are placed here by a general dentist with advanced implant training. We use local anesthetic, and the dentist explains what you may feel.",
           },
         ],
       },

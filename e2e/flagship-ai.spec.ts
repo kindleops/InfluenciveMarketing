@@ -6,7 +6,7 @@ import { asRead, lessons, preset, PRESETS, route, runDay, type Limits, type Pres
 /*
  * The AI automation flagship (src/components/decisions/flagship/ai): one
  * working day under a pane of glass, on /services/ai-automation and each of its
- * industry pages. What is under the glass the system settles by itself; what
+ * industry pages, and on /services/ai-agent-development/healthcare. What is under the glass the system settles by itself; what
  * is outside waits for a person.
  *
  * The contract: a model that always gives the same day, never acts past its
@@ -20,7 +20,7 @@ import { asRead, lessons, preset, PRESETS, route, runDay, type Limits, type Pres
 
 const AXE_PATH = path.join(process.cwd(), "node_modules/axe-core/axe.min.js");
 const KEYS = Object.keys(DAYS);
-const url = (k: string) => (k === "service" ? "/services/ai-automation" : `/services/ai-automation/${k}`);
+const url = (k: string) => (k === "service" ? "/services/ai-automation" : k === "healthcare" ? "/services/ai-agent-development/healthcare" : `/services/ai-automation/${k}`);
 const LAW = url("law-firms");
 const LABEL = "Example business, simulated day";
 const BANNED = [
@@ -116,6 +116,24 @@ test.describe("the day, server-rendered", () => {
       expect(html).toMatch(/href="\/start[^"]*"/);
     });
   }
+});
+
+test("the clinic's day is office work: whatever the limits, a health question or an urgent call is a person's", async ({ page }) => {
+  const d = DAYS.healthcare;
+  const people = d.work.filter((w) => w.never).map((w) => w.id);
+  expect(people).toEqual(["breath", "rash"]);
+  for (const w of d.work.filter((w) => w.never)) expect(w.person).toMatch(/^A nurse /);
+  await open(page, url("healthcare"));
+  await limits(page, "Let it run").click();
+  for (const id of people) {
+    await scrap(page, id).click();
+    const read = root(page).locator(`[data-case="${id}"]`);
+    await expect(read).toContainText("It never acts on this");
+    await expect(read.getByRole("button", { name: "Let it handle this one" })).toHaveCount(0);
+    await page.keyboard.press("Escape");
+  }
+  // The film above it asks no questions about symptoms either.
+  expect(await page.locator("main").innerText()).not.toMatch(/red flags\s+none reported/i);
 });
 
 test.describe("the day in the browser", () => {

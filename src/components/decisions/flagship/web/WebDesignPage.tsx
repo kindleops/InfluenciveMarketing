@@ -301,7 +301,7 @@ export function WebDesignPage() {
                 <dd>{p.engagement.duration}</dd>
               </div>
               <div>
-                <dt>Team</dt>
+                <dt>Skills involved</dt>
                 <dd>{p.engagement.team}</dd>
               </div>
               <div>
