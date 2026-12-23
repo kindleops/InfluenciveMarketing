@@ -130,7 +130,7 @@ export const CLINIC: WorkDay = {
       patience: 300,
       gone: "Arrived with the old plan still on the account.",
       lesson: "A photo of a card opens a change. A person confirms the member number.",
-      after: { sure: 84 },
+      after: { sure: 92 },
     },
     {
       id: "custody",
