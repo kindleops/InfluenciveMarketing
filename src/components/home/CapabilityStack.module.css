@@ -337,11 +337,16 @@
   }
   .inlineInner {
     overflow: hidden;
+    /* Closed rows are out of reach of the keyboard and of screen readers. */
+    visibility: hidden;
+    transition: visibility 0s 600ms;
     display: grid;
     gap: var(--space-4);
     padding-left: calc(11px + 2.2rem + var(--space-4) * 2);
   }
   .row[data-active] .inlineInner {
+    visibility: visible;
+    transition: none;
     padding-bottom: var(--space-6);
   }
   .inlineSummary {
@@ -356,5 +361,65 @@
 @media (max-width: 520px) {
   .inlineInner {
     padding-left: calc(11px + var(--space-4));
+  }
+}
+
+/* ---- Without scripting: nothing can be selected, so nothing is held back -- */
+@media (scripting: none) {
+  .stack {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .panel,
+  .list::after {
+    display: none;
+  }
+  .tab {
+    color: var(--text-primary);
+  }
+  .question {
+    opacity: 1;
+    transform: none;
+  }
+  .inline,
+  .row[data-active] .inline {
+    display: grid;
+    grid-template-rows: 1fr;
+  }
+  .inlineInner,
+  .row[data-active] .inlineInner {
+    display: grid;
+    gap: var(--space-4);
+    padding-bottom: var(--space-6);
+    visibility: visible;
+  }
+}
+@media (scripting: none) and (max-width: 999px) {
+  .question {
+    display: block;
+    text-align: left;
+  }
+  .tab {
+    grid-template-areas:
+      "node idx name"
+      ". . question"
+      ". . count";
+  }
+}
+@media (scripting: none) and (min-width: 1000px) {
+  .inlineInner,
+  .row[data-active] .inlineInner {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-6);
+    padding-left: calc(11px + 2.6rem + var(--space-4) * 2);
+  }
+  .inlineSummary {
+    font-size: var(--fs-small);
+    line-height: 1.55;
+    color: var(--text-secondary);
+  }
+  .inlineCap {
+    display: grid;
+    gap: 0.25rem;
+    align-content: start;
   }
 }

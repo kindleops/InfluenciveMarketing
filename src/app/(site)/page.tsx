@@ -133,7 +133,7 @@ export default function Home() {
   return (
     <>
       {/* ---- Hero ---------------------------------------------------- */}
-      <section className={s.hero} aria-labelledby="hero-title" data-above="" data-light="silver">
+      <section className={s.hero} aria-labelledby="hero-title" data-above="" data-light="silver" data-grain="live">
         <Backdrop />
         <div className={s.heroBeam} aria-hidden="true" />
         <div className={`container ${s.heroInner}`}>

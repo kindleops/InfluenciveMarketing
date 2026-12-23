@@ -63,8 +63,9 @@ export function CapabilityStack() {
                 </span>
               </button>
 
-              {/* Mobile: detail expands inline under the active row. */}
-              <div className={styles.inline} aria-hidden={!selected}>
+              {/* Mobile: detail expands inline under the active row. Without
+                  scripting every row stands open, at every width. */}
+              <div className={styles.inline}>
                 <div className={styles.inlineInner}>
                   <p className={styles.inlineSummary}>{l.summary}</p>
                   {l.capabilities.map((c) => (
