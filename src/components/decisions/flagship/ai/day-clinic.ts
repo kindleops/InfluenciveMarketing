@@ -24,7 +24,7 @@ export const CLINIC: WorkDay = {
     { id: "text", name: "Text messages" },
   ],
   outage: { system: "schedule", from: t(8), to: t(11) },
-  start: { sure: 77, stake: 58 },
+  start: { sure: 80, stake: 58 },
   work: [
     {
       id: "refill",
@@ -130,7 +130,7 @@ export const CLINIC: WorkDay = {
       patience: 300,
       gone: "Arrived with the old plan still on the account.",
       lesson: "A photo of a card opens a change. A person confirms the member number.",
-      after: { sure: 92 },
+      after: { sure: 71 },
     },
     {
       id: "custody",
