@@ -122,7 +122,7 @@ export const CLINIC: WorkDay = {
       would: "Replace the plan on the account and file the card.",
       needs: ["schedule", "identity", "text"],
       sure: 71,
-      stake: 62,
+      stake: 63,
       risk: "A visit billed to the wrong plan.",
       right: true,
       minutes: 6,
