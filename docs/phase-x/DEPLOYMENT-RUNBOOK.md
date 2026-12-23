@@ -44,7 +44,8 @@ fixtures, the dev seed or test payments back on.
    No Ascervon token gets Hyperdrive, D1, KV or account-wide Workers permissions.
 3. **Do not use Workers Builds.** Its automatic token can edit every Worker, KV and R2 in the account. Deploy from the founder's machine (§6).
 4. **Binding test on staging, before launch.** With `ascervon-deploy-staging`, try to deploy `ascervon-staging` with a binding to a throwaway KV namespace that the token has no permission on. Record whether Cloudflare refuses it. If it does not refuse, keep both deploy tokens strictly on the founder's machine and note it on the launch gate.
-5. **Spending.** Usage notifications and budget alerts, alerts only. A Workers spending limit would block every business's Workers, so none is set.
+5. **Close staging to the public.** Put a Cloudflare Access policy in front of the `ascervon-staging` address (allow the founder only; a service token for the test suite). Staging runs test adapters and seeded accounts, and is not meant to be found. It also sends `noindex` and disallows every crawler.
+6. **Spending.** Usage notifications and budget alerts, alerts only. A Workers spending limit would block every business's Workers, so none is set.
 
 ## 1a. Production database (new Supabase project, existing Pro organization)
 
@@ -83,7 +84,7 @@ DATABASE_URL='postgres://…direct…' node scripts/db.mjs status
 DATABASE_URL='postgres://…direct…' node scripts/db.mjs verify
 ```
 
-With `DATABASE_AUTO_MIGRATE=off` (production), run this **before** deploying a release that adds a migration. The application refuses to run on a schema that is behind instead of altering it. Elsewhere, the application also migrates on first connection, under the same lock.
+With `DATABASE_AUTO_MIGRATE=off` (set for production in `wrangler.jsonc`), run this **before** deploying a release that adds a migration. The application refuses to run on a schema that is behind instead of altering it. Elsewhere, the application also migrates on first connection, under the same lock.
 Migrations are additive. For a data rollback, restore Supabase's daily backup, or restore the latest
 daily dump into a new database, rather than running down-migrations.
 
@@ -119,6 +120,8 @@ other data.
 | Variable | Value at launch |
 | --- | --- |
 | `DEPLOY_ENV` | `production` (already set) |
+| `DATABASE_AUTO_MIGRATE` | `off` (already set) |
+| `SEO_LIVE_CHECK` | Unset (off). Turning it on needs founder approval and the edge rate rule (§14) first. |
 | `NEXT_PUBLIC_SITE_URL` | `https://ascervon.com`, or the interim domain until the brand switch |
 | `NEXT_PUBLIC_CONTACT_EMAIL` | A verified mailbox on the domain |
 | `MFA_ENFORCEMENT` | Leave unset (production default: required for staff) |
@@ -183,9 +186,9 @@ scheduled work.
 3. Turn on "Always Use HTTPS". The application already sends HSTS
    (`max-age=63072000; includeSubDomains`). Add `preload` only after every
    subdomain serves HTTPS.
-4. Set `workers_dev: false` on production once the domain is live, so the
-   `*.workers.dev` address does not serve a duplicate site. Canonical URLs
-   already point at `NEXT_PUBLIC_SITE_URL`.
+4. `workers_dev` and `preview_urls` are already off for production in
+   `wrangler.jsonc`, so the Worker has no public address before the domain is
+   attached and there is never a duplicate site on `*.workers.dev`.
 
 ## 8. Email DNS (transactional only)
 
@@ -252,7 +255,7 @@ The seeded journeys need `SEED_TOKEN`, so run them only on the preview worker.
 | Code | `npx wrangler rollback --env production`, to the previous version. Alternatively, redeploy a known-good commit. |
 | Configuration | Revert the `wrangler.jsonc` change and redeploy. Secrets are changed with `wrangler secret put`. |
 | Data | Restore the latest daily dump into a new database (or the Supabase daily backup in place), verify it, then point Hyperdrive at it. Migrations are additive, so the previous code version runs on the newer schema. |
-| DNS | Remove the custom domain from the worker. The `workers.dev` address keeps serving if it was left enabled. |
+| DNS | Remove the custom domain from the worker. Nothing serves the site after that: production has no `workers.dev` address. |
 
 ## 14. Rate limiting and abuse
 

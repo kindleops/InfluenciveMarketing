@@ -38,14 +38,20 @@
   "env": {
     // PREPARED, NOT DEPLOYED. A separate worker with its own database, secrets
     // and domain; deploy with `opennextjs-cloudflare deploy --env production`
-    // only after the production gates (docs/phase-vi/DEPLOY-CLOUDFLARE.md).
+    // only after the production gates (docs/phase-x/DEPLOYMENT-RUNBOOK.md).
     // vars and bindings are not inherited from the preview above, so no test
     // switch can leak into production.
     "production": {
       "name": "ascervon-production",
+      // No public address until the founder attaches the domain, and no second
+      // copy of the site on workers.dev afterwards.
+      "workers_dev": false,
+      "preview_urls": false,
       "services": [{ "binding": "WORKER_SELF_REFERENCE", "service": "ascervon-production" }],
       "triggers": { "crons": ["*/5 * * * *"] },
-      "vars": { "DEPLOY_ENV": "production" }
+      // The runtime role has no schema privileges: migrations run by hand,
+      // before a release that needs them (runbook §2).
+      "vars": { "DEPLOY_ENV": "production", "DATABASE_AUTO_MIGRATE": "off" }
       // "hyperdrive": [{ "binding": "HYPERDRIVE", "id": "<production hyperdrive id>" }]
     }
   }

@@ -1,5 +1,11 @@
 # Production runbook
 
+> **Superseded.** This page is kept as a record. The site deploys to Cloudflare
+> Workers in the company's existing paid account, with a dedicated Supabase
+> database and no Workers Builds. Follow
+> [docs/phase-x/DEPLOYMENT-RUNBOOK.md](../phase-x/DEPLOYMENT-RUNBOOK.md) and
+> [INFRASTRUCTURE-AND-EMAIL-PLAN.md](../phase-x/INFRASTRUCTURE-AND-EMAIL-PLAN.md).
+
 How to stand up, operate and recover the production environment. Written so the
 founder (or an engineer) can follow it without the original author.
 

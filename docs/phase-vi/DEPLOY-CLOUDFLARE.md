@@ -1,5 +1,12 @@
 # Deploying on Cloudflare Workers
 
+> **Superseded.** This page is kept as a record. The site deploys to Cloudflare
+> Workers in the company's existing paid account, with a dedicated Supabase
+> database and no Workers Builds. Follow
+> [docs/phase-x/DEPLOYMENT-RUNBOOK.md](../phase-x/DEPLOYMENT-RUNBOOK.md) and
+> [INFRASTRUCTURE-AND-EMAIL-PLAN.md](../phase-x/INFRASTRUCTURE-AND-EMAIL-PLAN.md).
+> The notes on how the Workers runtime differs from a Node host still apply.
+
 The site runs on Cloudflare Workers through the OpenNext adapter
 (`@opennextjs/cloudflare`). This file is the operational guide; it contains no
 account identifiers or secrets.

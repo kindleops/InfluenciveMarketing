@@ -10,10 +10,9 @@ import { sha256 } from "@/server/auth/password";
 /**
  * The scheduled event runner: retries failed events, re-claims stalled ones
  * (a claim whose lock expired) and runs anything a request didn't finish.
- * Call it from a scheduler with `Authorization: Bearer $CRON_SECRET`.
- * Vercel Cron sends exactly that header when CRON_SECRET is set; see
- * vercel.json (daily on Hobby; on Pro use `*\/5 * * * *`). Refuses without a
- * configured secret of at least 24 characters.
+ * Call it from a scheduler with `Authorization: Bearer $CRON_SECRET`: on
+ * Cloudflare, cf-worker.mjs does so on each Cron Trigger in wrangler.jsonc.
+ * Refuses without a configured secret of at least 24 characters.
  */
 export const dynamic = "force-dynamic";
 export const maxDuration = 60;

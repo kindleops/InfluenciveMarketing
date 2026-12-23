@@ -297,7 +297,7 @@ export default async function Automation({ searchParams }: { searchParams: Promi
             <p className={s.note}>
               Scheduled runner:{" "}
               {cron >= 24
-                ? "CRON_SECRET is configured, so the scheduler can call the runner (daily on the Vercel Hobby plan; every 5 minutes is possible on Pro)."
+                ? "CRON_SECRET is configured, so the scheduler can call the runner (every 5 minutes in production, every 15 on staging)."
                 : cron > 0
                   ? "CRON_SECRET is set but shorter than 24 characters, so the runner refuses every call."
                   : "CRON_SECRET is not set, so the scheduled runner refuses every call. Failed events retry only when a request drains them or someone runs them here."}

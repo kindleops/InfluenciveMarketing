@@ -20,6 +20,7 @@ Required: **always** · **production** (deployed production must have it) · **o
 | `DEPLOY_ENV` | Deployment environment on hosts that don't set one (Cloudflare Workers): production, preview or development. Previews create only test data and are noindexed. Also set it as a Workers Builds build variable. | production, preview | optional | no | production \| preview \| development | On Cloudflare Workers the deployment counts as production (test switches stay off); a Workers Builds build without it is noindexed. |
 | `NEXT_PUBLIC_SITE_URL` | Canonical URL for metadata, sitemap, proposal and invitation links. | production, preview | production | no | https://domain (no trailing slash) | Falls back to a placeholder origin: canonical URLs and emailed links are wrong. Blocks launch. |
 | `NEXT_PUBLIC_CONTACT_EMAIL` | Public contact address shown on the site. | production, preview | production | no | name@domain | No email address is shown anywhere; the brief form is the only contact path. |
+| `SEO_LIVE_CHECK` | Turns on the public "Check your own site" on /services/seo: an anonymous visitor's address gets the read-only public audit (robots.txt, homepage, sitemap) through /api/seo-check, rate-limited per address and site-wide, with nothing stored and no AI or paid calls. | production, preview, development | optional | no | on \| off (default off) | Off (the default): the section shows a Check your site link to /start; /api/seo-check refuses. |
 
 ## security
 
@@ -39,6 +40,7 @@ Required: **always** · **production** (deployed production must have it) · **o
 | `E2E_RUN_ID` | Nonce echoed by /api/health so an acceptance run can prove which server it is testing. | test, preview | test-only | no | any string | Acceptance runs refuse to start. |
 | `PORTAL_DATA` | Serves illustrative portal fixtures for the public demo. | development, test | test-only | no | fixtures | Portal demo uses fixtures only when no client session exists. |
 | `AUDIT_TEST_MODE` | Lets the website audit reach the local fixture site. | test | test-only | no | 1 | Correct for production. |
+| `SEO_CHECK_E2E_HOSTS` | Loopback host:port pairs the public live check on /services/seo may read, for the end-to-end fixture site. Honoured only in a local process started by the suite (E2E_RUN_ID set), never on Workers or in a hosted environment. | test | test-only | no | 127.0.0.1:3199 | Correct for production: the live check reads public sites only. |
 | `AUDIT_ALLOW_PRIVATE_HOSTS` | host:port pairs the audit may reach despite being private (tests only). | test | test-only | no | 127.0.0.1:3199 | Correct for production. |
 | `AGREEMENT_TEST_ADAPTER` | Enables the labelled test signature adapter. | test | test-only | no | 1 | Correct for production. |
 
