@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "next build && (git rev-parse HEAD > .next/COMMIT 2>/dev/null || true)",
+    "build": "node scripts/check-build-env.mjs && next build && (git rev-parse HEAD > .next/COMMIT 2>/dev/null || true)",
     "start": "next start",
     "typecheck": "tsc --noEmit",
     "test:e2e": "playwright test",
@@ -15,9 +15,9 @@
     "db:verify": "node scripts/db.mjs verify",
     "env:manifest": "node scripts/env-manifest.mjs",
     "ai:eval": "node scripts/ai-eval.mjs",
-    "cf:build": "opennextjs-cloudflare build",
-    "cf:preview": "opennextjs-cloudflare build && opennextjs-cloudflare preview",
-    "cf:deploy": "opennextjs-cloudflare build && opennextjs-cloudflare deploy",
+    "cf:build": "node scripts/check-build-env.mjs --deploy && opennextjs-cloudflare build",
+    "cf:preview": "node scripts/check-build-env.mjs --deploy && opennextjs-cloudflare build && opennextjs-cloudflare preview",
+    "cf:deploy": "node scripts/check-build-env.mjs --deploy && opennextjs-cloudflare build && opennextjs-cloudflare deploy",
     "lint": "eslint ."
   },
   "dependencies": {

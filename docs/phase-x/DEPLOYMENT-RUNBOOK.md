@@ -150,8 +150,16 @@ there anyway: `ALLOW_DEV_SEED`, `SEED_TOKEN`, `PORTAL_DATA`,
 npm ci
 npm run verify          # typecheck, lint, domain tests, build, full e2e (SQLite)
 E2E_DATABASE_URL=postgres://… npm run test:e2e   # the same suite on Postgres
+
+export DEPLOY_ENV=production                              # preview for staging
+export NEXT_PUBLIC_SITE_URL=https://ascervon.com          # staging: its own address
+export NEXT_PUBLIC_CONTACT_EMAIL=<the public mailbox>
 npm run cf:build        # OpenNext Workers bundle
 ```
+
+The build stops if `DEPLOY_ENV` or the site address is missing: both are
+compiled in, and without them the pages would carry placeholder canonicals or
+staging would be indexable.
 
 ## 6. Deploy
 
