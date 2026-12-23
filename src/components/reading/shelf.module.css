@@ -125,7 +125,9 @@
   inset: 0;
 }
 .card:not([data-lead]) .mountInner > [data-cover] {
-  --k: min(1, tan(atan2(calc(100cqw - 40px), 380px)), tan(atan2(calc(100cqh - 36px), calc(var(--h) * 1px))));
+  --fit-w: calc(100cqw - 40px);
+  --fit-h: calc(100cqh - 36px);
+  --k: min(1, tan(atan2(var(--fit-w), 380px)), tan(atan2(var(--fit-h), calc(var(--h) * 1px))));
   position: absolute;
   top: 50%;
   left: 50%;

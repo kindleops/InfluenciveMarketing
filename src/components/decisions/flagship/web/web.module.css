@@ -196,7 +196,8 @@
 
 /* ---- The wall ------------------------------------------------------------------- */
 .stage {
-  --k: min(0.215, tan(atan2(100cqw - 56px, 8490px)));
+  --fit-w: calc(100cqw - 56px);
+  --k: min(0.215, tan(atan2(var(--fit-w), 8490px)));
   --cols: 8;
   position: relative;
   height: calc(var(--head) + max(676px, var(--k) * 3520px + 66px));
@@ -1036,7 +1037,8 @@
 /* ---- A tablet: five across, three deep ------------------------------------------------------ */
 @container wall (max-width: 1100px) {
   .stage {
-    --k: tan(atan2(100cqw - 40px, 5280px));
+    --fit-w: calc(100cqw - 40px);
+    --k: tan(atan2(var(--fit-w), 5280px));
     --cols: 5;
     height: calc(var(--head) + var(--k) * 5330px + 56px);
   }

@@ -1,3 +1,5 @@
+import { readFileSync, readdirSync } from "node:fs";
+import { join } from "node:path";
 import { test, expect } from "@playwright/test";
 import { capabilityLayers } from "@/content/capabilities";
 import { FLOWS } from "@/content/flows";
@@ -96,4 +98,11 @@ test("the crowd is painted as pixels: a call per dot froze Safari's engine", asy
   await crowd.scrollIntoViewIfNeeded();
   await expect.poll(() => crowd.evaluate((c: HTMLCanvasElement) => c.getContext("2d")!.getImageData(c.width / 2, c.height / 2, 1, 1).data[3]), { timeout: 15_000 }).toBeGreaterThan(0);
   expect(await page.evaluate(() => (window as unknown as { calls: number }).calls)).toBeLessThan(2000);
+});
+
+test("no stylesheet divides container units through an angle: Firefox drops it and Safari turns the result over", () => {
+  const files = readdirSync("src", { recursive: true, encoding: "utf8" }).filter((f) => f.endsWith(".css"));
+  expect(files.length).toBeGreaterThan(50);
+  const wrong = files.filter((f) => /atan2\([^;]*\b[\d.]+(cq|v)[a-z]+/.test(readFileSync(join("src", f), "utf8").replace(/\/\*[\s\S]*?\*\//g, "")));
+  expect(wrong).toEqual([]);
 });

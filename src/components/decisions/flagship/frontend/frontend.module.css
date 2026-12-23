@@ -178,7 +178,9 @@
 }
 /* Before script: the scale the stage allows, worked out by the stylesheet. */
 .stack[data-auto] .live {
-  transform: scale(min(1, tan(atan2(100cqw - 112px, var(--w) * 1px)), tan(atan2(100cqh - 40px, 660px))));
+  --fit-w: calc(100cqw - 112px);
+  --fit-h: calc(100cqh - 40px);
+  transform: scale(min(1, tan(atan2(var(--fit-w), var(--w) * 1px)), tan(atan2(var(--fit-h), 660px))));
 }
 .stage[data-drag] :is(.live, .sheet) {
   transition: none;
@@ -782,7 +784,7 @@
     --w: 768;
   }
   .stack[data-auto] .live {
-    transform: scale(min(0.909, tan(atan2(100cqw - 112px, 768px))));
+    transform: scale(min(0.909, tan(atan2(var(--fit-w), 768px))));
   }
   .tab b {
     font-size: 24px;
@@ -810,7 +812,8 @@
     --w: 375;
   }
   .stack[data-auto] .live {
-    transform: scale(min(1, tan(atan2(100cqw - 32px, 375px)), 0.918));
+    --fit-w: calc(100cqw - 32px);
+    transform: scale(min(1, tan(atan2(var(--fit-w), 375px)), 0.918));
   }
   /* In a pile, a sheet's name has clear ground of its own at the left of the
      strip that shows; what is on the sheet shows at the right of it. */

@@ -471,6 +471,19 @@ main:has([data-hero-path^="/solutions/"]) { --hero-accent: 154 168 230; }
   100% { transform: translate3d(0, 0, 0); }
 }
 
+/* Registered so a container's size is in pixels before it is divided: tan(atan2(a, b)) is a / b as a number, but with
+   container units inside it Firefox drops the rule and Safari takes the angle's degrees for radians. */
+@property --fit-w {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 0px;
+}
+@property --fit-h {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 0px;
+}
+
 /* Registered so conic light can travel smoothly around an edge. */
 @property --edge-angle {
   syntax: "<angle>";
