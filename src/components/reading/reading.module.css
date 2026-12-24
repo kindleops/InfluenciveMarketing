@@ -598,15 +598,48 @@
 .check > li::before {
   content: none !important;
 }
-/* Open: these are the reader's to tick. */
+/* The reader's to tick. A plain checkbox: it needs no script, and nothing about it leaves the page. */
+.check label {
+  display: block;
+  margin-block: -0.3em;
+  padding-block: 0.3em;
+  cursor: pointer;
+}
 .box {
   position: absolute;
   left: 0;
   top: 0.32em;
   width: 1.1em;
   height: 1.1em;
+  margin: 0;
+  border: 1.5px solid var(--r-paper-ink);
   border-radius: 6px;
-  box-shadow: inset 0 0 0 1.5px var(--r-paper-ink);
+  background: none;
+  appearance: none;
+  cursor: pointer;
+}
+.box::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #faf8f3;
+  clip-path: polygon(18% 51%, 28% 41%, 42% 55%, 72% 23%, 82% 33%, 42% 75%);
+  opacity: 0;
+}
+.box:checked {
+  background: var(--r-paper-ink);
+}
+.box:checked::before {
+  opacity: 1;
+}
+.box:focus-visible {
+  outline: 2px solid var(--r-paper-ink);
+  outline-offset: 3px;
+}
+@media (forced-colors: active) {
+  .box {
+    appearance: auto;
+  }
 }
 .steps {
   font-family: var(--font-sans);

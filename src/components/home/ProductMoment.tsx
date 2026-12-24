@@ -44,6 +44,16 @@ export function ProductMoment({ children }: { children: ReactNode }) {
   const root = useRef<HTMLDivElement>(null);
   const papers = useRef<(HTMLSpanElement | null)[]>([]);
   const taken = useRef(false);
+  // The slip in the air and the moment it lands, so a new start can call both off.
+  const air = useRef(new Set<{ sheet: HTMLElement; lands: number }>());
+  const clear = useCallback(() => {
+    for (const { sheet, lands } of air.current) {
+      window.clearTimeout(lands);
+      sheet.remove();
+    }
+    air.current.clear();
+  }, []);
+  useEffect(() => clear, [clear]);
 
   const put = useCallback((i: number, x: At) => setAt((a) => a.map((v, k) => (k === i ? x : v))), []);
 
@@ -78,9 +88,13 @@ export function ProductMoment({ children }: { children: ReactNode }) {
           { transform: `translate(${x}px, ${y}px) scale(0.62)`, rotate: "0deg", opacity: 0, offset: 1 },
         ],
         { duration: FLIGHT, easing: "cubic-bezier(0.5, 0, 0.15, 1)", fill: "forwards" },
-      ).onfinish = () => sheet.remove();
+      ).onfinish = () => {
+        sheet.remove();
+        air.current.delete(flight);
+      };
+      const flight = { sheet, lands: window.setTimeout(land, LANDS) };
+      air.current.add(flight);
       put(i, 1);
-      window.setTimeout(land, LANDS);
     },
     [put],
   );
@@ -135,7 +149,11 @@ export function ProductMoment({ children }: { children: ReactNode }) {
     setApproved(true);
     setFocus("ask");
   };
-  const replay = () => {
+  const ended = !playing && !at.includes(0);
+  const toggle = () => {
+    taken.current = true;
+    if (!ended) return setPlaying(!playing);
+    clear();
     setAt(NONE);
     setApproved(false);
     setFocus(null);
@@ -183,9 +201,13 @@ export function ProductMoment({ children }: { children: ReactNode }) {
             </li>
           ))}
         </ul>
-        <button type="button" className={`${o.transport} ${s.again}`} onClick={replay} aria-label="Play the move again" data-ready={!playing && !at.includes(0) ? "" : undefined}>
+        <button type="button" className={`${o.transport} ${s.again}`} onClick={toggle} aria-label={playing ? "Pause the move" : ended ? "Play the move again" : "Play the move"}>
           <svg viewBox="0 0 14 14" aria-hidden="true">
-            <path d="M2.2 7a4.8 4.8 0 1 0 1.6-3.6M4 1v2.7h2.7" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+            {ended ? (
+              <path d="M2.2 7a4.8 4.8 0 1 0 1.6-3.6M4 1v2.7h2.7" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+            ) : (
+              <path d={playing ? "M3.4 2.4h2.4v9.2H3.4zM8.2 2.4h2.4v9.2H8.2z" : "M4.4 2.4 11 7l-6.6 4.6z"} fill="currentColor" />
+            )}
           </svg>
         </button>
       </div>

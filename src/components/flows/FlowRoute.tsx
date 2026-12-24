@@ -18,9 +18,10 @@ import s from "./route.module.css";
  * stays as it was left, the next one waits in the dark. Under the screens
  * runs the same route as six marks and the outcome they lead to.
  *
- * It plays while it is on screen, one flow after another, and pauses on
- * request. A step can be chosen by hand at any time. Without motion every
- * flow shows its finished run. Every value is an example.
+ * It plays while it is on screen, one flow after another, each of them once,
+ * and rests on the last. A flow chosen by hand plays and stays. A step can be
+ * chosen at any time. Without motion every flow shows its finished run. Every
+ * value is an example.
  */
 
 const PACE = 0.72;
@@ -125,6 +126,9 @@ export function FlowRoute({ flows, label }: { flows: Flow[]; label: string }) {
   const [playing, setPlaying] = useState(true);
   const [visible, setVisible] = useState(false);
   const [begun, setBegun] = useState(false);
+  // Chosen by hand, a flow is the last to play.
+  const [chosen, setChosen] = useState(false);
+  const [ended, setEnded] = useState(false);
   // The camera takes its time by itself and answers at once to a hand.
   const [hand, setHand] = useState(false);
 
@@ -156,9 +160,9 @@ export function FlowRoute({ flows, label }: { flows: Flow[]; label: string }) {
     };
   }, []);
 
-  /* One timer: the next step, longer where a person decides, then the next flow. */
+  /* One timer: the next step, longer where a person decides, then the next flow, or the end. */
   useEffect(() => {
-    if (still || !playing || !visible) return;
+    if (still || !playing || !visible || ended) return;
     const current = flow.steps[Math.min(Math.max(step - 1, 0), n - 1)];
     const sc = SCREENS[flow.id]?.[step - 1];
     const least = current.kind === "human" ? HUMAN_MS : STEP_MS;
@@ -166,25 +170,31 @@ export function FlowRoute({ flows, label }: { flows: Flow[]; label: string }) {
     const t = setTimeout(() => {
       setHand(false);
       if (step < n) return setStep(step + 1);
-      setF((x) => (x + 1) % flows.length);
+      if (chosen || f === flows.length - 1) return setEnded(true);
+      setF(f + 1);
       setStep(0);
     }, wait);
     return () => clearTimeout(t);
-  }, [step, playing, visible, still, flow, n, flows.length]);
+  }, [step, playing, visible, still, ended, chosen, flow, f, n, flows.length]);
 
   const choose = useCallback(
     (i: number) => {
       setF(i);
       setPick(null);
       setStep(still ? flows[i].steps.length : 0);
+      setChosen(true);
+      setEnded(false);
+      setPlaying(true);
     },
     [still, flows],
   );
   const jump = (i: number) => {
     if (i < 0 || i >= n) return;
     setHand(true);
-    if (still) setPick(i);
-    else setStep(i + 1);
+    if (still) return setPick(i);
+    setStep(i + 1);
+    setChosen(true);
+    setEnded(false);
   };
 
   /* The flow on stage stays in view when the names scroll sideways. */
@@ -220,9 +230,20 @@ export function FlowRoute({ flows, label }: { flows: Flow[]; label: string }) {
           ))}
         </div>
         {!still && (
-          <button type="button" className={`${o.transport} ${s.transport}`} onClick={() => setPlaying((p) => !p)} aria-label={playing ? "Pause the examples" : "Play the examples"}>
+          <button
+            type="button"
+            className={`${o.transport} ${s.transport}`}
+            onClick={() => (ended ? choose(f) : setPlaying((p) => !p))}
+            aria-label={ended ? "Replay the example" : playing ? "Pause the examples" : "Play the examples"}
+          >
             <svg viewBox="0 0 14 14" fill="currentColor" aria-hidden="true">
-              {playing ? <path d="M3 2h2.6v10H3zM8.4 2H11v10H8.4z" /> : <path d="M3.5 1.8v10.4a.5.5 0 0 0 .77.42l8-5.2a.5.5 0 0 0 0-.84l-8-5.2a.5.5 0 0 0-.77.42Z" />}
+              {ended ? (
+                <path d="M2.6 7a4.4 4.4 0 1 0 1.4-3.2M3.4 1.6v2.6H6" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+              ) : playing ? (
+                <path d="M3 2h2.6v10H3zM8.4 2H11v10H8.4z" />
+              ) : (
+                <path d="M3.5 1.8v10.4a.5.5 0 0 0 .77.42l8-5.2a.5.5 0 0 0 0-.84l-8-5.2a.5.5 0 0 0-.77.42Z" />
+              )}
             </svg>
           </button>
         )}

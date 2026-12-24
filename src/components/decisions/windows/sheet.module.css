@@ -41,7 +41,7 @@
 }
 .body {
   display: grid;
-  grid-template-rows: auto minmax(0, 1fr) auto;
+  grid-template: auto minmax(0, 1fr) auto / minmax(0, 1fr);
   min-height: 0;
   background: #fff;
 }

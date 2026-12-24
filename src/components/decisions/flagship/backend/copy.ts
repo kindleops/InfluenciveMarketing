@@ -236,34 +236,36 @@ export function follow(o: Order, t: number) {
 const IN_TEN = (b: number) => (b >= 0.96 ? "full" : `${Math.max(1, Math.round(b * 10))} in 10 busy`);
 export const busyText = IN_TEN;
 
-export function verdict(s: Sim): { text: string; tone: "ok" | "warn" | "bad" } {
+/** `short` is the same thing in a few words, for the count on a phone. */
+export function verdict(s: Sim): { text: string; short: string; tone: "ok" | "warn" | "bad" } {
   const l = load(s);
   const want = wanted(s.rps, s.auto);
   const starting = s.workers.filter((w) => w.state === "boot").length;
   const stop = s.lastStop && s.t - s.lastStop.t < BOOT + 1500 ? s.lastStop : null;
-  if (!l.up) return { text: "No workers are running. The edge tells every request to come back in two seconds.", tone: "bad" };
+  if (!l.up) return { text: "No workers are running. The edge tells every request to come back in two seconds.", short: "No workers. Requests are told to come back.", tone: "bad" };
   if (l.shed > 0) {
-    if (starting) return { text: `More than ${l.up} workers can take. ${num(l.shed)} requests a second are told to come back in two seconds while ${starting} more ${starting === 1 ? "worker starts" : "workers start"}.`, tone: "bad" };
-    return { text: `Past the ceiling. ${num(l.shed)} requests a second are turned away with 429 and a time to return, so everyone else still gets an answer.`, tone: "bad" };
+    if (starting) return { text: `More than ${l.up} workers can take. ${num(l.shed)} requests a second are told to come back in two seconds while ${starting} more ${starting === 1 ? "worker starts" : "workers start"}.`, short: `${num(l.shed)} a second turned away, for now`, tone: "bad" };
+    return { text: `Past the ceiling. ${num(l.shed)} requests a second are turned away with 429 and a time to return, so everyone else still gets an answer.`, short: `${num(l.shed)} a second turned away with 429`, tone: "bad" };
   }
   if (stop) {
     const n = stop.moved;
     return {
       text: `Worker ${stop.worker + 1} stopped${n ? ` with ${n} drawn ${n === 1 ? "order" : "orders"} in hand. Sent again with the same ${n === 1 ? "key" : "keys"}, finished elsewhere` : " with nothing in hand"}. ${starting ? "A replacement is starting." : want > l.up ? "A replacement is next." : ""}`.trim(),
+      short: n ? `Worker ${stop.worker + 1} stopped. Its orders finish elsewhere.` : `Worker ${stop.worker + 1} stopped with nothing in hand`,
       tone: "warn",
     };
   }
   if (migrating(s) && s.migration) {
     const done = filled(s.migration, s.t);
-    return { text: `The schema is changing with the store open. ${done && done < TOTAL_ROWS ? `${num(done)} of ${num(TOTAL_ROWS)} rows filled, ${num(BATCH)} at a time.` : "Orders keep going through beside it."}`, tone: "ok" };
+    return { text: `The schema is changing with the store open. ${done && done < TOTAL_ROWS ? `${num(done)} of ${num(TOTAL_ROWS)} rows filled, ${num(BATCH)} at a time.` : "Orders keep going through beside it."}`, short: "Schema changing. Orders keep going through.", tone: "ok" };
   }
-  if (!s.crm) return { text: "The CRM is down and checkout has not noticed. Its updates wait in the queue, tried again after longer and longer waits.", tone: "warn" };
-  if (s.dead > 0) return { text: `The CRM is back. ${num(s.dead)} updates ran out of tries while it was down. They are parked, and can be replayed.`, tone: "warn" };
+  if (!s.crm) return { text: "The CRM is down and checkout has not noticed. Its updates wait in the queue, tried again after longer and longer waits.", short: "CRM down. Checkout has not noticed.", tone: "warn" };
+  if (s.dead > 0) return { text: `The CRM is back. ${num(s.dead)} updates ran out of tries while it was down. They are parked, and can be replayed.`, short: `CRM back. ${num(s.dead)} updates are parked.`, tone: "warn" };
   const S = s.samples[s.samples.length - 1];
-  if (S && S.depth > l.served * 0.35 * 0.5 + 40) return { text: "The CRM is back and the queue is emptying.", tone: "ok" };
-  if (s.lastTwice && s.t - s.lastTwice.t < 4000) return { text: `${s.lastTwice.id} was sent twice with one key. The second got the first one's answer.`, tone: "ok" };
-  if (l.busy > 0.9) return { text: "Still answering, but slower. This is where the next worker should already be starting.", tone: "warn" };
-  if (starting) return { text: `Busier than 8 in 10, so ${starting} more ${starting === 1 ? "worker is" : "workers are"} starting.`, tone: "ok" };
-  return { text: s.auto ? "Comfortable. Workers are added before the ones running get busy." : "Comfortable for now, on a fixed four workers.", tone: "ok" };
+  if (S && S.depth > l.served * 0.35 * 0.5 + 40) return { text: "The CRM is back and the queue is emptying.", short: "CRM back. The queue is emptying.", tone: "ok" };
+  if (s.lastTwice && s.t - s.lastTwice.t < 4000) return { text: `${s.lastTwice.id} was sent twice with one key. The second got the first one’s answer.`, short: "Sent twice, one order", tone: "ok" };
+  if (l.busy > 0.9) return { text: "Still answering, but slower. This is where the next worker should already be starting.", short: "Slower. The next worker is due.", tone: "warn" };
+  if (starting) return { text: `Busier than 8 in 10, so ${starting} more ${starting === 1 ? "worker is" : "workers are"} starting.`, short: "Busier. Another worker is starting.", tone: "ok" };
+  return { text: s.auto ? "Comfortable. Workers are added before the ones running get busy." : "Comfortable for now, on a fixed four workers.", short: "Running normally", tone: "ok" };
 }
 export { sampling };

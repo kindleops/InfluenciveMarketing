@@ -97,8 +97,10 @@ function Block({ b, fig }: { b: ArticleBlock; fig: number }) {
         <ul className={s.check}>
           {b.items.map((x) => (
             <li key={x}>
-              <span className={s.box} aria-hidden="true" />
-              {curly(x)}
+              <label>
+                <input type="checkbox" className={s.box} />
+                {curly(x)}
+              </label>
             </li>
           ))}
         </ul>

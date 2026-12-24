@@ -506,7 +506,7 @@ export const COMBOS_C: Record<string, Demo> = {
               { col: 3, start: 0, len: 3, title: "Walk-ins", sub: "Lobby full", c: 3 },
               { col: 3, start: 4, len: 3, title: "Walk-ins", sub: "Lobby full", c: 3 },
             ]}
-            open={{ label: "Check-ins from ads tonight", from: 0, to: 5 }}
+            open={{ label: "From ads tonight", from: 0, to: 5 }}
           />
         ),
         aside: (

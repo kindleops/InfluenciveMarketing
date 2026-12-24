@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from "react";
+import { useCallback, useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type KeyboardEvent } from "react";
 import { BrandLogo } from "@/components/ui/BrandLogo";
 import { SlackMark } from "@/components/flows/SlackMark";
 import { LOGOS, type LogoSlug } from "@/content/logos";
@@ -323,7 +323,10 @@ export function WorkflowCanvas() {
   ]);
   const [zoom, setZoom] = useState(2);
   const [live, setLive] = useState(false);
+  const [paused, setPaused] = useState(false);
+  const begun = useRef(false);
   const wrap = useRef<HTMLDivElement>(null);
+  const samples = useRef<Partial<Record<Route, HTMLButtonElement | null>>>({});
   const board = useRef<HTMLDivElement>(null);
   const [paths, setPaths] = useState<Record<string, string>>({});
 
@@ -361,39 +364,50 @@ export function WorkflowCanvas() {
   useEffect(() => {
     const el = wrap.current;
     if (!el || reduced) return;
-    const io = new IntersectionObserver(([e]) => setLive(e.isIntersecting), { threshold: 0.35 });
+    const io = new IntersectionObserver(
+      ([e]) => {
+        setLive(e.isIntersecting);
+        // Seen for the first time, the run on the board plays through once.
+        if (e.isIntersecting && !begun.current) {
+          begun.current = true;
+          setPos(0);
+        }
+      },
+      { threshold: 0.35 },
+    );
     io.observe(el);
     return () => io.disconnect();
   }, [reduced]);
 
-  // The clock: one beat at a time, looping into a fresh run after the hold.
-  // A finished run moves into the executions tray.
+  // The clock: one beat at a time to the finished run, which stays on the board.
+  const over = pos >= REST[route];
   useEffect(() => {
-    if (!live || reduced) return;
-    const beat = BEATS[route][pos];
-    const t = window.setTimeout(() => {
-      if (pos >= REST[route]) {
-        setPast((p) => [{ id: run, route, res: "ok" as const, t: took(route, you) }, ...p].slice(0, 3));
-        setRun(run + 1);
-        setYou(false);
-        setPos(0);
-      } else setPos(pos + 1);
-    }, beat.ms);
+    if (!live || reduced || paused || over) return;
+    const t = window.setTimeout(() => setPos(pos + 1), BEATS[route][pos].ms);
     return () => window.clearTimeout(t);
-  }, [live, reduced, route, pos, run, you]);
+  }, [live, reduced, paused, over, route, pos]);
 
-  // A new test run, with the sample chosen. The run in flight is stopped for
-  // it, and says so in the tray.
+  // A new test run, with the sample chosen. The run before it goes to the
+  // executions tray; one still in flight is stopped for it, and says so.
   const restart = (r: Route) => {
     const doneRun = BEATS[route][pos].kind === "hold";
     setPast((p) => [{ id: run, route, res: doneRun ? ("ok" as const) : ("stop" as const), t: took(route, you) }, ...p].slice(0, 3));
     setRoute(r);
     setRun((n) => n + 1);
     setYou(false);
+    setPaused(false);
     setPos(live && !reduced ? 0 : REST[r]);
   };
   const pick = (r: Route) => {
     if (r !== route) restart(r);
+  };
+  // Two samples: any arrow key moves to the other one, as in any set of radios.
+  const onSample = (e: KeyboardEvent) => {
+    if (!e.key.startsWith("Arrow")) return;
+    e.preventDefault();
+    const other: Route = route === "high" ? "routine" : "high";
+    pick(other);
+    samples.current[other]?.focus();
   };
 
   const beat = BEATS[route][pos];
@@ -402,6 +416,7 @@ export function WorkflowCanvas() {
   const approve = () => {
     if (beat.kind !== "wait") return;
     setYou(true);
+    setPaused(false);
     setPos(pos + 1);
   };
   const status = (id: Id): Status => {
@@ -502,13 +517,29 @@ export function WorkflowCanvas() {
           <span className={s.toolLabel} aria-hidden="true">
             Test with
           </span>
-          <div className={s.switch} role="radiogroup" aria-label="Run the workflow with">
+          <div className={s.switch} role="radiogroup" aria-label="Run the workflow with" onKeyDown={onSample}>
             {(["high", "routine"] as const).map((v) => (
-              <button key={v} type="button" role="radio" aria-checked={route === v} onClick={() => pick(v)}>
+              <button
+                key={v}
+                ref={(el) => {
+                  samples.current[v] = el;
+                }}
+                type="button"
+                role="radio"
+                aria-checked={route === v}
+                tabIndex={route === v ? 0 : -1}
+                onClick={() => pick(v)}
+              >
                 {SAMPLE[v]}
               </button>
             ))}
           </div>
+          <button type="button" className={s.runTest} onClick={() => (over ? restart(route) : setPaused(!paused))}>
+            <svg viewBox="0 0 16 16" aria-hidden="true">
+              <path d={over || paused ? "M5 3.5v9l7-4.5z" : "M4.5 3.5h2.6v9H4.5zM8.9 3.5h2.6v9H8.9z"} />
+            </svg>
+            <span>{over ? "Run test" : paused ? "Resume" : "Pause"}</span>
+          </button>
         </div>
       </div>
 
@@ -570,12 +601,6 @@ export function WorkflowCanvas() {
               </svg>
             </button>
           </div>
-          <button type="button" className={s.runTest} onClick={() => restart(route)}>
-            <svg viewBox="0 0 16 16" aria-hidden="true">
-              <path d="M5 3.5v9l7-4.5z" />
-            </svg>
-            Run test
-          </button>
           <div className={s.minimap} aria-hidden="true">
             {NODES.map((n) => (
               <i

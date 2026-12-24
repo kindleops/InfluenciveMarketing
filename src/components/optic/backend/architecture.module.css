@@ -18,10 +18,29 @@
   object-fit: cover;
   object-position: 100% 42%;
 }
-/* Light adds. */
+/* Light adds. Each layer comes up as the order passes, and settles. */
 .light {
+  opacity: 0.82;
   mix-blend-mode: plus-lighter;
   transition: opacity 640ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  animation: pass 1500ms cubic-bezier(0.2, 0.7, 0.2, 1) calc(320ms + var(--i) * 420ms) backwards;
+}
+@keyframes pass {
+  from {
+    opacity: 0;
+  }
+  34% {
+    opacity: 1;
+  }
+}
+.picture[data-held] .light {
+  animation: none;
+}
+.picture[data-lit] .light {
+  opacity: 0.1;
+}
+.picture[data-lit] .light[data-on] {
+  opacity: 1;
 }
 .picture::after {
   content: "";
@@ -38,13 +57,13 @@
   max-width: 9ch;
 }
 .copy p {
-  max-width: 33ch;
+  max-width: 21em;
   margin-top: clamp(1.1rem, 0.9rem + 0.8vw, 1.75rem);
 }
 .copy > div {
   margin-top: clamp(1.5rem, 1.2rem + 1.2vw, 2.25rem);
 }
-/* The five names, in the order the order meets them. Pointing at one lights it. */
+/* The five layers, in the order the order meets them. Pointing at one lights it. */
 .layers {
   margin: 0;
   padding: 0;
@@ -71,35 +90,69 @@
   font-size: var(--t-body);
   line-height: 1.46;
 }
+.says b {
+  color: var(--ink);
+  font-weight: 540;
+}
 @media (min-width: 860px) {
   .hero {
+    /* On a small window the glass stands further out of the frame, clear of the words. */
+    --over: clamp(0px, (1240px - 100vw) * 0.65, 150px);
     display: grid;
     grid-template-rows: 1fr auto;
-    min-height: clamp(43rem, 100svh, 84rem);
+    min-height: clamp(43rem, min(100svh, 76vw), 84rem);
+  }
+  .picture {
+    right: calc(-1 * var(--over));
   }
   .copy {
     align-self: center;
     padding-top: 6rem;
   }
+  /* The words let the pointer through to the glass; their links do not. */
+  .copy {
+    z-index: 2;
+    pointer-events: none;
+  }
+  .copy h1,
+  .copy p,
+  .copy a {
+    pointer-events: auto;
+  }
   .foot {
-    display: grid;
-    grid-template-columns: 31ch auto;
-    gap: var(--gap);
-    align-items: end;
-    justify-content: space-between;
+    position: static;
     padding-bottom: clamp(1.75rem, 1rem + 1.6vw, 3rem);
   }
   .says {
-    min-height: 3em;
-    align-self: end;
-  }
-  .layers {
+    position: relative;
     display: flex;
-    gap: clamp(1.25rem, 0.5rem + 1.4vw, 2.25rem);
+    align-items: flex-end;
+    width: 23em;
+    min-height: 4.4em;
+    z-index: 1;
   }
-  /* Even space between the words themselves; a pointer does not need the thumb's width. */
+  /* Each plate is its own button. The box is the picture's, as `object-fit: cover` lays it out. */
+  .layers {
+    position: absolute;
+    inset: 0 calc(-1 * var(--over)) 0 0;
+    z-index: 1;
+    container-type: size;
+    pointer-events: none;
+  }
   .layers button {
-    min-width: 0;
+    position: absolute;
+    top: 42%;
+    right: 0;
+    z-index: calc(5 - var(--i));
+    width: max(100cqw, 160cqh);
+    height: max(100cqh, 62.5cqw);
+    translate: 0 -42%;
+    clip-path: polygon(var(--at));
+    pointer-events: auto;
+  }
+  .name {
+    position: absolute;
+    clip-path: inset(50%);
   }
 }
 @media (max-width: 859px) {
@@ -141,5 +194,11 @@
   .says {
     min-height: 4.5em;
     margin-top: 0.5rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .light {
+    animation: none;
+    transition: none;
   }
 }

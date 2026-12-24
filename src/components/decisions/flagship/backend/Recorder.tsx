@@ -340,6 +340,7 @@ export function Recorder({ head }: { head: ReactNode }) {
       <div className={s.desk}>
       <div className={s.top}>
         {head}
+        <div className={s.count}>
         <dl className={s.ledger} data-testid="ledger">
           <div>
             <dt>Orders sent</dt>
@@ -361,6 +362,9 @@ export function Recorder({ head }: { head: ReactNode }) {
             <dd data-zero="">{num(lost(sim))}</dd>
           </div>
         </dl>
+        {/* On a phone the controls are far from the sentence, so the count carries it along. */}
+        <p className={s.brief} data-tone={say.tone} data-text={say.short} aria-hidden="true" />
+        </div>
       </div>
 
       <div className={s.say}>

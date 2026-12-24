@@ -567,7 +567,7 @@ export const COMBOS_H: Record<string, Demo> = {
             wait="Wait for new matches"
             split={{ label: "Opened one home 3+ times?", at: 1400 }}
             yes={{ title: "Call task for the agent", note: "With the home and how often it was opened" }}
-            no={{ title: "New matches email", note: "Only homes inside the buyer's saved criteria" }}
+            no={{ title: "New matches email", note: "Inside the buyer's saved criteria" }}
             preview={{
               from: "Your agent at Galebrook Realty",
               subject: "Two new 3-bed homes on the South Hill",

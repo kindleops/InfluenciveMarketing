@@ -185,6 +185,12 @@
   .cNote {
     display: none;
   }
+  /* A name that is longer than its card takes a second line; who has the work is the point of it. */
+  .owner {
+    align-items: start;
+    line-height: 1.3;
+    white-space: normal;
+  }
   /* The state is on a line of its own here, so its words start where a pill's would. */
   .field {
     padding-inline: 8px 0;

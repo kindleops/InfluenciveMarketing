@@ -1,6 +1,6 @@
 "use client";
 
-import type { CSSProperties } from "react";
+import { useState, type CSSProperties } from "react";
 import { Tokens } from "../Code";
 import { Transport, useFilm } from "../film";
 import o from "../optic.module.css";
@@ -20,6 +20,13 @@ import s from "./failures.module.css";
  */
 export function Failures({ title }: { title: string }) {
   const film = useFilm("demo", ACTS, { opening: "finished", between: 1500 });
+  /* A run the visitor asked for reports its end; the film's own runs do not talk over the page. */
+  const [asked, setAsked] = useState(false);
+  const now = FAILURES[film.act].beats[film.beat];
+  const run = (i: number, from: number, to: number) => {
+    setAsked(true);
+    film.run(i, from, to);
+  };
   return (
     <div {...film.rootProps} className={s.film} aria-label="Three failures, before and after the fix: an example orders service">
       <div className={`${o.wrap} ${s.head}`}>
@@ -51,10 +58,10 @@ export function Failures({ title }: { title: string }) {
                 <div className={s.picture}>{f.key === "retry" ? <Statement b={b} /> : f.key === "outage" ? <Saturday b={b} /> : <Table b={b} />}</div>
                 <p className={s.say}>{b.say}</p>
                 <div className={s.runs} role="group" aria-label={`Run ${f.label.toLowerCase()}`}>
-                  <button type="button" aria-pressed={b.phase === "before"} onClick={() => film.run(i, 0, f.broke)}>
+                  <button type="button" aria-pressed={b.phase === "before"} onClick={() => run(i, 0, f.broke)}>
                     Before the fix
                   </button>
-                  <button type="button" aria-pressed={b.phase === "after"} onClick={() => film.run(i, f.fixed, f.beats.length - 1)}>
+                  <button type="button" aria-pressed={b.phase === "after"} onClick={() => run(i, f.fixed, f.beats.length - 1)}>
                     After the fix
                   </button>
                 </div>
@@ -63,6 +70,9 @@ export function Failures({ title }: { title: string }) {
           );
         })}
       </div>
+      <p className="sr-only" role="status">
+        {asked && !film.playing ? `${FAILURES[film.act].verdict(now).text}. ${now.say}` : ""}
+      </p>
     </div>
   );
 }

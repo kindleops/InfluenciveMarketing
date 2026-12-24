@@ -21,6 +21,7 @@ import { breadcrumbLd, serviceLd } from "@/seo/jsonld";
 import {
   combosFor,
   comboTitle,
+  sentence,
   industryBySlug,
   publishedCombos,
   resolveRelated,
@@ -111,15 +112,12 @@ export default async function ComboLanding({ params }: Props) {
     angleFirst.length < 60
       ? `${angleFirst} ${firstSentence(c.angle[0].slice(angleFirst.length).trim())}`.trim()
       : angleFirst;
-  const industryWord = sentence(ind.name, false);
+  const industryWord = sentence(ind.name);
   const serviceWord = sentence(service.name, true);
-  // Link labels in the same sentence case as the headline.
-  const label = (x: { service: string; industry: string }) =>
-    `${sentence(serviceBySlug(x.service)!.name, true)} for ${sentence(industryBySlug(x.industry)!.name, false)}`;
   const chapters = CHAPTERS[`${c.service}/${c.industry}`];
   // The page's art direction: its environment, its chapters' score, its hero.
   const look = directionFor(c.service, c.industry);
-  const angleTitle = `What changes about ${SERVICE_IN_WORDS[c.service] ?? sentence(service.name, false, true)} for ${INDUSTRY_IN_WORDS[c.industry] ?? industryWord}`;
+  const angleTitle = `What changes about ${SERVICE_IN_WORDS[c.service] ?? sentence(service.name)} for ${INDUSTRY_IN_WORDS[c.industry] ?? industryWord}`;
   const close = comboClose(c.service, c.industry);
 
   return (
@@ -232,14 +230,14 @@ export default async function ComboLanding({ params }: Props) {
             {
               label: `${serviceWord}, other industries`,
               links: sameService.map((x) => ({
-                label: label(x),
+                label: comboTitle(x),
                 href: `/services/${x.service}/${x.industry}`,
               })),
             },
             {
               label: `For ${industryWord}`,
               links: sameIndustry.map((x) => ({
-                label: label(x),
+                label: comboTitle(x),
                 href: `/services/${x.service}/${x.industry}`,
               })),
             },
@@ -254,19 +252,6 @@ export default async function ComboLanding({ params }: Props) {
       </Page>
     </>
   );
-}
-
-/** Sentence case for names in running text: acronyms and mixed-case words (SaaS, B2B) keep their capitals. */
-function sentence(name: string, capitalFirst: boolean, keepFirst = false) {
-  return name
-    .split(" ")
-    .map((w, i) => {
-      if (/[A-Z].*[A-Z]/.test(w) || /\d/.test(w)) return w;
-      if (i === 0 && (capitalFirst || keepFirst))
-        return capitalFirst ? w : w.toLowerCase();
-      return w.toLowerCase();
-    })
-    .join(" ");
 }
 
 /** Library links shared by the parent service and industry. */

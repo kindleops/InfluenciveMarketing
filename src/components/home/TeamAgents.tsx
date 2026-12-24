@@ -247,10 +247,18 @@ const TEAMS: { id: string; label: string; jobs: Job[] }[] = [
 
 /* Stages: 0 arrived, 1 reading, 2 enriched, 3 decided (or held), 4 routed. */
 const TICK_MS = 820;
+const TICK_MAX = 1700;
 
 /* The tools pane: each app plays its screen at this pace, then holds. */
 const DESK_PACE = 0.8;
 const DESK_HOLD = 1800;
+/** The queue's beat for a job: its items and the tools beside them finish at about the same time. */
+const beatOf = (items: Item[], desk: Desk[]) => {
+  const tools = desk.slice(1).reduce((ms, d) => ms + scriptMs(d.screen, DESK_PACE) + DESK_HOLD, DESK_HOLD);
+  return Math.round(Math.min(TICK_MAX, Math.max(TICK_MS, tools / (items.length * 3 + 2))));
+};
+/** A row the agent can still take further: not routed yet, and not waiting for a person. */
+const moving = (r: Row) => r.stage < 4 && !(r.stage === 3 && r.item.hold && !r.approved);
 const NO_DESK: Desk[] = [];
 /* A Slack approval that waits on a held row: posted, then it waits; once the
    visitor approves the row, it shows their approval. */
@@ -311,8 +319,8 @@ function finished(items: Item[], job: string): Row[] {
 const doneCount = (items: Item[]) => items.filter((i) => !i.hold).length;
 
 export function TeamAgents({ children }: { children: ReactNode }) {
-  // It opens on Support: the run at the top of the page has already told a sales story.
-  const [active, setActive] = useState(1);
+  // It opens on Finance: the run at the top of the page has already told a sales story, and here one invoice waits for a person.
+  const [active, setActive] = useState(3);
   const [jobIdx, setJobIdx] = useState(0);
   const tabs = useRef<(HTMLButtonElement | null)[]>([]);
   const tablist = useRef<HTMLDivElement>(null);
@@ -327,6 +335,8 @@ export function TeamAgents({ children }: { children: ReactNode }) {
   const [still, setStill] = useState(true);
   const [visible, setVisible] = useState(false);
   const [playing, setPlaying] = useState(true);
+  // Items still to arrive: every one comes in once, then the surface rests.
+  const [left, setLeft] = useState(job.items.length);
   const next = useRef(job.items.length - 1);
   const handled = useRef(doneCount(job.items));
   const [count, setCount] = useState(() => doneCount(job.items));
@@ -357,9 +367,11 @@ export function TeamAgents({ children }: { children: ReactNode }) {
     handled.current = doneCount(items);
     setCount(handled.current);
     setRows(finished(items, title));
+    setLeft(items.length);
     setPlaying(true);
     setStep(0);
     setLeaving(null);
+    setSettled(null);
     setSubjects({});
   };
 
@@ -404,38 +416,43 @@ export function TeamAgents({ children }: { children: ReactNode }) {
   }, []);
 
   // The clock: each row moves one stage; a new item arrives when the newest
-  // has been decided; the oldest row leaves at the bottom as it does.
+  // has been decided; the oldest row leaves at the bottom as it does. When
+  // every item has come in and been dealt with, it stops.
+  const queueDone = left === 0 && !rows.some(moving);
+  const beat = useMemo(() => beatOf(job.items, desk), [job, desk]);
   useEffect(() => {
-    if (still || !visible || !playing) return;
+    if (still || !visible || !playing || queueDone) return;
     const t = setTimeout(() => {
       // Worked out from this render's rows (any change to them restarts the
       // clock), so one tick is one step however often React runs an updater.
-      let out = rows.map((r) => (r.stage < 4 && !(r.stage === 3 && r.item.hold && !r.approved) ? { ...r, stage: r.stage + 1 } : r));
+      let out = rows.map((r) => (moving(r) ? { ...r, stage: r.stage + 1 } : r));
       out.forEach((r, i) => {
         if (r.stage === 4 && rows[i].stage === 3) handled.current += 1;
       });
       const newest = out[0];
-      if (!newest || newest.stage >= 3) {
+      if (left > 0 && (!newest || newest.stage >= 3)) {
         const items = job.items;
         const item = items[next.current];
         next.current = (next.current - 1 + items.length) % items.length;
         out = [{ key: `${job.title}-${Date.now()}`, item, stage: 0, approved: false }, ...out].slice(0, items.length);
+        setLeft(left - 1);
       }
       setRows(out);
       setCount(handled.current);
-    }, TICK_MS);
+    }, beat);
     return () => clearTimeout(t);
-  }, [rows, still, visible, playing, job]);
+  }, [rows, left, still, visible, playing, queueDone, beat, job]);
 
   // The tools pane's clock: the first app holds finished; each next one
-  // plays its screen, holds, and gives way to the next.
+  // plays its screen, holds, and gives way to the next. The last one stays.
   // The window reports when its work has landed; the step then holds and
   // gives way (the script's length is the fallback). Only the approval's
   // state for the app that is up can restart the clock.
   const upNow = desk.length ? step % desk.length : 0;
   const askNow = upNow === askAt ? (askYou ? 2 : askHeld ? 1 : 0) : 0;
+  const deskDone = desk.length < 2 || (upNow === desk.length - 1 && settled === step);
   useEffect(() => {
-    if (still || !visible || !playing || desk.length < 2) return;
+    if (still || !visible || !playing || deskDone) return;
     const i = step % desk.length;
     const acts = askNow ? (askNow === 2 ? MINE : WAITING) : undefined;
     const ready = step === 0 || settled === step;
@@ -447,7 +464,7 @@ export function TeamAgents({ children }: { children: ReactNode }) {
       setStep(step + 1);
     }, (ready ? 0 : scriptMs(desk[i].screen, DESK_PACE, acts)) + DESK_HOLD);
     return () => clearTimeout(t);
-  }, [step, settled, still, visible, playing, desk, askNow]);
+  }, [step, settled, still, visible, playing, desk, deskDone, askNow]);
   useEffect(() => {
     rowsNow.current = rows;
   }, [rows]);
@@ -458,6 +475,8 @@ export function TeamAgents({ children }: { children: ReactNode }) {
   }, [leaving]);
 
   const approve = (key: string) => {
+    // An approval sets the work going again, whether it was held or had ended.
+    setPlaying(true);
     // A held row already at the end of the line counts as handled once approved.
     if (rows.some((r) => r.key === key && r.stage >= 4)) {
       handled.current += 1;
@@ -496,7 +515,8 @@ export function TeamAgents({ children }: { children: ReactNode }) {
 
   // The foot names the tools in the pane beside the queue.
   const systems = [...new Set(desk.map((d) => (d.sys.name === "Terminal" ? "your CI" : d.sys.name)))];
-  const up = desk.length ? step % desk.length : 0;
+  const up = upNow;
+  const ended = queueDone && deskDone;
   const waiting = rows.filter((r) => r.item.hold && !r.approved && r.stage >= 3).length;
   // Approve in the Slack window does what Approve in the queue does.
   const onDesk = (e: MouseEvent) => {
@@ -554,8 +574,17 @@ export function TeamAgents({ children }: { children: ReactNode }) {
                 </span>
               </span>
               {!still && (
-                <button type="button" className={s.pause} onClick={() => setPlaying((p) => !p)} aria-label={playing ? "Pause the example" : "Play the example"}>
-                  {playing ? (
+                <button
+                  type="button"
+                  className={s.pause}
+                  onClick={() => (ended ? reset(active, jobIdx) : setPlaying((p) => !p))}
+                  aria-label={ended ? "Replay the example" : playing ? "Pause the example" : "Play the example"}
+                >
+                  {ended ? (
+                    <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true">
+                      <path d="M2.6 7a4.4 4.4 0 1 0 1.4-3.2M3.4 1.6v2.6H6" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+                    </svg>
+                  ) : playing ? (
                     <svg width="11" height="11" viewBox="0 0 12 12" aria-hidden="true">
                       <rect x="2" y="1.5" width="3" height="9" rx="1" fill="currentColor" />
                       <rect x="7" y="1.5" width="3" height="9" rx="1" fill="currentColor" />

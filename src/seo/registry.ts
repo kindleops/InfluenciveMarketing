@@ -45,7 +45,15 @@ export const industryBySlug = (s: string) => published.industries.find((p) => p.
 export const publishedCombos: ComboPage[] = comboPages.filter(
   (c) => serviceBySlug(c.service) && industryBySlug(c.industry) && gate("combo", c as unknown as Parameters<typeof gate>[1]).ok,
 );
-export const comboTitle = (c: ComboPage) => `${serviceBySlug(c.service)!.name} for ${industryBySlug(c.industry)!.name}`;
+export const comboTitle = (c: ComboPage) => `${sentence(serviceBySlug(c.service)!.name, true)} for ${sentence(industryBySlug(c.industry)!.name)}`;
+
+/** A catalog name inside a phrase: lower case, except that acronyms and mixed-case words (SaaS, B2B) keep their capitals. */
+export function sentence(name: string, capitalFirst = false) {
+  return name
+    .split(" ")
+    .map((w, i) => (/[A-Z].*[A-Z]|\d/.test(w) || (i === 0 && capitalFirst) ? w : w.toLowerCase()))
+    .join(" ");
+}
 
 /*
  * Answer cards on service and industry pages. An answer's `related` tags say

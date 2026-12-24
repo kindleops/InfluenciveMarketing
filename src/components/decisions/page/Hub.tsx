@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Close, Page } from "@/components/kit/Kit";
 import { JsonLd } from "@/components/seo/blocks";
 import { breadcrumbLd, collectionLd } from "@/seo/jsonld";
+import { HUB_LINES } from "@/content/hub-lines";
 import type { Entry } from "@/seo/registry";
 import type { Demo } from "../defs/types";
 import { Stage } from "../stage/Stage";
@@ -48,7 +49,7 @@ export function DecisionsHub({
                 <Link href={e.path} className={s.indexLink}>
                   <span className={s.indexText}>
                     <b>{e.title}</b>
-                    <span>{e.summary}</span>
+                    <span>{HUB_LINES[e.path] ?? e.summary}</span>
                   </span>
                   <span className={s.indexGo} aria-hidden="true">
                     →

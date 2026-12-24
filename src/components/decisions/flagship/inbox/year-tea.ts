@@ -45,6 +45,6 @@ export const TEA: Year = {
     { subject: "If you like Earl Grey", body: "One tea, not forty: a Keemun with the same backbone and no citrus. A small tin, to see.", act: "Try the small tin", worth: 0.54, from: 165 },
     { subject: "The tin has a new lid", body: "The old one stuck. Several of you said so, one of you at length. It is fixed.", act: "See the lid", worth: 0.48, from: 200 },
     { subject: "Tea with milk, settled", body: "We asked nine blenders which goes in first. Eight answered and one left the room.", act: "Read it", worth: 0.54, from: 240 },
-    { subject: "Post before the 14th arrives in time", body: "If your Earl Grey is a present this year, that is the date for ordinary post.", act: "Send a tin", worth: 0.55, from: 325 },
+    { subject: "Mail before the 14th arrives in time", body: "If your Earl Grey is a present this year, that is the date for regular mail.", act: "Send a tin", worth: 0.55, from: 325 },
   ],
 };

@@ -469,3 +469,12 @@
     transition: none !important;
   }
 }
+@media (forced-colors: active) {
+  .tab::after {
+    forced-color-adjust: none;
+    background: Highlight;
+  }
+  .run {
+    outline: 2px solid Highlight;
+  }
+}

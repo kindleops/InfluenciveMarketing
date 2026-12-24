@@ -102,13 +102,10 @@
 /* The count is one line of glass. What was lost and what was written twice
    stand at the head of the column that holds the controls. It gives way to
    the page's header. */
-.ledger {
+.count {
   position: sticky;
   z-index: 4;
   top: calc(var(--header-h) + 6px);
-  display: grid;
-  grid-template-columns: max-content minmax(0, 1fr) calc(var(--head) * 0.58) calc(var(--head) * 0.42);
-  gap: 0;
   margin: clamp(44px, 4.6vw, 72px) 0 0;
   padding: 13px var(--side) 14px;
   background: rgb(15 14 29 / 0.72);
@@ -117,8 +114,16 @@
   box-shadow: inset 0 1px 0 rgb(214 210 255 / 0.17), inset 0 -1px 0 rgb(255 217 189 / 0.12), 0 22px 34px -26px rgb(4 4 16 / 0.95);
   transition: top 320ms var(--b-ease);
 }
-:global(body:has(header[data-hidden])) .ledger {
+:global(body:has(header[data-hidden])) .count {
   top: 0;
+}
+.ledger {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr) calc(var(--head) * 0.58) calc(var(--head) * 0.42);
+  margin: 0;
+}
+.brief {
+  display: none;
 }
 .ledger > div {
   display: flex;
@@ -521,6 +526,10 @@
   flex-wrap: nowrap;
   align-items: end;
 }
+/* Two buttons change their words; they keep their width. */
+:is(.lane[data-k="db"], .lane[data-k="crm"]) .key {
+  min-width: 8.9rem;
+}
 
 /* ---- The beam, and the order it opens ------------------------------------------ */
 .beam {
@@ -549,6 +558,13 @@
   gap: 16px 32px;
   padding: 4px 0 26px;
 }
+/* Room for a story of two lines, kept above it, so a longer one never pushes the steps. */
+.orderHead > div:first-child {
+  --story: clamp(1.25rem, 1rem + 0.9vw, 1.75rem);
+  display: grid;
+  align-content: end;
+  min-height: calc(28px + 2.36 * var(--story));
+}
 .req {
   margin: 0;
   display: flex;
@@ -564,7 +580,7 @@
 }
 .story {
   margin: 8px 0 0;
-  font-size: clamp(1.25rem, 1rem + 0.9vw, 1.75rem);
+  font-size: var(--story);
   font-weight: 500;
   letter-spacing: -0.025em;
   line-height: 1.18;
@@ -949,15 +965,34 @@
     padding: 72px 0 56px;
   }
   /* The names stand over the figures, on ground of its own. */
-  .ledger {
+  .count {
     top: var(--header-h);
-    grid-template-columns: 1.1fr 1fr 1.2fr 0.6fr;
-    gap: 0 12px;
     margin-top: 28px;
-    padding: 7px var(--side) 8px;
+    padding: 7px var(--side) 9px;
     background: #15142a;
     -webkit-backdrop-filter: none;
     backdrop-filter: none;
+  }
+  .ledger {
+    grid-template-columns: 1.1fr 1fr 1.2fr 0.6fr;
+    gap: 0 12px;
+  }
+  .brief {
+    display: block;
+    margin: 5px 0 0;
+    padding-top: 6px;
+    overflow: hidden;
+    border-top: 1px solid var(--b-line);
+    font-size: 0.875rem;
+    line-height: 1.35;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .brief::before {
+    content: attr(data-text);
+  }
+  .brief[data-tone="bad"] {
+    color: var(--b-bad);
   }
   .ledger > div {
     display: block;
@@ -991,7 +1026,7 @@
     display: none;
   }
   /* Room for the longest reading: the lanes keep their places as the numbers grow. */
-  .lane[data-k="workers"] .read,
+  .read,
   .rule {
     min-height: 2.9em;
   }

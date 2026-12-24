@@ -10,6 +10,8 @@
   --pace: 0.62;
   --pace-d: 0.8;
   --st-h: 452px;
+  /* The card beside a window, as a share of the canvas. */
+  --st-aside: min(30%, 270px);
   position: relative;
   border-radius: 14px;
   overflow: hidden;
@@ -234,7 +236,7 @@
   right: 18px;
   bottom: 18px;
   z-index: 4;
-  width: min(30%, 300px);
+  width: var(--st-aside);
   max-height: calc(100% - 56px);
   container: scene / inline-size;
   overflow: hidden;
@@ -248,7 +250,7 @@
 }
 .view[data-aside] .main {
   /* The window ends 12px before the card: its last column is where the answers are, so nothing sits on it. */
-  right: calc(min(30%, 300px) + 30px);
+  right: calc(var(--st-aside) + 30px);
 }
 .panel[data-on] .aside {
   animation: lift calc(560ms * var(--pace-d)) var(--st-ease) calc(var(--aside-at, 900ms) * var(--pace)) both;
@@ -294,7 +296,7 @@
 }
 /* With a card on the right, the window behind stops where the one in front does. */
 .canvas:has(.panel[data-on] .view[data-aside]) .panel[data-behind] .main {
-  right: calc(min(30%, 300px) + 30px);
+  right: calc(var(--st-aside) + 30px);
 }
 .panel[data-stacked] .main {
   top: 30px;

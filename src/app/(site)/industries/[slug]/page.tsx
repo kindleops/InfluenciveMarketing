@@ -5,7 +5,7 @@ import { JsonLd } from "@/components/seo/blocks";
 import { Bento, Chapter, Convert, FaqList, LandingHero, Marquee, ModelChapter, PillLinks, Process, QuestionsChapter, RelatedRail, RoleMap, SignalPanel, Statement } from "@/components/landing/Landing";
 import { SectionDock } from "@/components/landing/SectionDock";
 import { breadcrumbLd, serviceLd } from "@/seo/jsonld";
-import { answersForIndustry, combosFor, comboTitle, industryBySlug, published, resolveRelated } from "@/seo/registry";
+import { answersForIndustry, combosFor, comboTitle, industryBySlug, published, resolveRelated, sentence } from "@/seo/registry";
 import { pageMetadata } from "@/seo/site";
 import { INDUSTRY_WORLD, WORLDS } from "@/components/industry/registry";
 import { WorldHero } from "@/components/industry/IndustryWorld";
@@ -44,7 +44,7 @@ export default async function IndustryLanding({ params }: Props) {
 
   return (
     <>
-      <JsonLd data={serviceLd({ name: `Marketing for ${p.name}`, description: p.metaDescription, path, serviceType: "Marketing services", audience: p.name })} />
+      <JsonLd data={serviceLd({ name: `Marketing for ${sentence(p.name)}`, description: p.metaDescription, path, serviceType: "Marketing services", audience: p.name })} />
       <JsonLd data={breadcrumbLd([{ name: "Home", path: "/" }, ...trail])} />
       {INDUSTRY_HERO[p.slug] ? (
         <RouteHero
@@ -95,8 +95,8 @@ export default async function IndustryLanding({ params }: Props) {
 
       <Chapter id="plan" eyebrow="The first ninety days" title={["Where an engagement", "usually starts."]}>
         <Process items={p.firstNinetyDays} />
-        <PillLinks label={`Services for ${p.name}`} items={combos.map((c) => ({ href: `/services/${c.service}/${c.industry}`, label: comboTitle(c) }))} />
-        <PillLinks label={`Key markets for ${p.name}`} items={markets.map((m) => ({ href: `/locations/${m.slug}`, label: m.city }))} />
+        <PillLinks label={`Services for ${sentence(p.name)}`} items={combos.map((c) => ({ href: `/services/${c.service}/${c.industry}`, label: comboTitle(c) }))} />
+        <PillLinks label={`Key markets for ${sentence(p.name)}`} items={markets.map((m) => ({ href: `/locations/${m.slug}`, label: m.city }))} />
       </Chapter>
 
       {MODEL_INDUSTRIES.has(p.slug) && <ModelChapter tone={tone} />}

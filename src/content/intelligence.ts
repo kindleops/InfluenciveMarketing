@@ -59,7 +59,7 @@ export const scenarios: Scenario[] = [
       { name: "Publish", detail: "CMS, schema and internal links", kind: "auto" },
       { name: "Measure", detail: "Rankings and assisted conversions", kind: "learn" },
     ],
-    outcome: "Editors spend their time on judgement, not blank pages.",
+    outcome: "Editors spend their time on judgment, not blank pages.",
   },
 ];
 

@@ -109,7 +109,7 @@ export const capabilityLayers: CapabilityLayer[] = [
     layer: "Automation",
     question: "What happens after someone raises their hand?",
     summary:
-      "Workflows and AI systems that route, qualify, follow up and operate — so the team spends its time on judgement.",
+      "Workflows and AI systems that route, qualify, follow up and operate — so the team spends its time on judgment.",
     output: "Operations that run at the speed of demand.",
     capabilities: [
       {

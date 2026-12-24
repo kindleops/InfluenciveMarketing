@@ -8,6 +8,7 @@ import { Systems } from "@/components/decisions/page/Systems";
 import s from "@/components/decisions/page/lower.module.css";
 import { Stage } from "@/components/decisions/stage/Stage";
 import { JsonLd } from "@/components/seo/blocks";
+import { HUB_LINES } from "@/content/hub-lines";
 import { breadcrumbLd, collectionLd } from "@/seo/jsonld";
 import { allEntries } from "@/seo/registry";
 import { pageMetadata } from "@/seo/site";
@@ -45,7 +46,7 @@ export default function SolutionsHub() {
               <li key={e.slug}>
                 <Link href={e.path} className={s.outcomeLink}>
                   <b>{e.title}</b>
-                  <span>{e.summary}</span>
+                  <span>{HUB_LINES[e.path] ?? e.summary}</span>
                 </Link>
               </li>
             ))}
