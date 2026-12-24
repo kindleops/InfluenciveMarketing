@@ -52,7 +52,7 @@ export const COMBOS_C: Record<string, Demo> = {
   /* An orthopedic group with four clinics: profiles fed by the provider records, an accessibility and tag review, then online bookings in the clinic schedule. */
   "web-design/healthcare": {
     tagline: "Every profile current.",
-    label: "Web design demonstration: an orthopedic group's provider directory fed from its records, an accessibility and tracking review, and online bookings in a clinic schedule",
+    label: "Web design demonstration: an orthopedic group’s provider directory fed from its records, an accessibility and tracking review, and online bookings in a clinic schedule",
     identity: { mark: "B", name: "Brayholt Orthopedics", line: "Orthopedics · Greenville, SC", color: "#24566b" },
     scenes: [
       {
@@ -178,7 +178,7 @@ export const COMBOS_C: Record<string, Demo> = {
             contact="Brayholt Orthopedics"
             sub="Appointment text"
             msgs={[
-              { text: "You're booked with sports medicine at Greer, Tue 8:00 AM. X-ray first, so please come at 7:45.", at: 1400 },
+              { text: "You’re booked with sports medicine at Greer, Tue 8:00 AM. X-ray first, so please come at 7:45.", at: 1400 },
               { me: true, text: "Do I need a referral?", at: 2400 },
               { text: "Not for this visit. Bring your insurance card.", at: 3300 },
             ]}
@@ -192,7 +192,7 @@ export const COMBOS_C: Record<string, Demo> = {
   /* A roofing contractor: pages for the jobs it wants and towns it works, a replacement page that books on a phone, then the estimate in field service. */
   "web-design/home-services": {
     tagline: "Built to book.",
-    label: "Web design demonstration: a roofing contractor's service pages in the CMS, a roof replacement page with online booking in the site editor, and the estimate request in its field service software",
+    label: "Web design demonstration: a roofing contractor’s service pages in the CMS, a roof replacement page with online booking in the site editor, and the estimate request in its field service software",
     identity: { mark: "D", name: "Darrowfield Roofing", line: "Roofing · Sacramento, CA", color: "#2f4858" },
     scenes: [
       {
@@ -303,7 +303,7 @@ export const COMBOS_C: Record<string, Demo> = {
   /* A linen brand moving to Shopify: one product template built from data, every old URL redirected, then sales on phones. */
   "web-design/ecommerce": {
     tagline: "Product pages first.",
-    label: "Web design demonstration: a linen brand's product template in the Shopify theme editor, its redirect map from WooCommerce, and sales after launch",
+    label: "Web design demonstration: a linen brand’s product template in the Shopify theme editor, its redirect map from WooCommerce, and sales after launch",
     identity: { mark: "S", name: "Selvane", line: "Linen · selvane.example", color: "#55634f" },
     scenes: [
       {
@@ -416,7 +416,7 @@ export const COMBOS_C: Record<string, Demo> = {
   /* An urgent care network: copy through the health ad rules, campaigns with no health-based audiences, then tonight's check-ins following the waits. */
   "paid-media/healthcare": {
     tagline: "Ads follow the wait.",
-    label: "Paid media demonstration: an urgent care network's ad copy in health-policy review, its Google Ads campaigns without health audiences, and tonight's online check-ins by clinic",
+    label: "Paid media demonstration: an urgent care network’s ad copy in health-policy review, its Google Ads campaigns without health audiences, and tonight’s online check-ins by clinic",
     identity: { mark: "B", name: "Bexmoor Urgent Care", line: "Urgent care · San Antonio, TX", color: "#1f5a73" },
     scenes: [
       {
@@ -431,14 +431,14 @@ export const COMBOS_C: Record<string, Demo> = {
             blocks={[
               { kind: "meta", runs: ["For review by the medical director and privacy officer · Google and Meta health policies"] },
               { kind: "h2", runs: ["Meta · primary text"] },
-              { kind: "p", runs: [{ del: "Got the flu? We'll have you better fast.", at: 1100 }, { ins: "Walk-in care for flu, colds and minor injuries, open until 9 PM.", at: 1300 }] },
+              { kind: "p", runs: [{ del: "Got the flu? We’ll have you better fast.", at: 1100 }, { ins: "Walk-in care for flu, colds and minor injuries, open until 9 PM.", at: 1300 }] },
               { kind: "h2", runs: ["Search · headline"] },
               { kind: "p", runs: [{ del: "No Wait, Ever", at: 2000 }, { ins: "See Live Wait Times", at: 2200 }, " | Bexmoor Urgent Care"] },
               { kind: "h2", runs: ["Search · description"] },
               { kind: "p", runs: ["X-rays and stitches at all six clinics. ", { del: "Cures sinus infections fast.", at: 2900 }, { ins: "Check in online, then wait at home.", at: 3100 }] },
             ]}
             comments={[
-              { who: "Medical director", color: "#d6e4ea", role: "Reviewer", text: "Meta won't run ads that imply the viewer is ill. Say what we treat.", at: 900, resolve: 1800 },
+              { who: "Medical director", color: "#d6e4ea", role: "Reviewer", text: "Meta won’t run ads that imply the viewer is ill. Say what we treat.", at: 900, resolve: 1800 },
               { who: "Medical director", color: "#d6e4ea", role: "Reviewer", text: "Waits pass an hour on busy nights. Point to the live times instead.", at: 1800, resolve: 2700 },
               { who: "Medical director", color: "#d6e4ea", role: "Reviewer", text: "No outcome claims. Online check-in is true; approved with these edits.", at: 2700, resolve: 3700 },
             ]}
@@ -512,7 +512,7 @@ export const COMBOS_C: Record<string, Demo> = {
         aside: (
           <Note
             app={{ name: "Wait-time rule", icon: "clock", color: "#1f5a73" }}
-            title="Bids follow tonight's waits"
+            title="Bids follow tonight’s waits"
             lines={[
               { k: "Medical Center, 80 min", v: "Bids lowered", tone: "warn", at: 1300 },
               { k: "Stone Oak, 15 min", v: "Bids raised", tone: "good", at: 1900 },
@@ -529,7 +529,7 @@ export const COMBOS_C: Record<string, Demo> = {
   /* A pilates franchise: budgets by studio from the ad fund and open slots, one account for the brand, then each studio's results for its owner. */
   "paid-media/multi-location": {
     tagline: "Studio by studio.",
-    label: "Paid media demonstration: a pilates franchise's budget sheet by studio, its Google Ads account across 31 studios, and results by studio shared with each owner",
+    label: "Paid media demonstration: a pilates franchise’s budget sheet by studio, its Google Ads account across 31 studios, and results by studio shared with each owner",
     identity: { mark: "K", name: "Kinroth Pilates", line: "31 studios · TX and OK", color: "#6e4256" },
     scenes: [
       {
@@ -584,10 +584,10 @@ export const COMBOS_C: Record<string, Demo> = {
             columns={["Goal", "First classes", "Cost"]}
             total={{ label: "Cost per first class", value: 38, from: 64, prefix: "$", at: 2200 }}
             campaigns={[
-              { name: "Search: pilates near me, by studio", type: "Search · 31 radiuses", on: true, budget: "$940/day", goal: "Leads", result: "2,860", cost: "$27,900", edit: { at: 1000, field: "goal", to: "First class attended" }, note: "Each studio's radius and budget come from the sheet; bids learn from classes attended." },
+              { name: "Search: pilates near me, by studio", type: "Search · 31 radiuses", on: true, budget: "$940/day", goal: "Leads", result: "2,860", cost: "$27,900", edit: { at: 1000, field: "goal", to: "First class attended" }, note: "Each studio’s radius and budget come from the sheet; bids learn from classes attended." },
               { name: "Search: brand, all studios", type: "Search · location assets", on: true, budget: "$180/day", goal: "First class booked", result: "1,320", cost: "$5,100" },
               { name: "Pre-opening: Tulsa Brookside", type: "Search and Meta · founding members", on: true, budget: "$70/day", goal: "Pre-sale sign-ups", result: "84", cost: "$1,960" },
-              { name: "Plano owner's account: brand terms", type: "Search · separate account", on: true, budget: "$40/day", goal: "Clicks", result: "61", cost: "$1,240", flip: 1700 },
+              { name: "Plano owner’s account: brand terms", type: "Search · separate account", on: true, budget: "$40/day", goal: "Clicks", result: "61", cost: "$1,240", flip: 1700 },
             ]}
             side={
               <SearchAd
@@ -642,7 +642,7 @@ export const COMBOS_C: Record<string, Demo> = {
             lines={[
               { k: "First classes", v: "212" },
               { k: "Cost per first class", v: "$31" },
-              { k: "Other studios' figures", v: "Not shown", tone: "good", at: 2600 },
+              { k: "Other studios’ figures", v: "Not shown", tone: "good", at: 2600 },
             ]}
             status={{ text: "Shared with owner", tone: "good", at: 3000 }}
           />

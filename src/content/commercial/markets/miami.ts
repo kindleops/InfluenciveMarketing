@@ -76,24 +76,24 @@ export const miami: LocationPage = {
   ],
   rules: [
     {
-      title: "Florida's telephone solicitation law",
+      title: "Florida’s telephone solicitation law",
       detail:
         "Florida has its own version of federal calling rules, covering calls and texts and giving consumers a private right to sue. It was amended in recent years, but the risk for texting campaigns is still meaningful. We keep written consent, opt-out handling and quiet hours in every lead flow that ends in a call or text.",
     },
     {
-      title: "The Florida Bar's advertising rules",
+      title: "The Florida Bar’s advertising rules",
       detail:
         "Florida regulates lawyer advertising closely, including rules on testimonials, past results and how practice areas are described, and requires many advertisements to be filed with the Bar for review. We build review time into launch plans for legal clients.",
     },
     {
       title: "Brokerage names in real estate ads",
       detail:
-        "Florida requires real estate advertising to show the licensed brokerage's name, so an agent's personal branding cannot stand alone. Social profiles and landing pages need that detail as much as print ads.",
+        "Florida requires real estate advertising to show the licensed brokerage’s name, so an agent’s personal branding cannot stand alone. Social profiles and landing pages need that detail as much as print ads.",
     },
     {
-      title: "Florida's privacy law has narrow reach",
+      title: "Florida’s privacy law has narrow reach",
       detail:
-        "The Florida Digital Bill of Rights applies mainly to very large companies, so most mid-sized businesses are not directly covered. Many still follow other states' privacy rules because their audience is national and international.",
+        "The Florida Digital Bill of Rights applies mainly to very large companies, so most mid-sized businesses are not directly covered. Many still follow other states’ privacy rules because their audience is national and international.",
     },
   ],
   serviceArea: [

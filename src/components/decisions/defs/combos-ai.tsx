@@ -24,7 +24,7 @@ export const AI_DEMOS: Record<string, Demo> = {
   /* An estate planning firm: intake to cleared conflicts, the engagement letter drafted for review, then the matter record. */
   "ai-automation/law-firms": {
     tagline: "Around the lawyering.",
-    label: "AI automation demonstration: an estate planning firm's intake, a drafted engagement letter and the matter record",
+    label: "AI automation demonstration: an estate planning firm’s intake, a drafted engagement letter and the matter record",
     identity: { mark: "Q", name: "Quorrel Estate Law", line: "Portland, Oregon", color: "#3f3a5a" },
     scenes: [
       {
@@ -67,7 +67,7 @@ export const AI_DEMOS: Record<string, Demo> = {
               { kind: "p", runs: [{ hi: "Disclosure of joint representation and its limits", at: 3200, c: 1 }, " attached for both signatures."] },
             ]}
             comments={[
-              { who: "Drafting agent", color: "#e1def0", role: "From the intake form", text: "Two prior marriages noted on intake. Joint representation disclosure added from the firm's template.", at: 800 },
+              { who: "Drafting agent", color: "#e1def0", role: "From the intake form", text: "Two prior marriages noted on intake. Joint representation disclosure added from the firm’s template.", at: 800 },
               { who: "Attorney", color: "#d9d4ca", role: "Reviewer", text: "Retirement accounts pass by designation. Narrow the funding scope, then send.", at: 2000, resolve: 3000, reply: { who: "Drafting agent", color: "#e1def0", text: "Narrowed. Ready for your signature.", at: 3500 } },
             ]}
           />
@@ -116,7 +116,7 @@ export const AI_DEMOS: Record<string, Demo> = {
   /* A brokerage team: the lead answered mid-showing, the run behind that reply, then a nurture that follows the person. */
   "ai-automation/real-estate": {
     tagline: "Answered mid-showing.",
-    label: "AI automation demonstration: a brokerage team's lead record and text thread, the run behind the first reply, and the nurture flow",
+    label: "AI automation demonstration: a brokerage team’s lead record and text thread, the run behind the first reply, and the nurture flow",
     identity: { mark: "O", name: "Orlinde Realty", line: "Charlotte, North Carolina", color: "#2e5a4c" },
     scenes: [
       {
@@ -165,11 +165,11 @@ export const AI_DEMOS: Record<string, Demo> = {
           <Run
             app={runApp()}
             meta="Runs on each new inquiry"
-            trigger={{ app: <Icon name="home" size={15} />, label: "Listing portal inquiry", title: "3 bed, Plaza Midwood", from: "Buyer, by text", lines: ["Is it still available?", "Could we see it Saturday?", "We're pre-approved."] }}
+            trigger={{ app: <Icon name="home" size={15} />, label: "Listing portal inquiry", title: "3 bed, Plaza Midwood", from: "Buyer, by text", lines: ["Is it still available?", "Could we see it Saturday?", "We’re pre-approved."] }}
             steps={[
               { icon: <Icon name="chat" size={14} />, label: "Reply by text", detail: "Available; two Saturday times offered", at: 700, done: "Sent in 1 min" },
               { icon: <Icon name="search" size={14} />, label: "Match more homes", detail: "Two similar listings within their budget", at: 1300, done: "2 found" },
-              { icon: <Icon name="calendar" size={14} />, label: "Book the showing", detail: "Saturday 11:00 on the agent's calendar", at: 1900, done: "Held" },
+              { icon: <Icon name="calendar" size={14} />, label: "Book the showing", detail: "Saturday 11:00 on the agent’s calendar", at: 1900, done: "Held" },
             ]}
             result={{ app: <Mark slug="hubspot" size={14} />, label: "CRM", title: "New buyer contact", fields: [{ k: "Source", v: "Listing portal" }, { k: "Pre-approval", v: "Says yes; letter requested" }, { k: "Area", v: "Plaza Midwood, NoDa", at: 2400 }] }}
             approve={{ who: "Listing agent", action: "Confirm showing", done: "Confirmed", rule: "Agents confirm every showing", at: 2900 }}
@@ -207,7 +207,7 @@ export const AI_DEMOS: Record<string, Demo> = {
   /* A dental office: a routine call handled, tomorrow's insurance checked tonight, then the schedule with its holes filled. */
   "ai-automation/dental-medical-practices": {
     tagline: "Back to the patient.",
-    label: "AI automation demonstration: a dental office's phone agent, overnight eligibility and tomorrow's schedule",
+    label: "AI automation demonstration: a dental office’s phone agent, overnight eligibility and tomorrow’s schedule",
     identity: { mark: "O", name: "Ovenden Dental", line: "Plano, Texas", color: "#2f6f8f" },
     scenes: [
       {
@@ -240,15 +240,15 @@ export const AI_DEMOS: Record<string, Demo> = {
       {
         key: "eligibility",
         label: "Eligibility",
-        caption: "Tomorrow's insurance, checked tonight",
+        caption: "Tomorrow’s insurance, checked tonight",
         duration: 4800,
         view: (
           <Run
             app={runApp()}
             meta="Runs nightly at 9 pm"
-            trigger={{ app: <Icon name="calendar" size={15} />, label: "Tomorrow's schedule", title: "26 patients, 3 new", from: "Practice management", lines: ["19 PPO, 4 in-network HMO", "3 self-pay"] }}
+            trigger={{ app: <Icon name="calendar" size={15} />, label: "Tomorrow’s schedule", title: "26 patients, 3 new", from: "Practice management", lines: ["19 PPO, 4 in-network HMO", "3 self-pay"] }}
             steps={[
-              { icon: <Icon name="shield" size={14} />, label: "Check eligibility", detail: "Each payer's portal, by member ID", at: 800, done: "23 checked" },
+              { icon: <Icon name="shield" size={14} />, label: "Check eligibility", detail: "Each payer’s portal, by member ID", at: 800, done: "23 checked" },
               { icon: <Icon name="doc" size={14} />, label: "Summarize benefits", detail: "Frequency limits and remaining maximum", at: 1400, done: "Attached" },
               { icon: <Icon name="flag" size={14} />, label: "Flag problems", detail: "2 coverages ended; 1 frequency limit reached", at: 2000, tone: "warn", done: "3 flagged" },
             ]}
@@ -295,7 +295,7 @@ export const AI_DEMOS: Record<string, Demo> = {
             msgs={[
               { text: "A 10 AM cleaning opened tomorrow with Lena. Want it? Reply YES.", at: 500 },
               { me: true, text: "YES", at: 900 },
-              { text: "You're booked. See you at 10.", at: 1200 },
+              { text: "You’re booked. See you at 10.", at: 1200 },
             ]}
           />
         ),
@@ -307,7 +307,7 @@ export const AI_DEMOS: Record<string, Demo> = {
   /* An outdoor apparel store: an exchange handled inside policy, catalog gaps drafted, then the desk's queue. */
   "ai-automation/ecommerce": {
     tagline: "The repeats, handled.",
-    label: "AI automation demonstration: an outdoor store's support desk, an exchange workflow and catalog drafts",
+    label: "AI automation demonstration: an outdoor store’s support desk, an exchange workflow and catalog drafts",
     identity: { mark: "F", name: "Fernwyke Outfitters", line: "fernwyke.example", color: "#4d5b3a" },
     scenes: [
       {
@@ -326,7 +326,7 @@ export const AI_DEMOS: Record<string, Demo> = {
             ]}
             ticket="Jacket too small, can I swap?"
             thread={[{ who: "Customer", color: "#e3e7dc", when: "8:02 AM", text: "The Ridgeline shell in medium is tight in the shoulders. Can I swap it for a large? Same color." }]}
-            draft={{ label: "Drafted from order #48213 and the returns policy", text: "Yes. Day 9 of 30, unworn, so it's an even exchange. A large in Spruce is in stock; here is your prepaid label. We ship the large as soon as the label is scanned.", at: 1000, sent: 3200 }}
+            draft={{ label: "Drafted from order #48213 and the returns policy", text: "Yes. Day 9 of 30, unworn, so it’s an even exchange. A large in Spruce is in stock; here is your prepaid label. We ship the large as soon as the label is scanned.", at: 1000, sent: 3200 }}
             order={{ title: "Order #48213", lines: [{ k: "Delivered", v: "Mar 2" }, { k: "Policy window", v: "Day 9 of 30" }, { k: "Large in Spruce", v: "In stock" }], items: ["Ridgeline shell · M · Spruce"] }}
           />
         ),
@@ -354,13 +354,13 @@ export const AI_DEMOS: Record<string, Demo> = {
             site="fernwyke.example"
             tree={[
               { label: "Jackets", status: "64" },
-              { label: "Rain shell, men's", depth: 1, on: true, status: "Draft ready", tone: "info" },
-              { label: "Ridge fleece, women's", depth: 1, status: "Draft ready", tone: "info" },
-              { label: "Down vest, kids'", depth: 1, status: "Approved", tone: "good" },
+              { label: "Rain shell, men’s", depth: 1, on: true, status: "Draft ready", tone: "info" },
+              { label: "Ridge fleece, women’s", depth: 1, status: "Draft ready", tone: "info" },
+              { label: "Down vest, kids’", depth: 1, status: "Approved", tone: "good" },
               { label: "Pants", status: "41" },
             ]}
             page={{
-              kicker: "Product · Rain shell, men's",
+              kicker: "Product · Rain shell, men’s",
               title: "Packable rain shell with pit zips",
               lines: ["Fit note, from 12 reviews: runs small through the chest. Size up if you layer.", "Three-layer fabric, taped seams, hood adjusts one-handed."],
               art: <StillLife kind="bag" bg="#e4e8de" accent="#4d5b3a" />,
@@ -381,7 +381,7 @@ export const AI_DEMOS: Record<string, Demo> = {
   /* An electrical contractor: the dispatch board filled while crews worked, an estimate followed up into a job, then an emergency routed after hours. */
   "ai-automation/home-services": {
     tagline: "Answered from the job site.",
-    label: "AI automation demonstration: an electrician's dispatch board, an estimate followed up into a job, and an after-hours emergency call",
+    label: "AI automation demonstration: an electrician’s dispatch board, an estimate followed up into a job, and an after-hours emergency call",
     identity: { mark: "T", name: "Tarnby Electric", line: "Tampa and St. Petersburg", color: "#b45309" },
     scenes: [
       {
@@ -415,7 +415,7 @@ export const AI_DEMOS: Record<string, Demo> = {
         ),
         aside: (
           <Note
-            app={{ name: "Owner's phone", icon: "bell", color: "#b45309" }}
+            app={{ name: "Owner’s phone", icon: "bell", color: "#b45309" }}
             title="3 jobs booked while you were on site"
             lines={[
               { k: "Missed calls", v: "0", tone: "good" },
@@ -475,10 +475,10 @@ export const AI_DEMOS: Record<string, Demo> = {
             line="After hours · 9:42 pm"
             caller="Homeowner, Seminole Heights"
             turns={[
-              { who: "caller", text: "A breaker keeps tripping and there's a burning smell by the panel.", at: 400 },
+              { who: "caller", text: "A breaker keeps tripping and there’s a burning smell by the panel.", at: 400 },
               { who: "agent", text: "If you see smoke or flames, leave the house and call 911 now.", at: 1200 },
               { who: "caller", text: "No smoke, just the smell.", at: 2000 },
-              { who: "agent", text: "Leave that breaker off. I'm paging our on-call electrician; he'll call you in a few minutes.", at: 2700 },
+              { who: "agent", text: "Leave that breaker off. I’m paging our on-call electrician; he’ll call you in a few minutes.", at: 2700 },
             ]}
             checks={[
               { k: "Urgency", v: "Emergency", tone: "bad", at: 1000 },
@@ -495,7 +495,7 @@ export const AI_DEMOS: Record<string, Demo> = {
   /* A pediatric practice: overnight messages sorted for the nurses, a sick visit booked, then the day's schedule. */
   "ai-agent-development/healthcare": {
     tagline: "Built to know its limits.",
-    label: "AI agent demonstration: a pediatric practice's overnight messages filed for the right people, a checkup moved by phone, and the day's schedule",
+    label: "AI agent demonstration: a pediatric practice’s overnight messages filed for the right people, a checkup moved by phone, and the day’s schedule",
     identity: { mark: "L", name: "Larkmoor Pediatrics", line: "Nashville, Tennessee", color: "#2f6d6a" },
     scenes: [
       {
@@ -513,8 +513,8 @@ export const AI_DEMOS: Record<string, Demo> = {
               { subject: "Trouble breathing", who: "Call at 6:12 AM", tag: "Told to call 911", tone: "bad" },
             ]}
             ticket="Refill request"
-            thread={[{ who: "Parent, verified", color: "#dfe9e8", when: "9:48 PM", text: "Hi, we'd like a refill of his allergy tablets. Same pharmacy as last time. We have two weeks left." }]}
-            draft={{ label: "Reply drafted from the practice's refill rule", text: "We have your refill request. A nurse will read it in the morning and call you. If anything changes, call us. In an emergency, call 911.", at: 1000, sent: 2700 }}
+            thread={[{ who: "Parent, verified", color: "#dfe9e8", when: "9:48 PM", text: "Hi, we’d like a refill of his allergy tablets. Same pharmacy as last time. We have two weeks left." }]}
+            draft={{ label: "Reply drafted from the practice’s refill rule", text: "We have your refill request. A nurse will read it in the morning and call you. If anything changes, call us. In an emergency, call 911.", at: 1000, sent: 2700 }}
             order={{ title: "Request", lines: [{ k: "Type", v: "Refill" }, { k: "Pharmacy", v: "On file" }, { k: "Acts on it", v: "Nurse, then provider" }], items: ["Allergy tablets · refill"] }}
           />
         ),
@@ -531,7 +531,7 @@ export const AI_DEMOS: Record<string, Demo> = {
             caller="Parent of a patient"
             turns={[
               { who: "caller", text: "Her yearly checkup is Thursday and I have to work. Could we do next week?", at: 400 },
-              { who: "agent", text: "I can move it. I'm the office's automated assistant. What is her date of birth?", at: 1200 },
+              { who: "agent", text: "I can move it. I’m the office’s automated assistant. What is her date of birth?", at: 1200 },
               { who: "caller", text: "March 3, 2021.", at: 2000 },
               { who: "agent", text: "Thanks. I have Tuesday at 10:20 or 11:40 at the Green Hills office.", at: 2700 },
             ]}

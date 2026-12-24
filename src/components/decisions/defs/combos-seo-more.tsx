@@ -24,7 +24,7 @@ export const SEO_MORE: Record<string, Demo> = {
   /* AP automation software: decision-stage pages first, then the integration page that climbs, then pipeline in the CRM. */
   "seo/b2b-saas": {
     tagline: "Found before the shortlist.",
-    label: "SEO demonstration: a software company's keyword map, a results page and the deal it sourced",
+    label: "SEO demonstration: a software company’s keyword map, a results page and the deal it sourced",
     identity: { mark: "T", name: "Tallyroot", line: "tallyroot.example", color: "#1f5f4a" },
     scenes: [
       {
@@ -117,7 +117,7 @@ export const SEO_MORE: Record<string, Demo> = {
   /* Four clinics: provider pages reviewed by clinicians, then visibility on the map, then search performance by clinic page. */
   "seo/healthcare": {
     tagline: "Accurate, then visible.",
-    label: "SEO demonstration: a clinic group's provider page, the map and Search Console",
+    label: "SEO demonstration: a clinic group’s provider page, the map and Search Console",
     identity: { mark: "A", name: "Ashcombe Health", line: "Columbus, Ohio · four clinics", color: "#2f5d7c" },
     scenes: [
       {
@@ -139,7 +139,7 @@ export const SEO_MORE: Record<string, Demo> = {
             page={{
               kicker: "Clintonville clinic",
               title: "Urgent care in Clintonville, open until 9 PM",
-              lines: ["Walk in or reserve a time for sprains, sore throats, fevers and minor cuts. X-ray and lab on site.", "Medically reviewed by the clinic's medical director, family medicine. Last reviewed March 2026."],
+              lines: ["Walk in or reserve a time for sprains, sore throats, fevers and minor cuts. X-ray and lab on site.", "Medically reviewed by the clinic’s medical director, family medicine. Last reviewed March 2026."],
               blocks: ["Hours", "What we treat", "When to go to the ER", "Insurance accepted"],
             }}
             fields={[
@@ -215,7 +215,7 @@ export const SEO_MORE: Record<string, Demo> = {
   /* A CPA firm: a practice page written by the partner who does the work, then page one, then the clicks that became inquiries. */
   "seo/professional-services": {
     tagline: "Expertise, on the page.",
-    label: "SEO demonstration: a CPA firm's practice page in review, a results page and Search Console",
+    label: "SEO demonstration: a CPA firm’s practice page in review, a results page and Search Console",
     identity: { mark: "B", name: "Brask & Weller CPAs", line: "Denver and Boulder", color: "#3b3f6b" },
     scenes: [
       {
@@ -306,7 +306,7 @@ export const SEO_MORE: Record<string, Demo> = {
   /* A plumber in three towns: town pages built from real jobs, a complete profile, then the dispatch board. */
   "seo/home-services": {
     tagline: "Booked, not ranked.",
-    label: "SEO demonstration: a plumber's town page, Business Profile and tomorrow's dispatch board",
+    label: "SEO demonstration: a plumber’s town page, Business Profile and tomorrow’s dispatch board",
     identity: { mark: "D", name: "Dunmarra Plumbing", line: "Mesa, Chandler and Gilbert, Arizona", color: "#1d4e89" },
     scenes: [
       {
@@ -371,7 +371,7 @@ export const SEO_MORE: Record<string, Demo> = {
       {
         key: "jobs",
         label: "Jobs",
-        caption: "Search calls on tomorrow's board",
+        caption: "Search calls on tomorrow’s board",
         duration: 5000,
         view: (
           <Schedule

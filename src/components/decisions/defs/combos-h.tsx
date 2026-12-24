@@ -95,7 +95,7 @@ export const COMBOS_H: Record<string, Demo> = {
   /* An employment firm for workers: an explainer Reel through the bar-rules check, a public comment moved to private intake, then a conflict-checked consultation. */
   "social-media/law-firms": {
     tagline: "Within bar rules.",
-    label: "Social media demonstration: an employment law firm's explainer video checked against attorney advertising rules, a comment moved to private intake, and the consultation in the intake system",
+    label: "Social media demonstration: an employment law firm’s explainer video checked against attorney advertising rules, a comment moved to private intake, and the consultation in the intake system",
     identity: { mark: "O", name: "Oxenhurst Law", line: "Employment law · Milwaukee", color: "#3a3f5c" },
     scenes: [
       {
@@ -145,14 +145,14 @@ export const COMBOS_H: Record<string, Demo> = {
               channel: "Instagram Reel · Wed 12:30 PM",
               art: <OnCamera color="#3a3f5c" />,
               caption: [
-                { del: "Fired for complaining? We'll win your case!", at: 1100 },
+                { del: "Fired for complaining? We’ll win your case!", at: 1100 },
                 { ins: "Federal law protects workers who report harassment from retaliation, which can include cut hours.", at: 1300 },
                 " A lawyer on our team explains. ",
                 { ins: "General information, not legal advice. Oxenhurst Employment Law, Milwaukee.", at: 2400 },
               ],
               checks: [
                 { k: "Promises a result", v: "Yes", to: "Removed", at: 1500 },
-                { k: "'Specialist' or 'expert'", v: "None", tone: "good" },
+                { k: "“Specialist” or “expert”", v: "None", tone: "good" },
                 { k: "Responsible firm named", v: "Missing", to: "Added", at: 2500 },
                 { k: "Client details", v: "None", tone: "good" },
               ],
@@ -178,7 +178,7 @@ export const COMBOS_H: Record<string, Demo> = {
             ]}
             ticket="Instagram comment · on the retaliation Reel"
             thread={[{ who: "Commenter, Milwaukee", color: "#d6d8e3", text: "I got fired the day after I complained about unpaid overtime. Do I have a case??", when: "12:52 PM" }]}
-            draft={{ label: "Public reply · approved wording", text: "We're sorry you're dealing with this. We can't discuss anyone's situation in comments, but our intake team can talk privately: oxenhurst.example/start or (414) 555-0136.", at: 1100, sent: 2400 }}
+            draft={{ label: "Public reply · approved wording", text: "We’re sorry you’re dealing with this. We can’t discuss anyone’s situation in comments, but our intake team can talk privately: oxenhurst.example/start or (414) 555-0136.", at: 1100, sent: 2400 }}
             order={{
               title: "Before it posts",
               lines: [
@@ -250,7 +250,7 @@ export const COMBOS_H: Record<string, Demo> = {
   /* A painting contractor: a porch before-and-after held for permission and lead-safe practice, a Nextdoor thread answered, then the estimate calendar. */
   "social-media/home-services": {
     tagline: "Shown with permission.",
-    label: "Social media demonstration: a painting contractor's before-and-after checked for the homeowner's permission and lead-safe work, a Nextdoor thread answered by the owner, and estimates booked from social",
+    label: "Social media demonstration: a painting contractor’s before-and-after checked for the homeowner’s permission and lead-safe work, a Nextdoor thread answered by the owner, and estimates booked from social",
     identity: { mark: "G", name: "Gildmere Painting", line: "Painting · Cincinnati, Ohio", color: "#7a4e24" },
     scenes: [
       {
@@ -326,14 +326,14 @@ export const COMBOS_H: Record<string, Demo> = {
             scene="thread"
             app={{ name: "Messages and mentions", mark: <Icon name="inbox" size={16} /> }}
             queue={[
-              { subject: "Any painter you'd recommend for an old house?", who: "Nextdoor · Clifton", tag: "New", tone: "good", on: true, at: 2600, to: "Answered" },
+              { subject: "Any painter you’d recommend for an old house?", who: "Nextdoor · Clifton", tag: "New", tone: "good", on: true, at: 2600, to: "Answered" },
               { subject: "How much for a two-story exterior?", who: "Facebook comment", tag: "Open" },
               { subject: "Do you paint kitchen cabinets?", who: "Instagram DM", tag: "Open" },
               { subject: "They did our porch. Very tidy crew.", who: "Nextdoor recommendation", tag: "Thanked" },
             ]}
             ticket="Nextdoor · Clifton neighborhood thread"
             thread={[
-              { who: "Neighbor, Clifton", color: "#e3dccf", text: "Any painter you'd recommend for an old house? Ours is from 1910 and the trim is peeling.", when: "8:14 AM" },
+              { who: "Neighbor, Clifton", color: "#e3dccf", text: "Any painter you’d recommend for an old house? Ours is from 1910 and the trim is peeling.", when: "8:14 AM" },
               { who: "Neighbor, Northside", color: "#dde3d6", text: "Gildmere did our porch last spring. Careful with the old paint, cleaned up every day.", when: "8:40 AM" },
             ]}
             draft={{ label: "Reply as the owner", text: "Thanks for the mention! On a 1910 house we test the trim for lead and work lead-safe. Happy to look and give a written estimate: (513) 555-0148.", at: 1100, sent: 2400 }}
@@ -364,7 +364,7 @@ export const COMBOS_H: Record<string, Demo> = {
       {
         key: "estimates",
         label: "Estimates",
-        caption: "Thursday's estimates, from social",
+        caption: "Thursday’s estimates, from social",
         duration: 5000,
         view: (
           <Schedule
@@ -409,13 +409,13 @@ export const COMBOS_H: Record<string, Demo> = {
   /* A sleep clinic: front-desk questions on the board, a CPAP article through the sleep physician's review, then appointment requests with no ad pixels. */
   "content-marketing/healthcare": {
     tagline: "Clinician-reviewed.",
-    label: "Content marketing demonstration: a sleep clinic's editorial board built from front-desk questions, an article in clinician review, and appointment requests from readers measured without ad pixels",
+    label: "Content marketing demonstration: a sleep clinic’s editorial board built from front-desk questions, an article in clinician review, and appointment requests from readers measured without ad pixels",
     identity: { mark: "K", name: "Kellingrove Sleep Medicine", line: "Omaha, Nebraska", color: "#2d4f6e" },
     scenes: [
       {
         key: "board",
         label: "Board",
-        caption: "Patients' questions, each with a reviewer",
+        caption: "Patients’ questions, each with a reviewer",
         duration: 4800,
         view: (
           <Board
@@ -433,7 +433,7 @@ export const COMBOS_H: Record<string, Demo> = {
               {
                 name: "In draft",
                 cards: [
-                  { title: "CPAP isn't working for me. What now?", owner: "Writer", note: "Interview done" },
+                  { title: "CPAP isn’t working for me. What now?", owner: "Writer", note: "Interview done" },
                   { title: "CPAP masks: when to try another style", owner: "Writer", arrive: 1200, status: { text: "Drafting", tone: "info" } },
                 ],
               },
@@ -463,25 +463,25 @@ export const COMBOS_H: Record<string, Demo> = {
       {
         key: "review",
         label: "Review",
-        caption: "The physician's edits, not marketing claims",
+        caption: "The physician’s edits, not marketing claims",
         duration: 5200,
         view: (
           <Doc
-            title="Article: CPAP isn't working for me. What now?"
+            title="Article: CPAP isn’t working for me. What now?"
             app="Docs · clinical review"
             share="Share"
             blocks={[
               { kind: "meta", runs: ["Draft 2 · for review by the sleep physician · no patient details"] },
-              { kind: "h1", runs: ["CPAP isn't working for you. Here's what to try next."] },
-              { kind: "p", runs: [{ del: "CPAP cures sleep apnea for good.", at: 1000 }, { ins: "CPAP treats sleep apnea while you use it. It doesn't cure it, which is why fit and comfort matter so much.", at: 1200 }] },
+              { kind: "h1", runs: ["CPAP isn’t working for you. Here’s what to try next."] },
+              { kind: "p", runs: [{ del: "CPAP cures sleep apnea for good.", at: 1000 }, { ins: "CPAP treats sleep apnea while you use it. It doesn’t cure it, which is why fit and comfort matter so much.", at: 1200 }] },
               { kind: "h2", runs: ["Why it can feel hard"] },
               { kind: "li", runs: ["Leaks or sore spots, often fixed with a different mask size or style"] },
               { kind: "li", runs: [{ hi: "Pressure that feels too strong at first", at: 2200 }, { ins: ", which many machines can ramp up slowly", at: 2400 }] },
-              { kind: "p", runs: [{ del: "Our oral appliances work for everyone who can't use CPAP.", at: 2900 }, { ins: "An oral appliance or another treatment may help some people; your sleep physician can tell you whether you're a candidate.", at: 3100 }] },
+              { kind: "p", runs: [{ del: "Our oral appliances work for everyone who can’t use CPAP.", at: 2900 }, { ins: "An oral appliance or another treatment may help some people; your sleep physician can tell you whether you’re a candidate.", at: 3100 }] },
             ]}
             comments={[
-              { who: "Sleep physician", color: "#d6e1ea", role: "Clinical reviewer", text: "CPAP doesn't cure apnea. Say it treats it while in use.", at: 800, resolve: 1900 },
-              { who: "Sleep physician", color: "#d6e1ea", role: "Clinical reviewer", text: "Mention the ramp setting. It's the fix patients ask about most.", at: 2000, resolve: 2900 },
+              { who: "Sleep physician", color: "#d6e1ea", role: "Clinical reviewer", text: "CPAP doesn’t cure apnea. Say it treats it while in use.", at: 800, resolve: 1900 },
+              { who: "Sleep physician", color: "#d6e1ea", role: "Clinical reviewer", text: "Mention the ramp setting. It’s the fix patients ask about most.", at: 2000, resolve: 2900 },
               { who: "Privacy officer", color: "#e3dfd6", role: "Reviewer", text: "The mask story in the sidebar has a signed authorization on file. Fine to run.", at: 3400 },
             ]}
           />
@@ -515,7 +515,7 @@ export const COMBOS_H: Record<string, Demo> = {
             table={{
               head: ["Article", "Readers", "Requests"],
               rows: [
-                { label: "CPAP isn't working for me", value: "9,840", delta: "112" },
+                { label: "CPAP isn’t working for me", value: "9,840", delta: "112" },
                 { label: "Is a home sleep test covered?", value: "7,210", delta: "96" },
                 { label: "What CBT-I involves", value: "5,530", delta: "61" },
               ],
@@ -529,7 +529,7 @@ export const COMBOS_H: Record<string, Demo> = {
   /* A brokerage: a portal lead routed by area and requested language with consent checked, a saved-search flow with a fair housing check, then lead response by source. */
   "marketing-automation/real-estate": {
     tagline: "Consent-first routing.",
-    label: "Marketing automation demonstration: a brokerage's portal lead routed to the right agent with texting consent checked, a saved-search nurture reviewed for fair housing, and lead response in the CRM",
+    label: "Marketing automation demonstration: a brokerage’s portal lead routed to the right agent with texting consent checked, a saved-search nurture reviewed for fair housing, and lead response in the CRM",
     identity: { mark: "G", name: "Galebrook Realty", line: "Spokane, Washington", color: "#35575f" },
     scenes: [
       {
@@ -545,18 +545,18 @@ export const COMBOS_H: Record<string, Demo> = {
             steps={[
               { icon: <Icon name="search" size={14} />, label: "Look for an existing agent", detail: "Not a past client; no agent assigned", at: 800, done: "New lead" },
               { icon: <Icon name="users" size={14} />, label: "Route by area, price and language", detail: "South Hill, under $600K, Spanish", at: 1400, done: "Assigned" },
-              { icon: <Icon name="chat" size={14} />, label: "Text from the agent's number", detail: "Consent on file; two showing times offered", at: 2000, done: "Sent" },
+              { icon: <Icon name="chat" size={14} />, label: "Text from the agent’s number", detail: "Consent on file; two showing times offered", at: 2000, done: "Sent" },
               { icon: <Icon name="clock" size={14} />, label: "Hold for the agent to claim", detail: "Unclaimed leads go to the agent on duty", at: 2600, done: "Claimed" },
             ]}
-            result={{ app: <Icon name="home" size={14} />, label: "BoldTrail", title: "Lead assigned and claimed", fields: [{ k: "Agent", v: "Buyer's agent, South Hill" }, { k: "Next", v: "Call before any showing" }, { k: "Buyer agreement", v: "Sent for signature", at: 2900 }] }}
-            approve={{ who: "Managing broker", action: "Approve routing rules", done: "Rules live", rule: "Routing changes need the broker's sign-off", at: 3300 }}
+            result={{ app: <Icon name="home" size={14} />, label: "BoldTrail", title: "Lead assigned and claimed", fields: [{ k: "Agent", v: "Buyer’s agent, South Hill" }, { k: "Next", v: "Call before any showing" }, { k: "Buyer agreement", v: "Sent for signature", at: 2900 }] }}
+            approve={{ who: "Managing broker", action: "Approve routing rules", done: "Rules live", rule: "Routing changes need the broker’s sign-off", at: 3300 }}
           />
         ),
       },
       {
         key: "nurture",
         label: "Nurture",
-        caption: "Matches from the buyer's own search",
+        caption: "Matches from the buyer’s own search",
         duration: 5000,
         view: (
           <Flow
@@ -567,7 +567,7 @@ export const COMBOS_H: Record<string, Demo> = {
             wait="Wait for new matches"
             split={{ label: "Opened one home 3+ times?", at: 1400 }}
             yes={{ title: "Call task for the agent", note: "With the home and how often it was opened" }}
-            no={{ title: "New matches email", note: "Inside the buyer's saved criteria" }}
+            no={{ title: "New matches email", note: "Inside the buyer’s saved criteria" }}
             preview={{
               from: "Your agent at Galebrook Realty",
               subject: "Two new 3-bed homes on the South Hill",
@@ -582,8 +582,8 @@ export const COMBOS_H: Record<string, Demo> = {
             app={{ name: "Fair housing check", icon: "shield", color: "#35575f" }}
             title="Template · new matches"
             lines={[
-              { k: "'Perfect for young families'", v: "Removed", tone: "good", at: 2400 },
-              { k: "Homes chosen by", v: "Buyer's criteria only", at: 2700 },
+              { k: "“Perfect for young families”", v: "Removed", tone: "good", at: 2400 },
+              { k: "Homes chosen by", v: "Buyer’s criteria only", at: 2700 },
               { k: "Equal Housing Opportunity", v: "In the footer", tone: "good", at: 3000 },
             ]}
           />
@@ -632,7 +632,7 @@ export const COMBOS_H: Record<string, Demo> = {
   /* An accounting firm in tax season: client uploads sorted and chased, the bank feed's suggestions reviewed by staff, then the season's board by who each return waits on. */
   "ai-automation/professional-services": {
     tagline: "Professionals sign off.",
-    label: "AI automation demonstration: an accounting firm's client uploads classified and matched to the organizer, bank feed suggestions reviewed by staff, and the tax season board by who each return is waiting on",
+    label: "AI automation demonstration: an accounting firm’s client uploads classified and matched to the organizer, bank feed suggestions reviewed by staff, and the tax season board by who each return is waiting on",
     identity: { mark: "C", name: "Calvermoor Accounting", line: "Grand Rapids, Michigan", color: "#4a5a2c" },
     scenes: [
       {
@@ -648,7 +648,7 @@ export const COMBOS_H: Record<string, Demo> = {
             steps={[
               { icon: <Icon name="doc" size={14} />, label: "Read and classify each file", detail: "Two W-2s, a 1099-DIV, a 1098, a property tax bill", at: 800, done: "5 of 6 read" },
               { icon: <Icon name="list" size={14} />, label: "Match to the organizer", detail: "K-1 from the rental partnership missing", at: 1400, tone: "warn", done: "1 missing" },
-              { icon: <Icon name="mail" size={14} />, label: "Ask for exactly what's missing", detail: "Names the K-1; asks to retake one blurry photo", at: 2000, done: "Sent" },
+              { icon: <Icon name="mail" size={14} />, label: "Ask for exactly what’s missing", detail: "Names the K-1; asks to retake one blurry photo", at: 2000, done: "Sent" },
               { icon: <Icon name="box" size={14} />, label: "Rename and file", detail: "Year, form and payer in every file name", at: 2600, done: "Filed" },
             ]}
             result={{ app: <Icon name="grid" size={14} />, label: "Karbon", title: "2026 Form 1040 · documents", fields: [{ k: "Received", v: "5 of 6" }, { k: "Waiting on", v: "Client, K-1" }, { k: "Reminders", v: "Stop on upload", at: 2900 }] }}

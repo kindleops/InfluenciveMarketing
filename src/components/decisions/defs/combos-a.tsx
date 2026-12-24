@@ -27,7 +27,7 @@ export const COMBOS_A: Record<string, Demo> = {
   /* A family law firm: a custody page through the ethics review, a state-law question won, then the inquiry in intake. */
   "seo/law-firms": {
     tagline: "Read before the call.",
-    label: "SEO demonstration: a family law firm's custody page in ethics review, a results page and the inquiry in intake",
+    label: "SEO demonstration: a family law firm’s custody page in ethics review, a results page and the inquiry in intake",
     identity: { mark: "R", name: "Redlowe Family Law", line: "Pittsburgh, Pennsylvania", color: "#3d3550" },
     scenes: [
       {
@@ -51,7 +51,7 @@ export const COMBOS_A: Record<string, Demo> = {
               kicker: "Family law · Allegheny County",
               title: "Child custody in Pennsylvania: how the court decides",
               lines: [
-                "Judges weigh the custody factors in 23 Pa.C.S. § 5328, with the child's safety first. This page walks through each one and what evidence speaks to it.",
+                "Judges weigh the custody factors in 23 Pa.C.S. § 5328, with the child’s safety first. This page walks through each one and what evidence speaks to it.",
                 "Written by the partner who leads the custody practice, admitted in Pennsylvania. Reviewed for the Rules of Professional Conduct.",
               ],
               blocks: ["The custody factors", "Filing in the Family Division", "Relocation", "Your first consultation"],
@@ -89,7 +89,7 @@ export const COMBOS_A: Record<string, Demo> = {
             scene="search"
             query="how is custody decided in pennsylvania"
             tabs={["All", "News", "Videos", "Forums", "Images"]}
-            answer={{ lines: ["Pennsylvania courts decide custody on the child's best interest, weighing the factors in 23 Pa.C.S. § 5328, with the child's safety given the most weight."], cite: "Redlowe Family Law" }}
+            answer={{ lines: ["Pennsylvania courts decide custody on the child’s best interest, weighing the factors in 23 Pa.C.S. § 5328, with the child’s safety given the most weight."], cite: "Redlowe Family Law" }}
             climb={{ from: 13, at: 600 }}
             results={[
               { site: "Legal directory", crumb: "lawdirectory.example › custody › pennsylvania", title: "Pennsylvania Child Custody Laws", snippet: "An overview of legal and physical custody in the state." },
@@ -146,7 +146,7 @@ export const COMBOS_A: Record<string, Demo> = {
   /* A general practice that places implants: the page reviewed by the dentist, page one, then consults on tomorrow's schedule. */
   "seo/dental-medical-practices": {
     tagline: "Implants, explained.",
-    label: "SEO demonstration: a dental practice's implant page in review, a results page and tomorrow's schedule",
+    label: "SEO demonstration: a dental practice’s implant page in review, a results page and tomorrow’s schedule",
     identity: { mark: "C", name: "Corvessa Dental", line: "Madison, Wisconsin", color: "#2a6f78" },
     scenes: [
       {
@@ -169,7 +169,7 @@ export const COMBOS_A: Record<string, Demo> = {
               { kind: "p", runs: ["Usually three to six months before the final crown. ", { ins: "Smoking and some health conditions slow healing; the consult covers both.", at: 3300 }] },
             ]}
             comments={[
-              { who: "Implant dentist", color: "#d3e6e8", role: "Reviewer", text: "We're general dentists. The board reserves “specialist” for the recognized specialties. Say who places them.", at: 900, resolve: 2000 },
+              { who: "Implant dentist", color: "#d3e6e8", role: "Reviewer", text: "We’re general dentists. The board reserves “specialist” for the recognized specialties. Say who places them.", at: 900, resolve: 2000 },
               { who: "Implant dentist", color: "#d3e6e8", role: "Reviewer", text: "Patients ask about smoking at every consult. Mention it plainly.", at: 2800, reply: { who: "Writer", color: "#e4e2dc", text: "Added under Healing.", at: 3700 } },
             ]}
           />
@@ -199,7 +199,7 @@ export const COMBOS_A: Record<string, Demo> = {
       {
         key: "schedule",
         label: "Schedule",
-        caption: "Consults from search, on tomorrow's book",
+        caption: "Consults from search, on tomorrow’s book",
         duration: 5000,
         view: (
           <Schedule
@@ -246,7 +246,7 @@ export const COMBOS_A: Record<string, Demo> = {
   /* A Boise brokerage: a community page through fair housing review, IDX cleaned up in the index, then a seller in the CRM. */
   "seo/real-estate": {
     tagline: "Beyond the portals.",
-    label: "SEO demonstration: a brokerage's community page in fair housing review, its index and a seller lead in the CRM",
+    label: "SEO demonstration: a brokerage’s community page in fair housing review, its index and a seller lead in the CRM",
     identity: { mark: "W", name: "Wickbury Realty", line: "Boise, Idaho", color: "#3b5a40" },
     scenes: [
       {
@@ -270,8 +270,8 @@ export const COMBOS_A: Record<string, Demo> = {
               kicker: "Boise · North End",
               title: "Living in the North End: homes, lots and recent sales",
               lines: [
-                "Mostly 1900s to 1940s bungalows and Craftsman homes on narrow lots, many with alley garages. Hyde Park's shops sit at the north edge.",
-                "Recent sales from the MLS, with each listing broker named. School boundaries from the district's own map.",
+                "Mostly 1900s to 1940s bungalows and Craftsman homes on narrow lots, many with alley garages. Hyde Park’s shops sit at the north edge.",
+                "Recent sales from the MLS, with each listing broker named. School boundaries from the district’s own map.",
               ],
               art: <HouseDusk glow="#e7bf73" />,
             }}
@@ -380,13 +380,13 @@ export const COMBOS_A: Record<string, Demo> = {
   /* Twenty-three animal hospitals: a location page from the database, an acquired hospital's site redirected, then requests by location. */
   "seo/multi-location": {
     tagline: "Every location, findable.",
-    label: "SEO demonstration: an animal hospital group's location page, an acquired hospital's redirect map and appointment requests by location",
+    label: "SEO demonstration: an animal hospital group’s location page, an acquired hospital’s redirect map and appointment requests by location",
     identity: { mark: "K", name: "Kelderwick Veterinary", line: "23 hospitals · TN and KY", color: "#6a4a2c" },
     scenes: [
       {
         key: "template",
         label: "Template",
-        caption: "One template, each hospital's own detail",
+        caption: "One template, each hospital’s own detail",
         duration: 5000,
         view: (
           <Cms
@@ -435,7 +435,7 @@ export const COMBOS_A: Record<string, Demo> = {
       {
         key: "redirects",
         label: "Redirects",
-        caption: "An acquired hospital's site, folded in",
+        caption: "An acquired hospital’s site, folded in",
         duration: 5000,
         view: (
           <Sheet
@@ -515,7 +515,7 @@ export const COMBOS_A: Record<string, Demo> = {
   /* A Tampa Bay brokerage: ad copy through a fair housing check, campaigns inside the housing category, then a signed buyer in the CRM. */
   "paid-media/real-estate": {
     tagline: "Housing rules first.",
-    label: "Paid media demonstration: a brokerage's ad copy in fair housing review, campaigns under the housing category and a signed buyer in the CRM",
+    label: "Paid media demonstration: a brokerage’s ad copy in fair housing review, campaigns under the housing category and a signed buyer in the CRM",
     identity: { mark: "H", name: "Halsetter Realty", line: "Tampa Bay, Florida", color: "#24566e" },
     scenes: [
       {

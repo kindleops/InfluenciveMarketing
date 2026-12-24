@@ -25,7 +25,7 @@ export const USE_CASE_DEMOS: Record<string, Demo> = {
   /* A home energy app's new feature: launched in waves, wave two by behavior, then the read in the launch channel. */
   "product-launch": {
     tagline: "Week six is what counts.",
-    label: "Product launch demonstration: a home energy app's launch waves, its email and the launch channel's read",
+    label: "Product launch demonstration: a home energy app’s launch waves, its email and the launch channel’s read",
     identity: { mark: "O", name: "Ondrel", line: "Home energy app · ondrel.example", color: "#0f766e" },
     scenes: [
       {
@@ -95,7 +95,7 @@ export const USE_CASE_DEMOS: Record<string, Demo> = {
             msgs={[
               { who: "Product analyst", color: "#d3ebe7", when: "9:05 AM", text: "Six weeks in. The people still using it are the ones who set a charging window, not the ones who opened the forecast once.", attach: { icon: "chart", title: "Retention by first action", sub: "Set a window vs. viewed only" } },
               { who: "Support lead", color: "#e9dcc4", when: "9:12 AM", text: "Matches tickets. Most questions are “why did it pick 1 PM”, so they care about the window.", at: 1300 },
-              { who: "Lifecycle", color: "#dde3f0", when: "9:20 AM", text: "Changing wave three's email to lead with setting a window, not the forecast chart.", at: 2300, tag: { text: "Changed", tone: "good" } },
+              { who: "Lifecycle", color: "#dde3f0", when: "9:20 AM", text: "Changing wave three’s email to lead with setting a window, not the forecast chart.", at: 2300, tag: { text: "Changed", tone: "good" } },
               { who: "Product lead", color: "#e4e2dc", when: "9:24 AM", text: "Agreed. Paid stays off until the window step holds.", at: 3300 },
             ]}
             compose={{ text: "Shipping the new onboarding step to wave three", at: 3800 }}
@@ -121,7 +121,7 @@ export const USE_CASE_DEMOS: Record<string, Demo> = {
   /* An outdoor gear store moving platforms: every URL mapped, staging checked, then Search Console after launch. */
   "website-migration": {
     tagline: "Keep the traffic.",
-    label: "Website migration demonstration: an outdoor store's redirect map, staging checks and Search Console after launch",
+    label: "Website migration demonstration: an outdoor store’s redirect map, staging checks and Search Console after launch",
     identity: { mark: "F", name: "Fenlowe Outdoor", line: "fenlowe.example", color: "#365314" },
     scenes: [
       {
@@ -220,7 +220,7 @@ export const USE_CASE_DEMOS: Record<string, Demo> = {
   /* An eyewear brand: budget raised in steps, then the marginal cost guardrail. */
   "scaling-paid-media": {
     tagline: "Better inputs are.",
-    label: "Scaling demonstration: an eyewear brand's ad account raised in steps and its cost guardrail",
+    label: "Scaling demonstration: an eyewear brand’s ad account raised in steps and its cost guardrail",
     identity: { mark: "T", name: "Trovella", line: "trovella.example", color: "#1e3a8a" },
     scenes: [
       {
@@ -305,7 +305,7 @@ export const USE_CASE_DEMOS: Record<string, Demo> = {
   /* A recipe publisher: where it fell in Search Console, each hypothesis tested in the team's channel, then the recovery. */
   "organic-traffic-drop": {
     tagline: "Find out why first.",
-    label: "Traffic drop demonstration: a recipe site's fall located in Search Console, the causes tested and the recovery",
+    label: "Traffic drop demonstration: a recipe site’s fall located in Search Console, the causes tested and the recovery",
     identity: { mark: "H", name: "Hearthwick", line: "Recipes · hearthwick.example", color: "#9f1239" },
     scenes: [
       {
@@ -408,7 +408,7 @@ export const USE_CASE_DEMOS: Record<string, Demo> = {
   /* A payroll API after its Series A: channels tested, then payback in finance's model. */
   "post-funding-growth": {
     tagline: "Build what repeats.",
-    label: "Post-funding demonstration: a payroll API's channel tests and payback by channel in the finance model",
+    label: "Post-funding demonstration: a payroll API’s channel tests and payback by channel in the finance model",
     identity: { mark: "N", name: "Nimbrel", line: "Payroll API · nimbrel.example", color: "#4338ca" },
     scenes: [
       {
@@ -481,7 +481,7 @@ export const USE_CASE_DEMOS: Record<string, Demo> = {
   /* A credit union's team of four: gaps mapped, then the runbook handed over. */
   "in-house-team-support": {
     tagline: "The team you already have.",
-    label: "Team support demonstration: a credit union's coverage map and a runbook handed over to the team",
+    label: "Team support demonstration: a credit union’s coverage map and a runbook handed over to the team",
     identity: { mark: "Q", name: "Quenlow Credit Union", line: "Marketing team of four", color: "#0e7490" },
     scenes: [
       {
@@ -532,7 +532,7 @@ export const USE_CASE_DEMOS: Record<string, Demo> = {
             ]}
             comments={[
               { who: "Team lead", color: "#d3e8ee", role: "Quenlow", text: "We ran the last rate change ourselves with this. Took an hour.", at: 900, resolve: 2000 },
-              { who: "Marketing coordinator", color: "#e9dcc4", role: "Quenlow", text: "Added the refi rule from Tuesday's session.", at: 2600, reply: { who: "Specialist", color: "#e4e2dc", text: "Good. That one's yours now.", at: 3500 } },
+              { who: "Marketing coordinator", color: "#e9dcc4", role: "Quenlow", text: "Added the refi rule from Tuesday’s session.", at: 2600, reply: { who: "Specialist", color: "#e4e2dc", text: "Good. That one’s yours now.", at: 3500 } },
             ]}
           />
         ),

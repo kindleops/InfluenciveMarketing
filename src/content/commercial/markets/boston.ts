@@ -29,7 +29,7 @@ export const boston: LocationPage = {
   market: {
     heading: "An economy that grew out of its labs and teaching hospitals.",
     body: [
-      "Boston's growth has long radiated out from its universities and hospitals. Kendall Square and its neighbors hold a dense cluster of biotech and pharmaceutical companies, the Longwood Medical Area anchors academic medicine, and the Route 128 corridor carries decades of software and hardware firms, now joined by robotics companies spun out of local research. Asset managers and insurers add a sizable financial district downtown.",
+      "Boston’s growth has long radiated out from its universities and hospitals. Kendall Square and its neighbors hold a dense cluster of biotech and pharmaceutical companies, the Longwood Medical Area anchors academic medicine, and the Route 128 corridor carries decades of software and hardware firms, now joined by robotics companies spun out of local research. Asset managers and insurers add a sizable financial district downtown.",
       "What ties these together is expertise. The people evaluating a purchase are scientists, clinicians, engineers, grant administrators and portfolio managers, many with advanced degrees and a low tolerance for vague language. Precision, credible evidence and an honest account of what a product does persuade them; adjectives do not.",
       "Decisions are collective and slow. An instrument, a clinical software contract or a warehouse robotics pilot moves through technical evaluation, budget approval and legal review. Marketing in this region has to hold interest across many months and hand each member of the buying group the material they need.",
     ],
@@ -71,7 +71,7 @@ export const boston: LocationPage = {
     },
     {
       industry: "home-services",
-      note: "The region's older housing stock sustains demand for premium renovation, roofing and heating work, where one project can justify serious marketing investment.",
+      note: "The region’s older housing stock sustains demand for premium renovation, roofing and heating work, where one project can justify serious marketing investment.",
     },
   ],
   rules: [
@@ -131,7 +131,7 @@ export const boston: LocationPage = {
     },
     {
       q: "Do you work with universities and research institutes?",
-      a: "Yes, where there's a concrete goal like graduate enrollment, executive education or industry partnerships. We fit enrollment- and revenue-driven programs better than general awareness work.",
+      a: "Yes, where there’s a concrete goal like graduate enrollment, executive education or industry partnerships. We fit enrollment- and revenue-driven programs better than general awareness work.",
     },
   ],
   related: {

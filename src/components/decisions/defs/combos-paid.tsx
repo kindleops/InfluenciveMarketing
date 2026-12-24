@@ -24,7 +24,7 @@ export const PAID_DEMOS: Record<string, Demo> = {
   /* A running-shoe store: labels in the feed, campaigns split by margin, then revenue read for new customers only. */
   "paid-media/ecommerce": {
     tagline: "Feed first, then bids.",
-    label: "Paid media demonstration: a shoe store's product feed, its campaigns, and revenue by campaign type for new customers only",
+    label: "Paid media demonstration: a shoe store’s product feed, its campaigns, and revenue by campaign type for new customers only",
     identity: { mark: "W", name: "Wendle", line: "wendle.example", color: "#c2410c" },
     scenes: [
       {
@@ -39,8 +39,8 @@ export const PAID_DEMOS: Record<string, Demo> = {
             widths={["minmax(0, 1.7fr)", "minmax(0, 0.9fr)", "minmax(0, 0.9fr)", "minmax(0, 1fr)"]}
             wide={[2]}
             rows={[
-              ["Trail Runner 4, women's", "High", "Low", { v: "", to: "push", at: 1100, tone: "good", cue: true }],
-              ["Road Tempo 2, men's", "High", "Medium", { v: "", to: "push", at: 1500, tone: "good" }],
+              ["Trail Runner 4, women’s", "High", "Low", { v: "", to: "push", at: 1100, tone: "good", cue: true }],
+              ["Road Tempo 2, men’s", "High", "Medium", { v: "", to: "push", at: 1500, tone: "good" }],
               ["Court Classic, white", "Low", "High", { v: "", to: "hold", at: 1900, tone: "warn" }],
               ["Trail Runner 3, clearance", "Low", "Low", { v: "", to: "clear", at: 2300 }],
               ["Recovery Slide", "Medium", "Low", { v: "", to: "steady", at: 2700 }],
@@ -81,7 +81,7 @@ export const PAID_DEMOS: Record<string, Demo> = {
             total={{ label: "Margin after ads", value: 48600, from: 31200, prefix: "$", at: 2200 }}
             campaigns={[
               { name: "Shopping: high-margin road", type: "Shopping", on: true, budget: "$1,800/day", goal: "Margin", result: "1,140", cost: "$22,400" },
-              { name: "Performance Max: core", type: "Performance Max", on: true, budget: "$2,400/day", goal: "Revenue", result: "1,602", cost: "$19,100", edit: { at: 1100, field: "goal", to: "Margin after returns" }, note: "Goal now counts margin after expected returns, from the feed's labels." },
+              { name: "Performance Max: core", type: "Performance Max", on: true, budget: "$2,400/day", goal: "Revenue", result: "1,602", cost: "$19,100", edit: { at: 1100, field: "goal", to: "Margin after returns" }, note: "Goal now counts margin after expected returns, from the feed’s labels." },
               { name: "Performance Max: clearance", type: "Performance Max", on: true, budget: "$900/day", goal: "Revenue", result: "688", cost: "$1,900", flip: 1700 },
               { name: "Search: brand", type: "Search", on: true, budget: "$300/day", goal: "Purchases", result: "940", cost: "$5,200" },
             ]}
@@ -142,7 +142,7 @@ export const PAID_DEMOS: Record<string, Demo> = {
   /* Freight audit software: CRM stages back to the platforms, campaigns bid on opportunities, then the deal record. */
   "paid-media/b2b-saas": {
     tagline: "Optimized to the deal.",
-    label: "Paid media demonstration: a software company's CRM signals, campaigns and an opportunity record",
+    label: "Paid media demonstration: a software company’s CRM signals, campaigns and an opportunity record",
     identity: { mark: "S", name: "Stackmoor", line: "stackmoor.example", color: "#334e9e" },
     scenes: [
       {
@@ -230,7 +230,7 @@ export const PAID_DEMOS: Record<string, Demo> = {
   /* An HVAC company: repair and replacement apart, every call matched, then the dispatch board. */
   "paid-media/home-services": {
     tagline: "Paid by the booked job.",
-    label: "Paid media demonstration: an HVAC company's campaigns, call matching and tomorrow's dispatch board",
+    label: "Paid media demonstration: an HVAC company’s campaigns, call matching and tomorrow’s dispatch board",
     identity: { mark: "C", name: "Corbel Heating & Air", line: "Raleigh and Durham, North Carolina", color: "#a3361f" },
     scenes: [
       {
@@ -321,7 +321,7 @@ export const PAID_DEMOS: Record<string, Demo> = {
   /* A business checking app: claims reviewed with compliance, campaigns on funded accounts, then the cohorts. */
   "paid-media/fintech": {
     tagline: "Growth inside the lines.",
-    label: "Paid media demonstration: a business banking app's ad copy in compliance review, campaigns and cohorts",
+    label: "Paid media demonstration: a business banking app’s ad copy in compliance review, campaigns and cohorts",
     identity: { mark: "P", name: "Penmoss", line: "penmoss.example", color: "#1f4f46" },
     scenes: [
       {
@@ -338,7 +338,7 @@ export const PAID_DEMOS: Record<string, Demo> = {
               { kind: "h2", runs: ["Headline A"] },
               { kind: "p", runs: [{ del: "No fees, ever.", at: 1200 }, { ins: "No monthly fees.", at: 1400 }, " Fee schedule in the app."] },
               { kind: "h2", runs: ["Headline B"] },
-              { kind: "p", runs: ["Business checking ", { del: "that's FDIC insured", at: 2100 }, { ins: "with banking by our partner bank, Member FDIC", at: 2300 }, "."] },
+              { kind: "p", runs: ["Business checking ", { del: "that’s FDIC insured", at: 2100 }, { ins: "with banking by our partner bank, Member FDIC", at: 2300 }, "."] },
               { kind: "h2", runs: ["Primary text"] },
               { kind: "p", runs: [{ del: "Open an account in minutes.", at: 3000 }, { ins: "Apply in minutes.", at: 3200 }, " Approval depends on verification."] },
             ]}

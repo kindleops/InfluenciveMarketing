@@ -29,8 +29,8 @@ export const austin: LocationPage = {
   market: {
     heading: "A startup city with a state capital attached.",
     body: [
-      "Austin combines state government, the University of Texas and one of the country's busiest technology scenes. Large tech employers have built major campuses here, semiconductor manufacturing has expanded along the corridor to the northeast, and a steady flow of venture-backed startups keeps the SaaS, fintech and health-tech communities crowded.",
-      "That creates an unusual buyer profile. A SaaS company headquartered off South Congress may have almost no customers in Texas; its market is national or global, and \"Austin\" matters mainly for hiring and investor relationships. Meanwhile, homeowners in Cedar Park, Georgetown or Dripping Springs are spending real money on builders, remodelers, lawyers and specialists in a region that has spread along I-35 and out toward the Hill Country.",
+      "Austin combines state government, the University of Texas and one of the country’s busiest technology scenes. Large tech employers have built major campuses here, semiconductor manufacturing has expanded along the corridor to the northeast, and a steady flow of venture-backed startups keeps the SaaS, fintech and health-tech communities crowded.",
+      "That creates an unusual buyer profile. A SaaS company headquartered off South Congress may have almost no customers in Texas; its market is national or global, and “Austin” matters mainly for hiring and investor relationships. Meanwhile, homeowners in Cedar Park, Georgetown or Dripping Springs are spending real money on builders, remodelers, lawyers and specialists in a region that has spread along I-35 and out toward the Hill Country.",
       "For growth, the question is which game you are playing. Software companies need positioning that stands out in a category full of well-funded peers, and measurement that survives a board meeting. Local firms need to own their corridor before they chase the whole metro.",
     ],
   },
@@ -38,7 +38,7 @@ export const austin: LocationPage = {
     {
       title: "Local SEO rarely matters for SaaS here",
       detail:
-        "For product companies, ranking for \"Austin\" does little. Category, comparison and integration searches decide pipeline, so we plan organic search around the buyer's problem and not the company's address.",
+        "For product companies, ranking for “Austin” does little. Category, comparison and integration searches decide pipeline, so we plan organic search around the buyer’s problem and not the company’s address.",
     },
     {
       title: "Talent-rich teams want a partner, not a vendor",
@@ -78,7 +78,7 @@ export const austin: LocationPage = {
     {
       title: "The Texas Data Privacy and Security Act",
       detail:
-        "Texas's comprehensive privacy law gives residents rights to opt out of targeted advertising, data sales and certain profiling, and requires consent before processing sensitive data. It sets no revenue figure of its own. Instead it generally exempts businesses that the U.S. Small Business Administration counts as small, though even those need consent before they sell sensitive data. Ask counsel which side of that line you are on. If you are covered, consent banners, cookie tools and ad-platform settings should reflect it.",
+        "Texas’s comprehensive privacy law gives residents rights to opt out of targeted advertising, data sales and certain profiling, and requires consent before processing sensitive data. It sets no revenue figure of its own. Instead it generally exempts businesses that the U.S. Small Business Administration counts as small, though even those need consent before they sell sensitive data. Ask counsel which side of that line you are on. If you are covered, consent banners, cookie tools and ad-platform settings should reflect it.",
     },
     {
       title: "Biometric identifiers need explicit handling",

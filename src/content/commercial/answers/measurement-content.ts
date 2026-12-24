@@ -108,7 +108,7 @@ export const measurementContentAnswers: AnswerPage[] = [
     ],
     sections: [
       {
-        heading: "What are the most common reasons a website doesn't convert?",
+        heading: "What are the most common reasons a website doesn’t convert?",
         body: [
           "Most conversion problems fall into a few groups, and each leaves a different fingerprint in your data. Matching the symptom to the likely cause saves weeks of guessing.",
         ],
@@ -142,8 +142,8 @@ export const measurementContentAnswers: AnswerPage[] = [
       {
         heading: "How do you increase conversion rate once you know the cause?",
         body: [
-          "Fix the constraint you found, in order of likely impact. If traffic is the issue, change targeting or send it to a page that matches its intent. If clarity is the issue, rewrite the headline and first screen around the customer's problem and the outcome you deliver. If trust is the issue, add evidence a skeptic would accept.",
-          "Where you have enough volume, test changes against the current version so you know what worked. Where you don't, make one substantial change at a time and compare a few weeks before and after, watching lead quality as closely as lead count.",
+          "Fix the constraint you found, in order of likely impact. If traffic is the issue, change targeting or send it to a page that matches its intent. If clarity is the issue, rewrite the headline and first screen around the customer’s problem and the outcome you deliver. If trust is the issue, add evidence a skeptic would accept.",
+          "Where you have enough volume, test changes against the current version so you know what worked. Where you don’t, make one substantial change at a time and compare a few weeks before and after, watching lead quality as closely as lead count.",
         ],
       },
     ],
@@ -154,7 +154,7 @@ export const measurementContentAnswers: AnswerPage[] = [
       },
       {
         q: "What makes a good landing page?",
-        a: "One job, one audience and one next step. A good landing page repeats the promise that brought the visitor, explains the offer in plain words, shows proof a skeptic would believe, answers the main objections, and makes acting easy on a phone. Everything that doesn't serve that job is a candidate for removal.",
+        a: "One job, one audience and one next step. A good landing page repeats the promise that brought the visitor, explains the offer in plain words, shows proof a skeptic would believe, answers the main objections, and makes acting easy on a phone. Everything that doesn’t serve that job is a candidate for removal.",
       },
       {
         q: "Will a website redesign fix low conversions?",
@@ -223,7 +223,7 @@ export const measurementContentAnswers: AnswerPage[] = [
       {
         heading: "How do you reduce customer acquisition cost?",
         body: [
-          "Lowering CAC is usually about waste and conversion, not squeezing bids. The biggest gains tend to come from stopping spend that doesn't produce customers and from converting more of the demand you already have.",
+          "Lowering CAC is usually about waste and conversion, not squeezing bids. The biggest gains tend to come from stopping spend that doesn’t produce customers and from converting more of the demand you already have.",
         ],
         list: [
           "Cut campaigns, keywords and audiences that generate leads but not customers",
@@ -245,7 +245,7 @@ export const measurementContentAnswers: AnswerPage[] = [
       },
       {
         q: "How do you reduce customer acquisition cost?",
-        a: "Stop paying for leads that never become customers, raise conversion at each stage from click to close, follow up faster, and grow channels that don't charge per click. Sending closed-deal data back to ad platforms also helps them find more buyers like the ones who paid.",
+        a: "Stop paying for leads that never become customers, raise conversion at each stage from click to close, follow up faster, and grow channels that don’t charge per click. Sending closed-deal data back to ad platforms also helps them find more buyers like the ones who paid.",
       },
       {
         q: "Is CAC the same as cost per lead?",
@@ -291,7 +291,7 @@ export const measurementContentAnswers: AnswerPage[] = [
       {
         heading: "Why is 3:1 only a starting point?",
         body: [
-          "The rule of thumb became popular as a quick check that a business isn't paying more for customers than they are worth. It is useful for that, but it hides several judgment calls.",
+          "The rule of thumb became popular as a quick check that a business isn’t paying more for customers than they are worth. It is useful for that, but it hides several judgment calls.",
         ],
         list: [
           "LTV is often inflated by using revenue instead of gross margin",
@@ -436,7 +436,7 @@ export const measurementContentAnswers: AnswerPage[] = [
     secondaryQueries: ["what is incrementality testing in marketing"],
     updated: "2026-09-30",
     shortAnswer:
-      "Incrementality testing measures how many sales or leads a marketing activity actually caused, by comparing a group that was exposed to it with a similar group that wasn't. The difference between the two groups is the incremental lift. It answers the question attribution cannot: how much of this would have happened anyway if we had never run the ads?",
+      "Incrementality testing measures how many sales or leads a marketing activity actually caused, by comparing a group that was exposed to it with a similar group that wasn’t. The difference between the two groups is the incremental lift. It answers the question attribution cannot: how much of this would have happened anyway if we had never run the ads?",
     keyPoints: [
       "Attribution shows which ads touched a buyer; incrementality shows which ads changed the outcome.",
       "Every test needs a control group that is held back from the activity but otherwise comparable.",
@@ -460,7 +460,7 @@ export const measurementContentAnswers: AnswerPage[] = [
           caption: "Common incrementality test designs",
           columns: ["Design", "How it works", "Best for", "Watch out for"],
           rows: [
-            ["Geo holdout", "Ads run in some regions and pause in matched others", "Channels you can't track per person, including TV and radio", "Regions that differ in ways beyond the test"],
+            ["Geo holdout", "Ads run in some regions and pause in matched others", "Channels you can’t track per person, including TV and radio", "Regions that differ in ways beyond the test"],
             ["Audience holdout", "A random slice of the target audience never sees the ads", "Paid social and display", "Platform-run studies grade their own homework"],
             ["On/off test", "Activity pauses for a period, then resumes", "Quick reads on branded search or email", "Seasonality and other changes in the same weeks"],
           ],
@@ -476,7 +476,7 @@ export const measurementContentAnswers: AnswerPage[] = [
       {
         heading: "What do you do with the result?",
         body: [
-          "Convert the lift into an incremental cost per customer and compare it with what a customer is worth. That, not the platform's reported figure, is the basis for budget decisions.",
+          "Convert the lift into an incremental cost per customer and compare it with what a customer is worth. That, not the platform’s reported figure, is the basis for budget decisions.",
           "For example, a retargeting program reports 400 conversions a month on $8,000 of spend, which looks like $20 each. A holdout test shows only 100 of those purchases would not have happened without the ads. The incremental cost is $80 per conversion. It may still be worth running, but it now competes for budget on honest terms.",
         ],
       },
@@ -514,12 +514,12 @@ export const measurementContentAnswers: AnswerPage[] = [
     topic: "Measurement",
     metaTitle: "What Is Marketing Mix Modeling (MMM)? How It Works",
     metaDescription:
-      "Marketing mix modeling estimates each channel's contribution to sales from aggregate data, not user tracking. How MMM works, what it needs, and when it pays off.",
+      "Marketing mix modeling estimates each channel’s contribution to sales from aggregate data, not user tracking. How MMM works, what it needs, and when it pays off.",
     primaryQuery: "what is marketing mix modeling",
     secondaryQueries: ["how does marketing mix modeling work", "what is mmm in marketing attribution"],
     updated: "2026-09-30",
     shortAnswer:
-      "Marketing mix modeling (MMM) is a statistical method that estimates how much each marketing channel contributed to sales using aggregate weekly or daily data instead of tracking individual users. It relates spend in each channel, along with factors like pricing, seasonality and promotions, to outcomes over time, then estimates each channel's contribution and the point where extra spend stops paying off.",
+      "Marketing mix modeling (MMM) is a statistical method that estimates how much each marketing channel contributed to sales using aggregate weekly or daily data instead of tracking individual users. It relates spend in each channel, along with factors like pricing, seasonality and promotions, to outcomes over time, then estimates each channel’s contribution and the point where extra spend stops paying off.",
     keyPoints: [
       "MMM works from totals over time, so it needs no cookies, device IDs or user-level tracking.",
       "It covers channels attribution struggles with, such as TV, radio, podcasts and out-of-home.",
@@ -561,7 +561,7 @@ export const measurementContentAnswers: AnswerPage[] = [
       {
         heading: "When is marketing mix modeling worth doing?",
         body: [
-          "MMM pays off when you spend meaningfully across several channels, including some that can't be tracked per person, and the budget questions are large enough to justify the effort. It struggles when spend has barely changed over time, because the model cannot learn from variation that never happened.",
+          "MMM pays off when you spend meaningfully across several channels, including some that can’t be tracked per person, and the budget questions are large enough to justify the effort. It struggles when spend has barely changed over time, because the model cannot learn from variation that never happened.",
           "The practice has become more accessible since Meta and Google released open-source MMM tools, but the hard work remains the same: clean data, sensible assumptions and a team that will act on the output.",
         ],
       },
@@ -569,7 +569,7 @@ export const measurementContentAnswers: AnswerPage[] = [
     faqs: [
       {
         q: "What is MMM in marketing attribution?",
-        a: "MMM stands for marketing mix modeling, a top-down approach to attribution. Rather than following individual clicks, it estimates each channel's contribution from how total sales moved with spend over time. It is often paired with bottom-up attribution and incrementality tests to cross-check results.",
+        a: "MMM stands for marketing mix modeling, a top-down approach to attribution. Rather than following individual clicks, it estimates each channel’s contribution from how total sales moved with spend over time. It is often paired with bottom-up attribution and incrementality tests to cross-check results.",
       },
       {
         q: "How much data do you need for marketing mix modeling?",
@@ -604,7 +604,7 @@ export const measurementContentAnswers: AnswerPage[] = [
     secondaryQueries: ["does content marketing still work", "how often should i blog for seo"],
     updated: "2026-09-30",
     shortAnswer:
-      "Blogging is still worth it when each post answers a question your buyers actually search for, draws on expertise or data others can't copy, and leads to a page that sells. It is rarely worth it as a schedule of generic articles, which AI answers now summarize without sending a click. Whether it pays for you depends on search demand in your topic, your site's authority and your patience.",
+      "Blogging is still worth it when each post answers a question your buyers actually search for, draws on expertise or data others can’t copy, and leads to a page that sells. It is rarely worth it as a schedule of generic articles, which AI answers now summarize without sending a click. Whether it pays for you depends on search demand in your topic, your site’s authority and your patience.",
     keyPoints: [
       "Generic explainers lose clicks to AI summaries; first-hand experience, original data and clear opinions still earn them.",
       "A blog works best as organized topic coverage tied to commercial pages, not as a stream of unrelated posts.",
@@ -616,7 +616,7 @@ export const measurementContentAnswers: AnswerPage[] = [
         heading: "What has changed for blogs since AI answers?",
         body: [
           "Search engines and AI assistants now answer simple questions directly. A post that only defines a term or repeats what ten other pages say is easy to summarize, so it earns fewer visits than it once did.",
-          "What still earns clicks and citations is content an AI can't assemble from the average of the web: specific experience, numbers you collected, worked examples, strong comparisons and honest opinions. Those same qualities also make a page more likely to be quoted as a source.",
+          "What still earns clicks and citations is content an AI can’t assemble from the average of the web: specific experience, numbers you collected, worked examples, strong comparisons and honest opinions. Those same qualities also make a page more likely to be quoted as a source.",
         ],
       },
       {
@@ -782,7 +782,7 @@ export const measurementContentAnswers: AnswerPage[] = [
       {
         heading: "What are the stages of the customer lifecycle?",
         body: [
-          "Stage names vary by business, but the pattern is consistent: someone discovers you, tries you, forms a habit, and eventually either stays loyal or drifts away. Each stage has a different question on the customer's mind, and the messaging should answer it.",
+          "Stage names vary by business, but the pattern is consistent: someone discovers you, tries you, forms a habit, and eventually either stays loyal or drifts away. Each stage has a different question on the customer’s mind, and the messaging should answer it.",
         ],
         table: {
           caption: "Lifecycle stages and what each one needs",
@@ -800,7 +800,7 @@ export const measurementContentAnswers: AnswerPage[] = [
         heading: "How is lifecycle marketing different from email marketing?",
         body: [
           "Email is a channel; lifecycle marketing is a strategy that can use it. A newsletter sent to the whole list on Tuesday is email marketing. A message sent to each customer three weeks after their first order, suggesting what people typically buy next, is lifecycle marketing.",
-          "In practice the two overlap heavily, because email is where most lifecycle programs live. The difference is the organizing principle: lifecycle work starts from the customer's stage and behavior, then chooses the channel, whether that is email, SMS, an in-app prompt or a call from sales.",
+          "In practice the two overlap heavily, because email is where most lifecycle programs live. The difference is the organizing principle: lifecycle work starts from the customer’s stage and behavior, then chooses the channel, whether that is email, SMS, an in-app prompt or a call from sales.",
         ],
       },
       {
@@ -813,7 +813,7 @@ export const measurementContentAnswers: AnswerPage[] = [
           "Find the stage with the biggest drop-off, often between first and second purchase or during onboarding",
           "Build the flow for that stage first, with a clear goal and a holdout group to measure it",
           "Connect your store, product or CRM data so triggers fire on real behavior",
-          "Review results monthly and retire messages that don't move people forward",
+          "Review results monthly and retire messages that don’t move people forward",
         ],
       },
     ],
@@ -824,7 +824,7 @@ export const measurementContentAnswers: AnswerPage[] = [
       },
       {
         q: "What is customer lifecycle marketing?",
-        a: "It is the same idea viewed from the customer's side: mapping the stages a customer moves through, from first contact to loyalty or departure, and planning communication for each. The term emphasizes the full relationship rather than any single channel or campaign.",
+        a: "It is the same idea viewed from the customer’s side: mapping the stages a customer moves through, from first contact to loyalty or departure, and planning communication for each. The term emphasizes the full relationship rather than any single channel or campaign.",
       },
       {
         q: "Which lifecycle flows should I build first?",

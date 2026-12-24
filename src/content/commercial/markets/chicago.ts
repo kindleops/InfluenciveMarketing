@@ -24,7 +24,7 @@ export const chicago: LocationPage = {
     eyebrow: "Chicago · Illinois",
     title: ["Chicago marketing", "for food, freight, finance and law"],
     lead:
-      "Chicago's economy is unusually broad: derivatives, packaged foods, logistics, legal work, manufacturing. For companies across the city, the collar counties and Northwest Indiana, we build the systems that turn attention into qualified revenue.",
+      "Chicago’s economy is unusually broad: derivatives, packaged foods, logistics, legal work, manufacturing. For companies across the city, the collar counties and Northwest Indiana, we build the systems that turn attention into qualified revenue.",
   },
   market: {
     heading: "A diversified economy with a practical buyer.",
@@ -43,12 +43,12 @@ export const chicago: LocationPage = {
     {
       title: "Legal auctions in Cook County are heavy",
       detail:
-        "Personal injury, workers' compensation and business litigation keywords are expensive here. Firms need a clear view of cost per signed case, not cost per call, before they scale spend.",
+        "Personal injury, workers’ compensation and business litigation keywords are expensive here. Firms need a clear view of cost per signed case, not cost per call, before they scale spend.",
     },
     {
       title: "A natural test market",
       detail:
-        "The metro's size and demographic range make it a common proving ground for packaged goods and retail concepts. Geo-split tests using Chicago as one cell can inform national budget decisions.",
+        "The metro’s size and demographic range make it a common proving ground for packaged goods and retail concepts. Geo-split tests using Chicago as one cell can inform national budget decisions.",
     },
     {
       title: "Winter reshapes the calendar",
@@ -67,7 +67,7 @@ export const chicago: LocationPage = {
     },
     {
       industry: "law-firms",
-      note: "The legal market spans large corporate firms and aggressive plaintiffs' practices; both depend on visible expertise and disciplined intake.",
+      note: "The legal market spans large corporate firms and aggressive plaintiffs’ practices; both depend on visible expertise and disciplined intake.",
     },
     {
       industry: "multi-location",
@@ -107,14 +107,14 @@ export const chicago: LocationPage = {
     heading: "Central Time hours and reporting in operating terms.",
     body: [
       "Chicago engagements run on Central Time, which sits in the middle of the national business day and makes it easy to include colleagues on either coast. Expect a fixed working session every week, a written weekly update with a running log of what changed and why, a monthly review of spend against pipeline and cost per acquisition, and a quarterly planning session that checks the program against seasonality, retail resets and the budget your finance team has actually approved.",
-      "Many companies here run lean marketing teams inside operations-heavy businesses. We fit around that: we take on the execution your people don't have hours for, leave documentation so nothing depends on us alone, and report in the language your plant managers, controllers and operating partners already use. Decisions sit with one accountable owner, and we keep account managers and inside sales in the loop so campaigns follow the freight lanes, product lines and accounts they are actually working.",
+      "Many companies here run lean marketing teams inside operations-heavy businesses. We fit around that: we take on the execution your people don’t have hours for, leave documentation so nothing depends on us alone, and report in the language your plant managers, controllers and operating partners already use. Decisions sit with one accountable owner, and we keep account managers and inside sales in the loop so campaigns follow the freight lanes, product lines and accounts they are actually working.",
     ],
   },
   services: ["paid-media", "marketing-analytics", "seo", "email-marketing"],
   faqs: [
     {
       q: "Should we advertise to the whole Chicago metro or by suburb?",
-      a: "Usually by corridor. Demand, competition and drive times differ sharply between the North Shore, the western suburbs, the southwest side and Northwest Indiana, and a single metro-wide campaign tends to overspend where you can't serve well. We start with the areas that already produce your best customers and widen from there.",
+      a: "Usually by corridor. Demand, competition and drive times differ sharply between the North Shore, the western suburbs, the southwest side and Northwest Indiana, and a single metro-wide campaign tends to overspend where you can’t serve well. We start with the areas that already produce your best customers and widen from there.",
     },
     {
       q: "Do you work with manufacturers and logistics companies?",

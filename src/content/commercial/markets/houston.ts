@@ -29,7 +29,7 @@ export const houston: LocationPage = {
   market: {
     heading: "Energy money, medical depth and a very wide map.",
     body: [
-      "Houston's economy still turns on energy — upstream and midstream oil and gas, refining and petrochemicals along the Ship Channel, and a growing set of companies working on carbon capture, hydrogen and power. The Port of Houston makes it a trade and logistics hub, and the Texas Medical Center gives it an unusually deep concentration of hospitals, specialists and research.",
+      "Houston’s economy still turns on energy — upstream and midstream oil and gas, refining and petrochemicals along the Ship Channel, and a growing set of companies working on carbon capture, hydrogen and power. The Port of Houston makes it a trade and logistics hub, and the Texas Medical Center gives it an unusually deep concentration of hospitals, specialists and research.",
       "The metro is famously spread out and has no conventional zoning, so homes, clinics, businesses and industry sit close together in patterns that do not follow neat district lines. Communities like Katy, Sugar Land, The Woodlands and Pearland function as cities in their own right. Its population is remarkably diverse, with a very large Spanish-speaking community and many other languages spoken at home.",
       "For a growth plan, that means three decisions come first: which language each audience should meet you in, how far across the map your offer really travels, and whether you are selling to an engineer with a procurement process or to a family choosing a surgeon, lawyer or contractor.",
     ],
@@ -88,7 +88,7 @@ export const houston: LocationPage = {
     {
       title: "Texas health privacy reaches further than HIPAA",
       detail:
-        "Texas's medical records privacy law defines a covered entity more broadly than federal law does, and it applies to many organizations that handle health information. For practices and clinics, that is a reason to be conservative about tracking pixels, form data and retargeting audiences on health pages.",
+        "Texas’s medical records privacy law defines a covered entity more broadly than federal law does, and it applies to many organizations that handle health information. For practices and clinics, that is a reason to be conservative about tracking pixels, form data and retargeting audiences on health pages.",
     },
     {
       title: "Same claims, both languages",
@@ -112,7 +112,7 @@ export const houston: LocationPage = {
     heading: "Central Time hours, bilingual sign-off, storm-ready.",
     body: [
       "Houston engagements run on Central Time, with a standing weekly working session alongside the person who owns growth on your side — often a practice administrator, an intake manager at a firm, or a business-development lead at an engineering or energy-services company. A written update follows every week: spend, calls and forms by language and by ring of the map, and what changed. Monthly reviews tie leads to signed cases, booked procedures or awarded bids; quarterly reviews reset the plan, and one of them always lands before June so hurricane-season budgets and pause rules are agreed early.",
-      "Approvals follow the industry. Law-firm ads go through the attorney responsible for State Bar filing before they run; medical copy goes to whoever signs off on clinical claims; Spanish copy gets a native-speaker review, arranged when we scope the work, and is then approved by your own bilingual staff. For technical buyers in energy and industrial services, we work from your engineers' notes and send drafts back to them for accuracy, so the content reads like it came from people who know the equipment, and your sales team gets pages they can actually send to a procurement contact.",
+      "Approvals follow the industry. Law-firm ads go through the attorney responsible for State Bar filing before they run; medical copy goes to whoever signs off on clinical claims; Spanish copy gets a native-speaker review, arranged when we scope the work, and is then approved by your own bilingual staff. For technical buyers in energy and industrial services, we work from your engineers’ notes and send drafts back to them for accuracy, so the content reads like it came from people who know the equipment, and your sales team gets pages they can actually send to a procurement contact.",
     ],
   },
   services: ["paid-media", "local-seo", "seo", "cro", "marketing-analytics"],

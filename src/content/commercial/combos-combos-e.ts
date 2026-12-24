@@ -18,9 +18,9 @@ export const combosE: ComboPage[] = [
     lead:
       "Software is bought by committees who read before they ever talk to sales. SaaS content marketing writes what those readers need to decide, from what your own experts know, and follows it into the deals it touches.",
     angle: [
-      "Generic articles about a category are what AI answers now summarize without sending anyone to the source, and they were never what a buying committee read to decide. A finance lead, an operations manager and an IT reviewer each want something specific: how the problem is solved in practice, what the product does about it, what it costs to switch and what security will ask. The content that earns attention in software explains the work the product touches better than the buyer's own team could, with worked examples, real screens and opinions a sales engineer would stand behind.",
+      "Generic articles about a category are what AI answers now summarize without sending anyone to the source, and they were never what a buying committee read to decide. A finance lead, an operations manager and an IT reviewer each want something specific: how the problem is solved in practice, what the product does about it, what it costs to switch and what security will ask. The content that earns attention in software explains the work the product touches better than the buyer’s own team could, with worked examples, real screens and opinions a sales engineer would stand behind.",
       "That knowledge lives with product managers, solutions engineers and customer success, not with a freelance writer. A SaaS content program runs on short interviews, call recordings and support tickets: the questions that come up on discovery calls become articles, the objections that stall deals become comparison pages and one-pagers, and the spreadsheets customers rebuild by hand become templates and calculators that lead into the product.",
-      "Most of the influence never shows in last-click analytics. A controller reads three guides over a month, forwards one to a colleague, and books a demo from a branded search. The honest measures are the ones that see that path: pipeline from opportunities whose contacts read content first, a free-text 'How did you hear about us?' field on the demo form, and how often reps send a piece during an open deal.",
+      "Most of the influence never shows in last-click analytics. A controller reads three guides over a month, forwards one to a colleague, and books a demo from a branded search. The honest measures are the ones that see that path: pipeline from opportunities whose contacts read content first, a free-text “How did you hear about us?” field on the demo form, and how often reps send a piece during an open deal.",
     ],
     priorities: [
       {
@@ -78,7 +78,7 @@ export const combosE: ComboPage[] = [
         a: "Rarely by default. Gate the pieces where a form is a fair trade, such as original research or a detailed benchmark, and keep guides and templates open so they can travel inside a buying committee.",
       },
       {
-        q: "How do you show content's effect on revenue?",
+        q: "How do you show content’s effect on revenue?",
         a: "By joining content views to contacts and opportunities in the CRM, reading the self-reported source field on demo requests, and tracking which pieces reps send in active deals. Last-click reports alone understate it.",
       },
       {
@@ -128,7 +128,7 @@ export const combosE: ComboPage[] = [
       {
         title: "A nine-email drip on a timer",
         detail:
-          "Telling an active user to do something they did yesterday reads as if nobody is paying attention, and it trains them to ignore the product's email.",
+          "Telling an active user to do something they did yesterday reads as if nobody is paying attention, and it trains them to ignore the product’s email.",
       },
       {
         title: "One list for everything",
@@ -159,7 +159,7 @@ export const combosE: ComboPage[] = [
       },
       {
         q: "Should sales or marketing send the onboarding emails?",
-        a: "Marketing automation for self-serve accounts, and a salesperson's own messages once an account is owned. The handoff rule should live in the systems, so nobody receives both.",
+        a: "Marketing automation for self-serve accounts, and a salesperson’s own messages once an account is owned. The handoff rule should live in the systems, so nobody receives both.",
       },
     ],
   },
@@ -176,7 +176,7 @@ export const combosE: ComboPage[] = [
     angle: [
       "The conversion that matters in software happens after the website: a trial becomes a paying workspace two to four weeks on, or a demo becomes a qualified opportunity. Optimizing for form fills rewards changes that bring in more people who will never pay, such as removing every qualifying question or hiding the price. Each test needs a primary metric that reaches into the product or the CRM, which means sign-up events carry the experiment variant through to billing and to the opportunity record.",
       "Traffic is usually thinner than in retail. A pricing page with a few thousand visitors a month cannot support a test of button colors; it can support a test of what the page asks for, such as a card at sign-up or not, a trial or a demo for larger teams, or annual pricing shown first. Fewer, larger tests and research between them (session recordings, sales call notes, cancellation reasons) do more than a queue of small tweaks.",
-      "Larger buyers stall on questions the site could answer. Procurement and security teams want the SOC 2 report, data residency, single sign-on and a sample contract before they will let a trial matter. A pricing page that hides those behind 'Contact us' pushes serious accounts into a slow email thread; a trust center that releases the report under a click-through NDA, and a route to sales that books a call on the spot, keeps them moving.",
+      "Larger buyers stall on questions the site could answer. Procurement and security teams want the SOC 2 report, data residency, single sign-on and a sample contract before they will let a trial matter. A pricing page that hides those behind “Contact us” pushes serious accounts into a slow email thread; a trust center that releases the report under a click-through NDA, and a route to sales that books a call on the spot, keeps them moving.",
     ],
     priorities: [
       {
@@ -248,7 +248,7 @@ export const combosE: ComboPage[] = [
     primaryQuery: "marketing automation for saas",
     updated: "2026-12-18",
     lead:
-      "A software company's best lead is often already using the product. Marketing automation for SaaS reads fit and product usage together, decides who sales should call, and hands each lead over with the reason attached.",
+      "A software company’s best lead is often already using the product. Marketing automation for SaaS reads fit and product usage together, decides who sales should call, and hands each lead over with the reason attached.",
     angle: [
       "Classic lead scoring was built for gated downloads and webinar attendance, and it fills a sales queue with students and competitors. In a product-led or hybrid motion, the stronger signals come from inside the trial: a team invited colleagues, connected the integration the product depends on, or hit a plan limit. Those only mean something next to fit, such as company size, industry and the role of the person acting, so a score has two parts and the handoff rule needs both.",
       "Routing is where most handoffs fail. A lead from a company that already has an open opportunity should go to that owner, not to a new rep by round robin. A sign-up with a personal address needs matching to its company before it is scored. Territory, segment and existing accounts decide the owner; the task the rep receives should say which signals fired, which pages were read and whether the account has already asked for the security review.",
@@ -268,7 +268,7 @@ export const combosE: ComboPage[] = [
       {
         title: "Handoffs that carry the context",
         detail:
-          "The rep's task names the signals that fired, the pages read and any security or procurement request, so the first call starts where the buyer is.",
+          "The rep’s task names the signals that fired, the pages read and any security or procurement request, so the first call starts where the buyer is.",
       },
       {
         title: "A feedback loop from sales",
@@ -290,7 +290,7 @@ export const combosE: ComboPage[] = [
       {
         title: "Automations nobody owns",
         detail:
-          "Workflows added over years that overwrite each other's fields and change lifecycle stages, until nobody trusts what the CRM says.",
+          "Workflows added over years that overwrite each other’s fields and change lifecycle stages, until nobody trusts what the CRM says.",
       },
     ],
     measures: [
@@ -311,7 +311,7 @@ export const combosE: ComboPage[] = [
       },
       {
         q: "Where does AI help in marketing automation?",
-        a: "Summarizing an account's product activity for the rep, enriching records and drafting follow-ups. Each runs with rules about what it can write, and a person reviews anything that reaches a buyer.",
+        a: "Summarizing an account’s product activity for the rep, enriching records and drafting follow-ups. Each runs with rules about what it can write, and a person reviews anything that reaches a buyer.",
       },
     ],
   },
@@ -327,7 +327,7 @@ export const combosE: ComboPage[] = [
       "A fintech website is read twice: by people deciding whether to trust an app with their money, and by the compliance team at the partner bank. Fintech web design builds both readings in, so a new product page can ship without a scramble over disclosures.",
     angle: [
       "Disclosures are part of the layout, not a footer to fill in later. A savings page that states a rate has to call it the annual percentage yield, say whether it can change and carry the conditions that affect it; a card page that states a rate has to call it the APR and show whether it is variable, with the full terms table in the application. Those lines must be clear and conspicuous, which rules out the pale gray microcopy many templates use. Designing the rate and its terms as one component, fed from a single dated rate source, keeps every page consistent when the rate moves.",
-      "A fintech is not a bank, and the site has to say so in the right places. Deposit products name the partner bank that holds the money and carry 'Member FDIC' with them; the card, investing or rewards features, which deposit insurance does not cover, stay visibly separate from that statement. FDIC rules on misrepresenting deposit insurance apply to the fintech itself, and the partner bank's program agreement usually sets exact wording and requires its review before launch.",
+      "A fintech is not a bank, and the site has to say so in the right places. Deposit products name the partner bank that holds the money and carry “Member FDIC” with them; the card, investing or rewards features, which deposit insurance does not cover, stay visibly separate from that statement. FDIC rules on misrepresenting deposit insurance apply to the fintech itself, and the partner bank’s program agreement usually sets exact wording and requires its review before launch.",
       "Accessibility and privacy carry more weight here than on most sites. Applicants include older customers, people using screen readers and people on old phones with slow connections; the application flow, error messages and rate tables need to work with a keyboard and a screen reader to WCAG 2.2 AA. And what an applicant types is nonpublic personal information under the Gramm-Leach-Bliley Act: it should never reach analytics or advertising pixels, which shapes how the forms and tracking are built.",
     ],
     priorities: [
@@ -379,11 +379,11 @@ export const combosE: ComboPage[] = [
     faqs: [
       {
         q: "Does our partner bank have to approve the website?",
-        a: "Usually, yes. Most bank partnership agreements require the bank's compliance team to review marketing that describes its products, and they often specify the disclosure wording. We build that review into the project plan.",
+        a: "Usually, yes. Most bank partnership agreements require the bank’s compliance team to review marketing that describes its products, and they often specify the disclosure wording. We build that review into the project plan.",
       },
       {
-        q: "Where should 'Member FDIC' appear on a fintech site?",
-        a: "With the deposit products it applies to, alongside the partner bank's name, and kept apart from features deposit insurance does not cover, such as a credit card or investments. Your compliance team and the bank confirm the exact placement.",
+        q: "Where should “Member FDIC” appear on a fintech site?",
+        a: "With the deposit products it applies to, alongside the partner bank’s name, and kept apart from features deposit insurance does not cover, such as a credit card or investments. Your compliance team and the bank confirm the exact placement.",
       },
       {
         q: "How do you make a fintech site accessible?",

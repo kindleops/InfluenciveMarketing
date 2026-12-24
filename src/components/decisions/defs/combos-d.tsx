@@ -67,7 +67,7 @@ export const COMBOS_D: Record<string, Demo> = {
   /* A 22-room inn in wine country: the wedding page through the events team, a planner's search won, then direct bookings in analytics. */
   "seo/hospitality-luxury": {
     tagline: "Booked direct.",
-    label: "SEO demonstration: an inn's wedding page in review with its events team, a results page and direct bookings from organic search",
+    label: "SEO demonstration: an inn’s wedding page in review with its events team, a results page and direct bookings from organic search",
     identity: { mark: "E", name: "Evenhallow Inn", line: "22 rooms · Healdsburg, California", color: "#5a4a32" },
     scenes: [
       {
@@ -122,7 +122,7 @@ export const COMBOS_D: Record<string, Demo> = {
       {
         key: "search",
         label: "Search",
-        caption: "A planner's search, answered by the inn",
+        caption: "A planner’s search, answered by the inn",
         duration: 4600,
         view: (
           <Serp
@@ -195,7 +195,7 @@ export const COMBOS_D: Record<string, Demo> = {
   /* A savings app: an explainer through compliance, a question answered and cited, then sign-ups followed to funded accounts. */
   "seo/fintech": {
     tagline: "Cleared before it ranks.",
-    label: "SEO demonstration: a savings app's explainer in compliance review, a results page that cites it and funded accounts from organic search",
+    label: "SEO demonstration: a savings app’s explainer in compliance review, a results page that cites it and funded accounts from organic search",
     identity: { mark: "Y", name: "Yardlow", line: "Savings app · yardlow.example", color: "#1f5a7a" },
     scenes: [
       {
@@ -212,13 +212,13 @@ export const COMBOS_D: Record<string, Demo> = {
               { kind: "h1", runs: ["How APY works, and how your savings earn it"] },
               { kind: "p", runs: [{ del: "Yardlow is the bank that pays you more.", at: 1100 }, { ins: "Yardlow is a financial technology company, not a bank. Banking services are provided by our partner bank, Member FDIC.", at: 1300 }] },
               { kind: "h2", runs: ["What the rate means"] },
-              { kind: "p", runs: ["APY is a year's interest with compounding included. ", { del: "Lock in today's top rate.", at: 2300 }, { ins: "The APY is variable and may change after the account is opened. Today's rate, and its date, are on the rates page.", at: 2500 }] },
+              { kind: "p", runs: ["APY is a year’s interest with compounding included. ", { del: "Lock in today’s top rate.", at: 2300 }, { ins: "The APY is variable and may change after the account is opened. Today’s rate, and its date, are on the rates page.", at: 2500 }] },
               { kind: "h2", runs: ["How your money is protected"] },
-              { kind: "li", runs: ["Deposits are held at the partner bank, and ", { hi: "FDIC insurance covers that bank's failure, not Yardlow's", at: 3300 }] },
+              { kind: "li", runs: ["Deposits are held at the partner bank, and ", { hi: "FDIC insurance covers that bank’s failure, not Yardlow’s", at: 3300 }] },
               { kind: "li", runs: ["No minimum balance to earn the APY"] },
             ]}
             comments={[
-              { who: "Compliance", color: "#d4e3ea", role: "Reviewer", text: "We aren't a bank. Name the partner bank and say Member FDIC.", at: 800, resolve: 1900 },
+              { who: "Compliance", color: "#d4e3ea", role: "Reviewer", text: "We aren’t a bank. Name the partner bank and say Member FDIC.", at: 800, resolve: 1900 },
               { who: "Compliance", color: "#d4e3ea", role: "Reviewer", text: "No rate claims in body copy. Variable, dated, from the rates page.", at: 2000, resolve: 2900 },
               { who: "CFP reviewer", color: "#e4e2dc", role: "Reviewer", text: "The insurance line is right now. Approved for the learn hub.", at: 3600 },
             ]}
@@ -240,7 +240,7 @@ export const COMBOS_D: Record<string, Demo> = {
             results={[
               { site: "Personal finance publisher", crumb: "moneyguide.example › savings › apy", title: "What Is APY and How Is It Calculated?", snippet: "The formula, with examples for daily and monthly compounding." },
               { site: "Yardlow", crumb: "yardlow.example › learn › how-apy-works", title: "How APY works, and how your savings earn it", snippet: "What the yield includes, why a variable rate changes, and how deposits are held and insured at our partner bank.", target: true, mark: "Y", markColor: "#1f5a7a" },
-              { site: "National bank", crumb: "nationalbank.example › learn › apy", title: "APY vs. interest rate: what's the difference?", snippet: "Two ways of describing what an account pays." },
+              { site: "National bank", crumb: "nationalbank.example › learn › apy", title: "APY vs. interest rate: what’s the difference?", snippet: "Two ways of describing what an account pays." },
               { site: "Money forum", crumb: "moneytalk.example › threads", title: "Is a higher APY worth switching banks for?", snippet: "Depends how much you keep in savings, honestly." },
             ]}
             tracker={{ label: "Tracked search", page: "/learn/how-apy-works", from: 14, to: 2, note: "cited in the answer" }}
@@ -302,7 +302,7 @@ export const COMBOS_D: Record<string, Demo> = {
   /* A Sacramento brokerage: a listing Reel through fair housing and license checks, the DM it brings in, then a buyer in the CRM. */
   "social-media/real-estate": {
     tagline: "Captions, cleared.",
-    label: "Social media demonstration: a brokerage's listing Reel through fair housing and license checks, a DM routed to the agent and the buyer in the CRM",
+    label: "Social media demonstration: a brokerage’s listing Reel through fair housing and license checks, a DM routed to the agent and the buyer in the CRM",
     identity: { mark: "Q", name: "Quaymont Realty", line: "Sacramento, California", color: "#2f4d6b" },
     scenes: [
       {
@@ -337,7 +337,7 @@ export const COMBOS_D: Record<string, Demo> = {
               {
                 day: "Thu",
                 date: 16,
-                posts: [{ title: "Sold in Midtown, with the sellers' OK", channel: "Instagram", icon: "image", time: "5:00 PM", status: { text: "Draft" } }],
+                posts: [{ title: "Sold in Midtown, with the sellers’ OK", channel: "Instagram", icon: "image", time: "5:00 PM", status: { text: "Draft" } }],
               },
               {
                 day: "Fri",
@@ -385,7 +385,7 @@ export const COMBOS_D: Record<string, Demo> = {
             ]}
             ticket="Instagram DM · from the Land Park Reel"
             thread={[{ who: "Buyer, Sacramento", color: "#cfd8e3", text: "Hi! Is the Land Park bungalow still available? Could we see it before Saturday?", when: "12:14 PM" }]}
-            draft={{ label: "Reply as the listing agent", text: "It is! I can show it Thursday at 5:30 or Friday at noon. What's the best number to send details to?", at: 1100, sent: 2400 }}
+            draft={{ label: "Reply as the listing agent", text: "It is! I can show it Thursday at 5:30 or Friday at noon. What’s the best number to send details to?", at: 1100, sent: 2400 }}
             order={{
               title: "Contact · brokerage CRM",
               lines: [
@@ -456,7 +456,7 @@ export const COMBOS_D: Record<string, Demo> = {
   /* A family practice: a smile story held until the authorization is signed, a review answered without confirming a patient, then tomorrow's book. */
   "social-media/dental-medical-practices": {
     tagline: "Consent first.",
-    label: "Social media demonstration: a dental practice's patient post held for HIPAA authorization, a review reply checked for privacy and new patients on tomorrow's schedule",
+    label: "Social media demonstration: a dental practice’s patient post held for HIPAA authorization, a review reply checked for privacy and new patients on tomorrow’s schedule",
     identity: { mark: "U", name: "Umberfield Dental", line: "Fort Collins, Colorado", color: "#2b6a6f" },
     scenes: [
       {
@@ -509,7 +509,7 @@ export const COMBOS_D: Record<string, Demo> = {
                 { del: "Tag her! She loves her new smile.", at: 1100 },
                 { ins: "Six porcelain veneers, planned with a mock-up first and placed over two visits.", at: 1300 },
                 " ",
-                { ins: "Shared with the patient's written permission.", at: 2300 },
+                { ins: "Shared with the patient’s written permission.", at: 2300 },
               ],
               checks: [
                 { k: "Patient tagged", v: "Yes", to: "No", at: 1200 },
@@ -567,7 +567,7 @@ export const COMBOS_D: Record<string, Demo> = {
       {
         key: "schedule",
         label: "Schedule",
-        caption: "New patients from social, on tomorrow's book",
+        caption: "New patients from social, on tomorrow’s book",
         duration: 5000,
         view: (
           <Schedule
@@ -585,7 +585,7 @@ export const COMBOS_D: Record<string, Demo> = {
               { col: 0, start: 0, len: 3, title: "Crown seat", sub: "Existing patient", c: 0 },
               { col: 3, start: 0, len: 2, title: "New-patient exam", sub: "Instagram bio link", c: 1, at: 1200, cue: true },
               { col: 1, start: 0, len: 2, title: "Cleaning", sub: "Recall", c: 0 },
-              { col: 2, start: 2, len: 2, title: "Child's first visit", sub: "Facebook event", c: 1, at: 1800 },
+              { col: 2, start: 2, len: 2, title: "Child’s first visit", sub: "Facebook event", c: 1, at: 1800 },
               { col: 3, start: 4, len: 2, title: "New-patient exam", sub: "Instagram DM", c: 1, at: 2400 },
               { col: 1, start: 4, len: 2, title: "Cleaning", sub: "Recall", c: 0 },
               { col: 0, start: 6, len: 4, title: "Fillings", sub: "Existing patient", c: 2 },
@@ -597,7 +597,7 @@ export const COMBOS_D: Record<string, Demo> = {
         aside: (
           <Note
             app={{ name: "Online booking", icon: "calendar", color: "#2b6a6f" }}
-            title="Where tomorrow's new patients came from"
+            title="Where tomorrow’s new patients came from"
             lines={[
               { k: "Instagram", v: "3", at: 1500 },
               { k: "Facebook event", v: "1", at: 1900 },
@@ -613,7 +613,7 @@ export const COMBOS_D: Record<string, Demo> = {
   /* A Richmond brokerage: a past-client anniversary flow, a market report through broker review, then a reply that became a listing appointment. */
   "email-marketing/real-estate": {
     tagline: "Remembered.",
-    label: "Email demonstration: a brokerage's past-client anniversary flow, a market report in broker review and a seller's reply in the CRM",
+    label: "Email demonstration: a brokerage’s past-client anniversary flow, a market report in broker review and a seller’s reply in the CRM",
     identity: { mark: "D", name: "Dovecraig Realty", line: "Richmond, Virginia", color: "#5a3d2e" },
     scenes: [
       {
@@ -635,8 +635,8 @@ export const COMBOS_D: Record<string, Demo> = {
               from: "Your agent, Dovecraig Realty",
               subject: "Three years in your Fan District home",
               art: <HouseDusk glow="#efc27c" />,
-              lines: ["Row houses on your block have sold between $585K and $640K this year.", "Your estimate is ready, and I'm happy to walk you through it."],
-              cta: "See your home's estimate",
+              lines: ["Row houses on your block have sold between $585K and $640K this year.", "Your estimate is ready, and I’m happy to walk you through it."],
+              cta: "See your home’s estimate",
             }}
           />
         ),
@@ -661,7 +661,7 @@ export const COMBOS_D: Record<string, Demo> = {
             ]}
             comments={[
               { who: "Principal broker", color: "#ead9cf", role: "Reviewer", text: "“Young professionals” says who should live there. Describe the houses.", at: 800, resolve: 1900 },
-              { who: "Principal broker", color: "#ead9cf", role: "Reviewer", text: "Footer needs the firm's name and a postal address, for Virginia and for CAN-SPAM.", at: 2100, resolve: 3200 },
+              { who: "Principal broker", color: "#ead9cf", role: "Reviewer", text: "Footer needs the firm’s name and a postal address, for Virginia and for CAN-SPAM.", at: 2100, resolve: 3200 },
             ]}
           />
         ),

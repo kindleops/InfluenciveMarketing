@@ -10,30 +10,30 @@ export const localSeoCombos: ComboPage[] = [
     industry: "law-firms",
     metaTitle: "Local SEO for Law Firms: Map Pack, Reviews & Practice Areas",
     metaDescription:
-      "Local SEO for law firms: practice-area categories, attorney profiles, review replies that protect confidentiality, and claims your state's advertising rules allow.",
+      "Local SEO for law firms: practice-area categories, attorney profiles, review replies that protect confidentiality, and claims your state’s advertising rules allow.",
     primaryQuery: "local seo for law firms",
     updated: "2026-09-29",
     lead:
       "Someone who needs a lawyer this week usually searches a practice area and a town, then reads reviews before dialing. For a firm, the map results decide whose names make that shortlist.",
     angle: [
       "Legal categories in a Business Profile are narrow on purpose. A firm listed only as a general law firm competes weakly for a DUI or estate planning search, while a primary category that matches the practice earning the most fees tells Google exactly which searches the office should answer. Firms with several practices must pick one primary, carefully.",
-      "Everything a firm says in public is also lawyer advertising. State rules, most of them modeled on the ABA Model Rules, forbid misleading claims, and many restrict words like 'expert' or 'specialist', testimonials, and descriptions of past results. Those limits reach into profile posts, review replies and even the business name. The duty of confidentiality adds another: a lawyer cannot correct an unfair review by discussing the client's matter.",
+      "Everything a firm says in public is also lawyer advertising. State rules, most of them modeled on the ABA Model Rules, forbid misleading claims, and many restrict words like “expert” or “specialist”, testimonials, and descriptions of past results. Those limits reach into profile posts, review replies and even the business name. The duty of confidentiality adds another: a lawyer cannot correct an unfair review by discussing the client’s matter.",
     ],
     priorities: [
       {
         title: "Categories and profiles by practice",
         detail:
-          "The primary category set to the highest-value practice, secondary categories for the rest, and individual attorney profiles only where Google's practitioner guidelines permit them and the lawyer actually works from that office.",
+          "The primary category set to the highest-value practice, secondary categories for the rest, and individual attorney profiles only where Google’s practitioner guidelines permit them and the lawyer actually works from that office.",
       },
       {
         title: "Practice pages rooted in the local courts",
         detail:
-          "Pages explaining how a matter moves through the county courts or agencies involved, what a first consultation covers and which attorney handles it. A generic national legal article can't carry that detail.",
+          "Pages explaining how a matter moves through the county courts or agencies involved, what a first consultation covers and which attorney handles it. A generic national legal article can’t carry that detail.",
       },
       {
         title: "Review requests that fit the ethics rules",
         detail:
-          "Asking satisfied clients for a review is generally allowed. Offering anything in return usually isn't, under Google's policy and under rules on giving value for recommendations. Requests go out once a matter closes, never mid-dispute.",
+          "Asking satisfied clients for a review is generally allowed. Offering anything in return usually isn’t, under Google’s policy and under rules on giving value for recommendations. Requests go out once a matter closes, never mid-dispute.",
       },
       {
         title: "Replies that disclose nothing",
@@ -45,17 +45,17 @@ export const localSeoCombos: ComboPage[] = [
       {
         title: "Keywords in the firm name",
         detail:
-          "Listing the firm as 'Smith Law, Car Accident Lawyer' breaks Google's naming rules. Competitors report these edits, and a suspension can arrive with no warning.",
+          "Listing the firm as “Smith Law, Car Accident Lawyer” breaks Google’s naming rules. Competitors report these edits, and a suspension can arrive with no warning.",
       },
       {
         title: "Virtual offices as locations",
         detail:
-          "A shared suite or mail drop in a town the firm wants to reach isn't eligible for a profile unless staff are there during stated hours. Suspended profiles are slow to reinstate.",
+          "A shared suite or mail drop in a town the firm wants to reach isn’t eligible for a profile unless staff are there during stated hours. Suspended profiles are slow to reinstate.",
       },
       {
         title: "Borrowed results language",
         detail:
-          "Phrases about verdicts, settlements or being the top firm in town may pass in one state and violate the rules in another. Every claim is checked against the jurisdictions where the firm's lawyers are licensed.",
+          "Phrases about verdicts, settlements or being the top firm in town may pass in one state and violate the rules in another. Every claim is checked against the jurisdictions where the firm’s lawyers are licensed.",
       },
     ],
     measures: [
@@ -67,11 +67,11 @@ export const localSeoCombos: ComboPage[] = [
     faqs: [
       {
         q: "Should each attorney have their own Business Profile?",
-        a: "Sometimes. Google allows profiles for public-facing practitioners, but a solo lawyer is generally better served by a single profile, as Google's own guidance suggests. At larger firms, attorney profiles help with name searches and need attention whenever someone leaves.",
+        a: "Sometimes. Google allows profiles for public-facing practitioners, but a solo lawyer is generally better served by a single profile, as Google’s own guidance suggests. At larger firms, attorney profiles help with name searches and need attention whenever someone leaves.",
       },
       {
         q: "Can we ask clients for reviews at all?",
-        a: "In most states, yes, provided nothing of value is offered and the request doesn't script what the client writes. Your state bar's guidance has the final word, and the process is built around it.",
+        a: "In most states, yes, provided nothing of value is offered and the request doesn’t script what the client writes. Your state bar’s guidance has the final word, and the process is built around it.",
       },
       {
         q: "Where do Local Services Ads fit for a firm?",
@@ -91,7 +91,7 @@ export const localSeoCombos: ComboPage[] = [
       "Most patients pick a dentist within a short drive. What they type into the search box, though, ranges from a routine checkup to a full-arch implant case, and a practice has to be visible for both.",
     angle: [
       "Proximity dominates routine dental searches; few people drive past several practices to reach one farther away for a cleaning. Elective and complex treatment works differently. Someone weighing implants, clear aligners or sedation will travel and read more before booking, so procedure pages, and reviews that mention that treatment, begin to outweigh the map pin.",
-      "Every patient interaction is also protected health information. A reply that thanks a reviewer for their crown last week confirms a treatment relationship, and federal regulators have penalized dental practices for review replies that disclosed patient details. Photos carry the same caution: before-and-after images need the patient's written authorization before they appear on a profile or a page.",
+      "Every patient interaction is also protected health information. A reply that thanks a reviewer for their crown last week confirms a treatment relationship, and federal regulators have penalized dental practices for review replies that disclosed patient details. Photos carry the same caution: before-and-after images need the patient’s written authorization before they appear on a profile or a page.",
     ],
     priorities: [
       {
@@ -107,7 +107,7 @@ export const localSeoCombos: ComboPage[] = [
       {
         title: "Dentist profiles that follow the roster",
         detail:
-          "Individual listings for dentists where Google's practitioner rules fit, edited promptly when an associate moves on, so a patient searching a name isn't sent to a chair that's now empty.",
+          "Individual listings for dentists where Google’s practitioner rules fit, edited promptly when an associate moves on, so a patient searching a name isn’t sent to a chair that’s now empty.",
       },
       {
         title: "Insurance and new-patient facts, everywhere",
@@ -145,7 +145,7 @@ export const localSeoCombos: ComboPage[] = [
       },
       {
         q: "Should a group practice list each dentist separately?",
-        a: "It can help people who search by a dentist's name, provided each one sees patients and the listings follow Google's practitioner guidelines. The practice listing stays the main profile for the office.",
+        a: "It can help people who search by a dentist’s name, provided each one sees patients and the listings follow Google’s practitioner guidelines. The practice listing stays the main profile for the office.",
       },
       {
         q: "Will several procedure pages compete with each other?",
@@ -164,7 +164,7 @@ export const localSeoCombos: ComboPage[] = [
     lead:
       "With one location, local SEO is a craft. With dozens, it becomes an operations problem: the same fields, pages and listings multiplied across sites, owned by different people, and drifting apart every month.",
     angle: [
-      "At scale, the failures are rarely strategic. A branch changes its hours and nobody tells Google. A franchisee creates a second profile. A closed store still ranks and sends people to an empty lot. Each error is small; together they wear down how far Google trusts the brand's data, and they surface as angry reviews long before they show up in a report.",
+      "At scale, the failures are rarely strategic. A branch changes its hours and nobody tells Google. A franchisee creates a second profile. A closed store still ranks and sends people to an empty lot. Each error is small; together they wear down how far Google trusts the brand’s data, and they surface as angry reviews long before they show up in a report.",
       "Google offers chains tools a single-site business never needs: bulk verification for brands with many locations, location groups for sharing access, store codes in bulk uploads, and an API for syncing from a central system. Using them well means deciding who owns each field, with head office controlling names and categories while local managers supply photos and holiday hours, and writing that division down.",
     ],
     priorities: [
@@ -176,12 +176,12 @@ export const localSeoCombos: ComboPage[] = [
       {
         title: "A location page for every site",
         detail:
-          "Reachable from a plain directory of states and cities, not just a search box, with that site's staff, services, parking or access notes and reviews, plus LocalBusiness structured data that matches its profile.",
+          "Reachable from a plain directory of states and cities, not just a search box, with that site’s staff, services, parking or access notes and reviews, plus LocalBusiness structured data that matches its profile.",
       },
       {
         title: "Governance for franchise and regional teams",
         detail:
-          "Written rules on who may post, reply to reviews or edit categories, with access granted through the brand's own account so no profile walks out the door with a departing operator.",
+          "Written rules on who may post, reply to reviews or edit categories, with access granted through the brand’s own account so no profile walks out the door with a departing operator.",
       },
       {
         title: "Openings, moves and closures on a checklist",
@@ -220,7 +220,7 @@ export const localSeoCombos: ComboPage[] = [
       },
       {
         q: "Does every location need its own web page?",
-        a: "Yes, if customers use that location. The profile's website link should point to that page rather than the homepage, so a searcher lands on the right hours, phone number and directions.",
+        a: "Yes, if customers use that location. The profile’s website link should point to that page rather than the homepage, so a searcher lands on the right hours, phone number and directions.",
       },
       {
         q: "How do you report across so many sites?",
@@ -239,7 +239,7 @@ export const localSeoCombos: ComboPage[] = [
     lead:
       "In high-ticket trades such as roofing, HVAC replacement, remodeling and foundation repair, each lost job is felt. Local SEO decides whether the company is in front of the homeowner before they turn to a paid lead.",
     angle: [
-      "Most contractors are service-area businesses: the crew goes to the customer, and the address behind the profile is a shop or a home office no customer visits. Google's guidelines expect that address hidden and a service area set in its place. The listing still ranks most strongly near the hidden base, so the program decides early which towns the map can realistically reach and which have to be won through the website.",
+      "Most contractors are service-area businesses: the crew goes to the customer, and the address behind the profile is a shop or a home office no customer visits. Google’s guidelines expect that address hidden and a service area set in its place. The listing still ranks most strongly near the hidden base, so the program decides early which towns the map can realistically reach and which have to be won through the website.",
       "Paid and unpaid results share one page and should be planned as one. Where Google offers Local Services Ads for a trade, they sit above the map, bill per lead, and weigh reviews and responsiveness heavily. A healthy Business Profile, a steady stream of reviews and quick answers lift both. When organic visibility in a town is strong, ad budget can move to towns where it is weak.",
     ],
     priorities: [
@@ -251,12 +251,12 @@ export const localSeoCombos: ComboPage[] = [
       {
         title: "Project pages that prove the work",
         detail:
-          "Notable finished jobs written up by town or neighborhood, with the homeowner's permission: scope, materials, what was found once the old roof or system came off, and photos from the crew. Competitors can't copy it, and it's the best evidence a distant town will see.",
+          "Notable finished jobs written up by town or neighborhood, with the homeowner’s permission: scope, materials, what was found once the old roof or system came off, and photos from the crew. Competitors can’t copy it, and it’s the best evidence a distant town will see.",
       },
       {
         title: "A calendar that runs ahead of the weather",
         detail:
-          "Posts, page refreshes and review requests timed before each trade's peak, with quieter months used for replacement, financing and maintenance-plan content that feeds the next one.",
+          "Posts, page refreshes and review requests timed before each trade’s peak, with quieter months used for replacement, financing and maintenance-plan content that feeds the next one.",
       },
       {
         title: "Organic and ads read on one sheet",
@@ -268,12 +268,12 @@ export const localSeoCombos: ComboPage[] = [
       {
         title: "A home address in plain view",
         detail:
-          "Showing a residential address that customers never visit breaks the guidelines and invites strangers to the owner's door.",
+          "Showing a residential address that customers never visit breaks the guidelines and invites strangers to the owner’s door.",
       },
       {
         title: "Job photos that give away the house",
         detail:
-          "House numbers, license plates and faces are checked and removed before an image is posted. The homeowner's privacy is part of the brand.",
+          "House numbers, license plates and faces are checked and removed before an image is posted. The homeowner’s privacy is part of the brand.",
       },
       {
         title: "Reviews stranded on lead platforms",
@@ -294,11 +294,11 @@ export const localSeoCombos: ComboPage[] = [
       },
       {
         q: "Will adding towns to our service area help us rank there?",
-        a: "Listing a town tells Google where you'll travel; in practice it rarely moves map rankings there by itself. Reach far from the base comes mostly from the website and from the business's overall prominence.",
+        a: "Listing a town tells Google where you’ll travel; in practice it rarely moves map rankings there by itself. Reach far from the base comes mostly from the website and from the business’s overall prominence.",
       },
       {
         q: "Should we open a second location to cover more ground?",
-        a: "Only if it's real and staffed, with crews dispatched from it. That can carry its own profile. A mailbox or a rented desk can't, and profiles built on one tend to be suspended.",
+        a: "Only if it’s real and staffed, with crews dispatched from it. That can carry its own profile. A mailbox or a rented desk can’t, and profiles built on one tend to be suspended.",
       },
     ],
   },

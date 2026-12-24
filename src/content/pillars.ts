@@ -119,7 +119,7 @@ export const PILLARS: Pillar[] = [
     ],
     questions: [
       "We rank for our name and nothing else.",
-      "Ad spend goes out and we can't say what came back.",
+      "Ad spend goes out and we can’t say what came back.",
       "Leads arrive and nobody follows up for days.",
     ],
   },
@@ -166,7 +166,7 @@ export const PILLAR_PAGES: Record<PillarId, PillarPageCopy> = {
     why: {
       title: ["Everything else", "stands on this"],
       body: [
-        "Most companies don't have a software problem they can name. They have a portal customers can't use, an internal tool that is really a spreadsheet, a site nobody wants to touch, and an export someone runs by hand every Monday. Build is where we fix the ground those things sit on.",
+        "Most companies don’t have a software problem they can name. They have a portal customers can’t use, an internal tool that is really a spreadsheet, a site nobody wants to touch, and an export someone runs by hand every Monday. Build is where we fix the ground those things sit on.",
         "We work in TypeScript, React and Next.js, with typed APIs and data models your team can read. Accessibility is checked in continuous integration, performance has a budget, and every release can be rolled back. None of that is visible on launch day. All of it decides whether the software is still easy to change a year later.",
         "Build comes first in the ascent because an agent is only as reliable as the systems it calls, and a campaign is only as good as the page and the data it lands on. Sometimes the right first project is here even when the goal is automation.",
       ],
@@ -199,15 +199,15 @@ export const PILLAR_PAGES: Record<PillarId, PillarPageCopy> = {
       "/services/web-design": "When the marketing site needs a new structure and a design that can carry it.",
     },
     questionAnswers: [
-      "We'd start with the three things customers log in to do and the system of record behind each one. Login, roles and an audit trail ship with the first release, not the third.",
-      "We'd map who edits each sheet and why, then replace the riskiest one first with a small tool on a real database. The rest follow once the pattern has proved itself.",
-      "We'd measure before rewriting anything. A performance budget, a component library and a cleaner content model often fix more than a new framework would.",
+      "We’d start with the three things customers log in to do and the system of record behind each one. Login, roles and an audit trail ship with the first release, not the third.",
+      "We’d map who edits each sheet and why, then replace the riskiest one first with a small tool on a real database. The rest follow once the pattern has proved itself.",
+      "We’d measure before rewriting anything. A performance budget, a component library and a cleaner content model often fix more than a new framework would.",
     ],
     connects: {
       automate:
-        "Build gives Automate something to stand on. Agents call APIs, read tables and write back to systems of record. When those are typed, documented and permissioned, an automation can be tested and trusted. When they aren't, the first job of any agent is working around them.",
+        "Build gives Automate something to stand on. Agents call APIs, read tables and write back to systems of record. When those are typed, documented and permissioned, an automation can be tested and trusted. When they aren’t, the first job of any agent is working around them.",
       grow:
-        "Grow brings demand that Build has to hold. Search traffic lands on pages that must load fast and read clearly, campaigns need forms that never drop a lead, and analytics needs events the software actually emits. A growth plan that outruns its foundation pays for visitors the site can't serve.",
+        "Grow brings demand that Build has to hold. Search traffic lands on pages that must load fast and read clearly, campaigns need forms that never drop a lead, and analytics needs events the software actually emits. A growth plan that outruns its foundation pays for visitors the site can’t serve.",
     },
     links: [
       { label: "How this website was built", href: "/work/this-website" },
@@ -226,7 +226,7 @@ export const PILLAR_PAGES: Record<PillarId, PillarPageCopy> = {
     faqs: [
       {
         q: "What stack do you build on?",
-        a: "Usually TypeScript, React and Next.js on the front end, Node on the back end and Postgres for data. We use what you already run when it is sound, and we say so plainly when it isn't.",
+        a: "Usually TypeScript, React and Next.js on the front end, Node on the back end and Postgres for data. We use what you already run when it is sound, and we say so plainly when it isn’t.",
       },
       {
         q: "Do we own the code?",
@@ -238,7 +238,7 @@ export const PILLAR_PAGES: Record<PillarId, PillarPageCopy> = {
       },
       {
         q: "How long does a Build project take?",
-        a: "It depends on the scope. A focused slice, such as one portal flow or one internal tool, is smaller than a full product, which ships in releases so something real is in users' hands early. We size it after the mapping step, not before.",
+        a: "It depends on the scope. A focused slice, such as one portal flow or one internal tool, is smaller than a full product, which ships in releases so something real is in users’ hands early. We size it after the mapping step, not before.",
       },
       {
         q: "What happens after launch?",
@@ -254,9 +254,9 @@ export const PILLAR_PAGES: Record<PillarId, PillarPageCopy> = {
     why: {
       title: ["Work that moves", "without being pushed"],
       body: [
-        "In most companies the expensive part of a process isn't the decision. It's the copying: a request arrives by email, someone retypes it into the CRM, opens a ticket, updates a sheet and replies by hand. Automate is where that motion becomes software.",
+        "In most companies the expensive part of a process isn’t the decision. It’s the copying: a request arrives by email, someone retypes it into the CRM, opens a ticket, updates a sheet and replies by hand. Automate is where that motion becomes software.",
         "We use a model only where judgment on unstructured input is needed, such as reading a request, classifying it or drafting a reply. Everything else is ordinary code or a workflow tool, because rules are cheaper, faster and easier to test than prompts.",
-        "Every automation we ship has an owner on your team, a point where a person approves anything with real consequences, and a log you can read after the fact. If it can't explain what it did, it isn't finished.",
+        "Every automation we ship has an owner on your team, a point where a person approves anything with real consequences, and a log you can read after the fact. If it can’t explain what it did, it isn’t finished.",
       ],
     },
     capabilityNotes: {
@@ -265,7 +265,7 @@ export const PILLAR_PAGES: Record<PillarId, PillarPageCopy> = {
       "Workflow automation":
         "We pick the tool by who will maintain it: n8n or Make when your team will edit the flows, custom code when volume, cost or logic outgrows them.",
       "Retrieval and LLM features":
-        "Documents are indexed with their source, and answers carry citations a reader can open. When the sources don't support an answer, the system says so instead of guessing.",
+        "Documents are indexed with their source, and answers carry citations a reader can open. When the sources don’t support an answer, the system says so instead of guessing.",
       "Human in the loop":
         "Approvals arrive where people already work, in Slack, email or the tool itself, with the proposed action, the evidence behind it and a quick way to change it.",
       Evaluation:
@@ -282,18 +282,18 @@ export const PILLAR_PAGES: Record<PillarId, PillarPageCopy> = {
     ],
     serviceNotes: {
       "/services/ai-automation": "When the goal is to take a whole category of work off the team and the mix of rules and models is still open.",
-      "/services/ai-agent-development": "When a task needs judgment across several tools, such as triage, research or account updates, and a fixed flow won't do.",
+      "/services/ai-agent-development": "When a task needs judgment across several tools, such as triage, research or account updates, and a fixed flow won’t do.",
       "/services/workflow-automation": "When the steps are known and the problem is people carrying data between systems by hand.",
       "/services/custom-ai-development": "When you want a language model feature inside your own product or internal tools, grounded in your data.",
     },
     questionAnswers: [
-      "We'd find the system that should be the source of truth, then build one flow that writes from it to the other three, with a log of every write. Most of this is plain integration; a model, if any, reads the messy input.",
-      "We'd look for a task with clear inputs, a clear output and a person who checks it today. That is where an agent saves time early, and where its mistakes are caught before anyone outside sees them.",
-      "We'd have a model read and sort every request as it arrives, draft the routine replies for approval, and route the rest to the right person with a summary attached. Nothing waits for someone to open the inbox.",
+      "We’d find the system that should be the source of truth, then build one flow that writes from it to the other three, with a log of every write. Most of this is plain integration; a model, if any, reads the messy input.",
+      "We’d look for a task with clear inputs, a clear output and a person who checks it today. That is where an agent saves time early, and where its mistakes are caught before anyone outside sees them.",
+      "We’d have a model read and sort every request as it arrives, draft the routine replies for approval, and route the rest to the right person with a summary attached. Nothing waits for someone to open the inbox.",
     ],
     connects: {
       build:
-        "Automate stands on what Build provides. An agent that calls a documented API with scoped credentials can be tested; one that scrapes a screen or edits a shared spreadsheet can't. Where that foundation is missing, we often build a thin, typed layer first so the automation has something dependable to call.",
+        "Automate stands on what Build provides. An agent that calls a documented API with scoped credentials can be tested; one that scrapes a screen or edits a shared spreadsheet can’t. Where that foundation is missing, we often build a thin, typed layer first so the automation has something dependable to call.",
       grow:
         "Automate feeds Grow clean data and speed. When every lead is enriched, routed and answered promptly, and every event lands in the CRM the same way, growth work can measure what happened instead of guessing. Follow-up speed is often where a campaign is won or lost.",
     },
@@ -342,9 +342,9 @@ export const PILLAR_PAGES: Record<PillarId, PillarPageCopy> = {
     why: {
       title: ["Demand that builds", "on what came before"],
       body: [
-        "Growth work fails quietly when it is disconnected from everything else. Traffic lands on a page that wasn't built for it, leads sit in a form tool nobody checks, and the reporting can't say which channel paid for itself. Grow is where we connect demand to the system that has to serve it.",
+        "Growth work fails quietly when it is disconnected from everything else. Traffic lands on a page that wasn’t built for it, leads sit in a form tool nobody checks, and the reporting can’t say which channel paid for itself. Grow is where we connect demand to the system that has to serve it.",
         "We favor channels that compound: content and structured data that keep being found, lifecycle sequences that keep working after launch, and conversion fixes that raise the yield of every visitor who comes after. Paid media earns its place by being measured honestly against the rest.",
-        "Every number we report comes from your own analytics and your own CRM, with the tracking documented so anyone can audit it. If we can't measure a channel well enough to judge it, we say so before spending on it.",
+        "Every number we report comes from your own analytics and your own CRM, with the tracking documented so anyone can audit it. If we can’t measure a channel well enough to judge it, we say so before spending on it.",
       ],
     },
     capabilityNotes: {
@@ -364,9 +364,9 @@ export const PILLAR_PAGES: Record<PillarId, PillarPageCopy> = {
     process: [
       { title: "Map", detail: "We audit tracking, search visibility, ad accounts and the path from first visit to customer. The output is a short list of where demand is leaking and what it would take to stop it." },
       { title: "Prototype", detail: "A small, measurable bet where a change will count for the most: a page rebuilt around one query, a campaign with clean conversion tracking, or a single lifecycle sequence." },
-      { title: "Evaluate", detail: "Results are read in your analytics against a baseline taken before the work, over a period long enough to separate signal from noise. Bets that don't hold up are stopped." },
+      { title: "Evaluate", detail: "Results are read in your analytics against a baseline taken before the work, over a period long enough to separate signal from noise. Bets that don’t hold up are stopped." },
       { title: "Launch", detail: "What worked is scaled into a program, with a content calendar, campaign structure or sequence library your team can see and edit." },
-      { title: "Operate", detail: "A steady rhythm of reporting, tests and new content, with spend and effort moved toward what the data supports and away from what it doesn't." },
+      { title: "Operate", detail: "A steady rhythm of reporting, tests and new content, with spend and effort moved toward what the data supports and away from what it doesn’t." },
     ],
     serviceNotes: {
       "/services/seo": "When you should be found for what you sell, not only for your name, and that now includes AI answers.",
@@ -377,13 +377,13 @@ export const PILLAR_PAGES: Record<PillarId, PillarPageCopy> = {
       "/services/local-seo": "When customers find you by searching nearby and then visit a physical location.",
     },
     questionAnswers: [
-      "We'd map the questions buyers ask before they know your name, check which ones you can credibly answer, and build those pages first, along with the technical fixes that let them be found.",
-      "We'd fix measurement before touching bids: conversion tracking tied to the CRM, a value for each type of lead, and a report finance would sign off. Then we'd decide what to scale and what to switch off.",
-      "We'd route every lead the moment it arrives, send a useful reply straight away and put a named person on the follow-up, with a sequence that continues if they go quiet. This is where Grow leans on Automate.",
+      "We’d map the questions buyers ask before they know your name, check which ones you can credibly answer, and build those pages first, along with the technical fixes that let them be found.",
+      "We’d fix measurement before touching bids: conversion tracking tied to the CRM, a value for each type of lead, and a report finance would sign off. Then we’d decide what to scale and what to switch off.",
+      "We’d route every lead the moment it arrives, send a useful reply straight away and put a named person on the follow-up, with a sequence that continues if they go quiet. This is where Grow leans on Automate.",
     ],
     connects: {
       build:
-        "Grow brings demand that Build must hold. More visitors are only good news if pages load fast, forms never lose a submission and the site's structure gives search engines something to understand. We check the foundation before we turn up the traffic.",
+        "Grow brings demand that Build must hold. More visitors are only good news if pages load fast, forms never lose a submission and the site’s structure gives search engines something to understand. We check the foundation before we turn up the traffic.",
       automate:
         "Grow runs on what Automate provides. Fast follow-up, clean CRM records and events that land the same way every time are what make attribution possible and lifecycle work timely. Without them, growth reporting turns into guesswork.",
     },
@@ -416,7 +416,7 @@ export const PILLAR_PAGES: Record<PillarId, PillarPageCopy> = {
       },
       {
         q: "How do you report results?",
-        a: "In your analytics and your CRM, not in a deck of screenshots. Every metric has a written definition, and we show the trend against the baseline taken before we started, including what didn't work.",
+        a: "In your analytics and your CRM, not in a deck of screenshots. Every metric has a written definition, and we show the trend against the baseline taken before we started, including what didn’t work.",
       },
       {
         q: "Do you write content for AI search?",

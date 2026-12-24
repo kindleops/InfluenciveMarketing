@@ -31,14 +31,14 @@ export const useCasePages: UseCasePage[] = [
       body: [
         "The typical launch is built backward from a calendar. A page gets designed, an announcement email gets scheduled, ads are booked for the morning, and the team posts everywhere at once. The energy goes into making the day look busy. A week later the spike has faded, and nobody can say whether the product found its audience or simply had a loud morning.",
         "A launch is better understood as a sequence of questions. Who is this for? What problem do they already believe they have? What are they using instead today? What would make them try something new now, and what do they need to see before they commit? The plan should be designed to answer those quickly — messaging tested before the date, channels chosen for where the buyer actually is, and tracking in place before the first visitor arrives.",
-        "We work on launches from positioning through the first quarter in market. The goal isn't a big day. It's a product that keeps getting adopted after the announcement has stopped being news.",
+        "We work on launches from positioning through the first quarter in market. The goal isn’t a big day. It’s a product that keeps getting adopted after the announcement has stopped being news.",
       ],
     },
     risks: [
       {
         title: "Positioning decided in the room",
         detail:
-          "Messaging written by the people who built the product tends to describe features in internal language. Buyers don't recognize their own problem in it. Headlines and value propositions should be tested against real prospects — sales conversations, customer interviews or small paid tests — before the launch page is locked.",
+          "Messaging written by the people who built the product tends to describe features in internal language. Buyers don’t recognize their own problem in it. Headlines and value propositions should be tested against real prospects — sales conversations, customer interviews or small paid tests — before the launch page is locked.",
       },
       {
         title: "Everything spent on one day",
@@ -53,7 +53,7 @@ export const useCasePages: UseCasePage[] = [
       {
         title: "Sales and support hear about it last",
         detail:
-          "If the sales team doesn't know the pitch and support doesn't know the answers, the demand the launch creates leaks at the handoff. Enablement is part of the launch, not a follow-up task.",
+          "If the sales team doesn’t know the pitch and support doesn’t know the answers, the demand the launch creates leaks at the handoff. Enablement is part of the launch, not a follow-up task.",
       },
     ],
     plan: [
@@ -80,7 +80,7 @@ export const useCasePages: UseCasePage[] = [
       {
         title: "Turn attention into adoption",
         detail:
-          "After the first weeks, shift from announcement to adoption: onboarding emails, content that answers buyer questions, search pages for the problem the product solves, and retargeting for people who showed interest but didn't act.",
+          "After the first weeks, shift from announcement to adoption: onboarding emails, content that answers buyer questions, search pages for the problem the product solves, and retargeting for people who showed interest but didn’t act.",
       },
     ],
     checklist: [
@@ -104,7 +104,7 @@ export const useCasePages: UseCasePage[] = [
       },
       {
         q: "Should we launch with paid ads?",
-        a: "Usually as part of the mix, not the whole plan. Paid media is useful for testing messages quickly and reaching people who don't know you yet. It works best after warm audiences have been reached, so you're paying to extend momentum rather than create it from nothing.",
+        a: "Usually as part of the mix, not the whole plan. Paid media is useful for testing messages quickly and reaching people who don’t know you yet. It works best after warm audiences have been reached, so you’re paying to extend momentum rather than create it from nothing.",
       },
       {
         q: "What happens if the launch underperforms?",
@@ -176,14 +176,14 @@ export const useCasePages: UseCasePage[] = [
       {
         title: "Changing everything at once",
         detail:
-          "A new domain, platform, URL structure, design and content in a single release makes it nearly impossible to diagnose a drop. Where the business allows it, separate the changes. Where it doesn't, benchmark more thoroughly.",
+          "A new domain, platform, URL structure, design and content in a single release makes it nearly impossible to diagnose a drop. Where the business allows it, separate the changes. Where it doesn’t, benchmark more thoroughly.",
       },
     ],
     plan: [
       {
         title: "Benchmark",
         detail:
-          "Crawl the current site in full and export search performance by URL. Record which pages earn clicks, links and conversions. This baseline is what the new site will be judged against, and it can't be recreated once the old site is gone.",
+          "Crawl the current site in full and export search performance by URL. Record which pages earn clicks, links and conversions. This baseline is what the new site will be judged against, and it can’t be recreated once the old site is gone.",
       },
       {
         title: "Map",
@@ -231,7 +231,7 @@ export const useCasePages: UseCasePage[] = [
       },
       {
         q: "When should SEO be involved in a redesign?",
-        a: "Before the sitemap and wireframes are final. Decisions about information architecture, URL structure and which content survives are made early, and they're much harder to change once design and development are underway.",
+        a: "Before the sitemap and wireframes are final. Decisions about information architecture, URL structure and which content survives are made early, and they’re much harder to change once design and development are underway.",
       },
       {
         q: "Should we change our domain and platform at the same time?",
@@ -239,7 +239,7 @@ export const useCasePages: UseCasePage[] = [
       },
       {
         q: "Can you work with our developers or build partner?",
-        a: "Yes. We don't need to build the site. We supply the redirect map in a format your developers can implement, write tickets for template changes, test staging and monitor after launch.",
+        a: "Yes. We don’t need to build the site. We supply the redirect map in a format your developers can implement, write tickets for template changes, test staging and monitor after launch.",
       },
     ],
     related: {
@@ -266,7 +266,7 @@ export const useCasePages: UseCasePage[] = [
     updated: "2026-09-29",
     hero: {
       eyebrow: "Use case",
-      title: ["More budget isn't scale.", "Better inputs are."],
+      title: ["More budget isn’t scale.", "Better inputs are."],
       lead:
         "Every paid program reaches a point where extra spend buys less. We work on what the ad platforms depend on — creative, conversion signal, landing pages and measurement — so the next dollar is worth spending.",
     },
@@ -274,7 +274,7 @@ export const useCasePages: UseCasePage[] = [
       heading: "The point where extra spend stops paying back.",
       body: [
         "Most paid programs hit a ceiling that looks the same from the inside. Acquisition cost creeps up, frequency climbs, the ads that carried the account start to fatigue, and the audiences that converted cheaply are used up. The usual response is to raise budgets on whatever worked last month, which tends to speed the decline rather than reverse it.",
-        "Scaling well is mostly about inputs. Modern ad platforms automate bidding and much of the targeting. What they can't create for you is a steady supply of genuinely different creative, conversion signals that reflect real business value, landing pages that persuade people who have never heard of you, and a clear view of which spend is actually incremental. When those inputs are weak, more budget simply finds more expensive versions of the same customers.",
+        "Scaling well is mostly about inputs. Modern ad platforms automate bidding and much of the targeting. What they can’t create for you is a steady supply of genuinely different creative, conversion signals that reflect real business value, landing pages that persuade people who have never heard of you, and a clear view of which spend is actually incremental. When those inputs are weak, more budget simply finds more expensive versions of the same customers.",
         "We help teams scale deliberately: set efficiency limits before spending, strengthen what the platforms learn from, and expand into new channels and audiences only when the current ones are genuinely saturated.",
       ],
     },
@@ -304,7 +304,7 @@ export const useCasePages: UseCasePage[] = [
       {
         title: "Set the guardrails",
         detail:
-          "Agree what the next customer or lead is allowed to cost, based on margin or lifetime value, and judge scaling on marginal results rather than account averages. Define a blended acquisition cost that sits above any single platform's reporting.",
+          "Agree what the next customer or lead is allowed to cost, based on margin or lifetime value, and judge scaling on marginal results rather than account averages. Define a blended acquisition cost that sits above any single platform’s reporting.",
       },
       {
         title: "Fix the signal",
@@ -314,7 +314,7 @@ export const useCasePages: UseCasePage[] = [
       {
         title: "Build creative volume",
         detail:
-          "Stand up a testing system with a steady cadence of new concepts, clear hypotheses and a testing budget kept separate from the scaling budget, so experiments don't compete with proven ads for spend.",
+          "Stand up a testing system with a steady cadence of new concepts, clear hypotheses and a testing budget kept separate from the scaling budget, so experiments don’t compete with proven ads for spend.",
       },
       {
         title: "Scale in steps",
@@ -324,7 +324,7 @@ export const useCasePages: UseCasePage[] = [
       {
         title: "Expand deliberately",
         detail:
-          "When marginal returns in the main channel flatten, open new channels, placements, geographies or audiences — one at a time, with their own creative. Where spend is large enough, run geo holdouts or lift tests to confirm what's incremental.",
+          "When marginal returns in the main channel flatten, open new channels, placements, geographies or audiences — one at a time, with their own creative. Where spend is large enough, run geo holdouts or lift tests to confirm what’s incremental.",
       },
     ],
     checklist: [
@@ -343,11 +343,11 @@ export const useCasePages: UseCasePage[] = [
     faqs: [
       {
         q: "How fast can we increase ad spend?",
-        a: "There's no universal safe rate. Gradual increases let the platforms adjust and let you read marginal results after each step; very large jumps can reset learning and make the data hard to interpret. Watch marginal acquisition cost, not the account average, after each change.",
+        a: "There’s no universal safe rate. Gradual increases let the platforms adjust and let you read marginal results after each step; very large jumps can reset learning and make the data hard to interpret. Watch marginal acquisition cost, not the account average, after each change.",
       },
       {
         q: "Why does our cost per acquisition rise when we spend more?",
-        a: "Because each additional dollar reaches people who are progressively less likely to buy, and the auction for them isn't cheaper. Creative fatigue adds to it. Some rise is normal; the question is whether the marginal customer is still profitable.",
+        a: "Because each additional dollar reaches people who are progressively less likely to buy, and the auction for them isn’t cheaper. Creative fatigue adds to it. Some rise is normal; the question is whether the marginal customer is still profitable.",
       },
       {
         q: "Should we add new channels or push harder on the ones that work?",
@@ -393,7 +393,7 @@ export const useCasePages: UseCasePage[] = [
     situation: {
       heading: "Diagnose first. Most damage comes from fixing the wrong thing.",
       body: [
-        "When organic traffic falls, the instinct is to act: rewrite content, change title tags, prune pages, disavow links. Acting before diagnosing usually makes things worse. The changes pile on top of an unknown cause, and it becomes harder to tell what's happening — or whether anything you did helped.",
+        "When organic traffic falls, the instinct is to act: rewrite content, change title tags, prune pages, disavow links. Acting before diagnosing usually makes things worse. The changes pile on top of an unknown cause, and it becomes harder to tell what’s happening — or whether anything you did helped.",
         "The possible causes are few, and they look different in the data. A tracking change shows up in analytics but not in Search Console. A technical regression tends to hit specific templates or directories from a specific date that lines up with a release. An algorithm update usually coincides with a confirmed update window and affects page types unevenly. Seasonality repeats in the same weeks of previous years. And a change in the search results themselves — more ads, AI-generated answers, new result features — can cut clicks while rankings hold steady.",
         "We work through those possibilities in order, using data you already have, until one explains the pattern. Then we fix that cause and set up the monitoring that would have caught it sooner.",
       ],
@@ -402,12 +402,12 @@ export const useCasePages: UseCasePage[] = [
       {
         title: "Mistaking a tracking problem for a traffic problem",
         detail:
-          "A new consent banner, a changed analytics configuration or a tag lost in a redesign can make traffic appear to fall when visitors haven't gone anywhere. Comparing analytics sessions with Search Console clicks is the first check, not the last.",
+          "A new consent banner, a changed analytics configuration or a tag lost in a redesign can make traffic appear to fall when visitors haven’t gone anywhere. Comparing analytics sessions with Search Console clicks is the first check, not the last.",
       },
       {
         title: "Blaming the algorithm by default",
         detail:
-          "It's easy to attribute any decline to a search engine update. If the drop began the day a deploy went out, the deploy is the likelier suspect. Timing that overlaps an update window is a clue, not proof.",
+          "It’s easy to attribute any decline to a search engine update. If the drop began the day a deploy went out, the deploy is the likelier suspect. Timing that overlaps an update window is a clue, not proof.",
       },
       {
         title: "Reading the site as one number",
@@ -434,7 +434,7 @@ export const useCasePages: UseCasePage[] = [
       {
         title: "Line up the timeline",
         detail:
-          "Overlay release notes, CMS and configuration changes, robots.txt and sitemap edits, hosting or CDN changes, and the dates of confirmed search engine updates from Google's public status dashboard. Look for what changed on or just before the start date.",
+          "Overlay release notes, CMS and configuration changes, robots.txt and sitemap edits, hosting or CDN changes, and the dates of confirmed search engine updates from Google’s public status dashboard. Look for what changed on or just before the start date.",
       },
       {
         title: "Test the hypotheses",
@@ -464,11 +464,11 @@ export const useCasePages: UseCasePage[] = [
     faqs: [
       {
         q: "How do we know if a traffic drop was caused by a Google update?",
-        a: "Check whether the start date falls within a confirmed update window, whether the decline follows page types or content quality rather than a template or release, and whether tracking and technical causes have been ruled out. Timing alone isn't proof; sites have unrelated problems during update windows all the time.",
+        a: "Check whether the start date falls within a confirmed update window, whether the decline follows page types or content quality rather than a template or release, and whether tracking and technical causes have been ruled out. Timing alone isn’t proof; sites have unrelated problems during update windows all the time.",
       },
       {
         q: "How long does it take to recover from an organic traffic drop?",
-        a: "It depends on the cause. Technical regressions can recover once the fix is recrawled, often within weeks. Declines tied to how search engines assess content quality usually take longer and may not reverse until the site is reassessed. We don't promise a recovery date or a full recovery.",
+        a: "It depends on the cause. Technical regressions can recover once the fix is recrawled, often within weeks. Declines tied to how search engines assess content quality usually take longer and may not reverse until the site is reassessed. We don’t promise a recovery date or a full recovery.",
       },
       {
         q: "Our rankings look stable, but clicks fell. Why?",
@@ -479,7 +479,7 @@ export const useCasePages: UseCasePage[] = [
         a: "Not before diagnosis. If content quality turns out to be the cause, improving or consolidating weak pages can help. Mass deletion based on a guess can remove pages that were never the problem and weaken the ones that remain.",
       },
       {
-        q: "Can you help if we're not sure when the drop started?",
+        q: "Can you help if we’re not sure when the drop started?",
         a: "Yes. Search Console keeps around sixteen months of performance data, and analytics history often goes back further. Between them, the start date and affected sections can usually be reconstructed.",
       },
     ],
@@ -507,13 +507,13 @@ export const useCasePages: UseCasePage[] = [
       eyebrow: "Use case",
       title: ["You raised the round.", "Now build what repeats."],
       lead:
-        "New capital raises expectations overnight. We help post-funding teams do the foundational work first — positioning, measurement, disciplined channel tests — so spending accelerates what works instead of hiding what doesn't.",
+        "New capital raises expectations overnight. We help post-funding teams do the foundational work first — positioning, measurement, disciplined channel tests — so spending accelerates what works instead of hiding what doesn’t.",
     },
     situation: {
-      heading: "Capital changes the question from 'does it work' to 'does it repeat.'",
+      heading: "Capital changes the question from “does it work” to “does it repeat.”",
       body: [
-        "A funding round resets expectations for marketing almost immediately. The plan presented to investors assumes a growth rate that the founder-led motion — referrals, the founders' network, early outbound — probably can't deliver on its own. There's pressure to hire quickly, spend quickly and show a pipeline curve that matches the deck.",
-        "The teams that use the capital well tend to do a few unglamorous things first. They sharpen positioning so it holds up with buyers who have never heard of the company or met the founders. They build measurement that connects spend to pipeline and revenue before scaling spend. They run structured channel tests to find what's repeatable, rather than committing a year of budget to one bet. And they shape the team around what the tests reveal, instead of hiring a full department on day one.",
+        "A funding round resets expectations for marketing almost immediately. The plan presented to investors assumes a growth rate that the founder-led motion — referrals, the founders’ network, early outbound — probably can’t deliver on its own. There’s pressure to hire quickly, spend quickly and show a pipeline curve that matches the deck.",
+        "The teams that use the capital well tend to do a few unglamorous things first. They sharpen positioning so it holds up with buyers who have never heard of the company or met the founders. They build measurement that connects spend to pipeline and revenue before scaling spend. They run structured channel tests to find what’s repeatable, rather than committing a year of budget to one bet. And they shape the team around what the tests reveal, instead of hiring a full department on day one.",
         "We work with post-funding teams as a bridge: doing the foundational work, running the first channel tests, and helping define the in-house team that will own the program long term.",
       ],
     },
@@ -526,10 +526,10 @@ export const useCasePages: UseCasePage[] = [
       {
         title: "Spending faster than you learn",
         detail:
-          "Raising budgets across many channels at once makes it impossible to see what's working. Runway goes to noise, and the board review arrives with plenty of activity and no clear answer.",
+          "Raising budgets across many channels at once makes it impossible to see what’s working. Runway goes to noise, and the board review arrives with plenty of activity and no clear answer.",
       },
       {
-        title: "Founder messaging that doesn't travel",
+        title: "Founder messaging that doesn’t travel",
         detail:
           "Founders sell with conviction and context. A website, an ad or a new salesperson has to do the same job without them in the room. Messaging that worked in founder-led deals often needs rebuilding for cold audiences.",
       },
@@ -543,7 +543,7 @@ export const useCasePages: UseCasePage[] = [
       {
         title: "Weeks 1–4: Positioning and baseline",
         detail:
-          "Interview recent customers and lost deals, sharpen the category and core message, and audit the website, CRM and analytics. The output is a positioning framework and an honest map of what's measurable today.",
+          "Interview recent customers and lost deals, sharpen the category and core message, and audit the website, CRM and analytics. The output is a positioning framework and an honest map of what’s measurable today.",
       },
       {
         title: "Weeks 3–8: Measurement foundation",
@@ -558,7 +558,7 @@ export const useCasePages: UseCasePage[] = [
       {
         title: "Next quarter: Scale what earned it",
         detail:
-          "Put more budget and effort behind the channels that met their thresholds, and turn them into repeatable programs with owners, cadences and documentation. Stop the ones that didn't, and say so clearly.",
+          "Put more budget and effort behind the channels that met their thresholds, and turn them into repeatable programs with owners, cadences and documentation. Stop the ones that didn’t, and say so clearly.",
       },
       {
         title: "Throughout: Shape the team",
@@ -567,7 +567,7 @@ export const useCasePages: UseCasePage[] = [
       },
     ],
     checklist: [
-      "Positioning tested with buyers who don't know the founders",
+      "Positioning tested with buyers who don’t know the founders",
       "Ideal customer profile written down and agreed with sales",
       "CRM lifecycle stages defined and used consistently",
       "Source and campaign tracking standardized across channels",
@@ -585,7 +585,7 @@ export const useCasePages: UseCasePage[] = [
       },
       {
         q: "How much of the round should go to marketing?",
-        a: "There isn't a universal share. Work backward from the growth targets in the plan, the length of your sales cycle and the acquisition cost your margins can support. Fund tests first, then scale what earns more budget.",
+        a: "There isn’t a universal share. Work backward from the growth targets in the plan, the length of your sales cycle and the acquisition cost your margins can support. Fund tests first, then scale what earns more budget.",
       },
       {
         q: "How quickly should we expect results?",
@@ -627,14 +627,14 @@ export const useCasePages: UseCasePage[] = [
       eyebrow: "Use case",
       title: ["More capacity for the team", "you already have."],
       lead:
-        "In-house teams hold context no outside partner can match. We add the specialist depth and capacity they don't have — working in their tools, to their priorities, and leaving capability behind.",
+        "In-house teams hold context no outside partner can match. We add the specialist depth and capacity they don’t have — working in their tools, to their priorities, and leaving capability behind.",
     },
     situation: {
-      heading: "Your team knows the business. It can't cover every specialty.",
+      heading: "Your team knows the business. It can’t cover every specialty.",
       body: [
-        "In-house marketing teams carry knowledge no agency can replicate: the product, the customers, the history of what's been tried and the internal relationships that get things done. What they rarely have is depth in every specialty the plan now demands — technical SEO, paid media at scale, marketing automation, analytics engineering, brand and web design — or the capacity to take on a major project while keeping day-to-day programs running.",
+        "In-house marketing teams carry knowledge no agency can replicate: the product, the customers, the history of what’s been tried and the internal relationships that get things done. What they rarely have is depth in every specialty the plan now demands — technical SEO, paid media at scale, marketing automation, analytics engineering, brand and web design — or the capacity to take on a major project while keeping day-to-day programs running.",
         "The usual answer is hiring, which is slow and hard to justify for skills needed part of the time. The usual alternative, handing a channel to an agency, often creates a parallel team with its own reporting, its own priorities and knowledge that leaves when the contract ends.",
-        "We work the other way: inside your team's systems, to your team's roadmap, with the explicit aim of leaving capability behind. Your people keep ownership of strategy and of the relationship with the rest of the business. We bring specialist depth and extra hands.",
+        "We work the other way: inside your team’s systems, to your team’s roadmap, with the explicit aim of leaving capability behind. Your people keep ownership of strategy and of the relationship with the rest of the business. We bring specialist depth and extra hands.",
       ],
     },
     risks: [
@@ -646,12 +646,12 @@ export const useCasePages: UseCasePage[] = [
       {
         title: "Unclear ownership",
         detail:
-          "If it isn't written down who decides, who approves and who is accountable for each workstream, work stalls or gets done twice. Decision rights need agreeing at the start, not when the first disagreement arrives.",
+          "If it isn’t written down who decides, who approves and who is accountable for each workstream, work stalls or gets done twice. Decision rights need agreeing at the start, not when the first disagreement arrives.",
       },
       {
         title: "Knowledge that leaves with the agency",
         detail:
-          "Accounts set up under an agency's login, undocumented automations and reports only one person understands all create dependency. Everything we build should be owned by you and documented well enough for your team to run.",
+          "Accounts set up under an agency’s login, undocumented automations and reports only one person understands all create dependency. Everything we build should be owned by you and documented well enough for your team to run.",
       },
       {
         title: "Working around the internal team",
@@ -663,17 +663,17 @@ export const useCasePages: UseCasePage[] = [
       {
         title: "Map the gaps",
         detail:
-          "With your marketing lead, compare what the plan requires with what the team can do today — skills, capacity and systems. Decide what we should cover, what's worth hiring for and what can be dropped.",
+          "With your marketing lead, compare what the plan requires with what the team can do today — skills, capacity and systems. Decide what we should cover, what’s worth hiring for and what can be dropped.",
       },
       {
         title: "Agree the operating model",
         detail:
-          "Set decision rights, approval steps, a shared project board and communication channel, a meeting cadence and a single reporting source. Keep it light enough that it doesn't become its own workload.",
+          "Set decision rights, approval steps, a shared project board and communication channel, a meeting cadence and a single reporting source. Keep it light enough that it doesn’t become its own workload.",
       },
       {
         title: "Embed and deliver",
         detail:
-          "Work in your accounts and tools, join the team's planning rhythm, and ship specialist work against your roadmap rather than a separate agency plan.",
+          "Work in your accounts and tools, join the team’s planning rhythm, and ship specialist work against your roadmap rather than a separate agency plan.",
       },
       {
         title: "Transfer capability",
@@ -701,15 +701,15 @@ export const useCasePages: UseCasePage[] = [
     faqs: [
       {
         q: "Will an agency replace our in-house team?",
-        a: "It shouldn't, and that's not how we work. Your team owns strategy, priorities and the relationship with the rest of the business. We add the specialist depth and capacity the plan needs, under their direction.",
+        a: "It shouldn’t, and that’s not how we work. Your team owns strategy, priorities and the relationship with the rest of the business. We add the specialist depth and capacity the plan needs, under their direction.",
       },
       {
-        q: "What work is best kept in-house, and what's best outsourced?",
+        q: "What work is best kept in-house, and what’s best outsourced?",
         a: "Brand voice, customer knowledge, cross-functional coordination and strategy usually belong in-house. Specialist, project-based or uneven work — migrations, automation builds, technical SEO, paid media at scale, analytics engineering — is where outside support tends to earn its cost.",
       },
       {
         q: "Can you work inside our tools and processes?",
-        a: "Yes. We work in your ad accounts, analytics, CRM, project management and chat, and follow your team's planning rhythm rather than asking you to adopt ours.",
+        a: "Yes. We work in your ad accounts, analytics, CRM, project management and chat, and follow your team’s planning rhythm rather than asking you to adopt ours.",
       },
       {
         q: "How does an engagement usually start?",
@@ -717,7 +717,7 @@ export const useCasePages: UseCasePage[] = [
       },
       {
         q: "What if we decide to hire for the role later?",
-        a: "That's often the goal. We can help define the role, write the job description, interview candidates and hand over the work, documentation and accounts to the new hire.",
+        a: "That’s often the goal. We can help define the role, write the job description, interview candidates and hand over the work, documentation and accounts to the new hire.",
       },
     ],
     related: {

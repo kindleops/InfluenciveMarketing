@@ -33,7 +33,7 @@ export const multiLocation: IndustryPage = {
     {
       title: "Location pages that are doorways in disguise",
       detail:
-        "Hundreds of pages identical except for the city name are what Google's spam policies call doorway pages. A location page earns its place with what only that site has: staff, hours, services offered there, parking notes, local reviews, photos taken on the premises.",
+        "Hundreds of pages identical except for the city name are what Google’s spam policies call doorway pages. A location page earns its place with what only that site has: staff, hours, services offered there, parking notes, local reviews, photos taken on the premises.",
     },
     {
       title: "Business Profiles nobody clearly owns",
@@ -51,28 +51,28 @@ export const multiLocation: IndustryPage = {
         "Pooled campaigns drift toward sites with the most volume and cheapest conversions, starving newer or rural ones. One campaign per site restores fairness but leaves each too little data to optimize.",
     },
     {
-      title: "An ad fund owners can't see into",
+      title: "An ad fund owners can’t see into",
       detail:
-        "When franchisees can't tell where contributions went or what they produced, they resist new programs and spend locally outside the system.",
+        "When franchisees can’t tell where contributions went or what they produced, they resist new programs and spend locally outside the system.",
     },
   ],
   channels: [
     { channel: "Location pages & locator", role: "A page per site generated from structured data, with required local fields that block publishing when empty, LocalBusiness markup and a crawlable locator." },
     { channel: "Google Business Profile", role: "Every profile in a brand-controlled organization account, with bulk holiday-hour updates, category standards and alerts when anyone edits a listing." },
     { channel: "Listings & NAP data", role: "One master record per location synced to the main aggregators and directories, and a recurring sweep that merges duplicates." },
-    { channel: "Reviews at scale", role: "Requests triggered by each site's transactions, a reply playbook with escalation rules, and complaint themes rolled up for operations." },
+    { channel: "Reviews at scale", role: "Requests triggered by each site’s transactions, a reply playbook with escalation rules, and complaint themes rolled up for operations." },
     { channel: "Local paid media", role: "Search and social built on a deliberate pooled or per-location budget model, with location assets, radius targeting and offer templates a franchisee can switch on." },
   ],
   metrics: [
     { title: "Leads and sales by location", detail: "Calls, bookings or orders credited to the site that will serve them, not only to the brand." },
     { title: "Map visibility around each site", detail: "Position for priority searches measured at points across each trade area, since local rank shifts block by block." },
     { title: "Data accuracy exceptions", detail: "Locations with unverified, incomplete or conflicting profiles and listings, worked down as a weekly list." },
-    { title: "Acquisition cost by cohort", detail: "Paid efficiency compared among sites of similar age and market type, so a first-year store isn't judged against a mature flagship." },
+    { title: "Acquisition cost by cohort", detail: "Paid efficiency compared among sites of similar age and market type, so a first-year store isn’t judged against a mature flagship." },
   ],
   firstNinetyDays: [
     { title: "Weeks 1–3: Map every footprint", detail: "Pull profiles, listings, pages, ad accounts and tracking for each site; find duplicates and orphaned accounts; agree who owns each layer." },
     { title: "Weeks 3–6: One source of truth", detail: "Build the master location dataset, bring profiles under brand ownership with franchisee access, and sync listings from it." },
-    { title: "Weeks 5–10: Pages worth indexing", detail: "Launch the template, gather local content through a short intake, and hold back pages that don't yet have enough to say." },
+    { title: "Weeks 5–10: Pages worth indexing", detail: "Launch the template, gather local content through a short intake, and hold back pages that don’t yet have enough to say." },
     { title: "Weeks 8–13: Local media and owner reports", detail: "Restructure campaigns around the agreed budget model, start review workflows, and ship a per-location report owners can read unaided." },
   ],
   faqs: [
@@ -90,7 +90,7 @@ export const multiLocation: IndustryPage = {
     },
     {
       q: "How do you report to franchisees?",
-      a: "Each owner sees their location: results, spend from the brand fund and from local contributions, visibility and reviews, set against comparable sites. Definitions stay identical system-wide, and we say plainly what marketing can't explain.",
+      a: "Each owner sees their location: results, spend from the brand fund and from local contributions, visibility and reviews, set against comparable sites. Definitions stay identical system-wide, and we say plainly what marketing can’t explain.",
     },
   ],
   related: {

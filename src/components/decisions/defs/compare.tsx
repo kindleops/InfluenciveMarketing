@@ -246,7 +246,7 @@ export const COMPARE_DEMOS: Record<string, Demo> = {
         ),
         aside: (
           <Note
-            app={{ name: "Specialist's notes", icon: "doc", color: "#17191d" }}
+            app={{ name: "Specialist’s notes", icon: "doc", color: "#17191d" }}
             title="Outside this engagement"
             lines={[
               { k: "Paid search", v: "Another team" },
@@ -266,7 +266,7 @@ export const COMPARE_DEMOS: Record<string, Demo> = {
           <Credit
             app={{ name: "Channel review", mark: <Icon name="chart" size={16} />, nav: ["Channels", "Paths", "Budget"] }}
             title="Pipeline by channel, read together"
-            models={{ from: "Each channel's own report", to: "One shared model", at: 1300 }}
+            models={{ from: "Each channel’s own report", to: "One shared model", at: 1300 }}
             rows={[
               { channel: "Paid search", a: 420, b: 300, aLabel: "$420k", bLabel: "$300k" },
               { channel: "Paid social", a: 260, b: 210, aLabel: "$260k", bLabel: "$210k" },
@@ -285,7 +285,7 @@ export const COMPARE_DEMOS: Record<string, Demo> = {
 
   "retainer-vs-project": {
     tagline: "A finish line, or a flow.",
-    label: "Retainer and project demonstration: a scoped project meeting a change request, then a retainer's hours re-planned",
+    label: "Retainer and project demonstration: a scoped project meeting a change request, then a retainer’s hours re-planned",
     scenes: [
       {
         key: "project",
@@ -308,7 +308,7 @@ export const COMPARE_DEMOS: Record<string, Demo> = {
               { kind: "p", runs: [{ hi: "Decision: swap it for the third solutions page", at: 3200 }] },
             ]}
             comments={[
-              { who: "Project lead", color: THEM, role: "Delivery", text: "Pricing page wasn't in the signed scope. Here are the two ways to add it.", at: 1000 },
+              { who: "Project lead", color: THEM, role: "Delivery", text: "Pricing page wasn’t in the signed scope. Here are the two ways to add it.", at: 1000 },
               { who: "You", color: YOU, role: "Client", text: "Swap it for the third solutions page. Same launch.", at: 2500, resolve: 3600 },
             ]}
           />
@@ -355,7 +355,7 @@ export const COMPARE_DEMOS: Record<string, Demo> = {
 
   "fractional-cmo-vs-agency": {
     tagline: "Who decides, who does.",
-    label: "Fractional CMO and agency demonstration: a leader's decisions in a plan document, then an agency's work on a board",
+    label: "Fractional CMO and agency demonstration: a leader’s decisions in a plan document, then an agency’s work on a board",
     scenes: [
       {
         key: "cmo",
@@ -376,8 +376,8 @@ export const COMPARE_DEMOS: Record<string, Demo> = {
               { kind: "p", runs: [{ ins: "Hire a content marketer. Keep an agency for paid search.", at: 3200 }] },
             ]}
             comments={[
-              { who: "CEO", color: YOU, role: "Your company", text: "Agreed on enterprise waiting. Sales will push back; I'll take that.", at: 1800, resolve: 2800 },
-              { who: "Fractional CMO", color: THIRD, role: "Part-time", text: "I'll write the content role and interview with you.", at: 3600 },
+              { who: "CEO", color: YOU, role: "Your company", text: "Agreed on enterprise waiting. Sales will push back; I’ll take that.", at: 1800, resolve: 2800 },
+              { who: "Fractional CMO", color: THIRD, role: "Part-time", text: "I’ll write the content role and interview with you.", at: 3600 },
             ]}
           />
         ),
@@ -407,7 +407,7 @@ export const COMPARE_DEMOS: Record<string, Demo> = {
 export const ALTERNATIVE_DEMOS: Record<string, Demo> = {
   "in-house-marketing-team": {
     tagline: "Coverage, without the org chart.",
-    label: "Alternatives demonstration: the year's marketing work mapped to who covers it, then a month of it on the calendar",
+    label: "Alternatives demonstration: the year’s marketing work mapped to who covers it, then a month of it on the calendar",
     scenes: [
       {
         key: "cover",
@@ -474,7 +474,7 @@ export const ALTERNATIVE_DEMOS: Record<string, Demo> = {
 
   "traditional-marketing-agency": {
     tagline: "Other shapes of help.",
-    label: "Alternatives demonstration: a team thread on what the next arrangement has to fix, then last year's agency work reassigned",
+    label: "Alternatives demonstration: a team thread on what the next arrangement has to fix, then last year’s agency work reassigned",
     scenes: [
       {
         key: "review",
@@ -490,7 +490,7 @@ export const ALTERNATIVE_DEMOS: Record<string, Demo> = {
             msgs={[
               { who: "Marketing lead", color: THIRD, role: "Your company", when: "Tue 9:20 AM", text: "Senior people at the pitch, juniors on the work. The next contract names who does it.", tag: { text: "Must fix", tone: "bad" } },
               { who: "CFO", color: YOU, role: "Your company", when: "Tue 9:41 AM", text: "Reports on clicks, and nobody tied them to sales. Pipeline from our CRM, not platform numbers.", at: 1100, attach: { icon: "chart", title: "Agency report · last quarter", sub: "Clicks and impressions only" }, tag: { text: "Must fix", tone: "bad" } },
-              { who: "Sales lead", color: THEM, role: "Your company", when: "Tue 10:02 AM", text: "Three teams who didn't talk to each other. One owner across channels, ours or theirs.", at: 2200 },
+              { who: "Sales lead", color: THEM, role: "Your company", when: "Tue 10:02 AM", text: "Three teams who didn’t talk to each other. One owner across channels, ours or theirs.", at: 2200 },
               { who: "Marketing lead", color: THIRD, role: "Your company", when: "Tue 10:15 AM", text: "Each of these points to a different kind of help. Listing them next.", at: 3200, tag: { text: "Next step", tone: "good" } },
             ]}
           />
@@ -504,7 +504,7 @@ export const ALTERNATIVE_DEMOS: Record<string, Demo> = {
         view: (
           <Board
             app={plan()}
-            title="Last year's agency work, reassigned"
+            title="Last year’s agency work, reassigned"
             meta="Same goals"
             columns={[
               { name: "Outside specialists", cards: [card("Paid media", "Specialist", THEM, { arrive: 1000 }), card("Design", "Freelancer", "#d6e6d6", { arrive: 2000 })] },
@@ -574,8 +574,8 @@ export const ALTERNATIVE_DEMOS: Record<string, Demo> = {
             items={[
               { title: "Compress gallery images", detail: "Upload smaller files", who: "Yes, in the builder", tone: "good", at: 1700 },
               { title: "Serve a client portal", detail: "Logins and shared files", who: "Not supported", tone: "bad", at: 2200 },
-              { title: "Reduce unused JavaScript", detail: "Template and app scripts load on every page", who: "No: the platform's code", tone: "bad", at: 2700 },
-              { title: "Third-party code blocks the page", detail: "The booking app's widget", who: "Partly: swap the app", tone: "warn", at: 3200 },
+              { title: "Reduce unused JavaScript", detail: "Template and app scripts load on every page", who: "No: the platform’s code", tone: "bad", at: 2700 },
+              { title: "Third-party code blocks the page", detail: "The booking app’s widget", who: "Partly: swap the app", tone: "warn", at: 3200 },
             ]}
           />
         ),
@@ -601,7 +601,7 @@ export const ALTERNATIVE_DEMOS: Record<string, Demo> = {
             msgs={[
               { who: "You", color: YOU, role: "Marketing lead", when: "9:00 AM", text: "Welcome all three. Writer drafts, designer lays out, developer builds. I approve between each step." },
               { who: "Writer", color: THEM, role: "Marketplace, 4 projects with you", when: "1:20 PM", text: "Draft is in the doc. Where do the screenshots come from?", at: 1300, attach: { icon: "doc", title: "Launch page copy", sub: "Doc · ready for review" } },
-              { who: "Designer", color: THIRD, role: "Marketplace, first project", when: "3:05 PM", text: "I can't start until the copy is approved, and I don't have the brand files.", at: 2400, tag: { text: "Blocked", tone: "warn" } },
+              { who: "Designer", color: THIRD, role: "Marketplace, first project", when: "3:05 PM", text: "I can’t start until the copy is approved, and I don’t have the brand files.", at: 2400, tag: { text: "Blocked", tone: "warn" } },
               { who: "You", color: YOU, role: "Marketing lead", when: "3:40 PM", text: "Approving now. Brand files shared. Screenshots from product by Thursday.", at: 3400 },
             ]}
           />

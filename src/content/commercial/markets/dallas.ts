@@ -31,7 +31,7 @@ export const dallas: LocationPage = {
     body: [
       "Dallas–Fort Worth is less a city than a cluster of them. Dallas, Fort Worth, Arlington, Plano, Frisco and Irving each carry their own business districts, and growth keeps pushing north along the tollways into Collin and Denton counties. Corporate relocations over the past decades have filled the region with headquarters and large regional operations, alongside deep benches in banking, insurance, commercial real estate, logistics around DFW Airport and aviation and defense work on the Fort Worth side.",
       "That mix produces two very different kinds of buyer. One is the corporate buyer — procurement, committees, a vendor shortlist and a long evaluation. The other is the household or small business living in a fast-growing suburb, choosing a lawyer, a builder, a dentist or a financial advisor, often with money that came from the same corporate payroll.",
-      "For growth, the implication is that a single metro-wide campaign usually wastes money. The companies that do well here decide early which corridors and which buyers they are built for, then plan search, paid media and the website around that choice rather than around the words \"Dallas–Fort Worth\".",
+      "For growth, the implication is that a single metro-wide campaign usually wastes money. The companies that do well here decide early which corridors and which buyers they are built for, then plan search, paid media and the website around that choice rather than around the words “Dallas–Fort Worth”.",
     ],
   },
   landscape: [
@@ -43,7 +43,7 @@ export const dallas: LocationPage = {
     {
       title: "Two anchor cities, two search vocabularies",
       detail:
-        "People in Tarrant County search with \"Fort Worth\" in the query; people in Collin County often search by suburb. Local pages and campaign structure have to reflect that split, or half the region never sees you.",
+        "People in Tarrant County search with “Fort Worth” in the query; people in Collin County often search by suburb. Local pages and campaign structure have to reflect that split, or half the region never sees you.",
     },
     {
       title: "Crowded, expensive legal and financial auctions",

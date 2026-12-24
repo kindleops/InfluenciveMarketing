@@ -20,7 +20,7 @@ export const LOCAL_DEMOS: Record<string, Demo> = {
   /* A personal injury firm with two offices: the county grid, a careful review reply, then the consult in intake. */
   "local-seo/law-firms": {
     tagline: "On the shortlist.",
-    label: "Local SEO demonstration: a law firm's map visibility, its profile and a consultation in intake",
+    label: "Local SEO demonstration: a law firm’s map visibility, its profile and a consultation in intake",
     identity: { mark: "V", name: "Vantreece & Orme", line: "Personal injury · Atlanta and Marietta", color: "#4a2f2a" },
     scenes: [
       {
@@ -100,7 +100,7 @@ export const LOCAL_DEMOS: Record<string, Demo> = {
   /* A dental practice: categories that match the chairs, implants visible on the grid, then calls and bookings from the profile. */
   "local-seo/dental-medical-practices": {
     tagline: "Checkups and implants.",
-    label: "Local SEO demonstration: a dental practice's profile, implant visibility on the grid and profile performance",
+    label: "Local SEO demonstration: a dental practice’s profile, implant visibility on the grid and profile performance",
     identity: { mark: "M", name: "Mirabeck Dental", line: "North Park, San Diego", color: "#2c6e8f" },
     scenes: [
       {
@@ -194,7 +194,7 @@ export const LOCAL_DEMOS: Record<string, Demo> = {
   /* Fourteen auto service shops: one source of truth for location data, the grid for one market, then every location's actions. */
   "local-seo/multi-location": {
     tagline: "Fourteen shops, one truth.",
-    label: "Local SEO demonstration: an auto service chain's location data, a market grid and performance by location",
+    label: "Local SEO demonstration: an auto service chain’s location data, a market grid and performance by location",
     identity: { mark: "G", name: "Gearloft Auto Service", line: "14 shops across Texas", color: "#3d4a5c" },
     scenes: [
       {
@@ -259,7 +259,7 @@ export const LOCAL_DEMOS: Record<string, Demo> = {
       {
         key: "locations",
         label: "Locations",
-        caption: "Every shop's calls and directions",
+        caption: "Every shop’s calls and directions",
         duration: 4800,
         view: (
           <Perf
@@ -294,7 +294,7 @@ export const LOCAL_DEMOS: Record<string, Demo> = {
   /* A foundation repair contractor: a finished job published as a page, the service area it lifts, then the profile's calls. */
   "local-seo/home-services": {
     tagline: "Before the paid lead.",
-    label: "Local SEO demonstration: a foundation contractor's project page, its service area and profile performance",
+    label: "Local SEO demonstration: a foundation contractor’s project page, its service area and profile performance",
     identity: { mark: "S", name: "Steadfoot Foundation Repair", line: "Kansas City metro", color: "#5a4632" },
     scenes: [
       {
@@ -310,7 +310,7 @@ export const LOCAL_DEMOS: Record<string, Demo> = {
               { label: "Services", status: "6" },
               { label: "Projects", status: "38" },
               { label: "Overland Park, pier install", depth: 1, on: true, status: "Draft", tone: "warn" },
-              { label: "Lee's Summit, wall bracing", depth: 1 },
+              { label: "Lee’s Summit, wall bracing", depth: 1 },
               { label: "Olathe, crawl space", depth: 1 },
             ]}
             page={{
@@ -381,7 +381,7 @@ export const LOCAL_DEMOS: Record<string, Demo> = {
             sub="Message from Google"
             msgs={[
               { text: "Saw your Overland Park pier project. Our garage corner is doing the same thing. Can someone look?", at: 1500 },
-              { me: true, text: "Yes. We can inspect Thursday morning. What's the address?", at: 2700 },
+              { me: true, text: "Yes. We can inspect Thursday morning. What’s the address?", at: 2700 },
             ]}
           />
         ),

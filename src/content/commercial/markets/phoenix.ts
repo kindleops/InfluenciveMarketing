@@ -67,7 +67,7 @@ export const phoenix: LocationPage = {
     },
     {
       industry: "law-firms",
-      note: "Injury, family and estate practices, plus firms structured under Arizona's alternative business structure licensing, all competing for the same searches.",
+      note: "Injury, family and estate practices, plus firms structured under Arizona’s alternative business structure licensing, all competing for the same searches.",
     },
     {
       industry: "dental-medical-practices",
@@ -83,7 +83,7 @@ export const phoenix: LocationPage = {
     {
       title: "Law firms can have non-lawyer owners",
       detail:
-        "Arizona removed its ban on non-lawyer ownership of law firms and now licenses alternative business structures. That brings well-capitalized new competitors into consumer legal markets, and the state's lawyer advertising rules still govern what every firm publishes.",
+        "Arizona removed its ban on non-lawyer ownership of law firms and now licenses alternative business structures. That brings well-capitalized new competitors into consumer legal markets, and the state’s lawyer advertising rules still govern what every firm publishes.",
     },
     {
       title: "Contractor license numbers in advertising",
@@ -106,8 +106,8 @@ export const phoenix: LocationPage = {
   howWeWork: {
     heading: "Arizona time, without the confusion.",
     body: [
-      "Because Arizona doesn't observe daylight saving time, your clock matches Pacific time in summer and Mountain time in winter. We set working hours and the weekly working session against Arizona time directly, so nothing drifts twice a year, and the written weekly update arrives early Monday — calls, booked jobs and cost per job by part of the Valley — in time to plan the week's crews.",
-      "Service businesses need speed more than meetings. Through the summer cooling peak and snowbird season we watch call tracking and lead flow daily and flag problems — a campaign spending into a slow day, a spike in missed calls — in writing the same day. Owners and operations managers approve new offers and pricing; bids, budgets and ad copy within agreed limits we adjust ourselves. We work with whoever answers the phone and books the jobs, because intake decides much of the result. Monthly reviews plan the next season's budget, and quarterly reviews look at which services and suburbs deserve more.",
+      "Because Arizona doesn’t observe daylight saving time, your clock matches Pacific time in summer and Mountain time in winter. We set working hours and the weekly working session against Arizona time directly, so nothing drifts twice a year, and the written weekly update arrives early Monday — calls, booked jobs and cost per job by part of the Valley — in time to plan the week’s crews.",
+      "Service businesses need speed more than meetings. Through the summer cooling peak and snowbird season we watch call tracking and lead flow daily and flag problems — a campaign spending into a slow day, a spike in missed calls — in writing the same day. Owners and operations managers approve new offers and pricing; bids, budgets and ad copy within agreed limits we adjust ourselves. We work with whoever answers the phone and books the jobs, because intake decides much of the result. Monthly reviews plan the next season’s budget, and quarterly reviews look at which services and suburbs deserve more.",
     ],
   },
   services: ["paid-media", "local-seo", "web-design", "cro"],

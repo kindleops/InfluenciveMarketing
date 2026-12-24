@@ -31,7 +31,7 @@ export const COMBOS_B: Record<string, Demo> = {
   /* A criminal defense and DUI firm: ad copy through the bar rules, campaigns bid on signed cases, then a night call in intake. */
   "paid-media/law-firms": {
     tagline: "Judged by retainers.",
-    label: "Paid media demonstration: a defense firm's ad copy in bar-rule review, its Google Ads campaigns and a paid call through intake",
+    label: "Paid media demonstration: a defense firm’s ad copy in bar-rule review, its Google Ads campaigns and a paid call through intake",
     identity: { mark: "C", name: "Cassomere Defense", line: "DUI defense · Tampa, Florida", color: "#3b3550" },
     scenes: [
       {
@@ -46,16 +46,16 @@ export const COMBOS_B: Record<string, Demo> = {
             blocks={[
               { kind: "meta", runs: ["For review by the managing partner · Florida Bar advertising rules"] },
               { kind: "h2", runs: ["Headline 1"] },
-              { kind: "p", runs: [{ del: "Tampa's Best DUI Lawyer", at: 1100 }, { ins: "Tampa DUI Defense Lawyer", at: 1300 }] },
+              { kind: "p", runs: [{ del: "Tampa’s Best DUI Lawyer", at: 1100 }, { ins: "Tampa DUI Defense Lawyer", at: 1300 }] },
               { kind: "h2", runs: ["Headline 2"] },
               { kind: "p", runs: [{ del: "Expert DUI Attorneys", at: 2000 }, { ins: "DUI and Criminal Defense Only", at: 2200 }] },
               { kind: "h2", runs: ["Description"] },
               { kind: "p", runs: [{ del: "Hundreds of DUI charges dismissed.", at: 2900 }, { ins: "Florida gives you 10 days to request a license hearing.", at: 3100 }, " Talk to a defense lawyer tonight."] },
             ]}
             comments={[
-              { who: "Managing partner", color: "#e0dcea", role: "Reviewer", text: "“Best” is a comparison we can't verify. Describe the practice instead.", at: 900, resolve: 1800 },
+              { who: "Managing partner", color: "#e0dcea", role: "Reviewer", text: "“Best” is a comparison we can’t verify. Describe the practice instead.", at: 900, resolve: 1800 },
               { who: "Managing partner", color: "#e0dcea", role: "Reviewer", text: "Florida limits when a lawyer may say “expert”. Say what we do.", at: 1800, resolve: 2700 },
-              { who: "Managing partner", color: "#e0dcea", role: "Reviewer", text: "Results need context an ad can't hold. The hearing deadline is true and useful.", at: 2700, resolve: 3600 },
+              { who: "Managing partner", color: "#e0dcea", role: "Reviewer", text: "Results need context an ad can’t hold. The hearing deadline is true and useful.", at: 2700, resolve: 3600 },
             ]}
           />
         ),
@@ -135,7 +135,7 @@ export const COMBOS_B: Record<string, Demo> = {
   /* An implant and family practice: a booking sent to the ad platform without health details, campaigns on consults, then the chairs. */
   "paid-media/dental-medical-practices": {
     tagline: "Consults, not clicks.",
-    label: "Paid media demonstration: a dental practice's server-side conversion, its Google Ads campaigns and the day's chair schedule",
+    label: "Paid media demonstration: a dental practice’s server-side conversion, its Google Ads campaigns and the day’s chair schedule",
     identity: { mark: "H", name: "Halberwick Dental", line: "Implants · Columbus, Ohio", color: "#1f6f78" },
     scenes: [
       {
@@ -239,7 +239,7 @@ export const COMBOS_B: Record<string, Demo> = {
   /* An immigration firm in Queens: the bar's statements in every template, a practice page in three languages, then launch into intake. */
   "web-design/law-firms": {
     tagline: "Before the first call.",
-    label: "Web design demonstration: an immigration firm's page templates, a practice page in the site editor and the launch check with intake",
+    label: "Web design demonstration: an immigration firm’s page templates, a practice page in the site editor and the launch check with intake",
     identity: { mark: "I", name: "Ivelstone Immigration Law", line: "Queens, New York", color: "#2d4a5a" },
     scenes: [
       {
@@ -353,7 +353,7 @@ export const COMBOS_B: Record<string, Demo> = {
   /* A family practice with two offices: a new-patient page the front desk owns, health data kept out of forms and tags, then bookings. */
   "web-design/dental-medical-practices": {
     tagline: "Booked without a call.",
-    label: "Web design demonstration: a dental practice's new-patient page in the site editor, its forms and tags reviewed, and online bookings after launch",
+    label: "Web design demonstration: a dental practice’s new-patient page in the site editor, its forms and tags reviewed, and online bookings after launch",
     identity: { mark: "S", name: "Sorvanne Family Dentistry", line: "Edina and Richfield, Minnesota", color: "#2f6d5a" },
     scenes: [
       {
@@ -474,7 +474,7 @@ export const COMBOS_B: Record<string, Demo> = {
   /* A Boise brokerage: a neighborhood guide through fair housing review, IDX search on its own domain, then a saved search reaching an agent. */
   "web-design/real-estate": {
     tagline: "Local, fast and fair.",
-    label: "Web design demonstration: a brokerage's neighborhood guide in fair housing review, an IDX search page in the site editor and a lead in the CRM",
+    label: "Web design demonstration: a brokerage’s neighborhood guide in fair housing review, an IDX search page in the site editor and a lead in the CRM",
     identity: { mark: "P", name: "Prandell Realty", line: "Brokerage · Boise, Idaho", color: "#6b4f2a" },
     scenes: [
       {
@@ -489,15 +489,15 @@ export const COMBOS_B: Record<string, Demo> = {
             blocks={[
               { kind: "meta", runs: ["For review by the managing broker · fair housing check"] },
               { kind: "h1", runs: ["Living in the North End"] },
-              { kind: "p", runs: ["Tree-lined streets of early 1900s bungalows, ", { del: "a perfect fit for young families", at: 1100 }, { ins: "a short walk from Camel's Back Park and the Hyde Park shops", at: 1300 }, "."] },
+              { kind: "p", runs: ["Tree-lined streets of early 1900s bungalows, ", { del: "a perfect fit for young families", at: 1100 }, { ins: "a short walk from Camel’s Back Park and the Hyde Park shops", at: 1300 }, "."] },
               { kind: "h2", runs: ["Schools"] },
-              { kind: "p", runs: [{ del: "Some of the best, safest schools in Boise.", at: 2100 }, { ins: "Check which schools serve an address with the district's boundary lookup.", at: 2300 }] },
+              { kind: "p", runs: [{ del: "Some of the best, safest schools in Boise.", at: 2100 }, { ins: "Check which schools serve an address with the district’s boundary lookup.", at: 2300 }] },
               { kind: "h2", runs: ["On every page"] },
               { kind: "li", runs: [{ hi: "Equal Housing Opportunity logo and statement", at: 3100, c: 1 }] },
             ]}
             comments={[
               { who: "Managing broker", color: "#ece2d3", role: "Fair housing review", text: "Say what the area has, not who it suits. Familial status is protected.", at: 900, resolve: 1900 },
-              { who: "Managing broker", color: "#ece2d3", role: "Fair housing review", text: "Don't rate schools or call them safe. Link the district's lookup.", at: 1900, resolve: 2900 },
+              { who: "Managing broker", color: "#ece2d3", role: "Fair housing review", text: "Don’t rate schools or call them safe. Link the district’s lookup.", at: 1900, resolve: 2900 },
               { who: "Managing broker", color: "#ece2d3", role: "Fair housing review", text: "Approved for the site and for ads in the housing category.", at: 3500 },
             ]}
           />
@@ -514,7 +514,7 @@ export const COMBOS_B: Record<string, Demo> = {
             page={{
               brand: { name: "Prandell Realty", color: "#6b4f2a" },
               nav: ["Search homes", "Neighborhoods", "Sell"],
-              h1: "Homes for sale in Boise's North End",
+              h1: "Homes for sale in Boise’s North End",
               sub: "Listings from the MLS, with saved searches and alerts.",
               cta: "Save this search",
               visual: <HouseDusk />,

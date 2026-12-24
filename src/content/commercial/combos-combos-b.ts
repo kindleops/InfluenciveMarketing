@@ -11,30 +11,30 @@ export const combosB: ComboPage[] = [
     industry: "law-firms",
     metaTitle: "Law Firm PPC: Google Ads and LSA Built Around Intake",
     metaDescription:
-      "PPC for law firms: Google Ads and Local Services Ads that bid on signed cases from intake, with every ad checked against your state bar's advertising rules.",
+      "PPC for law firms: Google Ads and Local Services Ads that bid on signed cases from intake, with every ad checked against your state bar’s advertising rules.",
     primaryQuery: "law firm ppc",
     updated: "2026-12-17",
     lead:
       "Someone who needs a lawyer tonight calls one of the first firms they see. In legal search, the contest is decided after the click: who answers, who clears conflicts quickly, and who signs the case.",
     angle: [
-      "Legal clicks are among the most expensive in search, and most of them never become a matter. Callers need a practice area the firm doesn't handle, live in another state, or are existing clients asking about a hearing date. An account that bids on calls or form fills learns to buy more of all of them. The correction lives in intake: each paid inquiry carries its click identifier from the first call, through the conflict check and the consultation, to the signed engagement, which goes back to Google Ads as an offline conversion holding only the click, the stage and a fee value. Nothing about the matter leaves the firm.",
-      "Every ad is lawyer advertising, so every headline answers to the rules of each state where the firm's lawyers are licensed. Most states, following the ABA Model Rules, prohibit misleading claims; many restrict 'expert' and 'specialist' to certified lawyers and limit how past results may be described, and some, Florida and Texas among them, require many advertisements to be filed with the bar for review. The platforms add their own layer. Local Services Ads verify bar licenses and run background checks before a firm can appear, and Meta's personal attributes policy rules out ads that tell the viewer they have been arrested or injured.",
+      "Legal clicks are among the most expensive in search, and most of them never become a matter. Callers need a practice area the firm doesn’t handle, live in another state, or are existing clients asking about a hearing date. An account that bids on calls or form fills learns to buy more of all of them. The correction lives in intake: each paid inquiry carries its click identifier from the first call, through the conflict check and the consultation, to the signed engagement, which goes back to Google Ads as an offline conversion holding only the click, the stage and a fee value. Nothing about the matter leaves the firm.",
+      "Every ad is lawyer advertising, so every headline answers to the rules of each state where the firm’s lawyers are licensed. Most states, following the ABA Model Rules, prohibit misleading claims; many restrict “expert” and “specialist” to certified lawyers and limit how past results may be described, and some, Florida and Texas among them, require many advertisements to be filed with the bar for review. The platforms add their own layer. Local Services Ads verify bar licenses and run background checks before a firm can appear, and Meta’s personal attributes policy rules out ads that tell the viewer they have been arrested or injured.",
     ],
     priorities: [
       {
         title: "Intake stages imported as conversions",
         detail:
-          "Click identifiers captured on every tracked call and form, carried through the intake system's stages, and signed engagements imported into Google Ads. The import holds a click, a stage and a fee value, never a name, a charge or a fact of the case.",
+          "Click identifiers captured on every tracked call and form, carried through the intake system’s stages, and signed engagements imported into Google Ads. The import holds a click, a stage and a fee value, never a name, a charge or a fact of the case.",
       },
       {
         title: "Campaigns by practice and urgency",
         detail:
-          "A DUI arrest at two in the morning and an estate plan someone has postponed for a year don't share a budget. Each practice gets its own campaign, landing page and schedule, and call ads run only while a person or a trained answering service picks up.",
+          "A DUI arrest at two in the morning and an estate plan someone has postponed for a year don’t share a budget. Each practice gets its own campaign, landing page and schedule, and call ads run only while a person or a trained answering service picks up.",
       },
       {
         title: "Ad copy reviewed against the bar rules",
         detail:
-          "Headlines, assets and landing pages checked for unverifiable comparisons, 'expert' without certification, results language and missing disclaimers, then filed for bar review wherever the firm's states require it, before anything serves.",
+          "Headlines, assets and landing pages checked for unverifiable comparisons, “expert” without certification, results language and missing disclaimers, then filed for bar review wherever the firm’s states require it, before anything serves.",
       },
       {
         title: "Local Services Ads worked as a lead source",
@@ -44,9 +44,9 @@ export const combosB: ComboPage[] = [
     ],
     pitfalls: [
       {
-        title: "Broad match on the word 'lawyer'",
+        title: "Broad match on the word “lawyer”",
         detail:
-          "Loose terms bring in law students, job seekers, people hoping for free advice and matters the firm doesn't handle. Phrase and exact match on matter-specific searches, and a negative list grown from the search terms report, keep the budget on cases.",
+          "Loose terms bring in law students, job seekers, people hoping for free advice and matters the firm doesn’t handle. Phrase and exact match on matter-specific searches, and a negative list grown from the search terms report, keep the budget on cases.",
       },
       {
         title: "Remarketing in sensitive practices",
@@ -96,8 +96,8 @@ export const combosB: ComboPage[] = [
     lead:
       "A dental ad account runs two businesses at once. Emergencies and new patients book within the hour; implant and aligner cases take weeks of thought and a consultation before anyone says yes.",
     angle: [
-      "The second business carries the economics. One full-arch implant case can be worth more than years of a family's checkups, and the searches behind it are costly and contested. Judging those campaigns on form fills rewards the cheapest leads; judging them on booked consultations, and then on treatment accepted in the practice management system, shows which searches bring patients who go ahead. Emergency campaigns work to a different clock: call ads, a tight radius around the office, and a schedule that matches when the front desk can still fit someone in today.",
-      "Tracking is where dental advertising most often goes wrong. HHS has warned that pixels on booking pages, forms and patient portals can pass protected health information to ad platforms, and although a federal court vacated part of that guidance in 2024, what a patient types into a booking form is still protected. Google's personalized ads policy restricts targeting on health, and Meta limits the events some health advertisers can share and optimize toward. The setup we propose, for your counsel to approve, is a minimal signal sent from the server (a consultation was booked, with no reason for the visit) and no retargeting by treatment page. Ad copy answers to the state dental board, whose rules decide who may advertise as a specialist.",
+      "The second business carries the economics. One full-arch implant case can be worth more than years of a family’s checkups, and the searches behind it are costly and contested. Judging those campaigns on form fills rewards the cheapest leads; judging them on booked consultations, and then on treatment accepted in the practice management system, shows which searches bring patients who go ahead. Emergency campaigns work to a different clock: call ads, a tight radius around the office, and a schedule that matches when the front desk can still fit someone in today.",
+      "Tracking is where dental advertising most often goes wrong. HHS has warned that pixels on booking pages, forms and patient portals can pass protected health information to ad platforms, and although a federal court vacated part of that guidance in 2024, what a patient types into a booking form is still protected. Google’s personalized ads policy restricts targeting on health, and Meta limits the events some health advertisers can share and optimize toward. The setup we propose, for your counsel to approve, is a minimal signal sent from the server (a consultation was booked, with no reason for the visit) and no retargeting by treatment page. Ad copy answers to the state dental board, whose rules decide who may advertise as a specialist.",
     ],
     priorities: [
       {
@@ -108,7 +108,7 @@ export const combosB: ComboPage[] = [
       {
         title: "Conversions that carry no health details",
         detail:
-          "A server-side event that says a consultation was booked or treatment was accepted, keyed to the ad click and nothing more. Visit reasons, insurance and names stay in the practice's systems, and any vendor that touches patient data signs a business associate agreement first.",
+          "A server-side event that says a consultation was booked or treatment was accepted, keyed to the ad click and nothing more. Visit reasons, insurance and names stay in the practice’s systems, and any vendor that touches patient data signs a business associate agreement first.",
       },
       {
         title: "Accepted treatment fed back to bidding",
@@ -148,19 +148,19 @@ export const combosB: ComboPage[] = [
     faqs: [
       {
         q: "Can a dental practice advertise on Meta?",
-        a: "Yes, with care. Ads can't imply the viewer has a dental problem, booking pages shouldn't carry the pixel, and Meta may limit which conversion events a health advertiser can use. It works best for awareness of a new office, aligners and other elective care, with search doing the high-intent work.",
+        a: "Yes, with care. Ads can’t imply the viewer has a dental problem, booking pages shouldn’t carry the pixel, and Meta may limit which conversion events a health advertiser can use. It works best for awareness of a new office, aligners and other elective care, with search doing the high-intent work.",
       },
       {
         q: "Is tracking conversions from ads a HIPAA problem?",
         a: "It can be, so we plan the setup around that risk. The signal sent to the ad platform leaves out the reason for the visit, and the systems that do hold it are covered by business associate agreements. Your privacy officer and counsel make the final call on the setup, and we document it for them.",
       },
       {
-        q: "Should we bid on 'dentist near me'?",
+        q: "Should we bid on “dentist near me”?",
         a: "For new patients within a sensible radius, usually yes, in its own campaign. Those searches lean toward checkups and urgent visits, so they are judged on new-patient appointments, not on implant consultations.",
       },
       {
-        q: "Can we advertise implants if our dentist isn't a specialist?",
-        a: "Many general dentists place implants. How that is described is governed by your state dental board, so ads say what the dentist does and has trained in rather than claiming a specialty the rules don't allow.",
+        q: "Can we advertise implants if our dentist isn’t a specialist?",
+        a: "Many general dentists place implants. How that is described is governed by your state dental board, so ads say what the dentist does and has trained in rather than claiming a specialty the rules don’t allow.",
       },
     ],
   },
@@ -173,10 +173,10 @@ export const combosB: ComboPage[] = [
     primaryQuery: "law firm website design",
     updated: "2026-12-17",
     lead:
-      "People seldom call a lawyer cold. They read the practice page and the attorney's bio first, usually on a phone and often late at night, and decide from those whether to get in touch.",
+      "People seldom call a lawyer cold. They read the practice page and the attorney’s bio first, usually on a phone and often late at night, and decide from those whether to get in touch.",
     angle: [
-      "A firm's website is lawyer advertising under the rules of each state where its lawyers practice, and that shapes the build. New York, for one, requires the words 'Attorney Advertising' on a site's home page and a disclaimer wherever prior results appear; other states regulate testimonials, dramatizations and the words 'expert' and 'specialist'. When those statements live in the page templates, every new practice page and bio inherits them, rather than depending on someone remembering at publish time.",
-      "Confidentiality starts at the contact form. Under Rule 1.18, what a prospective client tells a firm can disqualify it from representing the other side, and a free-text box that invites the whole story collects it before anyone has run a conflict check, sometimes from someone whose interests run against an existing client. ABA Formal Opinion 10-457 addressed exactly this kind of website inquiry. The form asks for what intake needs to check conflicts and call back, says plainly that contacting the firm doesn't create an attorney-client relationship, and lands in the intake system instead of a shared inbox. Around that sits the rest of a good firm site: practice pages written in the words clients use, bios with real admissions and courts, fast pages on a phone, and accessibility for readers who use screen readers and magnification.",
+      "A firm’s website is lawyer advertising under the rules of each state where its lawyers practice, and that shapes the build. New York, for one, requires the words “Attorney Advertising” on a site’s home page and a disclaimer wherever prior results appear; other states regulate testimonials, dramatizations and the words “expert” and “specialist”. When those statements live in the page templates, every new practice page and bio inherits them, rather than depending on someone remembering at publish time.",
+      "Confidentiality starts at the contact form. Under Rule 1.18, what a prospective client tells a firm can disqualify it from representing the other side, and a free-text box that invites the whole story collects it before anyone has run a conflict check, sometimes from someone whose interests run against an existing client. ABA Formal Opinion 10-457 addressed exactly this kind of website inquiry. The form asks for what intake needs to check conflicts and call back, says plainly that contacting the firm doesn’t create an attorney-client relationship, and lands in the intake system instead of a shared inbox. Around that sits the rest of a good firm site: practice pages written in the words clients use, bios with real admissions and courts, fast pages on a phone, and accessibility for readers who use screen readers and magnification.",
     ],
     priorities: [
       {
@@ -255,10 +255,10 @@ export const combosB: ComboPage[] = [
     primaryQuery: "dental website design",
     updated: "2026-12-17",
     lead:
-      "Most new patients meet a practice on its website before they meet anyone at the front desk, and many would rather book there than call. The site's work is to answer their questions and take the appointment.",
+      "Most new patients meet a practice on its website before they meet anyone at the front desk, and many would rather book there than call. The site’s work is to answer their questions and take the appointment.",
     angle: [
-      "Patients arrive with practical questions: do you take my plan, what does a visit cost without insurance, can I be seen this week, who is the dentist. A dental site that answers those high on every page, and offers booking connected to the practice's real schedule, becomes the new-patient desk that never closes. Pages for implants, aligners or sedation then carry the longer decision: who the treatment suits, what the visits involve, how cost and financing work and who provides the care.",
-      "The site also sits on top of protected health information. Booking widgets, medical history forms and patient portals collect it, and HHS has warned covered entities about tracking technologies on exactly those pages. The safer build keeps ad pixels and session recording off them, sends forms through tools covered by a business associate agreement rather than plain email, and asks for written authorization before any patient's photo appears. Accessibility belongs to the same duty of care: HHS's 2024 Section 504 rule sets WCAG 2.1 AA as the standard for the websites of providers that receive HHS funding, Medicaid included.",
+      "Patients arrive with practical questions: do you take my plan, what does a visit cost without insurance, can I be seen this week, who is the dentist. A dental site that answers those high on every page, and offers booking connected to the practice’s real schedule, becomes the new-patient desk that never closes. Pages for implants, aligners or sedation then carry the longer decision: who the treatment suits, what the visits involve, how cost and financing work and who provides the care.",
+      "The site also sits on top of protected health information. Booking widgets, medical history forms and patient portals collect it, and HHS has warned covered entities about tracking technologies on exactly those pages. The safer build keeps ad pixels and session recording off them, sends forms through tools covered by a business associate agreement rather than plain email, and asks for written authorization before any patient’s photo appears. Accessibility belongs to the same duty of care: HHS’s 2024 Section 504 rule sets WCAG 2.1 AA as the standard for the websites of providers that receive HHS funding, Medicaid included.",
     ],
     priorities: [
       {
@@ -296,7 +296,7 @@ export const combosB: ComboPage[] = [
       {
         title: "Booking that is really a request form",
         detail:
-          "A 'book online' button that sends an email and waits for a callback is slower than phoning. Patients who wanted to book now book with the practice down the road.",
+          "A “book online” button that sends an email and waits for a callback is slower than phoning. Patients who wanted to book now book with the practice down the road.",
       },
     ],
     measures: [
@@ -312,7 +312,7 @@ export const combosB: ComboPage[] = [
       },
       {
         q: "Does our website need to be HIPAA compliant?",
-        a: "The parts that collect or pass on patient information do: forms, booking, portals and anything that sends data to a vendor. Marketing pages carry less risk, but tracking on them is still reviewed so nothing about a patient's health leaves the practice by accident.",
+        a: "The parts that collect or pass on patient information do: forms, booking, portals and anything that sends data to a vendor. Marketing pages carry less risk, but tracking on them is still reviewed so nothing about a patient’s health leaves the practice by accident.",
       },
       {
         q: "Should we show before-and-after photos?",
@@ -331,14 +331,14 @@ export const combosB: ComboPage[] = [
     lead:
       "Buyers already carry Zillow, Realtor.com and Redfin in their pockets. A brokerage site earns a visit by knowing the local market better than a portal can, and by getting every inquiry to an agent while it is still warm.",
     angle: [
-      "Listing search is expected, and its rules come from the MLS. An IDX feed may only show listings the way the MLS's display rules allow: the listing brokerage credited on each one, data refreshed as the MLS requires, some fields and sold information held back where the rules say so. Within those limits, the design work is a search that stays quick on a phone despite heavy photos and maps, saved searches and alerts that bring buyers back, and listing pages served as real pages a search engine can read instead of a framed widget.",
-      "Everything written about a neighborhood falls under the Fair Housing Act. Describing who an area suits, such as young families or professionals, or calling a street safe, can read as steering buyers toward or away from protected groups, and HUD has pursued advertising that states a preference. Neighborhood pages describe the place itself (parks, commute times, recent sales, school boundaries linked to the district's own lookup), carry the Equal Housing Opportunity logo, and get the same review a listing ad would. When the site's campaigns run on Meta, they run in the housing special ad category, which removes age, gender and ZIP code targeting.",
+      "Listing search is expected, and its rules come from the MLS. An IDX feed may only show listings the way the MLS’s display rules allow: the listing brokerage credited on each one, data refreshed as the MLS requires, some fields and sold information held back where the rules say so. Within those limits, the design work is a search that stays quick on a phone despite heavy photos and maps, saved searches and alerts that bring buyers back, and listing pages served as real pages a search engine can read instead of a framed widget.",
+      "Everything written about a neighborhood falls under the Fair Housing Act. Describing who an area suits, such as young families or professionals, or calling a street safe, can read as steering buyers toward or away from protected groups, and HUD has pursued advertising that states a preference. Neighborhood pages describe the place itself (parks, commute times, recent sales, school boundaries linked to the district’s own lookup), carry the Equal Housing Opportunity logo, and get the same review a listing ad would. When the site’s campaigns run on Meta, they run in the housing special ad category, which removes age, gender and ZIP code targeting.",
     ],
     priorities: [
       {
         title: "IDX that follows the MLS rules",
         detail:
-          "A feed provider chosen for indexable listing pages on the brokerage's own domain, with listing attribution, disclaimers and refresh handled as the MLS requires, and the compliance contact at the MLS consulted before launch.",
+          "A feed provider chosen for indexable listing pages on the brokerage’s own domain, with listing attribution, disclaimers and refresh handled as the MLS requires, and the compliance contact at the MLS consulted before launch.",
       },
       {
         title: "Neighborhood pages built on facts",
@@ -348,7 +348,7 @@ export const combosB: ComboPage[] = [
       {
         title: "Leads routed with their context",
         detail:
-          "A registration, a saved search or a showing request sent to the team's CRM with the listings viewed and the areas searched, assigned by area or rotation, so the agent's first message can be specific.",
+          "A registration, a saved search or a showing request sent to the team’s CRM with the listings viewed and the areas searched, assigned by area or rotation, so the agent’s first message can be specific.",
       },
       {
         title: "Agent pages that carry the brokerage",
@@ -360,7 +360,7 @@ export const combosB: ComboPage[] = [
       {
         title: "A portal imitation",
         detail:
-          "A site that copies the portals' search screens without their inventory or traffic loses on every count. Local knowledge, written well, is the part a portal can't match.",
+          "A site that copies the portals’ search screens without their inventory or traffic loses on every count. Local knowledge, written well, is the part a portal can’t match.",
       },
       {
         title: "Registration before the first listing",
@@ -383,15 +383,15 @@ export const combosB: ComboPage[] = [
     faqs: [
       {
         q: "Should our listings live on our own domain?",
-        a: "Yes, where your IDX provider and MLS allow it. Listing and neighborhood pages on the brokerage's domain build its search presence; listings framed in from a vendor's domain build the vendor's.",
+        a: "Yes, where your IDX provider and MLS allow it. Listing and neighborhood pages on the brokerage’s domain build its search presence; listings framed in from a vendor’s domain build the vendor’s.",
       },
       {
         q: "Can we write about local schools?",
-        a: "You can link to official sources, such as the district's boundary lookup and the state's published school reports, and state facts like which district serves an address. Ranking or characterizing schools invites the kind of steering the fair housing rules forbid.",
+        a: "You can link to official sources, such as the district’s boundary lookup and the state’s published school reports, and state facts like which district serves an address. Ranking or characterizing schools invites the kind of steering the fair housing rules forbid.",
       },
       {
         q: "Do we need our own site if we pay for portal leads?",
-        a: "Portal leads are rented and often shared with other agents. A site with real local content and saved searches builds an audience the brokerage keeps, and it's where sellers go to check you out before they list.",
+        a: "Portal leads are rented and often shared with other agents. A site with real local content and saved searches builds an audience the brokerage keeps, and it’s where sellers go to check you out before they list.",
       },
       {
         q: "Which CRM can the site send leads to?",

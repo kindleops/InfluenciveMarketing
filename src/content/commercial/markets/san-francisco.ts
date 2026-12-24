@@ -31,7 +31,7 @@ export const sanFrancisco: LocationPage = {
     body: [
       "Technology runs through nearly every layer of the regional economy. San Francisco concentrates B2B software, fintech and a fast-growing set of AI labs and startups. The Peninsula and Santa Clara Valley hold semiconductors, hardware and the largest platform companies, and the East Bay adds biotech, logistics and founders priced out of the city. Venture money from Sand Hill Road sets the tempo for all of it.",
       "That creates an unusual marketing problem. The first reader is often a technical evaluator who distrusts adjectives, followed by procurement and a security questionnaire that can stretch a deal across several quarters. Rivals are well funded and quick; a category that looked empty in spring can be crowded by fall. Positioning has to be sharper, and measurement has to hold across a long cycle instead of a single month.",
-      "Many companies headquartered here aren't really selling to the Bay Area at all. Their customers are national or global, so the question is less about local reach and more about how a startup from a noisy ecosystem earns attention everywhere else.",
+      "Many companies headquartered here aren’t really selling to the Bay Area at all. Their customers are national or global, so the question is less about local reach and more about how a startup from a noisy ecosystem earns attention everywhere else.",
     ],
   },
   landscape: [
@@ -46,7 +46,7 @@ export const sanFrancisco: LocationPage = {
         "Tech buyers adopted AI tools for vendor research early. How plainly your site states what the product does, who it serves and how it differs shapes whether those summaries describe you accurately.",
     },
     {
-      title: "Rivals bid on each other's names",
+      title: "Rivals bid on each other’s names",
       detail:
         "Competitor-name bidding is routine in software search. Honest comparison pages, alternatives content and disciplined brand defense carry more weight here than in most markets.",
     },
@@ -63,7 +63,7 @@ export const sanFrancisco: LocationPage = {
     },
     {
       industry: "fintech",
-      note: "Payments, lending and banking infrastructure, where every claim clears compliance first and California's financial regulator, the DFPI, polices unfair and deceptive practices for many products.",
+      note: "Payments, lending and banking infrastructure, where every claim clears compliance first and California’s financial regulator, the DFPI, polices unfair and deceptive practices for many products.",
     },
     {
       industry: "professional-services",
@@ -84,7 +84,7 @@ export const sanFrancisco: LocationPage = {
     {
       title: "Data brokers and the Delete Act",
       detail:
-        "California's Delete Act requires data brokers to register with the California Privacy Protection Agency and to honor deletion requests made through a single state platform. Teams buying intent or contact data should expect lists to shrink and suppression to become mandatory.",
+        "California’s Delete Act requires data brokers to register with the California Privacy Protection Agency and to honor deletion requests made through a single state platform. Teams buying intent or contact data should expect lists to shrink and suppression to become mandatory.",
     },
     {
       title: "Automated decision-making and risk assessments",
@@ -123,7 +123,7 @@ export const sanFrancisco: LocationPage = {
     },
     {
       q: "Can you market an AI product without overpromising?",
-      a: "That's the only way we'll do it. Claims are anchored in what the product demonstrably does, shown working, and phrased specifically enough that a technical buyer and a regulator would both read them as accurate.",
+      a: "That’s the only way we’ll do it. Claims are anchored in what the product demonstrably does, shown working, and phrased specifically enough that a technical buyer and a regulator would both read them as accurate.",
     },
   ],
   related: {

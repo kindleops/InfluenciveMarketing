@@ -24,12 +24,12 @@ export const sanDiego: LocationPage = {
     eyebrow: "San Diego · California",
     title: ["San Diego marketing", "for biotech, defense and health care"],
     lead:
-      "San Diego's largest industries don't share a playbook. A biotech selling to lab directors, a defense supplier bidding on programs and a dental group filling chairs need very different marketing. We take on whichever of those problems is yours, with the review steps each one demands built in from the start.",
+      "San Diego’s largest industries don’t share a playbook. A biotech selling to lab directors, a defense supplier bidding on programs and a dental group filling chairs need very different marketing. We take on whichever of those problems is yours, with the review steps each one demands built in from the start.",
   },
   market: {
     heading: "A research town with a coastline.",
     body: [
-      "The region's anchors are familiar. A dense life sciences cluster around Torrey Pines and Sorrento Valley draws on UC San Diego and the research institutes on the mesa. A large Navy and Marine Corps presence supports shipbuilders, defense contractors and engineering firms. A wireless and telecom base grew up around Qualcomm, and a visitor economy fills hotels from the Gaslamp Quarter to Coronado.",
+      "The region’s anchors are familiar. A dense life sciences cluster around Torrey Pines and Sorrento Valley draws on UC San Diego and the research institutes on the mesa. A large Navy and Marine Corps presence supports shipbuilders, defense contractors and engineering firms. A wireless and telecom base grew up around Qualcomm, and a visitor economy fills hotels from the Gaslamp Quarter to Coronado.",
       "Each of those sells differently. Life sciences companies market to scientists, procurement and investors, with regulatory review on every word. Defense and engineering firms win through relationships, capability statements and contract vehicles more than ads. Hospitality is seasonal and ruthlessly price-compared. Health care — hospital systems, specialty clinics, dental and aesthetics — fights for patients who search close to home and read reviews carefully.",
       "The cross-border economy with Tijuana and a large bilingual population add one more layer, especially for consumer health and home services in the South Bay.",
     ],
@@ -71,14 +71,14 @@ export const sanDiego: LocationPage = {
     },
     {
       industry: "b2b-saas",
-      note: "Software and wireless companies from the region's engineering base, often selling complex products into regulated industries.",
+      note: "Software and wireless companies from the region’s engineering base, often selling complex products into regulated industries.",
     },
   ],
   rules: [
     {
       title: "Medical privacy beyond HIPAA",
       detail:
-        "California's Confidentiality of Medical Information Act reaches further than HIPAA in places, including businesses that offer apps or software designed to hold people's medical information. Digital health products built here should be checked against it before pixels or retargeting are switched on.",
+        "California’s Confidentiality of Medical Information Act reaches further than HIPAA in places, including businesses that offer apps or software designed to hold people’s medical information. Digital health products built here should be checked against it before pixels or retargeting are switched on.",
     },
     {
       title: "Health data is sensitive personal information",
@@ -93,7 +93,7 @@ export const sanDiego: LocationPage = {
     {
       title: "Export controls on technical content",
       detail:
-        "Not a state rule, but it shapes marketing for many firms here: technical data covered by federal export controls such as ITAR can't simply appear in a blog post, white paper or trade-show deck. Defense and dual-use content plans need an export review step.",
+        "Not a state rule, but it shapes marketing for many firms here: technical data covered by federal export controls such as ITAR can’t simply appear in a blog post, white paper or trade-show deck. Defense and dual-use content plans need an export review step.",
     },
   ],
   serviceArea: [
@@ -111,7 +111,7 @@ export const sanDiego: LocationPage = {
   howWeWork: {
     heading: "Paced by review cycles, not just campaign calendars.",
     body: [
-      "Work runs inside the Pacific workday, with one recurring working session a week and a written update every Monday: what shipped, what's waiting in review and what the numbers say. Every review — clinical, legal, regulatory, export — follows a documented approval path, so drafts reach the right reviewer early, comments collect in one place, and nobody has to chase a signature through a long email thread.",
+      "Work runs inside the Pacific workday, with one recurring working session a week and a written update every Monday: what shipped, what’s waiting in review and what the numbers say. Every review — clinical, legal, regulatory, export — follows a documented approval path, so drafts reach the right reviewer early, comments collect in one place, and nobody has to chase a signature through a long email thread.",
       "For life sciences companies the rhythm follows the medical-legal-regulatory cycle and the conference calendar: approved claims are stored with their references so later campaigns can reuse them, and launches line up with product news and major scientific meetings. For clinics and hospitality it runs faster — weekly booking and occupancy reporting, a monthly plan that anticipates summer and convention peaks, and a quarterly review of which services and neighborhoods earn more budget. We work next to your scientists, business development leads or front-desk managers, depending on who actually talks to the buyer.",
     ],
   },
@@ -127,7 +127,7 @@ export const sanDiego: LocationPage = {
     },
     {
       q: "Do you market to defense and government buyers?",
-      a: "We support positioning, capability content, websites and targeted campaigns for firms selling into defense. We don't handle contracting or capture, and technical material passes your export and security review before anything is published.",
+      a: "We support positioning, capability content, websites and targeted campaigns for firms selling into defense. We don’t handle contracting or capture, and technical material passes your export and security review before anything is published.",
     },
   ],
   related: {
