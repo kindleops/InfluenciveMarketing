@@ -1,0 +1,565 @@
+/*
+ * The optical system: type, space, ground, light, glass and motion for the
+ * refined public pages. See docs/creative-phase-iii/DIRECTION.md for the
+ * reasons and ./Optic.tsx for the parts.
+ *
+ * It holds to six ideas:
+ *   1. The instrument is the page. An interface is shown at life size and
+ *      runs off the edge; it is never shrunk into a window on a gradient.
+ *   2. One headline voice: one colour, one weight per size, no label above.
+ *   3. Three grounds (void, porcelain, sky). Neighbours never share one.
+ *   4. One light, from the upper left, lavender; its bounce, from the lower
+ *      right, peach. Glass, edges and shadows all agree with it.
+ *   5. Glass is a tool. It appears where something is read, held or decided.
+ *   6. Things move because something happened. Nothing loops for company.
+ */
+
+/* ---- The page: every token lives here ------------------------------------ */
+.page {
+  /* Type: nine sizes, and no others. */
+  --t-monument: clamp(4rem, 1.2rem + 11.2vw, 13rem);
+  --t-display: clamp(2.625rem, 1.25rem + 5.1vw, 6rem);
+  --t-headline: clamp(2.125rem, 1.3rem + 2.9vw, 4.25rem);
+  --t-title: clamp(1.5rem, 1.25rem + 1vw, 2.25rem);
+  --t-sub: clamp(1.125rem, 1.05rem + 0.3vw, 1.375rem);
+  --t-lede: clamp(1.125rem, 1.02rem + 0.42vw, 1.375rem);
+  --t-body: 1.0625rem;
+  --t-small: 0.9375rem;
+  --t-fine: 0.8125rem;
+
+  /* Space. */
+  --edge: clamp(1.25rem, 0.5rem + 3vw, 3.5rem);
+  --wide: 1360px;
+  --room: clamp(5.5rem, 3.4rem + 7.6vw, 11rem);
+  --room-tight: clamp(4rem, 2.6rem + 4.6vw, 7rem);
+  --gap: clamp(1rem, 0.6rem + 1.4vw, 2rem);
+
+  /* Corners follow what a thing is. */
+  --r-control: 12px;
+  --r-pane: 20px;
+  --r-stage: 28px;
+  --r-paper: 4px;
+
+  /* The signature light (material/environments.module.css carries the same). */
+  --sky-0: 26 28 60;
+  --sky-1: 62 76 176;
+  --sky-2: 150 158 236;
+  --sky-3: 244 176 148;
+  --sky-4: 252 218 182;
+  --sky-5: 222 212 252;
+
+  /* Motion: four lengths and four curves. */
+  --m-micro: 150ms;
+  --m-interface: 340ms;
+  --m-transform: 760ms;
+  --m-cinematic: 1400ms;
+  --e-settle: cubic-bezier(0.16, 1, 0.3, 1);
+  --e-camera: cubic-bezier(0.65, 0, 0.12, 1);
+  --e-fade: cubic-bezier(0.2, 0.8, 0.2, 1);
+  /* A damped spring: it leans a little past its mark and comes back once. */
+  --e-spring: linear(0, 0.009, 0.035 2.1%, 0.141, 0.281 6.7%, 0.723 12.9%, 0.938 16.7%, 1.017, 1.047, 1.056 24.3%, 1.046, 1.021 34.8%, 1.004 43%, 0.998 52%, 1);
+
+  /* The dark ground is the page's default. */
+  --ground: #08080b;
+  --ink: #f4f4f7;
+  --ink-2: rgb(240 240 248 / 0.7);
+  --ink-3: rgb(240 240 248 / 0.58);
+  --line: rgb(240 240 255 / 0.12);
+  --focus: rgb(222 212 252);
+
+  overflow-x: clip;
+  background: var(--ground);
+  color: var(--ink);
+  font-size: var(--t-body);
+}
+.page :focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 3px;
+}
+
+/* ---- Rooms --------------------------------------------------------------- */
+.room {
+  position: relative;
+  isolation: isolate;
+  padding-block: var(--room);
+  background: var(--ground);
+  color: var(--ink);
+}
+.room[data-tight] {
+  padding-block: var(--room-tight);
+}
+.room[data-bleed] {
+  padding-block: 0;
+}
+.room[data-ground="porcelain"] {
+  --ground: #f2f1f6;
+  --ink: #111118;
+  --ink-2: rgb(17 17 24 / 0.72);
+  --ink-3: rgb(17 17 24 / 0.62);
+  --line: rgb(17 17 34 / 0.13);
+  --focus: #3a3f9e;
+}
+.room[data-ground="sky"] {
+  --ground: rgb(var(--sky-0));
+  --ink-2: rgb(246 244 255 / 0.8);
+  --ink-3: rgb(246 244 255 / 0.68);
+  --line: rgb(246 244 255 / 0.18);
+}
+.wrap {
+  width: min(100% - 2 * var(--edge), var(--wide));
+  margin-inline: auto;
+}
+/* Twelve columns from tablet up; a phone composes for itself. */
+.grid {
+  display: grid;
+  gap: var(--gap);
+}
+@media (min-width: 860px) {
+  .grid {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+  }
+}
+
+/* ---- Type ---------------------------------------------------------------- */
+/* Inter carries an optical size: the display cut arrives by itself. Weight
+   eases as size grows, so every size has the same colour on the page. */
+.monument,
+.display,
+.headline,
+.title,
+.sub {
+  margin: 0;
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-optical-sizing: auto;
+  text-wrap: balance;
+}
+.monument {
+  font-size: var(--t-monument);
+  font-weight: 460;
+  line-height: 0.88;
+  letter-spacing: -0.058em;
+}
+.display {
+  font-size: var(--t-display);
+  font-weight: 480;
+  line-height: 0.98;
+  letter-spacing: -0.047em;
+}
+.headline {
+  font-size: var(--t-headline);
+  font-weight: 490;
+  line-height: 1.02;
+  letter-spacing: -0.04em;
+}
+.title {
+  font-size: var(--t-title);
+  font-weight: 510;
+  line-height: 1.12;
+  letter-spacing: -0.028em;
+}
+.sub {
+  font-size: var(--t-sub);
+  font-weight: 530;
+  line-height: 1.3;
+  letter-spacing: -0.017em;
+}
+.lede {
+  max-width: 40ch;
+  margin: 0;
+  color: var(--ink-2);
+  font-size: var(--t-lede);
+  line-height: 1.46;
+  letter-spacing: -0.013em;
+  text-wrap: pretty;
+}
+.body {
+  max-width: 62ch;
+  margin: 0;
+  color: var(--ink-2);
+  font-size: var(--t-body);
+  line-height: 1.6;
+  letter-spacing: -0.006em;
+  text-wrap: pretty;
+}
+.small {
+  margin: 0;
+  color: var(--ink-2);
+  font-size: var(--t-small);
+  line-height: 1.5;
+}
+.fine {
+  margin: 0;
+  color: var(--ink-3);
+  font-size: var(--t-fine);
+  line-height: 1.5;
+}
+/* Machine text only: code, keys, times. Never a label. */
+.code {
+  font-family: var(--font-mono);
+  font-feature-settings: "zero" 0;
+  letter-spacing: -0.01em;
+}
+.num {
+  font-variant-numeric: tabular-nums;
+}
+.strong {
+  color: var(--ink);
+  font-weight: 530;
+}
+
+/* ---- Links and controls -------------------------------------------------- */
+.link {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: color-mix(in oklab, currentColor 38%, transparent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.28em;
+  transition: text-decoration-color var(--m-micro) var(--e-fade);
+}
+.link:hover {
+  text-decoration-color: currentColor;
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem 1.75rem;
+}
+.actions .link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+/* Play, pause and replay: one round control, 44px, wherever a film runs. */
+.transport {
+  display: inline-grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  color: var(--ink);
+  background: color-mix(in oklab, var(--ink) 9%, transparent);
+  transition: background var(--m-micro) var(--e-fade);
+}
+.transport:hover {
+  background: color-mix(in oklab, var(--ink) 17%, transparent);
+}
+.transport svg {
+  width: 14px;
+  height: 14px;
+}
+
+/* ---- Materials ----------------------------------------------------------- */
+/*
+ * Glass under two lights. The body holds the hue of what is behind it; the
+ * lip catches lavender where the light arrives and peach where it leaves;
+ * three black shadows seat it. A pane never carries a coloured halo.
+ */
+.pane {
+  --pane-r: var(--r-pane);
+  position: relative;
+  border-radius: var(--pane-r);
+  background: linear-gradient(142deg, rgb(168 172 236 / 0.17), rgb(40 42 84 / 0.24) 38%, rgb(18 18 34 / 0.4));
+  -webkit-backdrop-filter: blur(22px) saturate(1.35);
+  backdrop-filter: blur(22px) saturate(1.35);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.13),
+    inset 0 -18px 40px -26px rgb(var(--sky-3) / 0.28),
+    0 1px 2px rgb(0 0 0 / 0.42),
+    0 22px 44px -20px rgb(0 0 0 / 0.6),
+    0 72px 130px -56px rgb(0 0 0 / 0.72);
+}
+.pane::after,
+.slab::after,
+.sheet::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  padding: 1px;
+  border-radius: inherit;
+  pointer-events: none;
+  background: var(
+    --lip,
+    linear-gradient(142deg, rgb(var(--sky-5) / 0.72), rgb(255 255 255 / 0.13) 22%, rgb(255 255 255 / 0.05) 58%, rgb(var(--sky-3) / 0.5))
+  );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000 0 0) content-box exclude,
+    linear-gradient(#000 0 0);
+}
+/* Obsidian: an instrument's own body. Opaque, very slightly lit. */
+.slab {
+  --lip: linear-gradient(142deg, rgb(var(--sky-5) / 0.3), rgb(255 255 255 / 0.09) 24%, rgb(255 255 255 / 0.05) 70%, rgb(var(--sky-3) / 0.2));
+  position: relative;
+  border-radius: var(--r-pane);
+  background: linear-gradient(160deg, #16161f, #0e0e14 46%, #0b0b10);
+  box-shadow:
+    0 1px 2px rgb(0 0 0 / 0.4),
+    0 22px 44px -20px rgb(0 0 0 / 0.6),
+    0 72px 130px -56px rgb(0 0 0 / 0.72);
+}
+/* Porcelain: a lit white surface with a cool shadow and a warm return. */
+.sheet {
+  --lip: linear-gradient(160deg, #fff, rgb(17 17 34 / 0.07) 40%, rgb(17 17 34 / 0.12));
+  position: relative;
+  border-radius: var(--r-pane);
+  background: linear-gradient(168deg, #fff, #fbfafd 60%, #f8f5f7);
+  color: #111118;
+  box-shadow:
+    0 1px 2px rgb(24 24 60 / 0.08),
+    0 18px 40px -22px rgb(24 24 60 / 0.2),
+    0 64px 110px -60px rgb(24 24 60 / 0.3);
+}
+/* Paper: a document. Square, thin, seated close to the table. */
+.paper {
+  border-radius: var(--r-paper);
+  background: #fdfcfa;
+  color: #15151b;
+  box-shadow:
+    0 1px 1px rgb(12 12 30 / 0.16),
+    0 10px 22px -12px rgb(12 12 30 / 0.34),
+    0 44px 80px -44px rgb(12 12 30 / 0.5);
+}
+
+/* ---- The sky ------------------------------------------------------------- */
+/*
+ * The signature light as a real sky: indigo overhead, lavender through the
+ * middle, peach where the sun has just been. Mixed in OKLab so warm meets
+ * cool through rose, never grey, and grained so it never bands.
+ */
+.sky {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  background:
+    radial-gradient(120% 62% at var(--sun, 62%) 112% in oklab, rgb(var(--sky-4)) 0%, rgb(var(--sky-3)) 16%, rgb(var(--sky-3) / 0) 58%),
+    linear-gradient(180deg in oklab, var(--sky-top, #08080b) 0%, rgb(var(--sky-0)) 34%, rgb(var(--sky-1)) 66%, rgb(var(--sky-2)) 100%);
+}
+.sky::after,
+.grain::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: 0.13;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.95' numOctaves='2' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 1.6 -0.92'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ---- Where the page sits -------------------------------------------------- */
+.crumbs ol {
+  display: flex;
+  flex-wrap: wrap;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.crumbs li {
+  display: flex;
+  align-items: center;
+  color: var(--ink-3);
+  font-size: var(--t-small);
+}
+.crumbs li:not(:first-child, :last-child)::before {
+  content: "/";
+  margin-inline: 0.55em;
+  opacity: 0.6;
+}
+.crumbs a {
+  display: inline-flex;
+  align-items: center;
+  min-width: 44px;
+  min-height: 44px;
+  transition: color var(--m-micro) var(--e-fade);
+}
+.crumbs a:hover {
+  color: var(--ink);
+}
+
+/* ---- What the work covers ------------------------------------------------ */
+.ledger {
+  margin: clamp(1rem, 0.8rem + 0.8vw, 1.75rem) 0 0;
+  padding: 0;
+  list-style: none;
+}
+.ledger > li {
+  display: grid;
+  gap: 0.55rem var(--gap);
+  padding-block: clamp(1.35rem, 1rem + 1vw, 2.1rem);
+  border-top: 1px solid var(--line);
+}
+.after {
+  display: grid;
+  gap: 1rem var(--gap);
+  padding-top: clamp(1.35rem, 1rem + 1vw, 2.1rem);
+  border-top: 1px solid var(--line);
+}
+@media (min-width: 860px) {
+  .ledger > li {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    align-items: baseline;
+  }
+  .after {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  }
+  .after > * {
+    grid-column: 2;
+  }
+}
+
+/* ---- Questions ----------------------------------------------------------- */
+.ask {
+  border-top: 1px solid var(--line);
+}
+.ask:last-child {
+  border-bottom: 1px solid var(--line);
+}
+.ask summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  min-height: 64px;
+  padding-block: 1.05rem;
+  cursor: pointer;
+  list-style: none;
+  font-size: var(--t-sub);
+  font-weight: 510;
+  line-height: 1.3;
+  letter-spacing: -0.017em;
+}
+.ask summary::-webkit-details-marker {
+  display: none;
+}
+.ask summary svg {
+  flex: none;
+  width: 14px;
+  height: 14px;
+  color: var(--ink-3);
+  transition: transform var(--m-interface) var(--e-settle);
+}
+.ask[open] summary svg {
+  transform: rotate(45deg);
+}
+.ask p {
+  max-width: 62ch;
+  margin: 0;
+  padding: 0 3rem 1.6rem 0;
+  color: var(--ink-2);
+  font-size: var(--t-body);
+  line-height: 1.6;
+}
+.asks {
+  grid-column: 6 / -1;
+}
+.asksTitle {
+  grid-column: 1 / 6;
+}
+
+/* ---- Onward -------------------------------------------------------------- */
+.onward {
+  display: grid;
+  gap: 2rem var(--gap);
+}
+@media (min-width: 700px) {
+  .onward {
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  }
+}
+.onward h3 {
+  margin: 0 0 0.7rem;
+  color: var(--ink-3);
+  font-size: var(--t-small);
+  font-weight: 450;
+  letter-spacing: 0;
+}
+.onward ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.onward a {
+  display: block;
+  padding-block: 0.32rem;
+  font-size: var(--t-small);
+  line-height: 1.4;
+  text-decoration: underline transparent 1px;
+  text-underline-offset: 0.28em;
+  transition: text-decoration-color var(--m-micro) var(--e-fade);
+}
+.onward a:hover {
+  text-decoration-color: color-mix(in oklab, currentColor 60%, transparent);
+}
+/* On a phone each group runs on as lines of links, still a thumb tall. */
+@media (max-width: 699px) {
+  .onward {
+    gap: 1.6rem;
+  }
+  .onward h3 {
+    margin-bottom: 0.1rem;
+  }
+  .onward ul {
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: 1.35rem;
+  }
+  .onward a {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    padding-block: 0;
+    text-decoration-color: color-mix(in oklab, currentColor 26%, transparent);
+  }
+}
+
+/* ---- The close ----------------------------------------------------------- */
+.close {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  min-height: min(46rem, 92svh);
+  padding-block: clamp(5.5rem, 3rem + 8vw, 10rem) clamp(12rem, 8rem + 14vw, 20rem);
+}
+.close .lede {
+  margin-top: clamp(1rem, 0.8rem + 0.8vw, 1.6rem);
+}
+.close .actions {
+  margin-top: clamp(1.75rem, 1.4rem + 1.2vw, 2.75rem);
+}
+
+/* ---- Fallbacks ----------------------------------------------------------- */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .pane {
+    background: linear-gradient(142deg, #2c2d4a, #191a2c 60%, #14141f);
+  }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .pane {
+    background: #1b1b2b;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+@media (prefers-contrast: more) {
+  .page {
+    --ink-2: rgb(244 244 250 / 0.9);
+    --ink-3: rgb(244 244 250 / 0.84);
+    --line: rgb(244 244 250 / 0.5);
+  }
+  .room[data-ground="porcelain"] {
+    --ink-2: rgb(17 17 24 / 0.92);
+    --ink-3: rgb(17 17 24 / 0.86);
+    --line: rgb(17 17 24 / 0.5);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ask summary svg,
+  .link,
+  .transport {
+    transition: none;
+  }
+}

@@ -1,0 +1,16 @@
+/* Code on obsidian: five steps of the page's own light. */
+.comment {
+  color: rgb(214 214 240 / 0.62);
+}
+.string {
+  color: rgb(248 196 168);
+}
+.key {
+  color: rgb(172 176 246);
+}
+.number {
+  color: rgb(250 216 184);
+}
+.call {
+  color: #fff;
+}

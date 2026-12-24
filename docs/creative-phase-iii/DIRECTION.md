@@ -1,0 +1,136 @@
+# Creative direction, Phase III
+
+What the refined public pages look like, how they move, how they speak, and why. The code lives in `src/components/optic`; `optic.module.css` holds every token named here. `AUDIT.md` beside this file holds the evidence.
+
+## The problem in one line
+
+The site has remarkable working instruments and buries each one in the same generic page. The direction is to take the generic page away.
+
+## Six ideas
+
+1. **The instrument is the page.** Each page has one thing that works. It appears within the first two screens, at life size, and may run off the edge of the screen. It is never shrunk into a small window on a glowing rectangle.
+2. **One headline voice.** Inter at its display cut, one color, one weight for each size. No label above it, no second line in gray, no period unless it is two real sentences.
+3. **Three grounds.** Void, porcelain and sky. Neighbors never share one, so every section starts with a change of light instead of a divider.
+4. **One light.** It arrives from the upper left, lavender, and returns from the lower right, peach. Edges, reflections and shadows all agree with it.
+5. **Glass is a tool.** It appears where something is read through it, held in it or decided on it. Everything else is solid.
+6. **Things move because something happened.** A film has a beginning, a development and an outcome, then it stops. Nothing loops for company.
+
+## Type
+
+Inter for everything. A serif (Newsreader or Instrument Serif) only where a real document is being quoted or read. Geist Mono only for machine text: code, keys, requests, times inside an instrument.
+
+| Name | Size | Weight | Tracking | Line | Where |
+| --- | --- | --- | --- | --- | --- |
+| Monument | 64 to 208 px | 460 | -0.058em | 0.88 | A word or a figure that is itself the picture. Once a page at most |
+| Display | 42 to 96 px | 480 | -0.047em | 0.98 | The page title and the closing line |
+| Headline | 34 to 68 px | 490 | -0.04em | 1.02 | A section's one statement |
+| Title | 24 to 36 px | 510 | -0.028em | 1.12 | A part of a section |
+| Sub | 18 to 22 px | 530 | -0.017em | 1.3 | Questions, tabs, names |
+| Lede | 18 to 22 px | 400 | -0.013em | 1.46 | One paragraph under a title |
+| Body | 17 px | 400 | -0.006em | 1.6 | Everything read at length |
+| Small | 15 px | 400 | 0 | 1.5 | Links, notes, facts in an instrument |
+| Fine | 13 px | 400 | 0 | 1.5 | The smallest text on a page |
+
+- Nine sizes. An instrument may add one, never below 12 px.
+- Weight eases as size grows, so every size has the same color on the page.
+- Headlines balance; paragraphs use `pretty`. No `<br>` in a headline. Set the break with a measure in `ch`.
+- Paragraphs hold 40 to 62 characters.
+- No heading on a page is larger than its title.
+- Descenders are never clipped. Gradient-filled text is retired, because that is what clipped them.
+
+## Space
+
+- Twelve columns, 1360 px wide, with an edge of 20 to 56 px. An instrument may ignore the columns and use the whole screen.
+- A section has 88 to 176 px above and below it. Space inside a group is always smaller than space around it.
+- The headline changes place from section to section: left, right, low beside the picture, or inside the instrument. Two neighbors never open the same way.
+- Every screen is composed at 1440 x 900, 820 x 1180 and 390 x 844. A phone gets its own order and its own picture, not a stack.
+- A commercial page is six to ten screens on a desktop. On a phone, twelve at the most.
+
+## Ground and light
+
+| Ground | Color | What it is for |
+| --- | --- | --- |
+| Void | #08080b | Instruments, questions, links. Almost monochrome |
+| Porcelain | #f2f1f6 | Anything read or compared. Solid ink, no gradient at all |
+| Sky | Indigo to lavender to peach | One or two moments a page: an arrival and the close |
+
+The signature gradient is one sky in four lights (dusk, nightfall, daybreak, porcelain), described in `src/components/decisions/material/environments.module.css`. It is always a sky: indigo above, lavender through the middle, peach where the sun has just been. It is never a blob, a border or a letter's fill.
+
+## Materials
+
+- **Glass** (`.pane`): the hue of what is behind it, a lip that is lavender where light arrives and peach where it leaves, three black shadows. No colored halo.
+- **Obsidian** (`.slab`): the body of a dark instrument. Opaque and slightly lit from the upper left.
+- **Porcelain** (`.sheet`): a lit white surface with a cool shadow.
+- **Paper** (`.paper`): a document. Square corners, thin, close to the table.
+- **Rendered glass.** Where glass is the subject, it is rendered with real light transport in Blender and shipped as pictures. The lights are rendered as separate passes and added together in the browser, so a visitor can move real light across real glass without a 3D engine. `src/components/optic/backend/Architecture.tsx` is the first.
+- Corners follow what a thing is: control 12, pane 20, stage 28, paper 4.
+- One surface at a time. A box never sits inside a box; a rule or space does that work.
+
+## Motion
+
+| Name | Length | Curve | For |
+| --- | --- | --- | --- |
+| Micro | 150 ms | fade | Hover, press, focus |
+| Interface | 340 ms | settle | A control's own change of state |
+| Transform | 760 ms | camera or settle | A thing becoming another thing |
+| Cinematic | 1400 ms | camera | Light crossing a scene, once |
+
+- Arrive, carry, turn, settle, hold. A film rests on its outcome.
+- A film starts when most of it is on screen, plays once, stops off screen, and gives way the moment a visitor touches it. Pause and replay are one 44 px control.
+- The first frame is complete. Nothing on a page waits for scrolling to become visible.
+- Sections do not fade up. Paragraphs do not animate.
+- With reduced motion every film shows its finished picture, the same words and the same controls.
+
+## Demonstrations
+
+1. One story, one invented business, one outcome a person would care about: a customer charged once, an invoice paid correctly.
+2. Show the detail that proves it, large: the line of code, the clause, the disagreeing figure.
+3. The visitor can do the important thing. The page works out what follows; it is not a recording.
+4. Say once, plainly, that it is an example. Never imply a client, an integration partner or a result.
+5. On a phone it keeps the story and the control, and drops the scenery.
+
+Each discipline has its own treatment, so no two look alike:
+
+| Discipline | Treatment |
+| --- | --- |
+| Back end | A stack of glass with one order falling through it; code beside its consequence; a running service you can break |
+| AI and automation | Paper on a desk: a document is read through a lens, checked against others, and stops at a person |
+| Web design | The client's own site at full size, edited in the open |
+| Brand | Photography. The mark on steel, glazed tile and letterpress before a word about method |
+| Work | The product itself, close enough to read |
+| Growth systems | One lead, followed from its first word to a booked hour |
+| Places | The real city at night, drawn from public survey data |
+| Research | A magazine feature: type, one figure at a time, a wide margin |
+
+## Words
+
+Write like a firm that knows its subject and is not trying to impress anyone.
+
+- Say what we build, how it works and why it matters, in that order.
+- Prefer a fact to an adjective, a verb to a noun, a sentence to a fragment.
+- One idea per headline, nine words at most.
+- Retired: "Not X. Y.", "Built for", "Designed to", "Where X meets Y", "From X to Y", "One system. Every", "The future of", pairs of clipped sentences, rhetorical questions, and any explanation of a control that explains itself.
+- Never claim a client, a result, a partnership or a size we cannot show.
+
+## What leaves, and what stays
+
+| Leaves | Unless it |
+| --- | --- |
+| Eyebrow labels, tracked capitals, monospaced captions | names a file, a time or a key inside an instrument |
+| Numbers on sections, cards and steps | count something in a real order |
+| Pills, tags and badges | are controls, or a state the visitor just changed |
+| Window chrome, traffic-light dots, status dots | belong to a product that really has them |
+| Boxes around text | hold an object that could be picked up |
+| Icons beside headings | are the control's only label |
+| Glows, blobs, grids, particles | are the light of the scene itself |
+| Two-tone and gradient headings | never |
+| A second heading or paragraph that repeats the first | never |
+
+What stays without question: the home page's structure and hero, the logo, the signature light, the optical glass, and the instruments listed in `AUDIT.md` under "Protect".
+
+## Limits every page keeps
+
+- One `h1`, the same title, description, canonical address, structured data and internal links it had before, or better.
+- No sideways scrolling from 320 px up. Touch targets of 44 px. Contrast of 4.5 to 1 for text.
+- Largest paint under two seconds in the lab, no layout shift, no third-party requests.
+- Three.js only where it already is, loaded late, with a still picture in its place.

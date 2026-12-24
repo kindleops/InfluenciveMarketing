@@ -1,0 +1,471 @@
+/* The film's stage: code from the left edge, its outcome on open porcelain. */
+.film {
+  --trouble: #a8412a;
+  --calm: #3a3f9e;
+}
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: 2rem 3rem;
+  margin-bottom: clamp(2rem, 1.4rem + 2vw, 3.5rem);
+}
+.head h2 {
+  max-width: 21ch;
+}
+.bar {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+}
+.tabs {
+  display: flex;
+  gap: clamp(1.1rem, 0.6rem + 1.4vw, 2.25rem);
+}
+.tab {
+  position: relative;
+  min-width: 44px;
+  min-height: 44px;
+  color: var(--ink-3);
+  font-size: var(--t-sub);
+  font-weight: 520;
+  letter-spacing: -0.02em;
+  transition: color var(--m-interface) var(--e-fade);
+}
+.tab::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 4px;
+  height: 1.5px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--m-transform) var(--e-settle);
+}
+.tab:hover,
+.tab[aria-selected="true"] {
+  color: var(--ink);
+}
+.tab[aria-selected="true"]::after {
+  transform: none;
+}
+
+.stage {
+  display: grid;
+}
+.act {
+  grid-area: 1 / 1;
+  display: grid;
+  gap: clamp(2rem, 1rem + 4vw, 5rem);
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity var(--m-interface) var(--e-fade),
+    visibility 0s var(--m-interface);
+}
+.act[data-on] {
+  opacity: 1;
+  visibility: visible;
+  transition:
+    opacity var(--m-transform) var(--e-fade),
+    visibility 0s;
+}
+@media (min-width: 980px) {
+  .act {
+    grid-template-columns: minmax(0, 57fr) minmax(0, 43fr);
+    padding-right: max(var(--edge), calc((100vw - var(--wide)) / 2));
+  }
+}
+
+/* ---- The code: an obsidian slab that enters from the edge ------------------ */
+.source {
+  --size: clamp(0.78rem, 0.62rem + 0.62vw, 1.125rem);
+  --row: calc(var(--size) * 1.85);
+  --pad: clamp(1.25rem, 0.4rem + 3.4vw, 4rem);
+  position: relative;
+  padding-block: 1.35rem clamp(1.75rem, 1.2rem + 1.4vw, 2.75rem);
+  border-radius: 0 var(--r-stage) var(--r-stage) 0;
+  background: radial-gradient(120% 90% at 0% 0%, #20202e, #14141c 42%, #0d0d13);
+  color: rgb(236 236 246);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.12),
+    inset -1px 0 0 rgb(255 255 255 / 0.05),
+    0 2px 4px rgb(20 20 50 / 0.18),
+    0 34px 60px -28px rgb(20 20 50 / 0.42),
+    0 90px 120px -70px rgb(20 20 50 / 0.5);
+}
+.file {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin: 0 0 1.1rem;
+  padding-inline: var(--pad);
+  color: rgb(224 224 242 / 0.68);
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+}
+.whoSmall {
+  display: none;
+  color: rgb(250 204 178);
+}
+.lines {
+  position: relative;
+  min-height: calc(var(--rows) * var(--row));
+}
+.lines ol {
+  position: relative;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.lines li {
+  display: grid;
+  grid-template-rows: 1fr;
+  opacity: 1;
+  transition:
+    grid-template-rows var(--m-transform) var(--e-camera),
+    opacity var(--m-interface) var(--e-fade);
+}
+.lines li[data-off] {
+  grid-template-rows: 0fr;
+  opacity: 0;
+}
+.lines code {
+  overflow: hidden;
+  min-height: 0;
+  padding-inline: var(--pad);
+  font-family: var(--font-mono);
+  font-size: var(--size);
+  line-height: var(--row);
+  letter-spacing: -0.01em;
+  white-space: pre;
+}
+.lines li:not([data-off]) code {
+  min-height: var(--row);
+}
+/* The lines that make the difference are written in, one after another. */
+.lines li[data-new] code {
+  background: linear-gradient(90deg, rgb(172 176 246 / 0.17), rgb(172 176 246 / 0.05) 72%, transparent);
+  box-shadow: inset 2px 0 0 rgb(172 176 246 / 0.9);
+  animation: write 640ms steps(34) calc(var(--i) * 110ms) backwards;
+}
+@keyframes write {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+/* Where the code is. */
+.run {
+  position: absolute;
+  inset: 0 0 auto;
+  height: var(--row);
+  opacity: 0;
+  background: linear-gradient(90deg, rgb(248 180 146 / 0.42), rgb(248 180 146 / 0.13) 58%, rgb(248 180 146 / 0.05));
+  box-shadow: inset 3px 0 0 rgb(255 206 176);
+  transform: translateY(calc(var(--at) * var(--row)));
+  transition:
+    transform var(--m-interface) var(--e-settle),
+    opacity var(--m-interface) var(--e-fade);
+}
+.run[data-on] {
+  opacity: 1;
+}
+.run i {
+  position: absolute;
+  right: 1.5rem;
+  color: rgb(255 214 190);
+  font-size: 0.8125rem;
+  font-style: normal;
+  line-height: var(--row);
+}
+
+/* ---- The outcome ------------------------------------------------------------- */
+.outcome {
+  display: grid;
+  align-content: center;
+  padding-inline: var(--edge);
+}
+@media (min-width: 980px) {
+  .outcome {
+    padding-inline: 0;
+  }
+}
+.verdict {
+  margin: 0;
+  font-size: var(--t-headline);
+  font-weight: 490;
+  line-height: 1.02;
+  letter-spacing: -0.042em;
+  transition: color var(--m-interface) var(--e-fade);
+}
+.verdict[data-bad] {
+  color: var(--trouble);
+}
+.picture {
+  display: grid;
+  align-items: center;
+  min-height: clamp(14.5rem, 12rem + 5vw, 17.5rem);
+  margin-block: clamp(1rem, 0.6rem + 1vw, 1.75rem);
+}
+.say {
+  max-width: 36ch;
+  min-height: 4.35em;
+  margin: 0;
+  color: var(--ink);
+  font-size: var(--t-lede);
+  line-height: 1.42;
+  letter-spacing: -0.014em;
+}
+.runs {
+  display: flex;
+  gap: 1.5rem;
+  margin-top: 0.75rem;
+}
+.runs button {
+  min-height: 44px;
+  color: var(--ink-3);
+  font-size: var(--t-small);
+  font-weight: 500;
+  text-decoration: underline transparent 1.5px;
+  text-underline-offset: 0.42em;
+  transition:
+    color var(--m-interface) var(--e-fade),
+    text-decoration-color var(--m-interface) var(--e-fade);
+}
+.runs button:hover {
+  color: var(--ink);
+}
+.runs button[aria-pressed="true"] {
+  color: var(--ink);
+  text-decoration-color: currentColor;
+}
+
+/* A bank's own list, at the size it has in the hand. */
+.card {
+  width: min(100%, 27rem);
+  padding: 1.4rem 1.6rem 1.2rem;
+  border-radius: 22px;
+  background: linear-gradient(168deg, #fff, #fbfafd);
+  box-shadow:
+    inset 0 0 0 1px rgb(17 17 34 / 0.05),
+    0 1px 2px rgb(24 24 60 / 0.08),
+    0 20px 40px -22px rgb(24 24 60 / 0.24),
+    0 60px 90px -56px rgb(24 24 60 / 0.4);
+}
+.card p,
+.card li {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin: 0;
+}
+.cardHead {
+  padding-bottom: 0.9rem;
+  color: var(--ink-3);
+  font-size: var(--t-small);
+}
+.card ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.card li {
+  padding-block: 1rem;
+  border-top: 1px solid var(--line);
+  font-size: 1.1875rem;
+  font-weight: 520;
+  letter-spacing: -0.02em;
+  opacity: 0;
+  transform: translateY(-0.6rem);
+  transition:
+    opacity var(--m-interface) var(--e-fade),
+    transform var(--m-transform) var(--e-settle);
+}
+.card li[data-on] {
+  opacity: 1;
+  transform: none;
+}
+.card li[data-twice] {
+  color: var(--trouble);
+}
+.cardFoot {
+  padding-top: 1rem;
+  border-top: 1px solid var(--line);
+  color: var(--ink-3);
+  font-size: var(--t-small);
+}
+.cardFoot span:last-child {
+  color: var(--ink);
+  font-weight: 520;
+}
+
+/* Orders above the line, the unseen work below it. */
+.strip {
+  position: relative;
+  width: 100%;
+  margin: 0;
+}
+.strip svg {
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+.strip line {
+  stroke: var(--ink);
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}
+.strip circle {
+  fill: var(--ink);
+}
+.strip circle[data-lost] {
+  fill: transparent;
+  stroke: var(--trouble);
+  stroke-width: 1.3;
+}
+.col {
+  opacity: 0;
+  transform: translateY(-9px);
+  transition:
+    opacity 240ms var(--e-fade) calc(var(--m) * 60ms),
+    transform var(--m-transform) var(--e-settle) calc(var(--m) * 60ms);
+}
+.col[data-on] {
+  opacity: 1;
+  transform: none;
+}
+.band {
+  fill: rgb(168 65 42 / 0.07);
+  opacity: 0;
+  transition: opacity var(--m-interface) var(--e-fade);
+}
+.band[data-on] {
+  opacity: 1;
+}
+.wait {
+  fill: var(--calm);
+  opacity: 0;
+  transform: scaleY(0);
+  transform-origin: 0 87px;
+  transition:
+    transform var(--m-transform) var(--e-settle) calc(var(--m) * 60ms),
+    opacity 200ms var(--e-fade) calc(var(--m) * 60ms);
+}
+.wait[data-on] {
+  opacity: 0.86;
+  transform: none;
+}
+.cells rect {
+  fill: rgb(17 17 34 / 0.09);
+  transition: fill 300ms var(--e-fade);
+}
+.cells rect[data-on] {
+  fill: var(--calm);
+}
+.strip figcaption {
+  position: relative;
+  height: 1.4em;
+  margin-top: 0.5rem;
+  color: var(--ink-3);
+  font-size: var(--t-fine);
+}
+.strip figcaption span {
+  position: absolute;
+  white-space: nowrap;
+}
+
+/* On a phone: what happened, then the lines that did it, then the words. */
+@media (max-width: 979px) {
+  .act {
+    gap: 0;
+    align-content: start;
+    justify-items: stretch;
+  }
+  .outcome {
+    display: contents;
+  }
+  .verdict,
+  .picture,
+  .say,
+  .runs {
+    margin-inline: var(--edge);
+  }
+  .verdict {
+    order: 1;
+  }
+  .picture {
+    order: 2;
+    min-height: 13rem;
+    margin-block: 0.9rem 1.5rem;
+  }
+  .source {
+    order: 3;
+    border-radius: 0;
+  }
+  .say {
+    order: 4;
+    margin-top: 1.4rem;
+  }
+  .runs {
+    order: 5;
+  }
+  .card {
+    padding: 1rem 1.25rem 0.9rem;
+  }
+  .card li {
+    padding-block: 0.7rem;
+  }
+  .run i {
+    display: none;
+  }
+  .whoSmall {
+    display: inline;
+  }
+  .bar {
+    width: 100%;
+    justify-content: space-between;
+  }
+}
+/* A tablet has room for the words beside the picture. */
+@media (min-width: 600px) and (max-width: 979px) {
+  .act {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    grid-template-rows: auto auto 1fr auto;
+  }
+  .verdict,
+  .say,
+  .runs {
+    grid-column: 1;
+    margin-right: 0;
+  }
+  .say {
+    margin-top: 1rem;
+  }
+  .runs {
+    order: 5;
+    align-self: end;
+    margin-bottom: 1.5rem;
+  }
+  .picture {
+    grid-row: 1 / 4;
+    grid-column: 2;
+    min-height: 19rem;
+    margin: 0 var(--edge) 2rem 2.25rem;
+  }
+  .source {
+    grid-row: 4;
+    grid-column: 1 / -1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lines li[data-new] code {
+    animation: none;
+  }
+  .film * {
+    transition: none !important;
+  }
+}
