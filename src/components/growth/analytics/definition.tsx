@@ -7,7 +7,7 @@ import { Credit } from "./Credit";
 
 export const ANALYTICS: GrowthDef = {
   slug: "marketing-analytics",
-  title: ["One set of numbers.", "Everyone works from it."],
+  title: "One set of numbers that everyone works from",
   lead: "We join your orders to the marketing behind them, test the data before anyone reads it, and report it in one place.",
   film: <AnalyticsFilm id="demo" />,
   toolLink: "Compare the models",

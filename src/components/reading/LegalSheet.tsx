@@ -13,7 +13,7 @@ export function LegalSheet({ title, updated, children }: { title: string; update
   return (
     <ReadingPage>
       <article aria-labelledby="page-title">
-        <Masthead trail={[{ name: "Home", path: "/" }, { name: title }]} kicker={[<b key="k">Legal</b>]} title={title} meta={[`Last updated ${updated}`]} />
+        <Masthead trail={[{ name: "Home", path: "/" }, { name: title }]} title={title} meta={[`Last updated ${updated}`]} />
         <Sheet side={<LegalContents />} label={title}>
           <div className={s.notice} role="note">
             Template text. Have this document reviewed by counsel and completed with your company’s details before

@@ -46,7 +46,7 @@ export default async function InsightPage({ params }: Props) {
       <JsonLd data={breadcrumbLd([{ name: "Home", path: "/" }, { name: "Insights", path: "/insights" }, { name: a.title, path }])} />
       <ArticleTemplate
         trail={[{ name: "Home", path: "/" }, { name: "Insights", path: "/insights" }]}
-        kicker={[<b key="k">Essay</b>, a.category]}
+        kicker={[a.category]}
         title={a.title}
         dek={a.dek}
         meta={[`${a.readingTime} read`, <time key="t" dateTime={a.date}>{fmtDate(a.date)}</time>, `Published by ${brand.name}`]}

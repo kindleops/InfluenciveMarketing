@@ -291,7 +291,7 @@ export const servicePages: ServicePage[] = [
     updated: "2026-09-29",
     hero: {
       eyebrow: "Web Design & Development",
-      title: ["A site your team can run.", "Kept up to date in-house."],
+      title: ["A site your team can edit", "without a developer"],
       lead:
         "We design and build marketing sites as working systems: a content model that matches how you actually publish, templates that stay fast as pages multiply, and design decisions made with the conversion path in view.",
     },
@@ -429,7 +429,7 @@ export const servicePages: ServicePage[] = [
     updated: "2026-09-29",
     hero: {
       eyebrow: "Social Media",
-      title: ["Presence with a purpose.", "Every post earns its place."],
+      title: ["One shoot, a month", "of posts"],
       lead:
         "We plan organic social, creator partnerships and paid social support as one program, so each does the job it’s suited to, and nobody expects a content calendar to do the work of a media budget.",
     },
@@ -828,7 +828,7 @@ export const servicePages: ServicePage[] = [
     updated: "2026-09-29",
     hero: {
       eyebrow: "Content Marketing",
-      title: ["Say something worth reading.", "Then make sure it gets read."],
+      title: ["Say something worth reading,", "then make sure it gets read"],
       lead:
         "We build content programs around what your experts know that nobody else can write, put it in front of the right people on purpose, and measure it against the pipeline it influences.",
     },
@@ -1227,7 +1227,7 @@ export const servicePages: ServicePage[] = [
     updated: "2026-09-29",
     hero: {
       eyebrow: "Automation & AI",
-      title: ["Let the system handle the routine.", "Keep people on the judgment calls."],
+      title: ["Marketing automation", "your whole team can read"],
       lead:
         "We automate the operational work between marketing and sales — capturing, enriching, scoring and routing leads, keeping the CRM clean, drafting the repetitive — using AI where it earns its place and a human checkpoint wherever a mistake would be expensive.",
     },

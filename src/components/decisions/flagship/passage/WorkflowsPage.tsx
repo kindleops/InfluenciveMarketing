@@ -23,7 +23,7 @@ export function WorkflowsPage() {
   return (
     <Shell
       slug="workflow-automation"
-      h1={["Map the process first.", "Then let it run."]}
+      h1="Map the process first, then let it run"
       lead="Workflows across the tools you already pay for, in n8n, Make, Zapier or code, with retries, safe repeats and an owner for every failure."
       aside={{ label: "Which platform?", href: "#platform" }}
       demo={<WorkflowDemo />}

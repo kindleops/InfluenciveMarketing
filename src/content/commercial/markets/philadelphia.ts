@@ -22,7 +22,7 @@ export const philadelphia: LocationPage = {
   area: "Northeast",
   hero: {
     eyebrow: "Philadelphia · Pennsylvania",
-    title: ["Eds, meds and litigators.", "A region that rewards precision."],
+    title: ["Philadelphia marketing written", "to pass hospital and legal review"],
     lead:
       "Philadelphia's biggest buyers are hospitals, universities, drug makers and law firms, each with its own reviewers and rules. We build search, paid media and websites for companies on both sides of the Delaware, with work designed to clear legal review the first time.",
   },

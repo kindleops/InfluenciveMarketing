@@ -22,7 +22,7 @@ export const charlotte: LocationPage = {
   area: "South",
   hero: {
     eyebrow: "Charlotte · North Carolina",
-    title: ["A banking city", "that spans two states."],
+    title: ["Charlotte marketing", "for a banking metro in two states"],
     lead:
       "Charlotte's buyers include some of the most compliance-minded marketers anywhere, and its suburbs cross into South Carolina. We plan search, paid media and web around both of those facts, so review cycles and the state line shape the work from the start instead of stalling it later.",
   },

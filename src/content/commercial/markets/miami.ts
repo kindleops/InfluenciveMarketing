@@ -22,7 +22,7 @@ export const miami: LocationPage = {
   area: "South",
   hero: {
     eyebrow: "Miami · Florida",
-    title: ["An international market", "that happens to have a U.S. zip code."],
+    title: ["Miami marketing for buyers", "across the Americas"],
     lead:
       "Miami buyers arrive from Bogotá, New York and Broward County in the same week, in more than one language. We build search, paid media and websites for that mix, with measurement that shows which audience is actually paying.",
   },

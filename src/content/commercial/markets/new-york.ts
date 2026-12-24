@@ -22,7 +22,7 @@ export const newYork: LocationPage = {
   area: "Northeast",
   hero: {
     eyebrow: "New York City · New York",
-    title: ["Five boroughs, one crowded auction.", "Marketing that earns its cost here."],
+    title: ["New York marketing,", "measured against the closed deal"],
     lead:
       "New York buyers see more advertising than almost anyone and discount most of it. We build brand, site, search and paid media for companies whose deals are large enough to justify doing it carefully, and we measure every dollar against what a closed deal is actually worth.",
   },

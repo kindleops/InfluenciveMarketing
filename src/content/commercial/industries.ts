@@ -22,7 +22,7 @@ export const industryPages: IndustryPage[] = [
         "Online retail lives on thin margins and fast feedback. We build the system underneath — acquisition, the store itself, and the customer relationship after the first order — so growth doesn't depend on one channel behaving.",
     },
     context: {
-      heading: "The economics moved. Most playbooks didn't.",
+      heading: "One paid channel is no longer enough to grow a store",
       body: [
         "Paid social used to carry most direct-to-consumer brands on its own. Signal loss from privacy changes, rising competition in auctions and creative that fatigues in weeks have made that a fragile strategy. Brands that grew on one channel now find their acquisition cost set by forces they don't control.",
         "What holds up is a mix: paid acquisition that is measured on contribution margin rather than platform-reported return, organic and search demand that doesn't need to be bought every day, a store that converts the traffic it gets, and lifecycle marketing that turns first orders into second ones.",
@@ -113,7 +113,7 @@ export const industryPages: IndustryPage[] = [
         "Software buyers research quietly, decide in groups and take their time. We build marketing that follows that reality — positioning that makes the choice obvious, programs aimed at accounts that can buy, and measurement that runs all the way to closed-won.",
     },
     context: {
-      heading: "Long cycles punish short-term measurement.",
+      heading: "Long sales cycles punish short-term measurement",
       body: [
         "A B2B software purchase rarely happens in one visit. A champion finds you, a buying group forms, security and procurement get involved, and months can pass between the first touch and a signed contract. Marketing measured on what happens this month — form fills, MQLs, cost per lead — ends up optimizing for the part of the journey that is easiest to count and least connected to revenue.",
         "The motion matters as much as the cycle. In a product-led company, the website's job is to get the right people into a trial or free plan, and the product's job is to convert them; marketing's work continues inside onboarding. In a sales-led company, the job is to start conversations with accounts that fit and give sales context about what those accounts have already seen. Many companies run both, and the handoff between them is where pipeline most often leaks.",
@@ -207,7 +207,7 @@ export const industryPages: IndustryPage[] = [
         "Practices, clinics and health services compete on trust and proximity. We build patient acquisition around local search, reviews and a website that makes booking easy — with tracking and ad setups designed around what privacy rules allow.",
     },
     context: {
-      heading: "Patient acquisition runs through search, maps and trust.",
+      heading: "Patient acquisition runs through search, maps and trust",
       body: [
         "Most people choosing a provider start with a search that includes a place — a service or symptom plus a neighborhood, or simply “near me.” What they see first is a map listing, a star rating and a handful of reviews. Practices that win this moment usually do it with an accurate Google Business Profile, a steady flow of genuine reviews and location pages that answer basic questions, rather than with bigger ad budgets.",
         "The complication is data. Under HIPAA, information that links a person to a health condition, a provider or an appointment can be protected health information, and standard tracking pixels, session recordings and ad-platform conversion tags can pass exactly that kind of information to third parties. Regulators have issued guidance on tracking technologies and the rules continue to be tested, so this is an area to settle with your privacy officer or counsel rather than assume. The ad platforms add their own limits on health-related targeting and on certain services.",
@@ -301,7 +301,7 @@ export const industryPages: IndustryPage[] = [
         "Law, accounting, consulting and advisory firms sell judgment, and clients choose people they already trust. We build marketing that makes your partners' expertise findable, credible and easy to refer — and points it at the work you actually want.",
     },
     context: {
-      heading: "Referrals win the work. Visibility decides who gets referred.",
+      heading: "Referrals win the work, and visibility decides who gets referred",
       body: [
         "Most professional services firms grow through relationships: a past client, a peer at another firm, a banker or in-house counsel who says “talk to them.” That doesn't make marketing irrelevant — it changes its job. The person who was referred still searches the firm's name, reads the partner's profile and looks for evidence that the firm has handled problems like theirs. If what they find is thin or generic, the referral cools.",
         "The second job is reaching clients before a referral happens. People looking for specialist advice search for their problem, not a firm name — a regulation, a transaction type, a dispute, a tax question. Firms that publish clear, practical thinking on those problems get found by people who don't know them yet, and give referrers something worth forwarding.",
@@ -394,7 +394,7 @@ export const industryPages: IndustryPage[] = [
         "For trades and residential services, homeowners usually hire whoever shows up first and answers fastest. We build the local visibility, the call tracking and the response process that decide both.",
     },
     context: {
-      heading: "Most jobs are decided in the first few minutes.",
+      heading: "Most jobs are decided in the first few minutes",
       body: [
         "When a water heater fails or the air conditioning stops, the homeowner searches, scans the map results and calls two or three businesses. The ones that answer, give a clear next step and turn up when promised get the job. Marketing that stops at the click misses where the money is actually won or lost.",
         "Local visibility is its own discipline. Map rankings lean heavily on the Google Business Profile — primary category, services, service area, reviews, photos and how actively it's maintained — alongside service and area pages on the website. For many trades, Local Services Ads sit above everything else in the results, charge per lead rather than per click, require Google's background and license screening, and reward businesses that respond quickly and dispute invalid leads.",
@@ -488,7 +488,7 @@ export const industryPages: IndustryPage[] = [
         "People hand a fintech their money, their data and often their identity documents. We build marketing that earns that trust, holds up in compliance review and carries new users past onboarding into real use.",
     },
     context: {
-      heading: "In fintech, trust is the conversion rate.",
+      heading: "In fintech, trust is the conversion rate",
       body: [
         "A fintech product asks more of a new user than almost any other category: link a bank account, verify identity, move money, allow a credit check. Every step is a point where a hesitant person leaves. The marketing that works lowers that hesitation — plain explanations of how the product works, who it partners with or is regulated by, what it costs and how money is protected — rather than adding louder claims.",
         "The claims themselves are regulated. Depending on the product and the market, rules on financial promotions, lending and credit advertising, deposit insurance statements, investment performance and fair lending can all apply. The ad platforms add their own layer: Google requires financial services verification in many countries, and Meta treats credit and other financial products as a special ad category with limited targeting. Copy, landing pages and app store listings need compliance review built into the workflow, not bolted on at the end.",

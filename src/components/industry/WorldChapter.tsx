@@ -9,7 +9,7 @@ import s from "@/components/demo/chapter.module.css";
 export function WorldChapter({ id, industry, start }: { id: WorldId; industry: string; start: { label: string; href: string } }) {
   const c = WORLDS[id];
   return (
-    <Chapter id="system" eyebrow={c.eyebrow} title={c.title} lead={c.lead} raised>
+    <Chapter id="system" title={c.title} lead={c.lead} raised>
       <div className={s.stage}>
         <p className={s.cue} data-demo-cue="">{c.try[0]}</p>
         <WorldExperience id={id} />

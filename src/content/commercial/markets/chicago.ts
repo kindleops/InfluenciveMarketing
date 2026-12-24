@@ -22,7 +22,7 @@ export const chicago: LocationPage = {
   area: "Midwest",
   hero: {
     eyebrow: "Chicago · Illinois",
-    title: ["Trading floors to freight yards.", "Marketing that fits how you sell."],
+    title: ["Chicago marketing", "for food, freight, finance and law"],
     lead:
       "Chicago's economy is unusually broad: derivatives, packaged foods, logistics, legal work, manufacturing. For companies across the city, the collar counties and Northwest Indiana, we build the systems that turn attention into qualified revenue.",
   },

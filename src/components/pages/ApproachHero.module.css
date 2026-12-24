@@ -1,14 +1,12 @@
 /*
  * Approach: the delivery process as a ruled sequence on a warm graphite
- * ground. Seven columns under one hairline, each opened by its number; no
- * lit stations, no travelling glint. Everything is visible at load.
+ * ground, seven columns under one hairline. Everything is there at load.
  */
 .hero {
   --ink: #f2eee6;
   --ink-2: rgb(242 238 230 / 0.78);
   --ink-3: rgb(242 238 230 / 0.66);
   --rule: rgb(242 238 230 / 0.14);
-  --gilt: #e2c48f;
   position: relative;
   isolation: isolate;
   overflow: clip;
@@ -19,29 +17,12 @@
     linear-gradient(180deg, #0c0b09, #0e0d0b 60%, #08090a);
   color: var(--ink);
 }
-.top {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: 0.5rem 2rem;
-}
 .crumbs {
   padding-top: 0;
 }
 .crumbs a,
 .crumbs li + li::before {
   color: var(--ink-3);
-}
-.mark {
-  font-family: var(--font-mono);
-  font-size: var(--fs-micro);
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--ink-3);
-}
-.mark b {
-  font-weight: 500;
-  color: var(--gilt);
 }
 
 .title {
@@ -51,110 +32,85 @@
   font-size: clamp(2.4rem, 1.2rem + 4vw, 5.4rem);
   line-height: 0.98;
   letter-spacing: -0.045em;
+  text-wrap: balance;
   color: var(--ink);
 }
-.title span {
-  display: block;
-}
-/* The second line in a hairline weight of the same face and ink: the pair
-   is carried by weight alone (the italic-serif accent line is retired). */
-.title span + span {
-  font-weight: 250;
-  letter-spacing: -0.04em;
+@media (min-width: 720px) {
+  .title span {
+    display: block;
+  }
 }
 
-/* ---- The sequence: ruled, quiet --------------------------------------- */
-.seqWrap {
-  position: relative;
-  margin-top: clamp(2rem, 1rem + 3vw, 3.75rem);
-}
+/* ---- The sequence ------------------------------------------------------- */
 .seq {
-  position: relative;
   list-style: none;
+  margin-top: clamp(2rem, 1rem + 3vw, 3.75rem);
   padding: 0;
   display: grid;
   grid-template-columns: repeat(7, minmax(0, 1fr));
   border-top: 1px solid var(--rule);
 }
 .seq li {
-  position: relative;
-  display: grid;
-  align-content: start;
-  gap: 0.35rem;
-  padding: 0.9rem clamp(0.5rem, 0.2rem + 0.8vw, 1.25rem) 0.2rem;
   border-left: 1px solid var(--rule);
 }
 .seq li:first-child {
-  padding-left: 0;
   border-left: 0;
 }
-.idx {
-  margin-bottom: 0.6rem;
-  font-family: var(--font-mono);
-  font-size: var(--fs-micro);
-  letter-spacing: 0.12em;
-  color: var(--gilt);
+.seq a {
+  display: grid;
+  align-content: start;
+  gap: 0.55rem;
+  height: 100%;
+  padding: 1.1rem clamp(0.5rem, 0.2rem + 0.8vw, 1.25rem) 1.6rem;
+  color: var(--ink-2);
+  transition: color var(--m-micro-dur) var(--m-micro-ease);
+}
+.seq li:first-child a {
+  padding-left: 0;
 }
 .name {
   font-size: clamp(1.05rem, 0.85rem + 0.6vw, 1.45rem);
   font-weight: 600;
   letter-spacing: -0.025em;
   line-height: 1.1;
+  color: var(--ink);
 }
 .line {
   font-size: var(--fs-small);
-  line-height: 1.4;
-  color: var(--ink-2);
+  line-height: 1.45;
+  text-wrap: pretty;
 }
-.out {
-  margin-top: 0.4rem;
-  font-family: var(--font-mono);
-  font-size: var(--fs-micro);
-  letter-spacing: 0.04em;
-  line-height: 1.5;
-  color: var(--ink-3);
-}
-.out::before {
-  content: "→ ";
-  color: var(--ink-3);
+@media (hover: hover) {
+  .seq a:hover {
+    color: var(--ink);
+  }
+  .seq a:hover .name {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.22em;
+  }
 }
 
 /* ---- Footing ------------------------------------------------------------ */
 .foot {
   display: grid;
   gap: 1.5rem 3rem;
-  margin-top: clamp(2rem, 1rem + 2.6vw, 3.5rem);
+  margin-top: clamp(1.5rem, 1rem + 1.6vw, 2.5rem);
   padding-top: 1.5rem;
   border-top: 1px solid var(--rule);
 }
-@media (min-width: 1000px) {
+@media (min-width: 900px) {
   .foot {
-    grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) auto;
+    grid-template-columns: minmax(0, 1fr) auto;
     align-items: start;
   }
 }
 .lead {
-  max-width: 52ch;
-  font-size: var(--fs-body);
-  line-height: 1.55;
+  max-width: 35em;
+  font-size: var(--fs-lead);
+  line-height: 1.5;
+  text-wrap: pretty;
   color: var(--ink-2);
-}
-.meta {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 1rem 2rem;
-}
-.meta dt {
-  font-family: var(--font-mono);
-  font-size: var(--fs-micro);
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--ink-3);
-}
-.meta dd {
-  margin-top: 0.3rem;
-  font-size: var(--fs-title);
-  letter-spacing: -0.015em;
 }
 .ctas {
   display: flex;
@@ -165,34 +121,22 @@ a.ghost {
   color: var(--ink);
 }
 
-/* ---- Mobile: the sequence turns into a ruled list ---------------------- */
+/* ---- On narrow screens the seven become a list ------------------------ */
 @media (max-width: 899px) {
   .seq {
     grid-template-columns: 1fr;
   }
-  .seq li,
-  .seq li:first-child {
-    grid-template-columns: 2.25rem minmax(0, 1fr);
-    align-items: baseline;
-    gap: 0;
-    padding: 0.6rem 0;
+  .seq li {
     border-left: 0;
     border-bottom: 1px solid var(--rule);
   }
-  .idx {
-    margin: 0;
-  }
-  .line,
-  .out {
-    display: none;
+  .seq a {
+    gap: 0.25rem;
+    padding: 0.8rem 0;
   }
   .foot {
-    margin-top: 1.5rem;
-    padding-top: 1.25rem;
+    margin-top: 0;
     border-top: 0;
-  }
-  .meta {
-    order: 3;
   }
   .name {
     font-size: 1.1rem;

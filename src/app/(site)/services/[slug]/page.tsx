@@ -93,7 +93,7 @@ export default async function ServiceLanding({ params }: Props) {
       )}
       <Marquee items={p.included.map((x) => x.title)} tone={tone} />
 
-      <Chapter id="problem" eyebrow="The problem" title={[p.problem.heading, ""]}>
+      <Chapter id="problem" title={p.problem.heading}>
         <Statement body={p.problem.body} />
       </Chapter>
 
@@ -102,20 +102,19 @@ export default async function ServiceLanding({ params }: Props) {
       ))}
 
       {relatedWork.length > 0 && (
-        <Chapter id="work" eyebrow="Built by us" title={["Where we’ve built", "this ourselves."]}>
+        <Chapter id="work" title="Where we’ve built this ourselves">
           <PillLinks label="Related work" items={relatedWork.map((w) => ({ label: `${workName(w)} · ${WORK_KIND[w.kind].label}`, href: `/work/${w.slug}` }))} />
         </Chapter>
       )}
 
-      <Chapter id="included" eyebrow="What’s included" title={["Everything the work", "actually needs."]} light tone={tone}>
+      <Chapter id="included" title="What’s included" light tone={tone}>
         <Bento items={p.included} />
       </Chapter>
 
       {ARCHITECTURE_SERVICES.has(p.slug) && (
         <Chapter
           id="architecture"
-          eyebrow="How an agent is built"
-          title={["The parts of an agent", "you don’t see."]}
+          title="The parts of an agent you don’t see"
           lead="Pick a scenario to follow one example request through each part, or select any part to see what it does and what we put in place."
           raised
         >
@@ -123,17 +122,17 @@ export default async function ServiceLanding({ params }: Props) {
         </Chapter>
       )}
 
-      <Chapter id="process" eyebrow="How we run it" title={["One sequence,", "every step owned."]}>
+      <Chapter id="process" title="How the work runs">
         <Process items={p.approach} />
       </Chapter>
 
       {product && (
-        <Chapter id="measures" eyebrow="What we measure" title={["Judged on numbers", "agreed before we start."]} light tone={tone}>
+        <Chapter id="measures" title="Judged on numbers agreed before we start" light tone={tone}>
           <div style={{ maxWidth: "34rem" }}>{signal}</div>
         </Chapter>
       )}
 
-      <Chapter id="fit" eyebrow="Fit" title={["Who this is for —", "and who it isn’t."]} light tone="violet">
+      <Chapter id="fit" title="Who this is for, and who it isn’t" light tone="violet">
         <FitCheck items={p.fit.for} notFor={p.fit.notFor} href={start.href} alt={{ label: "How to choose the right partner", href: "/guides/how-to-choose-a-marketing-agency" }} />
         <Spec
           items={[

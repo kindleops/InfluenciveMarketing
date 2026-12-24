@@ -2,8 +2,7 @@ import { notFound } from "next/navigation";
 import type { ReactNode } from "react";
 import { Index, Queries } from "@/components/bench/seo/Lower";
 import seoLower from "@/components/bench/seo/lower.module.css";
-import { CloseLight, Page, rise } from "@/components/kit/Kit";
-import kit from "@/components/kit/kit.module.css";
+import { CloseLight, Headline, Page, rise } from "@/components/kit/Kit";
 import { Backdrop, GlowFrame } from "@/components/premium/Premium";
 import pm from "@/components/premium/premium.module.css";
 import { JsonLd } from "@/components/seo/JsonLd";
@@ -34,7 +33,8 @@ import { startHref } from "./service";
 
 export type BenchSpec = {
   slug: string;
-  h1: [string, string];
+  /** One sentence, no period. */
+  h1: string;
   lead: string;
   /** The second way in, beside Start a project: an anchor on the page. */
   aside: { label: string; href: string };
@@ -78,12 +78,7 @@ export function ServiceBench({ spec }: { spec: BenchSpec }) {
           <Backdrop />
           <div className={hero.wrap}>
             <h1 id="bench-title" className={hero.h1}>
-              <span className={`${pm.rise} ${pm.ink}`} style={rise(0)}>
-                {spec.h1[0]}
-              </span>{" "}
-              <span className={`${pm.rise} ${kit.tone}`} style={rise(1)}>
-                {spec.h1[1]}
-              </span>
+              <Headline text={spec.h1} />
             </h1>
             <p className={`${hero.lead} ${pm.rise}`} style={rise(2)}>
               {spec.lead}

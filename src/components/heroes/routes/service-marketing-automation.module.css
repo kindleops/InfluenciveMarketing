@@ -33,18 +33,13 @@
   max-width: 30ch;
   font-family: var(--font-sans);
   font-size: clamp(2.2rem, 1rem + 3.3vw, 4.3rem);
+  font-weight: 480;
   line-height: 1.02;
   letter-spacing: -0.045em;
 }
-.l1 {
-  display: block;
-  font-weight: 250;
-  color: var(--ma-ink);
-}
+.l1,
 .l2 {
   display: block;
-  font-weight: 640;
-  color: var(--ma-plat);
 }
 .lead {
   margin: 1rem 0 0;

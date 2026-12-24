@@ -22,7 +22,7 @@ export const atlanta: LocationPage = {
   area: "South",
   hero: {
     eyebrow: "Atlanta · Georgia",
-    title: ["Inside the Perimeter or out,", "buyers here do their homework."],
+    title: ["Atlanta marketing,", "inside the Perimeter and out"],
     lead:
       "Atlanta is too wide and too varied to market as one place. The job we do is concrete — deciding which part of this wide metro and which buyers deserve the budget, then building the search, paid and web work to reach them.",
   },

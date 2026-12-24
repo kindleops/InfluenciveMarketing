@@ -31,7 +31,7 @@ export function ArticleTemplate({
   contentsLabel = "In this article",
 }: {
   trail: { name: string; path?: string }[];
-  kicker: ReactNode[];
+  kicker?: ReactNode[];
   title: string;
   dek: string;
   meta: ReactNode[];

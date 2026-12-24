@@ -14,7 +14,7 @@ import s from "./chapter.module.css";
 export function DemoChapter({ id, start, anchor = "demo", service }: { id: DemoId; start: { label: string; href: string }; anchor?: string; service?: string }) {
   const c = DEMOS[id];
   return (
-    <Chapter id={anchor} eyebrow={c.eyebrow} title={c.title} lead={c.lead} raised>
+    <Chapter id={anchor} title={c.title} lead={c.lead} raised>
       <div className={s.stage}>
         <p className={s.cue} data-demo-cue="">{c.try[0]}</p>
         <ServiceDemo id={id} />

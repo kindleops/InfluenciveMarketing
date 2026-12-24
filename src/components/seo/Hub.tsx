@@ -73,12 +73,12 @@ export function Hub({
           />
         ))}
       {all.length === 0 ? (
-        <Chapter id="index" eyebrow={name} title={["Nothing here", "yet."]}>
+        <Chapter id="index" title="Nothing here yet">
           {empty}
         </Chapter>
       ) : (
         live.map((g, i) => (
-          <Chapter key={g.title} id={i === 0 ? "index" : `group-${i}`} eyebrow={live.length > 1 ? name : "Index"} title={live.length > 1 ? [g.title, ""] : [`${all.length} pages,`, "one line each."]} lead={g.note}>
+          <Chapter key={g.title} id={i === 0 ? "index" : `group-${i}`} title={live.length > 1 ? g.title : `All ${all.length} pages`} lead={g.note}>
             <Cards entries={g.entries} label={g.title} />
           </Chapter>
         ))

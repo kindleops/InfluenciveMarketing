@@ -7,7 +7,7 @@ import { SenderCheck } from "./SenderCheck";
 
 export const EMAIL: GrowthDef = {
   slug: "email-marketing",
-  title: ["Email worth opening.", "Delivered to the inbox."],
+  title: "Email worth opening, delivered to the inbox",
   lead: "We build the flows that follow what customers do, send campaigns to the people likely to want them, and keep the mail out of spam.",
   film: <EmailFilm id="demo" />,
   toolLink: "Check your sender setup",

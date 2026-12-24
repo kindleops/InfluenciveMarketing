@@ -22,7 +22,7 @@ export const boston: LocationPage = {
   area: "Northeast",
   hero: {
     eyebrow: "Boston · Massachusetts",
-    title: ["Technical buyers, long decisions,", "and claims that must hold up."],
+    title: ["Boston marketing for technical buyers", "and long decisions"],
     lead:
       "Greater Boston sells science, care and engineering to people who read closely. We can help companies here explain complex work plainly and reach the committees that decide, with every technical claim checked by the experts who stand behind it.",
   },

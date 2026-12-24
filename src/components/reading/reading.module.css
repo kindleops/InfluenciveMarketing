@@ -144,10 +144,6 @@
   vertical-align: middle;
   opacity: 0.6;
 }
-.kicker b {
-  font-weight: 560;
-  color: var(--r-ink);
-}
 .h1 {
   max-width: 20ch;
   font-size: clamp(2.25rem, 1.55rem + 2.3vw, 3.625rem);

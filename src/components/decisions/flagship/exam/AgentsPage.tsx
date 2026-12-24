@@ -24,7 +24,7 @@ export function AgentsPage() {
   return (
     <Shell
       slug="ai-agent-development"
-      h1={["Agents that finish.", "And know when to stop."]}
+      h1="Agents that finish, and know when to stop"
       lead="Real work through your own tools, and a person on anything irreversible."
       aside={{ label: "Set the limits", href: "#limits" }}
       demo={<AgentDemo />}

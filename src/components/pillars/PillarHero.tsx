@@ -1,6 +1,5 @@
 import type { CSSProperties } from "react";
 import { HeroCrumbs } from "@/components/landing/HeroCrumbs";
-import { SERIFS } from "@/components/pages/fonts";
 import { Button } from "@/components/ui/Button";
 import type { PillarId } from "@/content/pillars";
 import s from "./PillarHero.module.css";
@@ -12,28 +11,17 @@ export type PillarHeroData = {
   name: string;
   promise: string;
   lead: string;
-  eyebrow: string;
-  facts: { label: string; value: string }[];
   primary: Link2;
   secondary: Link2;
 };
 
 const v = (o: Record<string, string | number>) => o as CSSProperties;
 
-function Top({ d }: { d: PillarHeroData }) {
-  return (
-    <div className={s.top}>
-      <HeroCrumbs crumbs={[{ name: d.name, path: d.path }]} className={s.crumbs} />
-      <span className={s.mark} aria-hidden="true">
-        {d.eyebrow}
-      </span>
-    </div>
-  );
-}
+const Top = ({ d }: { d: PillarHeroData }) => <HeroCrumbs crumbs={[{ name: d.name, path: d.path }]} className={s.crumbs} />;
 function Title({ d }: { d: PillarHeroData }) {
   return (
     <h1 id="page-title" className={s.title}>
-      <span>{d.name}.</span> <span>{d.promise}</span>
+      <span>{d.name}</span> <span>{d.promise.replace(/\.$/, "")}</span>
     </h1>
   );
 }
@@ -49,81 +37,54 @@ function Ctas({ d }: { d: PillarHeroData }) {
     </div>
   );
 }
-function Facts({ d }: { d: PillarHeroData }) {
-  return (
-    <dl className={s.facts}>
-      {d.facts.map((f) => (
-        <div key={f.label}>
-          <dt className="sr-only">{f.label}</dt>
-          <dd>
-            {f.label} · <b>{f.value}</b>
-          </dd>
-        </div>
-      ))}
-    </dl>
-  );
-}
-
 /* ---- Build: an elevation, raised from the ground up -------------------- */
 const FLOORS = [
-  { x: 340, y: 46, w: 520, label: "INTERFACE", sub: "UI · a11y · perf budget", note: "Web applications · front end" },
-  { x: 280, y: 118, w: 640, label: "API", sub: "typed contracts · queues", note: "Back end and APIs" },
-  { x: 220, y: 190, w: 760, label: "DATA", sub: "schema · source of truth", note: "Data foundations" },
+  { x: 300, y: 2, w: 600, label: "Interface", sub: "What people see and use" },
+  { x: 200, y: 94, w: 800, label: "API", sub: "What can be asked, and what comes back" },
+  { x: 100, y: 186, w: 1000, label: "Data", sub: "One record that everything else reads" },
 ];
-const hatch = Array.from({ length: 46 }, (_, i) => `M${70 + i * 24} 252l-12 14`).join("");
+const FLOOR_H = 72;
+const hatch = Array.from({ length: 50 }, (_, i) => `M${20 + i * 24} 278l-12 14`).join("");
 
 function Elevation() {
   return (
     <>
-      <svg className={s.elev} viewBox="0 0 1200 280" aria-hidden="true">
-        <path d="M40 252H1160" pathLength={1} style={v({ "--d": 0 })} />
+      <svg className={s.elev} viewBox="0 0 1200 294" aria-hidden="true">
+        <path d="M0 278H1200" pathLength={1} style={v({ "--d": 0 })} />
         <path className={s.faint} d={hatch} pathLength={1} style={v({ "--d": 0 })} />
         {[...FLOORS].reverse().map((f, i) => {
           const d = i + 1;
-          const below = f.y + 52;
+          const below = f.y + FLOOR_H;
           return (
             <g key={f.label} style={v({ "--d": d })}>
-              <path className={s.slab} d={`M${f.x} ${f.y}h${f.w}v52H${f.x}Z`} pathLength={1} />
+              <path className={s.slab} d={`M${f.x} ${f.y}h${f.w}v${FLOOR_H}H${f.x}Z`} pathLength={1} />
               {[0.1, 0.5, 0.9].map((k) => (
                 <path key={k} className={s.faint} d={`M${f.x + f.w * k} ${below}V${below + 20}`} pathLength={1} />
               ))}
-              <path className={s.faint} d={`M${f.x}  ${f.y + 26}H${f.x - 60 - i * 0}`} pathLength={1} />
-              <text className={s.lbl} x={f.x + 18} y={f.y + 24}>
+              <text className={s.lbl} x={f.x + 24} y={f.y + FLOOR_H / 2 + 8}>
                 {f.label}
               </text>
-              <text className={s.sub} x={f.x + 18} y={f.y + 41}>
+              <text className={s.sub} x={f.x + f.w - 24} y={f.y + FLOOR_H / 2 + 6} textAnchor="end">
                 {f.sub}
-              </text>
-              <text className={s.sub} x={f.x - 72} y={f.y + 30} textAnchor="end">
-                {f.note}
               </text>
             </g>
           );
         })}
-        <g style={v({ "--d": 4 })}>
-          <path className={s.faint} d="M1040 46V242M1032 46h16M1032 242h16" pathLength={1} />
-          <text className={s.sub} x="1060" y="148">
-            one system
-          </text>
-          <text className={s.sub} x="600" y="30" textAnchor="middle">
-            Operate · monitoring · releases · a named team
-          </text>
-        </g>
       </svg>
-      <svg className={s.elevM} viewBox="0 0 360 250" aria-hidden="true">
-        <path d="M10 232H350" pathLength={1} style={v({ "--d": 0 })} />
+      <svg className={s.elevM} viewBox="0 0 360 246" aria-hidden="true">
+        <path d="M0 244H360" pathLength={1} style={v({ "--d": 0 })} />
         {[...FLOORS].reverse().map((f, i) => {
-          const y = 168 - i * 66;
-          const x = 40 + (2 - i) * 0 + i * 20;
-          const w = 280 - i * 40;
+          const y = 164 - i * 82;
+          const x = 8 + i * 16;
+          const w = 344 - i * 32;
           return (
             <g key={f.label} style={v({ "--d": i + 1 })}>
-              <path className={s.slab} d={`M${x} ${y}h${w}v48H${x}Z`} pathLength={1} />
-              <path className={s.faint} d={`M${x + w * 0.15} ${y + 48}V${y + 64}M${x + w * 0.85} ${y + 48}V${y + 64}`} pathLength={1} />
-              <text className={s.lbl} x={x + 14} y={y + 22}>
+              <path className={s.slab} d={`M${x} ${y}h${w}v64H${x}Z`} pathLength={1} />
+              <path className={s.faint} d={`M${x + w * 0.1} ${y + 64}V${y + 82}M${x + w * 0.9} ${y + 64}V${y + 82}`} pathLength={1} />
+              <text className={s.lbl} x={x + 14} y={y + 27}>
                 {f.label}
               </text>
-              <text className={s.sub} x={x + 14} y={y + 38}>
+              <text className={s.sub} x={x + 14} y={y + 48}>
                 {f.sub}
               </text>
             </g>
@@ -142,7 +103,6 @@ function Build({ d }: { d: PillarHeroData }) {
         <Title d={d} />
         <p className={s.lead}>{d.lead}</p>
         <Ctas d={d} />
-        <Facts d={d} />
       </div>
       <Elevation />
     </div>
@@ -151,12 +111,12 @@ function Build({ d }: { d: PillarHeroData }) {
 
 /* ---- Automate: the run passes through the tools ------------------------ */
 const STEPS = [
-  { b: "Inbox", small: "trigger" },
-  { b: "Agent", small: "reads · drafts", ai: true },
-  { b: "Check", small: "rules · evals" },
-  { b: "Approve", small: "a person decides", human: true },
-  { b: "CRM", small: "updated" },
-  { b: "Reply", small: "sent" },
+  { b: "Inbox", small: "A request arrives" },
+  { b: "Agent", small: "Reads it, drafts a reply", ai: true },
+  { b: "Check", small: "Rules and tests" },
+  { b: "Approve", small: "A person decides", human: true },
+  { b: "CRM", small: "Record updated" },
+  { b: "Reply", small: "Sent" },
 ];
 
 function Automate({ d }: { d: PillarHeroData }) {
@@ -169,7 +129,6 @@ function Automate({ d }: { d: PillarHeroData }) {
           <div>
             <p className={s.lead}>{d.lead}</p>
             <Ctas d={d} />
-            <Facts d={d} />
           </div>
         </div>
       </div>
@@ -190,10 +149,7 @@ function Automate({ d }: { d: PillarHeroData }) {
           ))}
         </span>
       </div>
-      <p className={s.runlog}>
-        <span>Illustrative run · three requests</span>
-        <span>Each one waits for a person at Approve · every step logged</span>
-      </p>
+      <p className={s.runlog}>An example run: each request waits until a person approves it.</p>
     </div>
   );
 }
@@ -222,7 +178,6 @@ function Grow({ d }: { d: PillarHeroData }) {
           <Title d={d} />
           <p className={s.lead}>{d.lead}</p>
           <Ctas d={d} />
-          <Facts d={d} />
         </div>
       </div>
       <div className={s.chart} aria-hidden="true">
@@ -236,7 +191,6 @@ function Grow({ d }: { d: PillarHeroData }) {
             <span>{st.label}</span>
           </span>
         ))}
-        <span className={s.chartNote}>A customer’s path · no figures implied</span>
       </div>
     </div>
   );
@@ -245,7 +199,7 @@ function Grow({ d }: { d: PillarHeroData }) {
 /** The first screen of /build, /automate and /grow, composed per pillar. */
 export function PillarHero({ data }: { data: PillarHeroData }) {
   return (
-    <section aria-labelledby="page-title" className={s.hero} data-p={data.id} style={SERIFS}>
+    <section aria-labelledby="page-title" className={s.hero} data-p={data.id}>
       {data.id === "build" ? <Build d={data} /> : data.id === "automate" ? <Automate d={data} /> : <Grow d={data} />}
     </section>
   );

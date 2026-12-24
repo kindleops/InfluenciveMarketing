@@ -22,7 +22,7 @@ export const lawFirms: IndustryPage = {
       "Legal clicks are expensive because the matters behind them are valuable. We plan backwards from the retained client: which practice areas pay, how fast intake answers and what your state bar lets you say.",
   },
   context: {
-    heading: "Case value sets the budget. Intake decides the return.",
+    heading: "Case value sets the budget, and intake decides the return",
     body: [
       "One retained matter can be worth more than months of ad spend, which is why legal keywords sit among the costliest in paid search. That value cuts both ways: a missed call or a poorly screened consultation wastes far more than the click behind it. The question is rarely how to get more inquiries. It is how many signed clients each dollar produces, and where between the first ring and the engagement letter they are lost.",
       "Practice areas behave like different businesses. Personal injury runs on contingency fees, fierce competition and urgency after an accident. Family law involves private, emotional decisions and people who compare several attorneys. Criminal defense calls come at night, often from a relative. Immigration clients may need another language and are wary of anything that sounds like a scam. Business and estate work moves slowly, arrives through referral and is chosen on credibility. One campaign and one intake script cannot serve them all.",

@@ -22,7 +22,7 @@ export const sanFrancisco: LocationPage = {
   area: "West",
   hero: {
     eyebrow: "San Francisco Bay Area · California",
-    title: ["Marketing for buyers", "who read the docs first."],
+    title: ["San Francisco marketing for buyers", "who read the docs"],
     lead:
       "Bay Area companies sell to some of the most skeptical evaluators there are — engineers, finance leads, security reviewers. For software, fintech and AI teams here, we build positioning, search and paid programs judged by pipeline rather than impressions.",
   },

@@ -22,7 +22,7 @@ export const dentalMedical: IndustryPage = {
       "Implants, clear aligners, cosmetic dentistry and aesthetic medicine are considered purchases, mostly paid out of pocket. We build the local visibility, paid media and phone-to-consult path that bring those patients in, inside HIPAA, platform and licensing board rules.",
   },
   context: {
-    heading: "An elective case is a sales process with a clinical ending.",
+    heading: "An elective case is a sales process with a clinical ending",
     body: [
       "Someone weighing implants or a smile makeover isn't picking the closest office for a cleaning. They compare practices, study reviews and before-and-after work, and worry about cost. Insurance typically covers little, so price and financing come up on the first call. One accepted case can outweigh years of routine visits, which is why marketing for these procedures should be judged on treatment started, not inquiries collected.",
       "Whoever answers the phone, the coordinator running the consult, and the follow-up after a patient says they need to think decide more of the outcome than any ad. We work both sides: attracting good candidates, then turning calls into consults and consults into plans.",

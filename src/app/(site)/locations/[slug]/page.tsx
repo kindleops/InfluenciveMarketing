@@ -61,7 +61,7 @@ export default async function MarketPage({ params }: Props) {
 
   const h = {
     market: p.market.heading,
-    landscape: "How growth works in this market",
+    landscape: `How business works in ${short}`,
     sectors: "The industries we focus on here",
     rules: `What changes the marketing in ${inSentence(p.region)}`,
     services: `Services for ${short} companies`,
@@ -80,12 +80,8 @@ export default async function MarketPage({ params }: Props) {
       <article aria-labelledby="page-title">
         <Masthead
           trail={[{ name: "Home", path: "/" }, { name: "Markets", path: "/locations" }, { name: p.city }]}
-          kicker={[<b key="k">Market</b>, `${p.region} · ${p.area}`]}
-          title={
-            <>
-              {heading(p.hero.title[0])} <span>{heading(p.hero.title[1])}</span>
-            </>
-          }
+          kicker={[p.region, p.area]}
+          title={heading(p.hero.title.join(" "))}
           titleSize={p.hero.title.join(" ").length > 56 ? "long" : undefined}
           dek={p.hero.lead}
           meta={[<time key="t" dateTime={p.updated}>Updated {fmtDate(p.updated)}</time>]}

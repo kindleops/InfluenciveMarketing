@@ -22,7 +22,7 @@ export const multiLocation: IndustryPage = {
       "Brands with many sites win or lose customers one neighborhood at a time. We build the location pages, listings, reviews and local media that let every site compete nearby, under standards the brand governs and franchisees can see into.",
   },
   context: {
-    heading: "The brand sets the promise. Each location has to keep it in search.",
+    heading: "The brand makes the promise, and each location has to keep it",
     body: [
       "A multi-location business is marketed twice. Headquarters owns the name, the positioning and the national budget; each site lives or dies on whether it shows up when someone a mile away searches for what it sells. Central teams want consistency. Operators want offers and photos that fit their market. Force uniformity and every location looks interchangeable to Google and to customers. Hand everything to the field and the brand splinters into half-kept profiles and rogue ad accounts.",
       "What works is a clear division of labor. The center owns a governed core: location data, page templates, tracking, account structure and review policy. Each site supplies a defined local layer on top: its team, services, photos and community.",

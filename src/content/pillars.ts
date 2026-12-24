@@ -139,8 +139,6 @@ export type PillarPageCopy = {
   metaTitle: string;
   /** 110–165 characters. */
   metaDescription: string;
-  /** The chip above the hero title. */
-  eyebrow: string;
   /** Why this pillar exists, in plain language. */
   why: { title: [string, string]; body: string[] };
   /** A second sentence for each capability, keyed by its name. */
@@ -165,9 +163,8 @@ export const PILLAR_PAGES: Record<PillarId, PillarPageCopy> = {
     metaTitle: "Build: Web Apps, APIs and Data Foundations",
     metaDescription:
       "Web apps, client portals, APIs and data foundations built to be fast, accessible and easy to change, so the automation and growth on top have solid ground.",
-    eyebrow: "Pillar 01 · The foundation",
     why: {
-      title: ["Everything else", "stands on this."],
+      title: ["Everything else", "stands on this"],
       body: [
         "Most companies don't have a software problem they can name. They have a portal customers can't use, an internal tool that is really a spreadsheet, a site nobody wants to touch, and an export someone runs by hand every Monday. Build is where we fix the ground those things sit on.",
         "We work in TypeScript, React and Next.js, with typed APIs and data models your team can read. Accessibility is checked in continuous integration, performance has a budget, and every release can be rolled back. None of that is visible on launch day. All of it decides whether the software is still easy to change a year later.",
@@ -254,9 +251,8 @@ export const PILLAR_PAGES: Record<PillarId, PillarPageCopy> = {
     metaTitle: "Automate: AI Agents and Workflow Automation",
     metaDescription:
       "AI agents and workflow automation that take repetitive work off your team, with human approval for anything that matters and a log of every step they take.",
-    eyebrow: "Pillar 02 · The motion",
     why: {
-      title: ["Work that moves", "without being pushed."],
+      title: ["Work that moves", "without being pushed"],
       body: [
         "In most companies the expensive part of a process isn't the decision. It's the copying: a request arrives by email, someone retypes it into the CRM, opens a ticket, updates a sheet and replies by hand. Automate is where that motion becomes software.",
         "We use a model only where judgment on unstructured input is needed, such as reading a request, classifying it or drafting a reply. Everything else is ordinary code or a workflow tool, because rules are cheaper, faster and easier to test than prompts.",
@@ -343,9 +339,8 @@ export const PILLAR_PAGES: Record<PillarId, PillarPageCopy> = {
     metaTitle: "Grow: SEO, Paid Media, Conversion and Lifecycle",
     metaDescription:
       "SEO, paid media, conversion and lifecycle work connected to the systems you built, measured in your own analytics so you can see what each channel returned.",
-    eyebrow: "Pillar 03 · The return",
     why: {
-      title: ["Demand that", "compounds."],
+      title: ["Demand that builds", "on what came before"],
       body: [
         "Growth work fails quietly when it is disconnected from everything else. Traffic lands on a page that wasn't built for it, leads sit in a form tool nobody checks, and the reporting can't say which channel paid for itself. Grow is where we connect demand to the system that has to serve it.",
         "We favor channels that compound: content and structured data that keep being found, lifecycle sequences that keep working after launch, and conversion fixes that raise the yield of every visitor who comes after. Paid media earns its place by being measured honestly against the rest.",

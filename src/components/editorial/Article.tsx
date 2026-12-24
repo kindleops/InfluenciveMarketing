@@ -291,7 +291,7 @@ export function Article({
         primary={{ label: "Start a conversation", href: "/start" }}
         secondary={{ label: "More research", href: "/research" }}
       />
-      {entry.faqs && entry.faqs.length > 0 && <FaqList faqs={entry.faqs} title={["Questions", "readers ask."]} />}
+      {entry.faqs && entry.faqs.length > 0 && <FaqList faqs={entry.faqs} title="Questions readers ask" />}
       <RelatedRail entries={resolveRelated(entry.related, path)} title={["Where to", "go next."]} />
       <ProjectCTA />
     </>

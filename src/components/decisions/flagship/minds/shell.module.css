@@ -37,9 +37,6 @@
     radial-gradient(60% 46% at 52% 34%, rgb(70 66 150 / 0.42), rgb(62 60 140 / 0) 100%),
     linear-gradient(180deg, #0d0d18, #15163a 46%, #191839 74%, #0b0b0f);
 }
-.hero .tone {
-  color: #b9b7d6;
-}
 .hero .lead {
   color: rgb(240 239 250 / 0.88);
 }

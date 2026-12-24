@@ -1,9 +1,8 @@
-/**
- * The capability stack — twelve capabilities organised as six layers of one
- * machine. Order matters: each layer feeds the one after it.
- */
+/** Twelve kinds of work, grouped by the question each group answers for a buyer. */
 export type Capability = {
   name: string;
+  /** The page that goes into it. */
+  href: string;
   line: string;
   scope: string[];
 };
@@ -25,17 +24,19 @@ export const capabilityLayers: CapabilityLayer[] = [
     layer: "Brand",
     question: "Why should anyone care?",
     summary:
-      "Positioning, identity and language — the layer that decides whether everything downstream is noticed, trusted and remembered.",
-    output: "A brand that earns attention before a word is read.",
+      "What you stand for, what it is called, how it looks and how it talks, decided once and written down.",
+    output: "Guidelines your team can apply without asking us.",
     capabilities: [
       {
         name: "Brand",
-        line: "Strategy, positioning and identity systems built to scale across every surface.",
+        href: "/services/branding",
+        line: "One sentence only you can say, and the identity that carries it.",
         scope: ["Positioning", "Visual identity", "Messaging architecture", "Creative direction"],
       },
       {
         name: "Content",
-        line: "Editorial systems that turn expertise into demand — not a content calendar.",
+        href: "/services/content-marketing",
+        line: "Articles, guides and case studies written from interviews with your experts.",
         scope: ["Content strategy", "Editorial systems", "Thought leadership", "Asset production"],
       },
     ],
@@ -46,17 +47,19 @@ export const capabilityLayers: CapabilityLayer[] = [
     layer: "Experience",
     question: "What does it feel like to engage?",
     summary:
-      "The surfaces customers actually touch — websites, products, interfaces — designed as one coherent experience.",
-    output: "Every surface feels like the same, exceptional company.",
+      "The website, the product and everything else a customer uses, designed together.",
+    output: "The site, the product and the sales deck look like they come from one company.",
     capabilities: [
       {
         name: "Web",
-        line: "High-performance marketing sites engineered as growth infrastructure.",
+        href: "/services/web-design",
+        line: "Marketing sites your team can edit, fast on an ordinary phone.",
         scope: ["Web design", "Development", "CMS architecture", "Interactive experience"],
       },
       {
         name: "Product",
-        line: "Product strategy, UX and interface design for software people choose to use.",
+        href: "/services/web-app-development",
+        line: "Research, flows and screens for the software you sell or run on.",
         scope: ["Product UX", "Interface design", "Design systems", "Front-end build"],
       },
     ],
@@ -67,23 +70,26 @@ export const capabilityLayers: CapabilityLayer[] = [
     layer: "Acquisition",
     question: "How do the right people find you?",
     summary:
-      "Paid, organic and owned channels orchestrated as a single demand system instead of competing line items.",
-    output: "Predictable, compounding demand from the right accounts.",
+      "Search, ads, email and content, planned together against one budget.",
+    output: "A report each month that shows what every channel brought in.",
     capabilities: [
       {
         name: "Growth",
-        line: "Growth strategy, funnels and lifecycle programs tied to revenue, not vanity.",
+        href: "/solutions/go-to-market-strategy",
+        line: "Which buyers to go after first, and what each stage has to tell them.",
         scope: ["Growth strategy", "Lifecycle", "Demand generation", "Funnel design"],
       },
       {
         name: "SEO",
-        line: "Technical, content and programmatic search built for durable visibility.",
+        href: "/services/seo",
+        line: "Technical fixes, pages that answer what buyers search, and templates for large sites.",
         scope: ["Technical SEO", "Programmatic SEO", "Authority", "Search architecture"],
       },
       {
-        name: "Performance",
-        line: "Paid acquisition run as a disciplined system of experiments and creative.",
-        scope: ["Paid social", "Paid search", "Creative testing", "Budget modelling"],
+        name: "Paid media",
+        href: "/services/paid-media",
+        line: "Search, shopping and social ads, run as planned tests against one budget.",
+        scope: ["Paid social", "Paid search", "Creative testing", "Budget modeling"],
       },
     ],
   },
@@ -93,12 +99,13 @@ export const capabilityLayers: CapabilityLayer[] = [
     layer: "Conversion",
     question: "Does attention become revenue?",
     summary:
-      "The moments where interest turns into intent — designed, instrumented and tested continuously.",
-    output: "More of the demand you already have becomes pipeline.",
+      "The pages and forms where a visitor decides, studied before they are changed.",
+    output: "A record of every test: what we changed, what it showed, what we kept.",
     capabilities: [
       {
         name: "Conversion",
-        line: "Conversion architecture, experimentation and the removal of friction at every step.",
+        href: "/services/cro",
+        line: "Research, tests, and forms people finish.",
         scope: ["CRO programs", "Experimentation", "Offer design", "Intake flows"],
       },
     ],
@@ -109,17 +116,19 @@ export const capabilityLayers: CapabilityLayer[] = [
     layer: "Automation",
     question: "What happens after someone raises their hand?",
     summary:
-      "Workflows and AI systems that route, qualify, follow up and operate — so the team spends its time on judgment.",
-    output: "Operations that run at the speed of demand.",
+      "Workflows and AI that sort, draft, check and follow up, with a person on anything binding.",
+    output: "A log of every step, and an owner for every failure.",
     capabilities: [
       {
         name: "Automation",
-        line: "Marketing, sales and operational workflows that remove repetitive work.",
+        href: "/services/workflow-automation",
+        line: "Lead routing, CRM updates and reporting that happen without a reminder.",
         scope: ["Lead routing", "CRM workflows", "Lifecycle automation", "Internal tools"],
       },
       {
         name: "AI",
-        line: "Applied AI as infrastructure — agents, copilots and decision systems with guardrails.",
+        href: "/services/ai-agent-development",
+        line: "Agents and assistants that answer from your data and ask before they act.",
         scope: ["Agent workflows", "Internal copilots", "Content operations", "Classification"],
       },
     ],
@@ -128,19 +137,21 @@ export const capabilityLayers: CapabilityLayer[] = [
     id: "intelligence",
     index: "06",
     layer: "Intelligence",
-    question: "What is actually working — and what next?",
+    question: "What is working, and what comes next?",
     summary:
-      "Measurement, attribution and customer intelligence that close the loop and inform every other layer.",
-    output: "Decisions made on evidence. Every layer gets smarter.",
+      "Tracking, attribution and customer research, counted the same way by everyone.",
+    output: "One number for each question, with a note on how it was counted.",
     capabilities: [
       {
         name: "Analytics",
-        line: "Measurement plans, tracking infrastructure and attribution you can trust.",
+        href: "/services/marketing-analytics",
+        line: "A tracking plan, clean events and a dashboard people open.",
         scope: ["Tracking architecture", "Attribution", "Dashboards", "Data pipelines"],
       },
       {
         name: "Intelligence",
-        line: "Customer and market intelligence that turns data into direction.",
+        href: "/solutions/marketing-attribution",
+        line: "Interviews, cohorts and forecasts, aimed at one question at a time.",
         scope: ["Customer insight", "Forecasting", "Cohort analysis", "Reporting systems"],
       },
     ],

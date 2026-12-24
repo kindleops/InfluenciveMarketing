@@ -22,7 +22,7 @@ export const houston: LocationPage = {
   area: "South",
   hero: {
     eyebrow: "Houston · Texas",
-    title: ["Built for a city", "that speaks more than one language."],
+    title: ["Houston marketing", "in English and Spanish"],
     lead:
       "Houston buys in two languages, across a map with no natural edges, in industries where one customer can be worth a great deal. We design search, paid media and websites around that: who you are really selling to, how far your offer travels, and which language each buyer should meet you in.",
   },

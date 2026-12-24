@@ -18,29 +18,12 @@
   padding-bottom: clamp(2.5rem, 1.5rem + 3vw, 4rem);
   color: var(--ink);
 }
-.top {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: 0.5rem 2rem;
-}
 .crumbs {
   padding-top: 0;
 }
 .crumbs a,
 .crumbs li + li::before {
   color: var(--ink-3);
-}
-.mark {
-  font-family: var(--font-mono);
-  font-size: var(--fs-micro);
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--ink-3);
-}
-.mark b {
-  font-weight: 500;
-  color: var(--acc);
 }
 .lead {
   font-size: var(--fs-body);
@@ -55,21 +38,6 @@
 a.ghost {
   color: var(--ink);
 }
-.facts {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.25rem 1.5rem;
-  font-family: var(--font-mono);
-  font-size: var(--fs-micro);
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--ink-3);
-}
-.facts b {
-  font-weight: 500;
-  color: var(--ink-2);
-}
-
 /* ========================================================================
  * Build: centred architectural
  * ===================================================================== */
@@ -134,7 +102,7 @@ a.ghost {
 }
 .elev .slab,
 .elevM .slab {
-  fill: rgb(91 124 255 / 0.06);
+  fill: rgb(91 124 255 / 0.08);
 }
 .elev .faint,
 .elevM .faint {
@@ -142,27 +110,29 @@ a.ghost {
 }
 .elev text,
 .elevM text {
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   fill: #c9d3ff;
   animation: pl-fade 700ms ease both;
   animation-delay: calc(500ms + var(--d, 0) * 260ms);
 }
-.elev .lbl,
+.elev .lbl {
+  font-size: 24px;
+  font-weight: 540;
+  letter-spacing: -0.02em;
+  fill: #f0f3ff;
+}
+.elev .sub {
+  font-size: 17px;
+}
 .elevM .lbl {
-  font-size: 15px;
-  letter-spacing: 0.1em;
-  fill: #e6ebff;
+  font-size: 18px;
+  font-weight: 540;
+  letter-spacing: -0.015em;
+  fill: #f0f3ff;
 }
-.elev .sub,
 .elevM .sub {
-  font-size: 11.5px;
-  letter-spacing: 0.04em;
+  font-size: 13.5px;
 }
-.build .facts {
-  justify-content: center;
-  margin-top: 0.75rem;
-}
-
 /* ========================================================================
  * Automate: full-bleed run
  * ===================================================================== */
@@ -203,10 +173,6 @@ a.ghost {
 .automate .ctas {
   margin-top: 1.25rem;
 }
-.automate .facts {
-  margin-top: 1rem;
-}
-
 /* The run: six steps across the full width; three items pass through. */
 .flow {
   position: relative;
@@ -237,24 +203,26 @@ a.ghost {
 }
 .node {
   display: grid;
-  gap: 0.2rem;
-  min-width: 8.5rem;
-  padding: 0.7rem 0.95rem;
+  align-content: end;
+  gap: 0.3rem;
+  width: min(100% - 1.5rem, 15rem);
+  min-height: clamp(6.5rem, 9.5vw, 10rem);
+  padding: 1rem 1.1rem;
   border: 1px solid rgb(195 180 255 / 0.32);
-  border-radius: 10px;
+  border-radius: 14px;
   background: #0e0b1a;
-  font-family: var(--font-mono);
   text-align: left;
 }
 .node b {
-  font-weight: 500;
-  font-size: 0.8125rem;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  font-weight: 540;
+  font-size: clamp(1.1rem, 0.8rem + 0.55vw, 1.45rem);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
 }
 .node small {
-  font-size: var(--fs-micro);
-  color: var(--ink-3);
+  font-size: var(--fs-small);
+  line-height: 1.35;
+  color: var(--ink-2);
 }
 .node[data-ai] {
   border-color: rgb(195 180 255 / 0.7);
@@ -292,16 +260,10 @@ a.ghost {
     0 0 18px 2px rgb(155 140 255 / 0.6);
 }
 .runlog {
-  display: flex;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 0.25rem 1rem;
-  margin-top: 1rem;
+  margin-top: 1.25rem;
   padding-inline: var(--gutter);
-  font-family: var(--font-mono);
-  font-size: var(--fs-micro);
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  font-size: var(--fs-small);
+  line-height: 1.5;
   color: var(--ink-3);
 }
 
@@ -323,24 +285,6 @@ a.ghost {
   inset: 0;
   width: 100%;
   height: 100%;
-}
-.bar {
-  fill: rgb(134 227 210 / 0.07);
-  stroke: rgb(134 227 210 / 0.22);
-  stroke-width: 1;
-  vector-effect: non-scaling-stroke;
-  transform-box: fill-box;
-  transform-origin: 50% 100%;
-  animation: pl-rise 900ms var(--ease-out) both;
-  animation-delay: calc(300ms + var(--b) * 60ms);
-}
-.curve {
-  fill: none;
-  stroke: var(--acc);
-  stroke-width: 2;
-  vector-effect: non-scaling-stroke;
-  stroke-dasharray: 1;
-  animation: pl-draw 2600ms cubic-bezier(0.45, 0, 0.2, 1) 400ms both;
 }
 .journey {
   fill: none;
@@ -379,8 +323,6 @@ a.ghost {
   transform: rotate(45deg);
 }
 .stage span {
-  font-family: var(--pg-text), var(--font-text);
-  font-style: italic;
   font-size: 1.05rem;
   color: var(--ink);
   translate: 0 -1.1rem;
@@ -397,8 +339,7 @@ a.ghost {
 .growCopy {
   display: grid;
   gap: 1.1rem;
-  /* Wide enough for the promise on one line in roman (wider than the
-     italic it replaces); the lead keeps its own measure. */
+  /* Wide enough for the promise on one line; the lead keeps its own measure. */
   max-width: 46rem;
   margin-top: clamp(1.5rem, 0.8rem + 3vw, 4rem);
 }
@@ -413,27 +354,13 @@ a.ghost {
 }
 .grow .title span + span {
   margin-top: 0.7rem;
-  /* Newsreader roman in the pillar's accent under the heavy sans name:
-     face, scale and colour, not italic, carry the second voice. */
-  font-family: var(--pg-text), var(--font-text);
   font-weight: 300;
-  font-size: clamp(1.6rem, 1rem + 1.8vw, 2.8rem);
-  line-height: 1.04;
-  letter-spacing: -0.03em;
-  color: var(--acc);
+  font-size: clamp(1.45rem, 0.95rem + 1.6vw, 2.6rem);
+  line-height: 1.06;
+  letter-spacing: -0.032em;
 }
 .grow .lead {
   max-width: 46ch;
-}
-.chartNote {
-  position: absolute;
-  right: var(--gutter);
-  bottom: 1.25rem;
-  font-family: var(--font-mono);
-  font-size: var(--fs-micro);
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--ink-3);
 }
 
 /* ---- Keyframes --------------------------------------------------------- */
@@ -448,11 +375,6 @@ a.ghost {
 @keyframes pl-fade {
   from {
     opacity: 0;
-  }
-}
-@keyframes pl-rise {
-  from {
-    transform: scaleY(0);
   }
 }
 @keyframes pl-run {
@@ -548,10 +470,12 @@ a.ghost {
     justify-items: stretch;
   }
   .node {
-    grid-template-columns: 6.5rem 1fr;
+    grid-template-columns: 5.5rem 1fr;
     align-items: baseline;
-    min-width: 0;
-    padding: 0.5rem 0.75rem;
+    width: auto;
+    min-height: 0;
+    padding: 0.7rem 0.9rem;
+    border-radius: 12px;
   }
   .packets {
     inset: 0 auto 0 var(--gutter);
@@ -578,10 +502,6 @@ a.ghost {
   .stage span {
     font-size: 0.95rem;
   }
-  .chartNote {
-    bottom: auto;
-    top: 0;
-  }
 }
 
 /* The last two points stand too close here for two names on one line: the last goes under it. */
@@ -596,8 +516,6 @@ a.ghost {
   .elevM path,
   .elev text,
   .elevM text,
-  .bar,
-  .curve,
   .journey,
   .area,
   .stage,

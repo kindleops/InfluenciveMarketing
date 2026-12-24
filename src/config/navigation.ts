@@ -4,7 +4,7 @@ export const primaryNav: NavItem[] = [
   { label: "Services", href: "/services", description: "AI, automation, engineering and growth" },
   { label: "Solutions", href: "/solutions", description: "Business systems and managed services" },
   { label: "Industries", href: "/industries", description: "How the work changes by market" },
-  { label: "Work", href: "/work", description: "Internal builds and concepts, labeled honestly" },
+  { label: "Work", href: "/work", description: "Own products, internal builds and concepts" },
   { label: "Research", href: "/research", description: "Reports, models and field guides" },
   { label: "Answers", href: "/answers", description: "Straight answers to common questions" },
   { label: "About", href: "/about", description: "Who we are" },

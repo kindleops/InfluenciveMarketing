@@ -3,8 +3,7 @@ import { notFound } from "next/navigation";
 import { Index, Queries } from "@/components/bench/seo/Lower";
 import lower from "@/components/bench/seo/lower.module.css";
 import hero from "@/components/bench/seo/hero.module.css";
-import { CloseLight, Page, rise } from "@/components/kit/Kit";
-import kit from "@/components/kit/kit.module.css";
+import { CloseLight, Headline, Page, rise } from "@/components/kit/Kit";
 import { Backdrop, GlowFrame } from "@/components/premium/Premium";
 import pm from "@/components/premium/premium.module.css";
 import { JsonLd } from "@/components/seo/JsonLd";
@@ -38,7 +37,8 @@ import s from "./page.module.css";
 export type GrowthDef = {
   slug: string;
   /** The two-tone headline: white, then gray. */
-  title: [string, string];
+  /** One sentence, no period. Two parts only where a line has to break. */
+  title: string | [string, string];
   lead: string;
   film: ReactNode;
   /** The in-page link beside "Start a project", to the instrument. */
@@ -90,12 +90,7 @@ export function GrowthPage({ def }: { def: GrowthDef }) {
           <Backdrop />
           <div className={hero.wrap}>
             <h1 id={titleId} className={hero.h1}>
-              <span className={`${pm.rise} ${pm.ink}`} style={rise(0)}>
-                {def.title[0]}
-              </span>{" "}
-              <span className={`${pm.rise} ${kit.tone}`} style={rise(1)}>
-                {def.title[1]}
-              </span>
+              <Headline text={def.title} />
             </h1>
             <p className={`${hero.lead} ${pm.rise}`} style={rise(2)}>
               {def.lead}

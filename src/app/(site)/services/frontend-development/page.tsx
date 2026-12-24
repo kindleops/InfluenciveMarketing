@@ -29,7 +29,7 @@ export default function FrontendDevelopmentPage() {
     <ServiceBench
       spec={{
         slug: SLUG,
-        h1: ["Fast interfaces.", "Easy to change later."],
+        h1: "Fast interfaces that are easy to change later",
         lead: "React, Next.js and TypeScript: a shared component system, pages that load fast on ordinary phones, and screens that work with a keyboard.",
         aside: { label: "Take it apart", href: "#viewport" },
         demo: <FrontendDemo />,

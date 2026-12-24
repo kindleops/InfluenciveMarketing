@@ -22,7 +22,7 @@ export const realEstate: IndustryPage = {
       "A home search can run for a year or more before anyone signs. We build real estate marketing for that timeline: owned audiences instead of rented portal leads, follow-up that doesn't give up, and reporting that counts closed transactions.",
   },
   context: {
-    heading: "Five businesses share one industry label.",
+    heading: "Five businesses share one industry label",
     body: [
       "A brokerage recruits agents while building a consumer brand. A team is usually one producing agent's reputation stretched across several people. A developer selling new construction has fixed inventory, a sales center and deadlines tied to financing. A luxury practice sells discretion and reach to a small pool of buyers, many of whom find property privately. A property manager markets to owners and investors, not tenants. Each buys marketing for different reasons and needs a different plan.",
       "What they share is a long, uneven path to closing. Most people who register or ask about a listing are months from a transaction, and many will work with whichever agent is still in touch when they move. That puts the CRM at the center: sources, saved searches and every conversation in one place, with follow-up that adapts to each person instead of a drip that ends after a few weeks.",

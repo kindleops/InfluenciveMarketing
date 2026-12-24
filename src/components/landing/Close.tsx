@@ -28,9 +28,9 @@ const NEEDS: { id: NeedId; label: string }[] = [
 ];
 
 const WAYS = [
-  { href: "/start", k: "Brief", title: "Start a project", text: "Tell us what you need built, automated or grown. A person reads every brief and replies with next steps." },
-  { href: "/architect", k: "Plan", title: "Plan it with Project Architect", text: "Describe the project and get a structured scope, phases and the questions to settle first, before any call." },
-  { href: "/intelligence", k: "Ask", title: `Ask ${brand.name} Intelligence`, text: "Ask how something would work, what it involves or whether it fits. Answers cite the pages they come from." },
+  { href: "/start", title: "Start a project", text: "Tell us what you need built, automated or grown. A person reads every brief and replies with next steps." },
+  { href: "/architect", title: "Plan it with Project Architect", text: "Describe the project and get a structured scope, phases and the questions to settle first, before any call." },
+  { href: "/intelligence", title: `Ask ${brand.name} Intelligence`, text: "Ask how something would work, what it involves or whether it fits. Answers cite the pages they come from." },
 ];
 
 export function CloseWays({ need: initial }: { need?: NeedId }) {
@@ -54,12 +54,10 @@ export function CloseWays({ need: initial }: { need?: NeedId }) {
           ))}
         </div>
         <p className={s.needNote} aria-live="polite">
-          {chosen ? (
+          {chosen && (
             <>
               Your brief opens with <b>{chosen.label}</b> already selected.
             </>
-          ) : (
-            "Pick one and the brief starts there. Or go straight in below."
           )}
         </p>
       </fieldset>
@@ -73,7 +71,6 @@ export function CloseWays({ need: initial }: { need?: NeedId }) {
           return (
             <li key={w.href}>
               <Link href={href} className={s.way} data-primary={primary && need ? "" : undefined}>
-                <span className={s.wayK}>{w.k}</span>
                 <span className={s.wayT}>{w.title}</span>
                 <span className={s.wayD}>{w.text}</span>
               </Link>

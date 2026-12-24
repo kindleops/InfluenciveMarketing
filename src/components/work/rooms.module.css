@@ -1,0 +1,240 @@
+/* The work page's rooms (Rooms.tsx). Grounds, type and spacing come from optic.module.css. */
+
+/* ---- A room -------------------------------------------------------------- */
+article.room {
+  overflow: clip;
+  padding-block: clamp(3.5rem, 2.4rem + 4.4vw, 7rem) 0;
+}
+.room[data-work="reivesti"] {
+  /* The capture's own paper, so the listing has no window around it. */
+  --ground: #f3efea;
+}
+.text {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  gap: 1rem;
+  align-content: start;
+}
+.open {
+  display: inline-flex;
+  align-items: center;
+  justify-self: start;
+  gap: 0.5rem;
+  min-height: 44px;
+  color: var(--ink);
+  font-size: var(--t-body);
+  font-weight: 520;
+  text-decoration: underline;
+  text-decoration-color: color-mix(in oklab, currentColor 38%, transparent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.28em;
+}
+.open:hover {
+  text-decoration-color: currentColor;
+}
+/* The whole room is the way in. */
+.open::after {
+  content: "";
+  position: absolute;
+  inset: -100vh -100vw;
+}
+.room:focus-within .frame {
+  outline: 2px solid var(--focus);
+  outline-offset: 4px;
+}
+.room:not(:has(:focus-visible)) .frame {
+  outline: none;
+}
+
+.stage {
+  position: relative;
+}
+.frame {
+  overflow: hidden;
+  border-radius: 18px;
+  background: #0c0c0c;
+}
+.frame picture {
+  display: contents;
+}
+.frame img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.room[data-ground="porcelain"] .frame {
+  box-shadow:
+    0 0 0 1px rgb(17 17 34 / 0.16),
+    0 2px 6px rgb(26 28 60 / 0.12),
+    0 40px 90px -30px rgb(26 28 60 / 0.5);
+}
+.room[data-ground="void"] .frame {
+  box-shadow:
+    inset 0 0 0 1px rgb(240 240 255 / 0.1),
+    0 0 0 1px rgb(240 240 255 / 0.12);
+}
+
+/* ---- Phones: the words, then the product's own phone screen ---------------- */
+@media (max-width: 699px) {
+  .stage {
+    margin-top: 2rem;
+  }
+  .frame {
+    width: 88%;
+    margin-inline: auto;
+    border-radius: 26px 26px 0 0;
+    aspect-ratio: 390 / 500;
+  }
+  .second {
+    display: none;
+  }
+}
+
+/* ---- Tablets: the same order, a wide capture cut by the right edge --------- */
+@media (min-width: 700px) and (max-width: 999px) {
+  .text {
+    max-width: 34rem;
+  }
+  .stage {
+    margin-top: 2.75rem;
+  }
+  .room:not([data-work="biluxr"]) .frame {
+    width: 118%;
+    aspect-ratio: 16 / 8;
+  }
+}
+
+/* ---- Wide screens: four stagings ------------------------------------------- */
+@media (min-width: 1000px) {
+  .room {
+    --room-h: clamp(34rem, 78svh, 48rem);
+  }
+  .inner {
+    position: relative;
+    min-height: var(--room-h);
+  }
+  .text {
+    width: clamp(18rem, 26vw, 25rem);
+  }
+  .stage {
+    position: absolute;
+    top: 0;
+  }
+  .frame {
+    width: 100%;
+  }
+
+  /* SignPro: a dark tool on daylight, running off the left edge, so that the
+     signature is at the page's centre. */
+  .room[data-work="signpro"] .text {
+    margin-inline-start: auto;
+  }
+  .room[data-work="signpro"] .stage {
+    right: calc(clamp(18rem, 26vw, 25rem) + clamp(2.5rem, 4vw, 5rem));
+    width: clamp(68rem, 92vw, 88rem);
+  }
+
+  /* AGNTEI: the same scale, running off the right edge. */
+  .room[data-work="agntei"] .stage {
+    left: calc(clamp(18rem, 26vw, 25rem) + clamp(2.5rem, 4vw, 5rem));
+    width: clamp(68rem, 92vw, 88rem);
+  }
+
+  /* Reivesti: no window at all. The listing is the room, edge to edge. */
+  .room[data-work="reivesti"] .inner {
+    width: 100%;
+    max-width: none;
+    min-height: 0;
+  }
+  .room[data-work="reivesti"] .text {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+    column-gap: 3rem;
+    width: min(100% - 2 * var(--edge), var(--wide));
+    margin-inline: auto;
+  }
+  .room[data-work="reivesti"] .text > :first-child {
+    grid-row: 1 / span 3;
+  }
+  .room[data-work="reivesti"] .text > :not(:first-child) {
+    grid-column: 2;
+  }
+  .room[data-work="reivesti"] .stage {
+    position: static;
+    margin-top: clamp(2.5rem, 4vw, 4rem);
+  }
+  .room[data-work="reivesti"] .frame {
+    height: clamp(28rem, 48vw, 46rem);
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+  }
+  .room[data-work="reivesti"] .frame img {
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 58%;
+  }
+
+  /* Biluxr: two screens of the member's app at the size they are held. The
+     room ends where the screens do, above their tab bar. */
+  .room[data-work="biluxr"] {
+    --phone: clamp(18.5rem, 27vw, 25rem);
+    --room-h: calc(var(--phone) * 1.46);
+  }
+  .room[data-work="biluxr"] .stage {
+    right: 0;
+    display: flex;
+    align-items: start;
+    gap: clamp(1.25rem, 2.4vw, 2.5rem);
+  }
+  .room[data-work="biluxr"] .frame {
+    width: var(--phone);
+    border-radius: 34px 34px 0 0;
+  }
+}
+@media (min-width: 700px) and (max-width: 999px) {
+  .room[data-work="biluxr"] .stage {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.25rem;
+  }
+  .room[data-work="biluxr"] .frame {
+    aspect-ratio: 390 / 500;
+    border-radius: 28px 28px 0 0;
+  }
+}
+
+/* ---- Entries in words ------------------------------------------------------- */
+.lines {
+  border-top: 1px solid var(--line);
+}
+.lines li {
+  display: grid;
+  gap: 0.75rem 3rem;
+  padding-block: 1.6rem 1.8rem;
+  border-bottom: 1px solid var(--line);
+}
+.lines a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+.lines a:hover {
+  text-decoration-color: currentColor;
+}
+.archetype {
+  margin: 0 0 0.4rem;
+  color: var(--ink);
+  font-size: var(--t-body);
+  line-height: 1.5;
+}
+@media (min-width: 860px) {
+  .lines li {
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+    align-items: baseline;
+  }
+}

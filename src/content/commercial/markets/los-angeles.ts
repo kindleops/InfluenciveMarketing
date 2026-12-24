@@ -22,7 +22,7 @@ export const losAngeles: LocationPage = {
   area: "West",
   hero: {
     eyebrow: "Los Angeles · California",
-    title: ["A city fluent in advertising.", "Buyers who see straight through it."],
+    title: ["Los Angeles marketing for buyers", "who see through advertising"],
     lead:
       "Angelenos grew up next to the entertainment business, and they notice when marketing is performing instead of informing. For Los Angeles companies, we build the search, paid media and site work that turns a crowded, creative market into qualified demand — creative that holds its own in the feed, and numbers that hold up afterward.",
   },

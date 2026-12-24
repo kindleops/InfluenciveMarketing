@@ -40,7 +40,7 @@ export default async function ResearchPage({ params }: Props) {
       {r.faqs && r.faqs.length > 0 && <JsonLd data={faqLd(r.faqs)} />}
       <ArticleTemplate
         trail={[{ name: "Home", path: "/" }, { name: "Research", path: "/research" }]}
-        kicker={[<b key="k">Research</b>, FORMAT_LABEL[r.format]]}
+        kicker={[FORMAT_LABEL[r.format]]}
         title={r.title}
         dek={r.dek}
         meta={[`${minutes} min read`, <time key="t" dateTime={r.updated}>Published {fmtDate(r.published)}</time>]}

@@ -149,25 +149,9 @@
   to { --pm-angle: 360deg; }
 }
 
-/* ---- Headline ink: white falling to grey, the tone line dimmer ---------- */
+/* ---- Headline ink: one clear white, the whole sentence through ---------- */
 .ink {
-  background: linear-gradient(180deg, #ffffff 20%, rgb(244 245 247 / 0.72) 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent !important;
-}
-.inkTone {
-  /* #b3b8c1 to #989ca6: the quieter line keeps 4.5:1 against the lit backdrop (measured by both premium builders). */
-  background: linear-gradient(180deg, #b3b8c1 0%, #989ca6 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent !important;
-}
-/* Room for the tails of g, p and y, which the clipped ink used to cut off. */
-.ink.ink,
-.inkTone.inkTone {
-  padding-bottom: 0.16em;
-  margin-bottom: -0.16em;
+  color: #f7f7fa;
 }
 
 /* ---- Heading rise -------------------------------------------------------- */

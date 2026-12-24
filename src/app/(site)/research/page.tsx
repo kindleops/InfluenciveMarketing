@@ -59,7 +59,6 @@ export default function ResearchHub() {
       <JsonLd data={breadcrumbLd([{ name: "Home", path: "/" }, { name: "Research", path: "/research" }])} />
       <Masthead
         trail={[{ name: "Home", path: "/" }, { name: "Research" }]}
-        kicker={[<b key="k">Research</b>]}
         title={`${brand.name} Research`}
         dek={description}
         meta={[

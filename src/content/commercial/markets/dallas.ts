@@ -22,7 +22,7 @@ export const dallas: LocationPage = {
   area: "South",
   hero: {
     eyebrow: "Dallas–Fort Worth · Texas",
-    title: ["One metro, a dozen markets.", "Planned as if it were one system."],
+    title: ["Dallas–Fort Worth marketing,", "planned city by city"],
     lead:
       "Dallas–Fort Worth rewards companies that choose their ground. We bring the planning a spread-out, corporate-heavy region demands: which parts of the Metroplex to target, which buyers to reach, and how to tell what actually produced revenue.",
   },

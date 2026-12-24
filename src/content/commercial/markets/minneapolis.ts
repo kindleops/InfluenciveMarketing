@@ -22,7 +22,7 @@ export const minneapolis: LocationPage = {
   area: "Midwest",
   hero: {
     eyebrow: "Minneapolis–St. Paul · Minnesota",
-    title: ["Headquarters country.", "Marketing for the firms that sell into it."],
+    title: ["Minneapolis marketing for companies", "that sell to corporate headquarters"],
     lead:
       "The Twin Cities hold an unusual number of large corporate headquarters, a deep medical device cluster and a food and agriculture base with global reach. Our work is built for the mid-sized companies that sell to those exacting buyers and need marketing that holds up under a formal vendor review.",
   },

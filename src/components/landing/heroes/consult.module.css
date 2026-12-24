@@ -21,13 +21,6 @@
   text-align: center;
   gap: 0.8rem;
 }
-.eyebrow {
-  font-family: var(--font-mono);
-  font-size: var(--fs-micro);
-  letter-spacing: 0.24em;
-  text-transform: uppercase;
-  color: rgb(190 205 255 / 0.85);
-}
 .title {
   margin: 0;
   font-family: var(--font-serif);

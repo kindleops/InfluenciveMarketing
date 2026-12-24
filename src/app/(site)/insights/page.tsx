@@ -11,12 +11,12 @@ import { breadcrumbLd, collectionLd } from "@/seo/jsonld";
 import { allEntries } from "@/seo/registry";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Insights",
-  description: "Point of view on connected systems, applied AI and the craft of building companies people choose.",
+  title: "Essays on AI, Automation and the Web",
+  description: "Essays on AI in daily operations, disconnected marketing stacks, and what a company website should do.",
   path: "/insights",
 });
 
-const lead = "Notes on systems, intelligence and experience — written for operators who have to make these decisions, not for search engines.";
+const lead = "Written for the people who decide what to automate, which tools to keep, and what the company’s website is for.";
 
 export default function InsightsPage() {
   const sorted = [...insights].sort((a, b) => b.date.localeCompare(a.date));
@@ -26,8 +26,7 @@ export default function InsightsPage() {
       <JsonLd data={breadcrumbLd([{ name: "Home", path: "/" }, { name: "Insights", path: "/insights" }])} />
       <Masthead
         trail={[{ name: "Home", path: "/" }, { name: "Insights" }]}
-        kicker={[<b key="k">Insights</b>]}
-        title="Thinking, in public."
+        title="Essays on AI, marketing stacks and the web"
         dek={lead}
         meta={[`${sorted.length} essays`]}
         figure={<Contents title="The essays" groups={[{ title: "Newest first", items: sorted.map((a) => ({ href: `/insights/${a.slug}`, title: a.title, meta: a.category })) }]} />}

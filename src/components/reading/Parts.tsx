@@ -39,7 +39,7 @@ export function Crumbs({ trail }: { trail: { name: string; path?: string }[] }) 
 }
 
 /**
- * The opener: trail, a kicker line, the h1, a dek, a meta line, and the
+ * The opener: trail, the topic or level when there is one, the h1, a dek, a meta line, and the
  * page's figure beside them (below them on a phone).
  */
 export function Masthead({
