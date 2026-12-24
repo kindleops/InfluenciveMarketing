@@ -1792,11 +1792,11 @@
   font-size: 15px;
   font-weight: 650;
   color: #fff;
-  background: #ff7a59;
+  background: #c4421f;
 }
 .hsAv[data-deal] {
   border-radius: 10px;
-  background: #00bda5;
+  background: #00796b;
 }
 .hsIcons {
   display: flex;

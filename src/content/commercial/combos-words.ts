@@ -108,7 +108,7 @@ const BY_SERVICE: Record<string, ComboClose> = {
 
 const BY_PAIR: Record<string, ComboClose> = {
   "local-seo/law-firms": {
-    title: "Show up where your clients are standing",
+    title: "Show up where people look for a lawyer",
     body: "Tell us your offices and the practice areas that matter most. We reply with where we would start.",
   },
   "local-seo/dental-medical-practices": {
@@ -120,7 +120,7 @@ const BY_PAIR: Record<string, ComboClose> = {
     body: "Tell us the towns you cover and the jobs you want more of. We reply with where we would start.",
   },
   "local-seo/real-estate": {
-    title: "Show up where your clients are standing",
+    title: "Show up where people look for an agent",
     body: "Tell us your offices and the neighborhoods you work in. We reply with where we would start.",
   },
   "cro/ecommerce": {

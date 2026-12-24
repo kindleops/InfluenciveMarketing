@@ -9,7 +9,7 @@ export const INSTRUMENT: Record<string, { anchor: string; title: string }> = {
   "ai-agent-development": { anchor: "limits", title: "Take one line out. See who it costs." },
   "ai-automation": { anchor: "orchestration", title: "Decide what it may do without asking." },
   "backend-development": { anchor: "load", title: "Go on, break it. Then count the orders." },
-  branding: { anchor: "demo", title: "Three companies, three complete identities." },
+  branding: { anchor: "demo", title: "Three companies, three complete identities" },
   "content-marketing": { anchor: "manuscript", title: "Put a competitor’s name on it. Is it still true?" },
   cro: { anchor: "tool", title: "How big a crowd would convince you?" },
   "custom-ai-development": { anchor: "access", title: "It can only say what is on the shelf." },

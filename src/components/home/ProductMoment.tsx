@@ -162,7 +162,7 @@ export function ProductMoment({ children }: { children: ReactNode }) {
         <ul className={s.pile} role="list" aria-label="Where the work was">
           {SLIPS.map((b, i) => (
             <li key={b.kind} data-at={at[i]} data-kind={b.kind} style={{ "--i": i } as CSSProperties}>
-              <button type="button" onClick={() => pick(i)} onPointerEnter={() => !playing && at[i] === 2 && setFocus(b.zone)} aria-label={`${b.kind}, ${b.title}. Now: ${b.now}`}>
+              <button type="button" data-moved={at[i] === 2 || undefined} onClick={() => pick(i)} onPointerEnter={() => !playing && at[i] === 2 && setFocus(b.zone)} aria-label={`${b.kind}, ${b.title}. Now: ${b.now}`}>
                 <span
                   className={s.slip}
                   ref={(el) => {
