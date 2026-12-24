@@ -59,7 +59,7 @@ export function Passage({ text }: { text: string[] }) {
   const rest = [text[0].slice(first.length).trim(), ...text.slice(1)].filter(Boolean);
   return (
     <div className={s.passage}>
-      <p className={first.length > 120 ? s.opens : o.title}>{first}</p>
+      <p className={first.length > 90 ? s.opens : o.title}>{first}</p>
       <div>
         {rest.map((p) => (
           <p key={p.slice(0, 40)} className={o.body}>

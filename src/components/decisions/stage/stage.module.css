@@ -39,6 +39,7 @@
 @media (max-width: 979px) {
   .stage {
     --z: 1.08;
+    --st-aside: 256px;
   }
 }
 @media (max-width: 720px) {
@@ -52,6 +53,8 @@
 .bar {
   /* The names stand on one line, under the line that runs over the scenes. */
   --drop: 0.875rem;
+  /* These words stand in the sky itself, so their quieter ink is a strong one. */
+  --ink-2: rgb(243 242 252 / 0.88);
   display: flex;
   align-items: flex-start;
   gap: clamp(1.25rem, 3vw, 3rem);
@@ -358,15 +361,12 @@
 /* ---- Tablet and phone ---------------------------------------------------- */
 @media (max-width: 1399px) {
   .identity {
-    flex-basis: 14rem;
+    flex-basis: 16rem;
   }
 }
 @media (max-width: 979px) {
   .tabCaption {
     display: none;
-  }
-  .identity {
-    flex-basis: 12rem;
   }
 }
 @media (max-width: 720px) {

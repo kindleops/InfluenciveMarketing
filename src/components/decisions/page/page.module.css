@@ -82,6 +82,29 @@
   color: var(--ink);
 }
 
+/*
+ * What stands in for Inter until it arrives. The site's own stand-in is
+ * measured for text; Inter's Display cut is about a tenth narrower, so a
+ * title used to take another line and drop when the font came. These two are
+ * measured at the opening's sizes, and its lines break in the same places.
+ */
+@font-face {
+  font-family: "decision title stand-in";
+  src: local("Arial");
+  size-adjust: 97.9%;
+  ascent-override: 98.95%;
+  descent-override: 24.64%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "decision lead stand-in";
+  src: local("Arial");
+  size-adjust: 104.8%;
+  ascent-override: 92.44%;
+  descent-override: 23.02%;
+  line-gap-override: 0%;
+}
+
 /* ---- The words ----------------------------------------------------------- */
 .words {
   position: relative;
@@ -95,6 +118,8 @@
 .h1 {
   margin: 0;
   color: var(--ink);
+  /* "sans" is Inter's name in app/layout.tsx; its italic is declared under it too. */
+  font-family: sans, "decision title stand-in", var(--font-sans);
   font-size: var(--t-display);
   font-weight: 480;
   line-height: 1.01;
@@ -118,6 +143,7 @@
   max-width: 31em;
   margin: 0;
   color: var(--ink-2);
+  font-family: sans, "decision lead stand-in", var(--font-sans);
   font-size: clamp(1.0625rem, 1.03rem + 0.12vw, 1.1875rem);
   line-height: 1.5;
   letter-spacing: -0.012em;
@@ -189,7 +215,7 @@
     gap: 1.25rem;
   }
   .way > div {
-    column-gap: 1rem;
+    column-gap: 0.875rem;
     margin-top: 1.25rem;
   }
   .scene {
