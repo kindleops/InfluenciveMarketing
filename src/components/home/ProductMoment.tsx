@@ -1,285 +1,352 @@
 "use client";
 
-import { useEffect, useRef, useState, type CSSProperties } from "react";
-import { GlowFrame } from "@/components/premium/Premium";
+import { useCallback, useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
+import o from "@/components/optic/optic.module.css";
 import s from "./product.module.css";
 
 /*
- * Signature moment four: product transformation. Work that lives in inbox
- * threads, spreadsheets, chat and status meetings moves, one piece at a
- * time, into one system people log into. The portal is drawn after the
- * client portal built in this codebase, on example data (a fictional
- * company, not a client). Visitors can pick any scattered item to see where
- * it lives now, and approve the decision waiting in the portal.
+ * Five scattered things (a mail thread, a tracker, a chat message, a zip, a
+ * status meeting) leave the pile one at a time and land in the one place
+ * people log into. Each brings the fact that was missing there: a date, an
+ * owner, the current file, the real progress. The portal is drawn after the
+ * client portal in this codebase; Halden Light Co. is not a client.
+ *
+ * It plays once and rests on the decision that is waiting, which can be
+ * approved. Pressing any slip sends it across, or shows where it lives now.
  */
 
 type Zone = "time" | "work" | "ask" | "files" | "status";
+/** 0: still in the pile. 1: on its way. 2: home. */
+type At = 0 | 1 | 2;
 
-const BEFORE: { k: string; t: string; d: string; zone: Zone; now: string }[] = [
-  { k: "Email", t: "Re: re: re: launch dates?", d: "14 replies · 5 people", zone: "time", now: "A dated milestone on the timeline" },
-  { k: "Sheet", t: "Q4 tracker (FINAL v3)", d: "Last edited by someone", zone: "work", now: "Live progress on each workstream" },
-  { k: "Chat", t: "can someone approve the ads", d: "Unanswered · 2 days", zone: "ask", now: "An approval with context and a due date" },
-  { k: "Drive", t: "Creative_round2_new.zip", d: "Which one is current?", zone: "files", now: "One current version, attached to the decision" },
-  { k: "Meeting", t: "Weekly status", d: "60 minutes to learn what changed", zone: "status", now: "Status that updates from the work itself" },
+const SLIPS: { kind: string; title: string; note: string; zone: Zone; now: string }[] = [
+  { kind: "Email", title: "Re: re: re: launch dates?", note: "14 replies, 5 people", zone: "time", now: "A launch date on the timeline" },
+  { kind: "Sheet", title: "Q4 tracker (FINAL v3)", note: "Last edited by someone", zone: "work", now: "Live progress on every workstream" },
+  { kind: "Chat", title: "can someone approve the ads", note: "Unanswered for 2 days", zone: "ask", now: "A decision with an owner and a due date" },
+  { kind: "Drive", title: "Creative_round2_new.zip", note: "Which one is current?", zone: "files", now: "One current version, attached to it" },
+  { kind: "Meeting", title: "Weekly status", note: "60 minutes to learn what changed", zone: "status", now: "Status that updates from the work" },
 ];
+const NONE: At[] = SLIPS.map(() => 0);
+const ALL: At[] = SLIPS.map(() => 2);
 
-const DAYS = [
-  ["Today", 14],
-  ["Tue", 15],
-  ["Wed", 16],
-  ["Thu", 17],
-  ["Fri", 18],
-  ["Sat", 19],
-  ["Sun", 20],
-  ["Mon", 21],
-  ["Tue", 22],
-  ["Wed", 23],
-  ["Thu", 24],
-  ["Fri", 25],
-  ["Sat", 26],
-  ["Sun", 27],
-] as const;
-/* Markers per day index: n = needs you, m = team milestone, l = launch. */
-const MARKS: Record<number, string> = { 1: "n", 3: "nn", 4: "n", 7: "l", 8: "nm", 9: "l", 10: "m" };
+const DAYS = ["Mon 14", "Tue 15", "Wed 16", "Thu 17", "Fri 18", "Sat 19", "Sun 20", "Mon 21", "Tue 22", "Wed 23", "Thu 24", "Fri 25", "Sat 26", "Sun 27"];
 
-const STEP_MS = 1500;
-const HOLD_MS = 7000;
+const FLIGHT = 900;
+const LANDS = 620;
 
-export function ProductMoment() {
-  // How many scattered items have moved in. SSR and reduced motion: all five.
-  const [moved, setMoved] = useState(BEFORE.length);
+const still = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+export function ProductMoment({ children }: { children: ReactNode }) {
+  const [at, setAt] = useState<At[]>(NONE);
   const [focus, setFocus] = useState<Zone | null>(null);
   const [approved, setApproved] = useState(false);
-  const [auto, setAuto] = useState(false);
-  const [visible, setVisible] = useState(false);
+  const [playing, setPlaying] = useState(false);
+  const [near, setNear] = useState(false);
   const root = useRef<HTMLDivElement>(null);
+  const papers = useRef<(HTMLSpanElement | null)[]>([]);
+  const taken = useRef(false);
 
+  const put = useCallback((i: number, x: At) => setAt((a) => a.map((v, k) => (k === i ? x : v))), []);
+
+  /** A slip leaves the pile and lands where it belongs. */
+  const send = useCallback(
+    (i: number) => {
+      const { zone } = SLIPS[i];
+      const stage = root.current;
+      const from = papers.current[i];
+      const to = stage?.querySelector<HTMLElement>(`[data-land="${zone}"]`);
+      const land = () => {
+        put(i, 2);
+        setFocus(zone);
+      };
+      if (!stage || !from || !to || still()) return land();
+      const box = stage.getBoundingClientRect();
+      const a = from.getBoundingClientRect();
+      const b = to.getBoundingClientRect();
+      const sheet = from.cloneNode(true) as HTMLElement;
+      sheet.classList.add(s.flying);
+      Object.assign(sheet.style, { left: `${a.left - box.left}px`, top: `${a.top - box.top}px`, width: `${from.offsetWidth}px`, height: `${from.offsetHeight}px` });
+      stage.append(sheet);
+      const x = b.left + Math.min(b.width, 240) / 2 - (a.left + a.width / 2);
+      const y = b.top + b.height / 2 - (a.top + a.height / 2);
+      const tilt = getComputedStyle(from).rotate;
+      sheet.animate(
+        [
+          { transform: "none", rotate: tilt, opacity: 1, offset: 0 },
+          { transform: "translateY(-14px) scale(1.03)", rotate: "0deg", opacity: 1, offset: 0.2 },
+          { transform: `translate(${x}px, ${y}px) scale(0.72)`, rotate: "0deg", opacity: 1, offset: 0.78 },
+          { transform: `translate(${x}px, ${y}px) scale(0.66)`, rotate: "0deg", opacity: 0, offset: 1 },
+        ],
+        { duration: FLIGHT, easing: "cubic-bezier(0.5, 0, 0.15, 1)", fill: "forwards" },
+      ).onfinish = () => sheet.remove();
+      put(i, 1);
+      window.setTimeout(land, LANDS);
+    },
+    [put],
+  );
+
+  /* Starts once, when most of it can be seen; holds while it is off screen. */
   useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const el = root.current;
     if (!el) return;
-    let started = false;
+    if (still()) {
+      const raf = requestAnimationFrame(() => setAt(ALL));
+      return () => cancelAnimationFrame(raf);
+    }
     const io = new IntersectionObserver(
       ([e]) => {
-        if (e.isIntersecting && !started) {
-          started = true;
-          setMoved(0);
-          setAuto(true);
-        }
-        setVisible(e.isIntersecting);
+        setNear(e.isIntersecting);
+        const seen = e.intersectionRect.height / Math.min(e.boundingClientRect.height, window.innerHeight);
+        if (seen < 0.6 || taken.current) return;
+        taken.current = true;
+        setPlaying(true);
       },
-      { threshold: 0.3 },
+      { threshold: [0, 0.2, 0.35, 0.5, 0.6, 0.7, 0.85, 1] },
     );
     io.observe(el);
     return () => io.disconnect();
   }, []);
 
-  // Autoplay: one item every STEP_MS, then hold the finished portal and replay.
+  /* One slip at a time, then rest with nothing marked but what is waiting. */
   useEffect(() => {
-    if (!auto || !visible) return;
-    const done = moved >= BEFORE.length;
-    const t = setTimeout(
+    if (!playing || !near || at.includes(1)) return;
+    const next = at.indexOf(0);
+    const t = window.setTimeout(
       () => {
-        if (done) {
-          setMoved(0);
-          setApproved(false);
-          setFocus(null);
-        } else {
-          setMoved(moved + 1);
-          setFocus(BEFORE[moved].zone);
-        }
+        if (next >= 0) return send(next);
+        setPlaying(false);
+        setFocus(null);
       },
-      done ? HOLD_MS : moved === 0 ? 700 : STEP_MS,
+      next === 0 ? 1100 : next > 0 ? 720 : 1800,
     );
-    return () => clearTimeout(t);
-  }, [auto, visible, moved]);
+    return () => window.clearTimeout(t);
+  }, [playing, near, at, send]);
 
   const pick = (i: number) => {
-    setAuto(false);
-    setMoved(BEFORE.length);
-    setFocus(BEFORE[i].zone);
-  };
-  const replay = () => {
-    setMoved(0);
-    setApproved(false);
-    setFocus(null);
-    setAuto(true);
+    taken.current = true;
+    setPlaying(false);
+    if (at[i] === 0) send(i);
+    else setFocus(SLIPS[i].zone);
   };
   const approve = () => {
-    setAuto(false);
-    setMoved(BEFORE.length);
+    taken.current = true;
+    setPlaying(false);
+    put(2, 2);
     setApproved(true);
     setFocus("ask");
   };
+  const replay = () => {
+    setAt(NONE);
+    setApproved(false);
+    setFocus(null);
+    setPlaying(!still());
+    if (still()) setAt(ALL);
+  };
 
-  const has = (z: Zone) => BEFORE.findIndex((b) => b.zone === z) < moved;
+  const has = (z: Zone) => at[SLIPS.findIndex((b) => b.zone === z)] === 2;
+  const mark = (z: Zone) => ({ "data-zone": z, "data-land": z, "data-in": has(z) || undefined, "data-lit": focus === z || undefined });
   const waiting = approved ? 5 : 6;
+
+  const work: [string, number, number, number, string][] = [
+    ["Website redesign", 12, 14, 18, "In progress"],
+    ["Holiday launch", 3, approved ? 7 : 5, 9, approved ? "Unblocked" : "Waiting on you"],
+    ["Order intake agent", 3, 4, 6, "In review"],
+    ["Spring catalog", 0, 2, 11, "In progress"],
+  ];
 
   return (
     <div className={s.moment} ref={root}>
-      <div className={s.before}>
-        <div className={s.beforeHead}>
-          <p className={s.tag}>Before</p>
-          <button type="button" className={s.replay} onClick={replay}>
-            Replay
-          </button>
-        </div>
-        <ul role="list">
-          {BEFORE.map((b, i) => (
-            <li key={b.t} style={{ "--i": i } as CSSProperties}>
-              <button type="button" className={s.item} onClick={() => pick(i)} data-moved={i < moved || undefined} data-focus={(i < moved && focus === b.zone) || undefined} aria-label={`${b.k}: ${b.t}. Now: ${b.now}`}>
-                <span className={s.k}>{b.k}</span>
-                <b>{b.t}</b>
-                <span className={s.d}>{b.d}</span>
-                <span className={s.now} aria-hidden="true">
-                  Now: {b.now}
+      <div className={s.words}>{children}</div>
+
+      <div className={s.from}>
+        <ul className={s.pile} role="list" aria-label="Where the work was">
+          {SLIPS.map((b, i) => (
+            <li key={b.kind} data-at={at[i]} data-kind={b.kind} style={{ "--i": i } as CSSProperties}>
+              <button type="button" onClick={() => pick(i)} onPointerEnter={() => !playing && at[i] === 2 && setFocus(b.zone)} aria-label={`${b.kind}, ${b.title}. Now: ${b.now}`}>
+                <span
+                  className={s.slip}
+                  ref={(el) => {
+                    papers.current[i] = el;
+                  }}
+                >
+                  <span className={s.slipHead}>
+                    <span>{b.kind}</span>
+                    <span>{b.note}</span>
+                  </span>
+                  <b>{b.title}</b>
+                </span>
+                <span className={s.home}>
+                  <s>{b.title}</s>
+                  <b>{b.now}</b>
                 </span>
               </button>
             </li>
           ))}
         </ul>
+        <button type="button" className={`${o.transport} ${s.again}`} onClick={replay} aria-label="Play the move again" data-ready={!playing && !at.includes(0) ? "" : undefined}>
+          <svg viewBox="0 0 14 14" aria-hidden="true">
+            <path d="M2.2 7a4.8 4.8 0 1 0 1.6-3.6M4 1v2.7h2.7" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+          </svg>
+        </button>
       </div>
 
-      <div className={s.arrow} aria-hidden="true">
-        <svg viewBox="0 0 120 24">
-          <path d="M0 12 H110 M102 5 L112 12 L102 19" />
-        </svg>
-      </div>
-
-      <figure className={s.after}>
-        <p className={s.tag}>After</p>
-        <GlowFrame>
-        <div className={s.portal} data-focus={focus ?? undefined}>
-          <div className={s.pSide} aria-hidden="true">
-            <span className={s.pOrg}>
+      <figure className={s.stage}>
+        <div className={`${o.slab} ${s.portal}`}>
+          <div className={s.side} aria-hidden="true">
+            <span className={s.org}>
               <i>HL</i>
               <span>
                 Halden Light Co.
                 <small>Client portal</small>
               </span>
             </span>
-            <span className={s.pNav} data-on="">
-              Command <em>6 moving</em>
+            <span data-on="">Command</span>
+            <span>Workstreams</span>
+            <span>
+              Approvals <em>{waiting}</em>
             </span>
-            <span className={s.pNav}>Workstreams</span>
-            <span className={s.pNav}>
-              Approvals <em data-n="">{waiting}</em>
+            <span>Deliverables</span>
+            <span>
+              Messages <em>2</em>
             </span>
-            <span className={s.pNav}>Deliverables</span>
-            <span className={s.pNav}>
-              Messages <em data-n="">2</em>
-            </span>
-            <span className={s.pNav}>Reports</span>
+            <span>Reports</span>
           </div>
 
-          <div className={s.pMain}>
-            <div className={s.pTop} aria-hidden="true">
-              <span>
-                Halden Light Co. <i>/</i> <b>Command</b>
-              </span>
-              <span className={s.pSearch}>Search or jump to…</span>
-            </div>
-            <p className={s.pHello} aria-hidden="true">
-              Good morning, Morgan · Monday, December 14
-            </p>
-            <p className={s.pStats} data-zone="status" data-in={has("status") || undefined}>
-              <span>
-                <i data-c="m" /> <b>6</b> workstreams moving
-              </span>
-              <span>
-                <i data-c="n" /> <b>{waiting}</b> decisions waiting on you
-              </span>
-              <span className={s.pUpd}>Updated from the work · 2 min ago</span>
-            </p>
-
-            <div className={s.pCard} data-zone="time" data-in={has("time") || undefined} aria-hidden="true">
-              <div className={s.pCardHead}>
-                <b>Next 14 days</b>
-                <span>12 milestones</span>
-              </div>
-              <div className={s.pDays}>
-                {DAYS.map(([d, n], i) => (
-                  <span key={i} data-today={i === 0 || undefined}>
-                    <span className={s.pDots}>
-                      {(MARKS[i] ?? "").split("").map((c, j) => (
-                        <i key={j} data-c={c === "n" && i === 1 && approved ? "done" : c} />
-                      ))}
-                    </span>
-                    {d}
-                    <small>{n}</small>
+          <div className={s.main}>
+            <div className={s.top}>
+              <p className={s.hello}>Good morning, Morgan</p>
+              <p className={s.status} {...mark("status")}>
+                <span className={s.swap}>
+                  <span>Last status: Friday&rsquo;s meeting</span>
+                  <span>
+                    <i /> Updated from the work, 2 min ago
                   </span>
-                ))}
-              </div>
-              <p className={s.pNext}>
-                <i data-c={approved ? "done" : "n"} /> Tomorrow · {approved ? "Confirmed" : "Needs you"} <b>Confirm holiday promotion dates</b>
+                </span>
               </p>
             </div>
 
-            <div className={s.pRow}>
-              <div className={s.pCard} data-zone="ask" data-in={has("ask") || undefined}>
-                <div className={s.pCardHead}>
-                  <b>Needs your attention</b>
-                  <span className={s.pCount}>{waiting}</span>
-                </div>
-                <div className={s.pAsk} data-approved={approved || undefined}>
-                  <b>Approve the holiday ad set</b>
-                  <span>Paid audiences and launch emails hang off this. Approving it unblocks the launch plan.</span>
-                  <span className={s.pFile} data-zone="files" data-in={has("files") || undefined}>
-                    <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true">
-                      <path d="M3 1.5h4l2.5 2.5v6.5H3z" fill="none" stroke="currentColor" strokeWidth="1.1" />
-                    </svg>
-                    Creative · round 2 <em>current</em>
+            <div className={s.card} {...mark("time")} aria-hidden="true">
+              <div className={s.cardHead}>
+                <b>Next 14 days</b>
+                <span>12 milestones</span>
+              </div>
+              <div className={s.days}>
+                {DAYS.map((d, i) => (
+                  <span key={d} data-today={i === 0 || undefined}>
+                    {d.slice(0, 3)}
+                    <b>{d.slice(4)}</b>
                   </span>
-                  <span className={s.pAskFoot}>
-                    {approved ? (
-                      <span className={s.pDone}>
-                        <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true">
-                          <path d="m2.5 6.2 2.3 2.3 4.7-5" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
-                        </svg>
-                        Approved by you · just now
+                ))}
+              </div>
+              <div className={s.track}>
+                <span style={{ gridColumn: "2 / span 4" }} data-c={approved ? "done" : "need"}>
+                  Ad set
+                </span>
+                <span style={{ gridColumn: "4 / span 4", gridRow: 2 }} data-c="need">
+                  Photo selects
+                </span>
+                <span className={s.launch} style={{ gridColumn: "8 / span 4" }} data-c="launch">
+                  Holiday launch
+                </span>
+                <span style={{ gridColumn: "11 / span 4", gridRow: 2 }} data-c="mile">
+                  Results review
+                </span>
+              </div>
+            </div>
+
+            <div className={s.row}>
+              <div className={s.card} {...mark("ask")}>
+                <div className={s.cardHead}>
+                  <b>Needs your decision</b>
+                  <em>{waiting}</em>
+                </div>
+                <p className={s.askTitle}>Approve the holiday ad set</p>
+                <p className={s.askText}>Paid audiences and the launch emails wait on this.</p>
+                <p className={s.file} {...mark("files")}>
+                  <svg width="14" height="14" viewBox="0 0 12 12" aria-hidden="true">
+                    <path d="M3 1.5h4l2.5 2.5v6.5H3z" fill="none" stroke="currentColor" strokeWidth="1.1" />
+                  </svg>
+                  <span className={s.swap}>
+                    <span>No file attached</span>
+                    <span>
+                      Creative, round 2 <em>current</em>
+                    </span>
+                  </span>
+                </p>
+                <div className={s.askFoot} role="status">
+                  {approved ? (
+                    <span className={s.done}>
+                      <svg width="14" height="14" viewBox="0 0 12 12" aria-hidden="true">
+                        <path d="m2.5 6.2 2.3 2.3 4.7-5" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+                      </svg>
+                      Approved by you, just now
+                    </span>
+                  ) : (
+                    <>
+                      <span className={`${s.swap} ${s.due}`}>
+                        <span>No owner, no date</span>
+                        <span>Avery Sato, due tomorrow</span>
                       </span>
-                    ) : (
-                      <>
-                        <span className={s.pDue}>Due tomorrow · Avery Sato</span>
-                        <button type="button" onClick={approve}>
-                          Approve
-                        </button>
-                      </>
-                    )}
-                  </span>
+                      <button type="button" onClick={approve}>
+                        Approve
+                      </button>
+                    </>
+                  )}
                 </div>
+                <ul className={s.nextUp} role="list" aria-hidden="true">
+                  <li>
+                    Confirm the promotion dates <span>Thursday</span>
+                  </li>
+                  <li>
+                    Choose two of the five photos <span>Friday</span>
+                  </li>
+                </ul>
               </div>
 
-              <div className={s.pCard} data-zone="work" data-in={has("work") || undefined} aria-hidden="true">
-                <div className={s.pCardHead}>
+              <div className={s.card} {...mark("work")} aria-hidden="true">
+                <div className={s.cardHead}>
                   <b>Active work</b>
-                  <span>6 workstreams</span>
+                  <span className={s.swap}>
+                    <span>As of last week</span>
+                    <span>Live</span>
+                  </span>
                 </div>
-                {[
-                  ["Website redesign", 14, 18, "In progress"],
-                  ["Holiday launch", approved ? 7 : 5, 9, approved ? "Unblocked" : "Waiting on you"],
-                  ["Order intake agent", 4, 6, "In review"],
-                ].map(([t, a, b, st]) => (
-                  <div key={t as string} className={s.pWork}>
-                    <span>
-                      <b>{t}</b>
-                      <em data-st={st}>{st}</em>
-                    </span>
-                    <span className={s.pBar}>
-                      <i style={{ "--p": (a as number) / (b as number) } as CSSProperties} />
+                {work.map(([name, was, is, of, state]) => (
+                  <div key={name} className={s.work}>
+                    <b>{name}</b>
+                    <em data-st={state}>{state}</em>
+                    <span className={s.bar}>
+                      <i style={{ "--p": (has("work") ? is : was) / of } as CSSProperties} />
                     </span>
                     <small>
-                      {a} / {b} done
+                      {has("work") ? is : was} of {of} done
                     </small>
                   </div>
                 ))}
               </div>
+
+              <div className={`${s.card} ${s.third}`} aria-hidden="true">
+                <div className={s.cardHead}>
+                  <b>Latest from the team</b>
+                </div>
+                <p>
+                  <b>Avery Sato</b>
+                  Round 2 is in. The type on the second frame is larger.
+                </p>
+                <p>
+                  <b>Order intake agent</b>
+                  Four of six test orders matched. Two are with the team.
+                </p>
+                <p>
+                  <b>Website redesign</b>
+                  The new product page is ready to look at.
+                </p>
+              </div>
             </div>
           </div>
         </div>
-        </GlowFrame>
         <figcaption className="sr-only">
-          A client portal: a two-week timeline, the decisions waiting on the client and progress on each workstream.
+          An example client portal: a two-week timeline with the launch on it, the decision that is waiting with its file, owner and due date, and live progress on each workstream.
         </figcaption>
       </figure>
     </div>

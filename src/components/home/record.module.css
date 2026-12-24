@@ -1,0 +1,412 @@
+/*
+ * The record. One sheet of paper with a margin: the run on the left as it was
+ * written down, the six safeguards on the right, each level with the lines it
+ * explains and tied to them by the marker. On a phone the sheet is cut into
+ * its parts, with each note under its own.
+ */
+
+.room[data-ground] {
+  padding-block: clamp(4.5rem, 3rem + 5.4vw, 8rem) clamp(3rem, 2rem + 4vw, 6rem);
+}
+.words {
+  display: grid;
+  gap: clamp(1rem, 0.8rem + 0.8vw, 1.6rem);
+}
+.words h2 > span {
+  display: block;
+}
+
+.record {
+  --serif: var(--font-newsreader), "Iowan Old Style", Georgia, serif;
+  --marker: 244 176 148;
+  --rule: rgb(21 21 27 / 0.12);
+  --p1: #15151b;
+  --p2: rgb(21 21 27 / 0.76);
+  --p3: rgb(21 21 27 / 0.64);
+  display: grid;
+  margin-top: clamp(2.25rem, 1.6rem + 2.6vw, 4rem);
+  color: var(--p1);
+}
+.record p,
+.record dl,
+.record ul {
+  margin: 0;
+}
+
+/* ---- What it says -------------------------------------------------------- */
+.title {
+  font-family: var(--serif);
+  font-optical-sizing: auto;
+  font-size: clamp(1.75rem, 1.4rem + 1.4vw, 2.625rem);
+  font-weight: 460;
+  line-height: 1.08;
+  letter-spacing: -0.022em;
+}
+.meta {
+  padding-top: 0.45rem;
+  color: var(--p3);
+  font-size: var(--t-small);
+}
+.when h3 {
+  margin: 0;
+  color: var(--p1);
+  font-size: var(--t-small);
+  font-weight: 560;
+  letter-spacing: -0.01em;
+  line-height: 1.5;
+}
+.record time {
+  color: var(--p3);
+  font-family: var(--font-mono);
+  font-size: var(--t-fine);
+  font-variant-numeric: tabular-nums;
+}
+.what {
+  display: grid;
+  align-content: start;
+  gap: 0.85rem;
+  min-width: 0;
+}
+.said {
+  max-width: 34ch;
+  font-family: var(--serif);
+  font-size: clamp(1.25rem, 1.15rem + 0.42vw, 1.5rem);
+  font-weight: 420;
+  letter-spacing: -0.011em;
+  line-height: 1.34;
+  text-wrap: pretty;
+}
+.fields {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem 1.5rem;
+  font-family: var(--font-mono);
+  font-size: var(--t-fine);
+}
+.fields > div {
+  display: flex;
+  gap: 0.5rem;
+}
+.fields dt {
+  color: var(--p3);
+}
+.fields dd {
+  margin: 0;
+}
+.source {
+  max-width: 58ch;
+  color: var(--p2);
+  font-size: var(--t-small);
+  line-height: 1.55;
+}
+.source .mark {
+  margin-right: 0.35rem;
+  color: var(--p1);
+  font-weight: 530;
+}
+.held {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.2rem 1rem;
+  font-size: var(--t-sub);
+  font-weight: 530;
+  letter-spacing: -0.017em;
+}
+.held span {
+  color: var(--p3);
+  font-size: var(--t-small);
+  font-weight: 400;
+  letter-spacing: 0;
+}
+/* Signed by hand, as anything that costs money should be. */
+.signed {
+  font-family: var(--serif);
+  font-size: clamp(1.25rem, 1.15rem + 0.42vw, 1.5rem);
+  font-style: italic;
+  letter-spacing: -0.01em;
+}
+.signed time {
+  margin-left: 0.6rem;
+  font-style: normal;
+}
+.trace {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--t-small);
+  line-height: 1.4;
+}
+.trace th,
+.trace td {
+  padding: 0.38rem 0;
+  border-top: 1px solid var(--rule);
+  text-align: left;
+  vertical-align: middle;
+}
+.trace tr:first-child > * {
+  border-top: 0;
+  padding-top: 0;
+}
+.trace th {
+  width: 24%;
+  font-weight: 510;
+}
+.trace td {
+  color: var(--p2);
+}
+.trace td:nth-child(2) {
+  width: 27%;
+}
+.trace td:nth-child(3) {
+  position: relative;
+}
+.trace td:last-child {
+  width: 6.2rem;
+  padding-left: 1rem;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.trace i {
+  position: absolute;
+  top: calc(50% - 3px);
+  min-width: 3px;
+  height: 6px;
+  border-radius: 1px;
+  background: #4a55b5;
+}
+.trace [data-wait] i {
+  top: 0;
+  width: 0.6rem !important;
+  min-width: 0;
+  height: 100%;
+  border-radius: 0;
+  background: repeating-linear-gradient(135deg, rgb(21 21 27 / 0.3) 0 1px, transparent 1px 4px);
+}
+.sum {
+  color: var(--p2);
+  font-size: var(--t-small);
+}
+.lead {
+  max-width: 46ch;
+  color: var(--p2);
+  font-size: var(--t-small);
+  line-height: 1.55;
+}
+.cases {
+  padding: 0;
+  list-style: none;
+  font-size: var(--t-small);
+}
+.cases li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 0.9fr);
+  gap: 0 1rem;
+  padding-block: 0.38rem;
+  border-top: 1px solid var(--rule);
+}
+.cases li > :nth-child(2) {
+  color: var(--p2);
+}
+.cases li > :nth-child(3) {
+  text-align: right;
+}
+.cases li:first-child {
+  border-top: 0;
+  padding-top: 0;
+}
+
+/* ---- The marker ----------------------------------------------------------- */
+.mark {
+  --ink: 0.42;
+  margin-inline: -0.12em;
+  padding: 0.06em 0.12em;
+  border-radius: 2px 5px 3px 4px;
+  background: linear-gradient(100deg, rgb(var(--marker) / calc(var(--ink) * 0.8)), rgb(var(--marker) / var(--ink)) 12%, rgb(var(--marker) / calc(var(--ink) * 0.72)));
+  color: inherit;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+.note h3 {
+  margin: 0;
+  color: var(--p1);
+  font-size: var(--t-sub);
+  font-weight: 540;
+  letter-spacing: -0.017em;
+  line-height: 1.3;
+}
+.note p {
+  max-width: 40ch;
+  padding-top: 0.25rem;
+  color: var(--p2);
+  font-size: var(--t-small);
+  line-height: 1.55;
+  text-wrap: pretty;
+}
+
+/* ---- The phone: the sheet cut into its parts ------------------------------- */
+@media (max-width: 899px) {
+  .head {
+    padding-bottom: 1.1rem;
+  }
+  .part {
+    display: grid;
+    gap: 0.75rem;
+    padding: 1.15rem 1.2rem 1.35rem;
+    border-radius: 4px;
+    background: #fffefc;
+    box-shadow:
+      0 1px 1px rgb(12 12 30 / 0.12),
+      0 12px 26px -16px rgb(12 12 30 / 0.3);
+  }
+  .when {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+  }
+  .margin {
+    display: grid;
+    gap: 0.9rem;
+    padding: 0.9rem 1.2rem 1.75rem;
+  }
+  .margin:nth-last-of-type(1) {
+    padding-bottom: 0;
+  }
+}
+@media (max-width: 599px) {
+  .trace,
+  .cases {
+    font-size: 0.875rem;
+  }
+  .trace td:nth-child(3),
+  .cases li:nth-child(even) {
+    display: none;
+  }
+  .trace th {
+    width: 34%;
+  }
+  .trace td:nth-child(2) {
+    width: auto;
+  }
+  .trace td:last-child {
+    width: 5.4rem;
+    padding-left: 0.5rem;
+  }
+  .cases li {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+  .cases li > :nth-child(3) {
+    grid-column: 2;
+    text-align: left;
+  }
+}
+
+/* ---- The desk: one sheet, and its margin ----------------------------------- */
+@media (min-width: 900px) {
+  .room[data-ground] {
+    --note: clamp(16rem, 27vw, 23.5rem);
+    --gutter: clamp(1.75rem, 3.4vw, 3.5rem);
+  }
+  /* The heading stands over the sheet, the lead over its margin. */
+  .words {
+    grid-template-columns: minmax(0, 1fr) var(--note);
+    align-items: end;
+    column-gap: var(--gutter);
+  }
+  .words p {
+    padding-bottom: 0.35rem;
+    font-size: var(--t-body);
+    line-height: 1.55;
+  }
+  .record {
+    position: relative;
+    grid-template-columns: minmax(0, 1fr) var(--note);
+    column-gap: var(--gutter);
+  }
+  .record::before {
+    content: "";
+    position: absolute;
+    inset: 0 calc(var(--note) + var(--gutter)) 0 0;
+    border-radius: 4px;
+    background: linear-gradient(176deg, #fff, #fffefb 40%, #fdfbf6);
+    box-shadow:
+      0 1px 1px rgb(12 12 30 / 0.14),
+      0 3px 0 -1px #faf9f5,
+      0 4px 1px -1px rgb(12 12 30 / 0.16),
+      0 7px 0 -3px #f6f4ef,
+      0 8px 1px -3px rgb(12 12 30 / 0.14),
+      0 26px 44px -22px rgb(24 24 60 / 0.3),
+      0 70px 110px -60px rgb(24 24 60 / 0.4);
+  }
+  .head,
+  .part {
+    position: relative;
+    padding-inline: clamp(1.75rem, 3.6vw, 3.25rem);
+  }
+  .head {
+    grid-column: 1 / -1;
+    padding-block: clamp(1.9rem, 2.9vw, 2.6rem) clamp(1.15rem, 1.8vw, 1.5rem);
+  }
+  .part {
+    display: grid;
+    grid-template-columns: 7.75rem minmax(0, 1fr);
+    gap: 0 1.5rem;
+    align-content: start;
+    padding-block: 1.3rem 1.45rem;
+  }
+  .part > * {
+    position: relative;
+  }
+  .part > *::before {
+    content: "";
+    position: absolute;
+    inset: -1.3rem 0 auto -1.5rem;
+    height: 1px;
+    background: var(--rule);
+  }
+  .part > :first-child::before {
+    left: 0;
+  }
+  .part:nth-last-of-type(2) {
+    padding-bottom: clamp(1.9rem, 2.9vw, 2.6rem);
+  }
+  .when time {
+    display: block;
+    padding-top: 0.1rem;
+  }
+  .margin {
+    display: grid;
+    align-content: start;
+    gap: 1.15rem;
+    padding-block: 1.15rem;
+  }
+  .note {
+    position: relative;
+  }
+  /* The leader: a pencil line from the note to the sheet. */
+  .note::before {
+    content: "";
+    position: absolute;
+    top: 0.85rem;
+    right: calc(100% + 0.6rem);
+    width: calc(var(--gutter) - 1.2rem);
+    height: 1px;
+    background: rgb(17 17 34 / 0.28);
+  }
+}
+@media (min-width: 900px) and (hover: hover) {
+  .mark {
+    transition: --ink 1ms;
+  }
+  .record:has(.note:hover) .mark {
+    --ink: 0.12;
+  }
+  .record:has([data-note="guard"]:hover) [data-of="guard"],
+  .record:has([data-note="source"]:hover) [data-of="source"],
+  .record:has([data-note="person"]:hover) [data-of="person"],
+  .record:has([data-note="trace"]:hover) [data-of="trace"],
+  .record:has([data-note="cost"]:hover) [data-of="cost"],
+  .record:has([data-note="tests"]:hover) [data-of="tests"] {
+    --ink: 0.95;
+  }
+}

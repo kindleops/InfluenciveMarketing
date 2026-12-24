@@ -86,28 +86,82 @@
 }
 
 /* ---- Hero -------------------------------------------------------------- */
+/* The page opens at night: indigo overhead, lavender along the product's lit
+   edge, and a low sun behind its right shoulder. */
 .hero {
+  /* The colors of the premium GlowFrame's edge, on this page only. */
+  --pm-a: 58 64 160;
+  --pm-a-2: 118 116 220;
+  --pm-b: 236 160 140;
+  --pm-c: 150 158 236;
+  --pm-rim: 214 206 255;
+  --pm-lip: 232 226 255;
+  --pm-lip-glow: 172 166 244;
+  --pm-orbit: 16s;
   position: relative;
   isolation: isolate;
   overflow: clip;
-  padding-top: calc(var(--header-h) + clamp(2.5rem, 1rem + 5vh, 5rem));
+  padding-top: calc(var(--header-h) + clamp(2.25rem, 1rem + 4.6vh, 4.5rem));
   padding-bottom: clamp(3rem, 2rem + 3vw, 5rem);
+  /* Down to the ground of the room below, so there is no seam. */
+  background: linear-gradient(180deg, rgb(32 34 78 / 0.5), rgb(26 28 60 / 0.16) 22rem, transparent 40rem) #08080b;
 }
-/* The grid and the light behind the product are the premium Backdrop
-   (components/premium). */
-/* One soft, neutral light above the headline. */
-.heroBeam {
+.light,
+.light i {
   position: absolute;
   z-index: -1;
-  top: -32vh;
-  left: 50%;
-  width: min(1400px, 140vw);
-  height: 110vh;
-  translate: -50% 0;
-  background:
-    radial-gradient(42% 38% at 50% 40%, rgb(236 238 244 / 0.06), transparent 70%);
-  filter: blur(20px);
   pointer-events: none;
+}
+.light {
+  inset: -12% -5% -13%;
+  filter: blur(46px);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .light {
+    animation: light-up 1600ms var(--ease-out) both;
+  }
+}
+@keyframes light-up {
+  from {
+    opacity: 0.4;
+  }
+}
+.light i {
+  inset: 0;
+}
+.light i:first-child {
+  background:
+    radial-gradient(44% 32% at 48% 17%, rgb(160 160 246 / 0.92), transparent 76%),
+    radial-gradient(26% 56% at 13% 46%, rgb(72 82 186 / 0.8), transparent 78%),
+    radial-gradient(58% 34% at 40% 88%, rgb(64 72 180 / 0.86), transparent 78%),
+    radial-gradient(26% 58% at 88% 42%, rgb(140 126 220 / 0.86), transparent 78%);
+}
+.light i:last-child {
+  background:
+    radial-gradient(18% 30% at 90% 68%, rgb(255 226 190), rgb(248 180 150 / 0.95) 42%, transparent 82%),
+    radial-gradient(34% 32% at 80% 90%, rgb(240 164 148 / 0.95), rgb(206 140 176 / 0.5) 54%, transparent 84%);
+  opacity: 0.62;
+  transform: translateY(5%);
+  transition:
+    opacity 1800ms var(--ease-in-out),
+    transform 2400ms var(--ease-out);
+}
+.hero:has([data-run-person]) .light i:last-child {
+  opacity: 1;
+  transform: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .light i:last-child {
+    transition: none;
+  }
+}
+/* One control for everything that moves here: pause the run and the light and
+   the names of the tools rest with it. */
+.hero:has([data-run="paused"]) {
+  --pm-play: paused;
+}
+.hero:has([data-run="paused"]) .marquee ul {
+  animation-play-state: paused;
 }
 .heroInner {
   display: grid;
@@ -115,56 +169,43 @@
   text-align: center;
   gap: 1.25rem;
 }
-.pill {
+/* One quiet way to read more, above the title. */
+.first {
   display: inline-flex;
   align-items: center;
   gap: 0.6rem;
-  padding: 0.3rem 0.85rem 0.3rem 0.32rem;
-  border-radius: 999px;
-  font-size: 0.875rem;
-  color: var(--text-secondary);
-  background: rgb(255 255 255 / 0.04);
-  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.1), inset 0 1px 0 rgb(255 255 255 / 0.08);
-  backdrop-filter: blur(12px);
-  transition: color 200ms, box-shadow 200ms, background 200ms;
+  min-height: 44px;
+  margin-bottom: -0.35rem;
+  color: rgb(226 224 244 / 0.8);
+  font-size: 0.9375rem;
+  letter-spacing: -0.01em;
+  transition: color 160ms;
 }
-.pill:hover {
-  color: var(--text-primary);
-  background: rgb(255 255 255 / 0.07);
-  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.22);
+.first:hover {
+  color: #fff;
 }
-.pill svg {
-  width: 12px;
-  height: 12px;
-  transition: translate 200ms var(--ease-out);
+.first svg {
+  width: 13px;
+  height: 13px;
+  transition: translate 280ms var(--ease-out);
 }
-.pill:hover svg {
-  translate: 2px 0;
-}
-.pillTag {
-  padding: 0.12rem 0.55rem;
-  border-radius: 999px;
-  font-size: 0.78rem;
-  font-weight: 560;
-  color: #0b0c0f;
-  background: #e8eaee;
+.first:hover svg {
+  translate: 3px 0;
 }
 .h1 {
   max-width: 30ch;
-  font-size: clamp(2.9rem, 1.2rem + 4.2vw, 4.6rem);
-  line-height: 0.98;
-  letter-spacing: -0.052em;
-  font-weight: 580;
+  font-size: clamp(2.9rem, 1.2rem + 4.2vw, 4.75rem);
+  line-height: 1;
+  letter-spacing: -0.05em;
+  font-weight: 540;
   text-wrap: balance;
-  background: linear-gradient(180deg, #fff 30%, rgb(244 245 247 / 0.78));
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  padding-bottom: 0.05em;
+  color: #f7f6fb;
 }
-/* Each line carries its own ink (premium .ink, kit .tone). */
 .h1 span {
   display: block;
+}
+.h1 span + span {
+  color: #a9a9bc;
 }
 .heroLead {
   max-width: 44rem;
@@ -186,6 +227,7 @@
    it scrolls into view. The premium GlowFrame inside it draws the edge, the
    travelling light and the bloom. */
 .stage {
+  position: relative;
   margin-top: clamp(2.25rem, 1rem + 3vw, 3.75rem);
   perspective: 2400px;
 }
@@ -213,6 +255,43 @@
   }
 }
 
+/* A phone keeps both choices on one line and the top of the product on the first screen. */
+@media (max-width: 560px) {
+  .hero {
+    padding-top: calc(var(--header-h) + 1.25rem);
+  }
+  .heroInner {
+    gap: 1rem;
+  }
+  .h1 {
+    font-size: clamp(2.5rem, 11.6vw, 3.1rem);
+  }
+  .heroLead {
+    font-size: 1.0625rem;
+    line-height: 1.5;
+  }
+  .ctas {
+    display: grid;
+    grid-template-columns: auto auto;
+    gap: 0.5rem;
+    width: 100%;
+  }
+  .ctas > * {
+    height: 50px;
+    padding-inline: 1rem;
+    gap: 0.6rem;
+    font-size: 0.9375rem;
+  }
+  .stage {
+    margin-top: 1.75rem;
+  }
+}
+@media (max-width: 359px) {
+  .ctas {
+    grid-template-columns: 1fr;
+  }
+}
+
 /* Built with: a slow marquee of the stack, faded at both edges. */
 .stack {
   display: grid;
@@ -221,8 +300,8 @@
   margin-top: clamp(3rem, 2rem + 3vw, 5rem);
 }
 .stackLabel {
-  font-size: 0.8rem;
-  color: var(--text-faint);
+  font-size: 0.875rem;
+  color: var(--text-muted);
 }
 .marquee {
   display: flex;
@@ -260,7 +339,7 @@
   transition: color 250ms;
 }
 .marquee li:hover .logo {
-  color: var(--brand);
+  color: #f4f5f7;
 }
 @keyframes marquee {
   to {

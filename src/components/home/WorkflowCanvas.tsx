@@ -191,6 +191,12 @@ const REST: Record<Route, number> = { high: BEATS.high.length - 1, routine: BEAT
 
 type Status = "queued" | "running" | "waiting" | "done" | "skipped";
 
+/** A mark in its owner's color, or in dark ink where that color would not show on a white tile. */
+function ink(hex: string) {
+  const [r, g, b] = [0, 2, 4].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255);
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b > 0.72 ? "#1d1d26" : `#${hex}`;
+}
+
 function Tile({ icon }: { icon: LogoSlug | "slack" }) {
   if (icon === "slack")
     return (
@@ -199,7 +205,7 @@ function Tile({ icon }: { icon: LogoSlug | "slack" }) {
       </span>
     );
   return (
-    <span className={s.tile} style={{ color: `#${LOGOS[icon].hex}` }}>
+    <span className={s.tile} style={{ color: ink(LOGOS[icon].hex) }}>
       <BrandLogo slug={icon} size={14} />
     </span>
   );
@@ -289,13 +295,13 @@ function Approval({ st, you, onApprove }: { st: Status; you: boolean; onApprove:
 /* Where each node sits on the board, for the minimap: left and width as a
    share of the board, top and height in board pixels. */
 const MAP: Record<Id, [number, number]> = {
-  trigger: [1.6, 214],
-  enrich: [21.8, 214],
-  classify: [42, 214],
-  review: [62.2, 26],
-  deal: [82.4, 26],
-  draft: [62.2, 364],
-  send: [82.4, 364],
+  trigger: [1.4, 214],
+  enrich: [21, 214],
+  classify: [40.6, 214],
+  review: [60.2, 26],
+  deal: [79.8, 26],
+  draft: [60.2, 364],
+  send: [79.8, 364],
 };
 const BOARD_H = 592;
 const ZOOMS = [0.8, 0.9, 1, 1.1, 1.2];

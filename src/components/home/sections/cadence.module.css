@@ -1,0 +1,46 @@
+/* Five steps, read down. The heading keeps its place while they pass. */
+.room[data-ground] {
+  padding-block: clamp(2.5rem, 1.5rem + 3.6vw, 5rem) clamp(5rem, 3.2rem + 6.4vw, 9.5rem);
+}
+.grid {
+  display: grid;
+  gap: clamp(1.75rem, 1.2rem + 2vw, 3rem) var(--gap);
+}
+.words p {
+  margin-top: clamp(1rem, 0.8rem + 0.6vw, 1.5rem);
+}
+.steps {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.steps li {
+  display: grid;
+  gap: 0.3rem var(--gap);
+  padding-block: clamp(1.1rem, 0.85rem + 0.8vw, 1.6rem);
+  border-top: 1px solid var(--line);
+}
+@media (min-width: 640px) {
+  .steps li {
+    grid-template-columns: 10rem minmax(0, 1fr);
+    align-items: baseline;
+  }
+}
+@media (min-width: 1000px) {
+  .grid {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    column-gap: clamp(3rem, 7vw, 7rem);
+  }
+  .words {
+    position: sticky;
+    top: 7rem;
+    align-self: start;
+  }
+  .steps li:first-child {
+    padding-top: 0.4rem;
+    border-top: 0;
+  }
+  .steps li:last-child {
+    padding-bottom: 0;
+  }
+}

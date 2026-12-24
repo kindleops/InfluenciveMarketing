@@ -1,0 +1,20 @@
+.room[data-ground] {
+  padding-block: clamp(5rem, 3.2rem + 6.4vw, 9rem) clamp(4.5rem, 3rem + 5vw, 7.5rem);
+}
+.head {
+  display: grid;
+  gap: 1.25rem var(--gap);
+  margin-bottom: clamp(1.75rem, 1.3rem + 1.8vw, 3rem);
+}
+.head h2 {
+  max-width: 18ch;
+}
+.head p {
+  max-width: 38ch;
+}
+@media (min-width: 860px) {
+  .head {
+    grid-template-columns: minmax(0, 8fr) minmax(0, 4fr);
+    align-items: end;
+  }
+}

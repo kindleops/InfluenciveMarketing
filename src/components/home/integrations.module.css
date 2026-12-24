@@ -1,206 +1,205 @@
-/* The integration constellation: systems on a ring, wired to one hub. */
-.wrap {
-  position: relative;
-  aspect-ratio: 16 / 10;
-  max-width: 1100px;
-  max-height: 640px;
-  margin-inline: auto;
-  border-radius: 28px;
-  background:
-    radial-gradient(rgb(255 255 255 / 0.07) 1px, transparent 1.2px) 0 0 / 24px 24px,
-    #0b0c0f;
-  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.08), 0 40px 100px -50px rgb(0 0 0 / 0.9);
-  overflow: hidden;
+/*
+ * Where an agent draws the line, system by system. Daylight, a ruled list and
+ * the marks in their owners' colours; the heading keeps its place beside it.
+ */
+.room[data-ground] {
+  padding-block: clamp(5rem, 3.2rem + 6.4vw, 9rem);
 }
-.orbit {
-  position: absolute;
-  inset: 0;
-}
-.lines {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-}
-.line {
-  stroke: rgb(255 255 255 / 0.1);
-  stroke-width: 1;
-}
-.pulse {
-  stroke: rgb(255 255 255 / 0.42);
-  stroke-width: 1.2;
-  stroke-linecap: round;
-  stroke-dasharray: 8 92;
-  stroke-dashoffset: 100;
-  animation: inbound 3.2s linear infinite;
-  animation-delay: calc(var(--i) * -0.53s);
-}
-.lines g:nth-child(even) .pulse {
-  animation-name: outbound;
-}
-@keyframes outbound {
-  from {
-    stroke-dashoffset: 100;
-  }
-  to {
-    stroke-dashoffset: 0;
-  }
-}
-@keyframes inbound {
-  from {
-    stroke-dashoffset: 0;
-  }
-  to {
-    stroke-dashoffset: 100;
-  }
-}
-.hub {
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  translate: -50% -50%;
+.grid {
   display: grid;
-  justify-items: center;
-  gap: 4px;
-  padding: 18px 22px 16px;
-  border-radius: 20px;
-  text-align: center;
-  background: #121318;
-  box-shadow:
-    inset 0 0 0 1px rgb(255 255 255 / 0.16),
-    inset 0 1px 0 rgb(255 255 255 / 0.1),
-    0 1px 2px rgb(0 0 0 / 0.6),
-    0 20px 50px -20px rgb(0 0 0 / 0.9);
+  gap: clamp(1.75rem, 1.2rem + 2vw, 3rem) var(--gap);
 }
-.hubMark {
-  width: 28px;
-  height: 28px;
-  margin-bottom: 6px;
-  border-radius: 8px;
-  background: linear-gradient(180deg, #3a3d47, #23252c);
-  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.18), inset 0 1px 0 rgb(255 255 255 / 0.16);
+.words .lede,
+.words p {
+  margin-top: clamp(1rem, 0.8rem + 0.6vw, 1.5rem);
 }
-.hub b {
-  font-size: 0.98rem;
-  font-weight: 560;
-  letter-spacing: -0.01em;
+.keys {
+  display: none;
 }
-.hub small {
-  font-size: 0.75rem;
-  color: var(--text-muted);
-}
-
-.tiles {
+.columns,
+.list {
   margin: 0;
   padding: 0;
   list-style: none;
 }
-.tiles li {
-  position: absolute;
-  left: var(--x);
-  top: var(--y);
-  translate: -50% -50%;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 8px 12px 8px 8px;
-  border-radius: 12px;
-  background: #121318;
-  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.1), 0 10px 24px -12px rgb(0 0 0 / 0.9);
-  white-space: nowrap;
-  transition: box-shadow 250ms, translate 350ms var(--ease-out);
-}
-.mono svg {
-  transition: color 250ms;
-}
-.tiles li:hover .mono svg {
-  color: var(--text-primary);
-}
-.tiles li:hover {
-  translate: -50% calc(-50% - 2px);
-  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.22), 0 14px 28px -14px rgb(0 0 0 / 0.9);
-}
-.mono {
+.mark,
+.keys label {
   display: grid;
   place-items: center;
-  width: 28px;
-  height: 28px;
-  border-radius: 8px;
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: -0.02em;
-  color: rgb(244 245 247 / 0.85);
-  transition: color 250ms;
-  background: linear-gradient(180deg, rgb(255 255 255 / 0.12), rgb(255 255 255 / 0.04));
-  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.12);
 }
-.name {
-  display: grid;
-  font-size: 0.86rem;
-  font-weight: 520;
-  line-height: 1.2;
+.mono {
+  font-size: 0.9375rem;
+  font-weight: 640;
+  letter-spacing: -0.03em;
 }
-.name small {
-  font-size: 0.7rem;
-  font-weight: 400;
-  color: var(--text-muted);
+.list h3 {
+  margin: 0;
+  font-size: var(--t-body);
+  font-weight: 550;
+  letter-spacing: -0.015em;
+  line-height: 1.4;
+}
+.list dl {
+  margin: 0;
+}
+.list dd {
+  margin: 0;
+  color: var(--ink-2);
+  font-size: var(--t-small);
+  line-height: 1.45;
+  text-wrap: pretty;
+}
+.list div:last-child dd {
+  color: var(--ink);
+}
+.note {
+  max-width: 62ch;
+  margin-top: 1.5rem;
 }
 
-/* Narrow screens: the ring becomes a grid around the hub. */
-@media (max-width: 860px) {
-  .wrap {
-    aspect-ratio: auto;
-    max-height: none;
-    padding: 1rem;
-  }
-  .orbit {
-    position: relative;
+/* ---- The list, from a tablet up ------------------------------------------- */
+@media (min-width: 700px) {
+  .columns,
+  .list li {
     display: grid;
-    place-items: center;
-    padding: 1.2rem 0 1.6rem;
+    grid-template-columns: 1.625rem 7.25rem repeat(3, minmax(0, 1fr));
+    gap: 0 clamp(1rem, 1.6vw, 1.5rem);
   }
-  .lines {
+  .columns {
+    padding-bottom: 0.7rem;
+    color: var(--ink-3);
+    font-size: var(--t-small);
+  }
+  .columns > :first-child {
+    grid-column: 3;
+  }
+  /* The marker means a person, here as in the record further down. */
+  .columns > :last-child {
+    justify-self: start;
+    margin-left: -0.3rem;
+    padding: 0 0.3rem;
+    border-radius: 2px 5px 3px 4px;
+    background: rgb(var(--sky-3) / 0.42);
+    color: var(--ink);
+  }
+  .list li {
+    align-items: baseline;
+    padding-block: 0.82rem;
+    border-top: 1px solid var(--line);
+  }
+  .list li:last-child {
+    border-bottom: 1px solid var(--line);
+  }
+  .mark {
+    align-self: center;
+  }
+  .list dl,
+  .list dl > div {
+    display: contents;
+  }
+  .list dt {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}
+@media (min-width: 1100px) {
+  .grid {
+    grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+    column-gap: clamp(3rem, 5vw, 5.5rem);
+  }
+  .words {
+    position: sticky;
+    top: 7rem;
+    align-self: start;
+  }
+}
+
+/* ---- The phone: twelve keys, one answer ------------------------------------ */
+@media (max-width: 699px) {
+  .columns {
     display: none;
   }
-  .hub {
-    position: static;
-    translate: none;
-  }
-  .tiles {
+  .keys {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 8px;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 0.4rem;
+    margin: 0;
+    padding: 0;
+    border: 0;
   }
-  .tiles li {
-    position: static;
-    translate: none;
-    min-width: 0;
+  .keys label {
+    position: relative;
+    height: 3.25rem;
+    border-radius: var(--r-control);
+    background: rgb(17 17 34 / 0.05);
+    transition: background var(--m-micro) var(--e-fade);
   }
-  .tiles li:hover {
-    translate: 0 -2px;
-  }
-  .name {
-    min-width: 0;
-  }
-}
-/* The narrowest phones: tighter tiles so every name fits whole. */
-@media (max-width: 400px) {
-  .tiles li {
-    gap: 7px;
-    padding: 7px 8px 7px 7px;
-  }
-  .mono {
-    width: 24px;
-    height: 24px;
-  }
-  .name {
-    font-size: 0.8rem;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .pulse {
-    animation: none;
+  .keys input {
+    position: absolute;
+    inset: 0;
+    margin: 0;
+    border-radius: inherit;
     opacity: 0;
+    cursor: pointer;
+  }
+  .keys label:has(:checked) {
+    background: #fff;
+    box-shadow:
+      0 0 0 1.5px var(--ink),
+      0 10px 20px -12px rgb(24 24 60 / 0.4);
+  }
+  .keys label:has(:focus-visible) {
+    outline: 2px solid var(--focus);
+    outline-offset: 3px;
+  }
+  .list {
+    margin-top: 1.4rem;
+  }
+  .list li {
+    display: none;
+  }
+  .mark {
+    display: none;
+  }
+  .list h3 {
+    font-size: var(--t-title);
+    font-weight: 510;
+    letter-spacing: -0.028em;
+  }
+  .list dl {
+    margin-top: 0.7rem;
+  }
+  .list dl > div {
+    display: grid;
+    grid-template-columns: 7.25rem minmax(0, 1fr);
+    gap: 1rem;
+    padding-block: 0.7rem;
+    border-top: 1px solid var(--line);
+  }
+  .list dt {
+    color: var(--ink-3);
+    font-size: var(--t-small);
+    line-height: 1.45;
+  }
+  .list dl > div:last-child {
+    min-height: 4.15rem;
+  }
+  .systems:has(input[value="0"]:checked) .list > :nth-child(1),
+  .systems:has(input[value="1"]:checked) .list > :nth-child(2),
+  .systems:has(input[value="2"]:checked) .list > :nth-child(3),
+  .systems:has(input[value="3"]:checked) .list > :nth-child(4),
+  .systems:has(input[value="4"]:checked) .list > :nth-child(5),
+  .systems:has(input[value="5"]:checked) .list > :nth-child(6),
+  .systems:has(input[value="6"]:checked) .list > :nth-child(7),
+  .systems:has(input[value="7"]:checked) .list > :nth-child(8),
+  .systems:has(input[value="8"]:checked) .list > :nth-child(9),
+  .systems:has(input[value="9"]:checked) .list > :nth-child(10),
+  .systems:has(input[value="10"]:checked) .list > :nth-child(11),
+  .systems:has(input[value="11"]:checked) .list > :nth-child(12) {
+    display: block;
   }
 }

@@ -10,6 +10,11 @@
  *   [data-spot] any card: lit under the pointer (PointerLight sets --mx/--my)
  *
  * Everything settles to its finished state with reduced motion.
+ *
+ * The light's colors are variables, so a page can give it its own hour:
+ * --pm-a (blue), --pm-a-2 (the brighter blue), --pm-b (violet), --pm-c (cyan),
+ * --pm-rim, --pm-lip and --pm-lip-glow (the edge), --pm-grid (the grid's
+ * strength) and --pm-play (running or paused). Unset, they are the originals.
  */
 
 @property --pm-angle {
@@ -32,8 +37,8 @@
   position: absolute;
   inset: -1px;
   background-image:
-    linear-gradient(to right, rgb(244 245 247 / 0.09) 1px, transparent 1px),
-    linear-gradient(to bottom, rgb(244 245 247 / 0.09) 1px, transparent 1px);
+    linear-gradient(to right, rgb(244 245 247 / var(--pm-grid, 0.09)) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(244 245 247 / var(--pm-grid, 0.09)) 1px, transparent 1px);
   background-size: 56px 56px;
   background-position: center top;
   opacity: var(--pm-light-opacity, 1);
@@ -50,12 +55,13 @@
   width: min(1320px, 104vw);
   height: 600px;
   background:
-    radial-gradient(50% 50% at 36% 52%, rgb(91 124 255 / 0.56), transparent 70%),
-    radial-gradient(42% 46% at 68% 56%, rgb(155 140 255 / 0.44), transparent 72%),
-    radial-gradient(26% 30% at 52% 70%, rgb(127 224 255 / 0.22), transparent 72%);
+    radial-gradient(50% 50% at 36% 52%, rgb(var(--pm-a, 91 124 255) / 0.56), transparent 70%),
+    radial-gradient(42% 46% at 68% 56%, rgb(var(--pm-b, 155 140 255) / 0.44), transparent 72%),
+    radial-gradient(26% 30% at 52% 70%, rgb(var(--pm-c, 127 224 255) / 0.22), transparent 72%);
   filter: blur(44px);
   opacity: var(--pm-light-opacity, 1);
   animation: pm-drift 14s ease-in-out infinite alternate;
+  animation-play-state: var(--pm-play, running);
 }
 @media (max-width: 760px) {
   /* A phone paints the heading while the rest of it is still arriving, so a share of its height keeps moving. */
@@ -80,19 +86,21 @@
     conic-gradient(
       from var(--pm-angle),
       rgb(244 245 247 / 0.16) 0deg,
-      rgb(190 204 255 / 1) 36deg,
-      rgb(155 140 255 / 0.85) 76deg,
+      rgb(var(--pm-rim, 190 204 255)) 36deg,
+      rgb(var(--pm-b, 155 140 255) / 0.85) 76deg,
       rgb(244 245 247 / 0.16) 125deg,
       rgb(244 245 247 / 0.16) 190deg,
-      rgb(127 224 255 / 0.7) 225deg,
+      rgb(var(--pm-c, 127 224 255) / 0.7) 225deg,
       rgb(244 245 247 / 0.16) 265deg,
       rgb(244 245 247 / 0.16) 360deg
     );
   animation: pm-orbit 7s linear infinite;
+  animation-duration: var(--pm-orbit, 7s);
+  animation-play-state: var(--pm-play, running);
   box-shadow:
-    0 0 0 1px rgb(157 176 255 / 0.18),
-    0 0 60px -6px rgb(110 140 255 / 0.45),
-    0 50px 140px -30px rgb(91 124 255 / 0.6),
+    0 0 0 1px rgb(var(--pm-rim, 157 176 255) / 0.18),
+    0 0 60px -6px rgb(var(--pm-a-2, 110 140 255) / 0.45),
+    0 50px 140px -30px rgb(var(--pm-a, 91 124 255) / 0.6),
     0 30px 80px -30px rgb(0 0 0 / 0.7);
 }
 .frame::before {
@@ -103,9 +111,9 @@
   inset: -90px -10% 20%;
   border-radius: 50%;
   background:
-    radial-gradient(46% 38% at 50% 30%, rgb(110 140 255 / 0.8), transparent 70%),
-    radial-gradient(30% 34% at 18% 44%, rgb(127 224 255 / 0.38), transparent 70%),
-    radial-gradient(30% 34% at 84% 44%, rgb(155 140 255 / 0.55), transparent 70%);
+    radial-gradient(46% 38% at 50% 30%, rgb(var(--pm-a-2, 110 140 255) / 0.8), transparent 70%),
+    radial-gradient(30% 34% at 18% 44%, rgb(var(--pm-c, 127 224 255) / 0.38), transparent 70%),
+    radial-gradient(30% 34% at 84% 44%, rgb(var(--pm-b, 155 140 255) / 0.55), transparent 70%);
   filter: blur(60px);
 }
 .edge {
@@ -118,8 +126,8 @@
   height: 1px;
   border-radius: 0 !important;
   pointer-events: none;
-  background: linear-gradient(90deg, transparent, rgb(200 212 255 / 0.95) 30%, #fff 50%, rgb(200 212 255 / 0.95) 70%, transparent);
-  box-shadow: 0 0 18px 2px rgb(150 175 255 / 0.95), 0 0 56px 8px rgb(110 140 255 / 0.55), 0 0 120px 20px rgb(155 140 255 / 0.25);
+  background: linear-gradient(90deg, transparent, rgb(var(--pm-lip, 200 212 255) / 0.95) 30%, #fff 50%, rgb(var(--pm-lip, 200 212 255) / 0.95) 70%, transparent);
+  box-shadow: 0 0 18px 2px rgb(var(--pm-lip-glow, 150 175 255) / 0.95), 0 0 56px 8px rgb(var(--pm-a-2, 110 140 255) / 0.55), 0 0 120px 20px rgb(var(--pm-b, 155 140 255) / 0.25);
 }
 .frame::after {
   /* the pointer highlight on the edge and glass */

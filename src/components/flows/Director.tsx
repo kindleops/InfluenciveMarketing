@@ -85,6 +85,7 @@ const reduced = () => window.matchMedia("(prefers-reduced-motion: reduce)").matc
 export function Director({
   screen,
   still,
+  hold,
   pace = 1,
   acts,
   onDone,
@@ -92,6 +93,8 @@ export function Director({
 }: {
   screen: Screen;
   still?: boolean;
+  /** Set to its first state and left there, until the work arrives. */
+  hold?: boolean;
   pace?: number;
   acts?: Act[];
   /** Called once the script's last action lands (its trailing waits not counted). */
@@ -151,6 +154,10 @@ export function Director({
       if (n.dataset.full === undefined) n.dataset.full = n.textContent ?? "";
       n.textContent = "";
     });
+    if (hold) {
+      cur.removeAttribute("data-on");
+      return;
+    }
 
     let alive = true;
     const timers: ReturnType<typeof setTimeout>[] = [];
@@ -277,7 +284,7 @@ export function Director({
       alive = false;
       timers.forEach(clearTimeout);
     };
-  }, [screen, still, pace, acts]);
+  }, [screen, still, hold, pace, acts]);
 
   return (
     <div ref={root} className={s.director} style={{ "--move": `${Math.round(MOVE * pace)}ms` } as CSSProperties}>
