@@ -1,6 +1,7 @@
 import type { IndustryHub } from "../types";
 import { houseSerif } from "./fonts";
 import { GuestFile } from "./GuestFile";
+import { hospitalityHeadline } from "./headline";
 import { Agent } from "./moments/Agent";
 import { Analytics } from "./moments/Analytics";
 import { Apps } from "./moments/Apps";
@@ -28,7 +29,7 @@ import { Website } from "./moments/Website";
 export const hospitalityHub: IndustryHub = {
   industry: "hospitality-luxury",
   label: "Hospitality & luxury",
-  title: ["Everything guests touch,", "built as one system."],
+  title: hospitalityHeadline,
   lead: "Websites, search, paid media, AI agents, automation and lifecycle marketing for hotel groups, boutique hotels, restaurant groups, private clubs and luxury brands.",
   className: houseSerif.variable,
   backdrop: "/industry-hub/hospitality/room-1600.webp",
@@ -45,6 +46,7 @@ export const hospitalityHub: IndustryHub = {
     { id: "apps", label: "Apps & platforms", services: ["web-app-development", "backend-development"], setting: "A private club\u2019s member app, one account at every house.", duration: 6600, view: <Apps /> },
     { id: "brand", label: "Brand & content", services: ["branding", "content-marketing"], setting: "A luxury house\u2019s brand system, and the campaign set in it.", duration: 6800, view: <Brand /> },
   ],
+  note: "The businesses, guests and figures on this page are invented.",
   connect: {
     title: "One guest record under every service.",
     lead: "Search, ads, the website, the agents and every email read from one record and write back to it, so each service makes the next one better.",

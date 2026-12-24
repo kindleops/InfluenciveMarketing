@@ -56,7 +56,6 @@ export const servicesMenu: { title: string; href: string; items: NavItem[] }[] =
       { label: "Business systems", href: "/solutions", description: "Complete systems from inquiry to reporting" },
       { label: "Managed services", href: "/managed-services", description: "Monitored, maintained, improved every month" },
       { label: "Project Architect", href: "/architect", description: "Scope a project in a few questions" },
-      { label: "Automation examples", href: "/automations", description: "Real tools, flows played end to end" },
     ],
   },
 ];

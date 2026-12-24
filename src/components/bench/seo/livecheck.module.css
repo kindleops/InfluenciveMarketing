@@ -220,6 +220,13 @@
     transform: translateX(-4px);
   }
 }
+/* Before a check: the state, said once. */
+.unread {
+  padding: 12px 0;
+  font-size: 12px;
+  line-height: 1.4;
+  color: var(--c-ink-3);
+}
 .summary {
   border-bottom: 0;
 }
@@ -239,27 +246,34 @@
   font-weight: 560;
   color: var(--c-ink-2);
 }
-.ghost {
-  margin-top: 12px;
+/* What is looked for, by area. While the site is read, a light runs along
+   each row's rule: nothing in the frame changes size when a check starts. */
+.looks {
+  margin-top: 6px;
 }
-.ghost li {
+.looks li {
+  position: relative;
   display: grid;
-  grid-template-columns: 180px 1fr;
-  align-items: center;
-  gap: 16px;
-  padding: 12px 0;
+  grid-template-columns: 180px minmax(0, 1fr);
+  align-items: baseline;
+  gap: 2px 16px;
+  padding: 11px 0;
   border-bottom: 1px solid var(--c-line);
-  font-size: 12.5px;
-  color: var(--c-ink-3);
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--c-ink-2);
 }
-.ghost li span:last-child {
-  height: 6px;
-  border-radius: 999px;
-  background: rgb(21 22 26 / 0.06);
+.look {
+  font-weight: 560;
+  color: var(--c-ink);
 }
-.frame[data-phase="running"] .ghost li span:last-child {
-  background: linear-gradient(90deg, rgb(21 22 26 / 0.05), rgb(47 69 200 / 0.22), rgb(21 22 26 / 0.05)) 0 0 / 200% 100%;
-  animation: sweep 1200ms linear infinite;
+.frame[data-phase="running"] .looks li::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 -1px;
+  height: 2px;
+  background: linear-gradient(90deg, rgb(47 69 200 / 0), rgb(47 69 200 / 0.55), rgb(47 69 200 / 0)) 0 0 / 200% 100%;
+  animation: sweep 1200ms calc(var(--i, 0) * 90ms) linear infinite;
 }
 @keyframes sweep {
   to {
@@ -462,11 +476,15 @@
   .summary {
     display: none;
   }
+  .unread {
+    grid-column: 1 / -1;
+    padding: 0 0 10px;
+  }
   .out {
     padding: 12px 14px 16px;
   }
-  .ghost li {
-    grid-template-columns: 1fr 80px;
+  .looks li {
+    grid-template-columns: minmax(0, 1fr);
   }
   .finding {
     grid-template-columns: 52px minmax(0, 1fr);
@@ -474,7 +492,7 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .read[data-state="reading"] .readName::after,
-  .frame[data-phase="running"] .ghost li span:last-child,
+  .frame[data-phase="running"] .looks li::after,
   .read,
   .area {
     animation: none;

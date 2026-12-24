@@ -407,10 +407,10 @@ export const chaptersE: ChapterSet = {
           {
             title: "Ardosa Resort · Book direct",
             text: "The total price, resort fee included. Breakfast for direct guests.",
-            source: "Ad · ardosaresort.example",
+            source: "Ad · ardosa.example",
             own: true,
           },
-          { title: "Ardosa Resort · official site", text: "64 rooms among the red rocks. Rooms, spa and dining.", source: "ardosaresort.example" },
+          { title: "Ardosa Resort · official site", text: "64 rooms among the red rocks. Rooms, spa and dining.", source: "ardosa.example" },
         ],
       },
     },

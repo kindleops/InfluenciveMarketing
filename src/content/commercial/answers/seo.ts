@@ -455,7 +455,7 @@ export const seoAnswers: AnswerPage[] = [
     secondaryQueries: ["why is my website not ranking", "how to improve your seo ranking", "how to rank higher on google search"],
     updated: "2026-09-30",
     shortAnswer:
-      "A website usually isn't ranking on Google for one of five reasons: Google can't find or index the pages, the pages don't match what searchers want, stronger sites already own the results, the site lacks the links and reputation to compete, or a technical or manual problem is holding it back. Google Search Console shows which one applies, so check there before changing anything.",
+      "A website usually isn’t ranking on Google for one of five reasons: Google can’t find or index the pages, the pages don’t match what searchers want, stronger sites already own the results, the site lacks the links and reputation to compete, or a technical or manual problem is holding it back. Google Search Console shows which one applies, so check there before changing anything.",
     keyPoints: [
       "Check indexing first; a page Google hasn't indexed cannot rank at all.",
       "Match the format already ranking, whether that's a guide, product page, local listing or tool.",

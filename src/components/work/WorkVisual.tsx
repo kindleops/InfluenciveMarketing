@@ -97,67 +97,75 @@ function Identity() {
   );
 }
 
-/* ---- Growth: measurement + acquisition workbench ------------------------ */
+/* ---- Growth: what would be measured, and what would settle a test -------- */
+/* A plan, not a report. Nothing here is a figure, a share or an outcome: the
+   page says that no result is claimed, so the drawing may not show one. */
 function Growth() {
-  const channels = [
-    ["Organic", 38],
-    ["Paid social", 24],
-    ["Paid search", 18],
-    ["Lifecycle", 12],
-    ["Referral", 8],
-  ] as const;
+  const plan = [
+    ["Qualified lead", "A CRM stage, not a form fill"],
+    ["Blended CAC", "All spend over new customers"],
+    ["Payback", "Months to recover the cost"],
+    ["Attribution", "Reconciled to the CRM weekly"],
+    ["Incrementality", "Tested with a holdout"],
+    ["Revenue", "Booked, from billing"],
+  ];
+  const channels = ["Organic", "Paid social", "Paid search", "Lifecycle", "Referral"];
+  const tests = [
+    ["Pricing, annual by default", "payback"],
+    ["Hero, outcome headline", "sign-ups"],
+    ["Checkout, fewer fields", "conversion"],
+    ["Onboarding, day-two email", "activation"],
+  ];
+  /* Channel i leaves the middle of its own row and every line meets the
+     record at half height, so the ends agree at any size. */
+  const line = (i: number) => {
+    const y = ((i + 0.5) / channels.length) * 100;
+    return `M0 ${y} C 52 ${y}, 48 50, 100 50`;
+  };
   return (
     <div className={styles.growth} aria-hidden="true">
-      <div className={styles.kpis}>
-        {["Blended CAC", "Conversion", "Payback", "Experiments"].map((k, i) => (
-          <div key={k} className={styles.sheet}>
-            <span className={styles.micro}>{k}</span>
-            <span className={styles.kpiBar} style={{ "--w": `${[62, 78, 54, 86][i]}%` } as CSSProperties} />
-          </div>
-        ))}
-      </div>
-      {/* The measurement plan, not a chart: a rising spend-vs-pipeline curve
-          stood here and read as an invented result (Phase II fixes). */}
-      <div className={`${styles.sheet} ${styles.gChart}`}>
-        <div className={styles.rowBetween}>
-          <span className={styles.micro}>Measurement plan · illustrative</span>
-        </div>
-        <ol className={styles.gLog}>
-          {[
-            ["Qualified lead", "CRM stage, not a form fill"],
-            ["Blended CAC", "All spend over new customers"],
-            ["Payback", "Months to recover acquisition cost"],
-            ["Attribution", "Reconciled to the CRM weekly"],
-            ["Incrementality", "Holdout before budget moves"],
-            ["Revenue", "Booked, from billing, not the ad platform"],
-          ].map(([t, d]) => (
-            <li key={t}>
-              <span>{t}</span>
-              <span className={styles.micro}>{d}</span>
-            </li>
+      <div className={`${styles.sheet} ${styles.gPlan}`}>
+        <span className={styles.label}>Measurement plan · illustrative</span>
+        <dl className={styles.gLog}>
+          {plan.map(([t, d]) => (
+            <div key={t}>
+              <dt>{t}</dt>
+              <dd>{d}</dd>
+            </div>
           ))}
-        </ol>
+        </dl>
       </div>
-      <div className={`${styles.sheet} ${styles.gAttr}`}>
-        <span className={styles.micro}>Contribution by channel</span>
-        {channels.map(([c, v], i) => (
-          <div key={c} className={styles.attrRow}>
-            <span>{c}</span>
-            <i style={{ "--w": `${v * 2.4}%`, "--i": i } as CSSProperties} />
+      <div className={`${styles.sheet} ${styles.gJoin}`}>
+        <span className={styles.label}>Five channels, one record</span>
+        <div className={styles.join}>
+          <div className={styles.joinNames}>
+            {channels.map((c) => (
+              <span key={c}>{c}</span>
+            ))}
           </div>
-        ))}
+          <svg viewBox="0 0 100 100" preserveAspectRatio="none" className={styles.joinSvg}>
+            <path className={styles.wire} d={channels.map((_, i) => line(i)).join("")} />
+            {channels.map((c, i) => (
+              <path key={c} className={styles.edge} d={line(i)} />
+            ))}
+            {channels.map((c, i) => (
+              <path key={c} className={styles.packet} d="M0 0h.01">
+                <animateMotion dur="5s" begin={`${-i}s`} repeatCount="indefinite" path={line(i)} />
+              </path>
+            ))}
+          </svg>
+          <div className={styles.joinNode}>
+            <b>CRM</b>
+            <span>One customer record</span>
+          </div>
+        </div>
       </div>
       <div className={`${styles.sheet} ${styles.gTests}`}>
-        <span className={styles.micro}>Experiments</span>
-        {[
-          ["Pricing page · annual default", "Running"],
-          ["Hero · outcome headline", "Won"],
-          ["Checkout · fewer fields", "Won"],
-          ["Onboarding · day-2 email", "Queued"],
-        ].map(([t, s]) => (
+        <span className={styles.label}>Test backlog</span>
+        {tests.map(([t, by]) => (
           <div key={t} className={styles.testRow}>
             <span>{t}</span>
-            <b data-s={s}>{s}</b>
+            <i>Decided by {by}</i>
           </div>
         ))}
       </div>
@@ -166,56 +174,83 @@ function Growth() {
 }
 
 /* ---- Operations: workflow canvas + copilot ------------------------------ */
+/* Boxes and lines share one 100 by 100 grid laid over the same area. A box is
+   centered on its point and every line runs from point to point beneath the
+   boxes, so a line always meets the two boxes it joins. The phone has its own
+   arrangement (two columns), with its own points and its own lines. */
+const FLOW: { name: string; note: string; at: [number, number]; phone: [number, number]; ai?: boolean; live?: boolean }[] = [
+  { name: "Trigger", note: "Form submitted", at: [14, 9], phone: [22, 12] },
+  { name: "Enrich", note: "Company, role", at: [50, 9], phone: [78, 12] },
+  { name: "Summarize", note: "Account brief", at: [86, 9], phone: [78, 50], ai: true },
+  { name: "Score", note: "Fit, confidence", at: [50, 50], phone: [22, 50], ai: true },
+  { name: "Nurture", note: "Below threshold", at: [24, 91], phone: [22, 88] },
+  { name: "Route to owner", note: "Above threshold", at: [76, 91], phone: [78, 88], live: true },
+];
+const FLOW_LINES = {
+  wide: {
+    edges: ["M14 9H86", "M86 9V45Q86 50 82 50H50", "M50 50V65Q50 70 46 70H28Q24 70 24 75V91", "M50 50V65Q50 70 54 70H72Q76 70 76 75V91"],
+    routed: "M14 9H86V45Q86 50 82 50H50V65Q50 70 54 70H72Q76 70 76 75V91",
+    nurtured: "M14 9H86V45Q86 50 82 50H50V65Q50 70 46 70H28Q24 70 24 75V91",
+  },
+  phone: {
+    edges: ["M22 12H78", "M78 12V50", "M78 50H22", "M22 50V88", "M22 50V63Q22 69 25 69H75Q78 69 78 75V88"],
+    routed: "M22 12H78V50H22V63Q22 69 25 69H75Q78 69 78 75V88",
+    nurtured: "M22 12H78V50H22V88",
+  },
+};
+
+function FlowLines({ lines, className }: { lines: (typeof FLOW_LINES)["wide"]; className: string }) {
+  return (
+    <svg viewBox="0 0 100 100" preserveAspectRatio="none" className={`${styles.flowSvg} ${className}`}>
+      <path className={styles.wire} d={lines.edges.join("")} />
+      {lines.edges.map((d) => (
+        <path key={d} className={styles.edge} d={d} />
+      ))}
+      <path className={styles.packet} d="M0 0h.01">
+        <animateMotion dur="7s" repeatCount="indefinite" path={lines.routed} />
+      </path>
+      <path className={styles.packet} d="M0 0h.01">
+        <animateMotion dur="7s" begin="-3.5s" repeatCount="indefinite" path={lines.nurtured} />
+      </path>
+    </svg>
+  );
+}
+
 function Operations() {
   return (
     <div className={styles.ops} aria-hidden="true">
       <div className={`${styles.sheet} ${styles.canvas}`}>
-        <span className={styles.micro}>Workflow · inbound qualification</span>
-        <svg viewBox="0 0 420 230" className={styles.flowSvg}>
-          <path className={styles.edge} d="M92 60 H150" />
-          <path className={styles.edge} d="M250 60 C 280 60, 280 60, 300 60" />
-          <path className={styles.edge} d="M200 84 V118" />
-          <path className={styles.edge} d="M200 160 C 200 190, 120 180, 110 196" />
-          <path className={styles.edge} d="M200 160 C 200 190, 290 180, 300 196" />
-          <circle className={styles.packet} r="3">
-            <animateMotion dur="3.2s" repeatCount="indefinite" path="M92 60 H150 M200 84 V118 M200 160 C 200 190, 290 180, 300 196" />
-          </circle>
-        </svg>
-        <div className={styles.fNode} style={{ left: "2%", top: "18%" }}>
-          <b>Trigger</b>
-          <span>Form submitted</span>
-        </div>
-        <div className={styles.fNode} style={{ left: "36%", top: "18%" }}>
-          <b>Enrich</b>
-          <span>Company · role · intent</span>
-        </div>
-        <div className={styles.fNode} data-ai="" style={{ left: "72%", top: "18%" }}>
-          <b>Summarise</b>
-          <span>AI · account brief</span>
-        </div>
-        <div className={styles.fNode} data-ai="" style={{ left: "36%", top: "52%" }}>
-          <b>Score</b>
-          <span>Fit 0.86 · threshold 0.7</span>
-        </div>
-        <div className={styles.fNode} style={{ left: "12%", top: "82%" }}>
-          <b>Nurture</b>
-          <span>Sequence B</span>
-        </div>
-        <div className={styles.fNode} data-live="" style={{ left: "60%", top: "82%" }}>
-          <b>Route → AE</b>
-          <span>Notified in 40s</span>
+        <span className={styles.label}>
+          <span className={styles.roomy}>Workflow · </span>inbound qualification
+        </span>
+        <div className={styles.flow}>
+          <FlowLines lines={FLOW_LINES.wide} className={styles.flowWide} />
+          <FlowLines lines={FLOW_LINES.phone} className={styles.flowPhone} />
+          {FLOW.map((n) => (
+            <div
+              key={n.name}
+              className={styles.fNode}
+              data-ai={n.ai || undefined}
+              data-live={n.live || undefined}
+              style={{ "--x": `${n.at[0]}%`, "--y": `${n.at[1]}%`, "--px": `${n.phone[0]}%`, "--py": `${n.phone[1]}%` } as CSSProperties}
+            >
+              <b>{n.name}</b>
+              <span>{n.note}</span>
+            </div>
+          ))}
         </div>
       </div>
       <div className={`${styles.sheet} ${styles.copilot}`}>
-        <span className={styles.micro}>Internal copilot</span>
+        <span className={styles.label}>Internal copilot</span>
         <p className={styles.ask}>What did we agree with this account on onboarding?</p>
-        <p className={styles.answer}>
-          Dedicated onboarding lead, data migration in week one, and a 30-day success review.
-        </p>
+        <p className={styles.answer}>Dedicated onboarding lead, data migration in week one, and a 30-day success review.</p>
         <div className={styles.sources}>
           <span>SOW-2291.pdf</span>
-          <span>Call notes · 12 May</span>
+          <span>Call notes · May 12</span>
         </div>
+        <p className={`${styles.ask} ${styles.roomy}`}>Who can change it?</p>
+        <p className={`${styles.answer} ${styles.roomy}`}>The account owner. I can draft the change; a person sends it.</p>
+        <span className={styles.composer}>Ask about this account</span>
       </div>
     </div>
   );

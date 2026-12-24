@@ -202,18 +202,17 @@
   border-top: 1px solid var(--line-2);
 }
 @container scene (max-width: 640px) {
+  /* No margin to put the comment in: it sits under the page, never on its words. */
   .body {
     grid-template-columns: minmax(0, 1fr);
-    padding: 10px 10px 0;
+    grid-template-rows: minmax(0, 1fr) auto;
+    gap: 10px;
+    padding: 10px;
   }
   .page {
     padding: 16px 18px;
   }
   .margin {
-    position: absolute;
-    right: 10px;
-    bottom: 10px;
-    left: 34px;
     padding: 0;
   }
   .margin .comment:not(:last-child) {
@@ -222,5 +221,15 @@
   .share,
   .app {
     display: none;
+  }
+}
+@container scene (max-width: 400px) {
+  .body {
+    gap: 8px;
+    padding: 8px;
+  }
+  .page {
+    row-gap: 6px;
+    padding: 12px 16px;
   }
 }

@@ -80,7 +80,7 @@ export const COMBOS_B: Record<string, Demo> = {
             ]}
             side={
               <SearchAd
-                host="cassomeredefense.example"
+                host="cassomere.example"
                 headline="Tampa DUI Defense Lawyer | DUI and Criminal Defense Only"
                 lines="Florida gives you 10 days to request a license hearing. Talk to a defense lawyer tonight."
                 sitelinks={["License hearings", "DUI defense", "Our lawyers"]}
@@ -179,7 +179,7 @@ export const COMBOS_B: Record<string, Demo> = {
             ]}
             side={
               <SearchAd
-                host="halberwickdental.example"
+                host="halberwick.example"
                 headline="Dental Implant Consults in Columbus | Imaging at Your Visit"
                 lines="Your treatment plan and costs explained before you decide. Financing options available."
                 sitelinks={["Implant consults", "Financing", "Meet our dentists"]}
@@ -393,7 +393,7 @@ export const COMBOS_B: Record<string, Demo> = {
         view: (
           <Cms
             app={{ name: "Site CMS", mark: <Mono ch="S" color="#2f6d5a" /> }}
-            site="sorvannedental.example"
+            site="sorvanne.example"
             tree={[
               { label: "New patients", status: "Live", tone: "good" },
               { label: "Treatments", status: "7" },

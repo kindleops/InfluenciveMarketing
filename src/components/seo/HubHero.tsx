@@ -26,7 +26,6 @@ const RUN: Record<HubVariant, string> = {
 };
 const pad = (n: number) => String(n).padStart(2, "0");
 const ROMAN = ["I", "II", "III", "IV", "V", "VI"];
-const firstSentence = (t: string) => t.split(/(?<=[.!?])\s/)[0];
 const vars = (o: Record<string, string | number>) => o as CSSProperties;
 
 function Go() {
@@ -74,7 +73,7 @@ function Routes({ entries }: { entries: Entry[] }) {
             <span className={s.arrow} aria-hidden="true" />
             <span className={s.to}>
               <small>The trade-off</small>
-              <span>{firstSentence(e.summary)}</span>
+              <span>{e.summary}</span>
             </span>
           </Link>
         </li>
@@ -93,7 +92,7 @@ function Stories({ entries }: { entries: Entry[] }) {
               {i + 1}
             </span>
             <span className={s.story}>{e.title}</span>
-            <span className={s.dek}>{firstSentence(e.summary)}</span>
+            <span className={s.dek}>{e.summary}</span>
           </Link>
         </li>
       ))}

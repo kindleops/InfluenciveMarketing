@@ -62,7 +62,7 @@ export default async function UseCaseLanding({ params }: Props) {
       <JsonLd data={serviceLd({ name: p.name, description: p.metaDescription, path, serviceType: p.name })} />
       <JsonLd data={breadcrumbLd([{ name: "Home", path: "/" }, ...trail])} />
       <Page>
-        <Hero crumbs={trail} title={p.hero.title} lead={firstSentence(p.hero.lead)} primary={{ label: "Start a project", href: start }} secondary={{ label: "The checklist", href: "#checklist" }}>
+        <Hero crumbs={trail} title={p.hero.title} lead={p.hero.lead} primary={{ label: "Start a project", href: start }} secondary={{ label: "The checklist", href: "#checklist" }}>
           <Stage id="demo" scenes={demo.scenes} identity={demo.identity} label={demo.label} />
         </Hero>
 
@@ -80,7 +80,7 @@ export default async function UseCaseLanding({ params }: Props) {
           />
         </Block>
 
-        <Block id="checklist" layout="split" title={<>Before, during <em>and after.</em></>}>
+        <Block id="checklist" layout="split" title={<>What done <em>looks like.</em></>}>
           <Checklist items={p.checklist} storageKey={`use-case:${p.slug}`} label="Checklist" done="done" />
         </Block>
 

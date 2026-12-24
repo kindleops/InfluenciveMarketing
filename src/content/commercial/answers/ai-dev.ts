@@ -87,7 +87,7 @@ export const aiDevAnswers: AnswerPage[] = [
   /* ---------------------------------------------------------------------- */
   {
     slug: "ai-agent-vs-chatbot",
-    question: "AI agent vs chatbot: what's the difference?",
+    question: "AI agent vs chatbot: what’s the difference?",
     topic: "AI & automation",
     metaTitle: "AI Agent vs Chatbot: The Real Difference, Explained",
     metaDescription:
@@ -279,7 +279,7 @@ export const aiDevAnswers: AnswerPage[] = [
     ],
     updated: "2026-10-21",
     shortAnswer:
-      "An AI agent's cost has two parts: building it and running it. The build depends on how narrow the job is, how many systems it connects to, how much testing it needs before you trust it, and how much risk its actions carry. Running costs come from model usage per task, task volume, hosting, and the ongoing work of monitoring and updating it. Scope drives both more than anything else.",
+      "An AI agent’s cost has two parts: building it and running it. The build depends on how narrow the job is, how many systems it connects to, how much testing it needs before you trust it, and how much risk its actions carry. Running costs come from model usage per task, task volume, hosting, and the ongoing work of monitoring and updating it. Scope drives both more than anything else.",
     keyPoints: [
       "Scope is the biggest lever. One narrow job with a clear finish line costs far less than a general-purpose agent.",
       "Integrations and evaluation, not the prompt, take most of the build effort.",
@@ -746,7 +746,7 @@ export const aiDevAnswers: AnswerPage[] = [
     ],
     updated: "2026-10-21",
     shortAnswer:
-      "n8n's self-hosted Community edition is free to use, with almost the full feature set, including for your own business's internal work. You pay for the server and the time to run it. n8n Cloud, the hosted version, is paid after a free trial. The license is fair-code rather than open source: it doesn't allow selling n8n itself as a hosted or white-labeled service without a commercial agreement.",
+      "n8n’s self-hosted Community edition is free to use, with almost the full feature set, including for your own business’s internal work. You pay for the server and the time to run it. n8n Cloud, the hosted version, is paid after a free trial. The license is fair-code rather than open source: it doesn’t allow selling n8n itself as a hosted or white-labeled service without a commercial agreement.",
     keyPoints: [
       "Self-hosted Community edition: free, with no workflow or execution limits set by n8n, but you run the infrastructure.",
       "n8n Cloud: paid plans billed on workflow executions, with a free trial to start.",
@@ -934,7 +934,7 @@ export const aiDevAnswers: AnswerPage[] = [
     ],
     updated: "2026-10-21",
     shortAnswer:
-      "An AI receptionist's cost depends on whether you subscribe to a ready-made service or build one, how many minutes of calls it handles, and how deeply it connects to your calendar, CRM or practice software. Ready-made services usually charge a monthly plan, per minute or per call. Custom builds add setup and integration work, then pay per minute for telephony, speech recognition, the model and the voice.",
+      "An AI receptionist’s cost depends on whether you subscribe to a ready-made service or build one, how many minutes of calls it handles, and how deeply it connects to your calendar, CRM or practice software. Ready-made services usually charge a monthly plan, per minute or per call. Custom builds add setup and integration work, then pay per minute for telephony, speech recognition, the model and the voice.",
     keyPoints: [
       "Pricing is usually per minute, per call, or a monthly plan with included minutes and charges for overage.",
       "Integrations drive setup cost: booking into a real calendar or practice system takes far more than taking messages.",
@@ -1202,7 +1202,7 @@ export const aiDevAnswers: AnswerPage[] = [
   /* ---------------------------------------------------------------------- */
   {
     slug: "front-end-vs-back-end-development",
-    question: "Front end vs back end development: what's the difference?",
+    question: "Front end vs back end development: what’s the difference?",
     topic: "Development",
     metaTitle: "Front End vs Back End Development: The Difference",
     metaDescription:
@@ -1380,7 +1380,7 @@ export const aiDevAnswers: AnswerPage[] = [
   /* ---------------------------------------------------------------------- */
   {
     slug: "next-js-vs-react",
-    question: "Next.js vs React: what's the difference?",
+    question: "Next.js vs React: what’s the difference?",
     topic: "Development",
     metaTitle: "Next.js vs React: What's the Difference and Which to Use",
     metaDescription:

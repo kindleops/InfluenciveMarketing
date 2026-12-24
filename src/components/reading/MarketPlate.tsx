@@ -2,6 +2,7 @@ import { Fragment, type CSSProperties } from "react";
 import { MARKET_GEO } from "@/content/geo";
 import { MARKET_WINDOWS } from "./marketWindows";
 import { ZoneClock } from "./ZoneClock";
+import { curly } from "./typeset";
 import s from "./market.module.css";
 
 const coord = (v: number, p: string, n: string) => `${Math.abs(v).toFixed(2)}° ${v >= 0 ? p : n}`;
@@ -68,7 +69,7 @@ export function MarketPlate({ slug, city, code, timeZone, covers }: { slug: stri
               <Fragment key={c}>
                 {i > 0 && " "}
                 <span className={s.covers}>
-                  {c}
+                  {curly(c)}
                   {i < covers.length - 1 ? " ·" : ""}
                 </span>
               </Fragment>

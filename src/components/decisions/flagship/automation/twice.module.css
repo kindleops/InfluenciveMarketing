@@ -896,6 +896,8 @@
     scrollbar-width: none;
   }
   .rule {
+    /* The rule is read in full; what it is today gives way beside it. */
+    grid-template-columns: auto minmax(0, 1fr);
     flex: 0 0 min(352px, 100vw - 2 * var(--edge) - 18px);
     align-content: start;
     padding: 7px 0 0;

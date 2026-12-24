@@ -215,8 +215,8 @@ function Instrument({ id }: { id: DisciplineId }) {
           rows={[
             ["Release v42.1 to production", "Approved by you, day 10", "ok"],
             ["Budget move between campaigns", "Within agreed rules, day 7", "ok"],
-            ["Agent refusal rule change", "Awaiting your approval", "act"],
-            ["Monthly report", "Drafted day 26", "plan"],
+            ["Saved filters for the staff list", "Awaiting your approval", "act"],
+            ["Monthly report", "Draft due day 26", "plan"],
           ]}
         />
       );

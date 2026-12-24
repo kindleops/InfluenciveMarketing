@@ -29,6 +29,16 @@ function Streets({ river = true }: { river?: boolean }) {
   );
 }
 
+/** The office: a pin standing on its own point, clear of the number in it. */
+function Pin() {
+  return (
+    <svg className={s.pin} viewBox="0 0 16 20" aria-hidden="true">
+      <path d="M8 19.2C8 19.2 14.6 12.6 14.6 7.4A6.6 6.6 0 0 0 1.4 7.4C1.4 12.6 8 19.2 8 19.2Z" />
+      <circle cx="8" cy="7.4" r="2.3" />
+    </svg>
+  );
+}
+
 export interface GridProps {
   scene: string;
   app: { name: string; mark: ReactNode; nav?: string[] };
@@ -37,12 +47,16 @@ export interface GridProps {
   /** Ranks before and after, row by row (a 7 x 5 grid). 21 reads as not in the top 20. */
   before: number[];
   after: number[];
+  /** The point the business stands at: the middle its ranks were drawn from. */
+  office?: number;
   at: number;
   keywords: string[];
-  summary: { label: string; from: number; to: number };
 }
 
-export function RankGrid({ scene, app, keyword, area, before, after, at: when, keywords, summary }: GridProps) {
+/** The figure beside the map is counted from the points drawn on it. */
+const inTopThree = (ranks: number[]) => ranks.filter((r) => band(r) === "top").length;
+
+export function RankGrid({ scene, app, keyword, area, before, after, office = 17, at: when, keywords }: GridProps) {
   const cols = 7;
   return (
     <div className={w.app}>
@@ -62,13 +76,11 @@ export function RankGrid({ scene, app, keyword, area, before, after, at: when, k
                   <span className={`${s.dot} ${m.pop}`} data-r={band(r)} style={at(d + 80, 300)}>
                     {r > 20 ? "20+" : r}
                   </span>
+                  {i === office && <Pin />}
                 </span>
               );
             })}
           </div>
-          <span className={s.pin} aria-hidden="true">
-            <Icon name="pin" size={22} stroke={1.6} />
-          </span>
         </div>
         <div className={s.gridSide}>
           <div className={`${w.card} ${s.kw}`}>
@@ -82,10 +94,10 @@ export function RankGrid({ scene, app, keyword, area, before, after, at: when, k
             </ul>
           </div>
           <div className={`${w.card} ${s.sum}`}>
-            <p className={s.kwHead}>{summary.label}</p>
+            <p className={s.kwHead}>Grid points in the top three</p>
             <p className={s.sumNum}>
-              <Tally scene={scene} value={summary.to} from={summary.from} at={when} length={1000} />
-              <span> of {before.length} points</span>
+              <Tally scene={scene} value={inTopThree(after)} from={inTopThree(before)} at={when} length={1000} />
+              <span> of {after.length} points</span>
             </p>
             <p className={s.legend}>
               <span data-r="top">1 to 3</span>

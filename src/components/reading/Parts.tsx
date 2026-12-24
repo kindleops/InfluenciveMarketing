@@ -3,6 +3,7 @@ import type { CSSProperties, ReactNode } from "react";
 import { Backdrop, PointerLight } from "@/components/premium/Premium";
 import pm from "@/components/premium/premium.module.css";
 import { Button } from "@/components/ui/Button";
+import { curly, heading } from "./typeset";
 import s from "./reading.module.css";
 
 /* The shared parts of every reading page. Server components. */
@@ -12,13 +13,17 @@ export function ReadingPage({ children }: { children: ReactNode }) {
   return <PointerLight className={s.page}>{children}</PointerLight>;
 }
 
-/** The visible trail. Its BreadcrumbList markup is the page's own. */
+/**
+ * The visible trail. On an article or an answer it ends at the page above,
+ * because the headline just below is the page's name. The BreadcrumbList
+ * markup is the page's own, and complete.
+ */
 export function Crumbs({ trail }: { trail: { name: string; path?: string }[] }) {
   return (
     <nav aria-label="Breadcrumb">
       <ol className={s.crumbs}>
-        {trail.map((t, i) =>
-          t.path && i < trail.length - 1 ? (
+        {trail.map((t) =>
+          t.path ? (
             <li key={t.name}>
               <Link href={t.path}>{t.name}</Link>
             </li>
@@ -78,13 +83,13 @@ export function Masthead({
                 ))}
               </p>
             )}
-            <h1 id={id} className={`${s.h1} ${pm.ink} ${pm.rise}`} data-size={titleSize} data-ink="">
-              {title}
+            <h1 id={id} className={`${s.h1} ${pm.rise}`} data-size={titleSize}>
+              {typeof title === "string" ? heading(title) : title}
             </h1>
             {children}
             {dek && (
               <p className={`${s.dek} ${pm.rise}`} style={{ "--d": 1 } as CSSProperties}>
-                {dek}
+                {typeof dek === "string" ? curly(dek) : dek}
               </p>
             )}
             {meta && meta.length > 0 && (
@@ -122,9 +127,9 @@ export function Band({ id, title, lead, children }: { id: string; title: string;
       <div className={`${s.wrap} ${s.bandGrid}`}>
         <div>
           <h2 id={`${id}-title`} className={s.h2}>
-            {title}
+            {heading(title)}
           </h2>
-          {lead && <p className={s.bandLead}>{lead}</p>}
+          {lead && <p className={s.bandLead}>{curly(lead)}</p>}
         </div>
         <div>{children}</div>
       </div>
@@ -138,10 +143,10 @@ export function ReadingClose({ title, lead, href = "/start", cta = "Start a proj
     <section className={s.close} aria-labelledby="close-title" data-page-close="">
       <div className={`${s.wrap} ${s.closeGrid}`}>
         <div>
-          <h2 id="close-title" className={`${s.closeTitle} ${pm.ink}`}>
-            {title}
+          <h2 id="close-title" className={s.closeTitle}>
+            {heading(title)}
           </h2>
-          <p className={s.closeLead}>{lead}</p>
+          <p className={s.closeLead}>{curly(lead)}</p>
         </div>
         <Button href={href} size="lg" arrow>
           {cta}

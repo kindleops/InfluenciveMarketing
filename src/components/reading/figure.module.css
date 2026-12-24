@@ -89,6 +89,16 @@
 .flow li:last-child {
   padding-bottom: 0 !important;
 }
+/* The rail ends at the last stage, however many lines its text takes. */
+.flow li:last-child::after {
+  content: "";
+  position: absolute;
+  left: 6px;
+  top: 18px;
+  bottom: 0;
+  width: 1px;
+  background: var(--f-plate);
+}
 .flow li::before {
   content: none !important;
 }
@@ -241,7 +251,7 @@ tr:nth-child(even) .key {
 .bars th,
 .bars td {
   padding: 9px 0;
-  vertical-align: middle;
+  vertical-align: top;
 }
 .bars tbody tr + tr th,
 .bars tbody tr + tr td {
@@ -265,7 +275,8 @@ tr:nth-child(even) .key {
   color: var(--f-ink);
   font-weight: 600;
 }
-.bars td {
+/* Laid out inside the cell: a flex cell leaves the row and its rule steps. */
+.bar {
   display: flex;
   align-items: center;
   gap: 12px;
@@ -312,6 +323,7 @@ tr:nth-child(even) .key {
     padding-bottom: 4px;
   }
   .bars td {
+    display: block;
     padding-top: 0;
     border-top: 0 !important;
   }
@@ -386,7 +398,7 @@ tr:nth-child(even) .key {
 }
 .yAxis {
   display: flex;
-  flex-direction: column;
+  flex-direction: row-reverse;
   justify-content: space-between;
   writing-mode: vertical-rl;
   transform: rotate(180deg);
@@ -496,7 +508,7 @@ tr:nth-child(even) .key {
   line-height: 1.4;
   color: var(--f-ink-3);
 }
-.num {
+.entry {
   display: inline-flex;
   align-items: center;
   gap: 5px;
@@ -508,16 +520,16 @@ tr:nth-child(even) .key {
   font-variant-numeric: tabular-nums;
   transition: box-shadow 160ms var(--f-ease);
 }
-.num:focus-within {
+.entry:focus-within {
   box-shadow: inset 0 0 0 1.5px #2b3fb8;
 }
-.num i {
+.entry i {
   font-style: normal;
   font-size: 12.5px;
   color: var(--f-ink-3);
   white-space: nowrap;
 }
-.num input {
+.entry input {
   align-self: stretch;
   width: 5.6em;
   min-height: 44px;
@@ -529,6 +541,10 @@ tr:nth-child(even) .key {
   font-weight: 560;
   color: var(--f-ink);
   text-align: right;
+  outline: none;
+}
+/* The field wears the ring for its input. */
+.entry input:focus-visible {
   outline: none;
 }
 .range {

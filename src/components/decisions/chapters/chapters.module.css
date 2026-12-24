@@ -370,12 +370,6 @@
 .plain[data-arch="isolated"] > [data-type]:not([data-layout="side"], [data-type="ledger"], [data-type="route"]) {
   width: min(100%, 540px);
 }
-/* A polished floor: the object's reflection, faint, fading at once. */
-@media (min-width: 641px) {
-  .plain[data-arch="isolated"] > [data-type] {
-    -webkit-box-reflect: below 22px linear-gradient(transparent 84%, rgb(0 0 0 / 0.12));
-  }
-}
 /* The ground: plain, with a horizon of light under the object and its
    contact shadow. The window is a deep tinted slab (no field behind it). */
 .plain {
@@ -394,6 +388,18 @@
   height: 1px;
   background: linear-gradient(90deg, transparent, rgb(var(--env-accent, 176 184 255) / 0.32) 30%, rgb(255 255 255 / 0.4) 50%, rgb(var(--env-accent, 176 184 255) / 0.32) 70%, transparent);
   pointer-events: none;
+}
+/* The floor below the horizon takes the window's light, never its words. */
+@media (min-width: 641px) {
+  .plain[data-arch="isolated"]::before {
+    top: calc(100% - 31px);
+    bottom: auto;
+    height: 133px;
+    background:
+      linear-gradient(90deg, transparent, rgb(var(--env-accent, 176 184 255) / 0.32) 30%, rgb(255 255 255 / 0.4) 50%, rgb(var(--env-accent, 176 184 255) / 0.32) 70%, transparent) 0 0 / 100% 1px no-repeat,
+      radial-gradient(34% 62% at 50% 0%, rgb(255 255 255 / 0.05), transparent 100%),
+      radial-gradient(50% 100% at 50% 0%, rgb(var(--env-accent, 176 184 255) / 0.1), transparent 100%);
+  }
 }
 .plain [data-lg] {
   --lg-tint: transparent;

@@ -1,6 +1,10 @@
+import type { ReactNode } from "react";
 import type { ArticleBlock } from "@/content/library/types";
 import { Figure } from "./Figures";
+import { curly, heading } from "./typeset";
 import s from "./reading.module.css";
+
+export { curly } from "./typeset";
 
 /* The text of a reading page, block by block, on the paper sheet. */
 
@@ -13,33 +17,16 @@ export const headingId = (t: string) =>
 
 export const fmtDate = (iso: string) => new Intl.DateTimeFormat("en-US", { month: "long", day: "numeric", year: "numeric", timeZone: "UTC" }).format(new Date(`${iso}T12:00:00Z`));
 
-/** Typographer's quotes in running text: ' and " become ‘ ’ and “ ”. */
-export const curly = (t: string) =>
-  t
-    .replace(/(^|[\s(\[—–-])"/g, "$1\u201c")
-    .replace(/"/g, "\u201d")
-    .replace(/(^|[\s(\[—–-])'/g, "$1\u2018")
-    .replace(/'/g, "\u2019");
-
-/** Titles never break at a hyphen ("High-/Ticket"). */
-export const keepHyphens = (t: string) => t.replace(/(\w)-(\w)/g, "$1\u2011$2");
-
-const Tick = () => (
-  <svg width="11" height="11" viewBox="0 0 12 12" fill="none" aria-hidden="true">
-    <path d="M2.5 6.2 5 8.5l4.5-5" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" />
-  </svg>
-);
-
 export function Table({ caption, columns, rows }: { caption: string; columns: string[]; rows: string[][] }) {
   return (
-    <div className={s.tableWrap} tabIndex={0} role="region" aria-label={caption}>
+    <div className={s.tableWrap} tabIndex={0} role="region" aria-label={curly(caption)}>
       <table className={s.table}>
-        <caption className="sr-only">{caption}</caption>
+        <caption className="sr-only">{curly(caption)}</caption>
         <thead>
           <tr>
             {columns.map((c) => (
               <th key={c} scope="col">
-                {c}
+                {curly(c)}
               </th>
             ))}
           </tr>
@@ -50,11 +37,11 @@ export function Table({ caption, columns, rows }: { caption: string; columns: st
               {r.map((cell, j) =>
                 j === 0 ? (
                   <th key={j} scope="row">
-                    {cell}
+                    {curly(cell)}
                   </th>
                 ) : (
-                  <td key={j} data-label={columns[j]}>
-                    {cell}
+                  <td key={j} data-label={curly(columns[j])}>
+                    {curly(cell)}
                   </td>
                 ),
               )}
@@ -71,9 +58,9 @@ function Block({ b, fig }: { b: ArticleBlock; fig: number }) {
     case "p":
       return <p>{curly(b.text)}</p>;
     case "h2":
-      return <h2 id={headingId(b.text)}>{curly(b.text)}</h2>;
+      return <h2 id={headingId(b.text)}>{heading(b.text)}</h2>;
     case "h3":
-      return <h3>{curly(b.text)}</h3>;
+      return <h3>{heading(b.text)}</h3>;
     case "list":
       return (
         <ul>
@@ -110,9 +97,7 @@ function Block({ b, fig }: { b: ArticleBlock; fig: number }) {
         <ul className={s.check}>
           {b.items.map((x) => (
             <li key={x}>
-              <span className={s.box}>
-                <Tick />
-              </span>
+              <span className={s.box} aria-hidden="true" />
               {curly(x)}
             </li>
           ))}
@@ -138,14 +123,31 @@ function Block({ b, fig }: { b: ArticleBlock; fig: number }) {
   }
 }
 
+/* What a margin note can hang from: text, a list, a table or a figure. */
+const holds = (b: ArticleBlock) => b.type !== "h2" && b.type !== "h3" && b.type !== "callout";
+
 export function Prose({ blocks }: { blocks: ArticleBlock[] }) {
   let fig = 0;
-  return (
-    <div className={s.prose}>
-      {blocks.map((b, i) => {
-        if (b.type === "figure") fig++;
-        return <Block key={i} b={b} fig={fig} />;
-      })}
-    </div>
-  );
+  const out: ReactNode[] = [];
+  blocks.forEach((b, i) => {
+    if (b.type === "figure") fig++;
+    const prev = blocks[i - 1];
+    const next = blocks[i + 1];
+    // Already set, with the block it follows.
+    if (b.type === "callout" && prev && holds(prev)) return;
+    const block = <Block key={i} b={b} fig={fig} />;
+    // A note and the block it follows are one unit, so the note never
+    // stands beside the section after it.
+    out.push(
+      next?.type === "callout" && holds(b) ? (
+        <div key={i} className={s.noted}>
+          {block}
+          <Block b={next} fig={fig} />
+        </div>
+      ) : (
+        block
+      ),
+    );
+  });
+  return <div className={s.prose}>{out}</div>;
 }

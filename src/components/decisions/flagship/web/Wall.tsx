@@ -29,7 +29,8 @@ import s from "./web.module.css";
 
 type View = { at: "wall" } | { at: "page"; id: string; y: number } | { at: "job"; job: JobKey };
 type Lens = "pages" | "act" | "weight";
-type Log = { job: JobKey; pages: string[]; keys: string[]; say: string; then: string; from: State };
+/** What was last done: `up` when it put a new page on the site, `signed` the words it was signed with while it is taken back. */
+type Log = { job: JobKey; pages: string[]; up: boolean; keys: string[]; say: string; then: string; from: State; signed?: { say: string; then: string } };
 const LENSES: [Lens, string][] = [["pages", "The pages"], ["act", "The one action"], ["weight", "The weight"]];
 const TOUR: [number, "open" | "choose" | "send"][] = [[1100, "open"], [4200, "choose"], [7400, "send"]];
 const count = (n: number, one: string, many: string) => `${n === 1 ? "One" : (["No", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine", "Ten", "Eleven", "Twelve"][n] ?? n)} ${n === 1 ? one : many}`;
@@ -38,6 +39,17 @@ const UNDER = 90;
 /** Room at the head of the stage for the site's header, which comes down when the page is scrolled back, px. */
 const OVER = 68;
 const lower = (x: string) => x[0].toLowerCase() + x.slice(1);
+/** What a change reaches, in words: said before it is sent, once it is signed and when it is taken back, so the three agree. */
+function reach(list: string[], up: boolean, when: "ahead" | "done" | "back") {
+  const pages = list.filter((x) => x !== "search" && !(up && x === "new")).length;
+  if (up) {
+    const others = lower(count(pages, "other page", "other pages"));
+    return { ahead: `The page goes up, and ${others} will link to it.`, done: `The page is up, and ${others} now link to it.`, back: `The page is down, and ${others} no longer link to it.` }[when];
+  }
+  const listing = list.includes("search");
+  const what = `${count(pages, "page", "pages")}${listing ? " and the search listing" : ""}`;
+  return { ahead: `${what} will change.`, done: `${what} changed.`, back: `${what} ${pages === 1 && !listing ? "is as it was" : "are as they were"}.` }[when];
+}
 
 export function Wall({ site }: { site: Site }) {
   const uid = useId();
@@ -191,11 +203,8 @@ export function Wall({ site }: { site: Site }) {
       const list = changed(site, live, draft);
       const keys = moved(site, live, draft);
       const j = site.jobs[job];
-      const only = list.filter((x) => x !== "new" && x !== "search").length;
-      const say = [
-        job === "page" ? `${j.by} signed it. The page is up, and ${lower(count(only, "other page", "other pages"))} now link to it.` : `${j.by} signed it. ${count(only, "page", "pages")}${list.includes("search") ? " and the search listing" : ""} changed.`,
-        "Nobody opened them one by one.",
-      ].join(" ");
+      const up = job === "page" && !live.page.on;
+      const say = `${j.by} signed it. ${reach(list, up, "done")} Nobody opened them one by one.`;
       const then =
         job === "fact" || job === "back"
           ? site.jobs[job].then
@@ -206,7 +215,7 @@ export function Wall({ site }: { site: Site }) {
             : job === "photo"
               ? `One picture, one point to keep, ${lower(count(CROPS.length, "shape", "shapes"))}. The camera's ${site.jobs.photo.weight} never reach a visitor.`
               : `It is in the menu and the sitemap, and it comes down on ${site.jobs.page.until[draft.page.until]} by itself. The heaviest page is still ${size(Math.max(...compose(site, draft).map(weigh)))}.`;
-      setLog({ job, pages: list, keys, say, then, from: live });
+      setLog({ job, pages: list, up, keys, say, then, from: live });
       setLive(draft);
       setDraft(null);
       setSent(false);
@@ -221,8 +230,12 @@ export function Wall({ site }: { site: Site }) {
     if (!log) return;
     hush();
     setLive((v) => take(v, log.from, log.job));
+    if (log.signed) {
+      setDone((d) => [...d, log.job]);
+      return setLog({ ...log, ...log.signed, signed: undefined, from: live });
+    }
     setDone((d) => d.filter((x) => x !== log.job));
-    setLog({ ...log, say: `Taken back. ${count(log.pages.length, "page is", "pages are")} as they were.`, then: "Every version is kept, with who changed it and when.", from: live });
+    setLog({ ...log, signed: { say: log.say, then: log.then }, say: `Taken back. ${reach(log.pages, log.up, "back")}`, then: "Every version is kept, with who changed it and when.", from: live });
   };
   const edit = (patch: Partial<State>) => {
     hush();
@@ -310,7 +323,7 @@ export function Wall({ site }: { site: Site }) {
           <span>{line.then}</span>
           {log && lens === "pages" && view.at === "wall" ? (
             <button type="button" onClick={undo}>
-              {log.say.startsWith("Taken") ? "Put it on again" : "Take it back"}
+              {log.signed ? "Put it on again" : "Take it back"}
             </button>
           ) : null}
         </div>
@@ -414,7 +427,7 @@ export function Wall({ site }: { site: Site }) {
               </button>
             </div>
             <p className={s.why} role="status">
-              {sent ? "Checking it on the page, as it will look." : (why ?? `${count(touches.length, "page", "pages")} will change.`)}
+              {sent ? "Checking it on the page, as it will look." : (why ?? reach(touches, job === "page" && !live.page.on, "ahead"))}
             </p>
             </div>
           </div>

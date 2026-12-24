@@ -10,6 +10,7 @@ import s from "@/components/reading/reading.module.css";
 import { Prose, fmtDate, headingId } from "@/components/reading/Prose";
 import { Toc } from "@/components/reading/Toc";
 import { topicId } from "@/components/reading/topics";
+import { curly, setFaqs } from "@/components/reading/typeset";
 import { articleLd, breadcrumbLd, faqLd } from "@/seo/jsonld";
 import { published, resolveRelated } from "@/seo/registry";
 import { textOf, wordCount } from "@/seo/quality";
@@ -68,7 +69,7 @@ export default async function AnswerPage({ params }: Props) {
 
       <article aria-labelledby="page-title">
         <Masthead
-          trail={[{ name: "Home", path: "/" }, { name: "Answers", path: "/answers" }, { name: p.topic, path: `/answers#${topicId(p.topic)}` }, { name: p.question }]}
+          trail={[{ name: "Home", path: "/" }, { name: "Answers", path: "/answers" }, { name: p.topic, path: `/answers#${topicId(p.topic)}` }]}
           kicker={[<b key="k">Answer</b>, p.topic]}
           title={p.question}
           titleSize={p.question.length > 56 ? "long" : undefined}
@@ -76,7 +77,7 @@ export default async function AnswerPage({ params }: Props) {
           figure={<Brief title="Key points" points={p.keyPoints} />}
         >
           <p className={s.answerLabel}>The short answer</p>
-          <p className={s.answer}>{p.shortAnswer}</p>
+          <p className={s.answer}>{curly(p.shortAnswer)}</p>
         </Masthead>
         <Sheet side={contents.length > 2 ? <Toc label="In this answer" items={contents} /> : undefined} label="The reasoning">
           <Prose blocks={blocks} />
@@ -85,7 +86,7 @@ export default async function AnswerPage({ params }: Props) {
 
       {p.faqs.length > 0 && (
         <Band id="faq" title="Related questions">
-          <Queries faqs={p.faqs} ask="/start" />
+          <Queries faqs={setFaqs(p.faqs)} ask="/start" />
         </Band>
       )}
       <Onward entries={onward} title={`More about ${p.topic}`} />

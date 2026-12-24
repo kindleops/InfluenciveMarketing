@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { Arrow } from "@/components/ui/Button";
+import { curly, heading } from "./typeset";
 import s from "./shelf.module.css";
 
 /*
@@ -40,7 +41,7 @@ export function Shelf({ groups, label }: { groups: ShelfGroup[]; label: string }
               <p className={s.count}>
                 {g.items.length} {g.items.length === 1 ? "piece" : "pieces"}
               </p>
-              {g.note && <p className={s.note}>{g.note}</p>}
+              {g.note && <p className={s.note}>{curly(g.note)}</p>}
             </div>
             <ul className={s.items} role="list" data-n={g.items.length - (gi === 0 ? 1 : 0)}>
               {g.items.map((it, i) => (
@@ -72,10 +73,10 @@ function Card({ item, lead }: { item: ShelfItem; lead: boolean }) {
         </p>
         <h3 className={s.name}>
           <Link href={item.href} className={s.link}>
-            {item.title}
+            {heading(item.title)}
           </Link>
         </h3>
-        <p className={s.dek}>{item.dek}</p>
+        <p className={s.dek}>{curly(item.dek)}</p>
         <span className={s.go} aria-hidden="true">
           {item.cta ?? "Read"} <Arrow />
         </span>
@@ -113,7 +114,7 @@ export function Contents({
             {g.items.map((it) => (
               <li key={it.href}>
                 <Link href={it.href} className={s.cRow}>
-                  <span className={s.cName}>{it.title}</span>
+                  <span className={s.cName}>{heading(it.title)}</span>
                   <span className={s.cMeta}>{it.meta}</span>
                 </Link>
               </li>

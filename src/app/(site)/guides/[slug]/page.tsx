@@ -33,7 +33,7 @@ export default async function GuidePage({ params }: Props) {
       <JsonLd data={breadcrumbLd([{ name: "Home", path: "/" }, { name: "Guides", path: "/guides" }, { name: g.title, path }])} />
       {g.faqs && g.faqs.length > 0 && <JsonLd data={faqLd(g.faqs)} />}
       <ArticleTemplate
-        trail={[{ name: "Home", path: "/" }, { name: "Guides", path: "/guides" }, { name: g.title }]}
+        trail={[{ name: "Home", path: "/" }, { name: "Guides", path: "/guides" }]}
         kicker={[<b key="k">Guide</b>, g.level]}
         title={g.title}
         dek={g.dek}

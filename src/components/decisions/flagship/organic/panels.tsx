@@ -356,7 +356,7 @@ export function ResultPanel({ site, st, act }: P) {
         </div>
         <div>
           <dt>Structured data</dt>
-          <dd data-tone={st.fixed ? "ok" : "bad"}>{r.page === site.schema.page ? (st.fixed ? "Valid" : "Errors, fix first") : "BreadcrumbList · valid"}</dd>
+          <dd data-tone={r.page === site.schema.page && !st.fixed ? "bad" : "ok"}>{r.page === site.schema.page ? (st.fixed ? "Valid" : "Errors, fix first") : "BreadcrumbList · valid"}</dd>
         </div>
       </dl>
     </>

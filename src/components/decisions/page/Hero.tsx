@@ -10,8 +10,8 @@ import s from "./page.module.css";
 
 /*
  * The decision pages' hero: the trail as the one quiet line above the
- * headline, the headline in two tones, one sentence, the way in, and the
- * page's demonstration under them at the container's width, set like a
+ * headline, the headline in two tones, the page's paragraph (whole, never
+ * cut), the way in, and the page's demonstration under them at the container's width, set like a
  * window on a gradient canvas (../gradient, the same canvas as the
  * chapters' visuals): a liquid glass window around the film, its rim
  * bending the canvas, with a quiet title bar (the window's controls,
@@ -156,7 +156,12 @@ function keepWhole(t: string): ReactNode {
   );
 }
 
-/** The first sentence of a passage, for a lead that must stay short. */
+/** A phrase that stays on one line, in any heading. */
+export function Whole({ children }: { children: ReactNode }) {
+  return <span className={s.whole}>{children}</span>;
+}
+
+/** The first sentence of a passage, to set apart from the rest of it (Editorial). */
 export function firstSentence(t: string) {
   const m = t.match(/^.+?[.!?](?=\s|$)/);
   return (m ? m[0] : t).trim();

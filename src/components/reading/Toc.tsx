@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState, type CSSProperties } from "react";
+import { curly } from "./typeset";
 import s from "./reading.module.css";
 
 /*
@@ -50,7 +51,7 @@ export function Toc({ label, items }: { label: string; items: { id: string; labe
           {items.map((i) => (
             <li key={i.id}>
               <a href={`#${i.id}`} aria-current={active === i.id ? "true" : undefined}>
-                {i.label}
+                {curly(i.label)}
               </a>
             </li>
           ))}
@@ -69,7 +70,7 @@ export function Toc({ label, items }: { label: string; items: { id: string; labe
         <ol role="list">
           {items.map((i) => (
             <li key={i.id}>
-              <a href={`#${i.id}`}>{i.label}</a>
+              <a href={`#${i.id}`}>{curly(i.label)}</a>
             </li>
           ))}
         </ol>

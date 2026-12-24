@@ -13,6 +13,7 @@ export type ArticleBlock =
   | { type: "ol"; items: string[] }
   | { type: "quote"; text: string }
   | { type: "callout"; title: string; text: string }
+  /** Things for the reader to tick off, drawn as open boxes. Use "ol" for an order and "list" for the rest. */
   | { type: "checklist"; items: string[] }
   | { type: "steps"; items: Item[] }
   | { type: "table"; caption: string; columns: string[]; rows: string[][] }
@@ -27,7 +28,7 @@ export type ArticleBlock =
  * chart.
  */
 export type Figure =
-  /** Stages of a system or a decision, left to right. */
+  /** Stages of a system or a decision, in order: drawn top to bottom. */
   | { kind: "flow"; steps: { label: string; detail: string }[] }
   /** One quantity split into parts, e.g. a budget. Values are shares of the total. */
   | { kind: "stack"; illustrative: true; total: string; parts: { label: string; value: number; detail: string }[] }

@@ -15,19 +15,39 @@
   .desk {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-  .desk > :first-child {
+  /* The first fills the width; so does a last one with nothing beside it. */
+  .desk > :first-child,
+  .desk > :last-child:nth-child(even) {
     grid-column: 1 / -1;
   }
 }
 
+/* Two across on a phone, four from 640px. When the last row is one short, the
+   last capture takes both places: the picture, and its caption beside it. */
 .phones {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(150px, 40vw), 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: var(--space-5);
 }
-@media (min-width: 860px) {
+@media (min-width: 640px) {
   .phones {
-    grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+@media (max-width: 639px) {
+  .phones > :last-child:nth-child(odd) {
+    grid-column: span 2;
+    grid-template-columns: subgrid;
+    column-gap: inherit;
+    align-items: end;
+  }
+}
+@media (min-width: 640px) {
+  .phones > :last-child:nth-child(4n + 3) {
+    grid-column: span 2;
+    grid-template-columns: subgrid;
+    column-gap: inherit;
+    align-items: end;
   }
 }
 
@@ -60,6 +80,14 @@
   height: auto;
   transition: transform 900ms var(--ease-out);
 }
+.open[data-band] {
+  aspect-ratio: var(--band);
+}
+.open[data-band] img {
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% var(--band-at);
+}
 .open:focus-visible {
   outline: 2px solid var(--brand-bright);
   outline-offset: 3px;
@@ -77,7 +105,12 @@
     transition: none;
   }
 }
-/* A small "enlarge" mark in the corner, for pointer and touch alike. */
+/* A small "enlarge" mark in the corner, for pointer and touch alike. Not on
+   the phone captures: at their size it covers the product's own buttons, and
+   the line above the gallery already says that every screen enlarges. */
+.item[data-form="mobile"] .open::after {
+  display: none;
+}
 .open::after {
   content: "";
   position: absolute;

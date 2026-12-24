@@ -58,7 +58,7 @@
 }
 .grid {
   display: grid;
-  grid-template-columns: 52px repeat(var(--cols), minmax(0, 1fr));
+  grid-template-columns: 56px repeat(var(--cols), minmax(0, 1fr));
   grid-template-rows: 40px repeat(var(--rows), minmax(0, 1fr));
   column-gap: 6px;
   row-gap: 0;
@@ -94,11 +94,15 @@
 }
 .hour {
   grid-column: 1;
-  padding: 2px 8px 0 0;
+  padding: 2px 6px 0 0;
   color: var(--soft);
   font-size: 0.75rem;
   text-align: right;
   border-top: 1px solid var(--line-2);
+}
+.lane,
+.slot {
+  grid-column: var(--c);
 }
 .lane {
   background: #fafaf8;
@@ -122,6 +126,14 @@
   background: #eef1f6;
   border-left: 3px solid #8a94a6;
   overflow: hidden;
+}
+/* Half an hour is one line: its title sits in the middle, whole. */
+.slot[data-short] {
+  justify-content: center;
+  padding-block: 0;
+}
+.slot[data-short] .slotTitle {
+  line-height: 1.25;
 }
 .slot[data-c="1"] {
   background: #e3f1ee;
@@ -159,22 +171,42 @@
   .grid {
     grid-template-columns: 44px repeat(3, minmax(0, 1fr));
   }
-  .colHead[data-col="3"],
-  .colHead[data-col="4"],
-  .lane[data-col="3"],
-  .lane[data-col="4"],
-  .slot[data-col="3"],
-  .slot[data-col="4"] {
+  .grid:not([data-phone]) > :is([data-col="3"], [data-col="4"]),
+  .grid > [data-off] {
     display: none;
+  }
+  .grid[data-phone] {
+    grid-template-columns: 50px repeat(var(--keep), minmax(0, 1fr));
+  }
+  .grid[data-phone] > :is(.lane, .slot) {
+    grid-column: var(--p);
   }
 }
 @container scene (max-width: 400px) {
-  .grid {
-    grid-template-columns: 40px repeat(2, minmax(0, 1fr));
+  .grid:not([data-phone]) {
+    grid-template-columns: 50px repeat(2, minmax(0, 1fr));
   }
-  .colHead[data-col="2"],
-  .lane[data-col="2"],
-  .slot[data-col="2"] {
+  .hour {
+    padding-right: 4px;
+    white-space: nowrap;
+  }
+  .grid:not([data-phone]) > [data-col="2"] {
+    display: none;
+  }
+  /* Three columns: the titles take two lines. */
+  .grid[data-phone] {
+    column-gap: 4px;
+    padding-right: 8px;
+  }
+  .grid[data-phone] .slot {
+    padding-inline: 5px 3px;
+  }
+  .grid[data-phone] .slotTitle {
+    font-size: 0.75rem;
+    line-height: 1.25;
+    white-space: normal;
+  }
+  .grid[data-phone] .slotSub {
     display: none;
   }
 }

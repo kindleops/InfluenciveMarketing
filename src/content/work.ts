@@ -65,6 +65,9 @@ export type WorkShot = {
   srcSm?: string;
   /** What was covered on this capture before publication, if anything. */
   redacted?: string;
+  /** When this capture leads a gallery: the band of it to show, as its top and
+   *  bottom rows out of 1000. Enlarged, it always shows whole. */
+  band?: [top: number, bottom: number];
 };
 
 /** A capability verified from the source or a local run. Never from a plan. */
@@ -211,7 +214,7 @@ export const WORK_KIND: Record<WorkKind, { label: string; tag: string; plural: s
     label: "Client work",
     tag: "Client work · published with approval",
     plural: "Client work",
-    note: "Published only with the client's approval and results they have verified.",
+    note: "Published only with the client’s approval and results they have verified.",
     measure: "Results",
   },
 };
@@ -254,7 +257,7 @@ export const allWork: WorkItem[] = [
     kind: "internal",
     published: true,
     title: "This website",
-    archetype: "The studio's own marketing site, built and run in-house",
+    archetype: "The studio’s own marketing site, built and run in-house",
     engagement: "Next.js app · content registry · intake · CRM and proposals · client portal · project delivery",
     disciplines: ["Engineering", "SEO", "Automation", "Accessibility"],
     duration: "Ongoing · maintained in its own repository",
@@ -283,7 +286,7 @@ export const allWork: WorkItem[] = [
       {
         step: "Fail honestly",
         detail:
-          "The project intake validates each field, delivers to a webhook, an email provider or both, and tells the visitor to email directly when no delivery is configured or every delivery fails, instead of showing a success it didn't earn.",
+          "The project intake validates each field, delivers to a webhook, an email provider or both, and tells the visitor to email directly when no delivery is configured or every delivery fails, instead of showing a success it didn’t earn.",
       },
       {
         step: "Test it in a browser",
@@ -314,7 +317,7 @@ export const allWork: WorkItem[] = [
       },
       {
         name: "Client portal",
-        detail: "Real client accounts see only their own company: onboarding, approvals, deliverables, files and messages, enforced on the server. A separate public demo runs on fixture data, is marked as demo data on every screen and is never indexed.",
+        detail: "Each account sees only its own company: onboarding, approvals, deliverables, files and messages, enforced on the server. A separate public demo runs on fixture data, is marked as demo data on every screen and is never indexed.",
       },
       {
         name: "Account security",
@@ -332,7 +335,7 @@ export const allWork: WorkItem[] = [
       "No serious or critical axe violations",
       "Every sitemap route renders without errors",
       "Portal screens are marked as demo data and not indexed",
-      "One client can never read another client's records",
+      "One client can never read another client’s records",
       "Test records never count toward revenue or reports",
     ],
     evidence: [

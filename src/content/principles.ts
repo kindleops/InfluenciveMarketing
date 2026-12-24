@@ -25,7 +25,7 @@ export const principles = [
     title: "Measure what matters.",
     accent: "Automate what repeats.",
     detail:
-      "Evidence decides where effort goes. Repetition decides what gets automated. Judgement is reserved for people.",
+      "Evidence decides where effort goes. Repetition decides what gets automated. Judgment is reserved for people.",
   },
 ];
 

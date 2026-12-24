@@ -167,8 +167,11 @@
   }
 }
 
-/* ---- in the reading column --------------------------------------------------- */
-.sectors {
+/* ---- in the reading column ---------------------------------------------------
+   The parts below sit inside the prose column, whose own rules for h2, h3 and
+   whatever follows them are one class and one or more elements. Doubled
+   classes outrank those. */
+.sectors.sectors {
   display: grid;
   margin-top: 0.8em;
   border-top: 1px solid rgb(21 22 26 / 0.14);
@@ -196,14 +199,14 @@
 .sector:hover h3 a {
   text-decoration-thickness: 2px;
 }
-.sector h3 {
+.sector.sector h3 {
   margin: 0;
   font-family: var(--font-sans);
   font-size: 16px;
   font-weight: 580;
   line-height: 1.4;
 }
-.sector p {
+.sector.sector p {
   margin: 0;
   font-size: 17px;
   line-height: 1.55;
@@ -247,13 +250,13 @@
   .sector {
     grid-template-columns: minmax(0, 1fr);
   }
-  .sector p {
+  .sector.sector p {
     font-size: 16px;
   }
 }
 
-/* How growth works: four field notes on a sunk panel, two by two. */
-.field {
+/* How growth works: field notes on a sunk panel, two by two. */
+.field.field {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 1px;
@@ -266,6 +269,10 @@
 .note {
   padding: 20px 22px 22px;
   background: #efebe2;
+}
+/* An odd one out takes the last row to itself. */
+.note:last-child:nth-child(odd) {
+  grid-column: 1 / -1;
 }
 .note.note h3 {
   margin: 0;
@@ -280,7 +287,7 @@
   line-height: 1.55;
 }
 /* The state's rules: a light document card, one statute per row. */
-.rules {
+.rules.rules {
   margin-top: 1.1em;
   border-radius: 14px;
   overflow: hidden;
@@ -326,7 +333,7 @@
   line-height: 1.55;
 }
 @media (max-width: 640px) {
-  .field {
+  .field.field {
     grid-template-columns: minmax(0, 1fr);
   }
   .note {

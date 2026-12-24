@@ -101,6 +101,11 @@ export function Pair({ a, b }: { a: { title: string; items: string[] }; b: { tit
 
 /** Questions, and the onward index beside them. Carries the FAQPage markup. */
 export function Questions({ faqs, groups }: { faqs: { q: string; a: string }[]; groups: { label: string; links: { label: string; href: string }[] }[] }) {
+  // Each page is listed once: a group leaves out what an earlier one already has.
+  const onward = groups.map((g, i) => {
+    const earlier = new Set(groups.slice(0, i).flatMap((x) => x.links.map((l) => l.href)));
+    return { ...g, links: g.links.filter((l) => !earlier.has(l.href)) };
+  });
   return (
     <section id="faq" className={s.questions} aria-labelledby="faq-title">
       <JsonLd data={faqLd(faqs)} />
@@ -114,7 +119,7 @@ export function Questions({ faqs, groups }: { faqs: { q: string; a: string }[]; 
       </div>
       <div className={`${s.wrap} ${s.related}`}>
         <h2 className={s.rTitle}>Keep reading</h2>
-        <OnwardGroups groups={groups} />
+        <OnwardGroups groups={onward} />
       </div>
     </section>
   );

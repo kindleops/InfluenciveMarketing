@@ -1,3 +1,4 @@
+import { curly } from "./typeset";
 import s from "./brief.module.css";
 
 /*
@@ -10,7 +11,7 @@ export function Brief({ title, points, foot }: { title: string; points: string[]
       <p className={s.title}>{title}</p>
       <ol className={s.points} role="list">
         {points.map((p) => (
-          <li key={p}>{p}</li>
+          <li key={p}>{curly(p)}</li>
         ))}
       </ol>
       {foot && <p className={s.foot}>{foot}</p>}

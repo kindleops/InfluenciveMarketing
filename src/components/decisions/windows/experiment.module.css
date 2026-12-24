@@ -235,7 +235,7 @@
   color: #33373e;
 }
 
-@container scene (max-width: 680px) {
+@container scene (max-width: 660px) {
   .fBody {
     padding: 10px;
   }
@@ -262,5 +262,12 @@
   .rText {
     padding-top: 6px;
     margin-top: 8px;
+  }
+}
+/* A tall phone window has room for both maps at a size where every place reads: one above the other. */
+@container scene (max-width: 660px) and (min-height: 540px) {
+  .variants:has([data-map]) {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: repeat(2, minmax(0, 1fr));
   }
 }

@@ -144,6 +144,9 @@
 .b {
   font-weight: 650;
 }
+.empty {
+  display: none;
+}
 .row[data-total] {
   border-top: 1px solid #c9ccd1;
 }
@@ -202,17 +205,57 @@
     grid-template-columns: 26px var(--cols-narrow);
   }
   .wide,
+  .letters .wide,
   .slot[data-wide] {
     display: none;
   }
   .menu {
     display: none;
   }
+  /*
+   * Narrow columns wrap: a heading, a name or an address is read whole, never
+   * from its middle. The rows share one set of columns, wide enough for the
+   * longest figure in each.
+   */
+  .sheet {
+    display: grid;
+    grid-template-columns: 26px var(--cols-narrow);
+    grid-auto-rows: max-content;
+    align-content: start;
+  }
+  .letters,
+  .row {
+    grid-column: 1 / -1;
+    grid-template-columns: subgrid;
+  }
+  .empty {
+    display: grid;
+  }
   .cell {
-    padding: 4px 6px;
+    padding: 5px 6px;
+    line-height: 1.3;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  .cell[data-figure] {
+    white-space: nowrap;
+  }
+  .h {
+    overflow-wrap: break-word;
+  }
+  .cell[data-text] {
+    justify-content: flex-start;
+    text-align: left;
   }
   .fx {
-    grid-template-columns: 44px auto minmax(0, 1fr);
-    gap: 6px;
+    grid-template-columns: 40px auto minmax(0, 1fr);
+    gap: 8px;
+    height: auto;
+    min-height: 34px;
+    padding-block: 7px;
+  }
+  .fxText > span {
+    align-content: center;
+    white-space: normal;
   }
 }

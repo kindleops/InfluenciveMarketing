@@ -131,7 +131,8 @@
   height: clamp(600px, 100svh - 212px, 720px);
   margin-top: 10px;
   overflow: clip;
-  overflow-clip-margin: 56px;
+  /* As far as the window's shadow falls: any less cuts it in a straight line. */
+  overflow-clip-margin: 160px;
   user-select: none;
   -webkit-user-select: none;
 }
@@ -583,10 +584,17 @@
 .range input:active::-webkit-slider-thumb {
   transform: scale(1.14);
 }
+/* On the knob, not around the track: there the ring ran through the label above it. */
 .range input:focus-visible {
+  outline: none;
+}
+.range input:focus-visible::-webkit-slider-thumb {
   outline: 2px solid var(--f-accent);
-  outline-offset: 0;
-  border-radius: 10px;
+  outline-offset: 3px;
+}
+.range input:focus-visible::-moz-range-thumb {
+  outline: 2px solid var(--f-accent);
+  outline-offset: 3px;
 }
 .presets {
   display: grid;

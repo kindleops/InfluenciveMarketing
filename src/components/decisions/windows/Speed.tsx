@@ -38,7 +38,7 @@ export function Speed({
       <div className={s.body}>
         <div className={s.tabs} aria-hidden="true">
           <span className={`${s.tab} ${m.mark}`} data-on="" style={at(when, 260, { "--mark-from": "transparent" })} {...cue(when - 80)}>
-            <Icon name="phone" size={13} />
+            <Icon name="device" size={13} />
             Mobile
           </span>
           <span className={s.tab}>

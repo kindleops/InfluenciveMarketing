@@ -29,6 +29,7 @@ function Tool() {
   const phase = usePhase();
   const [at, setAt] = useState(0);
   const touched = useRef(false);
+  const row = useRef<HTMLDivElement>(null);
   // Played once: last-click, then first-click, then linear, then position-based.
   useEffect(() => {
     if (touched.current) return;
@@ -40,10 +41,23 @@ function Tool() {
     const ids = seq.map((m, i) => window.setTimeout(() => !touched.current && setAt(m), 80 + i * 720));
     return () => ids.forEach((id) => window.clearTimeout(id));
   }, [phase]);
+  // Where the row of models is wider than the plate, it follows the choice.
+  // Only the row moves, never the page.
+  useEffect(() => {
+    const el = row.current;
+    const tab = el?.children[at];
+    if (!el || !tab || el.scrollWidth <= el.clientWidth) return;
+    const a = el.getBoundingClientRect();
+    const b = tab.getBoundingClientRect();
+    el.scrollTo({
+      left: el.scrollLeft + b.left - a.left - (a.width - b.width) / 2,
+      behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
+    });
+  }, [at]);
   const m = MODELS[at];
   return (
     <Win title="Attribution" meta="One customer’s path" glyph={<Glyph />}>
-      <div className={s.tabs} role="tablist" aria-label="Attribution model">
+      <div ref={row} className={s.tabs} role="tablist" aria-label="Attribution model">
         {MODELS.map((x, i) => (
           <button
             key={x.id}

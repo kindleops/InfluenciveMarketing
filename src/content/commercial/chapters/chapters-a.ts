@@ -155,7 +155,7 @@ export const chaptersA: ChapterSet = {
       title: "Shoppers will tell you where they gave up",
       body: [
         "Few businesses record behavior as closely as a store. Each product view, cart addition, checkout screen and payment attempt is logged, which shows exactly where shoppers fall away, by device and by traffic source. It rarely says why.",
-        "Short on-site surveys and session recordings fill the gap, starting on phones, where people leave for different reasons than on a desktop. Because the value sits in a handful of templates, a fix proven on the product page reaches the whole catalog at once.",
+        "Short on-site surveys and session recordings fill the gap, starting on phones, where people leave for different reasons than on a desktop. Because the value sits in a handful of templates, a fix that works on the product page reaches the whole catalog at once.",
       ],
       visual: {
         type: "thread",
@@ -500,7 +500,7 @@ export const chaptersA: ChapterSet = {
     },
     {
       kicker: "Three honest jobs",
-      title: "From organic test to proven ad, counted in orders",
+      title: "From organic test to paid ad, counted in orders",
       body: [
         "Organic reach rises and falls without warning, so a store's own posts do three jobs honestly: test which creative makes people stop scrolling, stay close to repeat buyers, and hand the winners to paid social as Meta partnership ads or TikTok Spark Ads.",
         "The scorecard is the store's own: orders from tagged links, purchases inside TikTok Shop, creator codes redeemed, and buyers who answer the post-purchase survey with “I saw it on social”.",
@@ -843,7 +843,7 @@ export const chaptersA: ChapterSet = {
           {
             title: "Kelderwick Veterinary · Riverbend",
             text: "Formerly Riverbend Animal Clinic. Same team and address, open until 7 PM.",
-            source: "kelderwickvet.example",
+            source: "kelderwick.example",
             own: true,
           },
           { title: "Riverbend Animal Clinic", text: "The old site now redirects to the hospital's new page.", source: "riverbendanimal.example" },

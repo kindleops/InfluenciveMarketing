@@ -138,8 +138,7 @@
 .one button:hover {
   background: rgb(206 200 255 / 0.24);
 }
-.stage button:focus-visible,
-.slide input:focus-visible {
+.stage button:focus-visible {
   outline: 2px solid #fff;
   outline-offset: 2px;
   border-radius: 14px;
@@ -1013,8 +1012,15 @@
   }
 }
 
+/* On the knob, not around the track: there the ring ran through the words above and below it. */
 .slide input:focus-visible {
+  outline: none;
+}
+.slide input:focus-visible::-webkit-slider-thumb {
   outline: 2px solid #fff;
-  outline-offset: -7px;
-  border-radius: 16px;
+  outline-offset: 3px;
+}
+.slide input:focus-visible::-moz-range-thumb {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
 }

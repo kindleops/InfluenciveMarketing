@@ -41,9 +41,13 @@
   background: #0a0a0a;
   cursor: zoom-in;
 }
+/* The phone captures show whole, so no line of theirs is cut in half; only
+   the strip below their last full row stays out. */
 @media (max-width: 700px) {
   .frame {
-    aspect-ratio: 3 / 4;
+    max-width: 24rem;
+    margin-inline: auto;
+    aspect-ratio: 1170 / 1966;
   }
 }
 .frame img {

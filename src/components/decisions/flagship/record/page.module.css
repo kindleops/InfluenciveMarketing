@@ -1,8 +1,9 @@
 /* The work as a ledger (WebAppsPage.tsx): what is done on the left, what stays with the owner on the right. */
 .work {
   color: var(--env-ink);
+  /* The light is gone before the section's first and last row, or it would end there in a straight line. */
   background:
-    radial-gradient(44% 60% at 100% 46%, rgb(232 160 142 / 0.4), rgb(180 130 190 / 0.18) 56%, rgb(180 130 190 / 0) 100%),
+    radial-gradient(44% 42% at 100% 48%, rgb(232 160 142 / 0.4), rgb(180 130 190 / 0.18) 56%, rgb(180 130 190 / 0) 100%),
     linear-gradient(180deg, #0b0b0f, #14152f 24%, #1c1d47 60%, #0b0b0f);
 }
 .wrap {

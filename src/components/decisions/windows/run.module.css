@@ -192,8 +192,10 @@
   flex: none;
   margin-top: 1px;
 }
+/* A long name or a long answer gives the button a line of its own; neither is cut. */
 .aRow {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 8px;
@@ -220,9 +222,12 @@
   font-size: 0.75rem;
   font-weight: 650;
 }
-.aBtn {
+/* Both answers share one place, whichever order the stylesheets load in. */
+.aRow .aBtn {
   display: inline-grid;
+  justify-items: center;
   flex: none;
+  max-width: 100%;
 }
 .aBtn > span {
   grid-area: 1 / 1;

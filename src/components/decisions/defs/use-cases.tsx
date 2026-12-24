@@ -9,8 +9,7 @@ import { Flow } from "../windows/Flow";
 import { Report } from "../windows/Report";
 import { Sheet } from "../windows/Sheet";
 import { Icon, Mark } from "../windows/ui";
-import { analytics } from "./combos-seo";
-import { adsApp } from "./helpers";
+import { adsApp, reportApp } from "./helpers";
 import type { Demo } from "./types";
 
 /*
@@ -167,7 +166,7 @@ export const USE_CASE_DEMOS: Record<string, Demo> = {
                 { title: "Sitemap lists old URLs", owner: "Developer", leave: 1900 },
               ] },
               { name: "Passing", cards: [
-                { title: "All 9,412 redirects, one hop", owner: "SEO", status: { text: "Pass", tone: "good" } },
+                { title: "All 11,240 redirects, one hop", owner: "SEO", status: { text: "Pass", tone: "good" } },
                 { title: "Canonical tags", owner: "Developer", arrive: 1400, status: { text: "Pass", tone: "good" } },
                 { title: "Sitemap", owner: "Developer", arrive: 2000, status: { text: "Pass", tone: "good" } },
                 { title: "Analytics and purchase events", owner: "Analytics", status: { text: "Pass", tone: "good" } },
@@ -235,7 +234,7 @@ export const USE_CASE_DEMOS: Record<string, Demo> = {
             app={adsApp()}
             account="Trovella · US"
             columns={["Goal", "New customers", "Cost each"]}
-            total={{ label: "New customers", value: 1240, from: 910, at: 2000 }}
+            total={{ label: "New customers", value: 1095, from: 910, at: 2000 }}
             campaigns={[
               { name: "Prospecting: try-at-home", type: "Paid social", on: true, budget: "$4,000/day", goal: "New customers", result: "620", cost: "$41", edit: { at: 1000, field: "budget", to: "$4,800/day" }, note: "Raised in a step under the guardrail; next step only if cost stays under $48." },
               { name: "Search: prescription glasses online", type: "Search", on: true, budget: "$1,800/day", goal: "New customers", result: "380", cost: "$37", edit: { at: 1600, field: "budget", to: "$2,100/day" } },
@@ -246,10 +245,10 @@ export const USE_CASE_DEMOS: Record<string, Demo> = {
                 account="Trovella"
                 color="#1e3a8a"
                 line="Five frames at home, free. Keep the pair you like."
-                art={<StillLife kind="bottle" bg="#e3e7f1" accent="#1e3a8a" />}
+                art={<StillLife kind="frames" bg="#e3e7f1" accent="#1e3a8a" />}
                 cta="Try at home"
                 caption="New creative, week 3 of 8"
-                swap={{ at: 2700, line: "Your prescription, your face shape, five frames to try.", art: <StillLife kind="jar" bg="#efe7da" accent="#1e3a8a" /> }}
+                swap={{ at: 2700, line: "Your prescription, your face shape, five frames to try.", art: <StillLife kind="glasses" bg="#efe7da" accent="#1e3a8a" /> }}
               />
             }
           />
@@ -263,14 +262,14 @@ export const USE_CASE_DEMOS: Record<string, Demo> = {
         view: (
           <Report
             scene="guardrail"
-            app={analytics(["Spend", "Margins"])}
+            app={reportApp(["Spend", "Margins"])}
             title="Spend against the marginal cost guardrail"
             range="Last 10 weeks"
             filters={["Paid social and search", "New customers only"]}
             kpis={[
-              { label: "Spend", value: 62000, from: 38000, prefix: "$", delta: "+$24,000" },
+              { label: "Weekly spend", value: 52500, from: 40600, prefix: "$", delta: "+$11,900", tone: "plain" },
               { label: "Cost per new customer", value: 44, from: 39, prefix: "$", delta: "Guardrail $48", tone: "warn" },
-              { label: "Ads in rotation", value: 46, from: 9, delta: "+37" },
+              { label: "Ads in rotation", value: 46, from: 9, delta: "+37", tone: "plain" },
             ]}
             chart={{
               label: "Cost per new customer",
@@ -278,14 +277,14 @@ export const USE_CASE_DEMOS: Record<string, Demo> = {
               compare: [48, 48, 48, 48, 48, 48, 48, 48, 48, 48],
               compareLabel: "Guardrail",
               xs: ["Sep", "Oct", "Nov"],
-              mark: { i: 5, text: "Third budget step" },
+              mark: { i: 5, text: "Third budget step", low: true },
             }}
             table={{
               head: ["Budget step", "Cost each", "Decision"],
               rows: [
                 { label: "Step 1: +$800/day", value: "$40", delta: "Go" },
                 { label: "Step 2: +$300/day", value: "$42", delta: "Go" },
-                { label: "Step 3: +$600/day", value: "$44", delta: "Hold" },
+                { label: "Step 3: +$600/day", value: "$44", delta: "Hold", tone: "warn" },
               ],
             }}
           />
@@ -320,13 +319,12 @@ export const USE_CASE_DEMOS: Record<string, Demo> = {
             site="hearthwick.example"
             mode="performance"
             range="Date: Compare 28 days"
-            filter="Page: /recipes/"
             metrics={[
-              { label: "Total clicks", value: 212000, from: 388000, color: "clicks" },
-              { label: "Total impressions", value: 9100000, from: 9600000, color: "impr" },
-              { label: "Average position", value: 11.8, from: 6.1, decimals: 1, color: "pos" },
+              { label: "Total clicks", value: 291700, from: 467200, color: "clicks" },
+              { label: "Total impressions", value: 11700000, from: 12200000, color: "impr" },
+              { label: "Average position", value: 10.4, from: 6, decimals: 1, color: "pos" },
             ]}
-            chart={{ a: [70, 71, 72, 70, 71, 52, 40, 38, 37, 38, 37, 38], b: [80, 81, 80, 81, 82, 79, 78, 78, 79, 78, 79, 79], mark: { i: 5, text: "Template change shipped", at: 1600 } }}
+            chart={{ a: [70, 71, 72, 70, 71, 56, 46, 44, 43, 44, 43, 44], b: [80, 81, 80, 81, 82, 79, 78, 78, 79, 78, 79, 79], mark: { i: 5, text: "Template change shipped", at: 1600 } }}
             tab="Pages"
             rows={[
               { label: "/recipes/ (all)", clicks: "212,000", impr: "9.1M", delta: "−176,000", tone: "bad" },
@@ -340,8 +338,9 @@ export const USE_CASE_DEMOS: Record<string, Demo> = {
             app={{ name: "GitHub · deploys", mark: <Mark slug="github" size={12} />, color: "#fff" }}
             title="Recipe template v8 deployed, Oct 2"
             lines={[
-              { k: "Recipe schema", v: "Moved to client-side", tone: "good" },
-              { k: "Same day as the drop", v: "Yes", at: 2400 },
+              { k: "Recipe card", v: "Moved below the ads" },
+              { k: "Cook time markup", v: "Removed" },
+              { k: "Same day as the drop", v: "Yes", tone: "bad", at: 2400 },
             ]}
           />
         ),
@@ -380,14 +379,14 @@ export const USE_CASE_DEMOS: Record<string, Demo> = {
             range="Last 10 weeks"
             filters={["Web search", "Recipes only"]}
             kpis={[
-              { label: "Clicks, recipes", value: 204000, from: 116000, delta: "+88,000" },
+              { label: "Clicks to recipes, 28 days", value: 371000, from: 212000, delta: "+159,000" },
               { label: "Recipe rich results", value: 5810, from: 1120, delta: "+4,690" },
               { label: "Pages still down", value: 210, from: 1840, delta: "−1,630", tone: "good" },
             ]}
             chart={{
-              label: "Clicks to recipes, thousands",
-              series: [116, 117, 121, 139, 162, 181, 193, 199, 202, 204],
-              compare: [220, 220, 220, 220, 220, 220, 220, 220, 220, 220],
+              label: "Clicks, 28 days, thousands",
+              series: [212, 213, 219, 250, 291, 326, 349, 360, 367, 371],
+              compare: [388, 388, 388, 388, 388, 388, 388, 388, 388, 388],
               compareLabel: "Before the drop",
               xs: ["Oct", "Nov", "Dec"],
               mark: { i: 2, text: "Template and markup fixed" },
@@ -395,9 +394,9 @@ export const USE_CASE_DEMOS: Record<string, Demo> = {
             table={{
               head: ["Fix", "Shipped", "Clicks back"],
               rows: [
-                { label: "Recipe card above ads", value: "Week 1", delta: "+52,000" },
-                { label: "Cook time markup", value: "Week 1", delta: "+31,000" },
-                { label: "Internal links to recipes", value: "Week 3", delta: "+5,000" },
+                { label: "Recipe card above ads", value: "Week 3", delta: "+94,000" },
+                { label: "Cook time markup", value: "Week 3", delta: "+56,000" },
+                { label: "Internal links to recipes", value: "Week 5", delta: "+9,000" },
               ],
             }}
           />
@@ -424,8 +423,8 @@ export const USE_CASE_DEMOS: Record<string, Demo> = {
             meta="Each with a stop rule"
             columns={[
               { name: "Running", cards: [
-                { title: "Developer docs search", owner: "Growth", note: "Stop if no signups by test end", status: { text: "Running", tone: "info" }, change: { at: 1600, text: "Earned it" } },
-                { title: "LinkedIn: HR tech founders", owner: "Paid media", status: { text: "Running", tone: "info" }, change: { at: 2100, text: "Stopped", tone: "bad" } },
+                { title: "LinkedIn: HR tech founders", owner: "Paid media", note: "Stop if no signups by test end", status: { text: "Running", tone: "info" }, change: { at: 2100, text: "Stopped", tone: "bad" } },
+                { title: "Developer docs search", owner: "Growth", status: { text: "Running", tone: "info" }, change: { at: 1500, text: "Earned it" }, leave: 2500 },
               ] },
               { name: "Scale", cards: [
                 { title: "Partner integrations listing", owner: "Partnerships", status: { text: "Scaling", tone: "good" } },

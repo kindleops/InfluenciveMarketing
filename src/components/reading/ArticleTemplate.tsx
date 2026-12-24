@@ -7,6 +7,7 @@ import { Band, Masthead, ReadingClose, ReadingPage, Sheet } from "./Parts";
 import { Onward } from "./Onward";
 import { Prose, headingId } from "./Prose";
 import { Toc } from "./Toc";
+import { setFaqs } from "./typeset";
 import s from "./reading.module.css";
 
 /*
@@ -59,7 +60,7 @@ export function ArticleTemplate({
       </article>
       {faqs && faqs.length > 0 && (
         <Band id="faq" title="Questions readers ask">
-          <Queries faqs={faqs} ask="/start" />
+          <Queries faqs={setFaqs(faqs)} ask="/start" />
         </Band>
       )}
       <Onward entries={related} />

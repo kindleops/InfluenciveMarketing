@@ -57,7 +57,17 @@ export function BidCeiling({ guide }: { guide: string }) {
             </span>
           </p>
           <p className={t.sentence} aria-live="polite">
-            A customer is worth <b>{usd(lifetime)}</b> in profit. Keep <b>{usd(Math.min(v.keep, lifetime))}</b> and up to <b>{usd(perSale)}</b> can go on ads for each new customer. Bid above <b>{usd(perClick)}</b> and each sale loses money.
+            {perSale > 0 ? (
+              <>
+                A customer is worth <b>{usd(lifetime)}</b> in profit. Keep <b>{usd(v.keep)}</b> and up to <b>{usd(perSale)}</b> can go on ads for each new customer. Bid above <b>{usd(perClick)}</b> and each sale loses money.
+              </>
+            ) : lifetime > 0 ? (
+              <>
+                A customer is worth <b>{usd(lifetime)}</b> in profit and you want to keep <b>{usd(v.keep)}</b>. That leaves nothing for ads. Keep less, or raise what each customer brings in.
+              </>
+            ) : (
+              <>An order leaves nothing after product and shipping, so there is no profit to spend on ads. Lower that cost, or raise what an order brings in.</>
+            )}
           </p>
           <div className={s.split} aria-hidden="true">
             <span className={s.splitHead}>

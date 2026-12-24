@@ -250,7 +250,7 @@ export const PAID_DEMOS: Record<string, Demo> = {
               { name: "Local Services Ads", type: "Local Services", on: true, budget: "$250/day", goal: "Booked jobs", result: "88", cost: "$5,400" },
               { name: "Search: brand", type: "Search", on: true, budget: "$60/day", goal: "Calls", result: "141", cost: "$900" },
             ]}
-            side={<SearchAd host="corbelair.example" headline="AC Repair in Raleigh | Techs Out Today" lines="Licensed technicians, upfront pricing before work starts. Call now or book online." sitelinks={["AC repair", "New AC systems", "Maintenance plans"]} />}
+            side={<SearchAd host="corbel.example" headline="AC Repair in Raleigh | Techs Out Today" lines="Licensed technicians, upfront pricing before work starts. Call now or book online." sitelinks={["AC repair", "New AC systems", "Maintenance plans"]} />}
           />
         ),
       },

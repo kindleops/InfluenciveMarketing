@@ -463,6 +463,10 @@
   cursor: pointer;
   touch-action: pan-y;
 }
+/* Close to the bars: the counts stand right above them. */
+.root .walk:focus-visible {
+  outline-offset: 0;
+}
 .walk::-webkit-slider-runnable-track {
   height: 100%;
   background: none;

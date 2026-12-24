@@ -98,7 +98,7 @@ export const measurementContentAnswers: AnswerPage[] = [
     secondaryQueries: ["how to increase conversion rate", "what makes a good landing page"],
     updated: "2026-09-30",
     shortAnswer:
-      "A website usually isn't converting for one of four reasons: the wrong visitors are arriving, the page doesn't make the offer clear fast enough, visitors don't trust it enough to act, or the next step is harder than it needs to be. Find out which by segmenting traffic by source, watching real sessions and testing your own forms and checkout before redesigning anything.",
+      "A website usually isn’t converting for one of four reasons: the wrong visitors are arriving, the page doesn’t make the offer clear fast enough, visitors don’t trust it enough to act, or the next step is harder than it needs to be. Find out which by segmenting traffic by source, watching real sessions and testing your own forms and checkout before redesigning anything.",
     keyPoints: [
       "Traffic quality problems look like page problems. Check where visitors come from before rewriting a word.",
       "Visitors decide within seconds whether a page is for them; the headline and first screen carry most of that weight.",

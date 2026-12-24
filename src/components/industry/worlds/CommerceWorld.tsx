@@ -84,7 +84,7 @@ function events(o: Order): { step: number; t: string; text: string }[] {
   const e = [
     { step: 0, t: "Tue 10:41", text: `cart.updated · ${o.lines.length} lines · ${usd(o.subtotal)}` },
     { step: 1, t: "Tue 10:42", text: `order.created · HF-1042 · ${usd(o.total)}` },
-    { step: 2, t: "Tue 10:42", text: `payment.authorised · ${usd(o.total)}` },
+    { step: 2, t: "Tue 10:42", text: `payment.authorized · ${usd(o.total)}` },
     ...o.lines.map((l) => ({ step: 3, t: "Tue 10:42", text: `inventory.reserved · ${l.sku} ×${l.qty} · ${LOC[l.loc].short}` })),
     ...o.parcels.map((p) => ({ step: 4, t: "Tue 11:20", text: `pick.completed · ${LOC[p.loc].short} · ${((n) => `${n} unit${n > 1 ? "s" : ""}`)(p.lines.reduce((a, l) => a + l.qty, 0))}` })),
     ...o.parcels.map((p) => ({ step: 5, t: "Tue 11:34", text: `label.created · ${p.tracking}` })),
@@ -254,7 +254,7 @@ export function Experience() {
     sim.play();
   };
 
-  const status = i === 0 ? `Cart open · ${usd(o.subtotal)}` : i === 2 ? `Payment authorised · ${usd(o.total)}` : i === 8 ? `Refund issued · ${usd(o.refund)}` : `HF-1042 · ${STEPS[i].label}`;
+  const status = i === 0 ? `Cart open · ${usd(o.subtotal)}` : i === 2 ? `Payment authorized · ${usd(o.total)}` : i === 8 ? `Refund issued · ${usd(o.refund)}` : `HF-1042 · ${STEPS[i].label}`;
 
   return (
     <section ref={sim.ref} className={s.frame} aria-label="Commerce system simulation: one order from a fictional brand through every system" data-demo="">
@@ -494,7 +494,7 @@ function Storefront({ o, i, change, place, back }: { o: Order; i: number; change
             {i >= 9 ? (
               <>
                 <p className={s.mailHead}>
-                  <b>Hollowfield</b> <span>Wed 09:00 · to ada.lindqvist@example.com</span>
+                  <b>Hollowfield</b> <span>Wed 9:00 am · to ada.lindqvist@example.com</span>
                 </p>
                 <p className={s.mailSubject}>Your refund is on its way — and a mug that holds more</p>
                 <p>
@@ -684,16 +684,16 @@ ${o.lines.map((l) => `    { "sku": "${l.sku}", "qty": ${l.qty}, "price": ${(l.pr
           {head("Carrier", "Scans, capture and the shipped email")}
           <ol className={s.timeline}>
             <li>
-              <span>Tue 11:34</span>Label created · {o.parcels.length} parcel{o.parcels.length > 1 ? "s" : ""}
+              <span>Tue 11:34 am</span>Label created · {o.parcels.length} parcel{o.parcels.length > 1 ? "s" : ""}
             </li>
             <li>
-              <span>Tue 16:05</span>Picked up · payment captured {usd(o.total)}
+              <span>Tue 4:05 pm</span>Picked up · payment captured {usd(o.total)}
             </li>
             <li>
-              <span>Tue 16:06</span>Lifecycle: “Your order is on its way” with tracking
+              <span>Tue 4:06 pm</span>Lifecycle: “Your order is on its way” with tracking
             </li>
             <li>
-              <span>Thu 14:12</span>Delivered · {o.c.ship === "express" ? "next day service" : "within the 3–5 day window"}
+              <span>Thu 2:12 pm</span>Delivered · {o.c.ship === "express" ? "next day service" : "within the 3–5 day window"}
             </li>
           </ol>
         </>
@@ -741,7 +741,7 @@ ${o.lines.map((l) => `    { "sku": "${l.sku}", "qty": ${l.qty}, "price": ${(l.pr
             </li>
             <li data-r="send">
               <b>Fit guide · Tall Tide mug</b>
-              <span>Return reason “smaller than expected” → send Wed 09:00</span>
+              <span>Return reason “smaller than expected” → send Wed 9:00 am</span>
             </li>
           </ul>
         </>

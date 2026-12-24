@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { COMPARE_DEMOS } from "@/components/decisions/defs/compare";
-import { Hero, firstSentence } from "@/components/decisions/page/Hero";
+import { Hero, Whole, firstSentence } from "@/components/decisions/page/Hero";
 import { Versus } from "@/components/decisions/page/Interactive";
 import { Block, Editorial, Pair, Questions } from "@/components/decisions/page/Lower";
 import { PaidModel } from "@/components/decisions/page/PaidModel";
@@ -46,6 +46,16 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return pageMetadata({ title: p.metaTitle, description: p.metaDescription, path: `/compare/${p.slug}` });
 }
 
+/** An option's name as it reads inside a sentence: "an in-house team", "project-based work", "SEO". */
+function inSentence(name: string) {
+  if (/^[A-Z]{2,}$/.test(name)) return name;
+  const n = name[0].toLowerCase() + name.slice(1);
+  if (n.endsWith("s")) return n;
+  if (n.endsWith("-based")) return `${n} work`;
+  return `${/^[aeiou]/.test(n) ? "an" : "a"} ${n}`;
+}
+const upperFirst = (t: string) => t[0].toUpperCase() + t.slice(1);
+
 export default async function ComparePage({ params }: Props) {
   const p = get((await params).slug);
   if (!p) notFound();
@@ -65,11 +75,11 @@ export default async function ComparePage({ params }: Props) {
       <JsonLd data={articleLd({ title: p.metaTitle, description: p.metaDescription, path, published: p.updated, updated: p.updated })} />
       <JsonLd data={breadcrumbLd([{ name: "Home", path: "/" }, ...trail])} />
       <Page>
-        <Hero crumbs={trail} title={p.hero.title} lead={firstSentence(p.hero.lead)} primary={{ label: "See the comparison", href: "#compare" }} secondary={{ label: "Skip to our view", href: "#verdict" }}>
+        <Hero crumbs={trail} title={p.hero.title} lead={p.hero.lead} primary={{ label: "See the comparison", href: "#compare" }} secondary={{ label: "Skip to our view", href: "#verdict" }}>
           <Stage id="demo" scenes={demo.scenes} label={demo.label} />
         </Hero>
 
-        <Block id="compare" paper title={<>{a.name} and {b.name}, <em>criterion by criterion.</em></>}>
+        <Block id="compare" paper title={<><Whole>{upperFirst(inSentence(a.name))}</Whole> and <Whole>{inSentence(b.name)},</Whole> <em>criterion by criterion.</em></>}>
           <div className={lower.summaries}>
             <p>
               <b>{a.name}.</b> {a.summary}
@@ -82,7 +92,7 @@ export default async function ComparePage({ params }: Props) {
         </Block>
 
         <Block id="verdict" title={<>When each <em>is the right call.</em></>}>
-          <Pair a={{ title: `Choose ${a.name} when`, items: p.chooseA }} b={{ title: `Choose ${b.name} when`, items: p.chooseB }} />
+          <Pair a={{ title: `Choose ${inSentence(a.name)} when`, items: p.chooseA }} b={{ title: `Choose ${inSentence(b.name)} when`, items: p.chooseB }} />
           <div className={lower.verdict}>
             <Editorial line={firstSentence(p.verdict)} body={[p.verdict.slice(firstSentence(p.verdict).length).trim()].filter(Boolean)} />
           </div>

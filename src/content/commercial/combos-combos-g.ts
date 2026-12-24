@@ -21,7 +21,7 @@ export const combosG: ComboPage[] = [
     angle: [
       "Products sell on social when they are shown doing their job: a harness on a dog that pulls, a jacket in the rain, a pan on a real stove, sized and priced in the post. That footage usually comes from creators and customers rather than a studio, and it reaches buyers through tagged posts on Instagram and Facebook, TikTok Shop and Pinterest. Each of those reads the store's catalog, so part of the work is plumbing: the product feed synced to Meta's Commerce Manager and the other platforms, prices and stock that match the site, and sizes that do not sell out in the app while the post is still being shared.",
       "Creators and customers bring rules with them. Under the FTC's Endorsement Guides, anyone posting about a product they were paid for, given for free or earn a commission on has to disclose that connection clearly, in the video as well as the caption, and the brand is expected to brief creators and check what they publish. The FTC's rule on consumer reviews and testimonials bans fake reviews and paying for reviews that must be positive. Reposting a customer's photo needs their permission, business accounts should use music cleared for commercial use, and a claim in a caption (vet-approved, stops pulling, waterproof) needs the same support it would need in an ad.",
-      "Organic reach is unpredictable, so organic social for a store has three honest jobs: find the creative people stop for, keep repeat buyers close, and supply proven posts to paid social as partnership ads on Meta or Spark Ads on TikTok. It is measured in the store's numbers: orders from social sessions with tagged links, orders placed inside TikTok Shop, creator codes redeemed, the post-purchase survey answer 'I saw it on social', and which posts went on to earn their keep as ads.",
+      "Organic reach is unpredictable, so organic social for a store has three honest jobs: find the creative people stop for, keep repeat buyers close, and supply the posts that already sell to paid social as partnership ads on Meta or Spark Ads on TikTok. It is measured in the store's numbers: orders from social sessions with tagged links, orders placed inside TikTok Shop, creator codes redeemed, the post-purchase survey answer 'I saw it on social', and which posts went on to earn their keep as ads.",
     ],
     priorities: [
       {
@@ -42,7 +42,7 @@ export const combosG: ComboPage[] = [
       {
         title: "Winning posts handed to paid social",
         detail:
-          "Organic posts that earn saves, shares and orders promoted as partnership ads or Spark Ads, with the creator's permission, so the media budget backs content already proven to sell.",
+          "Organic posts that earn saves, shares and orders promoted as partnership ads or Spark Ads, with the creator's permission, so the media budget backs content that already sells.",
       },
     ],
     pitfalls: [
@@ -120,7 +120,7 @@ export const combosG: ComboPage[] = [
           "Orders that look like an office, a property manager or a reseller matched to a company and handed to sales in the CRM with the order attached, instead of a consumer coupon.",
       },
       {
-        title: "Every automation proven against a holdout",
+        title: "Every automation tested against a holdout",
         detail:
           "A small group that does not receive each flow, so repeat revenue is credited to the reminders only when it exceeds what those customers would have bought anyway.",
       },

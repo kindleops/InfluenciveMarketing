@@ -22,21 +22,23 @@ type Stop = { id: string; from: Pt; drive: number; depart: number; arrive: numbe
 type Lane = { tech: TechId; stops: Stop[]; back: number; work: number; drive: number };
 type Scenario = "heat" | "pipe";
 
-const DAY = 480; // 08:00–16:00, minutes
+const DAY = 480; // 8:00 to 4:00, minutes
 const TECHS: { id: TechId; name: string; skills: Skill[]; truck: string }[] = [
   { id: "dana", name: "Dana R.", skills: ["HVAC"], truck: "T-01" },
   { id: "marco", name: "Marco L.", skills: ["Plumbing"], truck: "T-02" },
   { id: "priya", name: "Priya S.", skills: ["HVAC", "Plumbing"], truck: "T-03" },
 ];
 const AVE = ["Mill Ln", "Ash St", "Birch St", "Cedar St", "Dove St", "Elm St"];
-const STR = ["Harbour Rd", "Kiln Ave", "Orchard Ave", "Station Rd"];
+const STR = ["Harbor Rd", "Kiln Ave", "Orchard Ave", "Station Rd"];
 const DEPOT: Pt = [0, 3];
 const X = (c: number) => 30 + 70 * c;
 const Y = (r: number) => 30 + 60 * r;
 /** Drive minutes along the street grid: 7 min a block east–west, 6 north–south. */
 const mins = (a: Pt, b: Pt) => (Math.abs(a[0] - b[0]) * 70 + Math.abs(a[1] - b[1]) * 60) / 10;
 const addr = ([c, r]: Pt) => `${AVE[c]} & ${STR[r]}`;
-const hhmm = (m: number) => `${String(8 + Math.floor(m / 60)).padStart(2, "0")}:${String(Math.floor(m) % 60).padStart(2, "0")}`;
+/** The board's clock: one working day, 8 to 4, so no am or pm. */
+const hour = (m: number) => ((7 + Math.floor(m / 60)) % 12) + 1;
+const hhmm = (m: number) => `${hour(m)}:${String(Math.floor(m) % 60).padStart(2, "0")}`;
 const win = (j: Job) => `${hhmm(j.win[0])}–${hhmm(j.win[1])}`;
 const usd = (n: number) => `$${n.toLocaleString("en-US")}`;
 const num = (n: number) => n.toLocaleString("en-US");
@@ -104,7 +106,7 @@ const OFF: Record<TechId, number> = { dana: -3, marco: 0, priya: 3 };
 /* ---- The story ----------------------------------------------------------- */
 
 const STEPS: Step[] = [
-  { id: "board", label: "The day's board at 08:40", ms: 3200 },
+  { id: "board", label: "The day’s board at 8:40", ms: 3200 },
   { id: "call", label: "A call is captured and classified", ms: 3400 },
   { id: "web", label: "A web booking picks an open window", ms: 3200 },
   { id: "missed", label: "A missed call: text-back held for approval", ms: 3600 },
@@ -171,7 +173,7 @@ export function Experience() {
       <div className={s.xMain}>
         <Queue i={i} sc={sc} lanes={lanes} />
         <div className={s.xMap}>
-          <MapView lanes={lanes} clock={clock} routes={i >= 6} ghost={i >= 8 ? L_BASE : undefined} pending={pendingPins(i)} emergency={i >= 7 ? { at: em.at, live: i === 7 } : undefined} showJobs={jobsOn(i, sc)} label={`Neighbourhood map at ${hhmm(clock)}: depot, job stops${i >= 6 ? " and technician routes" : ""}.`} keyed={i >= 8 ? sc : "base"} />
+          <MapView lanes={lanes} clock={clock} routes={i >= 6} ghost={i >= 8 ? L_BASE : undefined} pending={pendingPins(i)} emergency={i >= 7 ? { at: em.at, live: i === 7 } : undefined} showJobs={jobsOn(i, sc)} label={`Neighborhood map at ${hhmm(clock)}: depot, job stops${i >= 6 ? " and technician routes" : ""}.`} keyed={i >= 8 ? sc : "base"} />
         </div>
         <div className={s.xDetail} tabIndex={0} role="region" aria-label="Step detail (scrollable)" key={`${i}-${sc}`}>
           <Detail i={i} sc={sc} clock={clock} approver={approver} go={sim.go} approve={(k) => setMine((m) => ({ ...m, [k]: true }))} />
@@ -228,9 +230,9 @@ function Queue({ i, sc, lanes }: { i: number; sc: Scenario; lanes: Record<TechId
   };
   const em = SCEN[sc];
   const items: { k: string; show: boolean; ico: ReactNode; t: string; who: string; need: string; pill: string; tone: string }[] = [
-    { k: "call", show: i >= 1, ico: <IcoPhone />, t: "08:41", who: "R. Ferreira · call", need: "Water heater leaking at the base", pill: i >= 5 ? `Booked → ${where("ferreira")}` : "Captured · classified", tone: i >= 5 ? "ok" : "info" },
-    { k: "web", show: i >= 2, ico: <IcoWeb />, t: "08:44", who: "L. Alvarez · website", need: "Furnace tune-up, picked 10–12", pill: i >= 5 ? `Booked → ${where("alvarez")}` : "Window held", tone: i >= 5 ? (i >= 8 && sc === "heat" ? "moved" : "ok") : "info" },
-    { k: "missed", show: i >= 3, ico: <IcoMissed />, t: "08:47", who: "T. Duarte · missed call", need: i >= 4 ? "Replied: low water pressure" : "Text-back drafted", pill: i >= 5 ? `Booked → ${where("duarte")}` : i >= 4 ? "Text sent · replied 08:53" : "Held for approval", tone: i >= 5 ? "ok" : i >= 4 ? "info" : "held" },
+    { k: "call", show: i >= 1, ico: <IcoPhone />, t: "8:41", who: "R. Ferreira · call", need: "Water heater leaking at the base", pill: i >= 5 ? `Booked → ${where("ferreira")}` : "Captured · classified", tone: i >= 5 ? "ok" : "info" },
+    { k: "web", show: i >= 2, ico: <IcoWeb />, t: "8:44", who: "L. Alvarez · website", need: "Furnace tune-up, picked 10–12", pill: i >= 5 ? `Booked → ${where("alvarez")}` : "Window held", tone: i >= 5 ? (i >= 8 && sc === "heat" ? "moved" : "ok") : "info" },
+    { k: "missed", show: i >= 3, ico: <IcoMissed />, t: "8:47", who: "T. Duarte · missed call", need: i >= 4 ? "Replied: low water pressure" : "Text-back drafted", pill: i >= 5 ? `Booked → ${where("duarte")}` : i >= 4 ? "Text sent · replied 8:53" : "Held for approval", tone: i >= 5 ? "ok" : i >= 4 ? "info" : "held" },
     { k: "em", show: i >= 7, ico: <IcoSiren />, t: "10:12", who: `${JOBS[em.job].name} · emergency`, need: em.need, pill: i >= 8 ? `Dispatched → ${where(em.job)}` : "P1 · finding a technician", tone: "em" },
   ];
   return (
@@ -381,7 +383,7 @@ function Board({ lanes, clock, sc, i }: { lanes: Record<TechId, Lane>; clock: nu
           <div>
             {[0, 60, 120, 180, 240, 300, 360, 420, 480].map((m) => (
               <i key={m} style={{ left: pct(m) }}>
-                {hhmm(m).slice(0, 2)}
+                {hour(m)}
               </i>
             ))}
           </div>
@@ -461,7 +463,7 @@ function Detail({ i, sc, clock, approver, go, approve }: { i: number; sc: Scenar
 
   if (i === 0) {
     return (
-      <Panel kicker="Capacity · 08:40" title="8 jobs on the board">
+      <Panel kicker="Capacity · 8:40" title="8 jobs on the board">
         <CapRows lanes={L_PRE} />
         <Sum rows={[["Work", `${num(sum(L_PRE, "work"))} min`], ["Drive", `${driveOf(L_PRE)} min`], ["Used", `${num(used(L_PRE))} of ${num(DAY * 3)} min`]]} />
       </Panel>
@@ -470,7 +472,7 @@ function Detail({ i, sc, clock, approver, go, approve }: { i: number; sc: Scenar
   if (i === 1) {
     const j = JOBS.ferreira;
     return (
-      <Panel kicker="Call captured · 08:41" title="R. Ferreira · 3 min 12 s">
+      <Panel kicker="Call captured · 8:41" title="R. Ferreira · 3 min 12 s">
         <Facts rows={[["Source", "Local listing → tracked number"], ["Said", "“Water heater is leaking at the base. It’s 12 years old.”"], ["Classified", `${j.work} · ${j.skill}`], ["Estimate", `${j.dur} min on site · ${usd(j.price)}`], ["Window asked", `Morning · ${win(j)}`], ["Address", addr(j.at)]]} />
       </Panel>
     );
@@ -478,23 +480,23 @@ function Detail({ i, sc, clock, approver, go, approve }: { i: number; sc: Scenar
   if (i === 2) {
     const j = JOBS.alvarez;
     return (
-      <Panel kicker="Web booking · 08:44" title={`L. Alvarez · ${j.work}`}>
+      <Panel kicker="Web booking · 8:44" title={`L. Alvarez · ${j.work}`}>
         <p className={s.dP}>Only windows with real capacity are offered — skill, drive time and the jobs already booked decide.</p>
         <ul className={s.dSlots}>
-          {[["08:00–10:00", "full"], ["10:00–12:00", "picked"], ["12:00–14:00", "open"], ["14:00–16:00", "open"]].map(([w, st]) => (
+          {[["8:00–10:00", "full"], ["10:00–12:00", "picked"], ["12:00–2:00", "open"], ["2:00–4:00", "open"]].map(([w, st]) => (
             <li key={w} data-st={st}>
               {w}
               <span>{st}</span>
             </li>
           ))}
         </ul>
-        <Facts rows={[["Price", `${usd(j.price)} fixed`], ["Address", addr(j.at)], ["Confirmation", "Email + text, 08:44"]]} />
+        <Facts rows={[["Price", `${usd(j.price)} fixed`], ["Address", addr(j.at)], ["Confirmation", "Email + text, 8:44"]]} />
       </Panel>
     );
   }
   if (i === 3) {
     return (
-      <Panel kicker="Missed call · 08:47" title="T. Duarte · both lines busy">
+      <Panel kicker="Missed call · 8:47" title="T. Duarte · both lines busy">
         <div className={s.dSms} data-held="">
           <small>Draft text-back · to (555) 010-0187</small>
           Hi, it’s Alder &amp; Pike — sorry we missed you. Reply with what’s going on and we’ll find you a time today, or book at alderpike.example.com/book
@@ -509,13 +511,13 @@ function Detail({ i, sc, clock, approver, go, approve }: { i: number; sc: Scenar
   if (i === 4) {
     const j = JOBS.duarte;
     return (
-      <Panel kicker="Text-back · 08:49" title="Approved, sent, answered">
+      <Panel kicker="Text-back · 8:49" title="Approved, sent, answered">
         <div className={s.dSms}>
-          <small>Sent 08:49 · approved by {approver("text")}</small>
+          <small>Sent 8:49 · approved by {approver("text")}</small>
           Hi, it’s Alder &amp; Pike — sorry we missed you…
         </div>
         <div className={s.dSms} data-in="">
-          <small>Reply · 08:53</small>
+          <small>Reply · 8:53</small>
           Low water pressure upstairs since yesterday. Any time after 9.
         </div>
         <Facts rows={[["Classified", `${j.work} · ${j.skill} · ${j.dur} min`], ["Window", `${win(j)} · ${usd(j.price)}`]]} />
@@ -525,7 +527,7 @@ function Detail({ i, sc, clock, approver, go, approve }: { i: number; sc: Scenar
   }
   if (i === 5) {
     return (
-      <Panel kicker="Booked · 08:55" title="Three jobs, real capacity">
+      <Panel kicker="Booked · 8:55" title="Three jobs, real capacity">
         <ul className={s.dChecks}>
           {NEW_JOBS.map((id) => {
             const f = findStop(L_BASE, id)!;
@@ -549,7 +551,7 @@ function Detail({ i, sc, clock, approver, go, approve }: { i: number; sc: Scenar
   }
   if (i === 6) {
     return (
-      <Panel kicker={`Routes published · 08:58 → ${hhmm(clock)}`} title="Every truck has its day">
+      <Panel kicker={`Routes published · 8:58 → ${hhmm(clock)}`} title="Every truck has its day">
         <ul className={s.dRoutes}>
           {TECHS.map((t) => {
             const l = L_BASE[t.id];
@@ -639,7 +641,7 @@ function Detail({ i, sc, clock, approver, go, approve }: { i: number; sc: Scenar
       <ul className={s.dChecks}>
         <li data-tech="ok">
           <b>Review request · approved by {approver("review")}</b>
-          <span>Sends 17:30 by text, once</span>
+          <span>Sends at 5:30 pm by text, once</span>
         </li>
         <li data-tech="ok">
           <b>Invoice #1042 · {usd(invTotal)}</b>
@@ -722,7 +724,7 @@ export function Hero() {
     io.observe(el);
     return () => io.disconnect();
   }, []);
-  const now = 112; // 09:52
+  const now = 112; // 9:52
   const pct = (m: number) => `${(m / DAY) * 100}%`;
   const t = TECHS.find((x) => x.id === tech)!;
   const l = L_BASE[tech];
@@ -734,14 +736,14 @@ export function Hero() {
         <b>{hhmm(now)}</b>
       </div>
       <div className={s.hMap}>
-        <MapView lanes={L_BASE} clock={now} routes showJobs={BASE_IDS} only={tech} comet label={`Example neighbourhood map: ${t.name}'s route, ${l.stops.length} stops and ${l.drive} minutes of driving.`} />
+        <MapView lanes={L_BASE} clock={now} routes showJobs={BASE_IDS} only={tech} comet label={`Example neighborhood map: ${t.name}'s route, ${l.stops.length} stops and ${l.drive} minutes of driving.`} />
         <span className={s.hTag}>Example data</span>
       </div>
       <div className={s.hBoard}>
         <div className={s.hAxis} aria-hidden="true">
           {[0, 120, 240, 360, 480].map((m) => (
             <i key={m} style={{ left: pct(m) }}>
-              {hhmm(m).slice(0, 2)}
+              {hour(m)}
             </i>
           ))}
         </div>
@@ -859,8 +861,8 @@ function scenario(cfg: { job: string; tag: string; need: string; plan: Plan; alt
         return `${JOBS[moved].name} moves to ${to} → ${driveOf(alt)} min of driving (+${driveOf(alt) - driveOf(lanes)}) for the same windows.`;
       })();
   const em = findStop(lanes, cfg.job)!;
-  const labour = Math.round((JOBS[cfg.job].dur / 60) * 118);
-  const invoice: [string, number][] = [["Emergency call-out", 149], [`Labour · ${JOBS[cfg.job].dur / 60} h at $118`, labour], cfg.part];
+  const labor = Math.round((JOBS[cfg.job].dur / 60) * 118);
+  const invoice: [string, number][] = [["Emergency service call", 149], [`Labor · ${JOBS[cfg.job].dur / 60} h at $118`, labor], cfg.part];
   if (invoice.reduce((a, [, v]) => a + v, 0) !== JOBS[cfg.job].price) throw new Error("invoice ≠ price");
   return { ...cfg, lanes, diff, rejected, changed: diff.filter((d) => d.kind !== "new").map((d) => d.id), cands: candidates(cfg.job), invoice, em };
 }
@@ -869,13 +871,13 @@ const SCEN: Record<Scenario, ReturnType<typeof scenario>> = {
   heat: scenario({
     job: "esposito",
     tag: "No heat",
-    need: "No heat since 06:00 · furnace",
+    need: "No heat since 6 am · furnace",
     plan: { dana: ["okafor", "brandt", "esposito", "nguyen"], marco: ["hollis", "ferreira", "kowalski"], priya: ["mensah", "duarte", "alvarez", "haddad", "lindgren"] },
     alt: { dana: ["okafor", "brandt", "esposito", "alvarez", "nguyen"], marco: ["hollis", "ferreira", "kowalski"], priya: ["mensah", "duarte", "haddad", "lindgren"] },
-    triage: [["Heat", "None since 06:00 · indoor 56°F"], ["Gas smell", "No (asked first)"], ["Priority", "P1 · same morning · HVAC"], ["Address", addr([3, 3])]],
+    triage: [["Heat", "None since 6 am · indoor 56°F"], ["Gas smell", "No (asked first)"], ["Priority", "P1 · same morning · HVAC"], ["Address", addr([3, 3])]],
     done: "Failed hot-surface igniter replaced; heat restored",
     part: ["Hot-surface igniter", 86],
-    follow: ["Spring cooling check", "Reminder week of 12 Apr 2027 · text, then email"],
+    follow: ["Spring cooling check", "Reminder week of April 12, 2027 · text, then email"],
   }),
   pipe: scenario({
     job: "quinn",
@@ -886,7 +888,7 @@ const SCEN: Record<Scenario, ReturnType<typeof scenario>> = {
     triage: [["Water", "Shut off at the main, guided on the call"], ["Damage", "Kitchen floor wet · no ceiling below"], ["Priority", "P1 · same morning · Plumbing"], ["Address", addr([3, 0])]],
     done: "Split supply line cut out and re-joined; pressure tested",
     part: ["PEX repair kit + fittings", 64],
-    follow: ["Pre-freeze pipe check", "Reminder week of 18 Oct 2027 · text, then email"],
+    follow: ["Pre-freeze pipe check", "Reminder week of October 18, 2027 · text, then email"],
   }),
 };
 

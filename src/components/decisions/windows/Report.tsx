@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import type { CSSProperties, ReactNode } from "react";
 import { at, cue } from "@/components/industry-hub/cue";
 import m from "@/components/industry-hub/motion.module.css";
 import { Tally } from "../stage/Stage";
@@ -39,7 +39,8 @@ export function Report({
   title: string;
   range: string;
   kpis: Kpi[];
-  chart: { label: string; series: number[]; compare?: number[]; compareLabel?: string; xs: string[]; mark?: { i: number; text: string } };
+  /** `mark` notes a moment; `low` puts its words under the lines, just before that moment, where the lines run along the top. */
+  chart: { label: string; series: number[]; compare?: number[]; compareLabel?: string; xs: string[]; mark?: { i: number; text: string; low?: boolean } };
   table: { head: [string, string, string]; rows: { label: string; value: string; delta?: string; tone?: Tone }[] };
   filters?: string[];
 }) {
@@ -109,8 +110,10 @@ export function Report({
               {mk && <line className={m.fade} style={at(1500, 300)} x1={x(mk.i)} x2={x(mk.i)} y1="0" y2={H} stroke="#17191d" strokeWidth="1" strokeDasharray="2 3" vectorEffect="non-scaling-stroke" />}
             </svg>
             {mk && (
-              <span className={`${s.note} ${m.pop}`} style={{ ...at(1600, 320), left: `${(mk.i / (chart.series.length - 1)) * 100}%` }} {...cue(1600)}>
-                {mk.text}
+              <span className={s.noteRow} data-low={mk.low ? "" : undefined} style={{ "--x": mk.i / (chart.series.length - 1) } as CSSProperties}>
+                <span className={`${s.note} ${m.pop}`} style={at(1600, 320)} {...cue(1600)}>
+                  {mk.text}
+                </span>
               </span>
             )}
             <div className={s.xs} aria-hidden="true">
@@ -125,7 +128,7 @@ export function Report({
                 <tr>
                   <th>{table.head[0]}</th>
                   <th className={w.num}>{table.head[1]}</th>
-                  <th className={`${w.num} ${w.wide}`}>{table.head[2]}</th>
+                  <th className={w.num}>{table.head[2]}</th>
                 </tr>
               </thead>
               <tbody>
@@ -133,7 +136,7 @@ export function Report({
                   <tr key={r.label} className={m.rise} style={at(700 + i * 70, 340)}>
                     <td className={s.rowLabel}>{r.label}</td>
                     <td className={w.num}>{r.value}</td>
-                    <td className={`${w.num} ${w.wide}`}>{r.delta && <Status tone={r.tone ?? "good"}>{r.delta}</Status>}</td>
+                    <td className={w.num}>{r.delta && <Status tone={r.tone ?? "good"}>{r.delta}</Status>}</td>
                   </tr>
                 ))}
               </tbody>

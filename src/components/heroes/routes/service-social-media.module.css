@@ -617,9 +617,6 @@
   .lead {
     font-size: 0.92rem;
   }
-  .slot:nth-child(n + 3) {
-    display: none;
-  }
   .phone[data-p="reel"] {
     transform: translateX(-50%) rotate(-8deg);
   }
@@ -628,9 +625,6 @@
   }
 }
 @media (min-width: 700px) and (max-width: 1099px) {
-  .slot:nth-child(n + 3) {
-    display: grid;
-  }
   .days {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }

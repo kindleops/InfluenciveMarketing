@@ -108,16 +108,42 @@
   background: repeating-linear-gradient(90deg, #a7abb3 0 4px, transparent 4px 8px);
 }
 .svg {
+  grid-area: 2 / 1;
   display: block;
   width: 100%;
   height: 100%;
   min-height: 0;
   margin-top: 6px;
 }
+/*
+ * The note touches its line and never leaves the chart: the room beside it is
+ * shared left and right in the proportion the line divides the period.
+ */
+.noteRow {
+  grid-area: 2 / 1;
+  align-self: start;
+  display: flex;
+  margin-top: 6px;
+}
+.noteRow::before,
+.noteRow::after {
+  content: "";
+  flex: var(--x) 1 0;
+}
+.noteRow::after {
+  flex-grow: calc(1 - var(--x));
+}
+.noteRow[data-low] {
+  align-self: end;
+  justify-content: flex-end;
+  margin: 0 0 8px;
+  padding-right: calc((1 - var(--x)) * 100% + 6px);
+}
+.noteRow[data-low]::before,
+.noteRow[data-low]::after {
+  content: none;
+}
 .note {
-  position: absolute;
-  top: 34px;
-  transform: translateX(-50%);
   padding: 3px 8px;
   border-radius: 6px;
   background: #17191d;
@@ -163,15 +189,25 @@
   .kValue {
     font-size: 1.25rem;
   }
-  .lower {
-    grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: minmax(0, 1fr) auto;
-  }
   .table tbody tr:nth-child(n + 4) {
     display: none;
   }
-  .note {
-    top: 30px;
+  .lower {
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  }
+  /* The figures keep their width and the name takes the rest. */
+  .table :is(td, th):not(:first-child) {
+    padding-left: 0;
+  }
+  .rowLabel {
+    width: 100%;
+    max-width: 0;
+  }
+}
+@container scene (max-width: 660px) {
+  .lower {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr) auto;
   }
 }
 @container scene (max-width: 420px) {

@@ -226,9 +226,10 @@
 }
 .qMeta {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 6px;
+  gap: 4px 6px;
 }
 .qWho {
   color: var(--soft);
@@ -519,6 +520,13 @@
     display: none;
   }
 }
+/* A window with a card beside it: a little closer, so the first message is read whole. */
+@container scene (max-width: 700px) and (max-height: 440px) {
+  .msgs {
+    gap: 8px;
+    padding-block: 8px;
+  }
+}
 @container scene (max-width: 560px) {
   .chatBody {
     grid-template-columns: minmax(0, 1fr);
@@ -535,6 +543,9 @@
   .msgs {
     padding: 10px 12px;
     gap: 10px;
+  }
+  .msgs > :last-child {
+    margin-bottom: auto;
   }
   .conv {
     padding: 10px 12px;

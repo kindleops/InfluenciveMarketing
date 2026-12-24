@@ -5,6 +5,7 @@ import { ArticleTemplate } from "@/components/reading/ArticleTemplate";
 import { fmtDate } from "@/components/reading/Prose";
 import { readingStyles as s } from "@/components/reading/Parts";
 import { coverFor } from "@/components/reading/plates";
+import { curly } from "@/components/reading/typeset";
 import { articleLd, breadcrumbLd, faqLd } from "@/seo/jsonld";
 import { published, resolveRelated } from "@/seo/registry";
 import { textOf, wordCount } from "@/seo/quality";
@@ -40,7 +41,7 @@ export default async function PlaybookPage({ params }: Props) {
       <JsonLd data={breadcrumbLd([{ name: "Home", path: "/" }, { name: "Playbooks", path: "/playbooks" }, { name: p.title, path }])} />
       {p.faqs && p.faqs.length > 0 && <JsonLd data={faqLd(p.faqs)} />}
       <ArticleTemplate
-        trail={[{ name: "Home", path: "/" }, { name: "Playbooks", path: "/playbooks" }, { name: p.title }]}
+        trail={[{ name: "Home", path: "/" }, { name: "Playbooks", path: "/playbooks" }]}
         kicker={[<b key="k">Playbook</b>]}
         title={p.title}
         dek={p.dek}
@@ -55,7 +56,7 @@ export default async function PlaybookPage({ params }: Props) {
               {glance.map((g) => (
                 <div key={g.label}>
                   <dt>{g.label}</dt>
-                  <dd>{g.value}</dd>
+                  <dd>{curly(g.value)}</dd>
                 </div>
               ))}
             </dl>

@@ -24,6 +24,8 @@ export function Schedule({
   slots,
   open,
   views = ["Day", "Week"],
+  view = views[0],
+  phone,
 }: {
   scene: string;
   app: { name: string; mark: ReactNode; color?: string };
@@ -35,8 +37,15 @@ export function Schedule({
   slots: Slot[];
   open: { label: string; from: number; to: number; decimals?: number };
   views?: string[];
+  /** The view that is open (the first by default). */
+  view?: string;
+  /** The columns a phone keeps, when the first two don't tell the story. */
+  phone?: number[];
 }) {
   const rows = hours.length * 2;
+  /** A column's place, and its place on a phone. */
+  const place = (i: number) => ({ "--c": i + 2, "--p": (phone?.indexOf(i) ?? i) + 2 }) as CSSProperties;
+  const off = (i: number) => (phone && !phone.includes(i) ? "" : undefined);
   return (
     <div className={w.app}>
       <div className={s.top} style={app.color ? ({ "--sc": app.color } as CSSProperties) : undefined}>
@@ -49,8 +58,8 @@ export function Schedule({
           {day}
         </span>
         <span className={s.views} aria-hidden="true">
-          {views.map((v, i) => (
-            <span key={v} data-on={i === 0 ? "" : undefined}>
+          {views.map((v) => (
+            <span key={v} data-on={v === view ? "" : undefined}>
               {v}
             </span>
           ))}
@@ -62,10 +71,10 @@ export function Schedule({
           </strong>
         </span>
       </div>
-      <div className={s.grid} style={{ "--cols": cols.length, "--rows": rows } as CSSProperties}>
+      <div className={s.grid} data-phone={phone ? "" : undefined} style={{ "--cols": cols.length, "--rows": rows, "--keep": phone?.length } as CSSProperties}>
         <div className={s.corner} aria-hidden="true" />
         {cols.map((c, i) => (
-          <div key={`${c.name} ${i}`} className={s.colHead} data-col={i}>
+          <div key={`${c.name} ${i}`} className={s.colHead} data-col={i} data-off={off(i)}>
             <span className={s.colName}>{c.name}</span>
             {c.sub && <span className={s.colSub}>{c.sub}</span>}
           </div>
@@ -76,7 +85,7 @@ export function Schedule({
           </span>
         ))}
         {cols.map((_, i) => (
-          <span key={i} className={s.lane} style={{ gridColumn: i + 2, gridRow: `2 / span ${rows}` }} data-col={i} aria-hidden="true" />
+          <span key={i} className={s.lane} style={{ ...place(i), gridRow: `2 / span ${rows}` }} data-col={i} data-off={off(i)} aria-hidden="true" />
         ))}
         {hours.map((h, i) => (
           <span key={`l-${h}`} className={s.hline} style={{ gridRow: `${i * 2 + 2} / span 2` }} aria-hidden="true" />
@@ -87,8 +96,10 @@ export function Schedule({
             className={`${s.slot} ${sl.at !== undefined ? m.pop : ""}`}
             data-c={sl.c ?? 0}
             data-new={sl.at !== undefined ? "" : undefined}
+            data-short={sl.len === 1 ? "" : undefined}
             data-col={sl.col}
-            style={{ gridColumn: sl.col + 2, gridRow: `${sl.start + 2} / span ${sl.len}`, ...(sl.at !== undefined ? at(sl.at) : {}) }}
+            data-off={off(sl.col)}
+            style={{ ...place(sl.col), gridRow: `${sl.start + 2} / span ${sl.len}`, ...(sl.at !== undefined ? at(sl.at) : {}) }}
             {...(sl.cue && sl.at !== undefined ? cue(sl.at - 240) : {})}
           >
             <span className={s.slotTitle}>{sl.title}</span>

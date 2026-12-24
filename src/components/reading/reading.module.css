@@ -159,18 +159,12 @@
 }
 .h1 span {
   display: block;
-  color: var(--text-tone-solid);
 }
-/*
- * Premium ink (src/components/premium): the h1 falls from white to grey; its
- * quieter second tone keeps the same fall, its darkest point held at 4.5:1 or
- * more on the masthead's ground and light.
- */
-.h1[data-ink] span {
-  background: linear-gradient(180deg, rgb(198 202 211) 0%, rgb(162 166 174) 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+/* A hyphenated word in a heading stays on one line. Doubled: outranks the
+   second line of an h1, which is a block. */
+.unbroken.unbroken {
+  display: inline;
+  white-space: nowrap;
 }
 .h1[data-size="long"] {
   max-width: 24ch;
@@ -258,6 +252,10 @@
   color: var(--r-paper-ink);
   padding: clamp(48px, 6vw, 88px) 0 clamp(56px, 7vw, 104px);
 }
+/* The site's own ring is made for the dark ground; on paper it is cobalt. */
+.sheet :focus-visible {
+  outline: 2px solid var(--r-link);
+}
 /* The sheet has weight: a lit top edge and a slight fall into it. */
 .sheet::before {
   content: "";
@@ -277,16 +275,31 @@
 /* Wide enough for a margin: asides leave the column and sit beside it. */
 @media (min-width: 1200px) {
   .prose .callout {
-    float: right;
-    clear: right;
     width: 220px;
-    margin: 0.3em -262px 1em 0 !important;
     padding: 14px 0 0;
     border-radius: 0;
     background: none;
     border-top: 1px solid var(--r-paper-ink);
     font-size: 14px;
     line-height: 1.55;
+  }
+  /* Beside the block it follows, ending where that block ends. The first
+     block has nothing above it, so there the two begin together. */
+  .prose .noted > .callout {
+    position: absolute;
+    left: calc(100% + 42px);
+    bottom: 0;
+    margin: 0;
+  }
+  .prose .noted:first-child > .callout {
+    top: 0;
+    bottom: auto;
+  }
+  /* A note with no block before it stands beside what comes next. */
+  .prose > .callout {
+    float: right;
+    clear: right;
+    margin: 0.3em -262px 1em 0;
   }
 }
 .sheetMain {
@@ -446,18 +459,25 @@
 }
 /* Running text keeps a reading measure of about 65 to 70 characters;
    figures, tables and panels use the column's full width. */
-.prose > p,
-.prose > ul,
-.prose > ol,
-.prose > blockquote,
-.prose > h3 {
+:is(.prose, .noted) > :is(p, ul, ol, blockquote, h3) {
   max-width: 27.5em;
 }
-.prose > * + * {
+/* Steps are ruled rows, so their rules run as far as a table's do. */
+:is(.prose, .noted) > .steps {
+  max-width: none;
+}
+.prose > * + *,
+.noted > * + * {
   margin-top: 1.05em;
 }
-.prose p {
+.noted {
+  position: relative;
+}
+.prose p,
+.prose li {
   text-wrap: pretty;
+}
+.prose p {
   hanging-punctuation: first;
 }
 .prose a {
@@ -578,17 +598,15 @@
 .check > li::before {
   content: none !important;
 }
+/* Open: these are the reader's to tick. */
 .box {
   position: absolute;
   left: 0;
   top: 0.32em;
-  display: grid;
-  place-items: center;
   width: 1.1em;
   height: 1.1em;
-  border-radius: 8px;
-  background: var(--r-paper-ink);
-  color: var(--r-paper);
+  border-radius: 6px;
+  box-shadow: inset 0 0 0 1.5px var(--r-paper-ink);
 }
 .steps {
   font-family: var(--font-sans);
@@ -761,20 +779,12 @@
   border-top: 1px solid var(--r-paper-ink);
 }
 .points li {
-  display: grid;
-  grid-template-columns: 28px minmax(0, 1fr);
   padding: 13px 0 14px;
   border-bottom: 1px solid var(--r-paper-line);
   font-size: 16px;
   line-height: 1.5;
   color: var(--r-paper-ink);
-}
-.points li > span {
-  font-size: 13px;
-  font-weight: 560;
-  color: var(--r-paper-ink-3);
-  font-variant-numeric: tabular-nums;
-  padding-top: 2px;
+  text-wrap: pretty;
 }
 .basis {
   margin-top: 22px;
@@ -890,6 +900,7 @@
   letter-spacing: -0.035em;
   line-height: 1.04;
   text-wrap: balance;
+  color: var(--r-ink);
 }
 .closeLead {
   max-width: 44ch;

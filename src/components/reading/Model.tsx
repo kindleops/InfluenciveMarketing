@@ -89,7 +89,7 @@ export function Model() {
                 <span>{f.label}</span>
                 <small>{f.hint}</small>
               </label>
-              <span className={s.num}>
+              <span className={s.entry}>
                 {f.money && <i>$</i>}
                 <input
                   id={`${id}-${f.key}`}

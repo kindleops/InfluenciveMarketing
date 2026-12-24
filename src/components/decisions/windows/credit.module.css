@@ -143,7 +143,7 @@
   color: var(--good);
 }
 
-@container scene (max-width: 680px) {
+@container scene (max-width: 660px) {
   .body {
     grid-template-columns: minmax(0, 1fr);
     padding: 10px;
@@ -153,5 +153,25 @@
   }
   .row {
     grid-template-columns: 92px minmax(0, 1fr) 64px;
+  }
+  /* Two long names share the control and wrap inside it. */
+  .seg {
+    flex: 0 1 auto;
+    min-width: 0;
+  }
+  .opt {
+    display: grid;
+    align-items: center;
+    text-align: center;
+    white-space: normal;
+  }
+}
+/* A tall phone window has room for the paths the credit comes from, under the chart. */
+@container scene (max-width: 660px) and (min-height: 540px) {
+  .body {
+    grid-template-rows: auto minmax(0, 1fr);
+  }
+  .paths {
+    display: block;
   }
 }

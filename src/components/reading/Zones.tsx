@@ -8,7 +8,7 @@ import s from "./zones.module.css";
  */
 export function Zones({ zones }: { zones: { label: string; tz: string; cities: string[] }[] }) {
   return (
-    <aside className={s.card} aria-label="Local time in each market's zone" data-spot="">
+    <aside className={s.card} aria-label="Local time in each market’s zone" data-spot="">
       <p className={s.title}>Local time, east to west</p>
       <ol className={s.list} role="list">
         {zones.map((z) => (

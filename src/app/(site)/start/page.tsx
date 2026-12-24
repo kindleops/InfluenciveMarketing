@@ -44,7 +44,7 @@ export default function StartPage() {
             Let’s build what <em>does the work.</em>
           </h1>
           <p className={styles.lead}>
-            Six short questions, plus optional detail.{" "}
+            About three minutes. One step is optional.{" "}
             {brand.email && (
               <>
                 Prefer email? Write to{" "}

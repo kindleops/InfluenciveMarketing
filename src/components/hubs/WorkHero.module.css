@@ -34,7 +34,7 @@
 .mark {
   margin: 0;
   font-family: var(--font-mono);
-  font-size: var(--fs-micro);
+  font-size: var(--fs-label);
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--plat-dim);
@@ -52,10 +52,12 @@
 .line {
   display: block;
 }
+/* The tag is tilted, so it is highest under the end of the line above: the
+   space has to clear the tail of that line's comma. */
 .tagLine {
   display: flex;
   align-items: center;
-  margin-top: 0.12em;
+  margin-top: 0.24em;
 }
 .string {
   flex: 0 0 auto;

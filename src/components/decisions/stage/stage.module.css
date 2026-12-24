@@ -247,8 +247,8 @@
     0 4px 10px -4px rgb(23 25 29 / 0.2);
 }
 .view[data-aside] .main {
-  /* The card overlaps the window's edge by about 40px, for depth, not over its columns. */
-  right: calc(min(30%, 300px) - 22px);
+  /* The window ends 12px before the card: its last column is where the answers are, so nothing sits on it. */
+  right: calc(min(30%, 300px) + 30px);
 }
 .panel[data-on] .aside {
   animation: lift calc(560ms * var(--pace-d)) var(--st-ease) calc(var(--aside-at, 900ms) * var(--pace)) both;
@@ -294,7 +294,7 @@
 }
 /* With a card on the right, the window behind stops where the one in front does. */
 .canvas:has(.panel[data-on] .view[data-aside]) .panel[data-behind] .main {
-  right: calc(min(30%, 300px) - 22px);
+  right: calc(min(30%, 300px) + 30px);
 }
 .panel[data-stacked] .main {
   top: 30px;
@@ -456,20 +456,46 @@
   .main {
     inset: 8px 8px 0;
   }
-  .view[data-aside] .main {
-    right: 8px;
+  /*
+   * A phone has no room beside the window, so the card sits under it and the
+   * window takes the rest. A film with a card (or a document whose comments
+   * sit under its page) is that much taller, in every scene, so nothing moves
+   * as it plays.
+   */
+  .stage:has([data-comments]) {
+    --st-h: 580px;
   }
-  .aside {
-    left: 26px;
-    right: 10px;
-    bottom: 10px;
+  .stage:has(.view[data-aside]) {
+    --st-h: 640px;
+  }
+  .view[data-aside] {
+    display: grid;
+    grid-template-rows: minmax(0, 1fr) auto;
+    gap: 8px;
+    padding: 8px;
+  }
+  .view[data-aside] .main,
+  .panel[data-stacked] .view[data-aside] .main {
+    position: relative;
+    inset: auto;
+    border-radius: 10px;
+  }
+  .view[data-aside] .aside {
+    position: relative;
+    inset: auto;
     width: auto;
-    max-height: 48%;
+    max-height: none;
   }
 }
 @media (max-width: 360px) {
   .stage {
     --st-h: 440px;
+  }
+  .stage:has([data-comments]) {
+    --st-h: 640px;
+  }
+  .stage:has(.view[data-aside]) {
+    --st-h: 680px;
   }
   /* Four scene names still read whole on the narrowest phones. */
   .tab {

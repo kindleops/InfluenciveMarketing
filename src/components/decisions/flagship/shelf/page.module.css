@@ -1,9 +1,10 @@
 /* The work under the shelf (CustomAiPage.tsx): three parts set large, then three that depend, on the indigo ground. */
 .work {
   color: var(--env-ink);
+  /* Each light is gone before the section's first and last row, or it would end there in a straight line. */
   background:
-    radial-gradient(70% 40% at 0 30%, rgb(62 76 176 / 0.55), rgb(62 76 176 / 0) 100%),
-    radial-gradient(46% 34% at 100% 88%, rgb(226 158 142 / 0.34), rgb(226 158 142 / 0) 100%),
+    radial-gradient(70% 28% at 0 34%, rgb(62 76 176 / 0.55), rgb(62 76 176 / 0) 100%),
+    radial-gradient(46% 24% at 100% 74%, rgb(226 158 142 / 0.34), rgb(226 158 142 / 0) 100%),
     linear-gradient(180deg, #0b0b0f, #171838 26%, #1c1c44 70%, #0b0b0f);
 }
 .wrap {

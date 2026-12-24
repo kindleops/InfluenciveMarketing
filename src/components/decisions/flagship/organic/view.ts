@@ -105,7 +105,7 @@ export function look(id: NodeId, s: OrganicSite, st: St): Look {
     case "schema": {
       const on = slot === s.schema.page;
       const errors = s.schema.lines.filter((l) => l.bad?.level === "error").length;
-      return { tone: on ? (st.fixed ? "ok" : "bad") : "none", label, seen: true, em: on ? "focus" : "dim", chip: on ? (st.fixed ? "valid" : `${errors} errors`) : undefined };
+      return { tone: on ? (st.fixed ? "ok" : "bad") : "none", label, seen: true, em: on ? "focus" : "dim", chip: on ? (st.fixed ? "valid" : `${errors} ${errors === 1 ? "error" : "errors"}`) : undefined };
     }
     case "index": {
       const ix = indexOf(slot, st.fixed);

@@ -55,9 +55,9 @@
 .property {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 6px;
   margin-bottom: 10px;
-  padding: 8px 10px;
+  padding: 8px 7px;
   border: 1px solid var(--line);
   border-radius: 8px;
   font-weight: 560;
@@ -156,10 +156,11 @@
   letter-spacing: -0.01em;
   line-height: 1.15;
 }
+/* Gives way before the table does, so a short window keeps its rows. */
 .chart {
   position: relative;
-  height: 96px;
-  flex: none;
+  flex: 0 1000 96px;
+  min-height: 64px;
 }
 .chart svg {
   display: block;
@@ -202,10 +203,23 @@
   from { clip-path: inset(0 100% 0 0); }
   to { clip-path: inset(0 0 0 0); }
 }
+/* Rows that don't fit wrap into a hidden second column: the table ends on a whole row. */
 .table {
   display: flex;
-  flex-direction: column;
+  flex-flow: column wrap;
+  align-content: flex-start;
   min-height: 0;
+  overflow: hidden;
+}
+.table > *,
+.table::after {
+  flex: none;
+  width: 100%;
+}
+/* A little slack, so a fraction of a pixel never costs a row. */
+.table::after {
+  content: "";
+  height: 3px;
 }
 .tabs {
   display: flex;
@@ -290,6 +304,15 @@
 .barNo { background: #9aa0a6; }
 .barOk { background: #137333; }
 
+@container scene (min-width: 641px) and (max-height: 440px) {
+  .main {
+    gap: 8px;
+    padding: 10px 18px 6px;
+  }
+  .row {
+    min-height: 30px;
+  }
+}
 @container scene (max-width: 640px) {
   .body {
     grid-template-columns: minmax(0, 1fr);
@@ -322,6 +345,10 @@
   }
 }
 @container scene (max-width: 380px) {
+  .main {
+    padding: 10px 12px;
+    gap: 6px;
+  }
   .metrics:not([data-two]) .metric:nth-child(3) {
     display: none;
   }

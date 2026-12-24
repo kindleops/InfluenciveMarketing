@@ -37,7 +37,7 @@ export const aiOverviews: Research = {
     { type: "p", text: "Google's AI Overviews, and conversational search products that answer in paragraphs, do the same basic thing. They take a question, retrieve a set of pages, and write a summary with links back to some of those sources. For a searcher who wanted a definition, a quick fact or a short explanation, the summary is often enough. They read it and leave." },
     { type: "p", text: "That removes a class of visit that many content programs were built on. A page that ranked well for \"what is X\" used to collect a steady stream of readers. Some of those readers now get what they need without clicking. The ranking may hold while the traffic thins." },
     { type: "p", text: "Three other things changed with it. Being cited inside the AI answer is a new kind of visibility, separate from ranking in the list below it. Reporting got murkier, because impressions can hold steady while clicks fall. And the value of generic explainer content dropped sharply, because it is exactly what a summary replaces." },
-    { type: "figure", title: "How an AI answer is built", caption: "A simplified view of the mechanics, left to right. Every stage before the answer depends on ordinary search fundamentals; only the last stage decides whether a visit happens.", figure: { kind: "flow", steps: [
+    { type: "figure", title: "How an AI answer is built", caption: "A simplified view of the mechanics, top to bottom. Every stage before the answer depends on ordinary search fundamentals; only the last stage decides whether a visit happens.", figure: { kind: "flow", steps: [
       { label: "Query", detail: "A searcher asks a question, often longer and more specific than a classic keyword." },
       { label: "Retrieval", detail: "The system pulls candidate pages from its index. Pages that can't be crawled or indexed are never candidates." },
       { label: "Selection", detail: "It favors pages that answer clearly and come from sources it has reason to trust." },
@@ -71,7 +71,7 @@ export const aiOverviews: Research = {
     { type: "h2", text: "Measure it in a way that survives the new page" },
     { type: "p", text: "A falling organic sessions line is no longer enough to judge a program. It may mean the work is failing. It may mean informational clicks are being absorbed while the queries that matter are growing. You need to see which." },
     { type: "p", text: "Google's documentation says traffic from its AI features is counted within the ordinary Search Console performance data, not reported as a separate line. That means you can't isolate it directly, but you can segment around it. The useful cuts are these." },
-    { type: "checklist", items: [
+    { type: "list", items: [
       "Search Console clicks and impressions by query class: branded, commercial, simple informational, complex informational. Tag queries with regular-expression filters and track each class on its own.",
       "Branded search volume over time. It is the clearest signal that the market knows your name, and it is the demand least exposed to AI answers.",
       "Click-through rate by query class. Impressions holding while clicks fall on simple queries is expected; the same pattern on commercial queries is a problem.",

@@ -197,7 +197,7 @@ export default function Hero({ data }: { data: HeroData }) {
           </div>
 
           <div className={s.trace}>
-            <h2>Pipeline trace · Kestrel Labs (example)</h2>
+            <p className={s.traceHead}>Pipeline trace · Kestrel Labs (example)</p>
             <ol>
               <li>
                 <span>D0</span>Trial from the pricing page

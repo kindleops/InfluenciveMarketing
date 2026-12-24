@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import type { CSSProperties } from "react";
+import type { CSSProperties, ReactNode } from "react";
 import { WORK_KIND, WORK_KIND_ORDER, WORK_STAGE, getWork, work, workName, workOfKind, type WorkItem } from "@/content/work";
 import { published } from "@/seo/registry";
 import { CaseFileHero } from "@/components/hubs/CaseFileHero";
@@ -10,7 +10,6 @@ import { ShowcaseBody } from "@/components/work/ShowcaseBody";
 import { ProjectCTA } from "@/components/home/ProjectCTA";
 import { Quote } from "@/components/proof/Proof";
 import { JsonLd } from "@/components/seo/blocks";
-import { Eyebrow } from "@/components/ui/Typography";
 import { Section } from "@/components/ui/Surface";
 import { breadcrumbLd, organization } from "@/seo/jsonld";
 import { abs, pageMetadata } from "@/seo/site";
@@ -68,6 +67,20 @@ function splitLead(text: string): [string, string] {
   if (text.length < 220) return [text, ""];
   const i = text.search(/(?<=[.!?])\s/);
   return i < 0 ? [text, ""] : [text.slice(0, i), text.slice(i + 1)];
+}
+
+/** A section's heading, at the top of its left column: the number, then the words. */
+function SectionHead({ id, no, children }: { id: string; no: string; children: ReactNode }) {
+  return (
+    <div className={styles.head} data-reveal="fade">
+      <span className={styles.headNo} aria-hidden="true">
+        ({no})
+      </span>
+      <h2 id={id} className={styles.headTitle}>
+        {children}
+      </h2>
+    </div>
+  );
 }
 
 export default async function WorkDetail({ params }: Props) {
@@ -143,10 +156,10 @@ export default async function WorkDetail({ params }: Props) {
 
           <Section tone="dark" labelledBy="challenge-title">
             <div className={styles.editorial}>
-              <Eyebrow index={idx()}>
-                <span id="challenge-title">{item.kind === "internal" || item.kind === "product" ? "Why we built it" : "The challenge"}</span>
-              </Eyebrow>
-              <div>
+              <SectionHead id="challenge-title" no={idx()}>
+                {item.kind === "internal" || item.kind === "product" ? "Why we built it" : "The challenge"}
+              </SectionHead>
+              <div className={styles.opening}>
                 <p className={styles.statement} data-reveal="up">
                   {lead}
                 </p>
@@ -161,14 +174,14 @@ export default async function WorkDetail({ params }: Props) {
 
           <Section tone="raised" labelledBy="approach-title">
             <div className={styles.editorial}>
-              <Eyebrow index={idx()}>
-                <span id="approach-title">{item.kind === "concept" ? "The approach we would take" : "The approach"}</span>
-              </Eyebrow>
-              <ol className={styles.steps} role="list" data-stagger="">
+              <SectionHead id="approach-title" no={idx()}>
+                {item.kind === "concept" ? "The approach we would take" : "The approach"}
+              </SectionHead>
+              <ol className={styles.steps} role="list" data-stagger="" data-count={item.approach.length}>
                 {item.approach.map((a, k) => (
                   <li key={a.step}>
                     <span className={styles.stepIdx}>{String(k + 1).padStart(2, "0")}</span>
-                    <p className={styles.stepName}>{a.step}</p>
+                    <h3 className={styles.stepName}>{a.step}</h3>
                     <p className={styles.stepDetail}>{a.detail}</p>
                   </li>
                 ))}
@@ -178,13 +191,13 @@ export default async function WorkDetail({ params }: Props) {
 
           <Section tone="dark" labelledBy="system-title">
             <div className={styles.editorial}>
-              <Eyebrow index={idx()}>
-                <span id="system-title">{item.kind === "concept" ? "The system we would build" : "The system built"}</span>
-              </Eyebrow>
+              <SectionHead id="system-title" no={idx()}>
+                {item.kind === "concept" ? "The system we would build" : "The system built"}
+              </SectionHead>
               <div className={styles.system}>
                 {item.system.map((s, k) => (
                   <div key={s.name} className={styles.component} data-reveal="up" style={{ "--reveal-delay": `${(k % 2) * 80}ms` } as CSSProperties}>
-                    <p className={styles.componentName}>{s.name}</p>
+                    <h3 className={styles.componentName}>{s.name}</h3>
                     <p className={styles.componentDetail}>{s.detail}</p>
                   </div>
                 ))}
@@ -194,9 +207,9 @@ export default async function WorkDetail({ params }: Props) {
 
           <Section tone="lit" labelledBy="measure-title">
             <div className={styles.editorial}>
-              <Eyebrow index={idx()}>
-                <span id="measure-title">{results.length ? "Results" : kind.measure}</span>
-              </Eyebrow>
+              <SectionHead id="measure-title" no={idx()}>
+                {results.length ? "Results" : kind.measure}
+              </SectionHead>
               {results.length ? (
                 <dl className={styles.results}>
                   {results.map((r) => (
@@ -209,7 +222,7 @@ export default async function WorkDetail({ params }: Props) {
                   ))}
                 </dl>
               ) : (
-                <div>
+                <div className={styles.opening}>
                   <p className={styles.measureLead} data-reveal="up">
                     {item.kind === "concept"
                       ? "Each signal would be baselined before work begins and reported against throughout, so the system is judged on what it changes, not what it delivers."
@@ -236,9 +249,9 @@ export default async function WorkDetail({ params }: Props) {
           {item.evidence.length > 0 && (
             <Section tone="dark" labelledBy="evidence-title">
               <div className={styles.editorial}>
-                <Eyebrow index={idx()}>
-                  <span id="evidence-title">What supports this</span>
-                </Eyebrow>
+                <SectionHead id="evidence-title" no={idx()}>
+                  What supports this
+                </SectionHead>
                 <ul className={styles.evidence} role="list">
                   {item.evidence.map((e) => (
                     <li key={e.claim} data-reveal="up">
@@ -255,9 +268,9 @@ export default async function WorkDetail({ params }: Props) {
           {item.shots && item.shots.length > 0 && (
             <Section tone="dark" labelledBy="shots-title">
               <div className={styles.editorial}>
-                <Eyebrow index={idx()}>
-                  <span id="shots-title">The software, running</span>
-                </Eyebrow>
+                <SectionHead id="shots-title" no={idx()}>
+                  The software, running
+                </SectionHead>
                 <p className={styles.shotsNote}>Captured from local runs on synthetic data. No customer, financial or personal records appear.</p>
                 <div className={styles.shots}>
                   {item.shots.map((x) => (
@@ -275,9 +288,9 @@ export default async function WorkDetail({ params }: Props) {
           {related.length > 0 && (
             <Section tone="dark" labelledBy="services-title">
               <div className={styles.editorial}>
-                <Eyebrow index={idx()}>
-                  <span id="services-title">The services it demonstrates</span>
-                </Eyebrow>
+                <SectionHead id="services-title" no={idx()}>
+                  The services it demonstrates
+                </SectionHead>
                 <ul className={styles.related} role="list">
                   {related.map((r) => (
                     <li key={r.slug}>

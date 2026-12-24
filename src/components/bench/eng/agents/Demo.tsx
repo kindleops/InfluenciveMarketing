@@ -28,17 +28,19 @@ const TRACE: Span[] = [
   { name: "policy.search", kind: "tool", start: 1.2, dur: 0.4, io: [["query", "defective item refund"], ["found", "Defects covered for one year"], ["source", "returns-policy.md §3"]] },
   { name: "decide", kind: "model", start: 1.6, dur: 1.1, io: [["reading", "Defect, within cover"], ["action", "Full refund, no return needed"]] },
   { name: "refunds.draft", kind: "tool", start: 2.7, dur: 0.2, io: [["amount", "$289.00"], ["reason", "Defective pole"]] },
-  { name: "approval", kind: "person", start: 2.9, dur: 3.1, io: [["rule", "Refunds over $150 need a person"], ["by", "Jordan K., support lead"]] },
+  { name: "approval", kind: "person", start: 2.9, dur: 3.1, io: [["rule", "Over $150, a person approves"], ["by", "Jordan K., support lead"]] },
   { name: "refunds.issue", kind: "tool", start: 6.0, dur: 0.3, io: [["status", "Issued"], ["refund", "re_7Hq2 · $289.00"]] },
   { name: "reply", kind: "model", start: 6.3, dur: 0.6, io: [["to", "Customer, by email"], ["cites", "returns-policy.md §3"]] },
 ];
 const RUN = 6.9;
+/** Of that, the time it stood waiting for a person: not the agent's to count as speed. */
+const WAIT = TRACE.reduce((t, sp) => t + (sp.kind === "person" ? sp.dur : 0), 0);
 
 const GATES = [
   { name: "Tools", rule: "orders.lookup, policy.search, refunds.draft, refunds.issue", ok: true },
   { name: "Steps", rule: "4 of 12 allowed", ok: true },
   { name: "Spend", rule: "$0.02 of $0.20 per run", ok: true },
-  { name: "Amount", rule: "refunds.issue over $500 needs a person", ok: false },
+  { name: "Amount", rule: "Over $150, a person approves. Over $500, a person takes over.", ok: false },
 ];
 
 const EVALS = [
@@ -90,7 +92,7 @@ function Trace({ beat, seek }: { beat: number; seek: Seek }) {
           <p>I’m sorry about the pole. Defects are covered for a year, so I’ve refunded {usd(289)} to your card. No need to send the tent back.</p>
         </div>
         <p className={s.convoFoot}>
-          Resolved in <b>{RUN} s</b> · 8 spans · <b>$0.02</b>
+          Agent <b>{(RUN - WAIT).toFixed(1)} s</b> · waiting for a person <b>{WAIT.toFixed(1)} s</b> · <b>$0.02</b>
         </p>
       </div>
       <div className={s.waterfall}>

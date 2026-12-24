@@ -20,7 +20,7 @@ const ROWS: { from: string; to: string; a: "404" | "chain" | "ok" }[] = [
 export function RedirectsPlate({ bare }: { bare?: boolean }) {
   const unmapped = ROWS.filter((r) => r.a === "404").length;
   return (
-    <Plate label="A migration's redirect map, before and after it is finished" caption="Every old URL goes straight to its final new one: no dead ends, no chains." bare={bare}>
+    <Plate label="A migration’s redirect map, before and after it is finished" caption="Every old URL goes straight to its final new one: no dead ends, no chains." bare={bare}>
       <Win title="Redirect map" meta="old site → new site" glyph={<Glyph />}>
         <div className={s.table} role="table" aria-label="Redirect map">
           <div className={s.head} role="row">

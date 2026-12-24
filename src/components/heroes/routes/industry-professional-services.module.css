@@ -139,8 +139,8 @@
   display: flex;
   justify-content: space-between;
   font-family: var(--font-mono);
-  font-size: 0.625rem;
-  letter-spacing: 0.12em;
+  font-size: 0.75rem;
+  letter-spacing: 0.05em;
   text-transform: uppercase;
   color: var(--quiet);
 }
@@ -336,15 +336,16 @@
     margin-top: 1.5rem;
   }
   .desk {
-    height: 26.5rem;
+    height: 30.75rem;
     margin-top: 2.25rem;
   }
   .card {
     width: 16rem;
     padding: 0.9rem 1rem;
   }
+  /* Below the card, clear of its last line. */
   .folio {
-    top: 10.5rem;
+    top: 14.75rem;
     bottom: auto;
   }
   .cardTitle {

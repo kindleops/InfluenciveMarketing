@@ -34,7 +34,8 @@
   font-size: 0.8125rem;
   color: #5f6167;
 }
-.input input {
+.input input,
+.input textarea {
   min-width: 0;
   height: 44px;
   padding: 0 12px;
@@ -48,7 +49,17 @@
     border-color 160ms ease,
     box-shadow 160ms ease;
 }
-.input input:focus {
+/* As tall as the address it holds, two lines at the least. */
+.input textarea {
+  height: auto;
+  min-height: calc(2lh + 20px);
+  padding: 9px 12px;
+  line-height: 1.45;
+  resize: none;
+  field-sizing: content;
+}
+.input input:focus,
+.input textarea:focus {
   outline: none;
   border-color: #2f45c8;
   box-shadow: 0 0 0 3px rgb(47 69 200 / 0.15);
@@ -129,8 +140,16 @@
     grid-column: 1 / -1;
   }
 }
+/* The narrowest phones: the label above, so the names fit too. */
+@media (max-width: 384px) {
+  .input {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 4px;
+  }
+}
 @media (prefers-reduced-motion: reduce) {
-  .input input {
+  .input input,
+  .input textarea {
     transition: none;
   }
 }
