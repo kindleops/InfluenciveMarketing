@@ -1,5 +1,7 @@
 # HANDOFF — Ascervon identity (final) · 16 December 2026
 
+> **24 December 2026: start with [`docs/handoff/WORKSTREAMS.md`](docs/handoff/WORKSTREAMS.md).** It says which branch to use and who owns which folders. The branch names and next steps below are out of date.
+
 Read this first if you are a new Claude account or a new agent. It is self-contained: you do not need the previous conversation.
 
 **The brand is locked.** The founder approved the final identity on 16 Dec 2026 and closed creative exploration. Do **not** start a Round IV, propose alternative marks, or redesign the symbol or wordmark. Work from here is execution only.

@@ -1,5 +1,7 @@
 # START HERE: Ascervon handoff (updated 17 Dec 2026)
 
+> **24 December 2026: start with [`docs/handoff/WORKSTREAMS.md`](WORKSTREAMS.md).** It says which branch to use and who owns which folders. The branch names and next steps below are out of date.
+
 > **Latest, 17 Dec 2026 evening: start with `PROPAGATION-HANDOFF.md` in this folder.** The four benchmarks
 > were approved ("Looks good proceed with all other pages now") and the design is being carried to every
 > other page. Working branch: `claude/loving-cannon-bhhg8v`; unmerged families are on `prop/*` branches.
