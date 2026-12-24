@@ -82,7 +82,7 @@ function lengthOf(t: string): "short" | "mid" | "long" {
 }
 
 /** Keeps hyphenated words (multi-location) from breaking at the hyphen; the text is unchanged. */
-function keepWhole(t: string): ReactNode {
+export function keepWhole(t: string): ReactNode {
   return t.split(/(\S+-\S+)/).map((part, i) =>
     i % 2 ? (
       <span key={i} className={s.whole}>

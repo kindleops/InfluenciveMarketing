@@ -387,8 +387,8 @@
   .tab {
     padding: 0.625rem 0.5rem 0 0;
   }
-  /* Four scenes share the line by the length of their names. */
-  .tabs[data-count="4"] .tab {
+  /* Many scenes, or one with a long name, share the line by the length of their names. */
+  .tabs[data-names] .tab {
     flex: 1 1 auto;
   }
   .tabLabel {
@@ -458,7 +458,7 @@
   .bar {
     column-gap: 0.625rem;
   }
-  .tabs[data-count="4"] .tab {
+  .tabs[data-names] .tab {
     padding-right: 0.25rem;
   }
 }

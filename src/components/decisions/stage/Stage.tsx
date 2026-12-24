@@ -194,6 +194,8 @@ export function Stage({
 
   const run = seen && !still;
   const ctx: Ctx = { active: scenes[index].key, run, still, token, rest };
+  // In a hand, scenes share the line evenly while every name fits its share.
+  const byName = scenes.length > 3 || scenes.some((sc) => sc.label.length > 12);
 
   return (
     <StageContext.Provider value={ctx}>
@@ -216,7 +218,7 @@ export function Stage({
               {identity.line && <span className={s.idLine}>{identity.line}</span>}
             </p>
           )}
-          <div className={s.tabs} role="tablist" aria-label="Scenes" onKeyDown={onKey} data-count={scenes.length}>
+          <div className={s.tabs} role="tablist" aria-label="Scenes" onKeyDown={onKey} data-names={byName ? "" : undefined}>
             {scenes.map((sc, i) => (
               <button
                 key={sc.key}

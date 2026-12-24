@@ -4,6 +4,7 @@ import { Onward, Questions as Asked, Room, type Ground, type LinkGroup } from "@
 import o from "@/components/optic/optic.module.css";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { faqLd } from "@/seo/jsonld";
+import { keepWhole } from "./Hero";
 import s from "./lower.module.css";
 
 /*
@@ -173,7 +174,7 @@ export function Index({ items }: { items: { href: string; title: string; text: s
       {items.map((it) => (
         <li key={it.href}>
           <Link href={it.href}>
-            <span className={o.title}>{it.title}</span>
+            <span className={o.title}>{keepWhole(it.title)}</span>
             <span className={o.body}>{it.text}</span>
           </Link>
         </li>
