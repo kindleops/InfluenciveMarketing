@@ -1,0 +1,302 @@
+/*
+ * The intake desk's record, on white paper in the morning. It starts on the
+ * page's left edge and runs off the right and the bottom. The ink over the
+ * names in the index is the firm's: what it holds is not for us to read.
+ */
+.desk {
+  --sheet-ink: #15151b;
+  /* The height of one filed name with the air under it. */
+  --slot: 36px;
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2.25rem 4rem;
+  margin: clamp(2.25rem, 1.8rem + 1.8vw, 3.5rem) 0 0;
+  padding: 1.5rem var(--edge) 0;
+  color: var(--sheet-ink);
+  background: #fefdfb;
+  box-shadow:
+    0 1px 1px rgb(12 12 30 / 0.14),
+    0 -1px 0 rgb(255 255 255 / 0.9),
+    0 18px 40px -18px rgb(12 12 60 / 0.3),
+    0 60px 120px -40px rgb(12 12 60 / 0.4);
+}
+
+/* ---- The record ------------------------------------------------------------ */
+.doors {
+  display: grid;
+  gap: 0 1.75rem;
+}
+.doors > div {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 1.35rem;
+}
+.doors button {
+  min-height: 44px;
+  color: var(--ink-2);
+  font-size: 1.0625rem;
+  text-align: left;
+  text-decoration: underline transparent 2px;
+  text-underline-offset: 0.45em;
+  transition:
+    color var(--m-micro) var(--e-fade),
+    text-decoration-color var(--m-interface) var(--e-fade);
+}
+.doors button:hover {
+  color: var(--ink);
+}
+.doors button[aria-pressed="true"] {
+  color: var(--ink);
+  font-weight: 560;
+  text-decoration-color: var(--focus);
+}
+.names {
+  display: grid;
+  gap: 0.1em;
+  margin: 1.25rem 0 0;
+  font-family: var(--font-newsreader), Georgia, serif;
+  font-size: clamp(2.375rem, 1.6rem + 2.3vw, 3.75rem);
+  font-weight: 440;
+  letter-spacing: -0.035em;
+  line-height: 1.02;
+}
+.names span {
+  overflow-wrap: anywhere;
+}
+.facts {
+  margin: 1.4rem 0 0;
+}
+.facts div {
+  display: grid;
+  grid-template-columns: 7.5rem minmax(0, 1fr);
+  gap: 0 1rem;
+  padding-block: 0.55rem;
+  border-top: 1px solid var(--line);
+  font-size: 1.0625rem;
+  line-height: 1.4;
+}
+.facts dt {
+  color: var(--ink-2);
+}
+.facts dd {
+  margin: 0;
+}
+.verdict {
+  min-height: 9.5rem;
+  margin-top: 0.4rem;
+  padding-top: 1.35rem;
+  border-top: 1px solid var(--line);
+}
+.verdict p + p {
+  max-width: 46ch;
+  margin-top: 0.45rem;
+}
+.suppose {
+  min-height: 48px;
+  margin: 0.35rem 0 1.5rem;
+  font-size: 1.0625rem;
+  font-weight: 510;
+  text-align: left;
+  text-decoration: underline color-mix(in oklab, currentColor 40%, transparent) 1px;
+  text-underline-offset: 0.3em;
+}
+.suppose:hover {
+  text-decoration-color: currentColor;
+}
+
+/* ---- The index --------------------------------------------------------------- */
+.index {
+  min-width: 0;
+}
+.columns {
+  display: grid;
+  gap: 0 2.25rem;
+  margin-top: 0.9rem;
+}
+.columns ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.columns li {
+  display: grid;
+  grid-template-columns: 1.6rem minmax(0, 1fr);
+  padding-bottom: 14px;
+}
+.columns b {
+  font-family: var(--font-newsreader), Georgia, serif;
+  font-size: 1.125rem;
+  font-weight: 500;
+  line-height: 26px;
+}
+.columns i {
+  display: block;
+  height: 15px;
+  margin: 5px 0 11px;
+  background: var(--sheet-ink);
+}
+/* A name of the visitor's, filed: the rows part to let it in. */
+.filed {
+  display: grid;
+  justify-content: start;
+  margin: 0 -2.1rem 6px -8px;
+}
+.filed span {
+  overflow: hidden;
+  padding: 0 8px;
+  background: #dedcfa;
+  font-size: 1rem;
+  font-weight: 530;
+  letter-spacing: -0.012em;
+  line-height: 30px;
+  overflow-wrap: anywhere;
+  transition: background var(--m-interface) var(--e-fade);
+}
+.filed em {
+  margin-left: 0.25em;
+  color: rgb(17 17 24 / 0.74);
+  font-size: 0.8125rem;
+  font-style: normal;
+  font-weight: 400;
+}
+.filed[data-hit] span {
+  background: #ffcfb0;
+}
+/* Their place is kept from the start, so nothing below them moves: the ink closes over it, then parts. */
+.desk[data-arm] .filed {
+  clip-path: inset(50% 0);
+}
+.desk[data-arm] .filed ~ i {
+  translate: 0 calc(-1 * var(--slot));
+}
+.desk[data-in] .filed {
+  transition: clip-path var(--m-transform) var(--e-settle) 350ms;
+}
+.desk[data-in] .filed ~ i {
+  transition: translate var(--m-transform) var(--e-settle) 350ms;
+}
+
+/*
+ * On a phone the index is open at the two letters that matter, and the names
+ * are read there, large, between the ink: they are not printed twice. The
+ * facts are the ones the visitor wrote on the form a thumb's length above.
+ */
+@media (max-width: 699px) {
+  .record {
+    display: contents;
+  }
+  .desk {
+    --slot: 51px;
+    gap: 0;
+    margin-top: 2rem;
+    padding-top: 1.25rem;
+  }
+  .doors > div {
+    justify-content: space-between;
+  }
+  .names,
+  .facts {
+    display: none;
+  }
+  .index {
+    margin: 1.4rem 0 0;
+  }
+  .verdict,
+  .suppose {
+    order: 1;
+  }
+  .columns li:not(:has(.filed)),
+  .columns i ~ i ~ i {
+    display: none;
+  }
+  .columns li {
+    padding-bottom: 6px;
+  }
+  .filed {
+    margin: -2px 0 9px -8px;
+  }
+  .filed span {
+    font-family: var(--font-newsreader), Georgia, serif;
+    font-size: 1.875rem;
+    font-weight: 440;
+    letter-spacing: -0.03em;
+    line-height: 44px;
+  }
+  .filed em {
+    font-family: var(--font-sans);
+    font-size: 0.875rem;
+    letter-spacing: 0;
+  }
+  .verdict {
+    min-height: 8.4rem;
+    margin-top: 0;
+    padding-top: 1.1rem;
+  }
+  .verdict p + p {
+    margin-top: 0.35rem;
+    font-size: 1rem;
+    line-height: 1.5;
+  }
+  .suppose {
+    margin: 0 0 0.75rem;
+  }
+}
+/* A tablet shows those letters and the ones on either side. */
+@media (min-width: 700px) and (max-width: 1179px) {
+  .columns ul:not(:has(.filed)),
+  .columns li:not(:has(.filed), :has(+ li .filed), li:has(.filed) + li) {
+    display: none;
+  }
+}
+@media (min-width: 700px) {
+  .desk {
+    margin-left: var(--left);
+    padding: 2.5rem 0 0 2.75rem;
+  }
+  .columns {
+    grid-auto-columns: minmax(0, 1fr);
+    grid-auto-flow: column;
+    padding-right: 2.75rem;
+  }
+}
+@media (min-width: 1180px) {
+  .verdict {
+    min-height: 7.9rem;
+  }
+  .verdict p + p {
+    max-width: none;
+  }
+  .desk {
+    grid-template-columns: minmax(0, 32rem) minmax(0, 1fr);
+    height: 42.5rem;
+    overflow: hidden;
+    padding: 2.5rem 0 0 3.25rem;
+  }
+}
+
+/* ---- Morning -------------------------------------------------------------------- */
+.day {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  overflow: hidden;
+  pointer-events: none;
+  mix-blend-mode: multiply;
+}
+.day img {
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  object-fit: cover;
+  object-position: 0 100%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .doors button,
+  .filed,
+  .filed ~ i,
+  .filed span {
+    transition: none !important;
+  }
+}

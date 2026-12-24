@@ -55,10 +55,6 @@
   line-height: 0.96;
   text-wrap: balance;
 }
-.h2 em {
-  font-style: normal;
-  color: color-mix(in oklab, var(--env-em) 66%, #fff);
-}
 .lead {
   margin: 0;
   max-width: 46ch;
@@ -94,8 +90,15 @@
   --rail: 60px;
   /* The glass runs a little past the paper, for its own words. */
   --lip: 30px;
+  /* The sentence, and the room kept for it: it can leave its place and nothing moves. */
+  --says: clamp(1.1875rem, 0.9rem + 1vw, 1.75rem);
+  --says-h: calc(2.64 * var(--says));
   grid-area: 1 / 1;
   position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  column-gap: 40px;
+  align-content: start;
   padding: 8px var(--side) 72px;
   transition: opacity 420ms ease, transform 700ms var(--settle);
 }
@@ -118,13 +121,13 @@
   pointer-events: none;
 }
 
+/* Its three parts sit on the day's own grid, so the last of them can travel the length of the day. */
 .top {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  gap: 12px 40px;
-  align-items: end;
+  display: contents;
 }
 .site {
+  grid-area: 1 / 1;
+  align-self: end;
   margin: 0;
   display: flex;
   align-items: center;
@@ -153,15 +156,39 @@
   border-left: 1px solid var(--a-line);
 }
 .tally {
-  grid-column: 1 / -1;
-  margin: 0;
+  grid-area: 2 / 1 / 4 / -1;
+  align-self: start;
+  margin: 12px 0 0;
   max-width: 36em;
-  min-height: 2.64em;
-  font-size: clamp(1.1875rem, 0.9rem + 1vw, 1.75rem);
+  min-height: var(--says-h);
+  font-size: var(--says);
   line-height: 1.32;
   letter-spacing: -0.018em;
   color: var(--a-ink-2);
   text-wrap: pretty;
+}
+/* Under the header, on a plate of the header's own dark, for as long as the field and the limits are on screen. */
+.stage[data-docked] .tally {
+  position: sticky;
+  top: 78px;
+  z-index: 30;
+  max-width: none;
+  min-height: 0;
+  margin-inline: -18px;
+  padding: 11px 18px 12px;
+  border-radius: 16px;
+  font-size: 1.0625rem;
+  line-height: 1.36;
+  letter-spacing: -0.012em;
+  background: #1f1f3a;
+  box-shadow: inset 0 0 0 1px rgb(214 212 244 / 0.14), 0 18px 34px -18px rgb(4 4 20 / 0.8);
+  pointer-events: none;
+  animation: dock 260ms ease;
+}
+@keyframes dock {
+  from {
+    opacity: 0;
+  }
 }
 .toll b {
   font-weight: 500;
@@ -174,6 +201,8 @@
   color: var(--a-person);
 }
 .clock {
+  grid-area: 1 / 2;
+  align-self: end;
   display: flex;
   align-items: center;
   gap: 18px;
@@ -216,7 +245,9 @@
 /* ---- The plane ------------------------------------------------------------- */
 
 .plane {
-  margin-top: 20px;
+  grid-area: 2 / 1 / 3 / -1;
+  min-width: 0;
+  margin-top: calc(12px + var(--says-h) + 20px);
   display: grid;
   grid-template-columns: minmax(0, 1fr) 276px;
   grid-template-areas: "band band" "field rules" "across rules" "controls controls";
@@ -664,6 +695,8 @@
 /* ---- The reviewer's day ------------------------------------------------------ */
 
 .desk {
+  grid-area: 3 / 1 / 4 / -1;
+  min-width: 0;
   margin: 34px 0 0;
   display: grid;
   grid-template-columns: 220px minmax(0, 1fr);
@@ -1159,10 +1192,8 @@
 /* ---- Tablet ------------------------------------------------------------------------ */
 
 @media (max-width: 1100px) {
-  .tally {
-    min-height: 3.96em;
-  }
   .day {
+    --says-h: calc(3.96 * var(--says));
     --sw: 212px;
     --sh: 104px;
     --rail: 48px;
@@ -1279,13 +1310,12 @@
   .motif {
     display: none;
   }
-  .top {
-    grid-template-columns: minmax(0, 1fr);
-  }
   .site {
     flex-wrap: wrap;
   }
   .clock {
+    grid-area: 2 / 1;
+    margin-top: 12px;
     flex-wrap: wrap;
     justify-content: space-between;
     width: 100%;
@@ -1299,15 +1329,28 @@
     font-size: 2rem;
   }
   .tally {
-    min-height: 6.6em;
+    grid-area: 3 / 1 / 5 / -1;
+  }
+  .stage[data-docked] .tally {
+    min-height: calc(5.28em + 19px);
+    margin-inline: -10px;
+    padding: 9px 12px 10px;
+    font-size: 0.9375rem;
+    line-height: 1.32;
+  }
+  .desk {
+    grid-area: 4 / 1 / 5 / -1;
   }
   .day {
+    --says-h: calc(6.6 * var(--says));
+    grid-template-columns: minmax(0, 1fr);
     --sw: 158px;
     --sh: 70px;
     --rail: 40px;
   }
   .plane {
-    margin-top: 18px;
+    grid-area: 3 / 1 / 4 / -1;
+    margin-top: calc(12px + var(--says-h) + 18px);
   }
   .band {
     display: block;
@@ -1492,6 +1535,10 @@
 
 /* The narrowest phones: what no setting changes stands in rows, one to a line. */
 @media (max-width: 360px) {
+  /* The longest sentences take a sixth line here. */
+  .day {
+    --says-h: calc(7.92 * var(--says));
+  }
   .controls .radios button {
     padding: 0 3px;
     font-size: 0.75rem;

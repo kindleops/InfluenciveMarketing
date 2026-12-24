@@ -1,0 +1,530 @@
+/*
+ * The desk, the glass and the words beside them. Every length on the paper
+ * is a multiple of --u, one hundredth of an inch of it; ./desk.ts reads this
+ * layout and moves things from here by transform alone.
+ */
+.open {
+  position: relative;
+  isolation: isolate;
+  container-type: inline-size;
+  background: var(--ground);
+}
+
+/* A phone: the paper is wider than the screen and slides under the glass. */
+.open > * {
+  --pan: 1;
+  --close: 1;
+  --l: var(--edge);
+  --u: calc(100cqw / 500);
+  --px: calc(20px - 56 * var(--u));
+  --py: 30px;
+  --r: calc(150 * var(--u));
+  --rest-x: 502;
+  --rest-y: 190;
+  --slide: calc(100cqw * (0.36 + 0.21 * var(--rest-x) / 728) - var(--px) - var(--rest-x) * var(--u));
+}
+
+/* ---- The title ----------------------------------------------------------- */
+.copy {
+  position: relative;
+  z-index: 2;
+  padding: calc(var(--header-h) + clamp(1.75rem, 5svh, 3.5rem)) var(--l) 0;
+}
+.copy h1 span {
+  white-space: nowrap;
+}
+.copy h1 {
+  max-width: 6.6em;
+}
+.copy p {
+  max-width: 34ch;
+  margin-top: 1.1rem;
+}
+.copy > div {
+  margin-top: 1.4rem;
+}
+
+/* ---- The desk ------------------------------------------------------------ */
+.stage {
+  position: relative;
+  z-index: 1;
+  isolation: isolate;
+  overflow: hidden;
+  height: clamp(340px, 46svh, 440px);
+  margin-top: 1.25rem;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.world {
+  position: absolute;
+  inset: 0;
+  transform: translateX(clamp(min(0px, calc(100cqw - var(--px) - 850 * var(--u))), var(--slide), 0px));
+  transform-origin: 0 0;
+}
+.wood {
+  position: absolute;
+  inset: -12% auto auto -8%;
+  width: 230%;
+  height: 210%;
+  max-width: none;
+}
+.paper {
+  position: absolute;
+  left: var(--px);
+  top: var(--py);
+  width: calc(850 * var(--u));
+  height: calc(700 * var(--u));
+  transform-origin: 0 0;
+}
+.paper img {
+  position: absolute;
+  display: block;
+  max-width: none;
+}
+.paper[data-paper="invoice"] {
+  transform: rotate(-0.021rad);
+}
+.paper[data-paper="order"] {
+  transform: rotate(-0.0095rad);
+}
+.paper[data-paper="slip"] {
+  transform: rotate(-0.0275rad);
+}
+.sheet {
+  left: calc(-60 * var(--u));
+  top: calc(-60 * var(--u));
+  width: calc(970 * var(--u));
+  height: calc(820 * var(--u));
+}
+.ink {
+  left: 0;
+  top: 0;
+  width: calc(850 * var(--u));
+  height: calc(700 * var(--u));
+}
+.ink[data-foot] {
+  top: calc(484 * var(--u));
+  height: calc(216 * var(--u));
+}
+.pen {
+  position: absolute;
+  left: calc(628 * var(--u));
+  top: calc(546 * var(--u));
+  width: calc(184 * var(--u));
+  height: calc(86 * var(--u));
+  overflow: visible;
+}
+.pen path {
+  fill: none;
+  stroke: #25338f;
+  stroke-width: 2.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1 1.02;
+  animation: write 620ms cubic-bezier(0.5, 0, 0.3, 1) backwards;
+}
+.pen path:nth-child(2) {
+  animation-duration: 260ms;
+  animation-delay: 760ms;
+}
+.pen path:nth-child(3) {
+  animation-duration: 80ms;
+  animation-delay: 1060ms;
+}
+@keyframes write {
+  from {
+    stroke-dashoffset: 1.01;
+  }
+}
+/* On a phone the desk comes up out of the page's own dark. */
+.stage::after {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 56px;
+  background: linear-gradient(var(--ground), rgb(8 8 11 / 0.6) 40%, transparent);
+  pointer-events: none;
+}
+/* The lamp stays with the frame: papers move through its light. */
+.lamp {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  mix-blend-mode: multiply;
+  pointer-events: none;
+}
+
+/* ---- The glass ----------------------------------------------------------- */
+.glass {
+  position: absolute;
+  left: calc(var(--px) + var(--rest-x) * var(--u) - var(--r));
+  top: calc(var(--py) + var(--rest-y) * var(--u) - var(--r));
+  width: calc(2 * var(--r));
+  height: calc(2 * var(--r));
+  border-radius: 50%;
+  touch-action: none;
+  cursor: grab;
+}
+.glass:active {
+  cursor: grabbing;
+}
+.stage[data-led] .glass {
+  cursor: none;
+}
+/* The shadow and the light that leaves the glass: 2.6 radii each way, as traced. */
+.shade {
+  position: absolute;
+  left: -80%;
+  top: -80%;
+  width: 260%;
+  height: 260%;
+  max-width: none;
+  pointer-events: none;
+}
+.round,
+.canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.canvas {
+  opacity: 0;
+}
+.stage[data-live] .canvas {
+  opacity: 1;
+}
+/* Without WebGL: the same papers twice as large, in a round of plain glass. */
+.round {
+  overflow: hidden;
+  border-radius: 50%;
+}
+.stage[data-live] .round {
+  visibility: hidden;
+}
+.round::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background:
+    radial-gradient(closest-side, transparent 74%, rgb(20 20 44 / 0.12) 86%, rgb(14 14 34 / 0.5) 97%, rgb(8 8 20 / 0.7)),
+    linear-gradient(142deg, rgb(150 158 246 / 0.42), transparent 26%, transparent 74%, rgb(244 176 148 / 0.42)),
+    linear-gradient(142deg, rgb(138 144 255 / 0.2), rgb(160 164 255 / 0.12) 55%, rgb(255 190 156 / 0.16));
+  box-shadow:
+    inset 0 0 0 1px rgb(255 255 255 / 0.2),
+    inset 8px 10px 26px -10px rgb(200 206 255 / 0.7);
+}
+.twin {
+  filter: brightness(0.9);
+  position: absolute;
+  left: 0;
+  top: 0;
+  background: #14141c;
+  transform-origin: 0 0;
+  transform: translate(calc(var(--r) - 2 * var(--rest-x) * var(--u)), calc(var(--r) - 2 * var(--rest-y) * var(--u))) scale(2);
+}
+.twin .paper {
+  left: 0;
+  top: 0;
+}
+
+/* ---- The film's words ---------------------------------------------------- */
+/* On a phone the film's box reaches up over the desk, so it starts when the paper is in view; the hand goes through it. */
+.film {
+  position: relative;
+  z-index: 2;
+  margin-top: -300px;
+  padding: calc(300px + 0.75rem) var(--l) clamp(4rem, 12vw, 6rem);
+  pointer-events: none;
+}
+.film > * {
+  pointer-events: auto;
+}
+.head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.tabs {
+  display: flex;
+  gap: clamp(1.1rem, 0.6rem + 1.4vw, 2rem);
+}
+.tab {
+  position: relative;
+  min-width: 44px;
+  min-height: 44px;
+  color: var(--ink-3);
+  font-size: var(--t-sub);
+  font-weight: 520;
+  letter-spacing: -0.02em;
+  transition: color var(--m-interface) var(--e-fade);
+}
+.tab::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 4px;
+  height: 1.5px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--m-transform) var(--e-settle);
+}
+.tab:hover,
+.tab[aria-selected="true"] {
+  color: var(--ink);
+}
+.tab[aria-selected="true"]::after {
+  transform: none;
+}
+.panels {
+  display: grid;
+  margin-top: 1rem;
+}
+.panel {
+  grid-area: 1 / 1;
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity var(--m-interface) var(--e-fade),
+    visibility 0s var(--m-interface);
+}
+.panel[data-on] {
+  opacity: 1;
+  visibility: visible;
+  transition-delay: 160ms, 0s;
+}
+.panel > p {
+  text-wrap: pretty;
+}
+/* A sentence is written as it is read: each part comes in when the glass has got there. */
+.said {
+  opacity: 0;
+  transition: opacity 260ms var(--e-fade);
+}
+.said[data-on] {
+  opacity: 1;
+  transition-duration: 620ms;
+}
+.whole {
+  white-space: nowrap;
+}
+/* A finger's height of target: the padding is taken back, so the lines stay as they were set. */
+.value {
+  position: relative;
+  display: inline-block;
+  margin-block: -8px;
+  padding-block: 8px;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  text-align: start;
+  text-decoration: underline;
+  text-decoration-color: rgb(var(--sky-2) / 0.75);
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 0.2em;
+  transition: text-decoration-color var(--m-micro) var(--e-fade);
+}
+.value:hover,
+.value:focus-visible {
+  text-decoration-color: rgb(var(--sky-3));
+}
+.quiet {
+  margin-top: 1.15rem;
+}
+.sum {
+  margin: 0.75rem 0 0 -0.04em;
+  color: var(--ink);
+  font-size: calc((100cqw - 2 * var(--l)) / 4.1);
+  font-weight: 460;
+  line-height: 0.92;
+  letter-spacing: -0.055em;
+}
+.answers {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.625rem;
+  margin-top: 1.25rem;
+  opacity: 0;
+  transition: opacity var(--m-transform) var(--e-fade);
+}
+.answers[data-on] {
+  opacity: 1;
+}
+.answer {
+  min-height: 48px;
+  padding-inline: 1.15rem;
+  border-radius: 999px;
+  color: var(--ink);
+  font-size: var(--t-body);
+  font-weight: 540;
+  letter-spacing: -0.012em;
+  background: rgb(240 240 255 / 0.12);
+  transition:
+    color var(--m-interface) var(--e-fade),
+    background var(--m-interface) var(--e-fade);
+}
+.answer:hover {
+  background: rgb(240 240 255 / 0.2);
+}
+.answer[aria-pressed="true"] {
+  color: #111118;
+  background: #f4f4f7;
+}
+.ends {
+  display: grid;
+  margin-top: 1.15rem;
+}
+.ends > p {
+  grid-area: 1 / 1;
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity var(--m-interface) var(--e-fade),
+    visibility 0s var(--m-interface);
+}
+.ends > p[data-on] {
+  opacity: 1;
+  visibility: visible;
+  transition-delay: 140ms, 0s;
+}
+.note {
+  margin-top: 1.5rem;
+}
+
+/* ---- A tablet ------------------------------------------------------------ */
+@media (min-width: 600px) {
+  .open > * {
+    --u: calc((100cqw - 2 * var(--l)) / 672);
+    --px: calc(var(--l) - 56 * var(--u));
+    --py: 40px;
+    --r: calc(148 * var(--u));
+    --rest-x: 462;
+    --rest-y: 412;
+  }
+  .stage {
+    height: calc(640 * var(--u));
+    max-height: 62svh;
+  }
+  .copy h1 {
+    max-width: none;
+  }
+  .panel > p,
+  .ends > p {
+    max-width: 30em;
+  }
+  .sum {
+    font-size: 8rem;
+  }
+}
+
+/* ---- A desk: the paper stays while the title, then the film, pass over it. */
+@media (min-width: 1000px) {
+  .open {
+    --screen: max(100svh, 600px);
+    display: grid;
+    grid-template: var(--screen) var(--screen) / minmax(0, 1fr);
+  }
+  .open > * {
+    --pan: 0;
+    --close: 1.25;
+    --l: max(var(--edge), calc((100cqw - var(--wide)) / 2));
+    --px: calc(var(--l) + min(41cqw, 560px));
+    --u: min(calc((100cqw - var(--px) - 6.7cqw) / 720), calc((var(--screen) - 142px) / 655));
+    --py: max(82px, calc(0.46 * var(--screen) - 350 * var(--u)));
+    --col: calc(var(--px) - var(--l) - 44px);
+    --rest-x: 462;
+    --rest-y: 428;
+  }
+  .stage {
+    grid-area: 1 / 1 / 3 / 2;
+    position: sticky;
+    top: 0;
+    height: var(--screen);
+    max-height: none;
+    margin: 0;
+  }
+  .world {
+    transform: translate(calc(var(--px) * (1 - var(--close))), calc(var(--py) * (1 - var(--close)))) scale(var(--close));
+  }
+  .wood {
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+  .stage::after {
+    display: none;
+  }
+  .copy {
+    grid-area: 1 / 1;
+    align-self: end;
+    justify-self: start;
+    width: calc(var(--px) - 12px);
+    padding: 0 0 clamp(2.25rem, 6.4svh, 4.5rem) var(--l);
+    pointer-events: none;
+  }
+  .copy h1 {
+    max-width: 6.6em;
+  }
+  .copy p {
+    max-width: 33ch;
+    margin-top: clamp(1rem, 2.4svh, 1.6rem);
+  }
+  .copy > div {
+    margin-top: clamp(1.25rem, 3.4svh, 2.1rem);
+  }
+  .copy > div > * {
+    pointer-events: auto;
+  }
+  .film {
+    grid-area: 2 / 1;
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr) auto;
+    width: calc(var(--px) - 44px);
+    margin: 0;
+    padding: 94px 0 clamp(1.75rem, 5svh, 3.25rem) var(--l);
+  }
+  .film > * {
+    pointer-events: none;
+  }
+  .head > *,
+  .panel[data-on] button {
+    pointer-events: auto;
+  }
+  .panels {
+    margin-top: clamp(1.5rem, 5svh, 3.25rem);
+  }
+  .tie {
+    white-space: nowrap;
+  }
+  .value {
+    margin-block: 0;
+    padding-block: 0;
+  }
+  .sum {
+    margin-top: 1.9rem;
+    font-size: calc(var(--col) / 4.02);
+  }
+  .answers {
+    margin-top: 1.6rem;
+  }
+  .ends {
+    margin-top: 1.5rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .open > * {
+    --close: 1;
+  }
+  .said,
+  .panel,
+  .ends > p {
+    transition: none;
+  }
+  .pen path {
+    animation: none;
+  }
+}

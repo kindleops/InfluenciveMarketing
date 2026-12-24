@@ -1,0 +1,460 @@
+/*
+ * The firm's contact form at life size, in the firm's own type and inks, on
+ * paper lit by the same window and lamp as the opening. Both forms share one
+ * grid, row for row, so the old one's box can close over the new questions.
+ */
+.sheet {
+  --ink: #16242b;
+  --quiet: rgb(22 36 43 / 0.78);
+  --rule: rgb(22 36 43 / 0.42);
+  --brand: #2d4a5a;
+  --focus: #2d4a5a;
+  /* The closed line's own height, so the box closes exactly onto it. */
+  --strip: 8.85rem;
+  position: relative;
+  isolation: isolate;
+  padding: 1.75rem var(--edge) 1.5rem;
+  color: var(--ink);
+  background: linear-gradient(150deg, #d3cee3, #ddd6e4 55%, #ecdeda);
+  font-size: 1.0625rem;
+  letter-spacing: -0.008em;
+}
+.light {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+}
+.light img {
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  object-fit: fill;
+}
+.mark {
+  margin: 0;
+  font-family: var(--font-newsreader), Georgia, serif;
+  font-size: 1.75rem;
+  font-weight: 460;
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+
+/* ---- Two forms, one grid -------------------------------------------------- */
+.forms {
+  display: grid;
+  margin-top: clamp(1.75rem, 1.2rem + 2vw, 3.25rem);
+}
+.old,
+.new {
+  grid-area: 1 / 1;
+  display: grid;
+  grid-template-rows: auto auto auto 1fr auto;
+  min-width: 0;
+}
+.old {
+  z-index: 1;
+  pointer-events: none;
+}
+.title {
+  margin: 0;
+  font-family: var(--font-newsreader), Georgia, serif;
+  font-size: clamp(2.75rem, 1.9rem + 3.2vw, 4.5rem);
+  font-weight: 450;
+  letter-spacing: -0.034em;
+  line-height: 1;
+}
+.ask {
+  min-height: 3em;
+  max-width: 44ch;
+  margin: 0.9rem 0 0;
+  color: var(--quiet);
+  line-height: 1.5;
+}
+.row {
+  display: grid;
+  gap: 1.25rem 2.25rem;
+  margin: 1.25rem 0 0;
+}
+.field {
+  display: block;
+  min-width: 0;
+}
+.field > span,
+.field dt,
+.new legend {
+  display: block;
+  float: left;
+  width: 100%;
+  padding: 0;
+  color: var(--quiet);
+  font-size: 0.9375rem;
+  line-height: 1.4;
+}
+.field input,
+.field select,
+.field dd {
+  display: block;
+  width: 100%;
+  height: 48px;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  color: var(--ink);
+  background: none;
+  border: 0;
+  border-bottom: 1px solid var(--rule);
+  border-radius: 0;
+  font-family: var(--font-newsreader), Georgia, serif;
+  font-size: 1.625rem;
+  letter-spacing: -0.02em;
+  line-height: 48px;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  transition: border-color var(--m-micro) var(--e-fade);
+}
+.field :is(input, select):hover {
+  border-color: var(--ink);
+}
+.field :is(input, select):focus-visible {
+  outline: 0;
+  border-bottom: 2px solid var(--brand);
+}
+.field input[aria-invalid="true"] {
+  border-bottom: 2px solid #9c3a22;
+}
+
+/* ---- The four questions the box was hiding ---------------------------------- */
+.hidden {
+  min-width: 0;
+}
+.row + .pick {
+  margin-top: 1rem;
+}
+.field select {
+  appearance: none;
+  padding: 0 1.75rem 3px 0;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9'%3E%3Cpath d='M1 1l6 6 6-6' fill='none' stroke='%2316242b' stroke-width='1.6'/%3E%3C/svg%3E") 100% 50% / 14px 9px no-repeat;
+  font-size: 1.375rem;
+}
+.new fieldset {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.when label,
+.matters label {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  cursor: pointer;
+}
+.when label {
+  height: 48px;
+  margin-right: 1.35rem;
+}
+.when legend + label,
+.matters legend + label {
+  clear: left;
+}
+.when input,
+.matters input {
+  appearance: none;
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  cursor: pointer;
+}
+.when input:focus-visible,
+.matters input:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 1px;
+}
+.when span {
+  font-size: 1.0625rem;
+  text-decoration: underline transparent 2px;
+  text-underline-offset: 0.5em;
+  transition: text-decoration-color var(--m-micro) var(--e-fade);
+}
+.when label:hover span {
+  text-decoration-color: var(--rule);
+}
+.when input:checked + span {
+  font-weight: 560;
+  text-decoration-color: var(--brand);
+}
+.new .matters {
+  margin-top: 1.4rem;
+}
+.matters label {
+  display: flex;
+  min-height: 44px;
+  padding-left: 1.9rem;
+  line-height: 1.3;
+}
+.matters input {
+  inset: 0;
+}
+.matters span::before,
+.matters span::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 18px;
+  height: 18px;
+  border: 1.5px solid var(--quiet);
+  border-radius: 50%;
+  translate: 0 -50%;
+}
+.matters span::after {
+  left: 5px;
+  width: 8px;
+  height: 8px;
+  border: 0;
+  background: var(--brand);
+  scale: 0;
+  transition: scale var(--m-interface) var(--e-spring);
+}
+.matters input:checked + span::after {
+  scale: 1;
+}
+.matters input:checked + span::before {
+  border-color: var(--brand);
+}
+
+/* ---- The box, and what is left of it -------------------------------------------- */
+.box,
+.shut {
+  background: linear-gradient(150deg, #e4dfef, #efe6ea 60%, #f8ebe4);
+  box-shadow:
+    inset 0 0 0 1px rgb(22 36 43 / 0.2),
+    inset 0 12px 18px -14px rgb(22 20 60 / 0.5);
+}
+.shut {
+  min-height: var(--strip);
+  margin-top: 1.5rem;
+  padding: 1.15rem 1.35rem 1.2rem;
+}
+.box {
+  margin-top: 1.4rem;
+  padding: 1.15rem 1.35rem;
+  clip-path: inset(0);
+}
+.shut p,
+.box p {
+  margin: 0;
+  max-width: 58ch;
+  line-height: 1.5;
+}
+.shut p:first-child {
+  font-family: var(--font-newsreader), Georgia, serif;
+  font-size: 1.5rem;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+.shut p + p {
+  margin-top: 0.3rem;
+}
+.box p + p {
+  margin-top: 0.4rem;
+  font-family: var(--font-newsreader), Georgia, serif;
+  font-size: 1.375rem;
+  letter-spacing: -0.012em;
+  line-height: 1.42;
+}
+.boxLabel {
+  color: var(--quiet);
+  font-size: 0.9375rem;
+}
+
+/* ---- The end of the form ----------------------------------------------------------- */
+.end {
+  display: grid;
+  gap: 0.9rem 1.75rem;
+  align-items: center;
+  margin-top: 1.5rem;
+}
+.end p {
+  display: grid;
+  align-content: center;
+  min-height: 3em;
+  margin: 0;
+  max-width: 34ch;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+.end p[data-told="missing"] {
+  color: #8c2f19;
+}
+.end a {
+  text-decoration: underline 1px;
+  text-underline-offset: 0.25em;
+}
+.send {
+  display: inline-grid;
+  place-items: center;
+  justify-self: start;
+  min-height: 56px;
+  padding: 0 1.75rem;
+  color: #fbfaf6;
+  background: var(--brand);
+  border-radius: 2px;
+  font-size: 1.0625rem;
+  font-weight: 540;
+  transition: background var(--m-micro) var(--e-fade);
+}
+button.send:hover {
+  background: #1f3643;
+}
+.old .send {
+  background: #4f5a66;
+}
+.example {
+  margin: 0.5rem 0 0;
+  color: var(--quiet);
+  font-size: 0.8125rem;
+}
+
+/* ---- Closing the box ------------------------------------------------------------------ */
+.old > *,
+.new > :not(.hidden),
+.shut > * {
+  transition:
+    opacity var(--m-interface) var(--e-fade),
+    visibility 0s;
+}
+.box {
+  transition:
+    clip-path var(--m-transform) var(--e-camera),
+    opacity 1ms linear,
+    visibility 0s;
+}
+.box > * {
+  transition: opacity var(--m-interface) var(--e-fade);
+}
+/* The new form is showing. */
+.sheet:not([data-old]) .old > * {
+  visibility: hidden;
+  opacity: 0;
+  transition-delay: 0ms, var(--m-interface);
+}
+.sheet:not([data-old]) .old .box {
+  clip-path: inset(calc(100% - var(--strip)) 0 0);
+  transition-delay: 0ms, var(--m-transform), var(--m-transform);
+}
+.sheet:not([data-old]) .box > * {
+  opacity: 0;
+}
+.sheet:not([data-old]) .new > :not(.hidden) {
+  transition-delay: 160ms, 0ms;
+}
+.sheet:not([data-old]) .shut > * {
+  transition-delay: 620ms, 0ms;
+}
+.sheet:not([data-old]) .hidden {
+  transition: visibility 0s;
+}
+/* The old one is. */
+.sheet[data-old] .new > :not(.hidden),
+.sheet[data-old] .shut > * {
+  visibility: hidden;
+  opacity: 0;
+}
+.sheet[data-old] .hidden {
+  visibility: hidden;
+  transition: visibility 0s var(--m-transform);
+}
+
+/* A phone: the two choices stand where the letterhead was, and short lists are the phone's own. */
+@media (max-width: 559px) {
+  .sheet {
+    padding-block: 4.5rem 1.35rem;
+  }
+  .mark,
+  .new :is(.when, .matters) {
+    display: none;
+  }
+  .forms {
+    margin-top: 0;
+  }
+  .ask {
+    margin-top: 0.6rem;
+  }
+  .row {
+    gap: 1rem 1.25rem;
+    margin-top: 1rem;
+  }
+  .hidden .row {
+    grid-template-columns: repeat(auto-fit, minmax(9.25rem, 1fr));
+  }
+  .hidden .field :is(input, select) {
+    font-size: 1.375rem;
+  }
+  .shut,
+  .box {
+    margin-top: 1.25rem;
+    padding: 0.95rem 1.15rem 1rem;
+  }
+  /* The old box is as tall as the new questions; a long story runs on below its edge, as it does in life. */
+  .box {
+    height: 0;
+    min-height: calc(100% - 1.25rem);
+    overflow: hidden;
+  }
+  .box p + p {
+    font-size: 1.25rem;
+    line-height: 1.4;
+  }
+  .end {
+    gap: 0.75rem;
+    margin-top: 1.25rem;
+  }
+  .end p {
+    min-height: 0;
+  }
+}
+@media (min-width: 560px) {
+  .sheet {
+    --strip: 7.625rem;
+  }
+  .end p {
+    min-height: 56px;
+  }
+  .example {
+    margin-top: 1.25rem;
+  }
+  .row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .pick {
+    display: none;
+  }
+  .new .matters {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 2.25rem;
+  }
+  .matters legend {
+    grid-column: 1 / -1;
+  }
+  .end {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+}
+@media (min-width: 700px) {
+  .sheet {
+    width: min(100%, calc(var(--left) + 45rem));
+    padding: 3.25rem 3.5rem 2.25rem var(--left);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sheet :is(.old > *, .new > *, .box, .box > *, .shut > *, .hidden, .matters span, .field input, .send) {
+    transition: none !important;
+  }
+  .matters span::after {
+    transition: none;
+  }
+}

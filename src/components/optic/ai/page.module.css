@@ -1,0 +1,16 @@
+/* When to say no: the last word of what the work covers. */
+.no ul {
+  display: grid;
+  gap: 0.9rem;
+  margin: 0.9rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+.no li {
+  max-width: 34ch;
+  color: var(--ink);
+  font-size: var(--t-sub);
+  line-height: 1.36;
+  letter-spacing: -0.015em;
+  text-wrap: pretty;
+}

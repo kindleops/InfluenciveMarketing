@@ -1,0 +1,83 @@
+/* The wall keeps its own light and its own instrument; only its opening words are set here. */
+.root {
+  --side: max(var(--edge), calc((100vw - var(--wide)) / 2)) !important;
+  padding-top: clamp(4rem, 2.6rem + 3.4vw, 5.75rem);
+}
+.intro {
+  display: grid;
+  gap: 1.25rem var(--gap);
+  padding-inline: var(--side);
+}
+.intro h2 {
+  max-width: 21ch;
+}
+.intro p:last-child {
+  color: rgb(244 245 247 / 0.86);
+}
+.intro > p:first-of-type {
+  max-width: 46ch;
+  text-wrap: balance;
+  color: rgb(244 245 247 / 0.92);
+}
+/* On a phone the instrument says it for itself, a line further down. */
+@media (max-width: 699px) {
+  .root.root {
+    padding-block: 3.25rem 1.75rem;
+  }
+  .intro {
+    gap: 0.75rem;
+  }
+  .intro > p:first-of-type {
+    display: none;
+  }
+}
+@media (min-width: 1000px) {
+  .intro {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    align-items: end;
+  }
+  .intro h2 {
+    grid-row: 1 / span 2;
+  }
+  .intro p:last-child {
+    align-self: end;
+  }
+}
+/* The quiet lower page: the questions, then every link the page owes. */
+.quiet.quiet {
+  padding-block: clamp(3.25rem, 2.2rem + 4vw, 6rem);
+}
+.onward {
+  margin-top: clamp(2.75rem, 1.8rem + 3.4vw, 4.75rem);
+}
+@media (max-width: 699px) {
+  .onward h2 {
+    margin-bottom: 1rem !important;
+  }
+  .onward a {
+    min-width: 44px;
+  }
+  .last > section {
+    min-height: 35rem;
+    padding-bottom: 10rem;
+  }
+}
+@media (min-width: 1000px) {
+  /* On the questions' own columns. */
+  .onward > div > div {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+  }
+  .onward nav {
+    grid-column: 1 / 6;
+  }
+  .onward ul {
+    columns: 2;
+    column-gap: var(--gap);
+  }
+  .onward nav:nth-child(2) {
+    grid-column: 6 / -1;
+  }
+  .onward nav:nth-child(2) ul {
+    columns: 3;
+  }
+}

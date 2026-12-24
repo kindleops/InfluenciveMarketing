@@ -1,0 +1,293 @@
+/*
+ * What changes: three findings, one ground each. Below 1180px the words come
+ * first and the object follows; above it each finding has its own plan:
+ * the form hangs from the top left with the words low beside it, the intake
+ * record lies under its headline and runs off two edges, and the two pages
+ * come first, with the words under their light.
+ */
+.angle {
+  --left: max(var(--edge), calc((100vw - var(--wide)) / 2));
+  position: relative;
+}
+.list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.what {
+  position: relative;
+  z-index: 1;
+  padding: var(--room-tight) var(--left) 0;
+}
+.said {
+  padding-inline: var(--left);
+}
+.why {
+  display: grid;
+  align-content: start;
+  gap: 1rem;
+  margin-top: 1.25rem;
+}
+.why p + p {
+  text-wrap: balance;
+}
+.whole {
+  white-space: nowrap;
+}
+
+/* ---- One: the form ------------------------------------------------------- */
+.one {
+  padding-bottom: var(--room-tight);
+}
+.one .said {
+  padding-top: clamp(1.75rem, 1rem + 3vw, 3rem);
+  padding-bottom: clamp(1.5rem, 1rem + 2vw, 2.75rem);
+}
+.one h3 {
+  max-width: 24ch;
+}
+.choices {
+  display: flex;
+  gap: 1.75rem;
+  margin-top: 1.5rem;
+}
+.choices button {
+  min-height: 48px;
+  color: var(--ink-3);
+  font-size: var(--t-sub);
+  font-weight: 510;
+  letter-spacing: -0.017em;
+  text-decoration: underline transparent 2px;
+  text-underline-offset: 0.45em;
+  transition:
+    color var(--m-micro) var(--e-fade),
+    text-decoration-color var(--m-interface) var(--e-fade);
+}
+.choices button:hover {
+  color: var(--ink);
+}
+.choices button[aria-pressed="true"] {
+  color: var(--ink);
+  text-decoration-color: rgb(var(--sky-3));
+}
+
+/* ---- Two: the intake desk, by day ------------------------------------------ */
+.two {
+  padding-block: calc(var(--room-tight) * 0.86) 0;
+  overflow: clip;
+}
+.two h3 {
+  max-width: 23ch;
+}
+
+/* ---- Three: the line in the template ---------------------------------------- */
+.three {
+  display: flex;
+  flex-direction: column;
+}
+.three .said {
+  padding-top: calc(var(--room-tight) * 0.8);
+}
+.three h3 {
+  max-width: 17ch;
+}
+.notes {
+  display: grid;
+  gap: 0.85rem 1.5rem;
+  margin: 1.75rem 0 0;
+}
+.notes dt {
+  color: var(--ink);
+  font-size: var(--t-small);
+  font-weight: 530;
+  line-height: 1.5;
+}
+.notes dd {
+  margin: 0;
+  color: var(--ink-2);
+  font-size: var(--t-small);
+  line-height: 1.5;
+}
+
+/* ---- What we measure ---------------------------------------------------------- */
+.measures {
+  display: grid;
+  gap: 1.5rem var(--gap);
+  padding: clamp(3.5rem, 2.4rem + 2.4vw, 4.5rem) var(--left) clamp(3.5rem, 2.4rem + 3vw, 5rem);
+}
+.measures > div {
+  display: grid;
+  gap: 1.25rem 3rem;
+}
+.measures p {
+  max-width: 34ch;
+  color: var(--ink);
+}
+/*
+ * A phone keeps the finding, the object and its control. What the reviewers
+ * said is in the paragraphs already, so their notes stay on wider screens.
+ */
+@media (max-width: 699px) {
+  .angle {
+    --room-tight: 3rem;
+  }
+  .what {
+    padding-top: 2rem;
+  }
+  .why {
+    gap: 0.75rem;
+    margin-top: 0.9rem;
+  }
+  .why p {
+    font-size: 1rem;
+    line-height: 1.5;
+  }
+  .choices {
+    margin-top: 0.75rem;
+  }
+  .notes {
+    display: none;
+  }
+  .three .said {
+    padding-block: var(--room-tight) 1.75rem;
+  }
+  .two {
+    padding-top: var(--room-tight);
+  }
+  .measures {
+    gap: 0.7rem;
+    padding-block: 2rem var(--room-tight);
+  }
+  .measures > div {
+    display: block;
+    font-size: 1rem;
+    line-height: 1.5;
+  }
+  .measures p {
+    display: inline;
+    font-size: inherit;
+    line-height: inherit;
+  }
+  .measures p::after {
+    content: " ";
+  }
+}
+@media (max-width: 559px) {
+  .one {
+    padding-bottom: 0;
+  }
+  .one .said {
+    padding-bottom: 0;
+  }
+  .choices {
+    position: relative;
+    z-index: 1;
+    margin-block: 2.1rem calc(-48px - 0.6rem);
+  }
+  .choices button {
+    color: rgb(22 36 43 / 0.74);
+  }
+  .choices button:hover,
+  .choices button[aria-pressed="true"] {
+    color: #16242b;
+  }
+  .choices button[aria-pressed="true"] {
+    text-decoration-color: #2d4a5a;
+  }
+  .choices button:focus-visible {
+    outline-color: #2d4a5a;
+  }
+}
+
+@media (min-width: 700px) {
+  .notes {
+    grid-template-columns: max-content minmax(0, 1fr);
+  }
+  .notes div {
+    display: contents;
+  }
+  .measures > div {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (min-width: 860px) {
+  .two .said,
+  .three .said,
+  .measures {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--gap);
+  }
+  .two h3,
+  .three h3 {
+    grid-column: 1 / 8;
+  }
+  .two .why,
+  .three .why {
+    grid-column: 8 / -1;
+    margin-top: 0.55rem;
+  }
+  .measures h3 {
+    grid-column: 1 / 5;
+  }
+  .measures > div {
+    grid-column: 5 / -1;
+    margin-top: 0.4rem;
+    row-gap: 1.75rem;
+  }
+  .three .why {
+    grid-row: 1 / span 2;
+  }
+  .notes {
+    grid-column: 1 / 7;
+    align-self: end;
+  }
+}
+@media (min-width: 700px) {
+  .three > :last-child {
+    order: -1;
+  }
+}
+
+/* The form's sheet hangs from the top of the room, and the section's statement stands beside it. */
+@media (min-width: 1180px) {
+  .angle {
+    display: grid;
+    grid-template-columns: calc(var(--left) + 45rem) minmax(0, 1fr);
+    grid-template-rows: auto 1fr auto auto auto;
+  }
+  .what {
+    grid-area: 1 / 2;
+    max-width: calc(37rem + 5rem + var(--edge));
+    padding: var(--room-tight) var(--edge) 0 5rem;
+  }
+  .list {
+    display: grid;
+    grid-area: 1 / 1 / span 4 / -1;
+    grid-template: subgrid / subgrid;
+  }
+  .one {
+    display: grid;
+    grid-area: 1 / 1 / span 2 / -1;
+    grid-template: subgrid / subgrid;
+    padding-bottom: 4.5rem;
+  }
+  .one .said {
+    grid-area: 2 / 2;
+    align-self: end;
+    max-width: calc(37rem + 5rem + var(--edge));
+    padding: 3rem var(--edge) 0.5rem 5rem;
+  }
+  .one > :last-child {
+    grid-area: 1 / 1 / span 2 / auto;
+  }
+  .two {
+    grid-area: 3 / 1 / auto / -1;
+  }
+  .three {
+    grid-area: 4 / 1 / auto / -1;
+  }
+  .measures {
+    grid-area: 5 / 1 / auto / -1;
+  }
+}

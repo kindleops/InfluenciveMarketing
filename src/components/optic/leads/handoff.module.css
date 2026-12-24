@@ -1,0 +1,894 @@
+/*
+ * Daybreak over a white table. Our headline stands in the sky, and the
+ * largest words on the page are the buyer's: they lie on the table, and the
+ * software is laid around them.
+ *
+ * Every shape is one element, placed by transform and sized by width and
+ * height, so a state is a short list of numbers and a change of state is the
+ * same shapes travelling. Three lines never change place: who it is about,
+ * what the question is to them, and the question. --x0 is the page's left
+ * edge, and all three stand on it.
+ */
+.opening {
+  --ground: #f2f1f6;
+  container-type: inline-size;
+}
+.scene {
+  --violet: #5b3fdc;
+  --rule: rgb(17 17 34 / 0.13);
+  --hour: rgb(17 17 34 / 0.24);
+  --x0: max(var(--edge), (100cqw - var(--wide)) / 2);
+  /* Where the light stands, and which way the shadows lean from it. */
+  --sun: 13cqw;
+  --lean: 16px;
+  /* How high a sheet is lifted; a phone's lies closer to the table. */
+  --air: 1;
+  --go: 1050ms;
+  position: relative;
+}
+.scene[data-at="known"] {
+  --sun: 36cqw;
+  --lean: 6px;
+}
+.scene[data-at="sent"] {
+  --sun: 60cqw;
+  --lean: -6px;
+}
+.scene[data-at="booked"] {
+  --sun: 83cqw;
+  --lean: -16px;
+}
+
+/* ---- The sky, and our words in it ---------------------------------------- */
+.masthead {
+  --ink-2: rgb(248 246 255 / 0.92);
+  --ink-3: rgb(248 246 255 / 0.84);
+  position: relative;
+  isolation: isolate;
+  /* A little taller than its words in any font, so the table never moves when ours arrives. */
+  min-height: 24.5rem;
+  padding: 5.25rem 0 4.5rem;
+}
+.sky {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  /* Measured up from the horizon, so the light stays below our words however tall the sky is. */
+  background: linear-gradient(0deg in oklab, #fbd3be 0, #e3b9d6 0.85rem, #a998e0 2.1rem, #716ecd 3.5rem, #5355ba 5rem, #3f4095 10.5rem, #26244f 80%, #1b1a3c 100%);
+}
+.sun {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 124cqw;
+  height: 6.25rem;
+  margin-left: -62cqw;
+  background: radial-gradient(50% 100% at 50% 100% in oklab, rgb(255 243 226) 0%, rgb(255 218 184 / 0.96) 12%, rgb(252 188 160 / 0.7) 30%, rgb(236 166 178 / 0.34) 54%, rgb(170 140 214 / 0.1) 78%, rgb(120 118 214 / 0) 100%);
+  transform: translateX(var(--sun));
+  transition: transform var(--m-cinematic) var(--e-camera);
+}
+.sky::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: 0.16;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.95' numOctaves='2' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 1.6 -0.92'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+/* Our words stand on the rail's columns: the title over the first moment, the rest over the third. */
+.head {
+  display: grid;
+  grid-template-columns: calc((100% - 44px - var(--gap)) / 2) minmax(0, 32rem);
+}
+.lead p {
+  max-width: none;
+  margin-top: 0.35rem;
+  font-size: 1.1875rem;
+}
+.lead > div {
+  margin-top: 1.5rem;
+}
+
+/* ---- The table ----------------------------------------------------------- */
+.stage {
+  --ink: #111118;
+  --ink-2: rgb(17 17 24 / 0.74);
+  --ink-3: rgb(17 17 24 / 0.66);
+  --line: rgb(17 17 34 / 0.13);
+  --focus: #3a3f9e;
+
+  /* The question: its size, its height, and where it stands. */
+  --fs: clamp(4.25rem, 1.05rem + 4.7cqw, 6rem);
+  --sh: calc(var(--fs) * 2.12);
+  --sy: 13.5rem;
+  /* A sheet hangs this far outside the words, and is this wide to hold them. */
+  --pad: 1.75rem;
+  --in: calc(var(--x0) - var(--pad));
+  --fit: calc(var(--fs) * 10.8 + var(--pad) * 2);
+  --right: calc(var(--in) + var(--fit));
+  /* Heights every state shares, and where each one's sheet ends. */
+  --rail: 3.5rem;
+  --top: 4.625rem;
+  --under-who: 8.875rem;
+  --who: calc(var(--top) + (var(--under-who) - var(--top) - 1.75rem) / 2);
+  --known: 34.25rem;
+  --sent: calc(var(--sy) + var(--sh) + 6.75rem);
+  --half: calc(var(--sy) + var(--sh) + 6rem);
+  /* Where the button in the message stands. */
+  --press: calc(var(--sy) + var(--sh) + 1.75rem);
+  --press-x: calc(var(--right) - var(--pad) - 9rem);
+  --above: 4rem;
+  --rule-w: 100cqw;
+  --h: 41.5rem;
+
+  position: relative;
+  isolation: isolate;
+  height: var(--h);
+  overflow: clip;
+  background: #f2f1f6;
+  color: var(--ink);
+}
+/* The table takes the sky's light at its far edge and gives it back. */
+.ground {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  background: linear-gradient(180deg in oklab, #f3dfe6 0, #efe6f1 3.5rem, #f1eff6 11rem, #f2f1f6 16rem);
+}
+/* The table's front edge, in its own shade, where the dark room begins. */
+.ground::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: var(--slab, 0.875rem);
+  background: linear-gradient(180deg, #fff 0, #fff 1px, #d5d0e4 1.5px, #bab3cf 45%, #8f88ad 100%);
+}
+.spill {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 84cqw;
+  height: 17rem;
+  margin-left: -42cqw;
+  background: radial-gradient(50% 100% at 50% 0 in oklab, rgb(255 226 202) 0%, rgb(252 212 194 / 0.72) 26%, rgb(246 222 224 / 0.34) 58%, rgb(242 241 246 / 0) 100%);
+  transform: translateX(var(--sun));
+  transition: transform var(--m-cinematic) var(--e-camera);
+}
+
+/* ---- The four moments ---------------------------------------------------- */
+.rail {
+  position: relative;
+  z-index: 6;
+  display: flex;
+  align-items: center;
+  gap: var(--gap);
+  height: var(--rail);
+}
+/* The pause button's place is kept even when there is nothing to pause. */
+.tabs {
+  display: grid;
+  flex: none;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  width: calc(100% - 44px - var(--gap));
+  height: 100%;
+}
+.tabs button {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.45em;
+  color: var(--ink-2);
+  font-size: var(--t-body);
+  line-height: 1.3;
+  letter-spacing: -0.012em;
+  text-align: left;
+  transition: color var(--m-interface) var(--e-fade);
+}
+.tabs b {
+  font-weight: 530;
+}
+.tabs button[aria-selected="true"],
+.tabs button:hover {
+  color: #0b0b12;
+}
+.tabs button::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 2px;
+  background: #0b0b12;
+  transform: scaleX(var(--p));
+  transform-origin: 0 50%;
+  transition: transform 600ms var(--e-fade);
+}
+
+/* ---- The question -------------------------------------------------------- */
+.words {
+  position: absolute;
+  left: var(--x0);
+  top: var(--sy);
+  z-index: 4;
+  margin: 0;
+  color: #0c0c13;
+  font-size: var(--fs);
+  font-weight: 480;
+  line-height: 1.06;
+  letter-spacing: -0.046em;
+  white-space: nowrap;
+  will-change: transform;
+}
+.seg,
+.seg > span {
+  position: relative;
+  display: inline-block;
+}
+/* The place the next letter would go. */
+.seg {
+  --at: 0em;
+  --caret: 0;
+}
+.seg::after {
+  content: "";
+  position: absolute;
+  left: 0.045em;
+  top: 0.14em;
+  width: 0.042em;
+  height: 0.84em;
+  background: var(--violet);
+  opacity: var(--caret);
+  transform: translateX(var(--at));
+}
+.scene[data-at="asked"] .seg:last-child {
+  --at: 5.248em;
+  --caret: 1;
+}
+
+/* ---- The shapes ---------------------------------------------------------- */
+/*
+ * The sheet, the accent, two fields and four rules. A rule only ever grows or
+ * shrinks along itself, the sheet's right edge lands where the record's
+ * divider stood, and the accent closes to a line before it travels, so no
+ * frame between two states has anything crossing the question.
+ */
+.shapes i {
+  position: absolute;
+  left: 0;
+  top: 0;
+}
+.shapes > i {
+  width: var(--w);
+  height: var(--hh);
+  border-radius: var(--r, 0);
+  transform: translate(var(--x), var(--y));
+  transition:
+    transform var(--go) var(--e-camera),
+    width var(--go) var(--e-camera),
+    height var(--go) var(--e-camera),
+    border-radius var(--go) var(--e-camera),
+    background-color var(--go) var(--e-camera),
+    box-shadow var(--go) var(--e-camera),
+    opacity 260ms linear;
+}
+.sheet {
+  z-index: 1;
+  background: #fff;
+}
+.email,
+.size {
+  --y: var(--top);
+  --hh: calc(var(--sy) - var(--top) - var(--above) - var(--between, 0.875rem));
+  --r: 14px;
+  z-index: 2;
+  background: #fff;
+  box-shadow: 0 0 0 1px rgb(17 17 34 / 0.14);
+}
+.email {
+  --x: var(--in);
+  --w: calc(var(--fit) * var(--split));
+}
+.size {
+  --x: calc(var(--in) + var(--fit) * var(--split) + 0.875rem);
+  --w: var(--size-w);
+}
+.stage {
+  --split: 0.56;
+  --size-w: 100cqw;
+}
+.scene:not([data-at="asked"]) :is(.email, .size) {
+  opacity: 0;
+}
+.line,
+.side,
+.cross,
+.foot {
+  background: var(--rule);
+}
+.line,
+.side {
+  z-index: 2;
+}
+.line {
+  --x: var(--x0);
+  --y: var(--under-who);
+  --w: var(--rule-w);
+  --hh: 1px;
+}
+.side {
+  --x: var(--right);
+  --y: var(--under-who);
+  --w: 1px;
+  --hh: calc(var(--known) - var(--under-who));
+}
+.cross {
+  --x: var(--right);
+  --y: calc(var(--sy) + var(--sh) / 2);
+  --w: 0px;
+  --hh: 1px;
+}
+.foot {
+  --x: var(--in);
+  --y: var(--half);
+  --w: var(--fit);
+  --hh: 1px;
+  opacity: 0;
+}
+/* The accent: its outside goes across, its inside goes down and takes the size, so it can close before it moves. */
+.shapes > .accent {
+  z-index: 3;
+  width: 0;
+  height: 0;
+  transform: translateX(var(--x));
+  transition: transform 420ms var(--e-camera) var(--wait-x, 0ms);
+}
+.accent i {
+  width: var(--w);
+  height: var(--hh);
+  border-radius: var(--r);
+  background: var(--violet);
+  transform: translateY(var(--y));
+  transition:
+    transform 760ms var(--e-camera) var(--wait-y, 0ms),
+    height 760ms var(--e-camera) var(--wait-y, 0ms),
+    width 420ms var(--e-camera) var(--wait-w, 0ms),
+    border-radius 420ms var(--e-camera) var(--wait-w, 0ms),
+    background-color var(--m-micro) linear;
+}
+.accent[data-down] i {
+  background: #4027b4;
+}
+
+/* Asked: the end of a form. Every box hangs outside the left edge, so what is written in it stands on it. */
+.scene[data-at="asked"] {
+  .sheet {
+    --x: var(--in);
+    --y: calc(var(--sy) - var(--above));
+    --w: var(--field-w, 100cqw);
+    --hh: calc(var(--sh) + var(--above) + 1.75rem);
+    --r: 14px;
+    box-shadow:
+      0 0 0 2px var(--violet),
+      0 0 0 7px rgb(91 63 220 / 0.15),
+      0 0 0 0 rgb(24 24 60 / 0),
+      0 0 0 0 rgb(24 24 60 / 0),
+      0 0 0 0 rgb(24 24 60 / 0);
+  }
+  .email,
+  .size {
+    transition-delay: 0ms, 0ms, 0ms, 0ms, 0ms, 0ms, 620ms;
+  }
+  .line {
+    --w: 0px;
+  }
+  .side {
+    --hh: 0px;
+  }
+  .accent {
+    --x: var(--in);
+    --y: calc(var(--sy) + var(--sh) + 3rem);
+    --w: 11.75rem;
+    --hh: 3.5rem;
+    --r: 12px;
+    --wait-w: 520ms;
+  }
+}
+/* Known: the customer's record, a porcelain tablet that runs off the screen. */
+.scene[data-at="known"] {
+  .sheet {
+    --x: var(--in);
+    --y: var(--top);
+    --w: var(--record-w, 110cqw);
+    --hh: calc(var(--known) - var(--top));
+    --r: 20px;
+    box-shadow:
+      0 0 0 1px rgb(17 17 34 / 0.05),
+      0 3px 0 0 #dbd7ea,
+      calc(var(--lean) * var(--air)) calc(6px * var(--air)) calc(10px * var(--air)) -2px rgb(24 24 60 / 0.09),
+      calc(var(--lean) * var(--air)) calc(26px * var(--air)) calc(44px * var(--air)) calc(-18px * var(--air)) rgb(24 24 60 / 0.26),
+      calc(var(--lean) * 3 * var(--air)) calc(70px * var(--air)) calc(90px * var(--air)) calc(-40px * var(--air)) rgb(24 24 60 / 0.3);
+  }
+  .accent {
+    --x: var(--in);
+    --y: calc(var(--sy) + var(--fs) * 0.11);
+    --w: 5px;
+    --hh: calc(var(--sh) - var(--fs) * 0.17);
+    --r: 0px;
+    --wait-y: 260ms;
+  }
+}
+/* Sent: a message, lifted off the table, to one person. */
+.scene[data-at="sent"] {
+  .sheet {
+    --x: var(--in);
+    --y: var(--top);
+    --w: var(--fit);
+    --hh: calc(var(--sent) - var(--top));
+    --r: 20px;
+    box-shadow:
+      0 0 0 1px rgb(17 17 34 / 0.05),
+      0 3px 0 0 #dbd7ea,
+      calc(var(--lean) * var(--air)) calc(10px * var(--air)) calc(16px * var(--air)) -4px rgb(24 24 60 / 0.12),
+      calc(var(--lean) * 2 * var(--air)) calc(40px * var(--air)) calc(60px * var(--air)) calc(-22px * var(--air)) rgb(24 24 60 / 0.36),
+      calc(var(--lean) * 5 * var(--air)) calc(100px * var(--air)) calc(120px * var(--air)) calc(-46px * var(--air)) rgb(24 24 60 / 0.42);
+  }
+  .line {
+    --w: calc(var(--fit) - var(--pad) * 2);
+  }
+  .side {
+    opacity: 0;
+    transition-delay: 0ms, 0ms, 0ms, 0ms, 0ms, 0ms, 560ms;
+  }
+  .cross {
+    --w: 3.75rem;
+    --hh: 2px;
+    background: #0b0b12;
+    transition-delay: 0ms, 760ms, 0ms, 0ms, 0ms, 0ms, 0ms;
+    transition-duration: 0ms, 420ms, 0ms, 0ms, 0ms, 0ms, 0ms;
+  }
+  .accent {
+    --x: var(--press-x);
+    --y: var(--press);
+    --w: 9rem;
+    --hh: 3.25rem;
+    --r: 12px;
+    --wait-x: 480ms;
+    --wait-w: 560ms;
+  }
+}
+/* Booked: half an hour of Wednesday, from its line to the next. */
+.scene[data-at="booked"] {
+  .sheet {
+    --x: var(--in);
+    --y: var(--top);
+    --w: var(--fit);
+    --hh: calc(var(--half) - var(--top));
+    --r: 10px;
+    background-color: #e2dcfb;
+    box-shadow:
+      0 0 0 1px rgb(91 63 220 / 0.14),
+      0 0 0 0 #dbd7ea,
+      0 0 0 0 rgb(24 24 60 / 0),
+      0 0 0 0 rgb(24 24 60 / 0),
+      0 0 0 0 rgb(24 24 60 / 0);
+  }
+  .line,
+  .foot {
+    --x: 0px;
+    --w: calc(100cqw - var(--x0) - 5.25rem);
+    background: var(--hour);
+  }
+  .line {
+    --y: var(--top);
+    z-index: 0;
+  }
+  .foot {
+    opacity: 1;
+  }
+  .side {
+    --x: calc(var(--right) + 0.75rem);
+    --y: var(--rail);
+    --hh: 42rem;
+  }
+  .cross {
+    --x: 0px;
+    --w: 100cqw;
+    --y: calc((var(--top) + var(--half)) / 2);
+  }
+  .accent {
+    --x: var(--in);
+    --y: var(--top);
+    --w: 6px;
+    --hh: calc(var(--half) - var(--top));
+    --r: 0px;
+    --wait-y: 300ms;
+  }
+}
+
+/* ---- The words around it ------------------------------------------------- */
+.panel {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  visibility: hidden;
+  opacity: 0;
+  transition:
+    opacity 160ms linear,
+    visibility 0s linear 160ms;
+}
+.panel[data-on] {
+  visibility: visible;
+  opacity: 1;
+  transition:
+    opacity 420ms var(--e-fade) 420ms,
+    visibility 0s linear 0s;
+}
+.panel :is(p, ul, dl, dd) {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+/* The first two of the three fixed lines. */
+.who {
+  position: absolute;
+  left: var(--x0);
+  top: var(--who);
+  display: flex;
+  gap: 0.55em;
+  font-size: 1.375rem;
+  line-height: 1.75rem;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+}
+.who b {
+  font-weight: 540;
+}
+.who span {
+  color: var(--ink-2);
+}
+.label {
+  position: absolute;
+  left: var(--x0);
+  top: calc(var(--sy) - 2.55rem);
+  color: var(--ink-2);
+  font-size: var(--t-body);
+  line-height: 1.5rem;
+  letter-spacing: -0.008em;
+}
+.under {
+  position: absolute;
+  left: var(--x0);
+  top: calc(var(--sy) + var(--sh) + 1.6rem);
+  width: min(38rem, var(--fit) - var(--pad) * 2);
+  font-size: 1.25rem;
+  line-height: 1.45;
+  letter-spacing: -0.012em;
+}
+.fields > div {
+  position: absolute;
+  left: var(--x0);
+  top: calc(var(--top) + (var(--sy) - var(--top) - var(--above) - var(--between, 0.875rem) - 3rem) / 2);
+}
+.fields > div + div {
+  left: calc(var(--x0) + var(--fit) * var(--split) + 0.875rem);
+}
+.fields dt {
+  color: var(--ink-2);
+  font-size: var(--t-small);
+  line-height: 1.25rem;
+}
+.fields dd {
+  font-size: 1.1875rem;
+  line-height: 1.75rem;
+  letter-spacing: -0.012em;
+}
+/* A button's word waits for the button to open. */
+.press {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  font-size: 1.0625rem;
+  font-weight: 530;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  opacity: 0;
+  transition: opacity 90ms linear;
+}
+.panel[data-on] .press {
+  opacity: 1;
+  transition: opacity 260ms linear 860ms;
+}
+.asked .press {
+  left: var(--in);
+  top: calc(var(--sy) + var(--sh) + 3rem);
+  width: 11.75rem;
+  height: 3.5rem;
+}
+.sent .press {
+  left: var(--press-x);
+  top: var(--press);
+  width: 9rem;
+  height: 3.25rem;
+}
+.beat {
+  opacity: 0;
+  transition: opacity 420ms var(--e-fade);
+}
+.beat[data-in] {
+  opacity: 1;
+}
+.found {
+  position: absolute;
+  left: calc(var(--right) + var(--pad));
+  top: var(--under-who);
+  width: 21.5rem;
+}
+.found li {
+  padding-block: 1.35rem;
+  font-size: 1.5rem;
+  line-height: 1.25;
+  letter-spacing: -0.024em;
+  text-wrap: balance;
+}
+.found li + li {
+  border-top: 1px solid var(--rule);
+}
+.owners {
+  position: absolute;
+  left: calc(var(--right) + 4.75rem);
+  top: calc(var(--sy) + var(--sh) / 2 - 5.625rem);
+}
+.owners li {
+  color: var(--ink-2);
+  font-size: 1.75rem;
+  line-height: 3.75rem;
+  letter-spacing: -0.026em;
+}
+.owners li[data-this] {
+  color: #0b0b12;
+  font-weight: 540;
+}
+.hours li {
+  position: absolute;
+  top: calc(var(--top) - 0.75rem);
+  right: var(--x0);
+  font-size: var(--t-body);
+  line-height: 1.5rem;
+  white-space: nowrap;
+}
+.hours li + li {
+  top: calc(var(--half) - 0.75rem);
+}
+.note {
+  position: absolute;
+  left: var(--x0);
+  bottom: 2.5rem;
+  max-width: calc(100cqw - var(--x0) * 2);
+  margin: 0;
+  color: var(--ink-2);
+  font-size: var(--t-small);
+  line-height: 1.5;
+}
+
+/* A short wide screen still shows the whole question at once. */
+@media (min-width: 1200px) and (max-height: 830px) {
+  .masthead {
+    min-height: 21.75rem;
+    padding-top: 4.5rem;
+    padding-bottom: 4.25rem;
+  }
+  .head {
+    grid-template-columns: calc((100% - 44px - var(--gap)) / 2) minmax(0, 37.5rem);
+  }
+  .stage {
+    --fs: clamp(4rem, 1.05rem + 4cqw, 5.25rem);
+    --sy: 13.25rem;
+    --under-who: 8.625rem;
+    --rail: 3.25rem;
+    --top: 4.375rem;
+    --known: 33.5rem;
+    --h: 40.5rem;
+  }
+}
+
+/* ---- A tablet: the question the width of the screen, what is known below it ---- */
+@media (max-width: 1199px) {
+  .stage {
+    --fs: clamp(3.4rem, 8.3cqw, 5.5rem);
+    --fit: calc(100cqw - var(--x0) * 2 + var(--pad) * 2);
+    --pad: 1.25rem;
+    --size-w: calc(var(--fit) * (1 - var(--split)) - 0.875rem);
+    --field-w: var(--fit);
+    --record-w: var(--fit);
+    --known: calc(var(--sy) + var(--sh) + 13rem);
+    --sent: calc(var(--sy) + var(--sh) + 12.5rem);
+    --half: calc(var(--sy) + var(--sh) + 9rem);
+    --press: calc(var(--sy) + var(--sh) + 6.75rem);
+    --press-x: var(--x0);
+    --rule-w: calc(var(--fit) - var(--pad) * 2);
+    --h: calc(var(--sy) + var(--sh) + 23.5rem);
+  }
+  .side,
+  .cross {
+    display: none;
+  }
+  .found {
+    left: var(--x0);
+    top: calc(var(--sy) + var(--sh) + 1.5rem);
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--gap);
+    width: calc(var(--fit) - var(--pad) * 2);
+  }
+  .found li {
+    padding-block: 1.1rem;
+    border-top: 1px solid var(--rule);
+    font-size: 1.375rem;
+  }
+  .owners {
+    left: var(--x0);
+    top: calc(var(--sent) + 2.35rem);
+    display: flex;
+    gap: 2.25rem;
+  }
+  .owners li {
+    position: relative;
+    font-size: 1.375rem;
+    line-height: 2rem;
+  }
+  /* The one salesperson is reached from under the message. */
+  .owners li[data-this]::before {
+    content: "";
+    position: absolute;
+    left: calc(50% - 1px);
+    bottom: calc(100% + 0.2rem);
+    width: 2px;
+    height: 2rem;
+    background: #0b0b12;
+  }
+  .hours li {
+    top: calc(var(--top) + 0.35rem);
+    right: calc(var(--x0) - var(--pad) + 1rem);
+  }
+  .hours li + li {
+    top: calc(var(--half) - 1.85rem);
+  }
+  .scene[data-at="booked"] :is(.line, .foot) {
+    --w: 100cqw;
+  }
+}
+@media (max-width: 1023px) {
+  .head {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.25rem;
+  }
+  .lead p {
+    max-width: 34rem;
+  }
+}
+
+/* ---- A phone: the question fills the middle, the software changes above and below ---- */
+@media (max-width: 699px) {
+  .masthead {
+    min-height: 0;
+    padding: 5rem 0 4.5rem;
+  }
+  .head {
+    gap: 0.9rem;
+  }
+  .lead p {
+    font-size: 1.0625rem;
+  }
+  .lead > div {
+    margin-top: 1.25rem;
+  }
+  .sun,
+  .spill {
+    width: 220cqw;
+    margin-left: -110cqw;
+  }
+  .stage {
+    --fs: 13.4cqw;
+    --sh: calc(var(--fs) * 4.08);
+    --pad: 0.75rem;
+    --rail: 4rem;
+    --top: 4.75rem;
+    --under-who: 8.6rem;
+    --sy: 12.75rem;
+    --split: 0.6;
+    --known: calc(var(--sy) + var(--sh) + 12.25rem);
+    --sent: calc(var(--sy) + var(--sh) + 11.75rem);
+    --half: calc(var(--sy) + var(--sh) + 6.5rem);
+    --press: calc(var(--sy) + var(--sh) + 7.25rem);
+    --above: 3.25rem;
+    --between: 0.6875rem;
+    --slab: 0.625rem;
+    --h: calc(var(--sy) + var(--sh) + 19.25rem);
+  }
+  .words {
+    line-height: 1.02;
+  }
+  .words br {
+    display: none;
+  }
+  .seg {
+    display: block;
+    width: max-content;
+  }
+  .scene {
+    --air: 0.5;
+  }
+  .size {
+    --x: calc(var(--in) + var(--fit) * var(--split) + 0.5rem);
+  }
+  .stage {
+    --size-w: calc(var(--fit) * (1 - var(--split)) - 0.5rem);
+  }
+  .fields > div {
+    top: calc(var(--top) + 0.55rem);
+  }
+  .fields > div + div {
+    left: calc(var(--x0) + var(--fit) * var(--split) + 0.5rem);
+  }
+  .fields dt {
+    font-size: var(--t-fine);
+  }
+  .fields dd {
+    font-size: 1rem;
+    line-height: 1.5rem;
+  }
+  .rail {
+    gap: 0.5rem;
+  }
+  .tabs {
+    width: calc(100% - 44px - 0.5rem);
+  }
+  .tabs button {
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 0;
+    font-size: var(--t-small);
+  }
+  .who {
+    top: 5.35rem;
+    flex-direction: column;
+    gap: 0;
+    font-size: 1.125rem;
+    line-height: 1.4rem;
+  }
+  .sent .who {
+    top: var(--who);
+  }
+  .label {
+    font-size: var(--t-small);
+  }
+  .under {
+    top: calc(var(--sy) + var(--sh) + 1.1rem);
+    font-size: 1.0625rem;
+    line-height: 1.42;
+  }
+  .found {
+    top: calc(var(--sy) + var(--sh) + 0.9rem);
+    display: block;
+  }
+  .found li {
+    padding-block: 0.6rem;
+    font-size: 1.0625rem;
+    letter-spacing: -0.014em;
+  }
+  .owners {
+    display: none;
+  }
+  .hours li {
+    font-size: var(--t-small);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scene *,
+  .scene *::before,
+  .scene *::after {
+    transition: none !important;
+  }
+}

@@ -1,0 +1,172 @@
+/*
+ * The feet of two pages, close up, under one bar of window light. The pages
+ * come down out of the dark, and the light lies where the line is.
+ */
+.object {
+  position: relative;
+}
+.pages {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  gap: 10px;
+  overflow: hidden;
+  background: var(--ground);
+}
+.page {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-width: 0;
+  height: 11.5rem;
+  padding: 0 var(--edge);
+  overflow: hidden;
+  color: #16242b;
+  background: #fdfcf8;
+}
+.title {
+  margin: 0;
+  font-family: var(--font-newsreader), Georgia, serif;
+  font-size: 2.125rem;
+  font-weight: 450;
+  letter-spacing: -0.036em;
+  line-height: 0.98;
+  text-wrap: balance;
+}
+.lead {
+  display: none;
+  max-width: 34ch;
+  margin: 1.1rem 0 0;
+  font-size: 1.125rem;
+  line-height: 1.45;
+}
+.line {
+  margin: 0.75rem 0 0;
+  padding: 0.6rem 0 0.75rem;
+  font-family: var(--font-newsreader), Georgia, serif;
+  font-size: 1.25rem;
+  letter-spacing: -0.016em;
+  line-height: 1.3;
+  border-top: 1px solid rgb(22 36 43 / 0.4);
+}
+.who {
+  background: #ffd2b4;
+  box-shadow: 0 0 0 0.16em #ffd2b4;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+/* On a phone the required line has a line to itself. */
+@media (max-width: 699px) {
+  .who,
+  .place {
+    display: block;
+    width: fit-content;
+  }
+}
+.band {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  overflow: hidden;
+  pointer-events: none;
+  mix-blend-mode: multiply;
+}
+.band img {
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  object-fit: fill;
+}
+
+/* ---- The two controls ------------------------------------------------------- */
+.desk {
+  display: grid;
+  gap: 0 2rem;
+  padding: 0.75rem var(--left) 0;
+}
+.leaves {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 1.15rem;
+}
+.desk button {
+  min-height: 48px;
+  color: var(--ink-3);
+  font-size: var(--t-sub);
+  font-weight: 510;
+  letter-spacing: -0.017em;
+  text-align: left;
+  text-decoration: underline transparent 2px;
+  text-underline-offset: 0.45em;
+  transition:
+    color var(--m-micro) var(--e-fade),
+    text-decoration-color var(--m-interface) var(--e-fade);
+}
+.desk button:hover {
+  color: var(--ink);
+}
+.leaves button[aria-pressed="true"] {
+  color: var(--ink);
+  text-decoration-color: rgb(var(--sky-3));
+}
+.desk .add {
+  color: var(--ink);
+  text-decoration-color: rgb(240 240 248 / 0.4);
+  text-decoration-thickness: 1px;
+}
+
+@media (min-width: 700px) {
+  .pages {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.25rem;
+  }
+  .page {
+    height: clamp(26rem, 19rem + 17vw, 35rem);
+    padding: 0 2.5rem;
+  }
+  .page:first-child {
+    padding-left: var(--left);
+  }
+  .title {
+    font-size: clamp(2.25rem, 0.4rem + 4.7vw, 5.5rem);
+  }
+  .lead {
+    display: block;
+  }
+  .leaves {
+    column-gap: 1.75rem;
+  }
+  .line {
+    min-height: 7.4rem;
+    margin-top: 2.5rem;
+    padding: 1.35rem 0 0;
+    font-size: clamp(1.375rem, 1rem + 0.95vw, 1.75rem);
+  }
+  .band img {
+    height: 150%;
+  }
+  .desk {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+}
+@media (min-width: 1180px) {
+  .title {
+    max-width: 13ch;
+  }
+}
+
+/* ---- The light comes down the pages and stops at the line ------------------------ */
+@media (min-width: 700px) {
+  .object[data-arm] .band img {
+    translate: 0 -33.333%;
+  }
+  .object[data-in] .band img {
+    transition: translate var(--m-cinematic) var(--e-camera);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .band img,
+  .desk button {
+    transition: none !important;
+  }
+}

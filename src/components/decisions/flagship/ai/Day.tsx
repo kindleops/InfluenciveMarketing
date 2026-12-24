@@ -119,6 +119,18 @@ export function Day({ day, who, intro }: { day: WorkDay; who: Who; intro: ReactN
     return () => clearTimeout(id);
   }, [tour, play, t]);
 
+  /* The sentence that says how the day went stays under the header while the field and the limits pass below it. */
+  const home = useRef<HTMLDivElement>(null);
+  const [docked, setDocked] = useState(false);
+  useEffect(() => {
+    const el = home.current;
+    if (!el) return;
+    // Everything below the header counts as on screen, so a jump past the row is noticed too.
+    const io = new IntersectionObserver(([e]) => setDocked(!!e && !e.isIntersecting), { rootMargin: "-66px 0px 1000000px" });
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+
   /** The visitor takes over: the tour ends and the day stands finished. */
   const take = useCallback(() => {
     touched.current = true;
@@ -216,7 +228,7 @@ export function Day({ day, who, intro }: { day: WorkDay; who: Who; intro: ReactN
     <Gradient seed={0.12} className={s.sky} cap={0.5} bend={64} bevel={26}>
       <div aria-hidden="true" className={s.dim} />
       {intro}
-      <div ref={root} className={s.stage} data-live={live ? "" : undefined} data-open={open ? "" : undefined} role="region" aria-label={`One day of work at ${who.name}, an example business with simulated data`}>
+      <div ref={root} className={s.stage} data-live={live ? "" : undefined} data-open={open ? "" : undefined} data-docked={docked ? "" : undefined} role="region" aria-label={`One day of work at ${who.name}, an example business with simulated data`}>
 
         <div className={s.day} inert={open ? true : undefined}>
           <div className={s.top}>
@@ -227,7 +239,7 @@ export function Day({ day, who, intro }: { day: WorkDay; who: Who; intro: ReactN
               <span className={s.siteName}>{who.name}</span>
               <span className={s.example}>Example business, simulated day</span>
             </p>
-            <div className={s.clock}>
+            <div ref={home} className={s.clock}>
               <span className={s.time} aria-hidden="true">
                 {clock(t)}
               </span>

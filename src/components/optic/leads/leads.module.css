@@ -1,0 +1,115 @@
+/*
+ * What goes wrong, and what we do about it: one sentence laid over the two
+ * columns it names. The complaint is large and quiet on the left; the step
+ * that ends it stands opposite, whole. Then what is left at the end, in two
+ * plain lists.
+ */
+.pair {
+  display: grid;
+  grid-template-columns: minmax(0, 5.5fr) minmax(0, 6.5fr);
+  column-gap: clamp(2.5rem, 5.5vw, 5.5rem);
+}
+.steps,
+.lists ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.steps {
+  margin-top: clamp(2.25rem, 1.4rem + 2.6vw, 4rem);
+}
+.steps > li {
+  align-items: start;
+  padding-block: clamp(1.75rem, 1.2rem + 1.7vw, 2.75rem);
+  border-top: 1px solid var(--line);
+}
+.wrong {
+  display: grid;
+  gap: 1.35rem;
+  margin: 0;
+}
+.wrong p {
+  margin: 0;
+  color: var(--ink-3);
+  font-size: var(--t-title);
+  font-weight: 430;
+  line-height: 1.14;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+.right p {
+  margin-top: 0.75rem;
+  max-width: 44ch;
+}
+
+/* ---- What is left at the end --------------------------------------------- */
+.end {
+  margin-top: clamp(4.5rem, 3rem + 5vw, 8rem);
+}
+/* The outcome, whole, at the size of a statement. */
+.end > p {
+  max-width: 28em;
+  margin: clamp(1.5rem, 1rem + 1.4vw, 2.5rem) 0 0;
+  font-size: var(--t-title);
+  font-weight: 430;
+  line-height: 1.26;
+  letter-spacing: -0.026em;
+  text-wrap: pretty;
+}
+.lists {
+  margin-top: clamp(3rem, 2rem + 3vw, 5rem);
+}
+.lists h3 {
+  margin: 0 0 1.1rem;
+  color: var(--ink-2);
+  font-size: var(--t-small);
+  font-weight: 450;
+}
+.lists li {
+  padding-block: 0.45rem;
+  font-size: var(--t-sub);
+  line-height: 1.35;
+  letter-spacing: -0.017em;
+  text-wrap: balance;
+}
+
+/* ---- The shared parts, on this page --------------------------------------- */
+/* Our own words are never set larger than the title, and the title never larger than the buyer's question. */
+.last h2 {
+  max-width: none !important;
+  font-size: var(--t-headline);
+  font-weight: 490;
+  line-height: 1.02;
+  letter-spacing: -0.04em;
+}
+.more a {
+  min-width: 44px;
+}
+
+@media (max-width: 859px) {
+  .pair {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 1.35rem;
+  }
+  .title {
+    display: block;
+  }
+}
+@media (max-width: 699px) {
+  .end > p {
+    font-size: var(--t-lede);
+    line-height: 1.42;
+    letter-spacing: -0.014em;
+  }
+  .lists {
+    row-gap: 2.25rem;
+  }
+  .lists h3 {
+    margin-bottom: 0.6rem;
+  }
+  .lists li {
+    padding-block: 0.4rem;
+    font-size: var(--t-body);
+    text-wrap: pretty;
+  }
+}

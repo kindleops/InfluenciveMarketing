@@ -1,0 +1,627 @@
+/*
+ * The flight. A picture held still behind two scenes. The picture's frame
+ * keeps its own proportions and is laid out in percent, so the names and
+ * the shades stay on their towns at every size. There are two compositions:
+ * tall, where the interstate climbs the screen under the title, and wide,
+ * where the title stands on the dark hills to the west of it.
+ */
+.flight {
+  --night: 8 8 13;
+  --leader: rgb(246 244 255 / 0.42);
+  position: relative;
+  display: grid;
+  isolation: isolate;
+  background: rgb(var(--night));
+}
+.open {
+  grid-area: 1 / 1;
+  min-width: 0;
+}
+.second {
+  z-index: 2;
+  min-width: 0;
+}
+/* The words are over the picture; everywhere else the pointer reaches it. */
+.open,
+.second {
+  pointer-events: none;
+}
+.open > *,
+.choose > * {
+  width: fit-content;
+  max-width: 100%;
+  pointer-events: auto;
+}
+
+/* ---- The picture ---------------------------------------------------------- */
+/* As long as the picture is held: through both scenes when wide, until the choice has arrived when tall. */
+.hold {
+  grid-area: 1 / 1 / span 2;
+  z-index: 1;
+  min-width: 0;
+  pointer-events: none;
+}
+.air {
+  container-type: size;
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  overflow: hidden;
+  pointer-events: auto;
+}
+.air[data-near] {
+  cursor: pointer;
+}
+.frame {
+  position: absolute;
+  top: 0;
+  isolation: isolate;
+  transition:
+    opacity var(--m-cinematic) var(--e-camera),
+    scale var(--m-cinematic) var(--e-camera),
+    visibility 0s;
+}
+.frame[data-shot="names"] {
+  z-index: 2;
+  pointer-events: none;
+}
+.frame > picture > img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+}
+/* A town's lights, put out. */
+.frame > picture > .shade {
+  inset: var(--top) auto auto var(--left);
+  width: var(--width);
+  height: var(--height);
+  mix-blend-mode: multiply;
+  transition: opacity var(--m-transform) var(--e-fade);
+}
+
+/* The climb. It begins and ends on a photograph, so it needs no curtain to begin and a short one to end. */
+.sky {
+  position: absolute;
+  inset: 0;
+}
+.sky canvas {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transition: opacity 200ms linear;
+}
+.sky canvas[data-on] {
+  opacity: 1;
+  transition-duration: 0s;
+}
+/* Where it cannot fly, the metro shrinks into the point it is and the country opens around it. */
+.flight:not([data-up]) .frame[data-shot="nation"] {
+  visibility: hidden;
+  opacity: 0;
+  scale: 2.4;
+  transition-delay: 0s, 0s, var(--m-cinematic);
+}
+.flight[data-up] .frame[data-shot="metro"] {
+  visibility: hidden;
+  opacity: 0;
+  scale: 0.42;
+  transition-delay: 0s, 0s, var(--m-cinematic);
+}
+.flight[data-flies] .frame:is([data-shot="metro"], [data-shot="nation"]) {
+  scale: none;
+  transition: none;
+}
+
+/* ---- The names on it ------------------------------------------------------ */
+.names {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.names,
+.here {
+  color: rgb(246 244 255 / 0.92);
+  font-size: var(--t-fine);
+  line-height: 1.2;
+  white-space: nowrap;
+  transition: opacity var(--m-interface) var(--e-fade);
+}
+.names li {
+  position: absolute;
+  transition: opacity var(--m-transform) var(--e-fade);
+}
+.names li:not([data-lit]) {
+  opacity: 0.28;
+}
+.names span {
+  position: absolute;
+  padding-inline: 0.35em;
+}
+/* The one place named on the country, on a leader dropped into the dark south of the border. */
+.here {
+  position: absolute;
+  margin: 0;
+  color: #fff;
+}
+.here::before {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 1px;
+  height: var(--drop);
+  background: rgb(255 214 190 / 0.6);
+}
+/* They leave as the climb begins, and wait for the camera to come down again. */
+.flight[data-up] .names,
+.flight:not([data-up]) .here {
+  opacity: 0;
+}
+.flight[data-over] .names {
+  transition: opacity var(--m-transform) var(--e-fade) 1100ms;
+}
+.flight[data-up] .here {
+  transition: opacity var(--m-transform) var(--e-fade) 1000ms;
+}
+.flight[data-over][data-flies] .names,
+.flight[data-up][data-flies] .here {
+  transition-delay: 2050ms;
+}
+
+/* ---- The words ------------------------------------------------------------ */
+.open h1 span {
+  display: block;
+}
+/* Its link lands on the scene's own top edge: the site's scroll padding is taken back. */
+.choose {
+  scroll-margin-top: calc(-1 * (var(--header-h) + var(--space-5)));
+}
+.answers {
+  display: grid;
+  justify-items: start;
+}
+.answers button {
+  min-height: 44px;
+  text-align: left;
+  transition: color var(--m-interface) var(--e-fade);
+}
+.answers button[aria-selected="false"] {
+  color: rgb(240 240 248 / 0.46);
+}
+.answers button[aria-selected="false"]:hover {
+  color: rgb(240 240 248 / 0.82);
+}
+/* Both answers hold the same place, so choosing moves nothing. */
+.sides {
+  display: grid;
+}
+.side {
+  grid-area: 1 / 1;
+  visibility: hidden;
+  opacity: 0;
+  transition:
+    opacity var(--m-interface) var(--e-fade),
+    visibility 0s var(--m-interface);
+}
+.side[data-on] {
+  visibility: visible;
+  opacity: 1;
+  transition-delay: 0s;
+}
+.note h3 {
+  margin-bottom: 0.35rem;
+}
+/* The towns by name, in the order the road meets them. The one lit in the picture is the one lit here. */
+.towns {
+  display: flex;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.towns button {
+  color: rgb(240 240 248 / 0.5);
+  font-size: var(--t-small);
+  line-height: 1.5;
+  text-decoration: underline 1px rgb(246 244 255 / 0.26);
+  text-underline-offset: 0.35em;
+  white-space: nowrap;
+  transition:
+    color var(--m-interface) var(--e-fade),
+    text-decoration-color var(--m-micro) var(--e-fade);
+}
+.towns button[data-lit] {
+  color: rgb(246 244 255 / 0.94);
+}
+.towns button:is(:hover, [aria-pressed="true"]) {
+  text-decoration-color: currentColor;
+}
+
+/* ---- Tall ----------------------------------------------------------------- */
+/*
+ * One photograph, and the words change under it. It rides up with the title
+ * until its horizon meets the top of the screen, then holds: the lead slides
+ * away beneath it, the question arrives, and from there they move together.
+ */
+@media (max-aspect-ratio: 1/1) {
+  .flight {
+    grid-template-rows: auto 7svh auto;
+  }
+  .air {
+    top: -30svh;
+    mask-image: linear-gradient(#000 88%, transparent);
+  }
+  .second {
+    display: flow-root;
+    grid-area: 2 / 1 / span 2;
+  }
+  .frame {
+    left: 50%;
+    width: max(100cqw, 100cqh * 0.6875);
+    aspect-ratio: 11 / 16;
+    translate: -50% 0;
+  }
+  .frame[data-shot="metro"] {
+    transform-origin: 60.5% 59%;
+  }
+  .frame[data-shot="nation"] {
+    transform-origin: 54% 62%;
+  }
+  .shade {
+    --left: var(--t0);
+    --top: var(--t1);
+    --width: var(--t2);
+    --height: var(--t3);
+  }
+
+  .open {
+    display: grid;
+    grid-template-rows: 100svh auto auto;
+  }
+  .open > * {
+    grid-column: 1;
+  }
+  .open > :is(nav, h1, .actions) {
+    z-index: 2;
+    grid-row: 1;
+  }
+  .open > nav {
+    align-self: start;
+    margin-top: var(--header-h);
+  }
+  .open > h1 {
+    align-self: start;
+    margin-top: calc(var(--header-h) + 3.25rem);
+  }
+  .actions {
+    align-self: end;
+    padding-bottom: 1.5rem;
+    transition: opacity var(--m-interface) var(--e-fade);
+  }
+  .actions a:nth-child(2) {
+    display: none;
+  }
+  /* The button belongs to the opening: it does not cross the city. */
+  .flight[data-locked] .actions:not(:focus-within) {
+    opacity: 0;
+    pointer-events: none;
+  }
+  .flight[data-locked] .actions:not(:focus-within) > * {
+    pointer-events: none;
+  }
+  /* The opening's words leave when the question takes their place. */
+  .lead,
+  .source {
+    transition: opacity var(--m-interface) var(--e-fade);
+  }
+  .flight[data-scene="choice"] :is(.lead, .source) {
+    opacity: 0;
+  }
+  .lead {
+    grid-row: 2;
+    max-width: 35rem;
+    padding-top: 1.5rem;
+  }
+  .source {
+    grid-row: 3;
+    max-width: 24rem;
+    padding-block: 1rem 4.5rem;
+  }
+
+  /* The scene is the picture and the words under it; only the words take room on the page. */
+  .choose {
+    margin-top: -63svh;
+    padding-block: 63svh 3.5rem;
+  }
+  .question {
+    max-width: 16em;
+  }
+  .answers {
+    margin-block: 0.6rem 0.75rem;
+  }
+  .note {
+    margin-top: 1.25rem;
+  }
+  .legend {
+    max-width: 26rem;
+    margin-top: 1.25rem;
+  }
+  /* A strip under the thumb. */
+  .side .towns {
+    gap: 1.4rem;
+    width: 100vw;
+    margin: 0.5rem calc(-1 * var(--edge)) 0;
+    padding-inline: var(--edge);
+    overflow-x: auto;
+    scrollbar-width: none;
+    overscroll-behavior-x: contain;
+  }
+  .towns button {
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  .names li {
+    --x: var(--tx);
+    --y: var(--ty);
+    --at: var(--tat);
+  }
+  .flight[data-scene="opening"] .names li[data-quiet~="tall"] {
+    display: none;
+  }
+  .here {
+    top: 72%;
+    left: 54%;
+    padding-left: 0.6em;
+    --drop: calc(100cqh * 0.1);
+  }
+  /* While the choice is up only a town held alone is named, in the last of the sky. */
+  .flight[data-scene="choice"] .names li {
+    opacity: 0;
+  }
+  .flight[data-scene="choice"] .names li[data-only] {
+    opacity: 1;
+  }
+  .flight[data-scene="choice"] .names li:not([data-close]) {
+    --at: 40.2%;
+  }
+}
+/* No room between a short phone's title and the horizon: the far names give way to it. */
+@media (max-aspect-ratio: 1/1) and (max-height: 780px) {
+  .flight[data-scene="opening"] .names li:not([data-close]) {
+    display: none;
+  }
+}
+
+/* ---- Wide ----------------------------------------------------------------- */
+@media (min-aspect-ratio: 1001/1000) {
+  .open {
+    z-index: 2;
+  }
+  .second {
+    grid-area: 2 / 1;
+  }
+  /* Dusk gathers under the words: over the hills to the west, and in the corner where the picture says what it is. */
+  .air::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    background:
+      radial-gradient(38rem 17rem at 100% 100%, rgb(var(--night) / 0.92) 36%, rgb(var(--night) / 0)),
+      linear-gradient(90deg, rgb(var(--night) / 0.66), rgb(var(--night) / 0) 60%);
+    mask-image: linear-gradient(transparent 20%, #000 46%);
+  }
+  .frame {
+    right: 0;
+    width: max(100cqw, 100cqh * 1.77778);
+    aspect-ratio: 16 / 9;
+  }
+  .frame[data-shot="metro"] {
+    transform-origin: 83.8% 42.2%;
+  }
+  .frame[data-shot="nation"] {
+    transform-origin: 63.7% 50.5%;
+  }
+  .shade {
+    --left: var(--w0);
+    --top: var(--w1);
+    --width: var(--w2);
+    --height: var(--w3);
+  }
+
+  .open,
+  .choose {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    min-height: 100svh;
+    padding-block: calc(var(--header-h) + 1rem) clamp(1.75rem, 5.6svh, 3.75rem);
+  }
+  .open h1 {
+    max-width: 8.6em;
+    margin-top: auto;
+  }
+  .lead {
+    max-width: 35rem;
+    margin-top: clamp(1.1rem, 0.8rem + 1vw, 1.75rem);
+  }
+  .actions {
+    margin-top: clamp(1.25rem, 3.6svh, 2.25rem);
+  }
+  /* In the corner of the picture, which on a large screen is not the corner of the page. */
+  .source {
+    position: absolute;
+    right: calc((100% - 100vw) / 2 + var(--edge));
+    bottom: clamp(1.75rem, 5.6svh, 3.75rem);
+    max-width: 17rem;
+    text-align: right;
+  }
+  .answers {
+    margin-block: clamp(0.4rem, 1.4svh, 0.9rem) clamp(1rem, 3svh, 1.9rem);
+  }
+  .side {
+    display: grid;
+    grid-template-columns: minmax(0, 21rem) minmax(0, 24rem);
+    gap: 0 clamp(1.5rem, 3vw, 3rem);
+  }
+  .note {
+    grid-area: 1 / 2;
+  }
+  .towns,
+  .legend {
+    grid-area: 2 / 1 / auto / -1;
+    margin-top: clamp(0.8rem, 2.2svh, 1.25rem);
+  }
+  .towns {
+    flex-wrap: wrap;
+    gap: 0.1rem 1.05rem;
+  }
+
+  .names li {
+    --x: var(--wx);
+    --y: var(--wy);
+    --at: var(--wat);
+  }
+  .here {
+    top: 61.5%;
+    left: 63.7%;
+    padding-left: 0.7em;
+    --drop: calc(100% + max(100cqw * 0.5625, 100cqh) * 0.105);
+  }
+}
+
+/* A squarer screen shows less of the hills, so the question takes two lines and the answers the smaller heading size, clear of Austin. */
+@media (min-aspect-ratio: 1001/1000) and (max-aspect-ratio: 3/2) {
+  .question {
+    max-width: 15em;
+  }
+  .answers button {
+    font-size: var(--t-headline);
+  }
+  .flight[data-scene="opening"] .names li[data-quiet~="wide"] {
+    display: none;
+  }
+}
+
+/* ---- Leaders: from a name to its town, in either composition --------------- */
+@media (max-aspect-ratio: 1/1) {
+  .names li:is([data-t="up"], [data-t="back"]) {
+    top: var(--at);
+    left: var(--x);
+    height: calc(var(--y) - var(--at));
+    border-left: 1px solid var(--leader);
+  }
+  .names li:is([data-t="up"], [data-t="back"]) span {
+    top: -0.35em;
+    left: 0;
+  }
+  .names li[data-t="back"] span {
+    right: 1px;
+    left: auto;
+  }
+  .names li[data-t="side"] {
+    top: var(--y);
+    left: var(--at);
+    width: calc(var(--x) - var(--at));
+    border-top: 1px solid var(--leader);
+  }
+  .names li[data-t="side"] span {
+    right: 100%;
+    translate: 0 -55%;
+  }
+}
+@media (min-aspect-ratio: 1001/1000) {
+  .names li:is([data-w="up"], [data-w="back"]) {
+    top: var(--at);
+    left: var(--x);
+    height: calc(var(--y) - var(--at));
+    border-left: 1px solid var(--leader);
+  }
+  .names li:is([data-w="up"], [data-w="back"]) span {
+    top: -0.35em;
+    left: 0;
+  }
+  .names li[data-w="back"] span {
+    right: 1px;
+    left: auto;
+  }
+  .names li[data-w="side"] {
+    top: var(--y);
+    left: var(--at);
+    width: calc(var(--x) - var(--at));
+    border-top: 1px solid var(--leader);
+  }
+  .names li[data-w="side"] span {
+    right: 100%;
+    translate: 0 -55%;
+  }
+  .names li[data-w="after"] {
+    top: var(--y);
+    left: var(--x);
+    width: calc(var(--at) - var(--x));
+    border-top: 1px solid var(--leader);
+  }
+  .names li[data-w="after"] span {
+    left: 100%;
+    translate: 0 -55%;
+  }
+}
+
+/* ---- Still, and without script -------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  .frame,
+  .frame > picture > .shade,
+  .names,
+  .names li,
+  .here,
+  .side,
+  .open > *,
+  .towns button,
+  .answers button {
+    scale: none !important;
+    transition: none !important;
+  }
+}
+/* Both answers are read one under the other, on a plain ground, the country beside its own picture. */
+@media (scripting: none) {
+  .second {
+    background: rgb(var(--night));
+  }
+  .question {
+    margin-bottom: 2.5rem;
+  }
+  .side {
+    visibility: visible;
+    grid-area: auto;
+    opacity: 1;
+  }
+  .side + .side {
+    margin-top: 4rem;
+  }
+  .side noscript {
+    display: block;
+    grid-area: 1 / 1 / auto / -1;
+    margin-bottom: 1.25rem;
+  }
+  .side noscript img {
+    width: 100%;
+    max-width: 48rem;
+    height: auto;
+    margin-top: 1.25rem;
+  }
+  .side > :is(p, .note) {
+    grid-row: 2;
+  }
+  .side > .legend {
+    grid-row: 3;
+  }
+  .choose .answers,
+  .choose .towns {
+    display: none;
+  }
+}

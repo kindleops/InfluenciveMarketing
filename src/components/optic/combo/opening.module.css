@@ -1,0 +1,355 @@
+/*
+ * The opening. The law firm's own pages, live text and all, laid over a
+ * rendered photograph of blank paper on a wall at night: the pages multiply
+ * with the light that falls on the paper, so they take its shadows. The
+ * scene is laid out in its own units and scaled by --k; every number here
+ * is the same number in the render's scene file.
+ */
+.room {
+  /* Not clip: accessibility checkers read past it, and take the pages below the edge for the wall's background. */
+  overflow: hidden;
+  /* The widest line of the headline, and the air after it: the pages take what is left, and stay whole on a short window. */
+  --left: max(var(--edge), calc((100vw - var(--wide)) / 2));
+  --fit-w: calc(100vw - var(--left) - 6.2 * var(--t-display) - 3.25rem);
+  --fit-h: 100svh;
+  --k: min(tan(atan2(var(--fit-w), 860px)), tan(atan2(var(--fit-h), 980px)));
+}
+
+/* ---- The words ----------------------------------------------------------- */
+.words {
+  position: relative;
+  z-index: 2;
+  width: min(100% - 2 * var(--edge), var(--wide));
+  min-height: 100svh;
+  margin-inline: auto;
+  padding: calc(4.5rem + 8.5svh) 0 4rem;
+  pointer-events: none;
+}
+.words > * {
+  max-width: 600px;
+  pointer-events: auto;
+}
+.words h1 {
+  margin-top: 0.1em;
+}
+.words .lede {
+  max-width: 36ch;
+  margin-top: clamp(1.1rem, 0.8rem + 1vw, 1.75rem);
+}
+.words .actions {
+  margin-top: clamp(1.5rem, 1.1rem + 1.3vw, 2.25rem);
+}
+
+/* ---- The scene ------------------------------------------------------------ */
+.stage {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  isolation: isolate;
+}
+/* Hung from the right edge, clear of the header. */
+.scene {
+  position: absolute;
+  top: max(0px, 82px - 88px * var(--k));
+  right: 0;
+  width: 1600px;
+  height: 1000px;
+  transform: scale(var(--k));
+  transform-origin: 100% 0;
+}
+/* The paper, until its picture has loaded. */
+.scene::before,
+.scene::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  right: 0;
+  background: #cbc6dc;
+}
+.scene::before {
+  top: 88px;
+  left: 790px;
+  height: 230px;
+}
+.scene::after {
+  top: 300px;
+  bottom: 0;
+  left: 740px;
+}
+.light {
+  position: absolute;
+  top: 0;
+  left: -300px;
+  width: 1900px;
+  max-width: none;
+  height: 1300px;
+  -webkit-mask: linear-gradient(90deg, transparent, #000 300px);
+  mask: linear-gradient(90deg, transparent, #000 300px);
+}
+.light img {
+  width: 100%;
+  max-width: none;
+  height: 100%;
+}
+.sheets {
+  position: absolute;
+  inset: 0;
+  mix-blend-mode: multiply;
+}
+.panel {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  visibility: hidden;
+  opacity: 0;
+  transition:
+    opacity var(--m-interface) var(--e-fade),
+    visibility 0s var(--m-interface);
+}
+/* The edition being read lies underneath, whole; the other fades off it, so the photographs never dip. */
+.panel[data-on] {
+  z-index: 1;
+  visibility: visible;
+  opacity: 1;
+  transition: none;
+}
+.sheet {
+  position: absolute;
+  top: var(--y);
+  left: var(--x);
+  transform: scale(var(--s));
+  transform-origin: 0 0;
+  user-select: none;
+}
+.sheet[data-at="back"] {
+  --x: 790px;
+  --y: 88px;
+  --s: 0.86;
+}
+.sheet[data-at="front"] {
+  --x: 740px;
+  --y: 300px;
+  --s: 0.86;
+}
+/* The site's own language switch, in the gap of its own header. */
+.langs {
+  position: absolute;
+  top: 300px;
+  left: 896px;
+  z-index: 3;
+  display: flex;
+  gap: 4px;
+  align-items: center;
+  height: 72px;
+}
+.langs button {
+  min-width: 44px;
+  height: 48px;
+  padding: 0 8px;
+  color: rgb(22 36 43 / 0.74);
+  font-size: 15.5px;
+  letter-spacing: -0.01em;
+  text-decoration: underline transparent 1.5px;
+  text-underline-offset: 7px;
+  transition: color var(--m-micro) var(--e-fade);
+}
+.langs button:hover {
+  color: #16242b;
+}
+.langs button[aria-selected="true"] {
+  color: #16242b;
+  text-decoration-color: currentColor;
+}
+.langs button:focus-visible {
+  outline-color: #2d4a5a;
+}
+.note {
+  position: absolute;
+  top: 752px;
+  left: 1190px;
+  z-index: 3;
+  display: block;
+  width: 340px;
+  height: 208px;
+  padding: 26px 28px 0;
+  color: #2b1710;
+  background: #ffd2b4;
+  transform: rotate(-1.6deg);
+  transform-origin: 0 0;
+}
+.noteText {
+  display: block;
+  font-size: 22px;
+  line-height: 1.32;
+  letter-spacing: -0.018em;
+  text-decoration: underline transparent 1px;
+  text-underline-offset: 0.24em;
+  transition: text-decoration-color var(--m-interface) var(--e-fade);
+}
+.note:hover .noteText {
+  text-decoration-color: rgb(43 23 16 / 0.6);
+}
+.noteBy {
+  display: block;
+  margin-top: 14px;
+  font-size: 15px;
+}
+.note:focus-visible {
+  outline: 2px solid #2b1710;
+  outline-offset: -8px;
+}
+
+/* ---- Upright: the words, then the pages under them ------------------------- */
+@media (max-width: 1099px), (max-aspect-ratio: 4/3) {
+  .room {
+    --fit-w: 100vw;
+    --k: tan(atan2(var(--fit-w), 820px));
+  }
+  .words {
+    min-height: 0;
+    padding: 7rem 0 2.5rem;
+  }
+  .words > * {
+    max-width: 48rem;
+  }
+  .words .lede {
+    max-width: 46ch;
+    text-wrap: balance;
+  }
+  .stage {
+    position: relative;
+    inset: auto;
+    height: calc(var(--k) * 780px);
+  }
+  .scene {
+    top: 0;
+    right: auto;
+    left: 0;
+    width: 820px;
+    height: 780px;
+    transform-origin: 0 0;
+  }
+  .scene::before {
+    top: 20px;
+    left: 116px;
+  }
+  .scene::after {
+    top: 236px;
+    left: 40px;
+  }
+  .light {
+    top: -260px;
+    left: 0;
+    width: 820px;
+    height: 1040px;
+    -webkit-mask: linear-gradient(180deg, transparent, #000 260px);
+    mask: linear-gradient(180deg, transparent, #000 260px);
+  }
+  .sheet[data-at="back"] {
+    --x: 116px;
+    --y: 20px;
+    --s: 0.74;
+  }
+  .sheet[data-at="front"] {
+    --x: 40px;
+    --y: 236px;
+    --s: 0.79;
+  }
+  .langs {
+    top: 236px;
+    left: 184px;
+    height: 66px;
+  }
+  .note {
+    top: 590px;
+    left: 470px;
+    width: 320px;
+    height: 186px;
+    padding: 22px 26px 0;
+  }
+  .noteText {
+    font-size: 20.5px;
+  }
+}
+@media (max-width: 699px) {
+  .room {
+    --k: tan(atan2(var(--fit-w), 390px));
+  }
+  .words .lede {
+    text-wrap: pretty;
+  }
+  .words {
+    padding: 5rem 0 0.75rem;
+  }
+  .stage {
+    height: calc(var(--k) * 492px);
+  }
+  .scene {
+    width: 390px;
+    height: 492px;
+  }
+  .scene::before {
+    display: none;
+  }
+  .scene::after {
+    top: 54px;
+    left: 20px;
+  }
+  .light {
+    top: -200px;
+    width: 390px;
+    height: 692px;
+    -webkit-mask: linear-gradient(180deg, transparent, #000 200px);
+    mask: linear-gradient(180deg, transparent, #000 200px);
+  }
+  .sheet > [data-page] {
+    width: 390px;
+    height: 900px;
+    font-size: 15px;
+  }
+  .sheet[data-at="back"] {
+    display: none;
+  }
+  .sheet[data-at="front"] {
+    --x: 20px;
+    --y: 54px;
+    --s: 0.949;
+  }
+  .langs {
+    top: 0;
+    left: 12px;
+    height: 48px;
+  }
+  .langs button {
+    color: rgb(240 240 248 / 0.74);
+  }
+  .langs button:hover,
+  .langs button[aria-selected="true"] {
+    color: #f4f4f7;
+  }
+  .langs button:focus-visible {
+    outline-color: var(--focus);
+  }
+  .note {
+    top: 326px;
+    left: 7px;
+    width: 184px;
+    height: 150px;
+    padding: 13px 14px 0;
+  }
+  .noteText {
+    font-size: 15px;
+  }
+  .noteBy {
+    margin-top: 8px;
+    font-size: 13px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .panel,
+  .langs button,
+  .noteText {
+    transition: none;
+  }
+}

@@ -221,17 +221,10 @@ export const chaptersD: ChapterSet = {
       visual: {
         type: "compare",
         artifact: "Contact form · Ivelstone Immigration Law",
-        before: {
-          title: "Tell us your story",
-          runs: ["Name, email and ", { del: "a box for everything about your case" }, ", sent to the office inbox."],
-        },
+        before: { title: "Tell us your story", runs: ["Goes to the office inbox."] },
         after: {
-          title: "Request a consultation",
-          runs: [
-            { ins: "Names of everyone involved, for our conflict check" },
-            ", a phone number, a good time to call and the type of matter. ",
-            { ins: "Contacting us does not make us your lawyer." },
-          ],
+          title: "Names first.",
+          runs: [{ ins: "Please do not send details of your case here. We will ask when it is safe to." }, " ", { ins: "Contacting us does not make us your lawyer." }],
         },
         note: "Details of the case are asked for once conflicts clear.",
       },
@@ -245,14 +238,14 @@ export const chaptersD: ChapterSet = {
       ],
       visual: {
         type: "route",
-        title: "Inquiries · where they land",
-        labels: ["Comes in", "Checked at", "Goes to"],
-        sources: ["Consultation form", "Spanish form", "After-hours chat"],
-        decision: { label: "Intake system", line: "Conflicts run first" },
+        title: "One inquiry, as the intake desk has it",
+        labels: ["Came in by", "Checked against", "Goes to"],
+        sources: ["English form", "Spanish form", "Evening chat"],
+        decision: { label: "every client and opposing party", line: "before anyone asks what happened" },
         outcomes: [
-          { label: "Intake queue", line: "A callback with the matter type", tone: "good", tag: "Routed" },
-          { label: "Shared mailbox", line: "Retired at launch", tone: "stop", tag: "Closed" },
-          { label: "Case details", line: "Asked for once conflicts clear", tone: "hold", tag: "Later" },
+          { label: "Intake queue", line: "A callback with the matter type", tone: "good" },
+          { label: "Shared mailbox", line: "retired at launch", tone: "stop" },
+          { label: "Case details", line: "Asked for once conflicts clear", tone: "hold" },
         ],
       },
     },
@@ -265,21 +258,14 @@ export const chaptersD: ChapterSet = {
       ],
       visual: {
         type: "annotate",
-        doc: "Home page template · Ivelstone",
-        meta: "Reviewed by ethics counsel",
+        doc: "What reviewers said of the template",
         excerpt: [
-          { kind: "h", runs: [{ hi: "Attorney Advertising", n: 1 }] },
-          {
-            kind: "p",
-            runs: ["Work permits, family petitions and green cards, explained by the lawyers who file them, in English and ", { hi: "Spanish", n: 2 }, "."],
-          },
-          {
-            kind: "p",
-            runs: ["Outcomes appear on the results page with ", { hi: "the prior-results disclaimer", n: 3 }, " beside each one."],
-          },
+          { kind: "p", runs: [{ hi: "Attorney advertising", n: 1 }] },
+          { kind: "p", runs: [{ hi: "Publicidad de abogados", n: 2 }] },
+          { kind: "p", runs: [{ hi: "The prior-results disclaimer", n: 3 }] },
         ],
         notes: [
-          { n: 1, who: "Ethics counsel", text: "Required on the home page in New York. Set once, in the header." },
+          { n: 1, who: "Ethics counsel", text: "Required on the home page in New York. Set once, in the footer." },
           { n: 2, who: "Bilingual attorney", text: "Reviewed in full, with every required statement carried over." },
           { n: 3, who: "Responsible attorney", text: "Built into the results block, so no result publishes without it." },
         ],
