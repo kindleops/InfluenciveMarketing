@@ -501,6 +501,7 @@
   }
   .compose {
     width: 100%;
+    height: calc(44px + 0.6em);
   }
   .compose span {
     flex: 1;

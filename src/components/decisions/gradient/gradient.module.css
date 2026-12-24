@@ -16,6 +16,10 @@
  * gone under the panes. The field is drawn at half resolution and scaled
  * up (it is soft everywhere); the grain keeps the surface crisp.
  */
+/* The default corner weighs nothing, so a place that sets its own always wins, whichever file loads last. */
+:where(.root) {
+  --g-r: 20px;
+}
 .root {
   /* An environment (material/environments.module.css) on any ancestor sets --env-0…5; Dusk is the default. */
   --g-0: var(--env-0, 26 28 60);
@@ -24,7 +28,6 @@
   --g-3: var(--env-3, 244 176 148);
   --g-4: var(--env-4, 252 218 182);
   --g-5: var(--env-5, 222 212 252);
-  --g-r: 20px;
   position: relative;
   border-radius: var(--g-r);
 }

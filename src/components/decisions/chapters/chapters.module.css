@@ -286,7 +286,7 @@
   margin-bottom: clamp(48px, 5vw, 72px);
 }
 /* The caption: clear glass, a little smoke so the words always read. */
-.caption {
+.text .caption {
   --lg-tint: rgb(var(--env-0, 20 20 30) / 0.5);
   --lg-bright: 0.62;
   --lg-sat: 1.4;

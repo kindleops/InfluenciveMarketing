@@ -605,12 +605,11 @@
 .stLink {
   color: #533afd;
 }
+/* A local face, so one drawn word does not fetch Inter's italic. */
 .visa {
   padding: 0 4px;
   border-radius: 3px;
-  font-style: italic;
-  font-weight: 800;
-  font-size: 11px;
+  font: italic 800 11px / 1.5 Arial, Helvetica, sans-serif;
   color: #1a1f71;
   background: #f5f6f8;
   box-shadow: inset 0 0 0 1px #d8dee4;
@@ -2575,6 +2574,7 @@
   box-shadow: inset 0 0 0 1px #e1e3e1;
 }
 .gsBar i {
+  font-family: Georgia, "Times New Roman", serif;
   font-style: italic;
   color: #80868b;
 }

@@ -207,10 +207,6 @@
 .num {
   font-variant-numeric: tabular-nums;
 }
-.strong {
-  color: var(--ink);
-  font-weight: 530;
-}
 
 /* ---- Links and controls -------------------------------------------------- */
 .link {
@@ -283,8 +279,7 @@
     0 72px 130px -56px rgb(0 0 0 / 0.72);
 }
 .pane::after,
-.slab::after,
-.sheet::after {
+.slab::after {
   content: "";
   position: absolute;
   inset: 0;
@@ -314,28 +309,6 @@
     0 22px 44px -20px rgb(0 0 0 / 0.6),
     0 72px 130px -56px rgb(0 0 0 / 0.72);
 }
-/* Porcelain: a lit white surface with a cool shadow and a warm return. */
-.sheet {
-  --lip: linear-gradient(160deg, #fff, rgb(17 17 34 / 0.07) 40%, rgb(17 17 34 / 0.12));
-  position: relative;
-  border-radius: var(--r-pane);
-  background: linear-gradient(168deg, #fff, #fbfafd 60%, #f8f5f7);
-  color: #111118;
-  box-shadow:
-    0 1px 2px rgb(24 24 60 / 0.08),
-    0 18px 40px -22px rgb(24 24 60 / 0.2),
-    0 64px 110px -60px rgb(24 24 60 / 0.3);
-}
-/* Paper: a document. Square, thin, seated close to the table. */
-.paper {
-  border-radius: var(--r-paper);
-  background: #fdfcfa;
-  color: #15151b;
-  box-shadow:
-    0 1px 1px rgb(12 12 30 / 0.16),
-    0 10px 22px -12px rgb(12 12 30 / 0.34),
-    0 44px 80px -44px rgb(12 12 30 / 0.5);
-}
 
 /* ---- The sky ------------------------------------------------------------- */
 /*
@@ -352,6 +325,14 @@
   background:
     radial-gradient(120% 62% at var(--sun, 62%) 112% in oklab, rgb(var(--sky-4)) 0%, rgb(var(--sky-3)) 16%, rgb(var(--sky-3) / 0) 58%),
     linear-gradient(180deg in oklab, var(--sky-top, #08080b) 0%, rgb(var(--sky-0)) 34%, rgb(var(--sky-1)) 66%, rgb(var(--sky-2)) 100%);
+}
+/* A browser that cannot mix in OKLab (before 2024) gets the same lights, mixed plainly. */
+@supports not (background: linear-gradient(in oklab, #000, #fff)) {
+  .sky {
+    background:
+      radial-gradient(120% 62% at var(--sun, 62%) 112%, rgb(var(--sky-4)) 0%, rgb(var(--sky-3)) 16%, rgb(var(--sky-3) / 0) 58%),
+      linear-gradient(180deg, var(--sky-top, #08080b) 0%, rgb(var(--sky-0)) 34%, rgb(var(--sky-1)) 66%, rgb(var(--sky-2)) 100%);
+  }
 }
 .sky::after,
 .grain::after {

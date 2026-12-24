@@ -40,7 +40,7 @@ Inter for everything. A serif (Newsreader or Instrument Serif) only where a real
 
 ## Space
 
-- Twelve columns, 1360 px wide, with an edge of 20 to 56 px. An instrument may ignore the columns and use the whole screen.
+- Twelve columns, as wide as the header (`--container`, 1480 px), with an edge of 20 to 56 px. A page's first word starts under the logo at every size. An instrument may ignore the columns and use the whole screen.
 - A section has 88 to 176 px above and below it. Space inside a group is always smaller than space around it.
 - The headline changes place from section to section: left, right, low beside the picture, or inside the instrument. Two neighbors never open the same way.
 - Every screen is composed at 1440 x 900, 820 x 1180 and 390 x 844. A phone gets its own order and its own picture, not a stack.
@@ -60,8 +60,8 @@ The signature gradient is one sky in four lights (dusk, nightfall, daybreak, por
 
 - **Glass** (`.pane`): the hue of what is behind it, a lip that is lavender where light arrives and peach where it leaves, three black shadows. No colored halo.
 - **Obsidian** (`.slab`): the body of a dark instrument. Opaque and slightly lit from the upper left.
-- **Porcelain** (`.sheet`): a lit white surface with a cool shadow.
-- **Paper** (`.paper`): a document. Square corners, thin, close to the table.
+- **Porcelain**: a lit white surface with a cool shadow. Each instrument draws its own.
+- **Paper**: a document. Square corners, thin, close to the table.
 - **Rendered glass.** Where glass is the subject, it is rendered with real light transport in Blender and shipped as pictures. The lights are rendered as separate passes and added together in the browser, so a visitor can move real light across real glass without a 3D engine. `src/components/optic/backend/Architecture.tsx` is the first.
 - Corners follow what a thing is: control 12, pane 20, stage 28, paper 4.
 - One surface at a time. A box never sits inside a box; a rule or space does that work.
@@ -76,10 +76,23 @@ The signature gradient is one sky in four lights (dusk, nightfall, daybreak, por
 | Cinematic | 1400 ms | camera | Light crossing a scene, once |
 
 - Arrive, carry, turn, settle, hold. A film rests on its outcome.
-- A film starts when most of it is on screen, plays once, stops off screen, and gives way the moment a visitor touches it. Pause and replay are one 44 px control.
+- A film starts when most of it is on screen, plays once, stops off screen, and gives way the moment a visitor touches it. Pause and replay are one 44 px control. This holds for every demonstration on a page, on the home page too; only the approved hero runs on.
+- `optic/film.tsx` does this for a scene: `useFilm` holds the acts and their lengths, `Transport` is the control. `starts` says how much of the scene must be seen first.
 - The first frame is complete. Nothing on a page waits for scrolling to become visible.
 - Sections do not fade up. Paragraphs do not animate.
 - With reduced motion every film shows its finished picture, the same words and the same controls.
+
+## Shared parts
+
+In `src/components/optic`, so that a repair is made once:
+
+- `Optic` (the page), `Room` (a section and its ground), `Sky`, `Crumbs`.
+- `Scope`: what the work covers. As a table, beside its title, or in pairs; folded into rows on a phone.
+- `Questions`, `Fold` and `Plus`: one way to open a line of text.
+- `Onward`: the links that keep a page connected. `Close`: the last screen, under a sky, with room for the page's own object.
+- `film.tsx`: see Motion.
+
+A new page takes these for its quiet parts and builds its own instrument. It never copies another page's instrument.
 
 ## Demonstrations
 

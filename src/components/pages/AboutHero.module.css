@@ -152,7 +152,7 @@
     align-items: stretch;
   }
 }
-.ghost {
+a.ghost {
   color: var(--ink);
 }
 

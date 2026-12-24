@@ -5,6 +5,8 @@ import o from "../optic.module.css";
 import { ServiceLd, serviceLinks } from "../service";
 import { Architecture } from "./Architecture";
 import { Failures } from "./Failures";
+import { Saved } from "./Saved";
+import end from "./saved.module.css";
 
 /*
  * /services/backend-development.
@@ -14,7 +16,8 @@ import { Failures } from "./Failures";
  *   2. The film: one function, three ways it breaks, and the lines that hold it.
  *   3. The instrument (decisions/flagship/backend): the service running, for
  *      the visitor to break. Unchanged.
- *   4. What the work covers, the questions, where to go next, the close.
+ *   4. What the work covers, the questions, where to go next.
+ *   5. The close: the last plate of the opening, with that order saved once.
  */
 const SLUG = "backend-development";
 
@@ -55,7 +58,7 @@ export function BackendPage() {
         <Room id="more" tight aria-labelledby="more-title" style={{ paddingTop: 0 }}>
           <Onward groups={groups} />
         </Room>
-        <Close title="Tell us what keeps breaking" lead="Duplicate orders, a slow report, a sync that drops. A few lines are enough to start." href={start} sun={64} />
+        <Close className={end.last} title="Tell us what keeps breaking" lead="Duplicate orders, a slow report, a sync that drops. A few lines are enough to start." href={start} sun={64} object={<Saved />} />
       </Optic>
     </>
   );

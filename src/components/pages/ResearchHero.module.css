@@ -113,7 +113,7 @@
   gap: 0.75rem;
   margin-top: 1rem;
 }
-.ghost {
+a.ghost {
   color: var(--ink);
 }
 .note {

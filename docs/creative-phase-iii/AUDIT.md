@@ -73,7 +73,7 @@ Each audit listed what is broken, with the page, the line and a repair that was 
 | 1 | `/services/backend-development` | One order falls through a stack of glass, and a running service can be broken |
 | 2 | `/services/ai-automation` | One invoice is read through a lens and stops at a person |
 | 3 | `/services/branding` | Three brands photographed as things before a word about method |
-| 4 | `/services/web-design/law-firms` | A firm's own site at life size, in use at midnight and at nine |
+| 4 | `/services/web-design/law-firms` | A firm's own site at life size: its clients use it at night, the firm runs it by day |
 | 5 | `/work/signpro` | The product, close enough to read |
 | 6 | `/solutions/lead-generation` | One sentence from a buyer, followed from form to calendar |
 | 7 | `/locations/austin` | The real city at night, drawn from public survey data |

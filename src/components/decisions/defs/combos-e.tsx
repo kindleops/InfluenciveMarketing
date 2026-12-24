@@ -244,7 +244,7 @@ export const COMBOS_E: Record<string, Demo> = {
           <Sheet
             title="Sign-ups this week · marketing consent"
             head={["Team", "Country", "Marketing email", "Gets"]}
-            widths={["minmax(0, 1.6fr)", "minmax(0, 0.9fr)", "minmax(0, 1.2fr)", "minmax(0, 1.1fr)"]}
+            widths={["minmax(0, 1.5fr)", "minmax(0, 0.9fr)", "minmax(0, 1.2fr)", "minmax(0, 1.3fr)"]}
             wide={[1]}
             rows={[
               ["Payments startup, 12 engineers", "United States", "Opt-out link", "Onboarding, news"],

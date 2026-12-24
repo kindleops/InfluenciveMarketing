@@ -209,7 +209,7 @@
     flex-direction: column;
   }
 }
-.ghost {
+a.ghost {
   color: var(--ink);
 }
 .leadM {

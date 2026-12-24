@@ -294,7 +294,7 @@
   align-items: stretch;
   gap: 0.6rem;
 }
-.ctas > * {
+.ctas > a {
   justify-content: space-between;
 }
 .pipe {

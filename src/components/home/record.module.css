@@ -217,11 +217,11 @@
 
 /* ---- The marker ----------------------------------------------------------- */
 .mark {
-  --ink: 0.42;
+  --strength: 0.42;
   margin-inline: -0.12em;
   padding: 0.06em 0.12em;
   border-radius: 2px 5px 3px 4px;
-  background: linear-gradient(100deg, rgb(var(--marker) / calc(var(--ink) * 0.8)), rgb(var(--marker) / var(--ink)) 12%, rgb(var(--marker) / calc(var(--ink) * 0.72)));
+  background: linear-gradient(100deg, rgb(var(--marker) / calc(var(--strength) * 0.8)), rgb(var(--marker) / var(--strength)) 12%, rgb(var(--marker) / calc(var(--strength) * 0.72)));
   color: inherit;
   box-decoration-break: clone;
   -webkit-box-decoration-break: clone;
@@ -436,10 +436,10 @@
 }
 @media (min-width: 900px) and (hover: hover) {
   .mark {
-    transition: --ink 1ms;
+    transition: --strength 1ms;
   }
   .record:has(.note:hover) .mark {
-    --ink: 0.12;
+    --strength: 0.12;
   }
   .record:has([data-note="guard"]:hover) [data-of="guard"],
   .record:has([data-note="source"]:hover) [data-of="source"],
@@ -447,6 +447,6 @@
   .record:has([data-note="trace"]:hover) [data-of="trace"],
   .record:has([data-note="cost"]:hover) [data-of="cost"],
   .record:has([data-note="tests"]:hover) [data-of="tests"] {
-    --ink: 0.95;
+    --strength: 0.95;
   }
 }

@@ -15,13 +15,16 @@
  * any of them cuts the backdrop the glass bends.
  */
 
-.glass {
+/* The defaults weigh nothing, so a place that sets its own always wins, whichever file loads last. */
+:where(.glass) {
   --lg-r: 24px;
   --lg-frost: 28px;
   --lg-bevel: 22px;
   --lg-tint: rgb(255 255 255 / 0.035);
   --mx: 50%;
   --my: 0%;
+}
+.glass {
   position: relative;
   z-index: 0;
   overflow: hidden;

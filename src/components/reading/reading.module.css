@@ -951,7 +951,8 @@
   color: var(--r-ink);
 }
 .answer {
-  max-width: 44ch;
+  /* In em, so the lines do not break again when the web font arrives. */
+  max-width: 24.35em;
   margin-top: 8px;
   padding-left: 18px;
   border-left: 2px solid var(--r-ink);

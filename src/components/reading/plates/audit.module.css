@@ -108,7 +108,7 @@
 /* On the narrowest plates the tier headings carry the ranking alone, so
    every finding reads in full. */
 @container (max-width: 360px) {
-  .tag {
+  span.tag {
     display: none;
   }
 }

@@ -23,7 +23,7 @@ Both live lines start from the commit that adds this file. `main` is far behind:
 
 **Website**
 - Pages: `src/app/(site)`, `src/app/(missing)`, `sitemap.ts`, `robots.ts`, `llms.txt`, `opengraph-image.tsx`
-- Components: everything in `src/components` that is not listed below. The service and industry work is in `src/components/decisions`
+- Components: everything in `src/components` that is not listed below. The service and industry work is in `src/components/decisions`. The eight pages refined in Phase III are in `src/components/optic`, with their pictures in `public/optic`; `docs/creative-phase-iii` says how they are made
 - Content: `src/content`
 - Do not edit `src/components/stage3` without the founder's approval. The home page, header and footer are approved as they are
 
