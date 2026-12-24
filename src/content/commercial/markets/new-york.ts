@@ -76,9 +76,9 @@ export const newYork: LocationPage = {
   ],
   rules: [
     {
-      title: "Attorney advertising labels",
+      title: "Lawyer advertising rules",
       detail:
-        "New York’s lawyer advertising rules require many ads to carry an “Attorney Advertising” label, restrict how past results and testimonials are presented, and require firms to keep copies of their advertising. We build law firm sites, emails and campaigns around those requirements from the first draft.",
+        "New York rewrote its rules in June 2026. The “Attorney Advertising” label and the set sentence about prior results are gone. Everything a firm says about its services must still be truthful, and must name a responsible lawyer or firm with a way to reach them. We build law firm sites, emails and campaigns around that from the first draft.",
     },
     {
       title: "Deceptive practices and false advertising",

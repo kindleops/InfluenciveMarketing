@@ -270,7 +270,7 @@ export const OTHER_DEMOS: Record<string, Demo> = {
             lines={[
               { k: "Domain", v: "DMARC, SPF, DKIM aligned", tone: "good" },
               { k: "Unengaged 180 days", v: "Sunset, then suppressed", at: 3200 },
-              { k: "Consent at checkout", v: "Unticked, logged", at: 3600 },
+              { k: "Consent at checkout", v: "Unchecked, logged", at: 3600 },
             ]}
           />
         ),

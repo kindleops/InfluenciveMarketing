@@ -34,7 +34,7 @@ export const LAW: WorkDay = {
       ],
       notes: ["Uploaded against the open request for this document.", "The portal login belongs to one matter only."],
       reads: "The document that was asked for.",
-      would: "File it, tick the request and stop the reminders.",
+      would: "File it, check off the request and stop the reminders.",
       needs: ["matters"],
       sure: 100,
       stake: 8,

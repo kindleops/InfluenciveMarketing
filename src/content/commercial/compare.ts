@@ -415,7 +415,7 @@ export const comparePages: ComparePage[] = [
       },
       {
         q: "How long should a retainer run before we judge it?",
-        a: "That depends on the work. Paid media and conversion testing produce readable signal within weeks; SEO usually needs a couple of quarters. Agree the review point and what good looks like before the retainer starts, not when you’re frustrated.",
+        a: "That depends on the work. Paid media and conversion testing produce readable signal within weeks; SEO usually needs a couple of quarters. Agree on the review point and what good looks like before the retainer starts, not when you’re frustrated.",
       },
     ],
     related: {

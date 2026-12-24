@@ -361,7 +361,7 @@ export const agencyWebBrandAnswers: AnswerPage[] = [
       {
         heading: "How does a marketing retainer work?",
         body: [
-          "You agree a monthly fee in exchange for a defined team working on your account every month. The agency plans the work, ships it, reports on results and adjusts, and the fee stays level unless the scope changes.",
+          "You agree on a monthly fee in exchange for a defined team working on your account every month. The agency plans the work, ships it, reports on results and adjusts, and the fee stays level unless the scope changes.",
           "For example, a paid search retainer might cover account management on two platforms, four new ad concepts and one landing page test a month, plus a monthly report and a call every two weeks.",
           "The appeal on both sides is continuity. The agency can keep the same people on your account and learn the business; you get a predictable cost and a team that doesn’t need re-briefing for every task.",
         ],
@@ -556,7 +556,7 @@ export const agencyWebBrandAnswers: AnswerPage[] = [
           "Name one decision-maker with the authority to approve.",
           "Start content work in week one, not after design.",
           "Limit design to the templates you actually need.",
-          "Agree the number of revision rounds in advance.",
+          "Agree on the number of revision rounds in advance.",
           "Launch the core site first and add lower-priority sections afterward.",
         ],
       },

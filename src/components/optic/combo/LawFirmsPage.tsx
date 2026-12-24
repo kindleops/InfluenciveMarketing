@@ -76,7 +76,7 @@ const LEAVES = [
 ];
 
 /** What each measure tells the firm, in the order of the entry's own list. */
-const TELLS = ["show which pages bring people in.", "show whether the form asks for enough.", "show how long a reader waits.", "shows whether the templates do their job."];
+const TELLS = ["show which pages bring people in.", "show whether the form asks for enough.", "show how long a reader waits and who is shut out.", "shows whether the templates do their job."];
 
 /** Names in running text: words in capitals or with a figure (SEO, SaaS, B2B) keep them. */
 const lower = (name: string) =>
@@ -159,7 +159,8 @@ export function LawFirmsPage() {
           leaves={LEAVES}
         />
 
-        <Pleading starts={c.priorities} faults={c.pitfalls} />
+        {/* The form and the template, the entry's first two steps, are shown working above. */}
+        <Pleading starts={c.priorities.slice(2)} faults={[c.pitfalls[2], c.pitfalls[1]]} />
 
         <Room ground="void" className={w.quiet} aria-labelledby="faq-title">
           <Questions faqs={c.faqs} />

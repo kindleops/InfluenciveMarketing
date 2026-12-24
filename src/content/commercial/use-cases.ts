@@ -304,7 +304,7 @@ export const useCasePages: UseCasePage[] = [
       {
         title: "Set the guardrails",
         detail:
-          "Agree what the next customer or lead is allowed to cost, based on margin or lifetime value, and judge scaling on marginal results rather than account averages. Define a blended acquisition cost that sits above any single platform’s reporting.",
+          "Agree on what the next customer or lead is allowed to cost, based on margin or lifetime value, and judge scaling on marginal results rather than account averages. Define a blended acquisition cost that sits above any single platform’s reporting.",
       },
       {
         title: "Fix the signal",
@@ -646,7 +646,7 @@ export const useCasePages: UseCasePage[] = [
       {
         title: "Unclear ownership",
         detail:
-          "If it isn’t written down who decides, who approves and who is accountable for each workstream, work stalls or gets done twice. Decision rights need agreeing at the start, not when the first disagreement arrives.",
+          "If it isn’t written down who decides, who approves and who is accountable for each workstream, work stalls or gets done twice. Decision rights have to be settled at the start, before the first disagreement arrives.",
       },
       {
         title: "Knowledge that leaves with the agency",
@@ -666,7 +666,7 @@ export const useCasePages: UseCasePage[] = [
           "With your marketing lead, compare what the plan requires with what the team can do today — skills, capacity and systems. Decide what we should cover, what’s worth hiring for and what can be dropped.",
       },
       {
-        title: "Agree the operating model",
+        title: "Agree on the operating model",
         detail:
           "Set decision rights, approval steps, a shared project board and communication channel, a meeting cadence and a single reporting source. Keep it light enough that it doesn’t become its own workload.",
       },

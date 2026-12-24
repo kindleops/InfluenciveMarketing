@@ -133,7 +133,7 @@ export const PAYABLES: WorkDay = {
       risk: "Paying for something nobody agreed to.",
       right: true,
       minutes: 9,
-      person: "Remembers agreeing the freight by phone, and approves it.",
+      person: "Remembers agreeing to the freight by phone, and approves it.",
       lesson: "Freight under $350 from this vendor was agreed on December 11.",
       after: { sure: 77 },
     },
@@ -249,7 +249,7 @@ export const PAYABLES: WorkDay = {
       right: true,
       never: "Someone who asks for a person gets one.",
       minutes: 14,
-      person: "Calls, explains the damage credits and agrees how to flag the next one.",
+      person: "Calls, explains the damage credits and agrees on how to flag the next one.",
     },
     {
       id: "receipt",

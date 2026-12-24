@@ -389,7 +389,7 @@ export const chaptersA: ChapterSet = {
       title: "Three revenue figures, each answering its own question",
       body: [
         "Each ad platform counts conversions inside its own attribution window, adds view-through and modeled conversions, and claims the same order its rivals claim. Add Meta, Google and TikTok together and the total usually beats what the store sold.",
-        "The way out is agreeing which source answers which question. The order system says what was sold and kept, analytics shows how shoppers moved, and each platform’s report is for tuning that platform. Written down once, that ends most arguments before they begin.",
+        "The way out is agreeing on which source answers which question. The order system says what was sold and kept, analytics shows how shoppers moved, and each platform’s report is for tuning that platform. Written down once, that ends most arguments before they begin.",
       ],
       visual: {
         type: "layers",
@@ -448,7 +448,7 @@ export const chaptersA: ChapterSet = {
         actor: "A geographic holdout on Meta",
         span: "Over seven weeks",
         steps: [
-          { label: "Agree the decision", line: "Which result moves budget, written down before launch.", tag: "Plan" },
+          { label: "Agree on the decision", line: "Which result moves budget, written down before launch.", tag: "Plan" },
           { label: "Pick matched regions", line: "Similar sales history, split into test and holdout.", tag: "Design" },
           { label: "Hold back spend", line: "Meta ads paused in the holdout regions for four weeks.", tag: "Run" },
           { label: "Wait for returns", line: "Two more weeks, so refunds land before the read.", tag: "Net" },

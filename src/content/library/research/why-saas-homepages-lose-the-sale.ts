@@ -41,7 +41,7 @@ export const saasHomepages: Research = {
       { label: "Long list", detail: "Search, peers and comparison pages produce a handful of vendors. Each gets one homepage visit." },
       { label: "Five-second filter", detail: "The buyer decides whether this is for companies like theirs and their problem. Most vendors are dropped here." },
       { label: "Quiet evaluation", detail: "Pricing, product tour, security page, integrations. Links are shared with the rest of the group." },
-      { label: "Shortlist", detail: "Two or three vendors survive. The group agrees who is worth a meeting." },
+      { label: "Shortlist", detail: "Two or three vendors survive. The group agrees on who is worth a meeting." },
       { label: "Demo", detail: "Sales meets a buyer who has already decided you might be the answer, or never meets them at all." },
     ] } },
     { type: "p", text: "The homepage's job, then, is not to close. It is to survive the filter and then equip a quiet evaluation. Most homepages are built for neither. They are built to describe the company to itself." },

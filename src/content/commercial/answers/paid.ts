@@ -295,7 +295,7 @@ export const paidAnswers: AnswerPage[] = [
         heading: "What is cost per lead?",
         body: [
           "Cost per lead is what you spent on a channel or campaign divided by the leads it produced in the same period. In digital marketing a lead is usually a form submission, a qualified phone call, a booking or a demo request.",
-          "The definition matters as much as the arithmetic. Count spam, duplicates or job applicants and the figure looks healthier than the business feels. Agree what counts as a lead, and ideally what counts as a qualified one, before comparing campaigns.",
+          "The definition matters as much as the arithmetic. Count spam, duplicates or job applicants and the figure looks healthier than the business feels. Agree on what counts as a lead, and ideally what counts as a qualified one, before comparing campaigns.",
         ],
       },
       {

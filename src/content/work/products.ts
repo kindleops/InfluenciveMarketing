@@ -51,7 +51,7 @@ const signpro: WorkItem = {
   disciplines: ["Engineering", "AI", "Security", "Product design"],
   duration: "In development · pre-launch",
   summary:
-    "An agreement execution platform: a PDF is read into structure, prepared, signed in a public execution room and kept as an executed record with a full audit trail. A developer API with scoped keys, idempotency, signed webhooks and an MCP server sits beside it. Pre-launch.",
+    "An agreement execution platform: a PDF is read into structure, prepared, signed in a signing room and kept as an executed record with a full audit trail. A developer API with scoped keys, idempotency, signed webhooks and an MCP server sits beside it. Pre-launch.",
   metaDescription:
     "SignPro, our own agreement platform in development: structured extraction, a signing room, an executed record with an audit trail and a developer API.",
   challenge:
@@ -72,7 +72,7 @@ const signpro: WorkItem = {
     {
       name: "The agreement lifecycle",
       detail:
-        "Upload a PDF, read it into structure, add parties, prepare, send, sign or decline in a public execution room, and finish with an executed artifact that carries SHA-256 digests of the source and the signed file, filed in the vault.",
+        "Upload a PDF, read it into structure, add parties, prepare, send, sign or decline in a signing room open by link, and finish with an executed artifact that carries SHA-256 digests of the source and the signed file, filed in the vault.",
       basis: "Run end to end on synthetic data through the product’s own domain operations; an end-to-end journey test covers it",
     },
     {
@@ -82,7 +82,7 @@ const signpro: WorkItem = {
       basis: "Run locally with the built-in deterministic provider; the Anthropic provider is in the source but was not configured",
     },
     {
-      name: "The execution room",
+      name: "The signing room",
       detail:
         "A token link opens the document, a plain-language summary and a typed or drawn signature. The signer confirms who they are before the signature is applied, can decline instead, and the link expires. On a phone the summary becomes a bottom sheet.",
       basis: "Run locally",
@@ -129,7 +129,7 @@ const signpro: WorkItem = {
   ],
   architecture: {
     title: "How an agreement moves through SignPro",
-    flow: ["Upload", "Read and structure", "Parties", "Prepare", "Send", "Execution room", "Sign or decline", "Executed record", "Vault"],
+    flow: ["Upload", "Read and structure", "Parties", "Prepare", "Send", "Signing room", "Sign or decline", "Executed record", "Vault"],
     layers: [
       { name: "People", items: ["Workspace user", "Signer, by token link", "Developer, by scoped key"] },
       { name: "Application", items: ["Next.js 16 App Router with server actions", "Domain operations: agreements, intelligence, execution, communications"] },
@@ -140,7 +140,7 @@ const signpro: WorkItem = {
     facts: ["77 migration files → 125 tables, 473 policies", "171 unit and integration test files", "51 Playwright end-to-end specs"],
   },
   status: {
-    line: "In development, and not open to customers yet. We ran everything on this page on our own machines, with invented companies.",
+    line: "In development, and not open to customers yet. We ran every screen on this page on our own machines, with invented companies.",
     notVerified: [
       "The AI reader. The findings on this page come from SignPro’s built-in rules, not from a model.",
       "Billing, payments on agreements, email delivery, Google and Microsoft sign-in, and connections to other companies’ software.",
@@ -159,8 +159,8 @@ const signpro: WorkItem = {
     shot(SP, "signpro-home-mobile", "SignPro command home on a phone, with the composer and the first items that need attention.", "The command home on a phone."),
     shot(SP, "signpro-agreement-intelligence-desktop", "An agreement page with the contract open on the left and, on the right, an extracted summary and needs-attention risks such as automatic renewal.", "The document beside its extracted summary and flagged risks.", "Street addresses in the sample contract are covered."),
     shot(SP, "signpro-agreement-mobile", "An executed amendment on a phone, showing its next obligation, a notice of non-renewal with a date and a section citation.", "An obligation with its date and section citation, on a phone."),
-    shot(SP, "signpro-execution-room-desktop", "The signer’s execution room: the contract, a plain-language summary of what it says, and a typed signature ready for review.", "The execution room: document, summary and a typed signature.", "Street addresses in the sample contract are covered."),
-    shot(SP, "signpro-execution-room-mobile", "The execution room on a phone, with the summary in a bottom sheet and a Review and sign button.", "The execution room on a phone, summary as a bottom sheet."),
+    shot(SP, "signpro-execution-room-desktop", "The signing room: the contract, a plain-language summary of what it says, and a typed signature ready for review.", "The signing room: document, summary and a typed signature.", "Street addresses in the sample contract are covered."),
+    shot(SP, "signpro-execution-room-mobile", "The signing room on a phone, with the summary in a bottom sheet and a Review and sign button.", "The signing room on a phone, summary as a bottom sheet."),
     shot(SP, "signpro-execution-room-review-desktop", "The confirmation step: the signer ticks a statement confirming who they are before the Apply my signature button is enabled.", "Identity is confirmed before the signature is applied.", "Street addresses in the sample contract are covered."),
     shot(SP, "signpro-execution-room-review-mobile", "The signing confirmation step on a phone, with Apply my signature disabled until the statement is confirmed.", "The confirmation step on a phone."),
     shot(SP, "signpro-agreement-obligations-desktop", "An executed agreement with its source and artifact digests, what it requires, and a dated obligations timeline.", "The executed record: digests, requirements and obligations.", "Street addresses in the sample contract are covered."),
@@ -178,7 +178,7 @@ const signpro: WorkItem = {
     steps: [
       { station: "Command", title: "Everything that needs a person, first", caption: "The command home opens on an ask-anything composer, a needs-attention queue and recent activity.", shot: "signpro-home-desktop", mobile: "signpro-home-mobile" },
       { station: "Read", title: "Read and structured", caption: "Beside the document: a summary, needs-attention risks such as automatic renewal and liability-cap carve-outs, and obligations with dates and section citations. Captured with the deterministic provider.", shot: "signpro-agreement-intelligence-desktop" },
-      { station: "Sign", title: "The execution room", caption: "A token link opens the document, a plain-language summary and a typed or drawn signature, with a decline path and link expiry. On a phone the summary becomes a bottom sheet.", shot: "signpro-execution-room-desktop", mobile: "signpro-execution-room-mobile" },
+      { station: "Sign", title: "The signing room", caption: "A token link opens the document, a plain-language summary and a typed or drawn signature, with a decline path and link expiry. On a phone the summary becomes a bottom sheet.", shot: "signpro-execution-room-desktop", mobile: "signpro-execution-room-mobile" },
       { station: "Confirm", title: "Identity before signature", caption: "The signer confirms who they are before “Apply my signature” is enabled.", shot: "signpro-execution-room-review-desktop", mobile: "signpro-execution-room-review-mobile" },
       { station: "Executed", title: "A record that proves itself", caption: "The executed artifact carries SHA-256 digests of the source and the signed file, the requirements and a dated obligations timeline.", shot: "signpro-agreement-obligations-desktop" },
       { station: "Audit", title: "Every event, with its actor", caption: "Created, uploaded, read and structured, party added, prepared, signed. The audit endpoint of the API serves the same trail.", shot: "signpro-audit-trail-desktop" },

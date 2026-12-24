@@ -141,7 +141,7 @@ export const HOME: WorkDay = {
       from: "Homeowner, panel estimate",
       title: "Can you start Friday?",
       body: ["[[1|Can you start Friday?]] And [[2|is that with the surge thing we talked about]]?"],
-      notes: ["Reads as acceptance of the $4,850 estimate.", "The estimate includes the surge protector as an option, unticked."],
+      notes: ["Reads as acceptance of the $4,850 estimate.", "The estimate includes the surge protector as an option, unchecked."],
       reads: "The estimate is accepted as sent.",
       would: "Mark it accepted and hold the panel crew for Friday.",
       needs: ["estimates", "board"],

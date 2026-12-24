@@ -264,7 +264,7 @@ export function ProductMoment({ children }: { children: ReactNode }) {
                 <span style={{ gridColumn: "2 / span 4" }} data-c={approved ? "done" : "need"}>
                   Ad set
                 </span>
-                <span style={{ gridColumn: "4 / span 4", gridRow: 2 }} data-c="need">
+                <span style={{ gridColumn: "5 / span 4", gridRow: 2 }} data-c="need">
                   Photo selects
                 </span>
                 <span className={s.launch} style={{ gridColumn: "8 / span 4" }} data-c="launch">

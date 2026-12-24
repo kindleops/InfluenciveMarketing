@@ -34,7 +34,7 @@ export const ACCOUNTING: WorkDay = {
       ],
       notes: ["The form number is printed on the page.", "Same employer number as last year."],
       reads: "The W-2 that was expected.",
-      would: "Name it, file it and tick the organizer.",
+      would: "Name it, file it and check off the organizer.",
       needs: ["portal", "files"],
       sure: 100,
       stake: 8,
@@ -42,7 +42,7 @@ export const ACCOUNTING: WorkDay = {
       right: true,
       rule: "A printed form number and a known employer: file it.",
       minutes: 4,
-      person: "Renames the file and ticks the organizer.",
+      person: "Renames the file and checks off the organizer.",
     },
     {
       id: "scan",

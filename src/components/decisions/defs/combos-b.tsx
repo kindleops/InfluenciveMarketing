@@ -268,7 +268,7 @@ export const COMBOS_B: Record<string, Demo> = {
             }}
             fields={[
               { k: "Template", v: "Practice page", mono: true },
-              { k: "Attorney Advertising label", v: "Missing", to: "Set by the template", at: 1300 },
+              { k: "Responsible firm and phone", v: "Missing", to: "Set by the template", at: 1300 },
               { k: "Form asks for", v: "Tell us what happened", to: "Names for conflicts, phone, language", at: 2200 },
               { k: "No-relationship notice", v: "Footer only", to: "Beside the button", at: 3000 },
             ]}
@@ -300,7 +300,7 @@ export const COMBOS_B: Record<string, Demo> = {
             library={["Hero", "Attorney profile", "Languages", "Consultation form", "FAQ", "Disclaimers"]}
             drag={{ block: "Attorney profile", at: 1100 }}
             phoneAt={2400}
-            settings={[{ k: "Template", v: "Practice page" }, { k: "Path", v: "/work-permits" }, { k: "Label", v: "Attorney Advertising" }]}
+            settings={[{ k: "Template", v: "Practice page" }, { k: "Path", v: "/work-permits" }, { k: "Footer", v: "Responsible firm, phone" }]}
             publishAt={3600}
           />
         ),

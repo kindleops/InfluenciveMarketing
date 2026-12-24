@@ -66,7 +66,7 @@ export const dentalMedical: IndustryPage = {
     { title: "Call-to-consult conversion", detail: "Answered calls that became scheduled consults, by who answered." },
   ],
   firstNinetyDays: [
-    { title: "Weeks 1–3: Economics and compliance baseline", detail: "Agree which procedures to grow and what a case is worth, audit tags and forms for patient-data exposure, and check current claims and testimonials against board rules with the practice’s advisor." },
+    { title: "Weeks 1–3: Economics and compliance baseline", detail: "Agree on which procedures to grow and what a case is worth, audit tags and forms for patient-data exposure, and check current claims and testimonials against board rules with the practice’s advisor." },
     { title: "Weeks 2–6: Tie marketing to the schedule", detail: "Set up call tracking and a privacy-conscious match from inquiry to consult to accepted plan." },
     { title: "Weeks 4–9: Procedure pages and local search", detail: "Build a page for each priority treatment, tune Business Profile services, and start a steady review routine." },
     { title: "Weeks 7–13: Paid media and the consult path", detail: "Rebuild campaigns around booked consults, and coach the front desk on cost and financing questions." },

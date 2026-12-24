@@ -81,7 +81,9 @@ export function Intake({ inquiry, matters, words }: Props) {
   const verdict = !party
     ? ["No name to check yet", "The form asks for one before it can be sent."]
     : known
-      ? [`${party} is a client`, `The firm cannot act, and says so on the phone. Nobody here has read the story, because the ${chat ? "chat" : "form"} never asked for it.`]
+      ? other
+        ? [`${other} is a client`, `That may be a conflict, so a lawyer looks at it before anyone calls back. Nobody here has read the story, because the ${chat ? "chat" : "form"} never asked for it.`]
+        : [`${name} is already a client`, "The call goes to the attorney who has the file."]
       : [
           filed.length > 1 ? "No match on either name" : "No match on the name",
           chat

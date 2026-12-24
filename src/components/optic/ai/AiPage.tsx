@@ -23,7 +23,7 @@ const SLUG = "ai-automation";
 
 const AREAS = [
   { title: "Discovery", text: "Which tasks to automate, ranked by volume, error cost and how messy the input is. We watch the work done, take a baseline, and name the poor candidates." },
-  { title: "Documents and inboxes", text: "Email, PDFs and forms read, sorted and turned into fields, then checked against your records." },
+  { title: "Documents and inboxes", text: "Email, PDFs and forms classified, their fields extracted and checked against your records." },
   { title: "Integrations", text: "Results land in the systems your team already works in: the CRM, the help desk, accounting, ERP and scheduling." },
   { title: "Rules and models", text: "Rules for anything predictable; a model only for the step that needs judgment, and a fallback for when it cannot answer." },
   { title: "Approval and exceptions", text: "You set how sure it must be and how much a mistake may cost. Anything past either limit waits for a person, in a queue with a named owner." },
@@ -39,7 +39,7 @@ function Rest() {
       <source type="image/avif" srcSet="/optic/ai/rest-wide.avif" />
       <img
         src="/optic/ai/rest-wide.webp"
-        alt="The invoice on the same desk at dusk. The $300.00 for freight is ringed and ticked in pen, and the glass rests on the page"
+        alt="The invoice on the same desk at dusk. The $300.00 for freight is circled and checked in pen, and the glass rests on the page"
         width={1920}
         height={875}
         loading="lazy"
@@ -55,7 +55,7 @@ export function AiPage() {
     <>
       <ServiceLd slug={SLUG} />
       <Optic>
-        <Opening lead="AI automation for inboxes, invoices and forms, handled end&nbsp;to&nbsp;end, with a person on anything costly." start={start} />
+        <Opening lead="AI automation for inboxes, invoices and forms, handled end&nbsp;to&nbsp;end, with a person on anything past your limits." start={start} />
         <Orchestration industry="service" />
         <Room ground="porcelain" id="worth-it" tight aria-labelledby="worth-title">
           <Worth />

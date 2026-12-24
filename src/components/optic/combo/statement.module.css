@@ -53,31 +53,26 @@
   padding-top: 0.85rem;
   border-top: 1px solid rgb(22 36 43 / 0.4);
 }
-.line,
-.who {
-  font-family: var(--font-newsreader), Georgia, serif;
-  font-size: 1.75rem;
-  letter-spacing: -0.026em;
-  line-height: 1.2;
-}
-.line span,
-.who span {
-  display: inline-block;
-  padding: 0.04em 0.24em 0.1em;
-  margin-left: -0.24em;
-  background: var(--marker);
-}
 .page .place {
-  margin-top: 0.5rem;
   font-size: 1rem;
   line-height: 1.5;
 }
-.who {
-  font-size: 1.25rem;
-  letter-spacing: -0.016em;
+/* Room for both strips of the marker, so the old rule's single line moves nothing. */
+.page .line {
+  min-height: 2.8em;
+  margin-top: 0.3em;
+  font-family: var(--font-newsreader), Georgia, serif;
+  font-size: clamp(1.4375rem, 7.1vw, 1.75rem);
+  letter-spacing: -0.026em;
+  line-height: 1.2;
 }
-.page .who {
-  margin-top: 0.5rem;
+.line span {
+  display: block;
+  width: fit-content;
+  padding: 0.04em 0.24em 0.1em;
+  margin-left: -0.24em;
+  white-space: nowrap;
+  background: var(--marker);
 }
 
 /* ---- The two controls ------------------------------------------------------- */
@@ -114,11 +109,6 @@
   color: var(--ink);
   text-decoration-color: rgb(var(--sky-3));
 }
-.desk .add {
-  color: var(--ink);
-  text-decoration-color: rgb(240 240 248 / 0.4);
-  text-decoration-thickness: 1px;
-}
 
 @media (min-width: 700px) {
   .pages {
@@ -153,17 +143,12 @@
     line-height: 1.45;
     text-wrap: balance;
   }
-  /* Deep enough for the attorney's line, so adding it moves nothing. */
   .foot {
-    min-height: calc(5.4rem + 6.2vw);
     margin-top: auto;
-    padding-top: 1.35rem;
+    padding-block: 1.35rem 1.1rem;
   }
-  .line {
-    font-size: clamp(1.75rem, 1.05rem + 1.65vw, 2.75rem);
-  }
-  .who {
-    font-size: clamp(1.1875rem, 0.95rem + 0.6vw, 1.625rem);
+  .page .line {
+    font-size: clamp(1.5rem, 0.7rem + 1.75vw, 2.75rem);
   }
   .leaves {
     column-gap: 1.75rem;
@@ -185,14 +170,21 @@
 .object[data-arm] .line span {
   clip-path: inset(0 100% 0 0);
 }
-.object:is([data-in], [data-used]) :is(.line, .who) span {
+.object:is([data-in], [data-used]) .line span {
   animation: write var(--m-transform) var(--e-camera) 260ms backwards;
 }
-.object:is([data-in], [data-used]) .page:last-child :is(.line, .who) span {
+.object:is([data-in], [data-used]) .page:last-child .line span {
   animation-delay: 420ms;
 }
+/* The second strip follows the first, as a hand would write it. */
+.object:is([data-in], [data-used]) .line span + span {
+  animation-delay: 680ms;
+}
+.object:is([data-in], [data-used]) .page:last-child .line span + span {
+  animation-delay: 840ms;
+}
 @media (prefers-reduced-motion: reduce) {
-  .object :is(.line, .who) span {
+  .object .line span {
     animation: none !important;
   }
   .desk button {
@@ -202,7 +194,7 @@
 
 /* Forced colors: the marker is the system's, and one page is underlined. */
 @media (forced-colors: active) {
-  :is(.line, .who) span {
+  .line span {
     forced-color-adjust: none;
     color: HighlightText;
     background: Highlight;

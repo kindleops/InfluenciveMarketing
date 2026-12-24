@@ -207,7 +207,7 @@ export function ContentPage() {
             </ol>
             <div className={s.columns}>
               <p>Before the first piece we read what you have already published, look at the search data and listen to recorded sales calls. The question a buyer asks twice is usually the first article.</p>
-              <p>Then we agree the themes, the formats and the pace, and how each kind of piece will be judged. Turnaround is planned around your experts’ calendars.</p>
+              <p>Then we agree on the themes, the formats and the pace, and how each kind of piece will be judged. Turnaround is planned around your experts’ calendars.</p>
               <p>Every month we report on reading and on pipeline, and we refresh, merge or retire what is no longer doing its job.</p>
             </div>
           </div>

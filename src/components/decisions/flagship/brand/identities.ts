@@ -181,7 +181,7 @@ export const IDENTITIES: Identity[] = [
         shape: { joint: 3, curve: 0.5523, bite: 0.48, soft: 1.2, loose: 0 },
         type: { weight: 840, track: -0.03, lead: 1, size: 1, spec: "Besley, 840" },
         says: {
-          news: "Your splashback is ready. Bring a friend, it is heavy.",
+          news: "Your backsplash is ready. Bring a friend, it is heavy.",
           delay: "We got this one wrong. New tiles Friday, no charge.",
           door: "Come in. Muddy boots are fine.",
         },
@@ -256,7 +256,7 @@ export const IDENTITIES: Identity[] = [
     ],
     fixes: [
       { title: "Lines thin where they meet", text: "At one width they clot into a knot at the crossing.", at: [50, 50] },
-      { title: "The outer line is heaviest", text: "Equal lines make a grey patch. A strong edge makes an S.", at: [15, 27] },
+      { title: "The outer line is heaviest", text: "Equal lines make a gray patch. A strong edge makes an S.", at: [15, 27] },
       { title: "The ends taper to a hair", text: "A blunt end reads as cut off. A string is held.", at: [52, 9] },
     ],
     motion: { title: "Rings, then rests", text: "One pluck, then a decay. The mark is only still when it has finished." },

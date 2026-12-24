@@ -248,13 +248,13 @@ export const COMBOS_E: Record<string, Demo> = {
             wide={[1]}
             rows={[
               ["Payments startup, 12 engineers", "United States", "Opt-out link", "Onboarding, news"],
-              ["Retail platform, 40 engineers", "Germany", { v: "Box pre-ticked", to: "Unticked, not given", at: 1300, tone: "warn", cue: true }, { v: "Onboarding, news", to: "Onboarding only", at: 1600 }],
-              ["Game studio, 8 engineers", "France", { v: "Ticked by user", tone: "good" }, "Onboarding, news"],
+              ["Retail platform, 40 engineers", "Germany", { v: "Box pre-checked", to: "Unchecked, not given", at: 1300, tone: "warn", cue: true }, { v: "Onboarding, news", to: "Onboarding only", at: 1600 }],
+              ["Game studio, 8 engineers", "France", { v: "Checked by user", tone: "good" }, "Onboarding, news"],
               ["Freight software, 25 engineers", "Canada", { v: "Not asked", to: "Express consent asked", at: 2400 }, { v: "Onboarding, news", to: "Onboarding only", at: 2600 }],
             ]}
             formulas={[
               { cell: "C3", text: "=IF(EU_OR_UK(B3), CONSENT_BOX(A3), \"opt-out\")", at: 0 },
-              { cell: "C3", text: "Unticked, not given", at: 1300 },
+              { cell: "C3", text: "Unchecked, not given", at: 1300 },
               { cell: "D5", text: "Onboarding only until consent", at: 2600 },
             ]}
             tabs={["This week", "Consent log", "Suppressed"]}

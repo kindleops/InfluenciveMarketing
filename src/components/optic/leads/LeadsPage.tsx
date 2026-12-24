@@ -56,7 +56,7 @@ const RECORD = [
 ];
 
 /* What the work leaves behind. The entry’s own paragraph opens on a flow of inquiries, which nobody can hand over. */
-const OUTCOME = "Marketing and sales work from one set of definitions, which ends most of the arguments about lead quality.";
+const OUTCOME = "Marketing and sales work from one set of definitions, so an argument about lead quality has something to settle it.";
 
 const related = resolveRelated(p.related, path);
 const links = (kinds: string[]) => related.filter((e) => kinds.includes(e.kind)).map((e) => ({ label: e.title, href: e.path }));
@@ -119,7 +119,7 @@ export function LeadsPage() {
             <div className={s.table}>
               <i className={s.sheet} aria-hidden="true" />
               <h2 id="plan-title" className={`${o.headline} ${s.title}`}>
-                <span>What goes wrong,</span> <span>and what we do about it</span>
+                Where leads are lost
               </h2>
               <div className={s.asked}>
                 <p className={s.who}>

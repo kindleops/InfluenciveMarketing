@@ -86,7 +86,7 @@ const LEADS = [
   "Qualified and won events",
   "Pipeline value",
   "Pull twelve months of CRM data",
-  "Agree an acquisition allowance",
+  "Agree on an acquisition allowance",
   "Compare those numbers",
   "Set up offline conversion import",
   "Measure speed to lead",

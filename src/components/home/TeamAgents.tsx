@@ -161,7 +161,7 @@ const TEAMS: { id: string; label: string; jobs: Job[] }[] = [
       },
       {
         title: "Close prep",
-        does: "Assembles the month-end checklist, pulls balances and lists what's missing.",
+        does: "Assembles the month-end checklist, pulls balances and lists what’s missing.",
         person: "The controller closes the books.",
         items: [
           { who: "Bank reconciliation", what: "3 accounts", facts: "2 reconciled · 1 off by $112.40", out: "Missing card fee found", to: "Entry posted · account reconciled", hold: "Controller posts the entry" },

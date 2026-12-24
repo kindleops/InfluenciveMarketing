@@ -508,6 +508,10 @@
 .read b[data-tone="bad"] {
   color: var(--b-bad);
 }
+/* A second reading takes a line of its own. */
+.under {
+  display: block;
+}
 .controls {
   display: flex;
   flex-wrap: wrap;

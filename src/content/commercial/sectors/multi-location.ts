@@ -70,7 +70,7 @@ export const multiLocation: IndustryPage = {
     { title: "Acquisition cost by cohort", detail: "Paid efficiency compared among sites of similar age and market type, so a first-year store isn’t judged against a mature flagship." },
   ],
   firstNinetyDays: [
-    { title: "Weeks 1–3: Map every footprint", detail: "Pull profiles, listings, pages, ad accounts and tracking for each site; find duplicates and orphaned accounts; agree who owns each layer." },
+    { title: "Weeks 1–3: Map every footprint", detail: "Pull profiles, listings, pages, ad accounts and tracking for each site; find duplicates and orphaned accounts; agree on who owns each layer." },
     { title: "Weeks 3–6: One source of truth", detail: "Build the master location dataset, bring profiles under brand ownership with franchisee access, and sync listings from it." },
     { title: "Weeks 5–10: Pages worth indexing", detail: "Launch the template, gather local content through a short intake, and hold back pages that don’t yet have enough to say." },
     { title: "Weeks 8–13: Local media and owner reports", detail: "Restructure campaigns around the agreed budget model, start review workflows, and ship a per-location report owners can read unaided." },

@@ -212,7 +212,7 @@ export const chaptersC: ChapterSet = {
       kicker: "Stricter than assumed",
       title: "Opt-outs, consent and the bulk-sender rules",
       body: [
-        "CAN-SPAM covers business email too: commercial messages need a working opt-out and a postal address, and opt-outs are honored within ten business days. EU and UK rules generally need prior consent for marketing to individuals, and a pre-ticked box is not consent.",
+        "CAN-SPAM covers business email too: commercial messages need a working opt-out and a postal address, and opt-outs are honored within ten business days. EU and UK rules generally need prior consent for marketing to individuals, and a pre-checked box is not consent.",
         "Setup steps and security notices are treated differently from newsletters. Gmail and Yahoo now expect bulk senders to authenticate with SPF, DKIM and DMARC and to offer one-click unsubscribe.",
       ],
       visual: {
@@ -222,7 +222,7 @@ export const chaptersC: ChapterSet = {
         rules: [
           { rule: "Working opt-out, honored in ten business days", detail: "Unsubscribes reach every list within the hour.", stamp: "passes" },
           { rule: "Release notes inside a security notice", detail: "Split out: the notice goes alone, the news goes later.", stamp: "fixed" },
-          { rule: "EU sign-ups with a pre-ticked box", detail: "Not consent. They get account messages only.", stamp: "not-allowed" },
+          { rule: "EU sign-ups with a pre-checked box", detail: "Not consent. They get account messages only.", stamp: "not-allowed" },
           { rule: "One-click unsubscribe on marketing mail", detail: "The newsletter waits until the header is live.", stamp: "held" },
         ],
       },

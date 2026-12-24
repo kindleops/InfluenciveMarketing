@@ -253,21 +253,21 @@ export const chaptersD: ChapterSet = {
       kicker: "Rules in templates",
       title: "Required statements that every new page inherits",
       body: [
-        "Every state where Ivelstone’s lawyers hold a license treats the site as lawyer advertising, and each asks for something different. New York wants the words “Attorney Advertising” on the home page and a disclaimer next to any prior results; elsewhere the limits fall on testimonials and on calling a lawyer an “expert” or “specialist”.",
-        "Because the statements live in the templates, a practice page written next year, and its Spanish twin, inherit them automatically.",
+        "Every state where Ivelstone’s lawyers hold a license limits what the firm’s site may say, and the rules change. Until June 2026 New York wanted the words “Attorney Advertising” on the home page. Now it wants the name and contact details of a lawyer or firm responsible for the content. Other states limit testimonials, or the words “expert” and “specialist.”",
+        "The line lives in the template, so that was one edit. A practice page written next year inherits it, and so does its Spanish twin.",
       ],
       visual: {
         type: "annotate",
         doc: "What reviewers said of the template",
         excerpt: [
-          { kind: "p", runs: [{ hi: "Attorney advertising", n: 1 }] },
-          { kind: "p", runs: [{ hi: "Publicidad de abogados", n: 2 }] },
+          { kind: "p", runs: [{ hi: "Responsible for this page: Ivelstone, (718) 555-0142", n: 1 }] },
+          { kind: "p", runs: [{ hi: "Responsable de esta página: Ivelstone, (718) 555-0142", n: 2 }] },
           { kind: "p", runs: [{ hi: "The prior-results disclaimer", n: 3 }] },
         ],
         notes: [
-          { n: 1, who: "Ethics counsel", text: "Required on the home page in New York. Set once, in the footer." },
+          { n: 1, who: "Ethics counsel", text: "Required in New York since June 2026, in place of the old label. Set once, in the footer." },
           { n: 2, who: "Bilingual attorney", text: "Reviewed in full, with every required statement carried over." },
-          { n: 3, who: "Responsible attorney", text: "Built into the results block, so no result publishes without it." },
+          { n: 3, who: "Responsible attorney", text: "No longer required in New York. We keep it beside every result, so nobody takes one for a promise." },
         ],
       },
     },

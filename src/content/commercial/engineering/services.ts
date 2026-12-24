@@ -372,7 +372,7 @@ export const engineeringServices: ServicePage[] = [
       {
         title: "Redesign",
         detail:
-          "Simplify the process on paper before automating it. Remove redundant approvals and duplicate data entry, agree the rules for exceptions, and decide which steps stay with people.",
+          "Simplify the process on paper before automating it. Remove redundant approvals and duplicate data entry, agree on the rules for exceptions, and decide which steps stay with people.",
       },
       {
         title: "Choose and build",
@@ -659,7 +659,7 @@ export const engineeringServices: ServicePage[] = [
       {
         title: "Scope",
         detail:
-          "Agree the problem, the users and the smallest release that tests the core idea. Write down what is out of scope, the main technical risks and how we’ll know the release is working.",
+          "Agree on the problem, the users and the smallest release that tests the core idea. Write down what is out of scope, the main technical risks and how we’ll know the release is working.",
       },
       {
         title: "Design and architect",
@@ -712,7 +712,7 @@ export const engineeringServices: ServicePage[] = [
     faqs: [
       {
         q: "How much does it cost to build a web app?",
-        a: "It depends mainly on the number of distinct user roles and core flows, the integrations involved, data and compliance requirements, and how polished the first release must be. The clearest way to estimate is to agree a narrow first release, size it in weeks of a small team’s time, and multiply by that team’s rate. Be wary of a fixed number given before scope is written down.",
+        a: "It depends mainly on the number of distinct user roles and core flows, the integrations involved, data and compliance requirements, and how polished the first release must be. The clearest way to estimate is to agree on a narrow first release, size it in weeks of a small team’s time, and multiply by that team’s rate. Be wary of a fixed number given before scope is written down.",
       },
       {
         q: "What stack do you use?",
@@ -807,7 +807,7 @@ export const engineeringServices: ServicePage[] = [
       {
         title: "Audit",
         detail:
-          "For an existing product, review the codebase, bundle, performance data and accessibility, and list the problems in order of user impact. For a new one, agree the routes, data needs and design inputs.",
+          "For an existing product, review the codebase, bundle, performance data and accessibility, and list the problems in order of user impact. For a new one, agree on the routes, data needs and design inputs.",
       },
       {
         title: "Set foundations",

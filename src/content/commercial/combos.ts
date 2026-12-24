@@ -281,7 +281,7 @@ export const comboPages: ComboPage[] = [
     faqs: [
       { q: "Is LinkedIn advertising worth the cost?", a: "For companies with a defined buyer and a meaningful contract value, often yes — no other platform targets by title and company as precisely. For low-price, self-serve tools, cheaper channels usually do more." },
       { q: "Should we bid on competitor names?", a: "It can work, and bidding on a competitor’s name as a keyword is generally allowed, though using the trademark in ad text can be restricted if the owner objects. The landing page needs to be a fair comparison, or the clicks won’t convert." },
-      { q: "How soon can we judge whether paid is working?", a: "Leading signals such as qualified meetings show within weeks. Pipeline takes a quarter or so to read, and closed revenue follows your normal sales cycle, so we agree the checkpoints up front." },
+      { q: "How soon can we judge whether paid is working?", a: "Leading signals such as qualified meetings show within weeks. Pipeline takes a quarter or so to read, and closed revenue follows your normal sales cycle, so we agree on the checkpoints up front." },
     ],
   },
   {

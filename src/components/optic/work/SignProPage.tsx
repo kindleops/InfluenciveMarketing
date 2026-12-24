@@ -111,10 +111,10 @@ export function SignProPage({ item }: { item: WorkItem }) {
         </div>
         <Clause>
           <h2 id="clause-title" className={o.headline}>
-            Every finding points to its clause
+            Each finding here points to its clause
           </h2>
           <p className={o.lede}>
-            Its built-in reader works by fixed rules. It flags what needs attention and keeps the wording it relied on.{" "}
+            SignPro’s built-in reader works by fixed rules. It flags what needs attention and keeps the wording it relied on.{" "}
             <a href="#screen-read" className={o.link}>
               See the screen
             </a>
@@ -146,7 +146,7 @@ export function SignProPage({ item }: { item: WorkItem }) {
           <h2 id="confirm-title" className={o.display}>
             The button stays off until the signer says who they are
           </h2>
-          <p className={o.lede}>Tick the statement. This copy is rebuilt from the screen and sends nothing.</p>
+          <p className={o.lede}>Check the box. This copy is rebuilt from the screen and sends nothing.</p>
         </Confirm>
       </Room>
 
@@ -161,7 +161,7 @@ export function SignProPage({ item }: { item: WorkItem }) {
 
       <Room tight className={s.log} aria-labelledby="log-title">
         <Log
-          title="Every API call is logged, failures too"
+          title="Every call with a key is logged, failures too"
           says="This one asked for an agreement that was not there. The log keeps it with the rest: the answer, the 10 milliseconds it took, and a request ID to quote."
         />
         <div className={s.retries}>
@@ -170,15 +170,15 @@ export function SignProPage({ item }: { item: WorkItem }) {
       </Room>
 
       <Room ground="porcelain" tight aria-labelledby="policy-title">
-        <Policy says="A person who asks for their own agreement meets a policy that lets them reach the row. A person who asks for somebody else’s is stopped by the policy, and no row comes back. System work comes in under a role of its own.">
+        <Policy says="A person who asks for an agreement in their own workspace meets a policy that lets them reach the row. A person who asks for one outside it is stopped by the policy, and no row comes back. System work comes in under a role of its own.">
           <h2 id="policy-title" className={o.headline}>
-            People can only reach their own agreements
+            People only reach agreements in their own workspace
           </h2>
         </Policy>
         <div className={`${o.wrap} ${s.count}`}>
           <p className={o.title}>Every mark is one of 473 policies, and every cell one of 125 tables</p>
           <p className={o.lede}>
-            Every user request runs in PostgreSQL under a <span className={s.whole}>least-privilege</span> role. The tables are built by 77 migration files, and beside them are 171 test files and 51 <span className={s.whole}>end-to-end specs.</span>
+            Every user request runs in PostgreSQL under a <span className={s.whole}>least-privilege</span> role. The tables are built by 77 migration files, and beside them are 171 test files and 51 <span className={s.whole}>end-to-end specs.</span> Counted on <span className={s.whole}>December 12, 2026.</span>
           </p>
         </div>
       </Room>
@@ -186,7 +186,7 @@ export function SignProPage({ item }: { item: WorkItem }) {
       <Room tight className={screens.room} aria-labelledby="screens-title">
         <div className={o.wrap}>
           <h2 id="screens-title" className={o.headline}>
-            All ten screens
+            Ten screens
           </h2>
         </div>
         <Screens steps={steps} />
@@ -214,6 +214,7 @@ export function SignProPage({ item }: { item: WorkItem }) {
                 How each claim was checked
                 <Plus />
               </summary>
+              <p className={o.body}>{item.evidence?.[0].support}</p>
               <dl className={s.basis}>
                 {item.capabilities?.map((c) => (
                   <div key={c.name}>

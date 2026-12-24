@@ -26,7 +26,7 @@ const AREAS = [
   { title: "Data", text: "Postgres schemas, indexes, backfills and migrations that run while the product is open." },
   { title: "Queues and jobs", text: "Background and scheduled work with retries, backoff and a place for whatever still fails, so a slow vendor never holds up a customer." },
   { title: "Integrations", text: "Payments, CRMs and partner APIs behind adapters, with webhooks that are verified and can be replayed." },
-  { title: "Security", text: "Sign-in, roles, secrets and audit logs, settled once at the edge of the system." },
+  { title: "Security", text: "Authentication and roles checked on every request, secrets kept out of the code, and an audit log of who did what." },
   { title: "Running it", text: "Logs, traces, alerts and scaling rules, written down in a runbook your team owns." },
 ];
 

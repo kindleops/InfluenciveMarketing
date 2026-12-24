@@ -186,7 +186,7 @@ export const PILLAR_PAGES: Record<PillarId, PillarPageCopy> = {
         "After launch you get error alerts that reach a person, a release log you can read, and a short written note on what changed and what we would do next.",
     },
     process: [
-      { title: "Map", detail: "We walk through the work the software must support with the people who do it, list every system it touches and agree what done means. You get a written scope with the risky parts named." },
+      { title: "Map", detail: "We walk through the work the software must support with the people who do it, list every system it touches and agree on what done means. You get a written scope with the risky parts named." },
       { title: "Prototype", detail: "A working slice of the riskiest flow, on real data where we can get it. It exists to be wrong cheaply, before the expensive decisions are made." },
       { title: "Evaluate", detail: "Sessions with real users, an accessibility audit, load tests on the endpoints that matter and a review of the data model against the questions the business will ask of it." },
       { title: "Launch", detail: "A staged release behind feature flags, with redirects, monitoring and a rollback plan written before go-live rather than during it." },
@@ -276,7 +276,7 @@ export const PILLAR_PAGES: Record<PillarId, PillarPageCopy> = {
     process: [
       { title: "Map", detail: "We sit with the people doing the work and time each step. The output is a ranked list of what to automate, what to leave alone and where a person must stay in the loop." },
       { title: "Prototype", detail: "One flow, end to end, on a copy of real data. It runs in the open so your team can see every decision the model makes and argue with it." },
-      { title: "Evaluate", detail: "The prototype runs against the test set and against edge cases your team supplies. We agree a quality bar in writing, and nothing goes live until it clears that bar." },
+      { title: "Evaluate", detail: "The prototype runs against the test set and against edge cases your team supplies. We agree on a quality bar in writing, and nothing goes live until it clears that bar." },
       { title: "Launch", detail: "First in shadow mode, where it proposes and a person acts. Then with approvals on. Then with approvals kept only where the stakes require them." },
       { title: "Operate", detail: "We watch failures, cost per run and the cases handed to people, retune when your tools or policies change, and add the next flow once the first has earned trust." },
     ],
@@ -379,7 +379,7 @@ export const PILLAR_PAGES: Record<PillarId, PillarPageCopy> = {
     questionAnswers: [
       "We’d map the questions buyers ask before they know your name, check which ones you can credibly answer, and build those pages first, along with the technical fixes that let them be found.",
       "We’d fix measurement before touching bids: conversion tracking tied to the CRM, a value for each type of lead, and a report finance would sign off. Then we’d decide what to scale and what to switch off.",
-      "We’d route every lead the moment it arrives, send a useful reply straight away and put a named person on the follow-up, with a sequence that continues if they go quiet. This is where Grow leans on Automate.",
+      "We’d route every lead the moment it arrives, send a useful reply right away and put a named person on the follow-up, with a sequence that continues if they go quiet. This is where Grow leans on Automate.",
     ],
     connects: {
       build:

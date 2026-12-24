@@ -217,7 +217,7 @@ export const solutionPages: SolutionPage[] = [
         "Lead volume is easy to inflate and hard to turn into revenue. We build lead generation around the accounts that can buy, the moments they’re ready to talk and a handoff to sales that doesn’t waste their interest.",
     },
     outcome:
-      "A steady flow of inquiries from companies that match your ideal customer profile, reaching sales quickly and with enough context for a useful first conversation. Reporting shows which programs create opportunities and revenue, not just form fills, so spend and effort move toward what produces pipeline and away from what only produces volume. Marketing and sales work from one set of definitions, which ends most of the arguments about lead quality.",
+      "Inquiries from companies that match your ideal customer profile, reaching sales quickly and with enough context for a useful first conversation. Reporting shows which programs create opportunities and revenue, not just form fills, so spend and effort move toward what produces pipeline and away from what only produces volume. Marketing and sales work from one set of definitions, so an argument about lead quality has something to settle it.",
     signs: [
       "Sales says most marketing leads aren’t worth calling",
       "Cost per lead looks healthy but pipeline from marketing is flat",
@@ -231,7 +231,7 @@ export const solutionPages: SolutionPage[] = [
       {
         title: "Define who counts",
         detail:
-          "Agree the ideal customer profile, buying roles and qualification criteria with sales, and write shared definitions for each stage from inquiry to opportunity. Without this, every metric that follows is disputed.",
+          "Agree on the ideal customer profile, buying roles and qualification criteria with sales, and write shared definitions for each stage from inquiry to opportunity. Without this, every metric that follows is disputed.",
       },
       {
         title: "Fix the conversion paths",
@@ -334,7 +334,7 @@ export const solutionPages: SolutionPage[] = [
       {
         title: "Establish the real number",
         detail:
-          "Calculate blended acquisition cost from finance and CRM data rather than platform dashboards, and set it against customer value and payback. Agree which costs are in and out so the number doesn’t move with the definition.",
+          "Calculate blended acquisition cost from finance and CRM data rather than platform dashboards, and set it against customer value and payback. Agree on which costs are in and out so the number doesn’t move with the definition.",
       },
       {
         title: "Find the waste",

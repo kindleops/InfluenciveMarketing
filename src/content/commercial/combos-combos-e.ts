@@ -100,7 +100,7 @@ export const combosE: ComboPage[] = [
     angle: [
       "A trial is a race against attention. Someone signs up, looks around, and either reaches the moment the product proves itself (a connected integration, a first project shared with a colleague, data flowing in) or drifts away. Time-based drips send the same message on day three to a person who finished setup on day one and to a person who never logged in. Onboarding that branches on product events sends the stalled user the one step they are missing and the active user the next thing worth doing, and stops when they convert.",
       "That depends on plumbing. Product events have to reach the email platform reliably, through an SDK, a customer data platform or the data warehouse, with the same user and account identifiers the CRM uses. Account-level context matters in B2B: whether a teammate already connected the integration, which plan the workspace is on, whether a salesperson owns the account and should send the next message personally.",
-      "The rules are stricter than many SaaS teams assume. CAN-SPAM covers business-to-business email: commercial messages need a working opt-out and a postal address, and opt-outs must be honored within ten business days. Under EU and UK rules, marketing email to individuals generally needs prior consent, and a pre-ticked box is not consent. Messages about the account itself, such as setup steps and security notices, are treated differently from newsletters and promotions. Gmail and Yahoo now require bulk senders to authenticate with SPF, DKIM and DMARC, offer one-click unsubscribe on marketing mail and keep spam complaints low.",
+      "The rules are stricter than many SaaS teams assume. CAN-SPAM covers business-to-business email: commercial messages need a working opt-out and a postal address, and opt-outs must be honored within ten business days. Under EU and UK rules, marketing email to individuals generally needs prior consent, and a pre-checked box is not consent. Messages about the account itself, such as setup steps and security notices, are treated differently from newsletters and promotions. Gmail and Yahoo now require bulk senders to authenticate with SPF, DKIM and DMARC, offer one-click unsubscribe on marketing mail and keep spam complaints low.",
     ],
     priorities: [
       {
@@ -116,7 +116,7 @@ export const combosE: ComboPage[] = [
       {
         title: "Consent recorded by region and message type",
         detail:
-          "Product and account messages separated from marketing, consent captured unticked for EU and UK sign-ups, and the record kept with the contact.",
+          "Product and account messages separated from marketing, consent captured with the box unchecked for EU and UK sign-ups, and the record kept with the contact.",
       },
       {
         title: "Lifecycle past the trial",

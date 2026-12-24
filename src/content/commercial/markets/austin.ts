@@ -41,7 +41,7 @@ export const austin: LocationPage = {
         "For product companies, ranking for “Austin” does little. Category, comparison and integration searches decide pipeline, so we plan organic search around the buyer’s problem and not the company’s address.",
     },
     {
-      title: "Talent-rich teams want a partner, not a vendor",
+      title: "Strong in-house teams need one gap filled",
       detail:
         "Many Austin companies already have strong in-house marketers. The useful role for an outside team is usually a specific channel, a measurement rebuild or extra capacity during a launch, working inside your stack.",
     },
@@ -88,7 +88,7 @@ export const austin: LocationPage = {
     {
       title: "Sales tax on software subscriptions",
       detail:
-        "Texas treats many SaaS products as taxable data-processing services. That affects how pricing pages and checkout present totals to Texas customers, and it is worth confirming with a tax adviser before a pricing redesign.",
+        "Texas taxes many SaaS products as data-processing services. In November 2026 the Comptroller proposed to end that for hosted software, so check where the rule stands. It affects how pricing pages and checkout present totals to Texas customers, and it is worth confirming with a tax adviser before a pricing redesign.",
     },
   ],
   serviceArea: [

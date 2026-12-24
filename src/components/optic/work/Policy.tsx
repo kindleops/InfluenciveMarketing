@@ -28,11 +28,11 @@ export function Policy({ says, children }: { says: string; children: ReactNode }
       <div className={s.drawing}>
         <div className={s.askers}>
           <p className={s.own} data-on={on(1)}>
-            <b>A person asks for their own agreement</b>
+            <b>A person asks for an agreement in their workspace</b>
             <span>A policy lets them reach the row.</span>
           </p>
           <p className={s.other} data-on={on(4)}>
-            <b>A person asks for somebody else’s</b>
+            <b>A person asks for one outside it</b>
             <span>The policy stops it. No row returns.</span>
           </p>
         </div>

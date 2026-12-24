@@ -112,7 +112,7 @@ export const combosG: ComboPage[] = [
       {
         title: "Consent recorded by channel",
         detail:
-          "Email and SMS consent captured separately, with an unticked box and the wording shown, stored with its date and source, and checked by every flow before a message goes out.",
+          "Email and SMS consent captured separately, with an unchecked box and the wording shown, stored with its date and source, and checked by every flow before a message goes out.",
       },
       {
         title: "Business buyers routed to a person",
@@ -392,7 +392,7 @@ export const combosG: ComboPage[] = [
       },
       {
         q: "Can we use customer stories?",
-        a: "Often, with care. For investment advisers, testimonials and endorsements carry disclosure and oversight requirements, and any story that mentions results needs support. We agree the approach with your compliance team before interviewing customers.",
+        a: "Often, with care. For investment advisers, testimonials and endorsements carry disclosure and oversight requirements, and any story that mentions results needs support. We agree on the approach with your compliance team before interviewing customers.",
       },
       {
         q: "How is this different from fintech SEO?",

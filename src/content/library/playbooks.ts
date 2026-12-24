@@ -27,7 +27,7 @@ export const playbooks: Playbook[] = [
         { title: "Choose the optimization event and a quality check", detail: "Optimize toward the deepest conversion event with enough volume for the platform to learn from. Then decide how you'll check quality downstream — revenue, qualified leads, repeat purchase — so a cheap-but-useless winner doesn't slip through." },
         { title: "Audit existing creative", detail: "Tag every ad that has run in the recent past by concept, format, hook and audience. Patterns in what already worked are the fastest source of first hypotheses." },
         { title: "Build the tracker", detail: "One shared record of every ad tested, with the fields below. It's the backbone of the system; if it isn't kept up, nothing else holds." },
-        { title: "Write the decision rules", detail: "Agree how much spend or how many conversions an ad needs before it's judged, what counts as a win, and when an ad gets cut early. Write them down before any test runs." },
+        { title: "Write the decision rules", detail: "Agree on how much spend or how many conversions an ad needs before it's judged, what counts as a win, and when an ad gets cut early. Write them down before any test runs." },
         { title: "Set owners and cadence", detail: "Name who briefs, who produces, who launches and who reads results, and fix the weekly rhythm described later in this playbook." },
       ] },
       { type: "table", caption: "Creative tracker template", columns: ["Field", "What to record"], rows: [
@@ -159,7 +159,7 @@ export const playbooks: Playbook[] = [
         ["Free trial or product sign-up with fit signals", "Medium", "Within one business day", "Personal email from the owner"],
         ["Content download or newsletter", "Low", "Nurture sequence; sales contact only on fit or engagement signals", "Email"],
       ] },
-      { type: "p", text: "Publish the standards internally, and agree them with sales leadership before switching anything on. A target that the team didn't agree to becomes a number nobody owns." },
+      { type: "p", text: "Publish the standards internally, and agree on them with sales leadership before switching anything on. A target that the team didn't agree to becomes a number nobody owns." },
       { type: "h2", text: "Phase three: build the routing (weeks two to three)" },
       { type: "steps", items: [
         { title: "Capture routing data at the form", detail: "Ask only for the fields that decide who owns the lead — region or ZIP code, company size, service line, existing customer or not. Everything else can be enriched or asked later." },
@@ -220,7 +220,7 @@ export const playbooks: Playbook[] = [
       { q: "What is a good lead response time?", a: "As fast as your team can reliably manage for high-intent leads — measured in minutes during business hours, not hours. The right target depends on your market and staffing, so set one you can meet, then look at your own conversion data by response-time band to see what speed is worth." },
       { q: "Should we use a chatbot or AI assistant to respond?", a: "It can help, especially after hours, for answering common questions and booking meetings. Make it clear to visitors that it's automated, keep a fast route to a person, and don't let it replace human follow-up for high-value leads." },
       { q: "Round-robin or territory-based routing?", a: "Often both: route by territory, segment or service line first, then round-robin within the right team. Pure round-robin is simple but ignores fit; pure territory routing can overload one person. Always add fallbacks for absences." },
-      { q: "Who should own speed to lead — marketing or sales?", a: "The system needs one operational owner, usually RevOps or marketing operations, who owns routing and reporting. Sales owns the response itself. Both need to agree the standards, or the report becomes a source of blame rather than improvement." },
+      { q: "Who should own speed to lead — marketing or sales?", a: "The system needs one operational owner, usually RevOps or marketing operations, who owns routing and reporting. Sales owns the response itself. Both need to agree on the standards, or the report becomes a source of blame rather than improvement." },
     ],
     related: {
       services: ["marketing-automation", "marketing-analytics", "cro"],

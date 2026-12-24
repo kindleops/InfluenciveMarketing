@@ -432,7 +432,7 @@ export function Recorder({ head }: { head: ReactNode }) {
           </button>
         </LaneRow>
 
-        <LaneRow k="workers" name="Workers" still={tape0.workers} read={<><b>{sampleAt.up}</b> of {MAX_W} running, {busyText(sampleAt.busy)}{starting ? `, ${starting} starting` : ""} · <span className={s.whole}>slowest answers (p95) <b data-tone={sampleAt.p95 > 200 ? "bad" : undefined}>{sampleAt.p95} ms</b></span></>}>
+        <LaneRow k="workers" name="Workers" still={tape0.workers} read={<><b>{sampleAt.up}</b> of {MAX_W} running, {busyText(sampleAt.busy)}{starting ? `, ${starting} starting` : ""}<span className={s.under}>95 of 100 answered within <b data-tone={sampleAt.p95 > 200 ? "bad" : undefined}>{sampleAt.p95} ms</b></span></>}>
           <button type="button" className={s.key} data-danger="" disabled={stopAt < 0} onClick={() => act((x) => stopWorker(x))}>
             Stop a worker
           </button>
@@ -442,7 +442,7 @@ export function Recorder({ head }: { head: ReactNode }) {
             <span>Add workers as load grows</span>
           </label>
           <p className={s.rule}>
-            Up to 180 requests a second each. {sim.auto ? `One more past 8 in 10 busy, ${MIN_W} to ${MAX_W}.` : "Fixed at four."} 429 at the ceiling.
+            Up to 180 requests a second each. {sim.auto ? `One more past 8 in 10 busy, ${MIN_W} to ${MAX_W}.` : "Fixed at four."} Past that, shoppers are asked to try again (429).
           </p>
         </LaneRow>
 

@@ -1267,7 +1267,7 @@ export const aiDevAnswers: AnswerPage[] = [
       },
       {
         q: "Should I learn front end or back end first?",
-        a: "Many people start with the front end because the results are visible straight away, which keeps learning motivating. Either order works. Basic HTML, CSS and JavaScript help on both sides.",
+        a: "Many people start with the front end because the results are visible right away, which keeps learning motivating. Either order works. Basic HTML, CSS and JavaScript help on both sides.",
       },
       {
         q: "What is a full-stack developer?",

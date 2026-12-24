@@ -757,7 +757,7 @@ export const seoAnswers: AnswerPage[] = [
         heading: "Can a redesign improve SEO?",
         body: [
           "Yes. A redesign is a chance to fix what held rankings back: slow templates, a confusing structure, thin pages competing with each other, or important content buried several clicks deep.",
-          "The sites that gain from a redesign usually treat SEO as a requirement from the first wireframe, not a task for launch week. That means agreeing the page inventory and URL plan before design begins.",
+          "The sites that gain from a redesign usually treat SEO as a requirement from the first wireframe, not a task for launch week. That means agreeing on the page inventory and URL plan before design begins.",
         ],
       },
     ],

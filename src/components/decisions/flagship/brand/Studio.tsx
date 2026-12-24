@@ -299,7 +299,7 @@ const WHY: Record<Identity["kind"], Record<Cut, string>> = {
     large: "The joint narrows by a third. At this size it looks wide on its own.",
   },
   string: {
-    micro: "The whole swing as one solid stroke, the same for all three positions. Separate lines turn to grey.",
+    micro: "The whole swing as one solid stroke, the same for all three positions. Separate lines turn to gray.",
     small: "Half the lines, each of them heavier.",
     master: "The drawing every other cut is made from.",
     large: "Half as many lines again, each finer. There is room for them now.",

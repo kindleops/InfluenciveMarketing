@@ -74,7 +74,7 @@ export const servicePages: ServicePage[] = [
       {
         title: "Architect",
         detail:
-          "Build the topic map, decide which sections and templates the site needs, and specify the technical changes. This is where we agree what the site should rank for and why.",
+          "Build the topic map, decide which sections and templates the site needs, and specify the technical changes. This is where we agree on what the site should rank for and why.",
       },
       {
         title: "Build",
@@ -259,7 +259,7 @@ export const servicePages: ServicePage[] = [
       },
       {
         q: "Why don’t our ad platform numbers match our CRM?",
-        a: "Each platform counts conversions within its own attribution windows and rules, and several platforms often claim the same sale. Tracking gaps, consent choices and cross-device journeys widen the difference. We reconcile the sources and agree which number the business steers by.",
+        a: "Each platform counts conversions within its own attribution windows and rules, and several platforms often claim the same sale. Tracking gaps, consent choices and cross-device journeys widen the difference. We reconcile the sources and agree on which number the business steers by.",
       },
       {
         q: "Do you produce the ad creative?",
@@ -344,7 +344,7 @@ export const servicePages: ServicePage[] = [
       {
         title: "Structure",
         detail:
-          "Agree the sitemap, content model and wireframes before visual design begins. Settling structure first prevents the most expensive rework there is: redesigning pages because the real content didn’t fit them.",
+          "Agree on the sitemap, content model and wireframes before visual design begins. Settling structure first prevents the most expensive rework there is: redesigning pages because the real content didn’t fit them.",
       },
       {
         title: "Design",
@@ -881,7 +881,7 @@ export const servicePages: ServicePage[] = [
       {
         title: "Plan",
         detail:
-          "Set editorial themes, formats, cadence and channels, and agree how each type of content will be judged. A sales one-pager and a search guide shouldn’t share a success metric.",
+          "Set editorial themes, formats, cadence and channels, and agree on how each type of content will be judged. A sales one-pager and a search guide shouldn’t share a success metric.",
       },
       {
         title: "Produce",

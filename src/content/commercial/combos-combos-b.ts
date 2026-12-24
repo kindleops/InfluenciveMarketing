@@ -175,19 +175,19 @@ export const combosB: ComboPage[] = [
     lead:
       "People seldom call a lawyer cold. They read the practice page and the attorney’s bio first, usually on a phone and often late at night, and decide from those whether to get in touch.",
     angle: [
-      "A firm’s website is lawyer advertising under the rules of each state where its lawyers practice, and that shapes the build. New York, for one, requires the words “Attorney Advertising” on a site’s home page and a disclaimer wherever prior results appear; other states regulate testimonials, dramatizations and the words “expert” and “specialist”. When those statements live in the page templates, every new practice page and bio inherits them, rather than depending on someone remembering at publish time.",
+      "A firm’s website is lawyer advertising under the rules of each state where its lawyers practice, and that shapes the build. The rules also change. In June 2026 New York dropped the words “Attorney Advertising” and now asks for the name and contact details of a lawyer or firm responsible for the content; other states regulate testimonials, dramatizations and the words “expert” and “specialist.” When those statements live in the page templates, a change is made once, and every new practice page and bio inherits it, rather than depending on someone remembering at publish time.",
       "Confidentiality starts at the contact form. Under Rule 1.18, what a prospective client tells a firm can disqualify it from representing the other side, and a free-text box that invites the whole story collects it before anyone has run a conflict check, sometimes from someone whose interests run against an existing client. ABA Formal Opinion 10-457 addressed exactly this kind of website inquiry. The form asks for what intake needs to check conflicts and call back, says plainly that contacting the firm doesn’t create an attorney-client relationship, and lands in the intake system instead of a shared inbox. Around that sits the rest of a good firm site: practice pages written in the words clients use, bios with real admissions and courts, fast pages on a phone, and accessibility for readers who use screen readers and magnification.",
     ],
     priorities: [
       {
         title: "Intake forms that hold back the story",
         detail:
-          "Names of the people involved for the conflict check, a phone number and the best time to call, the practice area and county. Case details wait until conflicts clear, and the disclaimer sits beside the button, not in the footer.",
+          "Names of the people involved for the conflict check, a phone number, the best time to call and the practice area. Case details wait until conflicts clear, and the disclaimer sits beside the button, not in the footer.",
       },
       {
         title: "Required statements built into templates",
         detail:
-          "Advertising labels, prior-results disclaimers, the responsible attorney and office, and jurisdiction notices set per state in the templates, so a page written next year carries them without anyone checking a list.",
+          "The responsible lawyer or firm and how to reach them, disclaimers on past results, any label a state asks for and jurisdiction notices, set per state in the templates, so a page written next year carries them without anyone checking a list.",
       },
       {
         title: "Practice pages in the client’s words",
@@ -204,7 +204,7 @@ export const combosB: ComboPage[] = [
       {
         title: "Inquiries in a shared mailbox",
         detail:
-          "Messages from prospective clients landing in an inbox that the whole office reads spreads confidential information further than it needs to go, and slows the reply.",
+          "When messages from prospective clients land in an inbox the whole office reads, confidential information spreads further than it needs to, and the reply slows.",
       },
       {
         title: "Results and testimonials added in a hurry",
@@ -220,7 +220,7 @@ export const combosB: ComboPage[] = [
     measures: [
       "Consultation requests by practice page",
       "Inquiries reaching intake with conflict-check details complete",
-      "Core Web Vitals on practice and bio pages, measured on phones",
+      "Core Web Vitals and accessibility on practice and bio pages",
       "Time to publish a new practice page with its disclaimers",
     ],
     faqs: [
@@ -242,7 +242,7 @@ export const combosB: ComboPage[] = [
       },
       {
         q: "Will a redesign cost us our search rankings?",
-        a: "Not if the move is planned: every existing URL mapped and redirected, practice pages kept or improved rather than merged away, and Search Console watched closely after launch for pages that drop out.",
+        a: "Expect some movement for a few weeks while Google reads the new pages. Planning keeps it short: every existing URL mapped and redirected, practice pages kept or improved rather than merged away, and Search Console watched closely after launch for pages that drop out.",
       },
     ],
   },

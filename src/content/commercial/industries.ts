@@ -250,7 +250,7 @@ export const industryPages: IndustryPage[] = [
       { title: "Local visibility and review flow", detail: "Map-result presence for priority searches at each location, and the steady rate of new reviews over time." },
     ],
     firstNinetyDays: [
-      { title: "Weeks 1–3: Privacy and tracking review", detail: "Inventory every pixel, tag, form and third-party script, flag what could expose protected information, and agree a measurement plan with your compliance team." },
+      { title: "Weeks 1–3: Privacy and tracking review", detail: "Inventory every pixel, tag, form and third-party script, flag what could expose protected information, and agree on a measurement plan with your compliance team." },
       { title: "Weeks 2–6: Local foundations", detail: "Clean up Business Profiles and directory listings for every location and provider, and put a review request and reply process in place." },
       { title: "Weeks 5–10: Pages that answer patient questions", detail: "Rebuild service and location pages around what patients actually search, with clinical review before anything is published." },
       { title: "Weeks 8–13: Paid search and the booking path", detail: "Launch or restructure search campaigns within platform health policies, and fix the call handling and online booking steps where patients drop off." },
@@ -344,7 +344,7 @@ export const industryPages: IndustryPage[] = [
       { title: "Search visibility for priority issues", detail: "Presence for the problems and matter types the firm has chosen to be known for." },
     ],
     firstNinetyDays: [
-      { title: "Weeks 1–3: Choose what to be known for", detail: "Agree the practices, sectors and matter types to prioritize, and review the advertising rules that apply in the firm’s jurisdictions with its ethics or compliance contact." },
+      { title: "Weeks 1–3: Choose what to be known for", detail: "Agree on the practices, sectors and matter types to prioritize, and review the advertising rules that apply in the firm’s jurisdictions with its ethics or compliance contact." },
       { title: "Weeks 3–7: Rebuild partner and practice pages", detail: "Interview partners, rewrite profiles and practice pages around client problems, and fix site structure so they’re easy to reach." },
       { title: "Weeks 6–10: Start the editorial engine", detail: "Set up an interview-led process that turns short partner conversations into articles and briefings, and publish the first set." },
       { title: "Weeks 8–13: Track and nurture referrals", detail: "Capture referral sources in the CRM, launch a regular update for clients and referrers, and report inquiries by source." },
