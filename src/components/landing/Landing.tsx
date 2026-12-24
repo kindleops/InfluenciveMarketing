@@ -6,7 +6,7 @@ import { KIND_LABEL, type Entry } from "@/seo/registry";
 import { HEAD_FACE, SplitText, VOICE_CLASS, joinLines, type Voice } from "@/components/ui/Typography";
 import { Button, Arrow } from "@/components/ui/Button";
 import { LightField } from "@/components/ui/LightField";
-import { JsonLd } from "@/components/seo/blocks";
+import { JsonLd } from "@/components/seo/JsonLd";
 import { Figure } from "@/components/editorial/Figure";
 import { needs as NEEDS, type NeedId } from "@/content/intake";
 import { CloseLight } from "@/components/kit/Kit";

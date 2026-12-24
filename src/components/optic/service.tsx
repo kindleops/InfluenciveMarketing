@@ -1,5 +1,5 @@
 import { notFound } from "next/navigation";
-import { JsonLd } from "@/components/seo/blocks";
+import { JsonLd } from "@/components/seo/JsonLd";
 import { WORK_KIND, workForService, workName } from "@/content/work";
 import { DISCIPLINE_NEED } from "@/seo/accents";
 import { breadcrumbLd, faqLd, serviceLd } from "@/seo/jsonld";

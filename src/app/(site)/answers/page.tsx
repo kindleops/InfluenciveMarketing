@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import type { AnswerTopic } from "@/content/commercial/types";
-import { JsonLd } from "@/components/seo/blocks";
+import { JsonLd } from "@/components/seo/JsonLd";
 import { AnswersLibrary } from "@/components/reading/AnswersLibrary";
 import { Masthead, ReadingClose, ReadingPage } from "@/components/reading/Parts";
 import { Contents } from "@/components/reading/Shelf";

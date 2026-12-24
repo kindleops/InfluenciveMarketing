@@ -13,7 +13,7 @@ import { Page, rise } from "@/components/kit/Kit";
 import kit from "@/components/kit/kit.module.css";
 import { Backdrop, GlowFrame } from "@/components/premium/Premium";
 import pm from "@/components/premium/premium.module.css";
-import { JsonLd } from "@/components/seo/blocks";
+import { JsonLd } from "@/components/seo/JsonLd";
 import { Button } from "@/components/ui/Button";
 import { DISCIPLINE_NEED } from "@/seo/accents";
 import { breadcrumbLd, faqLd, serviceLd } from "@/seo/jsonld";

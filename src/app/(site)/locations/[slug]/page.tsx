@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { brand } from "@/config/brand";
 import type { ArticleBlock } from "@/content/library/types";
 import { Queries } from "@/components/bench/seo/Lower";
-import { JsonLd } from "@/components/seo/blocks";
+import { JsonLd } from "@/components/seo/JsonLd";
 import { Button } from "@/components/ui/Button";
 import { MarketPlate } from "@/components/reading/MarketPlate";
 import { Onward } from "@/components/reading/Onward";

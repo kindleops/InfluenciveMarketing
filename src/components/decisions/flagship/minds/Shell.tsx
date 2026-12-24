@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import { notFound } from "next/navigation";
-import { startHref } from "@/components/bench/eng/ServiceBench";
+import { startHref } from "@/components/bench/eng/service";
 import hero from "@/components/bench/eng/hero.module.css";
 import lower from "@/components/bench/eng/lower.module.css";
 import { Index, Queries } from "@/components/bench/seo/Lower";
@@ -9,7 +9,7 @@ import { CloseLight, Page, rise } from "@/components/kit/Kit";
 import kit from "@/components/kit/kit.module.css";
 import { GlowFrame } from "@/components/premium/Premium";
 import pm from "@/components/premium/premium.module.css";
-import { JsonLd } from "@/components/seo/blocks";
+import { JsonLd } from "@/components/seo/JsonLd";
 import { Button } from "@/components/ui/Button";
 import { WORK_KIND, workForService, workName } from "@/content/work";
 import { breadcrumbLd, faqLd, serviceLd } from "@/seo/jsonld";

@@ -5,7 +5,7 @@ import { CaseStudyPreview } from "@/components/work/CaseStudyPreview";
 import { WorkCover } from "@/components/work/Cover";
 import { ProjectCTA } from "@/components/home/ProjectCTA";
 import { ProofSection } from "@/components/proof/Proof";
-import { JsonLd } from "@/components/seo/blocks";
+import { JsonLd } from "@/components/seo/JsonLd";
 import { Section } from "@/components/ui/Surface";
 import { breadcrumbLd, collectionLd } from "@/seo/jsonld";
 import { pageMetadata } from "@/seo/site";

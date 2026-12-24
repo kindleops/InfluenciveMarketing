@@ -4,7 +4,7 @@ import { FlowTheater } from "@/components/flows/FlowTheater";
 import { FlowLibrary } from "@/components/flows/FlowLibrary";
 import { Chapter, PillLinks } from "@/components/landing/Landing";
 import { FlowsHero } from "@/components/landing/heroes/FlowsHero";
-import { JsonLd } from "@/components/seo/blocks";
+import { JsonLd } from "@/components/seo/JsonLd";
 import { FLOWS } from "@/content/flows";
 import { breadcrumbLd } from "@/seo/jsonld";
 import { pageMetadata } from "@/seo/site";

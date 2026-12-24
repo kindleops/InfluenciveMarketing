@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { JsonLd } from "@/components/seo/blocks";
+import { JsonLd } from "@/components/seo/JsonLd";
 import { ArticleTemplate } from "@/components/reading/ArticleTemplate";
 import { fmtDate } from "@/components/reading/Prose";
 import { readingStyles as s } from "@/components/reading/Parts";

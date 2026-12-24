@@ -3,7 +3,7 @@ import { pageMetadata } from "@/seo/site";
 import { notFound } from "next/navigation";
 import { brand } from "@/config/brand";
 import { getInsight, insights } from "@/content/insights";
-import { JsonLd } from "@/components/seo/blocks";
+import { JsonLd } from "@/components/seo/JsonLd";
 import { ArticleTemplate } from "@/components/reading/ArticleTemplate";
 import { fmtDate } from "@/components/reading/Prose";
 import { coverFor } from "@/components/reading/plates";

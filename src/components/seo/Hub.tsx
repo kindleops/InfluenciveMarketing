@@ -3,7 +3,8 @@ import { ProjectCTA } from "@/components/home/ProjectCTA";
 import { Chapter, LandingHero, SignalPanel } from "@/components/landing/Landing";
 import { breadcrumbLd, collectionLd } from "@/seo/jsonld";
 import type { Entry } from "@/seo/registry";
-import { Cards, JsonLd } from "./blocks";
+import { Cards } from "./blocks";
+import { JsonLd } from "./JsonLd";
 import { HubHero, type HubVariant } from "./HubHero";
 
 const TONE = { brand: "blue", violet: "violet", cyan: "teal", gold: "gold" } as const;

@@ -409,32 +409,6 @@
   line-height: 1.35;
   color: var(--ink);
 }
-.payload {
-  margin: 0;
-  max-height: 0;
-  padding: 0 10px;
-  overflow: hidden;
-  border-radius: 9px;
-  font-family: var(--font-mono);
-  font-size: 10.5px;
-  line-height: 1.55;
-  white-space: pre-wrap;
-  word-break: break-word;
-  color: #b9c2ff;
-  background: rgb(0 0 0 / 0.35);
-  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.06);
-  opacity: 0;
-  transition:
-    max-height 600ms var(--ease-out),
-    padding 600ms var(--ease-out),
-    opacity 400ms;
-}
-.node[data-state="active"] .payload,
-.theater[data-still] .payload {
-  max-height: 90px;
-  padding: 8px 10px;
-  opacity: 1;
-}
 .approve {
   justify-self: start;
   padding: 3px 9px;
@@ -738,41 +712,6 @@
   outline-offset: 3px;
 }
 
-/* ---- Featured (the homepage): a larger window on the app --------------- */
-.theater[data-featured] .stage {
-  height: 868px;
-}
-.theater[data-featured] .screens {
-  top: 112px;
-  width: min(1000px, 86cqw);
-  height: 452px;
-}
-.theater[data-featured] .track {
-  top: 604px;
-}
-@media (max-width: 720px) {
-  .theater[data-featured] .stage {
-    height: 772px;
-  }
-  .theater[data-featured] .screens {
-    top: 60px;
-    width: calc(100cqw - 20px);
-    height: 450px;
-  }
-  .theater[data-featured] .track {
-    top: 540px;
-  }
-}
-.theater[data-featured] .flowSummary {
-  display: none;
-}
-.theater[data-featured][data-still] .stage {
-  height: auto;
-}
-.theater[data-featured][data-still] .screens {
-  top: 0;
-}
-
 /* More flows off to one side of the scene bar: that edge fades rather than
    cutting a title in half. */
 .scenes[data-edge-start],
@@ -787,35 +726,6 @@
 }
 .scenes[data-edge-end] {
   --r: 52px;
-}
-
-/* Featured, still (reduced motion): every step of the flow, whole, in a grid
-   under its finished screen; nothing to scroll sideways. */
-.theater[data-featured][data-still] .stage {
-  overflow: visible;
-  padding: 24px 0 72px;
-}
-.theater[data-featured][data-still] .track {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 168px), 1fr));
-  gap: 16px;
-  width: 100%;
-  padding-inline: 24px;
-  box-sizing: border-box;
-}
-.theater[data-featured][data-still] .node {
-  width: auto;
-  min-width: 0;
-}
-.theater[data-featured][data-still] .wire {
-  display: none;
-}
-@media (max-width: 720px) {
-  .theater[data-featured][data-still] .track {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    padding-inline: 12px;
-    gap: 10px;
-  }
 }
 
 /* Previous and next step: on phones the track shows one card at a time, so
@@ -840,9 +750,6 @@
     display: flex;
     justify-content: space-between;
     pointer-events: none;
-  }
-  .theater[data-featured] .stepNav {
-    top: 560px;
   }
   .stepNav button {
     display: grid;

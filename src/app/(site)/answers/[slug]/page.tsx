@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import type { ArticleBlock } from "@/content/library/types";
 import { Queries } from "@/components/bench/seo/Lower";
-import { JsonLd } from "@/components/seo/blocks";
+import { JsonLd } from "@/components/seo/JsonLd";
 import { Brief } from "@/components/reading/Brief";
 import { Onward } from "@/components/reading/Onward";
 import { Band, Masthead, ReadingClose, ReadingPage, Sheet } from "@/components/reading/Parts";

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { JsonLd } from "@/components/seo/blocks";
+import { JsonLd } from "@/components/seo/JsonLd";
 import { breadcrumbLd } from "@/seo/jsonld";
 import { Chapter, Checks, Convert } from "@/components/landing/Landing";
 import { SectionDock } from "@/components/landing/SectionDock";

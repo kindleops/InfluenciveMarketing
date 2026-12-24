@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { benchMetadata } from "@/components/bench/eng/ServiceBench";
+import { benchMetadata } from "@/components/bench/eng/service";
 import { BrandPage } from "@/components/optic/brand/BrandPage";
 
 /*

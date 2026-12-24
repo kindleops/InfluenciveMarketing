@@ -1,5 +1,5 @@
 import { PaidSearch, path, report } from "@/components/optic/research/PaidSearch";
-import { JsonLd } from "@/components/seo/blocks";
+import { JsonLd } from "@/components/seo/JsonLd";
 import { articleLd, breadcrumbLd, faqLd } from "@/seo/jsonld";
 import { pageMetadata } from "@/seo/site";
 

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { brand } from "@/config/brand";
 import { inDesign } from "@/content/library/research";
 import type { Research } from "@/content/library/types";
-import { JsonLd } from "@/components/seo/blocks";
+import { JsonLd } from "@/components/seo/JsonLd";
 import { FORMAT_LABEL } from "@/components/reading/labels";
 import { Onward } from "@/components/reading/Onward";
 import { Band, Masthead, ReadingClose, ReadingPage } from "@/components/reading/Parts";

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { benchMetadata } from "@/components/bench/eng/ServiceBench";
+import { benchMetadata } from "@/components/bench/eng/service";
 import { AutomationPage } from "@/components/decisions/flagship/automation/AutomationPage";
 
 /*

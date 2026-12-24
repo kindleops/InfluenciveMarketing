@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { FrontendDemo } from "@/components/bench/eng/frontend/Demo";
-import { ServiceBench, benchMetadata } from "@/components/bench/eng/ServiceBench";
+import { ServiceBench } from "@/components/bench/eng/ServiceBench";
+import { benchMetadata } from "@/components/bench/eng/service";
 import { Frontend } from "@/components/decisions/flagship/frontend/Frontend";
 
 /*

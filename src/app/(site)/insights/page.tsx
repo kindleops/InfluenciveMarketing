@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { pageMetadata } from "@/seo/site";
 import { insights } from "@/content/insights";
-import { JsonLd } from "@/components/seo/blocks";
+import { JsonLd } from "@/components/seo/JsonLd";
 import { Onward } from "@/components/reading/Onward";
 import { Masthead, ReadingClose, ReadingPage } from "@/components/reading/Parts";
 import { fmtDate } from "@/components/reading/Prose";

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { MARKET_GEO, US_DOTS, US_VIEWBOX } from "@/content/geo";
-import { JsonLd } from "@/components/seo/blocks";
+import { JsonLd } from "@/components/seo/JsonLd";
 import { Atlas } from "@/components/reading/Atlas";
 import { Masthead, ReadingClose, ReadingPage } from "@/components/reading/Parts";
 import { Zones } from "@/components/reading/Zones";

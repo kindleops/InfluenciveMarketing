@@ -5,7 +5,7 @@ import { Page as SitePage } from "@/components/decisions/flagship/web/Page";
 import { Wall } from "@/components/decisions/flagship/web/Wall";
 import wall from "@/components/decisions/flagship/web/web.module.css";
 import env from "@/components/decisions/material/environments.module.css";
-import { JsonLd } from "@/components/seo/blocks";
+import { JsonLd } from "@/components/seo/JsonLd";
 import { CHAPTERS } from "@/content/commercial/chapters";
 import type { AnnotateVisual, CompareVisual, RouteVisual, Run } from "@/content/commercial/chapters/types";
 import { DISCIPLINE_NEED } from "@/seo/accents";

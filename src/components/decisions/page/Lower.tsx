@@ -1,6 +1,6 @@
 import type { CSSProperties, ReactNode } from "react";
 import { Faq, OnwardGroups } from "@/components/kit/Kit";
-import { JsonLd } from "@/components/seo/blocks";
+import { JsonLd } from "@/components/seo/JsonLd";
 import { faqLd } from "@/seo/jsonld";
 import { Reveal } from "./Reveal";
 import s from "./lower.module.css";

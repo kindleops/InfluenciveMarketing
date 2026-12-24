@@ -13,7 +13,7 @@ import lower from "@/components/decisions/page/lower.module.css";
 import { Stage } from "@/components/decisions/stage/Stage";
 import { Close, Page } from "@/components/kit/Kit";
 import { PointerLight } from "@/components/premium/Premium";
-import { JsonLd } from "@/components/seo/blocks";
+import { JsonLd } from "@/components/seo/JsonLd";
 import { CHAPTERS } from "@/content/commercial/chapters";
 import { INDUSTRY_IN_WORDS, SERVICE_IN_WORDS, comboClose } from "@/content/commercial/combos-words";
 import { DISCIPLINE_NEED } from "@/seo/accents";

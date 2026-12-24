@@ -7,7 +7,7 @@ import { Block, Editorial, Questions, Retro } from "@/components/decisions/page/
 import lower from "@/components/decisions/page/lower.module.css";
 import { Stage } from "@/components/decisions/stage/Stage";
 import { Close, Page } from "@/components/kit/Kit";
-import { JsonLd } from "@/components/seo/blocks";
+import { JsonLd } from "@/components/seo/JsonLd";
 import { articleLd, breadcrumbLd } from "@/seo/jsonld";
 import { published, resolveRelated } from "@/seo/registry";
 import { pageMetadata } from "@/seo/site";

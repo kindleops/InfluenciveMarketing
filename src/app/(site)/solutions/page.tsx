@@ -7,7 +7,7 @@ import { Block } from "@/components/decisions/page/Lower";
 import { Systems } from "@/components/decisions/page/Systems";
 import s from "@/components/decisions/page/lower.module.css";
 import { Stage } from "@/components/decisions/stage/Stage";
-import { JsonLd } from "@/components/seo/blocks";
+import { JsonLd } from "@/components/seo/JsonLd";
 import { HUB_LINES } from "@/content/hub-lines";
 import { breadcrumbLd, collectionLd } from "@/seo/jsonld";
 import { allEntries } from "@/seo/registry";

@@ -9,7 +9,7 @@ import { WorkVisual } from "@/components/work/WorkVisual";
 import { ShowcaseBody } from "@/components/work/ShowcaseBody";
 import { ProjectCTA } from "@/components/home/ProjectCTA";
 import { Quote } from "@/components/proof/Proof";
-import { JsonLd } from "@/components/seo/blocks";
+import { JsonLd } from "@/components/seo/JsonLd";
 import { Section } from "@/components/ui/Surface";
 import { breadcrumbLd, organization } from "@/seo/jsonld";
 import { abs, pageMetadata } from "@/seo/site";

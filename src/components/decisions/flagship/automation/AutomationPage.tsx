@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { startHref } from "@/components/bench/eng/ServiceBench";
+import { startHref } from "@/components/bench/eng/service";
 import lower from "@/components/bench/eng/lower.module.css";
 import { Index, Queries } from "@/components/bench/seo/Lower";
 import seoLower from "@/components/bench/seo/lower.module.css";
@@ -8,7 +8,7 @@ import { RouteHero } from "@/components/heroes/RouteHero";
 import { SERVICE_HERO } from "@/components/heroes/registry";
 import { CloseLight, Page } from "@/components/kit/Kit";
 import pm from "@/components/premium/premium.module.css";
-import { JsonLd } from "@/components/seo/blocks";
+import { JsonLd } from "@/components/seo/JsonLd";
 import { Button } from "@/components/ui/Button";
 import { WORK_KIND, workForService, workName } from "@/content/work";
 import { ACCENT_TONE, DISCIPLINE_ACCENT, DISCIPLINE_NAME } from "@/seo/accents";

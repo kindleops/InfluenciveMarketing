@@ -1,4 +1,4 @@
-import { benchMetadata } from "@/components/bench/eng/ServiceBench";
+import { benchMetadata } from "@/components/bench/eng/service";
 import { ContentPage } from "@/components/decisions/flagship/content/ContentPage";
 
 /*

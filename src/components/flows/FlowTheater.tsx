@@ -16,7 +16,9 @@ import s from "./theater.module.css";
  * The automation theater: one flow at a time, played across the real tools
  * it touches. A camera follows the work from system to system, a packet of
  * light carries the event along the wire, each card shows the payload as it
- * lands and the log underneath records it, line by line. Then the next flow.
+ * lands and the log underneath records it, line by line. Then the next flow,
+ * each of them once, and it rests on the last. A flow chosen by hand plays
+ * and stays.
  *
  * Every value is an example (fictional companies and amounts). Plays only while visible,
  * pauses on request, and with reduced motion shows each flow complete and
@@ -53,15 +55,7 @@ function stamp(base: number, offset: number) {
   return `${String(d.getUTCHours()).padStart(2, "0")}:${String(d.getUTCMinutes()).padStart(2, "0")}:${String(d.getUTCSeconds()).padStart(2, "0")}.${String(d.getUTCMilliseconds()).padStart(3, "0")}`;
 }
 
-/**
- * `featured` is the homepage's stage: a larger window on the app, a pace
- * about 28 percent quicker than the library's, and no caption lines (the
- * page carries its own context). Off by default, so other pages are as they were.
- */
-const FEATURED_PACE = 0.72;
-
-export function FlowTheater({ flows, label = "Automation examples", featured = false }: { flows: Flow[]; label?: string; featured?: boolean }) {
-  const pace = featured ? FEATURED_PACE : 1;
+export function FlowTheater({ flows, label = "Automation examples" }: { flows: Flow[]; label?: string }) {
   // A step chosen by hand while the theater is still (reduced motion).
   const [pick, setPick] = useState<number | null>(null);
   const root = useRef<HTMLDivElement>(null);
@@ -73,6 +67,9 @@ export function FlowTheater({ flows, label = "Automation examples", featured = f
   const [playing, setPlaying] = useState(true);
   const [visible, setVisible] = useState(false);
   const [still, setStill] = useState(true);
+  // Chosen by hand, a flow is the last to play.
+  const [chosen, setChosen] = useState(false);
+  const [ended, setEnded] = useState(false);
   const flow = flows[f];
   const n = flow.steps.length;
   const done = step >= n;
@@ -88,27 +85,30 @@ export function FlowTheater({ flows, label = "Automation examples", featured = f
     return () => io.disconnect();
   }, []);
 
-  // The clock: advance a step, hold on people and on the finish, then move on.
+  // The clock: advance a step, hold on people and on the finish, then move on, or rest.
   useEffect(() => {
-    if (still || !playing || !visible) return;
+    if (still || !playing || !visible || ended) return;
     const current = flow.steps[Math.min(step, n - 1)];
     const sc = SCREENS[flow.id]?.[step - 1];
     const base = current.kind === "human" ? HUMAN_MS : STEP_MS;
-    const wait = Math.round((step >= n ? END_MS : step === 0 ? 700 : Math.max(base, sc ? scriptMs(sc) : 0)) * pace);
+    const wait = step >= n ? END_MS : step === 0 ? 700 : Math.max(base, sc ? scriptMs(sc) : 0);
     const t = setTimeout(() => {
-      if (step >= n) {
-        setF((x) => (x + 1) % flows.length);
-        setStep(0);
-      } else setStep(step + 1);
+      if (step < n) return setStep(step + 1);
+      if (chosen || f === flows.length - 1) return setEnded(true);
+      setF(f + 1);
+      setStep(0);
     }, wait);
     return () => clearTimeout(t);
-  }, [step, playing, visible, still, flow, n, flows.length, pace]);
+  }, [step, playing, visible, still, ended, chosen, flow, f, n, flows.length]);
 
   const choose = useCallback(
     (i: number) => {
       setF(i);
       setPick(null);
       setStep(still ? flows[i].steps.length : 0);
+      setChosen(true);
+      setEnded(false);
+      setPlaying(true);
     },
     [still, flows],
   );
@@ -119,7 +119,6 @@ export function FlowTheater({ flows, label = "Automation examples", featured = f
       const i = flows.findIndex((x) => x.id === (e as CustomEvent<string>).detail);
       if (i < 0) return;
       choose(i);
-      setPlaying(true);
     };
     window.addEventListener(PLAY_FLOW_EVENT, onPlay);
     return () => window.removeEventListener(PLAY_FLOW_EVENT, onPlay);
@@ -143,8 +142,10 @@ export function FlowTheater({ flows, label = "Automation examples", featured = f
   // A step card brings its tool back on screen; while playing, the run
   // carries on from there.
   const jump = (i: number) => {
-    if (still) setPick(i);
-    else setStep(i + 1);
+    if (still) return setPick(i);
+    setStep(i + 1);
+    setChosen(true);
+    setEnded(false);
   };
   const curKey = `${flow.id}:${shownIdx}`;
   // Updated during render, not in an effect, so the screen that is leaving
@@ -179,7 +180,7 @@ export function FlowTheater({ flows, label = "Automation examples", featured = f
   const people = flow.steps.filter((st) => st.kind === "human").length;
 
   return (
-    <div ref={root} className={s.theater} data-still={still || undefined} data-done={done || undefined} data-featured={featured || undefined}>
+    <div ref={root} className={s.theater} data-still={still || undefined} data-done={done || undefined}>
       {/* Scenes */}
       <div className={s.top}>
         <div ref={bar} className={s.scenes} role="group" aria-label={label}>
@@ -197,8 +198,17 @@ export function FlowTheater({ flows, label = "Automation examples", featured = f
           ))}
         </div>
         {!still && (
-          <button type="button" className={s.play} onClick={() => setPlaying((p) => !p)} aria-label={playing ? "Pause the examples" : "Play the examples"}>
-            {playing ? (
+          <button
+            type="button"
+            className={s.play}
+            onClick={() => (ended ? choose(f) : setPlaying((p) => !p))}
+            aria-label={ended ? "Replay the example" : playing ? "Pause the examples" : "Play the examples"}
+          >
+            {ended ? (
+              <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true">
+                <path d="M2.6 7a4.4 4.4 0 1 0 1.4-3.2M3.4 1.6v2.6H6" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
+            ) : playing ? (
               <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true">
                 <rect x="2" y="1.5" width="3" height="9" rx="1" fill="currentColor" />
                 <rect x="7" y="1.5" width="3" height="9" rx="1" fill="currentColor" />
@@ -241,13 +251,13 @@ export function FlowTheater({ flows, label = "Automation examples", featured = f
             const out = key !== layers.cur;
             return (
               <div className={s.layer} data-role={out ? "out" : "in"} key={key}>
-                <Director screen={L.sc} still={out || still || !playing} pace={pace}>
+                <Director screen={L.sc} still={out || still || !playing}>
                   <ScreenWindow sys={L.sys} screen={L.sc} />
                 </Director>
               </div>
             );
           })}
-          {!featured && <span className={s.screenNote}>Illustrative recreation · not a screenshot</span>}
+          <span className={s.screenNote}>Illustrative recreation · not a screenshot</span>
         </div>
         {!still && (
           <div className={s.stepNav}>
@@ -330,12 +340,10 @@ export function FlowTheater({ flows, label = "Automation examples", featured = f
         <div className={s.result} data-on={done || undefined} aria-hidden="true">
           <span className={s.resultDot} />
           <b>{flow.outcome}</b>
-          {!featured && (
-            <span>
-              {n} steps · {people ? `${people} approval${people > 1 ? "s" : ""} · ` : ""}
-              {(total / 1000).toFixed(1)} s machine time
-            </span>
-          )}
+          <span>
+            {n} steps · {people ? `${people} approval${people > 1 ? "s" : ""} · ` : ""}
+            {(total / 1000).toFixed(1)} s machine time
+          </span>
         </div>
       </div>
 
@@ -343,7 +351,7 @@ export function FlowTheater({ flows, label = "Automation examples", featured = f
       <div className={s.log} aria-hidden="true">
         <div className={s.logHead}>
           <span>Run log</span>
-          {!featured && <span>Illustrative · every value is an example</span>}
+          <span>Illustrative · every value is an example</span>
         </div>
         <ol>
           {logLines.map(({ st, key, at }) => (

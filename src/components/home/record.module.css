@@ -18,7 +18,7 @@
 }
 
 .record {
-  --serif: var(--font-newsreader), "Iowan Old Style", Georgia, serif;
+  --serif: var(--font-record), "Iowan Old Style", Georgia, serif;
   --marker: 244 176 148;
   --rule: rgb(21 21 27 / 0.12);
   --p1: #15151b;
@@ -37,9 +37,8 @@
 /* ---- What it says -------------------------------------------------------- */
 .title {
   font-family: var(--serif);
-  font-optical-sizing: auto;
   font-size: clamp(1.75rem, 1.4rem + 1.4vw, 2.625rem);
-  font-weight: 460;
+  font-weight: 440;
   line-height: 1.08;
   letter-spacing: -0.022em;
 }
@@ -72,7 +71,7 @@
   max-width: 34ch;
   font-family: var(--serif);
   font-size: clamp(1.25rem, 1.15rem + 0.42vw, 1.5rem);
-  font-weight: 420;
+  font-weight: 440;
   letter-spacing: -0.011em;
   line-height: 1.34;
   text-wrap: pretty;
@@ -120,16 +119,15 @@
   font-weight: 400;
   letter-spacing: 0;
 }
-/* Signed by hand, as anything that costs money should be. */
+/* In the hand of the customer's own words: a person, not a log line. */
 .signed {
   font-family: var(--serif);
   font-size: clamp(1.25rem, 1.15rem + 0.42vw, 1.5rem);
-  font-style: italic;
-  letter-spacing: -0.01em;
+  font-weight: 440;
+  letter-spacing: -0.011em;
 }
 .signed time {
   margin-left: 0.6rem;
-  font-style: normal;
 }
 .trace {
   width: 100%;

@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import type { ReactNode } from "react";
 import { Index, Queries } from "@/components/bench/seo/Lower";
@@ -7,16 +6,15 @@ import { CloseLight, Page, rise } from "@/components/kit/Kit";
 import kit from "@/components/kit/kit.module.css";
 import { Backdrop, GlowFrame } from "@/components/premium/Premium";
 import pm from "@/components/premium/premium.module.css";
-import { JsonLd } from "@/components/seo/blocks";
+import { JsonLd } from "@/components/seo/JsonLd";
 import { Button } from "@/components/ui/Button";
 import { WORK_KIND, workForService, workName } from "@/content/work";
-import { DISCIPLINE_NEED } from "@/seo/accents";
 import { breadcrumbLd, faqLd, serviceLd } from "@/seo/jsonld";
 import { answersForService, combosFor, industryBySlug, resolveRelated, serviceBySlug } from "@/seo/registry";
-import { pageMetadata } from "@/seo/site";
 import { Scope, type Area } from "./Scope";
 import hero from "./hero.module.css";
 import l from "./lower.module.css";
+import { startHref } from "./service";
 
 /*
  * The AI and engineering service pages, built to the SEO benchmark
@@ -49,17 +47,6 @@ export type BenchSpec = {
   close: { title: string; lead: string };
   /** The hero's light (a lighting.css temperature). */
   light?: "silver" | "cobalt" | "violet" | "cyan" | "ivory";
-};
-
-export function benchMetadata(slug: string): Metadata {
-  const p = serviceBySlug(slug);
-  if (!p) return {};
-  return pageMetadata({ title: p.metaTitle, description: p.metaDescription, path: `/services/${p.slug}` });
-}
-
-export const startHref = (slug: string) => {
-  const p = serviceBySlug(slug);
-  return p ? `/start?need=${DISCIPLINE_NEED[p.discipline]}&from=/services/${p.slug}` : "/start";
 };
 
 export function ServiceBench({ spec }: { spec: BenchSpec }) {

@@ -1,18 +1,18 @@
 import Link from "next/link";
 import type { CSSProperties, ReactNode } from "react";
 import type { Faq, Item } from "@/content/commercial/types";
-import { faqLd, ld } from "@/seo/jsonld";
+import { faqLd } from "@/seo/jsonld";
 import { KIND_LABEL, type Entry } from "@/seo/registry";
 import { SectionHeading, VOICE_CLASS } from "@/components/ui/Typography";
 import { Section } from "@/components/ui/Surface";
+import { JsonLd } from "./JsonLd";
 import s from "./seo.module.css";
 
 /* Building blocks for the commercial and library templates. Server-only,
    no client JS: reveals come from the site-wide RevealObserver. */
 
-export function JsonLd({ data }: { data: unknown }) {
-  return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ld(data) }} />;
-}
+// The stage3 views ask for it here. Everything else takes it from its own file.
+export { JsonLd };
 
 /** The hero's instrument panel: the page's own signals, drawn as live traces. */
 export function Instrument({ label, aside, items, foot }: { label: string; aside?: string; items: string[]; foot?: [string, string] }) {

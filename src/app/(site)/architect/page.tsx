@@ -3,7 +3,7 @@ import { ProjectArchitect } from "@/components/architect/ProjectArchitect";
 import { AiArchitect } from "@/components/architect/AiArchitect";
 import { Chapter, Checks, PillLinks } from "@/components/landing/Landing";
 import { ArchitectHero } from "@/components/landing/heroes/ArchitectHero";
-import { JsonLd } from "@/components/seo/blocks";
+import { JsonLd } from "@/components/seo/JsonLd";
 import { breadcrumbLd, organization } from "@/seo/jsonld";
 import { abs, pageMetadata } from "@/seo/site";
 

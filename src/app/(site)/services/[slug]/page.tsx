@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { AgentArchitecture } from "@/components/agents/AgentArchitecture";
 import { ProjectCTA } from "@/components/home/ProjectCTA";
 import { FitCheck } from "@/components/landing/Interactive";
-import { JsonLd } from "@/components/seo/blocks";
+import { JsonLd } from "@/components/seo/JsonLd";
 import { Bento, Chapter, Convert, FaqList, LandingHero, Marquee, ModelChapter, PillLinks, Process, QuestionsChapter, RelatedRail, SignalPanel, Spec, Statement } from "@/components/landing/Landing";
 import { SectionDock } from "@/components/landing/SectionDock";
 import { ACCENT_TONE, DISCIPLINE_ACCENT, DISCIPLINE_NAME, DISCIPLINE_NEED } from "@/seo/accents";

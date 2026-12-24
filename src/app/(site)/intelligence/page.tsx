@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Chapter, Checks } from "@/components/landing/Landing";
 import { ConsultHero } from "@/components/landing/heroes/ConsultHero";
 import { ConsultantChat } from "@/components/consultant/ConsultantChat";
-import { JsonLd } from "@/components/seo/blocks";
+import { JsonLd } from "@/components/seo/JsonLd";
 import { brand } from "@/config/brand";
 import { breadcrumbLd } from "@/seo/jsonld";
 import { pageMetadata } from "@/seo/site";

@@ -4,7 +4,7 @@ import type { ArticleBlock, LibraryEntry, ReportFormat } from "@/content/library
 import { brand } from "@/config/brand";
 import { LightField } from "@/components/ui/LightField";
 import { ProjectCTA } from "@/components/home/ProjectCTA";
-import { JsonLd } from "@/components/seo/blocks";
+import { JsonLd } from "@/components/seo/JsonLd";
 import { Convert, FaqList, RelatedRail } from "@/components/landing/Landing";
 import { articleLd, breadcrumbLd } from "@/seo/jsonld";
 import { resolveRelated } from "@/seo/registry";

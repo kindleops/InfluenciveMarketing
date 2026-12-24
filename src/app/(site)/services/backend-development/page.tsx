@@ -1,5 +1,5 @@
 import { BackendPage } from "@/components/optic/backend/BackendPage";
-import { benchMetadata } from "@/components/bench/eng/ServiceBench";
+import { benchMetadata } from "@/components/bench/eng/service";
 
 /*
  * /services/backend-development. The page is composed in

@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { Questions, Room } from "@/components/optic/Optic";
 import o from "@/components/optic/optic.module.css";
-import { JsonLd } from "@/components/seo/blocks";
+import { JsonLd } from "@/components/seo/JsonLd";
 import { brand } from "@/config/brand";
 import { faqLd } from "@/seo/jsonld";
 import { published } from "@/seo/registry";

@@ -4,7 +4,7 @@ import type { CSSProperties } from "react";
 import { ProjectCTA } from "@/components/home/ProjectCTA";
 import { Bento, Chapter, Convert, FaqList, PillLinks, Process, QuestionsChapter, Statement } from "@/components/landing/Landing";
 import { SectionDock } from "@/components/landing/SectionDock";
-import { JsonLd } from "@/components/seo/blocks";
+import { JsonLd } from "@/components/seo/JsonLd";
 import { Arrow } from "@/components/ui/Button";
 import { getWork } from "@/content/work";
 import { PILLAR_PAGES, PILLARS, pillar, type PillarId } from "@/content/pillars";

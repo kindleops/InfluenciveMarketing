@@ -9,10 +9,10 @@ import s from "./record.module.css";
  * so the page stays a reasonable length in the hand; the words are in the page
  * either way, and from a tablet up everything stands open.
  */
-export function Record({ label, children }: { label: string; children: ReactNode }) {
+export function Record({ label, font, children }: { label: string; font: string; children: ReactNode }) {
   const [open, setOpen] = useState(false);
   return (
-    <article className={s.record} aria-label={label} data-open={open || undefined}>
+    <article className={`${font} ${s.record}`} aria-label={label} data-open={open || undefined}>
       {children}
       <button type="button" className={s.more} aria-expanded={open} onClick={() => setOpen(!open)}>
         {open ? "Show less of the record" : "Show the draft and the tests too"}

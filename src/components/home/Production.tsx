@@ -1,6 +1,19 @@
+import localFont from "next/font/local";
 import type { ReactNode } from "react";
 import { Record } from "./TheRest";
 import s from "./record.module.css";
+
+/* The record's own cut of Newsreader, one weight at one optical size: the page does not fetch the whole family for three lines. */
+const serif = localFont({
+  src: "../../fonts/newsreader-latin-record.woff2",
+  variable: "--font-record",
+  weight: "440",
+  style: "normal",
+  display: "swap",
+  preload: false,
+  adjustFontFallback: "Times New Roman",
+  fallback: ["Iowan Old Style", "Georgia", "serif"],
+});
 
 /*
  * One refund on an ordinary Tuesday, as the system wrote it down, with the
@@ -74,7 +87,7 @@ const CASES = [
 
 export function Production() {
   return (
-    <Record label="Example record of one run">
+    <Record label="Example record of one run" font={serif.variable}>
       <header className={s.head}>
         <p className={s.title}>One refund, start to finish</p>
         <p className={s.meta}>Example run at Halden Light Co. Tuesday, December 15, 9:14 AM</p>

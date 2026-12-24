@@ -10,7 +10,7 @@ import { CloseLight, Page, rise } from "@/components/kit/Kit";
 import kit from "@/components/kit/kit.module.css";
 import { Backdrop, GlowFrame } from "@/components/premium/Premium";
 import pm from "@/components/premium/premium.module.css";
-import { JsonLd } from "@/components/seo/blocks";
+import { JsonLd } from "@/components/seo/JsonLd";
 import { Button } from "@/components/ui/Button";
 import { servicesMenu } from "@/config/navigation";
 import { breadcrumbLd } from "@/seo/jsonld";

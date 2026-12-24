@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { Close, Page } from "@/components/kit/Kit";
-import { JsonLd } from "@/components/seo/blocks";
+import { JsonLd } from "@/components/seo/JsonLd";
 import { breadcrumbLd, collectionLd } from "@/seo/jsonld";
 import { HUB_LINES } from "@/content/hub-lines";
 import type { Entry } from "@/seo/registry";

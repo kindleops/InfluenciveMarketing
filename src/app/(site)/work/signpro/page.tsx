@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { SignProPage } from "@/components/optic/work/SignProPage";
-import { JsonLd } from "@/components/seo/blocks";
+import { JsonLd } from "@/components/seo/JsonLd";
 import { WORK_STAGE, getWork, workName, type WorkItem } from "@/content/work";
 import { breadcrumbLd, organization } from "@/seo/jsonld";
 import { abs, pageMetadata } from "@/seo/site";

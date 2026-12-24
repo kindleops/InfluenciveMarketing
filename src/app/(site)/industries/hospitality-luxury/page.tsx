@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { IndustryHubPage } from "@/components/industry-hub/IndustryHub";
 import { hospitalityHub } from "@/components/industry-hub/hospitality/definition";
-import { JsonLd } from "@/components/seo/blocks";
+import { JsonLd } from "@/components/seo/JsonLd";
 import { breadcrumbLd, faqLd, serviceLd } from "@/seo/jsonld";
 import { industryBySlug, resolveRelated } from "@/seo/registry";
 import { pageMetadata } from "@/seo/site";

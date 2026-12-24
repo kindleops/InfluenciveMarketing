@@ -10,6 +10,7 @@ modification. Modified versions may not use a Reserved Font Name.
 | `schibsted-grotesk-latin-var.woff2` | Schibsted Grotesk | The Schibsted Grotesk Project Authors |
 | `ibm-plex-mono-latin-*.woff2` | IBM Plex Mono | IBM Corp. |
 | `newsreader-latin-var*.woff2` | Newsreader | The Newsreader Project Authors (Production Type) |
+| `newsreader-latin-record.woff2` | Newsreader, cut to weight 440, optical size 30 and basic Latin | The Newsreader Project Authors (Production Type) |
 | `inter-latin-var*.woff2` | Inter | The Inter Project Authors |
 | `instrument-serif-*.woff2` | Instrument Serif | The Instrument Serif Project Authors |
 | `geist-mono-var.woff2` | Geist Mono | Vercel |

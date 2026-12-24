@@ -7,13 +7,25 @@ import "./globals.css";
 /* Inter, variable with an optical-size axis: text sizes get the text cut,
    display sizes the tighter Display cut, automatically. */
 const sans = localFont({
-  src: [
-    { path: "../fonts/inter-latin-var.woff2", style: "normal", weight: "100 900" },
-    { path: "../fonts/inter-latin-var-italic.woff2", style: "italic", weight: "100 900" },
-  ],
+  src: "../fonts/inter-latin-var.woff2",
+  style: "normal",
+  weight: "100 900",
   variable: "--font-inter",
   display: "swap",
   fallback: ["ui-sans-serif", "system-ui", "-apple-system", "Segoe UI", "sans-serif"],
+});
+
+/* Its italic, 80 KB for a handful of words: the same family, fetched only by
+   a page that sets a word in it. `preload` holds for a whole call, hence two. */
+const sansItalic = localFont({
+  src: "../fonts/inter-latin-var-italic.woff2",
+  style: "italic",
+  weight: "100 900",
+  variable: "--font-inter-italic",
+  display: "swap",
+  preload: false,
+  adjustFontFallback: false,
+  declarations: [{ prop: "font-family", value: "sans" }],
 });
 
 /* The research publication's reading face. */
@@ -79,7 +91,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html
       lang="en"
-      className={`${sans.variable} ${mono.variable} ${editorial.variable} ${text.variable}`}
+      className={`${sans.variable} ${sansItalic.variable} ${mono.variable} ${editorial.variable} ${text.variable}`}
       suppressHydrationWarning
     >
       <head>
