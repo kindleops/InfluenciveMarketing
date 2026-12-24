@@ -1,0 +1,310 @@
+/*
+ * The dark spread. The heading stands over the low end of the slope; the
+ * amount rides on its edge; the number being moved is in the reader's hand.
+ *
+ *   --at    where the close rate stands along the width, 0 to 1
+ *   --high  and how far up the slope that is
+ *   --H     the height of the slope at its far end
+ *   --half  half the way from one slot to the next, so the light stops between them
+ *   --rise  how steep it is, height over width, so an amount wider than the
+ *           ground it stands on can be lifted clear of the slope beside it
+ */
+.room {
+  /* It lies inside the porcelain article, so it brings its own dark. */
+  --ground: #08080b;
+  --ink: #f4f4f7;
+  --ink-2: rgb(240 240 248 / 0.74);
+  --ink-3: rgb(240 240 248 / 0.62);
+  --line: rgb(240 240 255 / 0.12);
+  --focus: rgb(222 212 252);
+  z-index: 2;
+  overflow: clip;
+  padding-block: clamp(4rem, 3rem + 3vw, 6rem) clamp(3rem, 2.2rem + 2.4vw, 4.5rem);
+}
+.spread {
+  --H: clamp(13rem, 25.5vw, 26rem);
+  --amount: clamp(4.25rem, 2.2rem + 6vw, 8.5rem);
+  --rise: 0.275;
+}
+.words {
+  position: relative;
+  z-index: 1;
+  pointer-events: none;
+}
+.words > * {
+  pointer-events: auto;
+}
+.words h2 {
+  max-width: 12.5em;
+}
+.words > * + * {
+  max-width: 33rem;
+  margin-top: 1.4rem;
+}
+.figure {
+  margin: 0;
+}
+.area {
+  position: relative;
+  height: calc(var(--H) + var(--amount) * 1.1);
+  cursor: ew-resize;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.slots {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: var(--H);
+}
+.shut {
+  fill: rgb(240 240 255 / 0.11);
+}
+/* Everything up to the middle of the wall after the slot in hand. */
+.lit {
+  clip-path: inset(0 calc(100% - var(--at) * 100% - var(--half)) 0 0);
+}
+/* What the open slots throw on the floor in front of the wall. */
+.floor {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  width: 100%;
+  height: calc(var(--H) * 0.62);
+  opacity: 0.3;
+  filter: blur(7px);
+  transform: skewX(24deg) translateY(100%) scaleY(-1);
+  transform-origin: 50% 0;
+  -webkit-mask-image: linear-gradient(to top, #000, transparent 78%);
+  mask-image: linear-gradient(to top, #000, transparent 78%);
+  pointer-events: none;
+}
+.post {
+  position: absolute;
+  bottom: 0;
+  left: calc(var(--at) * 100% - 1px);
+  width: 2px;
+  height: calc(var(--high) * var(--H) + 0.6rem);
+  background: #fff;
+}
+.amount {
+  position: absolute;
+  margin: 0;
+  right: min((1 - var(--at)) * 100%, 100% - var(--n) * 1em);
+  bottom: calc(max(var(--high) * var(--H), var(--n) * 1em * var(--rise)) + 1.2rem);
+  margin-right: -0.058em;
+  color: var(--ink);
+  font-size: var(--amount);
+  font-weight: 460;
+  font-variant-numeric: tabular-nums;
+  line-height: 0.74;
+  letter-spacing: -0.058em;
+  white-space: nowrap;
+  pointer-events: none;
+}
+.amount small {
+  position: absolute;
+  right: 0.058em;
+  bottom: calc(100% + 0.95rem);
+  color: var(--ink-2);
+  font-size: var(--t-body);
+  font-weight: 400;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+
+/* ---- The number in the hand ------------------------------------------------- */
+/* It hangs under the wall and stays inside its ends; the post marks the place. */
+.grip {
+  --g: 11.75rem;
+  position: absolute;
+  top: 100%;
+  left: clamp(0px, var(--at) * 100% - var(--g) / 2, 100% - var(--g));
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  width: var(--g);
+  height: 48px;
+  border-radius: 24px;
+  background: #fff;
+  color: rgb(17 17 24 / 0.72);
+  cursor: grab;
+  font-size: var(--t-small);
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+.area:active .grip {
+  cursor: grabbing;
+}
+.grip:focus-within {
+  outline: 2px solid var(--focus);
+  outline-offset: 3px;
+}
+/* As wide as a thumb, though only its digits take up room in the line. */
+.field {
+  --digits: calc(var(--n) * 1em + 0.1em);
+  width: max(2.4em, var(--digits));
+  height: 44px;
+  margin-left: min(0px, var(--digits) - 2.4em);
+  padding: 0;
+  border: 0;
+  outline: none;
+  background: none;
+  color: #111118;
+  font: inherit;
+  font-size: 1.25rem;
+  font-weight: 620;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.03em;
+  text-align: right;
+  pointer-events: none;
+}
+
+/* The capsule carries the ring for both. */
+.grip .field:focus-visible {
+  outline: none;
+}
+
+/* ---- The five worked rates --------------------------------------------------- */
+.marks {
+  position: relative;
+  height: 7rem;
+  margin: 58px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.marks li {
+  position: absolute;
+  top: 0;
+  left: calc(var(--m) * 100%);
+}
+.marks button {
+  position: relative;
+  display: block;
+  min-width: 44px;
+  min-height: 44px;
+  padding-top: 0.75rem;
+  color: var(--ink-2);
+  text-align: center;
+  transform: translateX(-50%);
+  transition: color var(--m-micro) var(--e-fade);
+}
+.marks button:hover,
+.marks button[aria-pressed="true"] {
+  color: var(--ink);
+}
+.marks b {
+  display: block;
+  color: var(--ink);
+  font-size: var(--t-sub);
+  font-weight: 530;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.03em;
+}
+.marks span {
+  display: block;
+  width: max-content;
+  max-width: 8.75rem;
+  margin-top: 0.15rem;
+  font-size: var(--t-fine);
+  line-height: 1.35;
+  text-wrap: balance;
+}
+.figure figcaption {
+  position: relative;
+  max-width: 66ch;
+  color: var(--ink-2);
+  font-size: var(--t-small);
+  line-height: 1.5;
+}
+.figure figcaption strong {
+  color: var(--ink);
+  font-weight: 530;
+}
+
+/* The slope's low end leaves room, so the words come down into it. */
+@media (min-width: 860px) {
+  .area {
+    margin-top: calc(var(--amount) * -0.25);
+  }
+}
+@media (min-width: 1200px) {
+  .area {
+    margin-top: -9.5rem;
+  }
+}
+@media (max-width: 859px) {
+  .spread {
+    --H: 58vw;
+    --amount: clamp(2.9rem, 14vw, 7rem);
+    --rise: 0.66;
+  }
+  .area {
+    margin-top: 0.5rem;
+  }
+}
+/* On a phone the five stand in a row, each under its own ratio's name. */
+.marks i {
+  display: none;
+}
+@media (max-width: 859px) {
+  .marks {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    height: auto;
+    margin: 64px 0 1.5rem;
+  }
+  .marks li {
+    position: static;
+  }
+  .marks button {
+    width: 100%;
+    min-height: 52px;
+    padding: 0;
+    transform: none;
+  }
+  .marks b {
+    font-size: var(--t-small);
+  }
+  .marks i {
+    display: block;
+    margin-top: 0.1rem;
+    font-size: var(--t-fine);
+    font-style: normal;
+  }
+}
+/* A label with no room beside its neighbours is still there to be heard. */
+@media (max-width: 859px) {
+  .marks span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+}
+@media (min-width: 860px) {
+  .marks[data-full="100"] span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .marks[data-full="100"] button {
+    padding-top: 0;
+  }
+  .marks[data-full="100"] i {
+    display: block;
+    margin-top: 0.1rem;
+    font-size: var(--t-fine);
+    font-style: normal;
+  }
+  .marks[data-full="100"] li:nth-child(even) {
+    top: 2.9rem;
+  }
+}

@@ -1,0 +1,147 @@
+/* The phone's shelf: one dark pane under the thumb, sibling of the header's. */
+.dock {
+  --ink: #f4f4f7;
+  --ink-2: rgb(240 240 248 / 0.72);
+  --line: rgb(240 240 255 / 0.26);
+  --focus: rgb(222 212 252);
+  position: fixed;
+  inset: auto 0.5rem calc(0.5rem + env(safe-area-inset-bottom));
+  z-index: 40;
+  max-width: 34rem;
+  margin-inline: auto;
+  padding: 1rem 1rem 0.6rem;
+  border-radius: 24px;
+  background: #0e0e14;
+  color: var(--ink);
+  box-shadow:
+    0 1px 2px rgb(0 0 0 / 0.4),
+    0 18px 40px -14px rgb(0 0 0 / 0.55);
+  outline: none;
+  animation: rise var(--m-interface) var(--e-settle);
+}
+@keyframes rise {
+  from {
+    transform: translateY(calc(100% + 1rem));
+  }
+}
+.done {
+  position: absolute;
+  top: 0.2rem;
+  right: 0.35rem;
+  z-index: 1;
+  min-width: 44px;
+  min-height: 44px;
+  padding-inline: 0.75rem;
+  color: var(--ink-2);
+  font-size: var(--t-small);
+}
+.rate p {
+  margin: 0 3.4rem 0 0;
+  color: var(--ink-2);
+  font-size: var(--t-small);
+  line-height: 1.4;
+  letter-spacing: -0.01em;
+}
+.rate + .rate p {
+  margin-right: 0;
+}
+.rate[data-money] p::before {
+  content: "$";
+  color: var(--ink);
+  font-weight: 560;
+  font-size: 1.0625rem;
+}
+.field {
+  box-sizing: content-box;
+  width: calc(var(--n) * 1.09em + 0.1em);
+  height: 1.6rem;
+  margin: -0.4rem 0;
+  padding: 0.55rem 0;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  font-size: 1.0625rem;
+  font-weight: 620;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+}
+.line {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr) 44px;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 0.35rem;
+}
+.nudge {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: rgb(240 240 255 / 0.1);
+  color: var(--ink);
+}
+.nudge svg {
+  width: 14px;
+  height: 14px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+}
+.track {
+  position: relative;
+  display: block;
+  height: 52px;
+  touch-action: pan-y;
+}
+.track::before,
+.track::after {
+  content: "";
+  position: absolute;
+  top: calc(50% - 1px);
+  left: 0;
+  width: 100%;
+  height: 2px;
+  border-radius: 1px;
+  background: var(--line);
+}
+.track::after {
+  width: calc(var(--p) * 100%);
+  background: var(--ink);
+}
+.track i {
+  position: absolute;
+  top: calc(50% - 13px);
+  left: calc(var(--p) * 100% - 13px);
+  z-index: 1;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 2px 6px rgb(0 0 0 / 0.5);
+}
+.answer {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin: 0.35rem 0 0;
+  padding-top: 0.55rem;
+  border-top: 1px solid rgb(240 240 255 / 0.14);
+  color: var(--ink-2);
+  font-size: var(--t-small);
+}
+.answer b {
+  color: rgb(var(--sky-5));
+  font-size: 2.25rem;
+  font-weight: 490;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.1;
+  letter-spacing: -0.045em;
+}
+@media (prefers-reduced-motion: reduce) {
+  .dock {
+    animation: none;
+  }
+}

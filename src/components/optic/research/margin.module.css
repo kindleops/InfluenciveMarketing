@@ -1,0 +1,175 @@
+/* Beside the text: where the reader is, and the five figures. */
+
+.contents,
+.chain {
+  display: none;
+}
+
+/* ---- The contents --------------------------------------------------------- */
+@media (min-width: 1200px) {
+  .contents {
+    position: sticky;
+    top: calc(var(--header-h) + 2.5rem);
+    display: block;
+    align-self: start;
+    width: 14.5rem;
+    pointer-events: auto;
+  }
+  .contents ol {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .contents a {
+    display: block;
+    padding-block: 0.42rem;
+    color: var(--ink-3);
+    font-size: var(--t-small);
+    line-height: 1.32;
+    letter-spacing: -0.008em;
+    text-wrap: balance;
+    transition: color var(--m-interface) var(--e-fade);
+  }
+  .contents a:hover,
+  .contents a[aria-current] {
+    color: var(--ink);
+  }
+  .contents a[aria-current] {
+    font-weight: 560;
+  }
+}
+
+/* ---- The five figures, small ---------------------------------------------- */
+@media (min-width: 760px) {
+  .chain {
+    position: sticky;
+    top: calc(var(--header-h) + 2.5rem);
+    display: block;
+    align-self: start;
+    justify-self: end;
+    width: 11rem;
+    text-align: right;
+    pointer-events: auto;
+  }
+  .chain:focus {
+    outline: none;
+  }
+  .chain ol {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .chain li {
+    color: var(--ink-3);
+    font-size: var(--t-sub);
+    font-variant-numeric: tabular-nums;
+    line-height: 1.5;
+    letter-spacing: -0.035em;
+    transition: color var(--m-interface) var(--e-fade);
+  }
+  .chain li[data-on] {
+    color: var(--ink);
+    font-weight: 600;
+  }
+  .chain li:last-child[data-on] {
+    color: var(--focus);
+  }
+  .chain p {
+    min-height: 1.4em;
+    margin: 0.5rem 0 0;
+    color: var(--ink-2);
+    font-size: var(--t-fine);
+    line-height: 1.4;
+  }
+  .chain button {
+    min-height: 44px;
+    color: var(--ink-2);
+    font-size: var(--t-fine);
+    text-decoration: underline;
+    text-decoration-color: color-mix(in oklab, currentColor 38%, transparent);
+    text-underline-offset: 0.28em;
+  }
+}
+
+/* ---- The shelf ------------------------------------------------------------- */
+.shelf {
+  --focus: rgb(222 212 252);
+  position: sticky;
+  bottom: calc(0.5rem + env(safe-area-inset-bottom));
+  z-index: 5;
+  width: min(100% - 1rem, 34rem);
+  margin: 0 auto;
+  border-radius: 24px;
+  background: #0e0e14;
+  color: #f4f4f7;
+  box-shadow:
+    inset 0 0 0 1px rgb(240 240 255 / 0.12),
+    0 1px 2px rgb(0 0 0 / 0.4),
+    0 18px 40px -14px rgb(0 0 0 / 0.5);
+}
+.shelf button {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  width: 100%;
+  min-height: 50px;
+  padding: 0.3rem 1.1rem;
+  text-align: left;
+}
+.shelf button span {
+  flex: 1;
+  min-width: 0;
+  font-size: var(--t-fine);
+  line-height: 1.25;
+  text-wrap: balance;
+}
+.shelf b {
+  color: rgb(var(--sky-5));
+  font-size: 1.125rem;
+  font-weight: 560;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.03em;
+}
+.shelf svg {
+  width: 14px;
+  height: 14px;
+  opacity: 0.7;
+  transition: transform var(--m-interface) var(--e-settle);
+}
+.shelf[data-open] svg {
+  transform: rotate(180deg);
+}
+.shelf ol {
+  margin: 0;
+  padding: 0.6rem 1.1rem 0.2rem;
+  list-style: none;
+}
+.shelf li + li {
+  border-top: 1px solid rgb(240 240 255 / 0.1);
+}
+.shelf a {
+  display: flex;
+  align-items: center;
+  min-height: 46px;
+  padding-block: 0.5rem;
+  color: rgb(240 240 248 / 0.72);
+  font-size: var(--t-small);
+  line-height: 1.3;
+  text-wrap: balance;
+}
+.shelf a[aria-current] {
+  color: #fff;
+  font-weight: 560;
+}
+@media (min-width: 1200px) {
+  .shelf {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .shelf svg,
+  .contents a,
+  .chain li {
+    transition: none;
+  }
+}

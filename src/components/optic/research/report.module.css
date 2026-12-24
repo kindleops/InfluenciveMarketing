@@ -1,0 +1,542 @@
+/*
+ * The report, set as a feature. The reading column is the library's own
+ * (Newsreader, 19 on 31.5, about 62 characters; components/reading); what
+ * is wider than text takes the page and passes over the margin.
+ */
+
+.report {
+  position: relative;
+}
+.report ::selection {
+  background: rgb(58 63 158 / 0.18);
+}
+
+/* ---- Before the first heading --------------------------------------------- */
+.head {
+  display: grid;
+  gap: 1.9rem var(--gap);
+  padding-block: clamp(1.75rem, 1rem + 3.6vw, 5rem) clamp(3.25rem, 2rem + 5vw, 6.5rem);
+}
+.dek {
+  margin: 0;
+  color: var(--ink);
+  font-family: var(--font-text);
+  font-size: 1.3125rem;
+  font-optical-sizing: auto;
+  line-height: 1.28;
+  letter-spacing: -0.012em;
+  text-wrap: pretty;
+}
+.facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.1rem 1.25rem;
+  color: var(--ink-2);
+  font-size: var(--t-small);
+  line-height: 1.6;
+}
+.facts p {
+  margin: 0;
+}
+.facts a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+.basis p,
+.short li {
+  color: var(--ink-2);
+  font-family: var(--font-text);
+  font-size: 1.0625rem;
+  line-height: 1.62;
+  text-wrap: pretty;
+}
+.basis p {
+  max-width: 27.5em;
+  margin: 0.7rem 0 0;
+}
+.short ul {
+  margin: 0.7rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+.short li {
+  max-width: 27.5em;
+}
+.short li + li {
+  margin-top: 0.85rem;
+}
+
+/* ---- The reading column ------------------------------------------------------ */
+.body {
+  position: relative;
+  padding-bottom: clamp(4.5rem, 3rem + 4.5vw, 8rem);
+}
+.margins {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  pointer-events: none;
+}
+.margins:focus-within {
+  z-index: 3;
+}
+.flow {
+  display: grid;
+  grid-template-columns: [page-start text-start] minmax(0, 1fr) [text-end page-end];
+}
+.flow > * {
+  grid-column: text;
+}
+/* Text that follows a picture starts well clear of it. */
+.after {
+  padding-top: clamp(3rem, 2rem + 3.4vw, 5.5rem);
+}
+.prose {
+  color: color-mix(in oklab, var(--ink) 86%, transparent);
+  font-family: var(--font-text);
+  font-size: 1.0625rem;
+  font-optical-sizing: auto;
+  line-height: 1.58;
+}
+.prose > * {
+  margin: 0;
+}
+.prose > * + * {
+  margin-top: 1.05em;
+}
+.prose p {
+  text-wrap: pretty;
+}
+.prose a {
+  color: var(--focus);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-decoration-color: rgb(58 63 158 / 0.42);
+  text-underline-offset: 3px;
+}
+.prose a:hover {
+  text-decoration-color: currentColor;
+}
+.prose > h2 {
+  max-width: 13em;
+  margin-bottom: 0.32em;
+}
+.section + .section {
+  margin-top: clamp(3.5rem, 2.4rem + 4vw, 6.5rem);
+}
+
+/* ---- Set wide ------------------------------------------------------------------ */
+.wide {
+  position: relative;
+  z-index: 1;
+  background: var(--ground);
+}
+.wide h2 {
+  margin-bottom: 1.6rem;
+}
+/* What passes over the margin wipes it softly, not with an edge. */
+.wide::before,
+.flow > .out::before,
+.flow > .pull::before {
+  content: "";
+  position: absolute;
+  inset: auto 0 100%;
+  height: 3rem;
+  background: linear-gradient(to top, var(--ground), transparent);
+  pointer-events: none;
+}
+.flow > .out {
+  position: relative;
+  z-index: 1;
+  grid-column: page;
+  margin-top: clamp(2.5rem, 1.8rem + 2.4vw, 4.5rem);
+  background: var(--ground);
+}
+.flow > .out + * {
+  margin-top: clamp(2.5rem, 1.8rem + 2.4vw, 4.5rem);
+}
+
+/* The formula. */
+.formula {
+  margin: clamp(2rem, 1.4rem + 2vw, 3.5rem) 0 clamp(2.5rem, 1.8rem + 2.4vw, 4.5rem);
+}
+.formula dl {
+  margin: 0;
+}
+.formula dl > div {
+  display: grid;
+  gap: 0.2rem var(--gap);
+  padding-block: clamp(0.85rem, 0.55rem + 1vw, 1.6rem);
+  border-top: 1px solid var(--line);
+}
+.formula dl > div:last-child {
+  border-bottom: 1px solid var(--line);
+}
+.formula dt {
+  font-size: 1.25rem;
+  font-weight: 510;
+  line-height: 1.16;
+  letter-spacing: -0.028em;
+}
+.formula dd {
+  margin: 0;
+}
+.expr {
+  color: var(--ink);
+  font-size: var(--t-small);
+  line-height: 1.45;
+  letter-spacing: -0.008em;
+}
+.expr::before {
+  content: "= ";
+  color: var(--ink-3);
+}
+.means {
+  color: var(--ink-2);
+  font-size: var(--t-small);
+  line-height: 1.5;
+}
+.formula figcaption {
+  max-width: 62ch;
+  margin-top: 1.1rem;
+  color: var(--ink-2);
+  font-size: var(--t-small);
+  line-height: 1.55;
+}
+.formula figcaption strong {
+  color: var(--ink);
+  font-weight: 560;
+}
+.formula figcaption strong::after {
+  content: ".";
+}
+
+/* The tiers. */
+.tiers table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: var(--font-sans);
+}
+.tiers caption {
+  padding-bottom: 1.1rem;
+  text-align: left;
+}
+.tiers thead th {
+  padding: 0 var(--gap) 0.8rem 0;
+  color: var(--ink-3);
+  font-size: var(--t-small);
+  font-weight: 400;
+  text-align: left;
+}
+.tiers tbody tr {
+  border-top: 1px solid var(--line);
+}
+.tiers tbody tr:last-child {
+  border-bottom: 1px solid var(--line);
+}
+.tiers tbody th {
+  color: var(--ink);
+  font-size: var(--t-title);
+  font-weight: 510;
+  line-height: 1.14;
+  letter-spacing: -0.03em;
+  text-align: left;
+  vertical-align: top;
+}
+.tiers td {
+  color: var(--ink-2);
+  font-size: var(--t-body);
+  line-height: 1.5;
+  letter-spacing: -0.008em;
+  vertical-align: top;
+}
+.tiers td:last-child {
+  color: var(--ink);
+}
+
+/* The four steps: each stands on the one before it. */
+.steps {
+  padding: 0;
+  list-style: none;
+  font-family: var(--font-sans);
+}
+.steps li {
+  padding-block: 1.1rem 1.6rem;
+  border-top: 1px solid rgb(17 17 34 / 0.24);
+}
+.steps p {
+  max-width: 30em;
+  margin: 0.5rem 0 0;
+  color: var(--ink-2);
+  font-size: var(--t-body);
+  line-height: 1.55;
+  letter-spacing: -0.008em;
+}
+
+/* A list in a real order. */
+.order {
+  padding: 0;
+  list-style: none;
+  counter-reset: n;
+}
+.order li {
+  display: grid;
+  grid-template-columns: 1.9rem minmax(0, 1fr);
+  counter-increment: n;
+}
+.order li::before {
+  content: counter(n);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 0.9em;
+  font-weight: 560;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.8;
+}
+.order li + li {
+  margin-top: 0.8em;
+}
+
+/* Two lists to keep, side by side: what to read weekly, what to do now. */
+.pair {
+  position: relative;
+  z-index: 1;
+  background: var(--ground);
+}
+.pair .section + .section {
+  margin-top: 4rem;
+}
+.pair h2 {
+  max-width: 9em;
+  margin-bottom: 1.5rem;
+}
+.pair .prose {
+  max-width: 33rem;
+}
+
+/* The decision, set apart by two rules and a change of voice. */
+.aside {
+  padding-block: 1.4rem 1.5rem;
+  border-block: 1px solid rgb(17 17 34 / 0.24);
+}
+.prose > .aside {
+  margin-top: 2.4rem;
+}
+.aside p {
+  margin: 0.55rem 0 0;
+  font-family: var(--font-sans);
+  font-size: var(--t-body);
+  line-height: 1.58;
+  letter-spacing: -0.008em;
+}
+
+/* The line to leave with. */
+.flow > .pull {
+  position: relative;
+  z-index: 1;
+  margin-block: clamp(3rem, 2rem + 4vw, 6rem) 0;
+  background: var(--ground);
+}
+.pull blockquote {
+  max-width: 17em;
+  margin: 0;
+  color: var(--ink);
+  font-size: var(--t-headline);
+  font-weight: 400;
+  line-height: 1.08;
+  letter-spacing: -0.028em;
+  text-wrap: balance;
+}
+
+@media (min-width: 700px) and (max-width: 899px) {
+  .formula dl > div {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  }
+  .formula dt {
+    grid-row: 1 / 3;
+  }
+  .formula dd {
+    grid-column: 2;
+  }
+}
+@media (min-width: 760px) {
+  .flow {
+    grid-template-columns: [page-start text-start] minmax(0, 33rem) [text-end] minmax(0, 1fr) [page-end];
+  }
+  .prose,
+  .basis p,
+  .short li {
+    font-size: 1.1875rem;
+    line-height: 1.66;
+  }
+  .dek {
+    font-size: var(--t-title);
+  }
+  .flow > .pull {
+    grid-column: text-start / page-end;
+  }
+}
+@media (min-width: 900px) {
+  .head {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    row-gap: clamp(3rem, 2rem + 3vw, 5rem);
+  }
+  .dek {
+    grid-column: 1 / 10;
+  }
+  .facts {
+    grid-column: 10 / -1;
+    flex-direction: column;
+    justify-content: flex-end;
+    gap: 0;
+    text-align: right;
+  }
+  .facts a {
+    justify-content: flex-end;
+  }
+  .basis {
+    grid-column: 1 / 6;
+    max-width: 25rem;
+  }
+  .short {
+    grid-column: 6 / -1;
+  }
+  .short ul {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.6rem var(--gap);
+  }
+  .short li + li {
+    margin-top: 0;
+  }
+  .formula dl > div {
+    grid-template-columns: minmax(0, 4.2fr) minmax(0, 4.4fr) minmax(0, 3.4fr);
+    align-items: baseline;
+  }
+  .formula dt {
+    font-size: var(--t-title);
+  }
+  .expr {
+    font-size: var(--t-body);
+  }
+  .tiers :is(table, thead, tbody, caption) {
+    display: block;
+  }
+  .tiers tr {
+    display: grid;
+    grid-template-columns: 23fr 27fr 24fr 26fr;
+  }
+  .tiers tbody :is(th, td) {
+    padding: 1.35rem var(--gap) 1.5rem 0;
+  }
+  .tiers tbody td {
+    padding-top: 1.6rem;
+  }
+  .pair > div {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: clamp(3rem, 7vw, 8rem);
+  }
+  .pair .section + .section {
+    margin-top: 0;
+  }
+  .steps {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    column-gap: var(--gap);
+  }
+  .steps li {
+    grid-row: 1;
+    padding-bottom: 0;
+  }
+  .steps li > * {
+    max-width: 16.5rem;
+  }
+  .steps li:nth-child(1) {
+    grid-column: 1 / -1;
+  }
+  .steps li:nth-child(2) {
+    grid-column: 2 / -1;
+    margin-top: 5rem;
+  }
+  .steps li:nth-child(3) {
+    grid-column: 3 / -1;
+    margin-top: 10rem;
+  }
+  .steps li:nth-child(4) {
+    grid-column: 4 / -1;
+    margin-top: 15rem;
+  }
+}
+@media (min-width: 1200px) {
+  .flow {
+    grid-template-columns: [page-start] minmax(0, 5fr) [text-start] minmax(0, 33rem) [text-end] minmax(0, 4fr) [page-end];
+  }
+  /* The formula hangs on the same lines as the text around it. */
+  .formula dl > div {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 33rem) minmax(0, 4fr);
+    column-gap: 0;
+  }
+  .formula figcaption {
+    max-width: 33rem;
+    margin-left: calc((100% - 33rem) * 5 / 9);
+  }
+  .tiers tr {
+    grid-template-columns: calc((100% - 33rem) * 5 / 9) repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* A phone reads a row of the table as one record, its labels run in. */
+@media (max-width: 899px) {
+  .tiers thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .tiers :is(table, tbody, tr, th, td, caption) {
+    display: block;
+  }
+  .tiers caption {
+    padding-bottom: 0.8rem;
+  }
+  .tiers tbody tr {
+    padding-block: 0.95rem 1.05rem;
+  }
+  .tiers tbody th {
+    font-size: 1.25rem;
+  }
+  .tiers td {
+    margin-top: 0.35rem;
+    font-size: var(--t-small);
+    line-height: 1.42;
+  }
+  .tiers td::before {
+    content: attr(data-label) ": ";
+    color: var(--ink-3);
+  }
+  .steps li {
+    padding-block: 0.95rem 1.15rem;
+  }
+  .steps h3 {
+    font-size: 1.25rem;
+  }
+  .steps p {
+    margin-top: 0.3rem;
+    font-size: var(--t-small);
+    line-height: 1.5;
+  }
+}
+
+/* ---- The questions, in the same column ----------------------------------------- */
+.asks {
+  margin-top: 1.5rem;
+  font-family: var(--font-sans);
+}
+.asks summary {
+  text-wrap: balance;
+}

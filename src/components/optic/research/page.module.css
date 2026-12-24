@@ -1,0 +1,76 @@
+/* The page around the report. */
+
+/* The header is white on glass: it opens on its own dark ground, and daylight starts below it. */
+.mast {
+  height: var(--header-h);
+}
+/* The dock belongs to the opening, and lies over whatever follows. */
+.article {
+  z-index: 1;
+}
+
+/* ---- Read next -------------------------------------------------------------- */
+.next {
+  margin: clamp(1rem, 0.8rem + 0.8vw, 1.75rem) 0 0;
+  padding: 0;
+  list-style: none;
+}
+.next a {
+  display: grid;
+  gap: 0.5rem var(--gap);
+  padding-block: clamp(1.25rem, 0.9rem + 1vw, 1.9rem);
+  border-top: 1px solid var(--line);
+}
+.next strong {
+  font-weight: 490;
+}
+.next a:hover strong {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.12em;
+}
+.rest {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.75rem;
+  margin: 0;
+  padding-top: 1rem;
+  border-top: 1px solid var(--line);
+  color: var(--ink-2);
+  font-size: var(--t-small);
+}
+.rest a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+@media (min-width: 860px) {
+  .next a {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    align-items: baseline;
+  }
+}
+
+/* The last word stays under the title in size; on a phone its sky is shorter. */
+.page [data-page-close] h2 {
+  font-size: min(1.25rem + 4.4vw, (100vw - 2 * var(--edge)) / 8.75);
+}
+@media (min-width: 700px) {
+  .page [data-page-close] h2 {
+    font-size: 6.4vw;
+  }
+}
+@media (min-width: 1000px) {
+  .page [data-page-close] h2 {
+    font-size: min(6vw - 0.6rem, 5rem);
+  }
+}
+@media (max-width: 699px) {
+  .page [data-page-close] {
+    min-height: 0;
+    padding-block: 4.5rem 8.5rem;
+  }
+  .next a {
+    padding-block: 1.05rem 1.15rem;
+  }
+}
