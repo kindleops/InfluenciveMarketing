@@ -67,12 +67,13 @@
 }
 
 /* ---- The heading and the count ------------------------------------------- */
+/* The two are laid out by the desk itself, so the count can stay beside the
+   controls for as long as the tape is on screen. */
 .top {
+  display: contents;
+}
+.top > :first-child {
   position: relative;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) var(--head);
-  gap: 32px var(--gap);
-  align-items: end;
   padding: 0 var(--side);
 }
 .h2 {
@@ -98,33 +99,59 @@
   font-size: 0.8125rem;
   color: var(--b-ink-3);
 }
+/* The count is one line of glass. What was lost and what was written twice
+   stand at the head of the column that holds the controls. It gives way to
+   the page's header. */
 .ledger {
-  margin: 0;
+  position: sticky;
+  z-index: 4;
+  top: calc(var(--header-h) + 6px);
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 0 24px;
+  grid-template-columns: max-content minmax(0, 1fr) calc(var(--head) * 0.58) calc(var(--head) * 0.42);
+  gap: 0;
+  margin: clamp(44px, 4.6vw, 72px) 0 0;
+  padding: 13px var(--side) 14px;
+  background: rgb(15 14 29 / 0.72);
+  -webkit-backdrop-filter: blur(22px) saturate(150%);
+  backdrop-filter: blur(22px) saturate(150%);
+  box-shadow: inset 0 1px 0 rgb(214 210 255 / 0.17), inset 0 -1px 0 rgb(255 217 189 / 0.12), 0 22px 34px -26px rgb(4 4 16 / 0.95);
+  transition: top 320ms var(--b-ease);
+}
+:global(body:has(header[data-hidden])) .ledger {
+  top: 0;
 }
 .ledger > div {
-  padding: 12px 0 14px;
-  border-top: 1px solid var(--b-line);
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+}
+.ledger > div:first-child {
+  min-width: 15ch;
+  margin-right: clamp(28px, 4vw, 64px);
 }
 .ledger dt {
-  font-size: 0.8125rem;
+  font-size: 0.9375rem;
   color: var(--b-ink-2);
+  white-space: nowrap;
 }
 .ledger dd {
-  margin: 2px 0 0;
-  font-size: 2.125rem;
-  font-weight: 480;
-  letter-spacing: -0.04em;
+  margin: 0;
+  font-size: 1.625rem;
+  font-weight: 500;
+  letter-spacing: -0.035em;
   line-height: 1.1;
   white-space: nowrap;
 }
 .ledger small {
-  margin-left: 8px;
-  font-size: 0.75rem;
+  margin-left: 10px;
+  font-size: 0.8125rem;
+  font-weight: 400;
   letter-spacing: 0;
   color: var(--b-ink-3);
+}
+/* Focus never lands under the line. */
+.desk :is(button, input, label) {
+  scroll-margin-top: calc(var(--header-h) + 76px);
 }
 
 /* ---- What is happening, and the transport --------------------------------- */
@@ -134,8 +161,7 @@
   grid-template-columns: minmax(0, 1fr) var(--head);
   gap: 20px var(--gap);
   align-items: end;
-  margin-top: clamp(48px, 5vw, 76px);
-  padding: 0 var(--side) 18px;
+  padding: 26px var(--side) 18px;
 }
 .verdict {
   margin: 0;
@@ -836,12 +862,16 @@
     --rail: 14px;
     --side: var(--k-gutter, 20px);
   }
-  .top,
   .say {
     grid-template-columns: minmax(0, 1fr);
   }
   .ledger {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: max-content minmax(0, 1fr) max-content max-content;
+    gap: 0 clamp(16px, 4vw, 40px);
+  }
+  .ledger > div:first-child {
+    min-width: 14ch;
+    margin-right: 0;
   }
   .say {
     align-items: start;
@@ -918,40 +948,27 @@
   .recorder {
     padding: 72px 0 56px;
   }
-  /* The count is one line, on ground of its own, and stays while the
-     controls below it are used. It gives way to the page's header. */
-  .top {
-    display: contents;
-  }
-  .top > :first-child {
-    position: relative;
-    padding: 0 var(--side);
-  }
+  /* The names stand over the figures, on ground of its own. */
   .ledger {
-    position: sticky;
-    z-index: 4;
     top: var(--header-h);
     grid-template-columns: 1.1fr 1fr 1.2fr 0.6fr;
     gap: 0 12px;
     margin-top: 28px;
     padding: 7px var(--side) 8px;
     background: #15142a;
-    box-shadow: inset 0 1px 0 rgb(214 210 255 / 0.16), inset 0 -1px 0 rgb(214 210 255 / 0.12), 0 14px 24px -14px rgb(8 8 28 / 0.9);
-    transition: top 320ms var(--b-ease);
-  }
-  :global(body:has(header[data-hidden])) .ledger {
-    top: 0;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
   }
   .ledger > div {
-    padding: 0;
-    border: 0;
+    display: block;
+  }
+  .ledger > div:first-child {
+    min-width: 0;
   }
   .ledger dt {
     font-size: 0.75rem;
-    white-space: nowrap;
   }
   .ledger dd {
-    margin: 0;
     font-size: 1.125rem;
     font-weight: 560;
     letter-spacing: -0.02em;
@@ -959,13 +976,8 @@
   .ledger small {
     display: none;
   }
-  /* Focus never lands under the line. */
-  .desk :is(button, input, label) {
-    scroll-margin-top: calc(var(--header-h) + 76px);
-  }
   .say {
     gap: 12px;
-    margin-top: 0;
     padding-top: 22px;
   }
   .verdict {
