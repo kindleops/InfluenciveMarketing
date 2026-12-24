@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { Room, Sky } from "@/components/optic/Optic";
 import o from "@/components/optic/optic.module.css";
 import { ProductMoment } from "../ProductMoment";
@@ -16,6 +17,10 @@ export function Transformation() {
           Most operations live in inbox threads, spreadsheets and status meetings. The software we build gives that work one home.
         </p>
       </ProductMoment>
+      {/* The header carries this invitation everywhere but on a phone. */}
+      <p className={s.invite}>
+        <Link href="/start">Start a project</Link>
+      </p>
     </Room>
   );
 }

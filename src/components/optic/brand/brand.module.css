@@ -48,7 +48,7 @@
   position: relative;
   isolation: isolate;
   display: grid;
-  min-height: clamp(43rem, 100svh, 64rem);
+  min-height: clamp(43rem, 100svh, 84rem);
   overflow: hidden;
   background: #15173c;
 }
@@ -247,6 +247,9 @@
 .spread ol p {
   max-width: 46ch;
   margin-top: 0.35rem;
+}
+.spread ol + p {
+  margin-top: clamp(1.25rem, 0.9rem + 1.2vw, 2rem);
 }
 .spread .fold > div > h3:first-child {
   margin-top: clamp(1.25rem, 0.8rem + 2vw, 2.75rem);
@@ -450,32 +453,6 @@
   }
 
   /* Three headings, one of them open. */
-  .fold h2 {
-    font-size: var(--t-title);
-    font-weight: 510;
-    letter-spacing: -0.028em;
-  }
-  .fold h2 button {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    width: 100%;
-    min-height: 60px;
-    font: inherit;
-    letter-spacing: inherit;
-    text-align: left;
-    cursor: pointer;
-  }
-  .fold h2 svg {
-    flex: none;
-    width: 14px;
-    height: 14px;
-    color: var(--ink-3);
-    transition: transform var(--m-interface) var(--e-settle);
-  }
-  .fold h2 button[aria-expanded="true"] svg {
-    transform: rotate(45deg);
-  }
   .spread {
     gap: 0;
     margin-top: 1.75rem;

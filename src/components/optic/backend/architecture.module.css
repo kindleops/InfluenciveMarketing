@@ -75,7 +75,7 @@
   .hero {
     display: grid;
     grid-template-rows: 1fr auto;
-    min-height: clamp(43rem, 100svh, 64rem);
+    min-height: clamp(43rem, 100svh, 84rem);
   }
   .copy {
     align-self: center;

@@ -1,6 +1,8 @@
 import Link from "next/link";
 import type { CSSProperties, ElementType, HTMLAttributes, ReactNode } from "react";
 import { Button } from "@/components/ui/Button";
+import { Fold } from "./Fold";
+import { Plus } from "./Plus";
 import o from "./optic.module.css";
 
 /*
@@ -10,7 +12,7 @@ import o from "./optic.module.css";
  *
  *   <Optic>                 the page: tokens, ground, type
  *     <Room ground="sky">   a section on one of three grounds
- *     <Scope …/>            what the work covers, as a ruled list
+ *     <Scope …/>            what the work covers, in one of three settings
  *     <Questions …/>        the questions, native disclosure
  *     <Onward …/>           every internal link the page owes, set quietly
  *     <Close …/>            the last word, under the signature sky
@@ -80,31 +82,29 @@ export function Crumbs({ trail }: { trail: { name: string; path: string }[] }) {
 
 export type Area = { title: string; text: string };
 
-/** What the work covers: the areas in large type, a sentence to each. Anything after the list reads as its last word. */
-export function Scope({ title = "What the work covers", areas, children }: { title?: string; areas: Area[]; children?: ReactNode }) {
+/**
+ * What the work covers: one heading, the areas, a sentence to each. `set` is
+ * how it is laid out, so two services never look like one template. Anything
+ * after the list reads as its last word.
+ */
+export function Scope({ title = "What the work covers", areas, set = "table", children }: { title?: string; areas: Area[]; set?: "table" | "beside" | "pairs"; children?: ReactNode }) {
   return (
-    <div className={o.wrap}>
-      <h2 id="scope-title" className={o.small}>
+    <div className={cx(o.wrap, o.scope)} data-set={set}>
+      <h2 id="scope-title" className={cx(o.headline, o.scopeHead)}>
         {title}
       </h2>
-      <ul className={o.ledger} role="list">
+      <ul className={o.areas} role="list">
         {areas.map((a) => (
           <li key={a.title}>
-            <h3 className={o.headline}>{a.title}</h3>
+            <h3 className={o.title}>{a.title}</h3>
             <p className={o.body}>{a.text}</p>
           </li>
         ))}
       </ul>
-      {children && <div className={o.after}>{children}</div>}
+      {children && <div className={o.last}>{children}</div>}
     </div>
   );
 }
-
-const Plus = () => (
-  <svg viewBox="0 0 14 14" aria-hidden="true">
-    <path d="M7 1.5v11M1.5 7h11" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
-  </svg>
-);
 
 /** The page's questions. Every answer is in the HTML; the browser does the opening. */
 export function Questions({ title = "Questions", faqs, children }: { title?: string; faqs: { q: string; a: string }[]; children?: ReactNode }) {
@@ -133,37 +133,39 @@ export function Questions({ title = "Questions", faqs, children }: { title?: str
 
 export type LinkGroup = { label: string; links: { label: string; href: string }[] };
 
-/** Where to go next: the internal links, in columns, without decoration. */
+/** Where to go next: the internal links, in columns, without decoration. On a phone they wait behind their heading. */
 export function Onward({ id = "more", title = "Keep reading", groups }: { id?: string; title?: string; groups: LinkGroup[] }) {
   const shown = groups.filter((g) => g.links.length > 0);
   return (
     <div className={o.wrap}>
-      <h2 id={`${id}-title`} className={o.title} style={{ marginBottom: "clamp(1.75rem, 1.2rem + 1.6vw, 3rem)" }}>
-        {title}
-      </h2>
-      <div className={o.onward}>
-        {shown.map((g) => (
-          <nav key={g.label} aria-label={`${title}: ${g.label}`}>
-            <h3>{g.label}</h3>
-            <ul role="list">
-              {g.links.map((l) => (
-                <li key={l.href}>
-                  <Link href={l.href}>{l.label}</Link>
-                </li>
-              ))}
-            </ul>
-          </nav>
-        ))}
-      </div>
+      <Fold id={id} title={title} className={cx(o.title, o.onwardTitle)} bare>
+        <div className={o.onward}>
+          {shown.map((g) => (
+            <nav key={g.label} aria-label={`${title}: ${g.label}`}>
+              <h3>{g.label}</h3>
+              <ul role="list">
+                {g.links.map((l) => (
+                  <li key={l.href}>
+                    <Link href={l.href}>{l.label}</Link>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+          ))}
+        </div>
+      </Fold>
     </div>
   );
 }
 
-/** The last word: one line, one action, and the sky it all happens under. */
-export function Close({ title, lead, href, action = "Start a project", sun, children }: { title: string; lead?: string; href: string; action?: string; sun?: number; children?: ReactNode }) {
+type CloseProps = { title: string; lead?: string; href: string; action?: string; sun?: number; object?: ReactNode; className?: string; children?: ReactNode };
+
+/** The last word: one line, one action, and the sky it all happens under. `object` is the page's own, back once more in that light. */
+export function Close({ title, lead, href, action = "Start a project", sun, object, className, children }: CloseProps) {
   return (
-    <Room ground="sky" className={o.close} aria-labelledby="close-title" data-page-close="">
+    <Room ground="sky" className={cx(o.close, className)} aria-labelledby="close-title" data-page-close="">
       <Sky sun={sun} />
+      {object}
       <div className={o.wrap}>
         <h2 id="close-title" className={o.display} style={{ maxWidth: "13ch" }}>
           {title}

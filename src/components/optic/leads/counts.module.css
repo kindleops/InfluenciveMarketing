@@ -261,6 +261,8 @@
     line-height: 1.14;
     letter-spacing: -0.03em;
     text-wrap: pretty;
+    /* Room for the longest thing the film says, so the glass keeps its size while the sentence changes. */
+    min-height: 2.28em;
   }
   .choice {
     grid-template-columns: 7rem minmax(0, 1fr);
@@ -295,6 +297,12 @@
   }
 }
 
+@media (min-width: 700px) and (max-width: 799px) {
+  .cost {
+    font-size: 1.375rem;
+  }
+}
+
 /* ---- A phone ------------------------------------------------------------- */
 @media (max-width: 699px) {
   .twelve {
@@ -310,6 +318,7 @@
     font-size: 1.3125rem;
     line-height: 1.18;
     letter-spacing: -0.024em;
+    min-height: 3.54em;
   }
   .decide {
     display: flex;
@@ -376,6 +385,9 @@
   }
 }
 @media (max-width: 339px) {
+  .cost {
+    min-height: 4.72em;
+  }
   .choice {
     grid-template-columns: 3.9rem minmax(0, 1fr);
   }

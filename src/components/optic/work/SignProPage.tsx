@@ -6,6 +6,7 @@ import { WORK_KIND_ORDER, workName, workOfKind, type WorkItem } from "@/content/
 import { published } from "@/seo/registry";
 import { Optic, Room, Sky } from "../Optic";
 import o from "../optic.module.css";
+import { Plus } from "../Plus";
 import { Clause } from "./Clause";
 import { Confirm } from "./Confirm";
 import confirm from "./confirm.module.css";
@@ -72,7 +73,7 @@ export function SignProPage({ item }: { item: WorkItem }) {
     <Optic className={`${agreementSerif.variable} ${s.page}`}>
       <Opening
         title={workName(item)}
-        lead="Our own agreement platform. It reads a contract, takes it to signature and keeps the dates the contract creates."
+        lead="Our own e-signature and agreement platform. It reads a contract, takes it to signature and keeps the dates the contract creates."
         note="Own product, in development. Every screen on this page is a local run with fictional companies."
         trail={[
           { name: "Home", path: "/" },
@@ -83,6 +84,12 @@ export function SignProPage({ item }: { item: WorkItem }) {
       />
 
       <Room ground="porcelain" bleed aria-labelledby="clause-title">
+        <div className={`${o.wrap} ${s.what}`}>
+          <p className={o.title}>
+            An agreement tends to be scattered: a file in an inbox, a signature somewhere else, renewal dates in a spreadsheet. SignPro keeps its whole life in one record, from the first reading of the document to the signed file and the obligations that follow.
+          </p>
+          <p className={o.body}>It is a Next.js app on PostgreSQL, with a developer API and an MCP server so other software can work with the same record.</p>
+        </div>
         <Clause>
           <h2 id="clause-title" className={o.headline}>
             Every finding points to its clause
@@ -99,7 +106,7 @@ export function SignProPage({ item }: { item: WorkItem }) {
       <Room tight>
         <Notice title="The clause becomes a date to keep" />
         <div className={`${o.wrap} ${s.refusal}`}>
-          <h3 className={o.title}>And one it would not date</h3>
+          <h3 className={o.title}>One clause has no date, and SignPro says why</h3>
           <div>
             <p className={o.lede}>
               Termination for material breach. “This is a right rather than a scheduled event, so it has no date.”
@@ -127,7 +134,7 @@ export function SignProPage({ item }: { item: WorkItem }) {
       <Room ground="porcelain" tight>
         <Digest sentence={SENTENCE} first={createHash("sha256").update(SENTENCE).digest("hex")} record={RECORD}>
           <h2 id="digest-title" className={o.headline}>
-            Change one word
+            Change one word and the digest changes
           </h2>
           <p className={o.lede}>A digest is 64 characters worked out from every byte. An executed agreement carries two: the source and the signed file.</p>
         </Digest>
@@ -136,7 +143,7 @@ export function SignProPage({ item }: { item: WorkItem }) {
       <Room tight className={s.log} aria-labelledby="log-title">
         <Log
           shot={shot("signpro-dev-requests-desktop")}
-          title="The call that failed is in the log too"
+          title="Every API call is logged, failures too"
           says="This one asked for an agreement that was not there. The log keeps it with the rest: the answer, the 10 milliseconds it took, and a request ID to quote."
         />
         <div className={s.retries}>
@@ -147,7 +154,7 @@ export function SignProPage({ item }: { item: WorkItem }) {
       <Room ground="porcelain" tight className={s.policy} aria-labelledby="policy-title">
         <div className={`${o.wrap} ${s.split}`}>
           <h2 id="policy-title" className={o.headline}>
-            A request meets a policy before it meets a row
+            People can only reach their own agreements
           </h2>
           <p className={o.lede}>Every user request runs in PostgreSQL under a <span className={s.whole}>least-privilege</span> role.</p>
         </div>
@@ -177,7 +184,7 @@ export function SignProPage({ item }: { item: WorkItem }) {
             <p className={o.lede}>{status.line}</p>
           </div>
           <div className={s.unchecked}>
-            <h2 className={o.headline}>Not verified</h2>
+            <h2 className={o.title}>Not verified yet</h2>
             <ul role="list">
               {status.notVerified.map((t) => (
                 <li key={t} className={o.body}>
@@ -188,9 +195,7 @@ export function SignProPage({ item }: { item: WorkItem }) {
             <details className={o.ask}>
               <summary>
                 How each claim was checked
-                <svg viewBox="0 0 14 14" aria-hidden="true">
-                  <path d="M7 1.5v11M1.5 7h11" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
-                </svg>
+                <Plus />
               </summary>
               <dl className={s.basis}>
                 {item.capabilities?.map((c) => (

@@ -84,7 +84,7 @@ export function PaidSearch() {
             </p>
           </div>
         </Room>
-        <Close title="Bring us your real numbers" lead="Tell us where things stand. We reply with what we would look at first, and why." href="/start" />
+        <Close title="Bring us your real numbers" lead="Deal value, margin, close rates and what a click costs you now. They show where to look first." href="/start" />
       </Numbers>
     </Optic>
   );

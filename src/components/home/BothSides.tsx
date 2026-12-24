@@ -4,6 +4,7 @@ import { useCallback, useEffect, useRef, useState, type CSSProperties } from "re
 import { Tokens } from "@/components/optic/Code";
 import { Transport } from "@/components/optic/film";
 import o from "@/components/optic/optic.module.css";
+import { prefersReducedMotion as still } from "@/lib/motion";
 import { NODES, SCRIPT, SCRIPT_END, TICK, act, clock, fresh, nextCompany, step, told, type Act, type Node, type Sim } from "./requests";
 import s from "./sides.module.css";
 
@@ -63,7 +64,6 @@ create index on requests (status, created_at);`,
   },
 ];
 
-const still = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const initials = (name: string) =>
   name
     .split(" ")

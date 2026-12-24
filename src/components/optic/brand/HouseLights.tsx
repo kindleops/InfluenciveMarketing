@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, type CSSProperties, type ReactNode } from "react";
+import { prefersReducedMotion } from "@/lib/motion";
 import { Lamp } from "./Lamp";
 import { Photo } from "./Photo";
 import { PROGRAM, developed } from "./shots";
@@ -28,7 +29,7 @@ export function HouseLights({ alt, children }: { alt: string; children: ReactNod
 
   useEffect(() => {
     const el = root.current?.querySelector(`.${CSS.escape(s.picture)}`);
-    if (!el || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (!el || prefersReducedMotion()) return;
     let timer = 0;
     let gone = false;
     put(1, 0);

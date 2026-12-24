@@ -82,7 +82,7 @@
 .source {
   --size: clamp(0.78rem, 0.62rem + 0.62vw, 1.125rem);
   --row: calc(var(--size) * 1.85);
-  --pad: clamp(1.25rem, 0.4rem + 3.4vw, 4rem);
+  --pad: max(clamp(1.25rem, 0.4rem + 3.4vw, 4rem), calc((100vw - var(--wide)) / 2));
   position: relative;
   padding-block: 1.35rem clamp(1.75rem, 1.2rem + 1.4vw, 2.75rem);
   border-radius: 0 var(--r-stage) var(--r-stage) 0;

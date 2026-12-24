@@ -215,7 +215,7 @@ export const chaptersD: ChapterSet = {
       kicker: "The first form",
       title: "A contact form that waits for the conflict check",
       body: [
-        "A prospective client's first message can cost a firm the other side of the matter: under Rule 1.18, what they disclose has to be protected even if the firm never takes the case. An open text box gathers the whole account before anyone has checked conflicts, occasionally from someone adverse to a current client. ABA Formal Opinion 10-457 dealt with these website inquiries directly.",
+        "A prospective client’s first message can cost a firm the other side of the matter: under Rule 1.18, what they disclose has to be protected even if the firm never takes the case. An open text box gathers the whole account before anyone has checked conflicts, occasionally from someone adverse to a current client. ABA Formal Opinion 10-457 dealt with these website inquiries directly.",
         "The new form collects just enough for a conflict check and a callback.",
       ],
       visual: {
@@ -253,7 +253,7 @@ export const chaptersD: ChapterSet = {
       kicker: "Rules in templates",
       title: "Required statements that every new page inherits",
       body: [
-        "Every state where Ivelstone's lawyers hold a license treats the site as lawyer advertising, and each asks for something different. New York wants the words “Attorney Advertising” on the home page and a disclaimer next to any prior results; elsewhere the limits fall on testimonials and on calling a lawyer an “expert” or “specialist”.",
+        "Every state where Ivelstone’s lawyers hold a license treats the site as lawyer advertising, and each asks for something different. New York wants the words “Attorney Advertising” on the home page and a disclaimer next to any prior results; elsewhere the limits fall on testimonials and on calling a lawyer an “expert” or “specialist”.",
         "Because the statements live in the templates, a practice page written next year, and its Spanish twin, inherit them automatically.",
       ],
       visual: {

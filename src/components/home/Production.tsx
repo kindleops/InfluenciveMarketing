@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { Record } from "./TheRest";
 import s from "./record.module.css";
 
 /*
@@ -9,7 +10,7 @@ import s from "./record.module.css";
  * every sentence of the reply is in the policy it cites. Halden Light Co. is
  * the example company of the section above.
  *
- * No script: pointing at a note marks its lines, in CSS.
+ * Pointing at a note marks its lines, in CSS.
  */
 
 const NOTES = {
@@ -29,17 +30,18 @@ const Mark = ({ of, children }: { of: Key; children: ReactNode }) => (
   </mark>
 );
 
-function Part({ time, title, notes, children }: { time?: string; title: string; notes: Key[]; children: ReactNode }) {
+/** `later`: on a phone this part waits behind the button at the end. */
+function Part({ time, title, notes, later, children }: { time?: string; title: string; notes: Key[]; later?: boolean; children: ReactNode }) {
   return (
     <>
-      <div className={s.part}>
+      <div className={s.part} data-later={later || undefined}>
         <div className={s.when}>
           <h3>{title}</h3>
           {time && <time>{time}</time>}
         </div>
         <div className={s.what}>{children}</div>
       </div>
-      <div className={s.margin}>
+      <div className={s.margin} data-later={later || undefined}>
         {notes.map((k) => (
           <div key={k} className={s.note} data-note={k}>
             <h3>{NOTES[k][0]}</h3>
@@ -72,10 +74,10 @@ const CASES = [
 
 export function Production() {
   return (
-    <article className={s.record} aria-label="Example record of one run">
+    <Record label="Example record of one run">
       <header className={s.head}>
         <p className={s.title}>One refund, start to finish</p>
-        <p className={s.meta}>Example run at Halden Light Co. Tuesday, December 15, 9:14 a.m.</p>
+        <p className={s.meta}>Example run at Halden Light Co. Tuesday, December 15, 9:14 AM</p>
       </header>
 
       <Part title="The request" time="9:14:02" notes={["guard"]}>
@@ -102,7 +104,7 @@ export function Production() {
         </dl>
       </Part>
 
-      <Part title="The draft" time="9:14:07" notes={["source"]}>
+      <Part title="The draft" time="9:14:07" notes={["source"]} later>
         <p className={s.said}>
           &ldquo;I&rsquo;m sorry the shade arrived cracked. We have refunded $42.00 to the card you paid with, and{" "}
           <Mark of="source">there&rsquo;s no need to send it back.</Mark>&rdquo;
@@ -143,7 +145,7 @@ export function Production() {
         </p>
       </Part>
 
-      <Part title="Before launch" notes={["tests"]}>
+      <Part title="Before launch" notes={["tests"]} later>
         <p className={s.lead}>This version was switched on after it answered these the way the team would.</p>
         <ul className={s.cases} role="list">
           {CASES.map(([c, r], i) => (
@@ -159,6 +161,6 @@ export function Production() {
           ))}
         </ul>
       </Part>
-    </article>
+    </Record>
   );
 }

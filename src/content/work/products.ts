@@ -140,12 +140,12 @@ const signpro: WorkItem = {
     facts: ["77 migration files → 125 tables, 473 policies", "171 unit and integration test files", "51 Playwright end-to-end specs"],
   },
   status: {
-    line: "In development, pre-launch. No live deployment was verified, so nothing here describes it as live.",
+    line: "In development, and not open to customers yet. We ran everything on this page on our own machines, with invented companies.",
     notVerified: [
-      "Extraction ran on the built-in deterministic provider; the Anthropic path was not exercised.",
-      "Billing, agreement payments, email delivery, Google and Microsoft sign-in and third-party connectors were not configured or exercised.",
-      "Only the API’s test mode was exercised, and no webhook delivery was attempted.",
-      "Forms, contacts, settings and billing screens were not captured.",
+      "The AI reader. The findings on this page come from SignPro’s built-in rules, not from a model.",
+      "Billing, payments on agreements, email delivery, Google and Microsoft sign-in, and connections to other companies’ software.",
+      "The API outside its test mode, and the delivery of a webhook.",
+      "The forms, contacts, settings and billing screens, which are not shown here.",
     ],
     disclosure:
       "Every capture comes from a local run on synthetic data: fictional companies and people on reserved example domains, a sample contract between fictional parties, and a test-mode sandbox in which nothing is sent.",

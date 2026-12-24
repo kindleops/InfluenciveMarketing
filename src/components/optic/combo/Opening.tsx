@@ -39,7 +39,7 @@ export function Opening({ trail, start, note, en, es }: Props) {
     <Room ground="void" bleed className={s.room}>
       <div className={s.words}>
         <Crumbs trail={trail} />
-        <h1 className={o.display}>Law firm website design for midnight</h1>
+        <h1 className={o.display}>Law firm website design for the client reading at midnight</h1>
         <p className={`${o.lede} ${s.lede}`}>People seldom call a lawyer cold. They read the practice page and the attorney’s bio first, usually on a phone and often late at night. We design and build both, and the form that comes after them.</p>
         <div className={`${o.actions} ${s.actions}`}>
           <Button href={start} size="lg" arrow>

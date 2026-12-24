@@ -4,6 +4,15 @@
 .whole {
   white-space: nowrap;
 }
+/* What the product is, said once and plainly before anything is shown. */
+.what {
+  display: grid;
+  gap: clamp(1.1rem, 0.9rem + 0.8vw, 1.75rem);
+  margin-bottom: clamp(3.5rem, 2.4rem + 4.4vw, 7rem);
+}
+.what p:first-child {
+  max-width: 34em;
+}
 .aside a {
   white-space: nowrap;
 }

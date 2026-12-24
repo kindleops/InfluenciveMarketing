@@ -43,7 +43,7 @@ const TEAMS: { id: string; label: string; jobs: Job[] }[] = [
       },
       {
         title: "Research briefs",
-        does: "Pulls a prospect's site, filings and news into a one-page brief before the call.",
+        does: "Pulls a prospect’s site, filings and news into a one-page brief before the call.",
         person: "The rep edits and owns the brief.",
         items: [
           { who: "Brindlecove Health", what: "Call tomorrow 9:00", facts: "3 clinics opened in 2026 · new COO", out: "Brief: 1 page, 6 sources", to: "Saved to the deal in the CRM" },
@@ -311,7 +311,8 @@ function finished(items: Item[], job: string): Row[] {
 const doneCount = (items: Item[]) => items.filter((i) => !i.hold).length;
 
 export function TeamAgents({ children }: { children: ReactNode }) {
-  const [active, setActive] = useState(0);
+  // It opens on Support: the run at the top of the page has already told a sales story.
+  const [active, setActive] = useState(1);
   const [jobIdx, setJobIdx] = useState(0);
   const tabs = useRef<(HTMLButtonElement | null)[]>([]);
   const tablist = useRef<HTMLDivElement>(null);

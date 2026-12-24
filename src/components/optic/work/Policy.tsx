@@ -1,7 +1,6 @@
 "use client";
 
 import { useFilm, type Act } from "../film";
-import o from "../optic.module.css";
 import s from "./policy.module.css";
 
 /*

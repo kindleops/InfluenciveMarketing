@@ -132,9 +132,9 @@ export const law: Site = {
     entries: [
       { id: "work-permits", name: "My work permit is about to expire", line: "Renewals, and working while you wait.", val: "{next}", img: "near", spec: [["Handled by", "{lead1}"], ["Next consultation", "{next}"], ["Bring", "Your card and your notice"], ["Languages", "English, Spanish"]], body: "What you may do while a renewal is pending depends on your category and on the day you filed. Bring the card and the receipt notice, and we will read both with you. {hand}" },
       { id: "family", name: "I want to bring my family here", line: "Petitions for a spouse, parents or children.", val: "Thursday", img: "one", spec: [["Handled by", "Senior associate"], ["Next consultation", "Thursday, 2:00 pm"], ["Bring", "Proof of the relationship"], ["Languages", "English, Bengali"]], body: "Who can petition for whom, and how long it takes, depends on your own status and on the country. We go through both before you pay a filing fee." },
-      { id: "citizenship", name: "I am ready to become a citizen", line: "The application, the interview, the oath.", val: "Thursday", img: "two", spec: [["Handled by", "Senior associate"], ["Next consultation", "Thursday, 3:00 pm"], ["Bring", "Your travel dates"], ["Languages", "English, Korean"]], body: "Most delays come from trips abroad and from old arrests that seemed too small to mention. Mention them to us first." },
+      { id: "citizenship", name: "I am ready to become a citizen", line: "The application, the interview, the oath.", val: "Thursday", img: "two", spec: [["Handled by", "Senior associate"], ["Next consultation", "Thursday, 3:00 pm"], ["Bring", "Your travel dates"], ["Languages", "English, Bengali"]], body: "Most delays come from trips abroad and from old arrests that seemed too small to mention. Mention them to us first." },
       { id: "asylum", name: "I am afraid to go back", line: "Asylum, and the deadline that comes with it.", val: "{next}", img: "three", spec: [["Handled by", "{lead1}"], ["Next consultation", "{next}"], ["Deadline", "Usually one year from arrival"], ["Languages", "English, Spanish"]], body: "There is a deadline and there are exceptions to it. Come before you decide that you are too late. {hand}" },
-      { id: "employers", name: "I want to hire someone from abroad", line: "Visas and records for employers.", val: "Friday", img: "four", spec: [["Handled by", "Of counsel"], ["Next consultation", "Friday, 11:00 am"], ["Bring", "The job and the pay"], ["Languages", "English"]], body: "The calendar matters more than the paperwork. Talk to us before you make the offer, while there is still a date to aim for." },
+      { id: "employers", name: "I want to hire someone from abroad", line: "Visas and records for employers.", val: "Friday", img: "four", spec: [["Handled by", "Of counsel"], ["Next consultation", "Friday, 11:00 am"], ["Bring", "The job and the pay"], ["Languages", "English, Korean"]], body: "The calendar matters more than the paperwork. Talk to us before you make the offer, while there is still a date to aim for." },
     ],
   },
   who: {
@@ -145,7 +145,7 @@ export const law: Site = {
     rows: [
       { name: "Managing attorney", line: "Admitted in New York. Spanish spoken.", val: "Work, asylum" },
       { name: "Senior associate", line: "Admitted in New York. Bengali spoken.", val: "Family, citizenship" },
-      { name: "Of counsel", line: "Admitted in New York and New Jersey.", val: "Employers" },
+      { name: "Of counsel", line: "Admitted in New York and New Jersey. Korean spoken.", val: "Employers" },
     ],
   },
   visit: { name: "Consultation", path: "/consultation", title: "Names first.", lead: "Please do not send details of your case here. We will ask when it is safe to.", rows: [["Work permits, asylum", "{next}"], ["Family, citizenship", "Thursday, 2:00 pm"], ["Where", "Queens, or by video"], ["Before you come", "We check for conflicts"]], fields: ["Your name", "Anyone else involved", "Best time to call"] },

@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState, type PointerEvent, type ReactNode } from "react";
 import { Button } from "@/components/ui/Button";
+import { prefersReducedMotion } from "@/lib/motion";
 import { Transport, useFilm, type Act } from "../film";
 import o from "../optic.module.css";
 import { Desk, INK_BOX, SHEET_BOX, type Mark, type Shot } from "./desk";
@@ -157,7 +158,7 @@ export function Opening({ lead, start }: { lead: string; start: string }) {
         },
         onLive: () => setLive(true),
       },
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches,
+      prefersReducedMotion(),
     );
     desk.current = d;
     d.light();
@@ -197,7 +198,7 @@ export function Opening({ lead, start }: { lead: string; start: string }) {
   /* The glass is live: it moves once by itself, if nothing else has moved it. */
   const idle = !playing && act === 0 && beat === ACTS[0].beats;
   useEffect(() => {
-    if (!live || !idle || window.scrollY > 40 || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (!live || !idle || window.scrollY > 40 || prefersReducedMotion()) return;
     const id = window.setTimeout(() => {
       if (!hand.current && window.scrollY < 40) desk.current?.show(GREET(window.matchMedia(NARROW).matches));
     }, 900);
@@ -284,7 +285,7 @@ export function Opening({ lead, start }: { lead: string; start: string }) {
         </h1>
         <p className={o.lede}>{lead}</p>
         <div className={o.actions}>
-          <Button href={start} arrow>
+          <Button href={start} size="lg" arrow>
             Start a project
           </Button>
           <a href="#worth-it" className={o.link}>
@@ -406,7 +407,7 @@ export function Opening({ lead, start }: { lead: string; start: string }) {
             </div>
             <div className={s.ends} aria-live="polite">
               <p className={o.lede} data-on={answer === "yes" ? "" : undefined} aria-hidden={answer !== "yes"}>
-                Approved at 9:41 and posted. It keeps what it learned: freight under $350 from Varrow was agreed on December 12.{" "}
+                Approved at 9:41 and posted. It keeps what it learned: freight under $350 from Varrow was agreed on December 11.{" "}
                 <Said on={n(2) >= 3}>Next time it will be 77 in 100 sure and still ask, because a mistake here costs more than it may risk alone.</Said>
               </p>
               <p className={o.lede} data-on={answer === "ask" ? "" : undefined} aria-hidden={answer !== "ask"}>

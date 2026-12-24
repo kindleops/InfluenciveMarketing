@@ -33,19 +33,19 @@ export function BackendPage() {
     <>
       <ServiceLd slug={SLUG} />
       <Optic>
-        <Architecture title="The part nobody sees until it breaks" lead="We build the APIs, data and queues behind a product, and we build them for the day a request arrives twice or a vendor goes down." start={start} />
+        <Architecture title="The part nobody sees until it breaks" lead="Backend development for the APIs, data and queues behind a product, ready for the day a request arrives twice or a vendor goes down." start={start} />
         <Room ground="porcelain" aria-labelledby="failures-title">
           <Failures title="Three ways it breaks, and the lines that stop it" />
         </Room>
         <Backend />
         <Room ground="porcelain" id="scope" aria-labelledby="scope-title">
-          <Scope areas={AREAS}>
+          <Scope title="What backend development covers" areas={AREAS} set="pairs">
             <p className={o.body}>
-              We would say no to a back end with no product in front of it yet, or to skipping tests and monitoring to ship sooner. If two tools only need connecting, that is{" "}
+              We would say no to a back end with no product in front of it yet, or to skipping tests and monitoring to ship sooner. If two tools only need connecting,{" "}
               <Link className={o.link} href="/services/workflow-automation">
                 workflow automation
-              </Link>
-              , and it costs less.
+              </Link>{" "}
+              is the better fit.
             </p>
           </Scope>
         </Room>
@@ -55,7 +55,7 @@ export function BackendPage() {
         <Room id="more" tight aria-labelledby="more-title" style={{ paddingTop: 0 }}>
           <Onward groups={groups} />
         </Room>
-        <Close title="Tell us what keeps breaking" lead="Duplicate orders, a slow report, a sync that drops. We reply with where we would look first." href={start} sun={64} />
+        <Close title="Tell us what keeps breaking" lead="Duplicate orders, a slow report, a sync that drops. A few lines are enough to start." href={start} sun={64} />
       </Optic>
     </>
   );

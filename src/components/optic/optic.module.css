@@ -18,7 +18,7 @@
 .page {
   /* Type: nine sizes, and no others. */
   --t-monument: clamp(4rem, 1.2rem + 11.2vw, 13rem);
-  --t-display: clamp(2.625rem, 1.25rem + 5.1vw, 6rem);
+  --t-display: clamp(2.625rem, 1.25rem + 5.1vw, 6.75rem);
   --t-headline: clamp(2.125rem, 1.3rem + 2.9vw, 4.25rem);
   --t-title: clamp(1.5rem, 1.25rem + 1vw, 2.25rem);
   --t-sub: clamp(1.125rem, 1.05rem + 0.3vw, 1.375rem);
@@ -29,7 +29,11 @@
 
   /* Space. */
   --edge: clamp(1.25rem, 0.5rem + 3vw, 3.5rem);
-  --wide: 1360px;
+  /* The header and the footer keep to --container; the text keeps to the same edge. */
+  --wide: var(--container);
+  /* The instruments kept from the original pages take the same edges. */
+  --k-gutter: var(--edge);
+  --k-wide: var(--wide);
   --room: clamp(5.5rem, 3.4rem + 7.6vw, 11rem);
   --room-tight: clamp(4rem, 2.6rem + 4.6vw, 7rem);
   --gap: clamp(1rem, 0.6rem + 1.4vw, 2rem);
@@ -165,7 +169,7 @@
   letter-spacing: -0.017em;
 }
 .lede {
-  max-width: 40ch;
+  max-width: 24em;
   margin: 0;
   color: var(--ink-2);
   font-size: var(--t-lede);
@@ -220,6 +224,10 @@
 .link:hover {
   text-decoration-color: currentColor;
 }
+/* A finger has no hover: the answer is under it. */
+.link:active {
+  opacity: 0.62;
+}
 .actions {
   display: flex;
   flex-wrap: wrap;
@@ -244,6 +252,10 @@
 }
 .transport:hover {
   background: color-mix(in oklab, var(--ink) 17%, transparent);
+}
+.transport:active {
+  background: color-mix(in oklab, var(--ink) 24%, transparent);
+  scale: 0.94;
 }
 .transport svg {
   width: 14px;
@@ -379,35 +391,86 @@
 .crumbs a:hover {
   color: var(--ink);
 }
+/* A phone shows the way up, and only that. */
+@media (max-width: 699px) {
+  .crumbs li:not(:nth-last-child(2), :last-child) {
+    display: none;
+  }
+  .crumbs li:nth-last-child(2)::before {
+    content: "‹" / "";
+    margin-inline: 0 0.45em;
+    opacity: 1;
+  }
+}
 
 /* ---- What the work covers ------------------------------------------------ */
-.ledger {
-  margin: clamp(1rem, 0.8rem + 0.8vw, 1.75rem) 0 0;
+/*
+ * One heading, the areas at title size, and a last word. Three settings, so
+ * sister pages are not laid out alike: a table (name, then text beside it),
+ * a list beside its heading, and pairs in two columns.
+ */
+.scope {
+  display: grid;
+  gap: clamp(1.75rem, 1.2rem + 2vw, 3.25rem) clamp(2.5rem, 6vw, 6.5rem);
+}
+.scope .areas {
+  margin: 0;
   padding: 0;
   list-style: none;
 }
-.ledger > li {
-  display: grid;
-  gap: 0.55rem var(--gap);
-  padding-block: clamp(1.35rem, 1rem + 1vw, 2.1rem);
+.areas > li {
+  padding-block: clamp(1.15rem, 0.9rem + 0.9vw, 1.75rem);
   border-top: 1px solid var(--line);
 }
-.after {
-  display: grid;
-  gap: 1rem var(--gap);
-  padding-top: clamp(1.35rem, 1rem + 1vw, 2.1rem);
-  border-top: 1px solid var(--line);
+.areas p {
+  margin-top: 0.45rem;
 }
 @media (min-width: 860px) {
-  .ledger > li {
-    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  .scope[data-set="table"] .areas > li {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    column-gap: clamp(2.5rem, 6vw, 6.5rem);
     align-items: baseline;
   }
-  .after {
-    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  .scope[data-set="table"] .areas p {
+    margin-top: 0;
   }
-  .after > * {
+  .scope[data-set="table"] .last {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    column-gap: clamp(2.5rem, 6vw, 6.5rem);
+  }
+  .scope[data-set="table"] .last > * {
     grid-column: 2;
+  }
+  .scope:not([data-set="table"]) {
+    grid-template:
+      "head areas" auto
+      "last areas" 1fr / minmax(0, 5fr) minmax(0, 7fr);
+  }
+  .scope:not([data-set="table"]) .scopeHead {
+    grid-area: head;
+  }
+  .scope:not([data-set="table"]) .areas {
+    grid-area: areas;
+  }
+  .scope:not([data-set="table"]) .last {
+    grid-area: last;
+    align-self: end;
+  }
+  .scope[data-set="beside"] .areas > li:first-child {
+    padding-top: 0.55rem;
+    border-top: 0;
+  }
+  .scope[data-set="pairs"] .areas {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(2.25rem, 1.4rem + 2.4vw, 3.75rem) clamp(2rem, 4vw, 4rem);
+    padding-top: 0.55rem;
+  }
+  .scope[data-set="pairs"] .areas > li {
+    padding: 0;
+    border: 0;
   }
 }
 
@@ -460,7 +523,54 @@
   grid-column: 1 / 6;
 }
 
+/* ---- A fold --------------------------------------------------------------- */
+.foldHead {
+  position: relative;
+}
+.foldHead > button {
+  display: none;
+}
+@media (max-width: 699px) and (scripting: enabled) {
+  .foldHead {
+    display: flex;
+    align-items: center;
+    min-height: 60px;
+  }
+  .foldHead h2 {
+    padding-right: 2.5rem;
+    font-size: var(--t-title);
+    font-weight: 510;
+    letter-spacing: -0.028em;
+  }
+  /* The whole line is the button. */
+  .foldHead > button {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    cursor: pointer;
+  }
+  .foldHead svg {
+    flex: none;
+    width: 14px;
+    height: 14px;
+    color: var(--ink-3);
+    transition: transform var(--m-interface) var(--e-settle);
+  }
+  .fold[data-open="true"] .foldHead svg {
+    transform: rotate(45deg);
+  }
+  .fold:not([data-open="true"], :target, :target .fold) .foldBody,
+  .fold[data-open="false"] .foldBody {
+    display: none;
+  }
+}
+
 /* ---- Onward -------------------------------------------------------------- */
+.onwardTitle {
+  margin-bottom: clamp(1.75rem, 1.2rem + 1.6vw, 3rem);
+}
 .onward {
   display: grid;
   gap: 2rem var(--gap);
@@ -496,6 +606,9 @@
 }
 /* On a phone each group runs on as lines of links, still a thumb tall. */
 @media (max-width: 699px) {
+  .onwardTitle {
+    margin-bottom: 0;
+  }
   .onward {
     gap: 1.6rem;
   }
@@ -558,6 +671,7 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .ask summary svg,
+  .foldHead svg,
   .link,
   .transport {
     transition: none;

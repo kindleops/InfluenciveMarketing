@@ -25,7 +25,7 @@ const AREAS = [
   { title: "Documents and inboxes", text: "Email, PDFs and forms read, sorted and turned into fields, then checked against your records." },
   { title: "Integrations", text: "Results land in the systems your team already works in: the CRM, the help desk, accounting, ERP and scheduling." },
   { title: "Rules and models", text: "Rules for anything predictable; a model only for the step that needs judgment, and a fallback for when it cannot answer." },
-  { title: "Approval and exceptions", text: "A person before money moves or a customer hears back, and a queue with a named owner for anything uncertain." },
+  { title: "Approval and exceptions", text: "You set how sure it must be and how much a mistake may cost. Anything past either limit waits for a person, in a queue with a named owner." },
   { title: "Evaluation and cost", text: "Every change tested on real examples. Every run logged with what it cost, and an alert when one fails." },
 ];
 
@@ -35,15 +35,15 @@ export function AiPage() {
     <>
       <ServiceLd slug={SLUG} />
       <Optic>
-        <Opening lead="Inboxes, invoices and forms handled end&nbsp;to&nbsp;end, with a person on anything costly." start={start} />
+        <Opening lead="AI automation for inboxes, invoices and forms, handled end&nbsp;to&nbsp;end, with a person on anything costly." start={start} />
         <Orchestration industry="service" />
         <Room ground="porcelain" id="worth-it" tight aria-labelledby="worth-title">
           <Worth />
         </Room>
         <Room id="scope" tight aria-labelledby="scope-title">
-          <Scope areas={AREAS}>
+          <Scope title="What AI automation covers" areas={AREAS}>
             <div className={s.no}>
-              <h3 className={o.small}>Not the right fit if you want</h3>
+              <h3 className={o.title}>Not the right fit if you want</h3>
               <ul role="list">
                 <li>A model acting on customers or money with no checkpoint.</li>
                 <li>A process that changes every month, or that nobody can describe yet.</li>

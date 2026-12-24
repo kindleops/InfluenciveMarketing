@@ -1,6 +1,7 @@
 "use client";
 
 import { Fragment, useCallback, useLayoutEffect, useRef, useState, type ReactNode } from "react";
+import { prefersReducedMotion } from "@/lib/motion";
 import { Transport, useFilm, type Act } from "../film";
 import o from "../optic.module.css";
 import { cost, FATES, place, SAYS, SIZES, STEPS, TOPICS, Word, type Fate, type Placed, type Rule } from "./counts";
@@ -51,7 +52,7 @@ export function Counts({ children }: { children: ReactNode }) {
   const spots = useRef(new Map<string, Spot>());
   const order = all.map((q) => q.id + q.fate).join();
   useLayoutEffect(() => {
-    const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const still = prefersReducedMotion();
     const before = spots.current;
     const now = new Map<string, Spot>();
     const rows = [...(list.current?.children ?? [])] as HTMLElement[];

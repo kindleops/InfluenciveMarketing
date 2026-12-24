@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState, type KeyboardEvent, type RefObject } from "react";
+import { prefersReducedMotion as still } from "@/lib/motion";
 import o from "./optic.module.css";
 
 /*
@@ -12,7 +13,8 @@ import o from "./optic.module.css";
  *   - It plays once, when most of it is on screen, and holds its place
  *     while it is off screen.
  *   - The visitor's hand ends the performance: choosing an act plays that
- *     act and rests, touching a part holds the film there.
+ *     act and rests, touching a part holds the film there, and so does the
+ *     keyboard when it arrives in one.
  *   - Pause and replay are always one 44px control away.
  *   - Under reduced motion nothing plays: every act shows its finished
  *     picture, and every control still works.
@@ -32,14 +34,15 @@ type Options = {
   between?: number;
   /** "finished": the first act is served on its end, and plays from the start once in view. */
   opening?: "start" | "finished";
+  /** How much of it has to be on screen before it starts, 0–1. */
+  starts?: number;
 };
 
 export type Film = ReturnType<typeof useFilm>;
 
-const still = () => typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const after = (from: number, last: number) => Array.from({ length: Math.max(0, last - from) }, (_, i) => from + 1 + i);
 
-export function useFilm(id: string, acts: readonly Act[], { between = 1100, opening = "start" }: Options = {}) {
+export function useFilm(id: string, acts: readonly Act[], { between = 1100, opening = "start", starts = 0.55 }: Options = {}) {
   const last = acts.length - 1;
   const root = useRef<HTMLDivElement>(null);
   const tabs = useRef<(HTMLButtonElement | null)[]>([]);
@@ -75,7 +78,7 @@ export function useFilm(id: string, acts: readonly Act[], { between = 1100, open
         const room = Math.min(e.boundingClientRect.height, window.innerHeight) || 1;
         const seen = e.intersectionRect.height / room;
         setAway(!e.isIntersecting);
-        if (seen < 0.55 || taken.current) return;
+        if (seen < starts || taken.current) return;
         taken.current = true;
         if (opening === "finished") put(0, 0);
         setPlaying(true);
@@ -84,7 +87,7 @@ export function useFilm(id: string, acts: readonly Act[], { between = 1100, open
     );
     io.observe(el);
     return () => io.disconnect();
-  }, [opening, put]);
+  }, [opening, put, starts]);
 
   /* One timer, for the next thing that happens. */
   useEffect(() => {
@@ -208,6 +211,8 @@ export function useFilm(id: string, acts: readonly Act[], { between = 1100, open
     "data-on": act === i ? "" : undefined,
     "aria-hidden": act === i ? undefined : true,
     inert: act !== i,
+    /* An act never leaves from under the control somebody is on. */
+    onFocusCapture: take,
   });
   /** 0–1 through act i, for a tab's own progress. */
   const progress = (i: number) => (i === act ? beats[i] / Math.max(1, acts[i].beats) : beats[i] >= acts[i].beats && (done || i < act) ? 1 : 0);

@@ -30,6 +30,10 @@ const set = (t: string) => t.replace(/'/g, "’").replace(/ — /g, ", ");
 /** Which of the seven signs each step of the plan puts an end to. */
 const ENDS = [[0, 6], [3], [5], [4], [1, 2]];
 
+/* What the work leaves behind. The entry’s own paragraph opens on a flow of inquiries, which nobody can hand over. */
+const OUTCOME =
+  "Marketing and sales work from one set of definitions, which ends most of the arguments about lead quality. Inquiries reach sales quickly, with enough context for a useful first conversation. Reporting shows which programs create opportunities and revenue, so spend can follow them.";
+
 const related = resolveRelated(p.related, path);
 const links = (kinds: string[]) => related.filter((e) => kinds.includes(e.kind)).map((e) => ({ label: e.title, href: e.path }));
 const onward = [
@@ -57,7 +61,7 @@ export function LeadsPage() {
               <Crumbs trail={trail} />
               <div className={h.head}>
                 <h1 id="page-title" className={o.headline}>
-                  B2B lead generation that sales will call back
+                  B2B lead generation, all the way to the sales call
                 </h1>
                 <div className={h.lead}>
                   <p className={o.lede}>{set(p.hero.lead)}</p>
@@ -105,7 +109,7 @@ export function LeadsPage() {
 
             <div id="deliverables" className={s.end}>
               <h2 className={o.headline}>What you have at the end</h2>
-              <p>{set(p.outcome)}</p>
+              <p>{OUTCOME}</p>
             </div>
             <div className={`${s.pair} ${s.lists}`}>
               {[
@@ -131,7 +135,7 @@ export function LeadsPage() {
           <Onward groups={onward} />
         </Room>
         <div className={s.last}>
-          <Close title="Send us the last ten leads sales refused" lead="A person reads every brief and replies with a view on where to start, before anyone talks scope." href={start} sun={30} />
+          <Close title="Tell us why sales refused the last ten leads" lead="The reasons are enough, without names. They usually show where to start." href={start} sun={30} />
         </div>
       </Optic>
     </>

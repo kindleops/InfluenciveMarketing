@@ -20,15 +20,9 @@
     line-height: 1.55;
   }
 }
-/* The board is wider than the text. */
 .wide {
-  width: min(100% - 2 * var(--edge) + 2.5rem, 1600px);
+  width: min(100% - 2 * var(--edge), var(--wide));
   margin: clamp(2.5rem, 2rem + 2.6vw, 4.5rem) auto 0;
-}
-@media (max-width: 760px) {
-  .wide {
-    width: calc(100% - 2 * var(--edge));
-  }
 }
 
 .wrap {
@@ -774,23 +768,9 @@
   }
 }
 
-/* ---- Phones: the steps as a list, the step in focus opened below -------- */
-@media (max-width: 720px) {
-  .toolbar {
-    padding: 10px 12px;
-  }
-  .tools {
-    width: 100%;
-    flex-wrap: wrap;
-  }
-  .toolLabel {
-    display: none;
-  }
-  .switch {
-    width: 100%;
-  }
+/* ---- Too narrow for the board: the steps as a list, the step in focus opened beside or below it -------- */
+@media (max-width: 1179px) {
   .switch button {
-    flex: 1 1 0;
     min-height: 44px;
   }
   .scroller {
@@ -810,8 +790,7 @@
   .note,
   .zoom,
   .minimap,
-  .runTest,
-  .tray {
+  .runTest {
     display: none;
   }
   .nodes {
@@ -919,5 +898,65 @@
   }
   .slack p {
     font-size: 13px;
+  }
+}
+
+/* A tablet has room for both: the steps on the left, the open one beside them. */
+@media (min-width: 721px) and (max-width: 1179px) {
+  .canvas {
+    display: grid;
+    grid-template: auto 1fr / minmax(0, 1fr) minmax(0, 1.3fr);
+    gap: 0 16px;
+    padding: 16px;
+  }
+  .skipNote {
+    align-self: start;
+  }
+  .inspect {
+    grid-area: 1 / 2 / span 2 / auto;
+    align-content: start;
+    gap: 14px;
+    min-height: 0;
+    margin: 0;
+  }
+  .inspect .io,
+  .inspect .slack,
+  .inspect .ports {
+    margin-inline: 16px;
+  }
+  .inspect .io {
+    padding: 14px 16px;
+  }
+  .inspect .io div {
+    grid-template-columns: 5.5rem 1fr;
+    font-size: 15px;
+    line-height: 1.7;
+  }
+  .inspect .slack p,
+  .inspect .slack button {
+    font-size: 15px;
+  }
+  .inspect .slack button {
+    min-height: 44px;
+  }
+}
+
+@media (max-width: 720px) {
+  .toolbar {
+    padding: 10px 12px;
+  }
+  .tools {
+    width: 100%;
+    flex-wrap: wrap;
+  }
+  .toolLabel,
+  .tray {
+    display: none;
+  }
+  .switch {
+    width: 100%;
+  }
+  .switch button {
+    flex: 1 1 0;
   }
 }

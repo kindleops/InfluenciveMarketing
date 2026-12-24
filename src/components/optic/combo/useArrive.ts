@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { prefersReducedMotion } from "@/lib/motion";
 
 export type Arrival = "rest" | "arm" | "in";
 
@@ -16,7 +17,7 @@ export function useArrive<T extends HTMLElement>(share = 0.42) {
   const [state, setState] = useState<Arrival>("rest");
   useEffect(() => {
     const el = ref.current;
-    if (!el || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (!el || prefersReducedMotion()) return;
     if (el.getBoundingClientRect().top < window.innerHeight * 0.88) return;
     let tick = 0;
     const arm = requestAnimationFrame(() => setState("arm"));

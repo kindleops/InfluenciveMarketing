@@ -22,6 +22,10 @@ const TRAIL = [
 /* Counted from the Census Bureau's 2025 list of places, which the picture is drawn from. */
 const LEGEND = "Each light is one of the 31,540 places the Census Bureau lists in the lower 48 states and D.C., brighter the more land it covers.";
 
+/* The credits the makers of the data ask for. */
+const MAPS =
+  "The maps: roads, water and places from the U.S. Census Bureau, 2025. Elevation and aerial imagery courtesy of the U.S. Geological Survey. Sea floor from NOAA, ETOPO1. Terrain in Mexico from INEGI, Continental relief, 2016. Terrain in Canada contains information licensed under the Open Government Licence – Canada.";
+
 export function AustinPage() {
   const [game, software, local] = sentences(p.market.body[2]);
   const note = (i: number) => ({ title: heading(p.landscape[i].title), detail: whole(p.landscape[i].detail) });
@@ -68,15 +72,18 @@ export function AustinPage() {
             { text: p.market.body[1], note: p.landscape[1] },
           ]}
         />
-        <Rules title={`What changes the marketing in ${p.region}`} rules={p.rules} />
+        <Rules title={`What changes the marketing in ${p.region}`} rules={p.rules} updated={p.updated} />
         <Work title={`Industries and services for ${p.city} companies`} sectors={p.sectors} services={p.services} area={p.serviceArea} />
         <Room id="faq" aria-labelledby="faq-title">
           <Questions title={`Questions about ${p.city}`} faqs={p.faqs.map((f) => ({ q: set(f.q), a: set(f.a) }))} />
         </Room>
         <Room id="more" tight aria-labelledby="more-title" style={{ paddingTop: 0 }}>
           <Onward groups={groups} />
+          <div className={o.wrap}>
+            <p className={`${o.fine} ${s.maps}`}>{MAPS}</p>
+          </div>
         </Room>
-        <Close title="Tell us where your buyers are" lead="We reply with what we would do first, and why." href="/start" sun={70} />
+        <Close title="Tell us where your buyers are" lead="Across the country, across town or both. It decides most of what we would do first." href="/start" sun={70} />
       </Optic>
     </>
   );

@@ -18,7 +18,7 @@
   --b-peach: #ffd9bd;
   --b-lav: #c9c2ff;
   --b-ease: cubic-bezier(0.2, 0.7, 0.1, 1);
-  --side: max(var(--k-gutter, 24px), calc((100vw - 1328px) / 2));
+  --side: max(var(--k-gutter, 24px), calc((100vw - var(--k-wide, 1328px)) / 2));
   --head: 348px;
   --gap: 32px;
   --rail: calc(var(--side) + var(--head) + var(--gap));

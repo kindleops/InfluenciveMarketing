@@ -239,6 +239,11 @@
   text-decoration-color: currentColor;
 }
 
+.maps {
+  max-width: 46rem;
+  margin-top: clamp(2.5rem, 4vw, 3.5rem);
+}
+
 /* ---- Tall ----------------------------------------------------------------- */
 /*
  * One photograph, and the words change under it. It rides up with the title

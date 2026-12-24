@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { fmtDate } from "@/components/editorial/Article";
 import type { LocationPage } from "@/content/commercial/types";
 import { industryBySlug, serviceBySlug } from "@/seo/registry";
 import { Room } from "../Optic";
@@ -35,7 +36,7 @@ export function Reading({ title, paragraphs }: { title: string; paragraphs: { te
 }
 
 /** The rules, as a page of law: what it says, then what it changes. The heading stays beside them as they pass. */
-export function Rules({ title, rules }: { title: string; rules: LocationPage["rules"] }) {
+export function Rules({ title, rules, updated }: { title: string; rules: LocationPage["rules"]; updated: string }) {
   return (
     <Room aria-labelledby="rules-title">
       <div className={`${o.wrap} ${m.law}`}>
@@ -53,6 +54,9 @@ export function Rules({ title, rules }: { title: string; rules: LocationPage["ru
               </section>
             );
           })}
+          <p className={o.small}>
+            Last updated <time dateTime={updated}>{fmtDate(updated)}</time>. General information, not legal or tax advice.
+          </p>
         </div>
       </div>
     </Room>

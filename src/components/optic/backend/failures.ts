@@ -57,7 +57,7 @@ const RETRY: Slot[] = [
 const LOST = "The order went through, but the phone lost signal before the reply came back.";
 const AGAIN = "So the app sends it again, and the code has no way to know.";
 const KEY = "The phone now makes a key once, and sends it with every try.";
-const KNOWN = "The key has been here before, so the second try gets the first one's reply.";
+const KNOWN = "The key has been here before, so the second try gets the first one’s reply.";
 const retry: Beat[] = [
   { phase: "before", out: 0, ms: 700, say: "A shopper taps Place order." },
   { phase: "before", at: 1, who: "First try", out: 0, ms: 420, say: "A shopper taps Place order." },
@@ -86,11 +86,11 @@ const OUTAGE: Slot[] = [
   both("async function placeOrder(cart: Cart) {"),
   both("  const order = await orders.insert(cart);"),
   both("  await payments.charge(order);"),
-  { before: "  await crm.update(order);", after: '  await outbox.add("order.placed", order);' },
+  { before: "  await crm.update(order);", after: '  await orders.paid(order, { outbox: "crm" });' },
   both("  return created(order);"),
   both("}"),
   { after: "" },
-  { after: 'outbox.on("order.placed", async (order) => {' },
+  { after: 'outbox.on("crm", async (order) => {' },
   { after: "  await crm.update(order);" },
   { after: "}, { retry: backoff });" },
 ];
@@ -106,8 +106,8 @@ export const WAITING = MINUTES.reduce<number[]>((w, n, m) => {
   w.push(down ? before + n : Math.max(0, before + n - 14));
   return w;
 }, []);
-const CRM = "The CRM stops answering at 10:09. Every checkout waits on it, then fails.";
-const OUTBOX = "Now the order is saved with a note to tell the CRM later, and the shopper is done.";
+const CRM = "The CRM stops answering at 10:09. The card is charged, then checkout waits on the CRM and fails.";
+const OUTBOX = "Now one write marks the order paid and leaves a note for the CRM, and the shopper is done.";
 const DRAIN = "The CRM comes back at 10:31. The updates it missed are sent, oldest first.";
 const outage: Beat[] = [
   { phase: "before", out: 0, ms: 600, say: "Saturday morning, orders coming in. Each one updates the CRM before the shopper gets an answer." },
@@ -148,7 +148,7 @@ export const BATCHES = Math.ceil(ROWS / 5000);
 /** Orders placed in each two seconds of a minute and a half. */
 export const SECONDS = [1, 0, 1, 1, 0, 1, 2, 0, 1, 1, 0, 1, 1, 0, 1, 0, 2, 1, 0, 1, 1, 0, 1, 1, 0, 2, 1, 0, 1, 0, 1, 1, 0, 1, 2, 0, 1, 1, 0, 1, 0, 1, 1, 0, 1];
 export const LOCK: [number, number] = [7, 31];
-const HELD = "The first line locks the table, and nothing lets go until the last. Every checkout waits.";
+const HELD = "The alter table takes a lock, and nothing lets go until commit. Every checkout waits.";
 const BATCH = "The same change in small, finished steps. No step holds the table for long.";
 const migration: Beat[] = [
   { phase: "before", out: 0, ms: 600, say: "A new column on a table of 1,284,000 orders, with the store open." },
@@ -174,7 +174,7 @@ export const FAILURES: Failure[] = [
   { key: "outage", label: "Outage", file: "orders/place.ts", lang: "ts", slots: OUTAGE, beats: outage, broke: 7, fixed: 8, verdict: (b) => {
     const n = placed(b.out);
     if (!n) return { text: "Taking orders" };
-    return b.phase === "before" ? { text: `${n} sales lost`, bad: true } : { text: `${n} sales kept` };
+    return b.phase === "before" ? { text: `${n} charged, then refused`, bad: true } : { text: `${n} charged and confirmed` };
   } },
   { key: "migration", label: "Migration", file: "migrations/0058_pickup_windows.sql", lang: "sql", slots: MIGRATION, beats: migration, broke: 7, fixed: 8, verdict: (b) => {
     const shut = 2 * Math.max(0, Math.min(b.out, LOCK[1]) - LOCK[0]);

@@ -86,14 +86,21 @@ function Badge({ t = "muted", children }: { t?: "ok" | "warn" | "bad" | "info" |
   );
 }
 
-/* The message above the bot's in a channel: a colleague's, which differs from
-   channel to channel. */
+/* The messages above the bot's in a channel: colleagues', in an order that
+   differs from channel to channel. */
 const FILLERS = [
   { who: "Sasha Brandt", c: "s", text: "Thanks, all. Picking this up after lunch." },
   { who: "Theo Lindqvist", c: "t", text: "Moving standup to 9:30 tomorrow, same link." },
   { who: "Ines Moreau", c: "i", text: "Notes from the review are pinned in this channel." },
 ];
-const fillerFor = (channel: string) => FILLERS[[...channel].reduce((n, ch) => (n * 31 + ch.charCodeAt(0)) % 1009, 0) % FILLERS.length];
+/** What the channel already held: three messages, the last of them just before the bot's. */
+function chatter(channel: string, last: string) {
+  const at = [...channel].reduce((n, ch) => (n * 31 + ch.charCodeAt(0)) % 1009, 0) % FILLERS.length;
+  const [h, m, half] = last.split(/[: ]/);
+  const end = (+h % 12) * 60 + +m + (half === "PM" ? 720 : 0);
+  const clock = (min: number) => `${Math.floor(min / 60) % 12 || 12}:${String(min % 60).padStart(2, "0")} ${min < 720 ? "AM" : "PM"}`;
+  return [96, 41, 0].map((ago, i) => ({ ...FILLERS[(at + 1 + i) % FILLERS.length], time: clock(end - ago) }));
+}
 
 const initials = (s: string) =>
   s
@@ -656,7 +663,6 @@ export function AppBody({ screen: x }: { screen: Screen }) {
 
     /* ---- Slack ------------------------------------------------------- */
     case "chat": {
-      const filler = fillerFor(x.channel);
       return (
         <div className={a.slack}>
           <div className={a.skRail}>
@@ -698,17 +704,19 @@ export function AppBody({ screen: x }: { screen: Screen }) {
               </span>
             </header>
             <div className={a.skMsgs}>
-              <div className={a.skMsg}>
-                <span className={a.skAv} data-c={filler.c}>
-                  {initials(filler.who)}
-                </span>
-                <div>
-                  <p>
-                    <b>{filler.who}</b> <small>{x.before ?? "1:48 PM"}</small>
-                  </p>
-                  <p>{filler.text}</p>
+              {chatter(x.channel, x.before ?? "1:48 PM").map((m) => (
+                <div key={m.who} className={a.skMsg}>
+                  <span className={a.skAv} data-c={m.c}>
+                    {initials(m.who)}
+                  </span>
+                  <div>
+                    <p>
+                      <b>{m.who}</b> <small>{m.time}</small>
+                    </p>
+                    <p>{m.text}</p>
+                  </div>
                 </div>
-              </div>
+              ))}
               <div className={a.skMsg} data-after="post">
                 <span className={a.skAv} data-c="bot">
                   <Icon n="bolt" size={15} />

@@ -190,7 +190,7 @@ export const combosB: ComboPage[] = [
           "Advertising labels, prior-results disclaimers, the responsible attorney and office, and jurisdiction notices set per state in the templates, so a page written next year carries them without anyone checking a list.",
       },
       {
-        title: "Practice pages in the client's words",
+        title: "Practice pages in the client’s words",
         detail:
           "Someone whose work permit is about to lapse searches in those words, not in form numbers. Each page answers the question as it is asked, explains how such a matter usually unfolds and names the lawyer who handles it, in every language the firm works in.",
       },
@@ -209,7 +209,7 @@ export const combosB: ComboPage[] = [
       {
         title: "Results and testimonials added in a hurry",
         detail:
-          "A verdict page or a quote from a client published without the disclaimer or consent the firm's states require turns the website into a disciplinary exhibit.",
+          "A verdict page or a quote from a client published without the disclaimer or consent the firm’s states require turns the website into a disciplinary exhibit.",
       },
       {
         title: "A theme loaded with plugins",

@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import o from "@/components/optic/optic.module.css";
+import { prefersReducedMotion as still } from "@/lib/motion";
 import s from "./product.module.css";
 
 /*
@@ -32,9 +33,7 @@ const ALL: At[] = SLIPS.map(() => 2);
 const DAYS = ["Mon 14", "Tue 15", "Wed 16", "Thu 17", "Fri 18", "Sat 19", "Sun 20", "Mon 21", "Tue 22", "Wed 23", "Thu 24", "Fri 25", "Sat 26", "Sun 27"];
 
 const FLIGHT = 900;
-const LANDS = 620;
-
-const still = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const LANDS = 600;
 
 export function ProductMoment({ children }: { children: ReactNode }) {
   const [at, setAt] = useState<At[]>(NONE);
@@ -74,8 +73,9 @@ export function ProductMoment({ children }: { children: ReactNode }) {
         [
           { transform: "none", rotate: tilt, opacity: 1, offset: 0 },
           { transform: "translateY(-14px) scale(1.03)", rotate: "0deg", opacity: 1, offset: 0.2 },
-          { transform: `translate(${x}px, ${y}px) scale(0.72)`, rotate: "0deg", opacity: 1, offset: 0.78 },
-          { transform: `translate(${x}px, ${y}px) scale(0.66)`, rotate: "0deg", opacity: 0, offset: 1 },
+          // It is paper until it lands; only then does the place take it in.
+          { transform: `translate(${x}px, ${y}px) scale(0.66)`, rotate: "0deg", opacity: 1, offset: 0.9 },
+          { transform: `translate(${x}px, ${y}px) scale(0.62)`, rotate: "0deg", opacity: 0, offset: 1 },
         ],
         { duration: FLIGHT, easing: "cubic-bezier(0.5, 0, 0.15, 1)", fill: "forwards" },
       ).onfinish = () => sheet.remove();

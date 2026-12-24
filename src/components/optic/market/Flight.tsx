@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type PointerEvent, type ReactNode } from "react";
+import { prefersReducedMotion } from "@/lib/motion";
 import o from "../optic.module.css";
 import { useFilm, type Act } from "../film";
 import type { Climb } from "./climb";
@@ -108,7 +109,7 @@ export function Flight({ children, question, country, metro, towns, place }: Pro
   const sky = useRef<HTMLDivElement>(null);
   const now = useRef({ up, over });
   useEffect(() => {
-    if (!more || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (!more || prefersReducedMotion()) return;
     let gone = false;
     const tall = window.matchMedia(TALL);
     const drop = () => {

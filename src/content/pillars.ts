@@ -40,7 +40,7 @@ export const PILLARS: Pillar[] = [
     step: 0,
     promise: "Software that holds the work together.",
     plain:
-      "The web apps, portals, APIs and data your team and customers use every day. Built to be fast, accessible and easy to change, so the systems on top of them have something solid to stand on.",
+      "The web apps, portals, APIs and data your team and customers use every day. They are fast, accessible and easy to change, so the systems on top of them have something solid to stand on.",
     character: "Structural, exact, quiet. Blueprint lines and hard edges.",
     light: "cobalt",
     capabilities: [
@@ -76,7 +76,7 @@ export const PILLARS: Pillar[] = [
       { name: "AI agents", detail: "Agents that call a small set of well-defined tools, with permissions, approvals and evaluations." },
       { name: "Workflow automation", detail: "Flows across the tools you already pay for, in n8n, Make or custom code." },
       { name: "Retrieval and LLM features", detail: "Answers grounded in your own documents, with citations and refusal when unsure." },
-      { name: "Human in the loop", detail: "Approval steps where a person decides, with the model's reasoning attached." },
+      { name: "Human in the loop", detail: "Approval steps where a person decides, with the model’s reasoning attached." },
       { name: "Evaluation", detail: "Test sets of realistic cases run before launch and on every change." },
       { name: "Observability", detail: "A record of every run: inputs, tool calls, cost, outcome and who approved it." },
     ],

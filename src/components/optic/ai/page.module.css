@@ -1,16 +1,29 @@
-/* When to say no: the last word of what the work covers. */
+/* When to say no: the last row of what the work covers. */
+.no {
+  padding-top: clamp(1.15rem, 0.9rem + 0.9vw, 1.75rem);
+  border-top: 1px solid var(--line);
+}
 .no ul {
   display: grid;
-  gap: 0.9rem;
-  margin: 0.9rem 0 0;
+  gap: 0.6rem;
+  margin: 0.6rem 0 0;
   padding: 0;
   list-style: none;
 }
 .no li {
-  max-width: 34ch;
-  color: var(--ink);
-  font-size: var(--t-sub);
-  line-height: 1.36;
-  letter-spacing: -0.015em;
+  max-width: 62ch;
+  color: var(--ink-2);
+  line-height: 1.6;
   text-wrap: pretty;
+}
+@media (min-width: 860px) {
+  .no {
+    display: grid;
+    grid-column: 1 / -1 !important;
+    grid-template-columns: subgrid;
+    align-items: baseline;
+  }
+  .no ul {
+    margin: 0;
+  }
 }

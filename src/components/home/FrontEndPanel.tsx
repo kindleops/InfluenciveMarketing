@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { prefersReducedMotion } from "@/lib/motion";
 import s from "./engineering.module.css";
 import { useScrollEdges } from "./useScrollEdges";
 
@@ -80,7 +81,7 @@ export function FrontEndPanel() {
   }, [view]);
 
   useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (prefersReducedMotion()) return;
     const el = root.current;
     if (!el) return;
     const io = new IntersectionObserver(

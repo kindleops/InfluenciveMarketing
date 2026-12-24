@@ -61,7 +61,7 @@ export const paidSearchEconomics: Research = {
     ] } },
     { type: "p", text: "Sales capacity and speed of follow-up belong in the same model. A qualified rate is not a fixed property of the traffic; it depends on how quickly and how well someone picks up the lead. Assume slow follow-up drops the qualified rate from two in five to one in four. With nothing else changed, the allowable cost per lead falls from $540 to about $338, and the allowable cost per click from $27 to about $17." },
     { type: "p", text: "That is why buying more leads than the team can work quickly is not growth. Past a certain volume, each extra lead waits longer, qualifies less often, and quietly lowers the ceiling for every lead before it. The right paid search budget is partly a question of how many conversations the sales team can hold well each week." },
-    { type: "pullquote", text: "A cost-per-lead target nobody derived from the value of a customer isn't a target. It's a guess with a decimal point." },
+    { type: "pullquote", text: "The same click is worth $27 when sales follows up quickly, and about $17 when it does not." },
 
     { type: "h2", text: "Don't let the platform optimize on raw leads" },
     { type: "p", text: "Automated bidding optimizes toward whatever conversion you tell it counts. If that is a form submission, it will get very good at finding people who submit forms. In high-ticket services, many of those people are students, job seekers, vendors, people outside the service area, or buyers with a fraction of the budget." },

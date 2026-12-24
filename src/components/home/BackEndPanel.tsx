@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
+import { prefersReducedMotion } from "@/lib/motion";
 import s from "./engineering.module.css";
 
 /*
@@ -191,7 +192,7 @@ export function BackEndPanel() {
   const get = useCallback(() => (sim.current ??= fresh()), []);
 
   useEffect(() => {
-    motion.current = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    motion.current = !prefersReducedMotion();
     const el = root.current;
     if (!el) return;
     const io = new IntersectionObserver(

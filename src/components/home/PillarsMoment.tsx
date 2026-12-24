@@ -5,6 +5,7 @@ import { useEffect, useRef, useState, type CSSProperties, type KeyboardEvent, ty
 import { Arrow } from "@/components/ui/Button";
 import { PILLARS } from "@/content/pillars";
 import o from "@/components/optic/optic.module.css";
+import { prefersReducedMotion } from "@/lib/motion";
 import s from "./pillars.module.css";
 
 /*
@@ -30,7 +31,7 @@ export function PillarsMoment() {
 
   useEffect(() => {
     const el = scene.current;
-    if (!el || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (!el || prefersReducedMotion()) return;
     let armed = false;
     const io = new IntersectionObserver(
       ([e]) => {
@@ -203,7 +204,7 @@ function Mail() {
           </li>
         ))}
       </ul>
-      <p className={s.rule}>Another dock on the same day needs no one. A new address waits for Dana Ortiz.</p>
+      <p className={s.rule}>The agent may change the dock on the same day. A new address goes to Dana Ortiz, who runs operations, to approve.</p>
     </div>
   );
 }

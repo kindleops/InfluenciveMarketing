@@ -2,7 +2,6 @@
 
 import { useState, type ReactNode } from "react";
 import { useFilm, type Act } from "../film";
-import o from "../optic.module.css";
 import s from "./clause.module.css";
 
 /*

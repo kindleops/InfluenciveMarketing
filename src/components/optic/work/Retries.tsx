@@ -16,7 +16,6 @@ const WAITS = [10, 30, 120, 600, 1800, 7200, 21600, 43200];
 /** Seconds after the first try at which each try is made. The first is 0; the last, 20 h 42 min 40 s. */
 const TRIES = WAITS.reduce<number[]>((t, w) => [...t, t[t.length - 1] + w], [0]);
 const DAY = 21 * 3600;
-const LAST = TRIES[TRIES.length - 1];
 const NTH = ["first", "second", "third", "fourth", "fifth", "sixth", "seventh", "eighth"];
 const LONGEST = WAITS[WAITS.length - 1];
 const START = 3 * 3600;

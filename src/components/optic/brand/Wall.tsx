@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, type PointerEvent } from "react";
+import { prefersReducedMotion } from "@/lib/motion";
 import { Lamp } from "./Lamp";
 import { Photo } from "./Photo";
 import { WALL, developed } from "./shots";
@@ -38,7 +39,7 @@ export function Wall({ alt, children }: { alt: string; children: React.ReactNode
 
   useEffect(() => {
     const el = root.current;
-    if (!el || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (!el || prefersReducedMotion()) return;
     if (!window.matchMedia("(hover: none)").matches) {
       const timers: number[] = [];
       let gone = false;

@@ -17,9 +17,9 @@ export function Cadence() {
       <div className={`${o.wrap} ${s.grid}`}>
         <div className={s.words}>
           <h2 id="ship-title" className={o.headline}>
-            Small team, senior people, working software early
+            Working software early, and one person accountable
           </h2>
-          <p className={o.lede}>One accountable lead, the engineers and designers doing the work, and a working version in your hands long before a big launch.</p>
+          <p className={o.lede}>You talk to the engineers and designers doing the work, and have a working version in your hands long before a big launch.</p>
         </div>
         <ol className={s.steps} role="list">
           {STEPS.map(([t, d]) => (

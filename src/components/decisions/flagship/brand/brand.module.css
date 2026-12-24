@@ -16,7 +16,7 @@
 }
 .wrap {
   position: relative;
-  width: min(1320px, 100% - clamp(40px, 7vw, 120px));
+  width: min(var(--k-wide, 1320px), 100% - 2 * var(--k-gutter, clamp(20px, 3.5vw, 60px)));
   margin-inline: auto;
 }
 .sky {
@@ -899,7 +899,7 @@
 }
 .band[data-id="harbeck"] .bandGrid,
 .band[data-id="saggar"] .bandGrid {
-  width: min(1320px, 100% - clamp(40px, 7vw, 120px));
+  width: min(var(--k-wide, 1320px), 100% - 2 * var(--k-gutter, clamp(20px, 3.5vw, 60px)));
   margin-inline: auto;
 }
 /* A heavy line, four columns, and everything hung from it. */

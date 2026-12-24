@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useState, type CSSProperties } from "react";
 import { Button } from "@/components/ui/Button";
+import { prefersReducedMotion } from "@/lib/motion";
 import o from "../optic.module.css";
 import s from "./architecture.module.css";
 
@@ -16,7 +17,7 @@ import s from "./architecture.module.css";
 const LAYERS = [
   { key: "l0", name: "Edge", says: "Checks who is asking, and turns away what it should before it costs anything." },
   { key: "l1", name: "API", says: "Reads the order, and makes sure it happens once however many times it is sent." },
-  { key: "l2", name: "Queue", says: "Holds whatever can wait, so a customer never waits on somebody else's server." },
+  { key: "l2", name: "Queue", says: "Holds whatever can wait, so a customer never waits on somebody else’s server." },
   { key: "l3", name: "Workers", says: "Send the receipt, the kitchen ticket and the CRM update, and try again when one fails." },
   { key: "l4", name: "Database", says: "Keeps the order, the payment and the key together, or keeps none of them." },
 ];
@@ -37,7 +38,7 @@ export function Architecture({ title, lead, start }: { title: string; lead: stri
   const [reach, setReach] = useState(LAYERS.length);
 
   useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (prefersReducedMotion()) return;
     let n = 0;
     let t = 0;
     const step = () => {
@@ -67,7 +68,7 @@ export function Architecture({ title, lead, start }: { title: string; lead: stri
         </h1>
         <p className={o.lede}>{lead}</p>
         <div className={o.actions}>
-          <Button href={start} arrow>
+          <Button href={start} size="lg" arrow>
             Start a project
           </Button>
           <a href="#load" className={o.link}>

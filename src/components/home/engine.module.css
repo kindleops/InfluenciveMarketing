@@ -1017,6 +1017,18 @@ button.row[aria-current] {
     display: none;
   }
 }
+/* A tablet: half a panel each, so the names keep their room and the axis its ends. */
+@media (min-width: 721px) and (max-width: 1000px) {
+  .axis .track > span:nth-child(2),
+  .recent code {
+    display: none;
+  }
+  .recent li {
+    grid-template-columns: minmax(6.6rem, 1fr) auto auto;
+    gap: 10px;
+  }
+}
+
 @media (max-width: 720px) {
   .body {
     grid-template-columns: minmax(0, 1fr);

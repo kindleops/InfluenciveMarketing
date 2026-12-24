@@ -42,9 +42,9 @@ const NODES: Node[] = [
     ms: "0.1 s",
     io: {
       high: [
-        ["company", "Bellweir Logistics"],
-        ["ask", "Book a demo"],
-        ["size", "50–200"],
+        ["company", "Elderfen Nursery"],
+        ["ask", "Phone orders, 9 stores"],
+        ["size", "200–500"],
       ],
       routine: [
         ["company", "Kettleby Supply"],
@@ -62,7 +62,7 @@ const NODES: Node[] = [
     ms: "0.6 s",
     io: {
       high: [
-        ["contact", "Dana Ortiz"],
+        ["contact", "Colette Amory"],
         ["stage", "Lead"],
         ["match", "New record"],
       ],
@@ -83,7 +83,7 @@ const NODES: Node[] = [
     io: {
       high: [
         ["intent", "high_value"],
-        ["why", "Demo ask, 50–200 staff"],
+        ["why", "9 stores, wants a call"],
         ["schema", "Valid"],
       ],
       routine: [
@@ -113,9 +113,9 @@ const NODES: Node[] = [
     ms: "0.9 s",
     io: {
       high: [
-        ["deal", "Bellweir · Discovery"],
+        ["deal", "Elderfen · Discovery"],
         ["owner", OWNER],
-        ["event", "Fri 18 · 10:30"],
+        ["event", "Tue 22 · 2:00"],
       ],
       routine: [],
     },
@@ -273,7 +273,7 @@ function Approval({ st, you, onApprove }: { st: Status; you: boolean; onApprove:
         </span>
       </div>
       <p>
-        <b>High-value lead:</b> Bellweir Logistics, 50–200 staff, wants a demo. Create the deal and book a discovery call?
+        <b>High-value lead:</b> Elderfen Nursery has 9 stores and wants its phone orders handled. Create the deal and book a discovery call?
       </p>
       {decided ? (
         <p className={s.slackDone}>

@@ -10,7 +10,7 @@ export function Reliable() {
       <div className={o.wrap}>
         <div className={s.words}>
           <h2 id="prod-title" className={o.headline}>
-            Impressive in a meeting is easy. <span>Reliable on a Tuesday is the work.</span>
+            What keeps an agent reliable on an ordinary Tuesday
           </h2>
           <p className={o.lede}>Six things every agent we ship has from day one, because a confident wrong answer at scale costs more than the work it saved.</p>
         </div>

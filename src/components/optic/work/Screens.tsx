@@ -1,6 +1,8 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState, type CSSProperties, type KeyboardEvent, type PointerEvent } from "react";
+import { prefersReducedMotion } from "@/lib/motion";
+import { useMediaQuery } from "@/lib/useMediaQuery";
 import o from "../optic.module.css";
 import s from "./screens.module.css";
 import type { Picture } from "./shots";
@@ -27,6 +29,7 @@ export type Step = {
   foot?: boolean;
 };
 
+const HAND = "(max-width: 599px)";
 const slug = (t: string) => t.toLowerCase();
 const Arrow = ({ back }: { back?: boolean }) => (
   <svg viewBox="0 0 14 14" aria-hidden="true">
@@ -41,19 +44,19 @@ export function Screens({ steps }: { steps: Step[] }) {
   const root = useRef<HTMLDivElement>(null);
   const from = useRef<[number, number] | null>(null);
   const seen = useRef(false);
+  const hand = useMediaQuery(HAND);
 
   const go = useCallback((n: number) => setAt(Math.max(0, Math.min(last, n))), [last]);
 
   /* The neighbors are fetched before they are asked for, once the rail is near. */
   const fetchNear = useCallback(
     (n: number) => {
-      const hand = window.matchMedia("(max-width: 599px)").matches;
       for (const k of [n + 1, n - 1]) {
         const p = steps[k];
         if (p) new Image().src = (hand && p.mobile ? p.mobile : p.shot).src;
       }
     },
-    [steps],
+    [steps, hand],
   );
   useEffect(() => {
     if (seen.current) return fetchNear(at);
@@ -95,7 +98,7 @@ export function Screens({ steps }: { steps: Step[] }) {
     const el = rail.current;
     const li = el?.children[at] as HTMLElement | undefined;
     if (!el || !li || el.scrollWidth <= el.clientWidth) return;
-    const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const calm = prefersReducedMotion();
     el.scrollTo({ left: li.offsetLeft - parseFloat(getComputedStyle(el).paddingLeft), behavior: calm ? "auto" : "smooth" });
   }, [at]);
 
@@ -155,10 +158,9 @@ export function Screens({ steps }: { steps: Step[] }) {
         onPointerCancel={() => (from.current = null)}
       >
         <picture key={step.station}>
-          {step.mobile && <source media="(max-width: 599px)" srcSet={step.mobile.src} />}
+          {step.mobile && <source media={HAND} srcSet={step.mobile.src} />}
           {/* A plain img: the capture is placed by hand, at its own pixels. */}
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={step.shot.src} alt={step.shot.alt} loading="lazy" decoding="async" draggable={false} />
+          <img src={step.shot.src} alt={(hand && step.mobile ? step.mobile : step.shot).alt} loading="lazy" decoding="async" draggable={false} />
         </picture>
       </div>
     </div>

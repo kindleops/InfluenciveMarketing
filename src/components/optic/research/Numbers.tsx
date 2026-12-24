@@ -1,6 +1,7 @@
 "use client";
 
 import { createContext, use, useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { prefersReducedMotion as still } from "@/lib/motion";
 import { DEFAULTS, FIELDS, KEYS, clamp, fmt, parse, top, work, type Chain, type Key, type Values } from "./model";
 
 /*
@@ -29,7 +30,6 @@ const Ctx = createContext<Numbers | null>(null);
 export const useNumbers = () => use(Ctx)!;
 
 const texts = (v: Values) => Object.fromEntries(KEYS.map((k) => [k, fmt(v[k])])) as Record<Key, string>;
-export const still = () => typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 /** Six values that travel together, ease-out, always toward their target. */
 function useGlide(v: Values, direct: boolean, ms = 420) {

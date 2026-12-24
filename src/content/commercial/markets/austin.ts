@@ -12,7 +12,7 @@ export const austin: LocationPage = {
     "austin startup marketing",
     "round rock marketing agency",
   ],
-  updated: "2026-09-29",
+  updated: "2026-12-24",
   city: "Austin",
   region: "Texas",
   regionCode: "TX",
@@ -22,7 +22,7 @@ export const austin: LocationPage = {
   area: "South",
   hero: {
     eyebrow: "Austin · Texas",
-    title: ["Your buyers aren't in Austin.", "Your competitors for attention are."],
+    title: ["Marketing for Austin companies,", "across the country or across town"],
     lead:
       "Most Austin software companies sell nationally, while local service businesses compete in a region that grew faster than its roads. For both, we build the positioning, search, paid media and measurement that decide who gets the pipeline.",
   },
@@ -67,7 +67,7 @@ export const austin: LocationPage = {
     },
     {
       industry: "healthcare",
-      note: "Health-tech companies and growing provider groups serving a fast-growing, well-insured population.",
+      note: "Health-tech companies, and provider groups adding locations as the region grows.",
     },
     {
       industry: "real-estate",
@@ -78,7 +78,7 @@ export const austin: LocationPage = {
     {
       title: "The Texas Data Privacy and Security Act",
       detail:
-        "Texas's comprehensive privacy law gives residents rights to opt out of targeted advertising, data sales and certain profiling, and requires consent before processing sensitive data. Unlike several other state laws, it has no simple revenue or volume threshold, so many smaller SaaS companies are covered. Consent banners, cookie tools and ad-platform settings should reflect it.",
+        "Texas's comprehensive privacy law gives residents rights to opt out of targeted advertising, data sales and certain profiling, and requires consent before processing sensitive data. It sets no revenue figure of its own. Instead it generally exempts businesses that the U.S. Small Business Administration counts as small, though even those need consent before they sell sensitive data. Ask counsel which side of that line you are on. If you are covered, consent banners, cookie tools and ad-platform settings should reflect it.",
     },
     {
       title: "Biometric identifiers need explicit handling",

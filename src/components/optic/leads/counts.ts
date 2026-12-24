@@ -35,7 +35,7 @@ export const INQUIRIES: Inquiry[] = [
   { id: "rival", asked: "Could you send me the full price list?", from: "Product manager, HR software company", people: 90, say: 0, ours: true },
   { id: "hospital", asked: "Can three unions each keep their own overtime rule?", from: "Payroll manager, hospital group", people: 880, say: 1, ours: true, buyer: "a hospital group with three unions" },
   { id: "germany", asked: "Do you run payroll in Germany?", from: "HR manager, engineering firm", people: 1200, say: 1, ours: false },
-  { id: "courier", asked: "We go from 160 people to 260 by summer. Will it keep up?", from: "General manager, courier company", people: 160, say: 2, ours: true, buyer: "a growing courier company" },
+  { id: "courier", asked: "We go from 160 people to 260 by summer. Will it keep up?", from: "General manager, courier company", people: 160, say: 2, ours: true, buyer: "a growing courier" },
   { id: "food", asked: "Can supervisors approve shift swaps from a phone?", from: "Operations director, food distributor", people: 640, say: 2, ours: true, buyer: "a food distributor with 640 people" },
   { id: "october", asked: "We signed with someone in October. How do you compare?", from: "HR director, retailer", people: 450, say: 2, ours: true },
 ];
@@ -107,11 +107,12 @@ export function cost(r: Rule) {
   const last = reached.at(-1)!.at!;
   const total = INQUIRIES.filter((q) => q.buyer).length;
 
-  const said = [
-    reached.length === 1 ? `One buyer is called at ${last}` : `${reached.length === total ? `All ${WORDS[total]}` : Word(reached.length)} buyers are called ${last === startOf(0) ? "at" : "by"} ${last}`,
+  const called = reached.length === 1 ? `One buyer is called at ${last}` : `${reached.length === total ? `All ${WORDS[total]}` : Word(reached.length)} buyers are called ${last === startOf(0) ? "at" : "by"} ${last}`;
+  const price = [
     nowhere ? `${WORDS[nowhere]} ${nowhere === 1 ? "call goes" : "calls go"} nowhere` : !declined.length && "no call is wasted",
-    guided.length === 1 ? `${guided[0].buyer} gets a guide instead` : guided.length > 1 && `${WORDS[guided.length]} more get a guide instead`,
+    guided.length === 1 ? `${guided[0].buyer} gets a guide` : guided.length > 1 && `${WORDS[guided.length]} more get a guide`,
     declined.length > 0 && `you have turned away ${declined.map((q) => q.buyer).join(" and ")}`,
   ].filter((t): t is string => Boolean(t));
-  return { calls, reached: reached.length, nowhere, last, guided: guided.map((q) => q.id), declined: declined.map((q) => q.id), text: `${said.slice(0, -1).join(", ")}, and ${said.at(-1)}.` };
+  const [first, ...rest] = [price.length > 1 ? `${price.slice(0, -1).join(", ")} and ${price.at(-1)}` : price[0]].join("");
+  return { calls, reached: reached.length, nowhere, last, guided: guided.map((q) => q.id), declined: declined.map((q) => q.id), text: `${called}. ${first.toUpperCase()}${rest.join("")}.` };
 }

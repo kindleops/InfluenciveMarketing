@@ -9,7 +9,8 @@
   padding-inline: max(var(--edge), (100% - var(--wide)) / 2);
 }
 .moment {
-  --left: max(var(--edge), (100% - var(--wide)) / 2);
+  /* From the window, not from this grid's own column, which is where it is used. */
+  --left: max(var(--edge), (100vw - var(--wide)) / 2);
   display: grid;
   gap: clamp(1.75rem, 1.2rem + 2.4vw, 3.5rem) clamp(1.5rem, 3vw, 3.5rem);
   margin-top: clamp(1.25rem, 0.9rem + 1.5vw, 2.5rem);

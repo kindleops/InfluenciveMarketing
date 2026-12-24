@@ -46,6 +46,7 @@
 .tabs button {
   position: relative;
   flex: none;
+  min-width: 44px;
   height: 44px;
   color: var(--ink-3);
   font-size: var(--t-body);
@@ -88,7 +89,14 @@
 }
 
 /* ---- The surface ------------------------------------------------------------- */
+/* A dark instrument on the pale floor: inside it the night's own inks. */
 .panel {
+  --ink: #f4f4f7;
+  --ink-2: rgb(240 240 248 / 0.7);
+  --ink-3: rgb(240 240 248 / 0.58);
+  --line: rgb(240 240 255 / 0.12);
+  --focus: rgb(222 212 252);
+  color: var(--ink);
   min-width: 0;
   margin-top: clamp(1.5rem, 1.1rem + 1.4vw, 2.5rem);
   overflow: hidden;
@@ -97,8 +105,9 @@
   box-shadow:
     inset 0 0 0 1px rgb(236 234 255 / 0.1),
     inset 0 1px 0 rgb(255 255 255 / 0.09),
-    0 1px 2px rgb(0 0 0 / 0.4),
-    0 40px 80px -44px rgb(0 0 0 / 0.9);
+    0 2px 4px rgb(24 26 60 / 0.16),
+    0 18px 36px -14px rgb(24 26 60 / 0.3),
+    0 60px 90px -44px rgb(24 26 60 / 0.5);
 }
 /* (.panel .jobs: the site's reset for role="list" outranks a single class.) */
 .panel .jobs {

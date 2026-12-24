@@ -1,11 +1,11 @@
 import Link from "next/link";
 import { BrandStudio } from "@/components/decisions/flagship/brand/BrandStudio";
 import { Button } from "@/components/ui/Button";
+import { Fold } from "../Fold";
 import { Crumbs, Optic, Questions, Room, Scope } from "../Optic";
 import o from "../optic.module.css";
 import { ServiceLd, serviceLinks } from "../service";
 import { Flood } from "./Flood";
-import { FirstAnswer, Fold } from "./Fold";
 import { HouseLights } from "./HouseLights";
 import { Photo } from "./Photo";
 import { FUNNEL } from "./shots";
@@ -31,7 +31,7 @@ const AREAS = [
   { title: "Brand strategy", text: "Research with customers, prospects and leadership, to settle who the brand is for and what it has to do for the business." },
   { title: "Positioning", text: "The category you compete in, what buyers compare you with, and why they should choose you, checked against how customers describe that choice." },
   { title: "Naming support", text: "Criteria, candidates and preliminary screening. Your counsel clears the trademark before any name is adopted." },
-  { title: "Visual identity", text: "Designed to work at every size and inside digital products, as well as on a slide." },
+  { title: "Visual identity", text: "Logo, typography, color and layout that hold up at every size, inside digital products as well as on a slide." },
   { title: "Messaging framework", text: "Value propositions by audience, and a voice with examples of what to write and what to avoid, so anyone on the team can use it." },
   { title: "Living guidelines", text: "Published as a site or inside your design tools, with a named owner and a way to extend them." },
 ];
@@ -67,6 +67,7 @@ export function BrandPage() {
           <div className={`${o.wrap} ${s.words}`}>
             <Crumbs
               trail={[
+                { name: "Home", path: "/" },
                 { name: "Services", path: "/services" },
                 { name: p.name, path },
               ]}
@@ -114,9 +115,9 @@ export function BrandPage() {
         </section>
 
         <Room ground="porcelain" id="included" aria-labelledby="scope-title" className={s.included}>
-          <Scope title="What is included" areas={AREAS} />
+          <Scope title="What is included" areas={AREAS} set="beside" />
           <div className={`${o.wrap} ${s.spread}`}>
-            <Fold id="process" title="In this order" className={o.headline}>
+            <Fold id="process" title="In this order" className={o.headline} section={s.fold}>
               <ol role="list">
                 {STEPS.map((x) => (
                   <li key={x.title}>
@@ -125,8 +126,11 @@ export function BrandPage() {
                   </li>
                 ))}
               </ol>
+              <p className={o.small}>
+                {p.engagement.model}. {p.engagement.duration}.
+              </p>
             </Fold>
-            <Fold id="fit" title="Who it is for" className={o.headline}>
+            <Fold id="fit" title="Who it is for" className={o.headline} section={s.fold}>
               <h3 className={o.sub}>Not the right fit</h3>
               <ul role="list">
                 {p.fit.notFor.map((x) => (
@@ -153,10 +157,9 @@ export function BrandPage() {
         <Room className={s.rest}>
           <section id="faq" aria-labelledby="faq-title">
             <Questions faqs={p.faqs} />
-            <FirstAnswer />
           </section>
           <div className={o.wrap}>
-            <Fold id="related" title="Keep reading" className={o.title}>
+            <Fold id="related" title="Keep reading" className={o.title} section={s.fold}>
               <div className={o.onward}>
                 {reading.map((g) => (
                   <nav key={g.label} aria-label={`Keep reading: ${g.label}`}>
@@ -181,7 +184,7 @@ export function BrandPage() {
               <h2 id="close-title" className={o.display}>
                 What is your sentence?
               </h2>
-              <p className={o.lede}>Tell us what the company stands for today, even roughly. We reply with what we would test first.</p>
+              <p className={o.lede}>Tell us what the company stands for today, even roughly. The rough version is the useful one.</p>
               <div className={o.actions}>
                 <Button href={start} size="lg" arrow>
                   Start a project

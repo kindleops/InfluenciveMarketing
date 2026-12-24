@@ -1,8 +1,9 @@
 "use client";
 
+import { prefersReducedMotion } from "@/lib/motion";
 import { useEffect, useRef } from "react";
 import { FIELDS, LINKS, MAKES, money, snap, type Key } from "./model";
-import { still, useNumbers } from "./Numbers";
+import { useNumbers } from "./Numbers";
 import { Sentence, Track } from "./Rate";
 import s from "./dock.module.css";
 
@@ -28,7 +29,7 @@ export function Dock({ open, onClose }: { open: number | null; onClose: () => vo
     const r = row.getBoundingClientRect();
     const floor = window.innerHeight - dock.offsetHeight - 28;
     const by = r.bottom > floor ? r.bottom - floor : r.top < 80 ? r.top - 80 : 0;
-    if (by) window.scrollBy({ top: by, behavior: still() ? "auto" : "smooth" });
+    if (by) window.scrollBy({ top: by, behavior: prefersReducedMotion() ? "auto" : "smooth" });
     const io = new IntersectionObserver(([e]) => !e.isIntersecting && close.current(), { rootMargin: "-80px 0px -200px" });
     io.observe(chainEl);
     return () => io.disconnect();

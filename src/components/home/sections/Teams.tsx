@@ -5,7 +5,7 @@ import { TeamAgents } from "../TeamAgents";
 /** Where it helps: agents by department. */
 export function Teams() {
   return (
-    <Room ground="void" aria-labelledby="teams-title">
+    <Room ground="porcelain" aria-labelledby="teams-title">
       <div className={o.wrap}>
         <TeamAgents>
           <h2 id="teams-title" className={o.headline}>
