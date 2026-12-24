@@ -31,7 +31,7 @@ export function Orchestration({ industry, identity }: Props) {
         intro={
           <header className={s.intro}>
             <h2 id="orchestration-title" className={s.h2}>
-              Decide what it may do without asking.
+              Decide what it may do without asking
             </h2>
             <p className={s.lead}>{day.lead}</p>
           </header>

@@ -1,15 +1,37 @@
+.top {
+  min-height: 44px;
+  display: flex;
+  align-items: start;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.top button {
+  flex: none;
+}
 /* The whole width is twenty-one hours. */
 .scale {
   --thumb: 30px;
   --h: clamp(7rem, 15vw, 14rem);
   position: relative;
   margin-top: clamp(2rem, 1.4rem + 2vw, 3.25rem);
-  padding: 0 calc(var(--thumb) / 2);
+}
+.track {
+  position: relative;
+  height: var(--h);
+  margin: 0 calc(var(--thumb) / 2);
+}
+.track::after {
+  content: "";
+  position: absolute;
+  inset: calc(100% + 1px) 0 auto;
+  height: 1px;
+  background: rgb(240 240 255 / 0.28);
 }
 .arcs {
-  display: block;
+  position: absolute;
+  inset: 0;
   width: 100%;
-  height: var(--h);
+  height: 100%;
   overflow: visible;
 }
 .arcs path {
@@ -17,44 +39,51 @@
   stroke: rgb(240 240 255 / 0.2);
   stroke-width: 1.25;
   vector-effect: non-scaling-stroke;
-  transition: stroke 320ms var(--e-fade);
 }
-.arcs path[data-made] {
+/* A wait is drawn while it is being waited: the edge of this layer is the present. */
+.past {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  clip-path: inset(-4px calc(100% - 100% * var(--now)) -8px -4px);
+  animation: hours var(--ms) linear backwards;
+}
+.past[data-held] {
+  animation-play-state: paused;
+}
+@keyframes hours {
+  from {
+    clip-path: inset(-4px calc(100% - 100% * var(--from)) -8px -4px);
+  }
+}
+.past path {
   stroke: rgb(var(--sky-5) / 0.95);
+  stroke-width: 1.75;
 }
 /* The server is away for as long as this line is solid. */
 .down {
   position: absolute;
-  top: var(--h);
-  left: calc(var(--thumb) / 2);
-  width: calc((100% - var(--thumb)) * var(--x));
+  top: 100%;
+  left: 0;
+  width: calc(100% * var(--x));
   height: 3px;
   border-radius: 2px;
   background: linear-gradient(90deg, rgb(var(--sky-3) / 0.9), rgb(var(--sky-3)));
 }
-.scale::after {
-  content: "";
-  position: absolute;
-  top: calc(var(--h) + 1px);
-  left: calc(var(--thumb) / 2);
-  right: calc(var(--thumb) / 2);
-  z-index: -1;
-  height: 1px;
-  background: rgb(240 240 255 / 0.28);
-}
 .try,
 .wait {
   position: absolute;
-  left: calc(var(--thumb) / 2 + (100% - var(--thumb)) * var(--x));
+  left: calc(100% * var(--x));
 }
 .try {
-  top: calc(var(--h) - 12px);
+  top: calc(100% - 12px);
+  z-index: 1;
   width: 2px;
   height: 13px;
   margin-left: -1px;
   background: rgb(240 240 255 / 0.3);
   transition:
-    background-color 200ms var(--e-fade),
+    background-color 160ms var(--e-fade),
     height 320ms var(--e-settle);
 }
 .try[data-state="failed"] {
@@ -62,7 +91,7 @@
 }
 /* The one that gets through goes on past the line. */
 .try[data-state="through"] {
-  z-index: 1;
+  z-index: 2;
   width: 4px;
   height: 52px;
   margin-left: -2px;
@@ -70,18 +99,24 @@
   background: #fff;
 }
 .wait {
-  top: calc(var(--h) - 2.4rem);
+  bottom: 1.1rem;
   color: var(--ink-2);
   font-size: var(--t-small);
+  line-height: 1.3;
   translate: -50% 0;
 }
+.above {
+  bottom: calc(16.4% + 0.35rem);
+}
 .range {
+  /* Reached by keyboard, it comes into view with its answer below it. */
+  scroll-margin-block: 6rem 10rem;
   position: relative;
-  z-index: 2;
+  z-index: 3;
   display: block;
-  width: calc(100% + var(--thumb));
+  width: 100%;
   height: 56px;
-  margin: 2px calc(var(--thumb) / -2) 0;
+  margin: 2px 0 0;
   background: none;
   appearance: none;
   cursor: ew-resize;
@@ -95,14 +130,18 @@
   height: 56px;
   background: none;
 }
+/* The hand of the scale: a peach line down from the hour, and a knob to hold it by. */
+.range {
+  --hand: rgb(244 176 148);
+}
 .range::-webkit-slider-thumb {
   width: var(--thumb);
   height: 56px;
   appearance: none;
   border: 0;
   background:
-    radial-gradient(circle at 50% 38px, rgb(244 176 148) 0 9px, transparent 9.6px),
-    linear-gradient(rgb(244 176 148), rgb(244 176 148)) 50% 0 / 2px 34px no-repeat;
+    radial-gradient(circle at 50% 38px, var(--hand) 0 9px, transparent 9.6px),
+    linear-gradient(var(--hand), var(--hand)) 50% 0 / 2px 34px no-repeat;
 }
 .range::-moz-range-thumb {
   width: var(--thumb);
@@ -110,8 +149,11 @@
   border: 0;
   border-radius: 0;
   background:
-    radial-gradient(circle at 50% 38px, rgb(244 176 148) 0 9px, transparent 9.6px),
-    linear-gradient(rgb(244 176 148), rgb(244 176 148)) 50% 0 / 2px 34px no-repeat;
+    radial-gradient(circle at 50% 38px, var(--hand) 0 9px, transparent 9.6px),
+    linear-gradient(var(--hand), var(--hand)) 50% 0 / 2px 34px no-repeat;
+}
+.range:active {
+  --hand: rgb(255 208 186);
 }
 .range:focus-visible {
   border-radius: 6px;
@@ -126,7 +168,11 @@
   text-wrap: pretty;
 }
 .says span {
-  color: var(--ink-2);
+  opacity: 0;
+}
+.says [data-on] {
+  opacity: 1;
+  transition: opacity var(--m-interface) var(--e-fade);
 }
 @media (min-width: 860px) {
   .foot {
@@ -135,14 +181,71 @@
     justify-content: space-between;
   }
 }
-@media (max-width: 859px) {
+/* Room for the longest answer at each width, so nothing below moves when the hour does. */
+@media (max-width: 1329px) {
   .says {
-    min-height: 4.6em;
+    min-height: 3.36em;
+  }
+}
+@media (max-width: 859px) {
+  .above {
+    display: none;
+  }
+}
+@media (min-width: 810px) and (max-width: 859px) {
+  .says {
+    min-height: 2.24em;
+  }
+}
+/* In the hand it is set like the verdict under the date: what happened on one line, what came of it on two at most. */
+@media (max-width: 599px) {
+  .says {
+    min-height: 4.05em;
+    font-size: min(var(--t-sub), 4.25vw);
+    line-height: 1.35;
+  }
+  .says span {
+    display: block;
+    text-wrap: balance;
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .arcs path,
-  .try {
+  .past {
+    animation: none;
+  }
+  .try,
+  .says [data-on] {
     transition: none;
+  }
+}
+/* The reader's own colors: what has happened in the text color, what has not in gray. */
+@media (forced-colors: active) {
+  .top button {
+    border: 1px solid ButtonText;
+  }
+  .track,
+  .range {
+    --ahead: color-mix(in srgb, CanvasText 50%, Canvas);
+    forced-color-adjust: none;
+  }
+  .range {
+    --hand: Highlight;
+  }
+  .arcs path {
+    stroke: var(--ahead);
+  }
+  .past path {
+    stroke: CanvasText;
+  }
+  .track::after,
+  .try {
+    background: var(--ahead);
+  }
+  .down,
+  .try:is([data-state="failed"], [data-state="through"]) {
+    background: CanvasText;
+  }
+  .wait {
+    color: CanvasText;
   }
 }

@@ -7,7 +7,7 @@ import type { Stage } from "./climb";
  * ("back"), or beside the town where the ground there is dark, before it
  * ("side") or after it ("after").
  */
-/** x, y: where the leader lands. at: where the name stands. heart: the middle of the town, where that is not the same point. quiet: no room for it beside the title on a phone, or on the squarer of the wide screens. */
+/** x, y: where the leader lands. at: where the name stands. heart: the middle of the town, where that is not the same point. quiet: it stands where the words do, and gives way to them (on a phone, only beside the title). */
 export type Mark = { x: number; y: number; at: number | string; as?: "up" | "back" | "side" | "after"; heart?: [number, number]; quiet?: boolean };
 export type Box = [left: number, top: number, width: number, height: number];
 export type Spot = { layer: string; wide: Mark; tall: Mark };
@@ -15,8 +15,8 @@ export type Spot = { layer: string; wide: Mark; tall: Mark };
 /** Rows for the names, in the last of the sky, clear of the site's header and of the title. */
 const A = "max(11.6%, 6.4rem)";
 const B = "max(13.9%, 7.7rem)";
-const T1 = "35.4%";
-const T2 = "37.4%";
+const T1 = "calc(39.4% - 2 * max(1.1rem, 2%))";
+const T2 = "calc(39.4% - max(1.1rem, 2%))";
 const T3 = "39.4%";
 
 export const SPOTS: Record<string, Spot> = {
@@ -25,10 +25,10 @@ export const SPOTS: Record<string, Spot> = {
   "Cedar Park": { layer: "cedar-park", wide: { x: 65.7, y: 33.8, at: B }, tall: { x: 42.4, y: 54.1, at: T2, as: "back" } },
   Georgetown: { layer: "georgetown", wide: { x: 76, y: 31, at: A, as: "back" }, tall: { x: 53.7, y: 51.8, at: T1, as: "back" } },
   Pflugerville: { layer: "pflugerville", wide: { x: 89.5, y: 35.6, at: B }, tall: { x: 67, y: 54.6, at: T3 } },
-  Leander: { layer: "cedar-park", wide: { x: 61.1, y: 32.1, at: B, as: "back" }, tall: { x: 37.3, y: 53.1, at: T3, as: "back", quiet: true } },
+  Leander: { layer: "cedar-park", wide: { x: 61.1, y: 32.1, at: B, as: "back", quiet: true }, tall: { x: 37.3, y: 53.1, at: T3, as: "back", quiet: true } },
   Lakeway: { layer: "lakeway", wide: { x: 49.5, y: 38.2, at: B, quiet: true }, tall: { x: 24.6, y: 57.8, at: T3 } },
   Kyle: { layer: "kyle", wide: { x: 70, y: 62.6, at: 67.4, as: "side", heart: [76, 65] }, tall: { x: 46, y: 72, at: 42.4, as: "side", heart: [51, 72] } },
-  "San Marcos": { layer: "san-marcos", wide: { x: 73.4, y: 95.6, at: 75.4, as: "after", heart: [67, 92] }, tall: { x: 36.5, y: 83.4, at: 79, as: "back", heart: [43, 85] } },
+  "San Marcos": { layer: "san-marcos", wide: { x: 73.4, y: 95.6, at: 75.4, as: "after", heart: [67, 92] }, tall: { x: 36.5, y: 83.4, at: 76, as: "back", heart: [43, 85] } },
 };
 
 /** The town nearest a point on the picture, if one is near. The ground is seen low, so up and down count for more. */

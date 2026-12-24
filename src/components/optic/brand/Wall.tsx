@@ -15,13 +15,16 @@ import s from "./brand.module.css";
  *
  *   pointer    the lamp is held over the picture and follows it
  *   finger     the lamp crosses as the page scrolls; a drag takes hold of it
- *   keyboard   the rail under the picture, a native range
+ *   keyboard   the rail beside the words, a native range
  *
  * On a wide screen it crosses once by itself when it is first seen. Reduced
- * motion leaves it where it reads best, and every control still works.
+ * motion, and a reader who is already here when the script arrives, find it
+ * where it reads best, and every control still works.
  */
-const LAMPS = 5;
+const PLACES = ["far left", "left", "center", "right", "far right"];
+const LAMPS = PLACES.length;
 const REST = 2.7;
+const place = (at: number) => PLACES[Math.round(at)];
 
 export function Wall({ alt, children }: { alt: string; children: React.ReactNode }) {
   const root = useRef<HTMLDivElement>(null);
@@ -34,7 +37,10 @@ export function Wall({ alt, children }: { alt: string; children: React.ReactNode
     const v = Math.max(0, Math.min(LAMPS - 1, at));
     el.style.setProperty("--brand-lamp", v.toFixed(3));
     el.style.setProperty("--glide", `${ms}ms`);
-    if (rail.current) rail.current.value = String(v);
+    if (rail.current) {
+      rail.current.value = String(v);
+      rail.current.setAttribute("aria-valuetext", place(v));
+    }
   }, []);
 
   useEffect(() => {
@@ -43,10 +49,15 @@ export function Wall({ alt, children }: { alt: string; children: React.ReactNode
     if (!window.matchMedia("(hover: none)").matches) {
       const timers: number[] = [];
       let gone = false;
+      let ready = false;
       const step = (at: number, ms: number, wait: number) => timers.push(window.setTimeout(() => !held.current && put(at, ms), wait));
-      put(0, 0);
       const io = new IntersectionObserver(
         ([e]) => {
+          if (!ready) {
+            if (e.isIntersecting) return io.disconnect();
+            ready = true;
+            return put(0, 0);
+          }
           if (e.intersectionRatio < 0.5) return;
           io.disconnect();
           developed(el).then(() => {
@@ -107,11 +118,12 @@ export function Wall({ alt, children }: { alt: string; children: React.ReactNode
       {children}
       <Lamp
         ref={rail}
-        label="Light on the wall, from left to right"
+        label="Light"
         min={0}
         max={LAMPS - 1}
         step={0.1}
         defaultValue={REST}
+        aria-valuetext={place(REST)}
         onChange={(e) => {
           held.current = true;
           put(+e.target.value, 260);

@@ -758,3 +758,13 @@
     height: 22px;
   }
 }
+
+/* Forced colors take the glass away: the bar stands on the page's own ground, and the logo takes the text color. */
+@media (forced-colors: active) {
+  .bar {
+    background: Canvas;
+  }
+  .brand svg {
+    color: CanvasText;
+  }
+}

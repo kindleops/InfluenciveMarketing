@@ -1,13 +1,19 @@
 import o from "../optic.module.css";
 import s from "./log.module.css";
-import type { Picture } from "./shots";
 
 /*
- * The request log at life size: the capture, one screen pixel to one page
- * pixel, cut to the rows around the call that failed. The other rows stand
- * back; nothing in the picture is redrawn.
+ * Three calls of the sandbox run, copied character for character from the
+ * capture of the request log (signpro-dev-requests-desktop; the link opens
+ * it) and set as type, so the call that failed can be read from a chair. The
+ * calls before and after it stand back. A phone leaves out the masked key.
  */
-export function Log({ shot, title, says }: { shot: Picture; title: string; says: string }) {
+const CALLS = [
+  { status: 200, method: "GET", path: "/v1/events", took: "23ms", at: "10:02:48", id: "req_1bd38b1024c3414f9af860c7b634fda3" },
+  { status: 404, method: "GET", path: "/v1/agreements/{id}", took: "10ms", at: "10:02:47", id: "req_e7a12d04993f42548a9db0d4de4a25cc", error: "agreement_not_found" },
+  { status: 201, method: "POST", path: "/v1/webhook_endpoints", took: "42ms", at: "10:02:46", id: "req_60f2d18860e749c281a67ee4bcd4407a" },
+];
+
+export function Log({ title, says }: { title: string; says: string }) {
   return (
     <>
       <div className={o.wrap}>
@@ -15,14 +21,34 @@ export function Log({ shot, title, says }: { shot: Picture; title: string; says:
           {title}
         </h2>
       </div>
-      <div className={s.band}>
-        <div className={s.view}>
-          {/* A plain img: it is cropped by hand and shown at its own pixels. */}
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={shot.src} alt={shot.alt} width={1600} height={1000} loading="lazy" decoding="async" />
-        </div>
-        <p className={`${o.body} ${s.says}`}>{says}</p>
-      </div>
+      <ol role="list" aria-label="Three calls from the request log" className={s.log}>
+        {CALLS.map((c) => (
+          <li key={c.id} data-failed={c.error ? "" : undefined}>
+            <div className={`${o.code} ${s.call}`}>
+              <span className={s.status}>{c.status}</span>
+              <span>{c.method}</span>
+              <span className={s.path}>{c.path}</span>
+              {c.error && <span className={s.error}>{c.error}</span>}
+              <span className={s.took}>{c.took}</span>
+              <span className={s.rest}>
+                <span className={s.key} aria-hidden="true">
+                  sk_test_••••••
+                </span>
+                <span>{c.at}</span>
+                <span className={s.id}>{c.id}</span>
+              </span>
+            </div>
+            {c.error && (
+              <p className={`${o.lede} ${s.says}`}>
+                {says}{" "}
+                <a href="#screen-requests" className={o.link}>
+                  See the screen
+                </a>
+              </p>
+            )}
+          </li>
+        ))}
+      </ol>
     </>
   );
 }

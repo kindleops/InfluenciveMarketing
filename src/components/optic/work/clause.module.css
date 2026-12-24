@@ -193,7 +193,8 @@
 @media (forced-colors: active) {
   .mark[data-on] {
     forced-color-adjust: none;
-    color: #15151b;
+    background: Highlight;
+    color: HighlightText;
   }
   .note[aria-pressed="true"] {
     outline: 2px solid;

@@ -18,6 +18,11 @@
   width: fit-content;
   pointer-events: auto;
 }
+/* Above the title, whose tall letters would otherwise catch the clicks meant for it. */
+.copy > nav {
+  position: relative;
+  z-index: 1;
+}
 .copy h1 {
   margin: 0.05em 0 0 -0.035em;
 }
@@ -104,7 +109,7 @@
 .ring polygon {
   fill: none;
   stroke: var(--focus);
-  stroke-width: 5;
+  stroke-width: 2.5;
   stroke-linejoin: round;
   vector-effect: non-scaling-stroke;
 }
@@ -167,5 +172,12 @@
   }
   .sign {
     transition: none;
+  }
+}
+/* In the reader's own colors the photograph keeps the dark it fades into. */
+@media (min-width: 860px) and (forced-colors: active) {
+  .picture {
+    background: #03040a;
+    forced-color-adjust: none;
   }
 }

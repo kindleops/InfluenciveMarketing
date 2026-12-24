@@ -5,6 +5,7 @@ import o from "../optic.module.css";
 import type { IntakeWords } from "./Findings";
 import { lastFirst, type Inquiry } from "./inquiry";
 import { useArrive } from "./useArrive";
+import { whole } from "./whole";
 import s from "./intake.module.css";
 
 /*
@@ -141,10 +142,11 @@ export function Intake({ inquiry, matters, words }: Props) {
 
         <div className={s.verdict} role="status">
           <p className={o.title}>{verdict[0]}</p>
-          <p className={o.body}>{verdict[1]}</p>
+          <p className={o.body}>{whole(verdict[1])}</p>
         </div>
-        <button type="button" className={s.suppose} aria-pressed={known} disabled={!party} onClick={() => setKnown((k) => !k)}>
-          Suppose {party || "the other side"} is a client
+        {/* It says what it does next, both ways. */}
+        <button type="button" className={s.suppose} disabled={!party} onClick={() => setKnown((k) => !k)}>
+          {`Suppose ${party || "the other side"} is ${known ? "not " : ""}a client`}
         </button>
       </div>
 

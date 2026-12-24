@@ -9,7 +9,7 @@
   --rule: rgb(58 63 158 / 0.46);
   overflow: clip;
 }
-.room.room {
+.room.room.room {
   padding-block: clamp(3rem, 1.8rem + 4.6vw, 5.5rem) clamp(1.25rem, 0.2rem + 4.6vw, 4rem);
 }
 .sheet > h2 {
@@ -113,7 +113,7 @@
   .room {
     --l: 30px;
   }
-  .room.room {
+  .room.room.room {
     padding-block: 4rem 0;
   }
   .sheet {

@@ -126,16 +126,16 @@
   background: conic-gradient(from -45deg, rgb(130 140 246 / 0.9), rgb(130 140 246 / 0) 17%, rgb(255 168 128 / 0) 36%, rgb(255 160 118 / 0.95) 50%, rgb(255 168 128 / 0) 64%, rgb(130 140 246 / 0) 83%, rgb(130 140 246 / 0.9));
   mask: radial-gradient(closest-side, transparent 80%, #000 97%);
 }
-/* The strip light on its shoulder. */
+/* The strip light on its shoulder, above the figure and never on it. */
 .gleam {
   position: absolute;
-  inset: 9px;
+  inset: 4px;
   z-index: 2;
   border-radius: 50%;
-  border: 3px solid transparent;
+  border: 2px solid transparent;
   border-top-color: rgb(255 255 255 / 0.95);
-  transform: rotate(-45deg);
-  mask: linear-gradient(#000 20%, transparent 34%);
+  transform: rotate(-6deg);
+  mask: linear-gradient(#000 3%, transparent 9%);
 }
 /* Its shadow, and in the middle of the shadow the light it lets through. */
 .scale::after {
@@ -201,5 +201,28 @@
   }
   .design p {
     min-height: 6.4em;
+  }
+}
+
+/* The system's own colors: a rail, its ticks, and a ring where the glass is. */
+@media (forced-colors: active) {
+  .print::before,
+  .tick,
+  .tick[data-long] {
+    background: CanvasText;
+    forced-color-adjust: none;
+  }
+  .bead {
+    background: Canvas;
+    border: 2px solid CanvasText;
+  }
+  .bead .print {
+    margin: -2px 0 0 -2px;
+  }
+  .bead::before,
+  .bead::after,
+  .gleam,
+  .scale::after {
+    display: none;
   }
 }

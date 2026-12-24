@@ -6,52 +6,75 @@ import { useArrive } from "./useArrive";
 import s from "./statement.module.css";
 
 /*
- * The foot of any page on the site, in both its languages, close enough to
- * read. The pages change; the line at the bottom belongs to the template and
- * does not. One switch adds the responsible attorney, on both pages at once.
+ * A page of the firm's site and its Spanish twin, in plain light. Whichever
+ * page is turned to, the template writes the required line at its foot, in
+ * both languages at once; the responsible attorney is added the same way.
  */
 
 export type Leaf = { name: string; en: { title: string; lead: string }; es: { title: string; lead: string } };
 type Props = { leaves: Leaf[]; words: StatementWords };
 
+const TONGUE = { en: "English", es: "Español" };
 const WHO = { en: "Responsible attorney: managing attorney.", es: "Abogada responsable: abogada principal." };
 const PLACE = { en: "Ivelstone. Queens, New York.", es: "Ivelstone. Queens, Nueva York." };
 
 export function Statement({ leaves, words }: Props) {
-  const { ref, mark } = useArrive<HTMLDivElement>(0.5);
-  const [at, setAt] = useState(1);
+  const { ref, mark } = useArrive<HTMLDivElement>(0.6);
+  // It opens on the page nobody has written yet: that one shows what inheriting means.
+  const [at, setAt] = useState(leaves.length - 1);
   const [who, setWho] = useState(false);
+  const [used, setUsed] = useState(false);
   const leaf = leaves[at];
 
   return (
-    <div ref={ref} {...mark} className={s.object}>
+    <div ref={ref} {...mark} data-used={used ? "" : undefined} className={s.object}>
       <div className={s.pages}>
         {(["en", "es"] as const).map((l) => (
           <div key={l} lang={l} className={s.page}>
+            <p className={s.site} aria-hidden="true">
+              <span>Ivelstone</span>
+              <span>{TONGUE[l]}</span>
+            </p>
             <p className={s.title}>{leaf[l].title}</p>
             <p className={s.lead}>{leaf[l].lead}</p>
-            <p className={s.line}>
-              <span>{words.line[l]}</span>. {who ? <span className={s.who}>{WHO[l]} </span> : null}
-              <span className={s.place}>{PLACE[l]}</span>
-            </p>
+            <div key={at} className={s.foot}>
+              <p className={s.line}>
+                <span>{words.line[l]}.</span>
+              </p>
+              <p className={s.place}>{PLACE[l]}</p>
+              {who ? (
+                <p className={s.who}>
+                  <span>{WHO[l]}</span>
+                </p>
+              ) : null}
+            </div>
           </div>
         ))}
-        <picture className={s.band}>
-          <source media="(max-width: 699px)" srcSet="/optic/law-firms/band-phone.avif" type="image/avif" />
-          <source media="(max-width: 699px)" srcSet="/optic/law-firms/band-phone.webp" type="image/webp" />
-          <source srcSet="/optic/law-firms/band.avif" type="image/avif" />
-          <img src="/optic/law-firms/band.webp" alt="" width={1600} height={960} loading="lazy" decoding="async" />
-        </picture>
       </div>
       <div className={s.desk}>
         <div role="group" aria-label="Page" className={s.leaves}>
           {leaves.map((x, i) => (
-            <button key={x.name} type="button" aria-pressed={at === i} onClick={() => setAt(i)}>
+            <button
+              key={x.name}
+              type="button"
+              aria-pressed={at === i}
+              onClick={() => {
+                setAt(i);
+                setUsed(true);
+              }}
+            >
               {x.name}
             </button>
           ))}
         </div>
-        <button type="button" className={s.add} onClick={() => setWho((v) => !v)}>
+        <button
+          type="button"
+          className={s.add}
+          onClick={() => {
+            setWho((v) => !v);
+            setUsed(true);
+          }}
+        >
           {who ? "Take the responsible attorney off" : "Add the responsible attorney"}
         </button>
       </div>

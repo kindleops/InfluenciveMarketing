@@ -15,9 +15,11 @@ import { pageMetadata } from "@/seo/site";
 import { Close, Onward, Optic, Questions, Room, type LinkGroup } from "../Optic";
 import o from "../optic.module.css";
 import { Findings, type Finding, type FormWords, type IntakeWords, type StatementWords } from "./Findings";
+import { Morning } from "./Morning";
 import { Opening } from "./Opening";
 import { Pleading } from "./Pleading";
 import { edition, en, es, type Edition } from "./site";
+import open from "./opening.module.css";
 import w from "./wall.module.css";
 
 /*
@@ -74,7 +76,7 @@ const LEAVES = [
 ];
 
 /** What each measure tells the firm, in the order of the entry's own list. */
-const TELLS = [" show which pages bring people in.", " show whether the form asks for enough.", ", show how long a reader waits.", " shows whether the templates do their job."];
+const TELLS = ["show which pages bring people in.", "show whether the form asks for enough.", "show how long a reader waits.", "shows whether the templates do their job."];
 
 /** Names in running text: words in capitals or with a figure (SEO, SaaS, B2B) keep them. */
 const lower = (name: string) =>
@@ -141,20 +143,17 @@ export function LawFirmsPage() {
 
         <section id="wall" className={`${env.daybreak} ${wall.root} ${w.root}`} aria-labelledby="wall-title">
           <Gradient seed={0.47} className={wall.light} />
-          <div className={w.intro}>
-            <h2 id="wall-title" className={o.headline}>
-              When an attorney goes on leave, every page knows
-            </h2>
-            <p className={o.lede}>All of Ivelstone’s pages, and the five requests its office sent this week. A change is made once and lands on every page it belongs to.</p>
-            <p className={o.fine}>Example business · simulated site</p>
-          </div>
+          <h2 id="wall-title" className={o.headline}>
+            <span>When an attorney goes on leave,</span> <span>every page knows</span>
+          </h2>
           <Wall site={en} />
+          <p className={`${o.fine} ${w.stated}`}>Example business · simulated site</p>
         </section>
 
         <Findings
           title={`What changes about ${lower(service.name.replace(/ & .*/, ""))} for ${lower(ind.name)}`}
           findings={findings}
-          measures={c.measures.map((what, i) => ({ what, tells: TELLS[i] }))}
+          measures={c.measures.map((what, i) => ({ what, tells: TELLS[i], pause: what.includes(",") }))}
           matters={{ en: en.list.entries.map((x) => x.name), es: es.list.entries.map((x) => x.name) }}
           words={words}
           leaves={LEAVES}
@@ -169,9 +168,13 @@ export function LawFirmsPage() {
           </div>
         </Room>
 
-        <div className={w.last}>
-          <Close title="Show us what a new client sees first" lead="Send the address of your site. A person reads it the way a new client would, and replies with a first view." href={start} />
-        </div>
+        <Close
+          title="Show us what a new client sees first"
+          lead="Send the address of your site and the practice page that matters most to you. Leave out anything about a client."
+          href={start}
+          className={`${open.place} ${open.close}`}
+          object={<Morning sheets={[<Drawn key="work-permits" of={english} id="work-permits" />, <Drawn key="home" of={english} id="home" />]} note={{ by: `${note.from}, ${note.day}`, text: note.note }} />}
+        />
       </Optic>
     </>
   );

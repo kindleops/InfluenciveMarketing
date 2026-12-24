@@ -145,3 +145,23 @@
     animation: none;
   }
 }
+
+/* ---- A visitor's own colors ------------------------------------------------- */
+@media (forced-colors: active) {
+  .dock,
+  .nudge {
+    border: 1px solid CanvasText;
+  }
+  .track::before,
+  .track::after,
+  .track i {
+    background: CanvasText;
+  }
+  .track::after {
+    top: calc(50% - 2px);
+    height: 4px;
+  }
+  .track i {
+    outline: 3px solid Canvas;
+  }
+}

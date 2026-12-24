@@ -54,7 +54,7 @@
 .names {
   display: grid;
   gap: 0.1em;
-  margin: 1.25rem 0 0;
+  margin: 1.6rem 0 0;
   font-family: var(--font-newsreader), Georgia, serif;
   font-size: clamp(2.375rem, 1.6rem + 2.3vw, 3.75rem);
   font-weight: 440;
@@ -104,10 +104,19 @@
 .suppose:hover {
   text-decoration-color: currentColor;
 }
+.doors button:active,
+.suppose:active {
+  opacity: 0.6;
+}
 
 /* ---- The index --------------------------------------------------------------- */
 .index {
   min-width: 0;
+}
+/* The sheet runs off the screen; what is said about it keeps to the page's margin. */
+.index > p {
+  max-width: 25em;
+  text-wrap: balance;
 }
 .columns {
   display: grid;
@@ -123,6 +132,10 @@
   display: grid;
   grid-template-columns: 1.6rem minmax(0, 1fr);
   padding-bottom: 14px;
+}
+/* A column without one of the names keeps step with those that hold one, so the sheet's edge falls clear in all three. */
+.columns ul:not(:has(.filed)) li {
+  padding-bottom: 12.4px;
 }
 .columns b {
   font-family: var(--font-newsreader), Georgia, serif;
@@ -143,6 +156,9 @@
   margin: 0 -2.1rem 6px -8px;
 }
 .filed span {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 0.5em;
   overflow: hidden;
   padding: 0 8px;
   background: #dedcfa;
@@ -154,7 +170,6 @@
   transition: background var(--m-interface) var(--e-fade);
 }
 .filed em {
-  margin-left: 0.25em;
   color: rgb(17 17 24 / 0.74);
   font-size: 0.8125rem;
   font-style: normal;
@@ -163,14 +178,15 @@
 .filed[data-hit] span {
   background: #ffcfb0;
 }
-/* Their place is kept from the start, so nothing below them moves: the ink closes over it, then parts. */
+/* Their place is kept from the start, so nothing below them moves: the ink lies over it, then draws down off the name. */
 .desk[data-arm] .filed {
-  clip-path: inset(50% 0);
+  clip-path: inset(0 0 100%);
 }
 .desk[data-arm] .filed ~ i {
   translate: 0 calc(-1 * var(--slot));
 }
 .desk[data-in] .filed {
+  clip-path: inset(0);
   transition: clip-path var(--m-transform) var(--e-settle) 350ms;
 }
 .desk[data-in] .filed ~ i {
@@ -229,7 +245,7 @@
     letter-spacing: 0;
   }
   .verdict {
-    min-height: 8.4rem;
+    min-height: 7.75rem;
     margin-top: 0;
     padding-top: 1.1rem;
   }
@@ -244,6 +260,12 @@
 }
 /* A tablet shows those letters and the ones on either side. */
 @media (min-width: 700px) and (max-width: 1179px) {
+  .verdict {
+    min-height: 7.6rem;
+  }
+  .verdict p + p {
+    max-width: 38rem;
+  }
   .columns ul:not(:has(.filed)),
   .columns li:not(:has(.filed), :has(+ li .filed), li:has(.filed) + li) {
     display: none;
@@ -269,27 +291,18 @@
   }
   .desk {
     grid-template-columns: minmax(0, 32rem) minmax(0, 1fr);
-    height: 42.5rem;
+    /* Its last edge falls between two filed names. */
+    height: 42.3rem;
     overflow: hidden;
     padding: 2.5rem 0 0 3.25rem;
   }
 }
 
-/* ---- Morning -------------------------------------------------------------------- */
-.day {
-  position: absolute;
-  inset: 0;
-  z-index: 3;
-  overflow: hidden;
-  pointer-events: none;
-  mix-blend-mode: multiply;
-}
-.day img {
-  width: 100%;
-  max-width: none;
-  height: 100%;
-  object-fit: cover;
-  object-position: 0 100%;
+/* Three columns would be too narrow for a name and its answer: the middle one stays shut unless it is needed. */
+@media (min-width: 1180px) and (max-width: 1439px) {
+  .columns ul:nth-child(2):not(:has(.filed)) {
+    display: none;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -298,5 +311,28 @@
   .filed ~ i,
   .filed span {
     transition: none !important;
+  }
+}
+
+/* Forced colors: the ink stays ink, a match is the one filled name, and one door is underlined. */
+@media (forced-colors: active) {
+  .desk {
+    outline: 1px solid CanvasText;
+  }
+  .doors button:not([aria-pressed="true"]) {
+    text-decoration-line: none;
+  }
+  .columns i {
+    forced-color-adjust: none;
+    background: CanvasText;
+  }
+  .filed span {
+    outline: 1px solid CanvasText;
+    outline-offset: -1px;
+  }
+  .filed[data-hit] :is(span, em) {
+    forced-color-adjust: none;
+    color: HighlightText;
+    background: Highlight;
   }
 }

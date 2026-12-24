@@ -1,6 +1,7 @@
 "use client";
 
 import { memo, useEffect, useId, useMemo, useRef, useState, type CSSProperties, type PointerEvent as Pointer } from "react";
+import { useMediaQuery } from "@/lib/useMediaQuery";
 import { LiquidGlass } from "../../chapters/LiquidGlass";
 import { Gradient } from "../../gradient/Gradient";
 import { Glass } from "../../material/Glass";
@@ -660,9 +661,14 @@ function verdict(b: Identity, shape: Shape, rule: Rule): string {
   return "Each company gets the things it needs, and each is laid out by its own rules. Break one and see what goes.";
 }
 
+/** Where the applications stand in one row that slides (brand.module.css asks the same). */
+const RAIL = "(max-width: 640px), (max-width: 960px) and (max-height: 480px)";
+
 function Work({ b, p, uid }: Props) {
   const ref = useRef<HTMLDivElement>(null);
   const near = useNear(ref);
+  // A row that slides is a stop for the keyboard; the arrows move it. A grid is not.
+  const slides = useMediaQuery(RAIL) ? { role: "group", "aria-label": `${b.name} ${b.trade} at work`, tabIndex: 0 } : {};
   const shape = useTween(p.shape, b.id, near);
   const [rule, setRule] = useState<Rule>("none");
   return (
@@ -676,7 +682,7 @@ function Work({ b, p, uid }: Props) {
           </p>
         </div>
       </div>
-      <div className={s.spread} data-id={b.id} key={b.id} data-board="spread">
+      <div className={s.spread} data-id={b.id} key={b.id} data-board="spread" {...slides}>
         {SETS[b.id].spread.map(({ thing, at }) => (
           <Panel key={thing.id} thing={thing} at={at} b={b} p={p} shape={shape} rule={rule} uid={uid} />
         ))}

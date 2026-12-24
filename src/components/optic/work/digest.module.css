@@ -26,9 +26,23 @@
   border: 0;
   background: none;
   color: #111118;
-  font: 400 var(--t-title) / 1.32 var(--font-paper);
+  /* One line from 860px up, whichever change is made in it. */
+  font: 400 min(var(--t-title), 2.77vw) / 1.32 var(--font-paper);
   letter-spacing: -0.008em;
   overflow-wrap: anywhere;
+}
+@media (max-width: 859px) {
+  .grow textarea,
+  .grow::after {
+    font-size: var(--t-title);
+  }
+}
+/* In the hand it grows with the screen, so it breaks in the same three places on every phone. */
+@media (max-width: 479px) {
+  .grow textarea,
+  .grow::after {
+    font-size: 6.15vw;
+  }
 }
 .grow textarea {
   overflow: hidden;
@@ -73,7 +87,10 @@
 }
 .edits button[aria-pressed="true"] {
   color: var(--ink);
-  text-decoration-color: transparent;
+  text-decoration-line: none;
+}
+.edits button:active {
+  opacity: 0.62;
 }
 .count {
   color: #343b9f;
@@ -95,6 +112,9 @@
   text-align: center;
 }
 .wall span {
+  --turn: calc(var(--i) * 14ms);
+  position: relative;
+  transition: color 90ms linear var(--turn);
   font-feature-settings: "zero" 0;
 }
 .wall [data-state="changed"] {
@@ -103,19 +123,36 @@
 .wall [data-state="kept"] {
   color: rgb(17 17 24 / 0.2);
 }
-/* Only the characters that changed are new, so only they turn over. */
-.wall[data-moved] span {
-  animation: turn 320ms var(--e-settle) both;
-  animation-delay: calc(var(--i) * 9ms);
+/* The wall is never blank: every old character stays until its own turn, then gives way to the new one. */
+.wall :is(b, s) {
+  display: block;
+  font-weight: inherit;
+  text-decoration: none;
 }
-.wall[data-moved][data-fast] span {
+.wall b[data-new] {
+  animation: come 260ms var(--e-settle) var(--turn) backwards;
+}
+.wall s {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  animation: go 90ms linear var(--turn) backwards;
+}
+.wall[data-fast] span {
+  --turn: calc(var(--i) * 1.5ms);
+}
+.wall[data-fast] b[data-new] {
   animation-duration: 180ms;
-  animation-delay: calc(var(--i) * 1.5ms);
 }
-@keyframes turn {
+@keyframes come {
   from {
     opacity: 0;
-    transform: translateY(0.16em);
+    transform: translateY(0.14em);
+  }
+}
+@keyframes go {
+  from {
+    opacity: 1;
   }
 }
 .record {
@@ -142,8 +179,9 @@
   }
 }
 @media (max-width: 859px) {
-  .record dd {
-    font-size: var(--t-fine);
+  /* The sentence above has said it, and nobody checks a digest by eye in the hand. */
+  .record {
+    display: none;
   }
   .count {
     order: -1;
@@ -162,7 +200,23 @@
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .wall[data-moved] span {
+  .wall span {
+    transition: none;
+  }
+  .wall :is(b[data-new], s) {
     animation: none;
+  }
+}
+/* No plate behind each character: the lines stand closer than the plates are tall. */
+@media (forced-colors: active) {
+  .wall {
+    forced-color-adjust: none;
+    color: CanvasText;
+  }
+  .wall [data-state="changed"] {
+    color: CanvasText;
+  }
+  .wall [data-state="kept"] {
+    color: color-mix(in srgb, CanvasText 45%, Canvas);
   }
 }

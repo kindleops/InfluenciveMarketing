@@ -1,0 +1,163 @@
+/*
+ * The same horizon, the same table and the same sheet as the opening, in the
+ * last light, and our words in the sky at the size they had there. The sky is
+ * the shared one, stood on the horizon. The table is in the evening's shade
+ * and gives back what is above it: lavender, and peach under the sun. The
+ * sheet is the one thing the light still reaches.
+ */
+.last {
+  --table: clamp(13rem, 9rem + 12.4vw, 20rem);
+  container-type: inline-size;
+}
+.last > section {
+  --x0: max(var(--edge), (100cqw - var(--wide)) / 2);
+  min-height: 0;
+  padding-bottom: calc(var(--table) + clamp(5.5rem, 4rem + 4vw, 8rem));
+}
+.last h2 {
+  max-width: none !important;
+  text-wrap: balance;
+}
+.last section > :last-child > p {
+  text-wrap: balance;
+}
+/* The sky ends at the horizon. */
+.last > section > :first-child {
+  bottom: var(--table);
+}
+
+.evening {
+  --pad: 1.75rem;
+  --sun: 83cqw;
+  position: absolute;
+  inset: auto 0 0;
+  z-index: -1;
+  height: var(--table);
+  background: linear-gradient(180deg in oklab, #a9a5e2 0, #8d88cd 1.5rem, #6d69b3 5rem, #545194 11rem, #403e78 100%);
+}
+/* The table's front edge, as in the opening, where the dark room begins. */
+.evening::before {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 0.875rem;
+  background: linear-gradient(180deg, #8683bf 0, #8683bf 1px, #343263 1.5px, #272549 45%, #16152d 100%);
+}
+/* The sun, above the horizon, and its light on the table below. */
+.sun,
+.spill {
+  position: absolute;
+  left: 0;
+  transform: translateX(var(--sun));
+}
+.sun {
+  bottom: 100%;
+  width: 124cqw;
+  height: 11rem;
+  margin-left: -62cqw;
+  background: radial-gradient(50% 100% at 50% 100% in oklab, rgb(255 238 214) 0%, rgb(255 208 170 / 0.96) 10%, rgb(248 174 148 / 0.72) 26%, rgb(226 148 160 / 0.36) 50%, rgb(150 124 206 / 0.1) 76%, rgb(110 108 206 / 0) 100%);
+}
+.spill {
+  top: 0;
+  width: 84cqw;
+  height: 88%;
+  margin-left: -42cqw;
+  background: radial-gradient(50% 100% at 50% 0 in oklab, rgb(255 218 184 / 0.96) 0%, rgb(246 186 164 / 0.62) 22%, rgb(196 150 190 / 0.3) 54%, rgb(110 106 180 / 0) 100%);
+}
+
+/* The sheet lies below the last thing in the header, as far from our words as the table allows. */
+.sheet {
+  position: absolute;
+  top: calc(50% - 0.4375rem);
+  right: calc(var(--x0) - var(--pad));
+  width: max-content;
+  padding: 1.2rem var(--pad) 1.5rem;
+  border-radius: 20px;
+  background: linear-gradient(256deg in oklab, #fff2e4 0%, #f4eaf0 36%, #d8d2ee 100%);
+  box-shadow:
+    0 0 0 1px rgb(255 240 226 / 0.4),
+    0 3px 0 0 #9a90c8,
+    -14px 10px 18px -4px rgb(20 18 58 / 0.3),
+    -44px 30px 54px -16px rgb(20 18 58 / 0.5),
+    -110px 60px 90px -30px rgb(20 18 58 / 0.5);
+  transform: translateY(-50%);
+}
+.sheet p {
+  margin: 0;
+}
+.who {
+  color: rgb(17 17 24 / 0.74);
+  font-size: 1.1875rem;
+  line-height: 1.75rem;
+  letter-spacing: -0.02em;
+}
+.who b {
+  margin-right: 0.3em;
+  color: #0c0c13;
+  font-weight: 540;
+}
+.question {
+  margin-top: 0.5rem !important;
+  color: #0c0c13;
+  font-size: clamp(2.125rem, 3.5cqw, 3.625rem);
+  font-weight: 480;
+  line-height: 1.07;
+  letter-spacing: -0.045em;
+}
+.question span {
+  display: block;
+  white-space: nowrap;
+}
+
+@media (min-width: 1200px) {
+  .last h2 {
+    font-size: calc((100cqw - var(--x0) * 2) / 18.72);
+    white-space: nowrap;
+  }
+}
+@media (max-width: 1199px) {
+  .evening {
+    --pad: 1.25rem;
+  }
+}
+@media (max-width: 699px) {
+  .last > section {
+    padding-bottom: calc(var(--table) + 4.75rem);
+  }
+  .last h2 {
+    font-size: var(--t-headline);
+    line-height: 1.02;
+    letter-spacing: -0.04em;
+  }
+  .evening {
+    --pad: 0.75rem;
+  }
+  .sun {
+    width: 220cqw;
+    height: 8rem;
+    margin-left: -110cqw;
+  }
+  .spill {
+    width: 180cqw;
+    margin-left: -90cqw;
+  }
+  .sheet {
+    left: calc(var(--x0) - var(--pad));
+    width: auto;
+    padding: 0.75rem var(--pad) 0.95rem;
+    border-radius: 16px;
+  }
+  .who {
+    font-size: var(--t-small);
+    line-height: 1.5rem;
+  }
+  .question {
+    margin-top: 0.25rem !important;
+    font-size: 1.75rem;
+  }
+}
+@media (forced-colors: active) {
+  .sheet {
+    border: 1px solid;
+  }
+}

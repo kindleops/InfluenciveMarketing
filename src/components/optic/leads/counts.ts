@@ -28,7 +28,7 @@ export type Inquiry = {
 export const INQUIRIES: Inquiry[] = [
   { id: "student", asked: "Could I interview someone for my dissertation on shift work?", from: "Graduate student", people: 0, say: 0, ours: false },
   { id: "agency", asked: "We rank HR software on Google. Do you have ten minutes?", from: "Founder, marketing agency", people: 6, say: 2, ours: false },
-  { id: "office", asked: "Our finance director wants both plants on one timesheet.", from: "Office manager, parts maker", people: 340, say: 1, ours: true, buyer: "an office manager asking for the finance director" },
+  { id: "office", asked: "Our finance director wants both plants on one timesheet.", from: "Office manager, parts maker", people: 340, say: 1, ours: true, buyer: "a finance director" },
   { id: "cafe", asked: "Can I plan shifts for eleven people?", from: "Owner, café", people: 11, say: 2, ours: true },
   { id: "job", asked: "Are you hiring in customer support?", from: "Job seeker", people: 0, say: 0, ours: false },
   { id: "bakery", asked: "We open a second bakery in March. How long is setup?", from: "HR director, bakery group", people: 240, say: 2, ours: true, buyer: "a bakery group opening its second site" },
@@ -94,6 +94,13 @@ export function place(r: Rule): Placed[] {
   return FATES.flatMap((f) => all.filter((q) => q.fate === f));
 }
 
+/** The rule in one line, part by part, for a pane that is folded. `more` is what the narrowest screens leave out. */
+export const inShort = (r: Rule): { text: string; more?: string }[] => [
+  r.size ? { text: String(r.size), more: " or more" } : { text: "Any size" },
+  { text: ["anyone", "recommends", "decides"][r.say] },
+  { text: r.ours ? "what Cindral does" : "anything" },
+];
+
 const WORDS = ["no", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve"];
 export const Word = (n: number) => WORDS[n][0].toUpperCase() + WORDS[n].slice(1);
 
@@ -111,8 +118,14 @@ export function cost(r: Rule) {
   const price = [
     nowhere ? `${WORDS[nowhere]} ${nowhere === 1 ? "call goes" : "calls go"} nowhere` : !declined.length && "no call is wasted",
     guided.length === 1 ? `${guided[0].buyer} gets a guide` : guided.length > 1 && `${WORDS[guided.length]} more get a guide`,
-    declined.length > 0 && `you have turned away ${declined.map((q) => q.buyer).join(" and ")}`,
+    declined.length > 0 && `you turn away ${declined.map((q) => q.buyer).join(" and ")}`,
   ].filter((t): t is string => Boolean(t));
   const [first, ...rest] = [price.length > 1 ? `${price.slice(0, -1).join(", ")} and ${price.at(-1)}` : price[0]].join("");
-  return { calls, reached: reached.length, nowhere, last, guided: guided.map((q) => q.id), declined: declined.map((q) => q.id), text: `${called}. ${first.toUpperCase()}${rest.join("")}.` };
+  const said = [`${called}.`, `${first.toUpperCase()}${rest.join("")}.`];
+  return { calls, reached: reached.length, nowhere, last, guided: guided.map((q) => q.id), declined: declined.map((q) => q.id), said, text: said.join(" ") };
 }
+
+/** The two sentences that take the most room, told by the longer second one: the room is kept, so nothing moves when they change. */
+export const LONGEST = SIZES.flatMap((a) => SAYS.flatMap((b) => TOPICS.map((c) => cost({ size: a.value, say: b.value, ours: c.value }).said)))
+  .reduce((a, b) => (b[1].length > a[1].length ? b : a))
+  .join("\n");

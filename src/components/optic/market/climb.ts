@@ -105,11 +105,9 @@ float held(vec3 v, vec3 n, float r, float mu) {
 `;
 
 const SCENE_V = `#version 300 es
-out vec2 uv;
-void main() { vec2 p = vec2(gl_VertexID & 1, gl_VertexID >> 1) * 2.; uv = vec2(p.x, 1. - p.y); gl_Position = vec4(p * 2. - 1., 0, 1); }`;
+void main() { gl_Position = vec4(vec2(gl_VertexID & 1, gl_VertexID >> 1) * 4. - 1., 0, 1); }`;
 
 const SCENE_F = `${SHARED}
-in vec2 uv;
 out vec4 color;
 uniform sampler2D uLow, uDark, uHigh, uLights;
 uniform float uDim;
@@ -118,6 +116,7 @@ uniform float uOut; // how far outside the sphere it is, squared
 uniform float uLod;
 uniform float uGround; // the high photograph's share of the ground
 uniform vec2 uSize;
+uniform vec4 uFrame; // the photograph's own rectangle on the canvas, which may be larger or stand lower
 const vec3 DARK = vec3(.0014, .0019, .0142), COLD = vec3(.0036, .0040, .0290);
 vec3 lin(vec3 c) { return pow(c, vec3(2.2)); }
 vec3 dis(vec3 c) { return pow(c, vec3(1. / 2.2)); }
@@ -136,7 +135,7 @@ vec3 near(float lod) {
   return .25 * (textureLod(uLights, s + h, lod) + textureLod(uLights, s - h, lod) + textureLod(uLights, s + vec2(h.x, -h.y), lod) + textureLod(uLights, s - vec2(h.x, -h.y), lod)).rgb;
 }
 void main() {
-  vec3 d = normalize(now.m * vec3((uv.x * 2. - 1.) * now.t.x, (1. - uv.y * 2.) * now.t.y, 1.));
+  vec3 d = normalize(now.m * vec3(((gl_FragCoord.xy - uFrame.xy) / uFrame.zw * 2. - 1.) * now.t, 1.));
   float b = dot(uAt, d), k = b * b - uOut, az = atan(dot(d, now.m[0]), dot(d, now.hz));
   vec3 c;
   if (b < 0. && k > 0.) {
@@ -204,7 +203,16 @@ const BOXES = [
   [24.3, 49.6, -125, -66.7],
 ];
 
-async function lights(url: string, about: [number, number]) {
+type Points = { n: number; out: Float32Array };
+const read = new Map<string, Promise<Points>>();
+/** Read once, however often the flight is made. */
+function lights(url: string, about: [number, number]) {
+  const kept = read.get(url) ?? survey(url, about);
+  read.set(url, kept);
+  kept.catch(() => read.delete(url));
+  return kept;
+}
+async function survey(url: string, about: [number, number]): Promise<Points> {
   const raw = await (await fetch(url)).arrayBuffer();
   const head = new Uint16Array(raw, 0, 4), n = head[0] + head[1] + head[2] + head[3];
   const lat = new Uint16Array(raw, 8, n), lon = new Uint16Array(raw, 8 + n * 2, n), flux = new Uint8Array(raw, 8 + n * 4, n);
@@ -221,7 +229,9 @@ async function lights(url: string, about: [number, number]) {
 /** Milliseconds from one end to the other. */
 export const TIME = 2400;
 
-/** Sets the flight up over the two photographs, or returns null where it cannot be drawn. */
+const breath = () => new Promise<void>((r) => requestAnimationFrame(() => r()));
+
+/** Sets the flight up over the two photographs, or returns null where it cannot be drawn. It is made while somebody scrolls, so it takes one small step to a frame. */
 export async function climb(air: HTMLElement, host: HTMLElement, stage: Stage, file: string, lost: () => void): Promise<Climb | null> {
   const canvas = document.createElement("canvas");
   const gl = canvas.getContext("webgl2", { alpha: false, antialias: false, depth: false });
@@ -229,8 +239,9 @@ export async function climb(air: HTMLElement, host: HTMLElement, stage: Stage, f
   const [low, high] = ["metro", "nation"].map((k) => air.querySelector<HTMLElement>(`[data-shot="${k}"]`)!);
   const [lit, ...shades] = low.querySelectorAll("img");
   const [far] = high.querySelectorAll("img");
-  const [data] = await Promise.all([lights(file, stage.about), ...[lit, far, ...shades].map((i) => i.decode())]);
 
+  /* The browser compiles beside the page where it can; asked too early, it would hold everything up. */
+  const beside = gl.getExtension("KHR_parallel_shader_compile");
   const build = (v: string, f: string) => {
     const p = gl.createProgram();
     for (const [type, src] of [
@@ -240,7 +251,6 @@ export async function climb(air: HTMLElement, host: HTMLElement, stage: Stage, f
       const x = gl.createShader(type)!;
       gl.shaderSource(x, src);
       gl.compileShader(x);
-      if (!gl.getShaderParameter(x, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(x) ?? "shader");
       gl.attachShader(p, x);
     }
     gl.linkProgram(p);
@@ -253,6 +263,12 @@ export async function climb(air: HTMLElement, host: HTMLElement, stage: Stage, f
   };
   const scene = build(SCENE_V, SCENE_F);
   const light = build(LIGHT_V, LIGHT_F);
+
+  const [data] = await Promise.all([lights(file, stage.about), ...[lit, far, ...shades].map((i) => i.decode())]);
+  for (const { p } of [scene, light]) {
+    while (beside && !gl.getProgramParameter(p, beside.COMPLETION_STATUS_KHR)) await breath();
+    if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(p) ?? "shader");
+  }
 
   const hold = (t: WebGLTexture) => {
     gl.bindTexture(gl.TEXTURE_2D, t);
@@ -275,7 +291,12 @@ export async function climb(air: HTMLElement, host: HTMLElement, stage: Stage, f
   pen.globalCompositeOperation = "multiply";
   const [sx, sy] = [out.width / low.offsetWidth, out.height / low.offsetHeight];
   for (const x of shades) pen.drawImage(x, x.offsetLeft * sx, x.offsetTop * sy, x.offsetWidth * sx, x.offsetHeight * sy);
-  const photos = [picture(lit), picture(out), picture(far)];
+  const photos: WebGLTexture[] = [];
+  for (const src of [lit, out, far]) {
+    await breath();
+    photos.push(picture(src));
+  }
+  await breath();
 
   const points = gl.createVertexArray();
   gl.bindVertexArray(points);
@@ -304,12 +325,12 @@ export async function climb(air: HTMLElement, host: HTMLElement, stage: Stage, f
   let dimmer = 0;
   const frame = { x: 0, y: 0, w: 1, h: 1 };
 
-  /* The photograph's own rectangle, of which the screen shows a part: held to the right when wide, centred when tall. */
+  /* The photograph's own rectangle, of which the screen shows a part: held to the right when wide; centred when tall, with the words' own sky above it. */
   const fit = () => {
     const k = Math.min(window.devicePixelRatio || 1, 1.5);
     const [w, h] = [Math.round(air.clientWidth * k), Math.round(air.clientHeight * k)];
     const [fw, fh] = [low.offsetWidth * k, low.offsetHeight * k];
-    Object.assign(frame, { x: aspect > 1 ? w - fw : (w - fw) / 2, y: h - fh, w: fw, h: fh });
+    Object.assign(frame, { x: aspect > 1 ? w - fw : (w - fw) / 2, y: h - fh - low.offsetTop * k, w: fw, h: fh });
     if (canvas.width === w && canvas.height === h) return;
     [canvas.width, canvas.height] = [w, h];
     gl.bindTexture(gl.TEXTURE_2D, glow);
@@ -357,6 +378,7 @@ export async function climb(air: HTMLElement, host: HTMLElement, stage: Stage, f
     gl.disable(gl.BLEND);
     /* The ground and the sky, and the lights through one lens. */
     gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+    gl.viewport(0, 0, canvas.width, canvas.height);
     know(scene, c.p);
     [...photos, glow].forEach((x, i) => {
       gl.activeTexture(gl.TEXTURE0 + i);
@@ -370,6 +392,7 @@ export async function climb(air: HTMLElement, host: HTMLElement, stage: Stage, f
     gl.uniform1f(scene.u("uLod"), Math.max(0, Math.log2(reach(c) / reach(ends[0])) - 1.2) * step(0, 0.2, t));
     gl.uniform1f(scene.u("uGround"), step(0.4, 0.9, t));
     gl.uniform2f(scene.u("uSize"), canvas.width, canvas.height);
+    gl.uniform4f(scene.u("uFrame"), frame.x, frame.y, frame.w, frame.h);
     gl.bindVertexArray(none);
     gl.drawArrays(gl.TRIANGLES, 0, 3);
   };

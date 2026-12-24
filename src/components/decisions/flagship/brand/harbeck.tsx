@@ -488,7 +488,7 @@ const SIGN: Thing = {
           4
         </T>
         <path d="M148 516H472" stroke={c.hull} strokeWidth="5" />
-        <Lines v={v} x={148} y={556} fs={30} fill={inkOn(v, c.hull, c.house)} lines={wrap(v.p.says.door, 22)} />
+        <Lines v={v} x={148} y={556} fs={32} fill={inkOn(v, c.hull, c.house)} lines={wrap(v.p.says.door, 22)} />
         <path d="M478 372H398M424 340L392 372L424 404" fill="none" stroke={c.funnel} strokeWidth="20" />
         {[[124, 92], [496, 92], [124, 600], [496, 600]].map(([x, y]) => (
           <g key={`${x}${y}`}>

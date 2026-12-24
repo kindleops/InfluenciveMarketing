@@ -254,13 +254,18 @@
   column-gap: 28px;
 }
 .zone {
+  color: var(--a-ink);
+}
+.zone h3 {
+  display: inline;
   margin: 0;
   font-size: 0.9375rem;
   font-weight: 520;
-  color: var(--a-ink);
+  color: inherit;
 }
-.zone span {
-  margin-left: 8px;
+.zone p {
+  display: inline;
+  margin: 0 0 0 8px;
   font-size: 0.875rem;
   font-weight: 400;
   color: var(--a-ink-3);
@@ -278,7 +283,7 @@
   width: 172px;
   color: var(--a-person);
 }
-.band .zone span {
+.band .zone p {
   display: block;
   margin: 3px 0 0;
 }
@@ -296,7 +301,7 @@
   padding: 20px 0 0 28px;
   border-left: 1px solid var(--a-line);
 }
-.rules .zone span {
+.rules .zone p {
   display: block;
   margin: 3px 0 0;
 }
@@ -485,6 +490,38 @@
   outline: 2px solid #fff;
   outline-offset: 2px;
   border-radius: 12px;
+}
+/* A finger on its way down the page must not move a limit: on a touch screen only the knob takes it, and the knob is as large as a finger. */
+@media (pointer: coarse) {
+  .stakeRange {
+    top: calc(var(--sh) / 2 - 22px);
+    height: calc(100% - var(--sh) + 44px);
+    pointer-events: none;
+    touch-action: auto;
+  }
+  .stakeRange::-webkit-slider-thumb {
+    width: 44px;
+    height: 44px;
+    margin-left: -21px;
+    border: 11px solid transparent;
+    background:
+      radial-gradient(circle at 34% 28%, #fff, #dedaf8 70%) padding-box,
+      radial-gradient(closest-side, rgb(255 255 255 / 0.14) 68%, transparent 70%) border-box;
+    box-shadow: none;
+    pointer-events: auto;
+    touch-action: none;
+  }
+  .stakeRange::-moz-range-thumb {
+    width: 22px;
+    height: 22px;
+    border: 11px solid transparent;
+    background:
+      radial-gradient(circle at 34% 28%, #fff, #dedaf8 70%) padding-box,
+      radial-gradient(closest-side, rgb(255 255 255 / 0.14) 68%, transparent 70%) border-box;
+    box-shadow: none;
+    pointer-events: auto;
+    touch-action: none;
+  }
 }
 .axisUp {
   position: absolute;
@@ -1293,14 +1330,34 @@
   .rules .zone {
     width: auto;
   }
-  .band .zone span,
-  .rules .zone span {
+  .band .zone p,
+  .rules .zone p {
     display: inline;
     margin: 0 0 0 8px;
   }
   .bandRow,
   .ruleCol {
     margin-top: 14px;
+  }
+}
+
+/* On a tablet the name and the clock do not fit side by side: the clock takes the line below. */
+@media (min-width: 701px) and (max-width: 1100px) {
+  .site,
+  .clock {
+    grid-area: 1 / 1 / 2 / -1;
+  }
+  .site {
+    align-self: start;
+  }
+  .clock {
+    margin-top: 44px;
+  }
+  .clock .radios {
+    margin-left: auto;
+  }
+  .time {
+    text-align: left;
   }
 }
 
@@ -1360,8 +1417,8 @@
   .rules .zone {
     width: auto;
   }
-  .band .zone span,
-  .rules .zone span {
+  .band .zone p,
+  .rules .zone p {
     display: inline;
     margin: 0 0 0 8px;
   }

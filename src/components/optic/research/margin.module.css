@@ -1,19 +1,35 @@
-/* Beside the text: where the reader is, and the five figures. */
+/*
+ * Beside the text: where the reader is, and the five figures. One width
+ * decides, 1000px: from there both margins, below it the shelf, never both.
+ */
 
 .contents,
 .chain {
   display: none;
 }
 
-/* ---- The contents --------------------------------------------------------- */
-@media (min-width: 1200px) {
-  .contents {
+@media (min-width: 1000px) {
+  .contents,
+  .chain {
     position: sticky;
     top: calc(var(--header-h) + 2.5rem);
     display: block;
     align-self: start;
-    width: 14.5rem;
     pointer-events: auto;
+    transition: opacity var(--m-interface) var(--e-fade);
+  }
+  /* Something set across the page is passing: the margin is out of its way before it arrives. */
+  .contents[data-away]:not(:has(:focus-visible)),
+  .chain[data-away]:not(:has(:focus-visible)) {
+    opacity: 0;
+    pointer-events: none;
+    transition-duration: var(--m-micro);
+  }
+
+  /* ---- The contents ---- */
+  .contents {
+    grid-column: page-start / text-start;
+    width: min(14.5rem, 100% - 2.5rem);
   }
   .contents ol {
     margin: 0;
@@ -37,19 +53,13 @@
   .contents a[aria-current] {
     font-weight: 560;
   }
-}
 
-/* ---- The five figures, small ---------------------------------------------- */
-@media (min-width: 760px) {
+  /* ---- The five figures, small ---- */
   .chain {
-    position: sticky;
-    top: calc(var(--header-h) + 2.5rem);
-    display: block;
-    align-self: start;
+    grid-column: text-end / page-end;
     justify-self: end;
-    width: 11rem;
+    width: min(11rem, 100% - 2.5rem);
     text-align: right;
-    pointer-events: auto;
   }
   .chain:focus {
     outline: none;
@@ -75,11 +85,12 @@
     color: var(--focus);
   }
   .chain p {
-    min-height: 1.4em;
+    min-height: 2.8em;
     margin: 0.5rem 0 0;
     color: var(--ink-2);
     font-size: var(--t-fine);
     line-height: 1.4;
+    text-wrap: balance;
   }
   .chain button {
     min-height: 44px;
@@ -88,6 +99,19 @@
     text-decoration: underline;
     text-decoration-color: color-mix(in oklab, currentColor 38%, transparent);
     text-underline-offset: 0.28em;
+  }
+  .chain button:hover {
+    color: var(--ink);
+  }
+  .chain button:active {
+    opacity: 0.62;
+  }
+}
+@media (min-width: 1000px) and (pointer: coarse) {
+  .contents a {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
   }
 }
 
@@ -98,7 +122,7 @@
   bottom: calc(0.5rem + env(safe-area-inset-bottom));
   z-index: 5;
   width: min(100% - 1rem, 34rem);
-  margin: 0 auto;
+  margin: 1.5rem auto 0;
   border-radius: 24px;
   background: #0e0e14;
   color: #f4f4f7;
@@ -116,14 +140,19 @@
   padding: 0.3rem 1.1rem;
   text-align: left;
 }
-.shelf button span {
+.shelf button span:first-child {
   flex: 1;
   min-width: 0;
   font-size: var(--t-fine);
   line-height: 1.25;
   text-wrap: balance;
 }
-.shelf b {
+.sum {
+  color: rgb(240 240 248 / 0.72);
+  font-size: var(--t-fine);
+  white-space: nowrap;
+}
+.sum b {
   color: rgb(var(--sky-5));
   font-size: 1.125rem;
   font-weight: 560;
@@ -161,14 +190,32 @@
   color: #fff;
   font-weight: 560;
 }
-@media (min-width: 1200px) {
+.shelf :is(a, button):active {
+  background: rgb(240 240 255 / 0.06);
+}
+.shelf button {
+  border-radius: 24px;
+}
+@media (min-width: 1000px), (scripting: none) {
   .shelf {
     display: none;
   }
 }
+@media (forced-colors: active) {
+  .shelf {
+    border: 1px solid CanvasText;
+  }
+  .contents a[aria-current],
+  .chain li[data-on] {
+    text-decoration: underline;
+    text-underline-offset: 0.28em;
+  }
+}
 @media (prefers-reduced-motion: reduce) {
   .shelf svg,
+  .contents,
   .contents a,
+  .chain,
   .chain li {
     transition: none;
   }

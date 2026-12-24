@@ -1,11 +1,12 @@
 "use client";
 
-import { useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type PointerEvent, type ReactNode } from "react";
+import { useEffect, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore, type CSSProperties, type PointerEvent, type ReactNode } from "react";
 import { prefersReducedMotion } from "@/lib/motion";
 import o from "../optic.module.css";
 import { useFilm, type Act } from "../film";
 import type { Climb } from "./climb";
 import { near, ORDER, SHADES, SPOTS, STAGES, type Box, type Mark } from "./places";
+import { DIR, Shot, TALL } from "./Shot";
 import s from "./flight.module.css";
 
 /*
@@ -15,9 +16,10 @@ import s from "./flight.module.css";
  * towns light one after another along the interstate, and pointing at one
  * leaves only its lights on. A shade per town puts its lights out by plain
  * multiplication, so the picture that arrives first is the whole picture.
+ * Everything the second scene needs waits for the first move towards it.
  */
 
-type Side = { answer: string; says: string; note: { title: string; detail: string }; legend?: string };
+type Side = { answer: string; says: string; note: { title: string; detail: string }; legend: string };
 type Props = {
   /** The opening's words. */
   children: ReactNode;
@@ -30,22 +32,20 @@ type Props = {
   place: string;
 };
 
-const DIR = "/optic/austin";
-const TALL = "(max-aspect-ratio: 1/1)";
-
-function Shot({ name, shade, eager, className, style }: { name: string; shade?: boolean; eager?: boolean; className?: string; style?: CSSProperties }) {
-  const at = (kind: string, ext: string) => `${DIR}/${shade ? `${kind}-${name}` : `${name}-${kind}`}.${ext}`;
-  const [tall, wide] = shade ? [{}, {}] : [{ width: 1100, height: 1600 }, { width: 2400, height: 1350 }];
-  return (
-    <picture>
-      <source media={TALL} type="image/avif" srcSet={at("tall", "avif")} {...tall} />
-      <source media={TALL} type="image/webp" srcSet={at("tall", "webp")} {...tall} />
-      <source type="image/avif" srcSet={at("wide", "avif")} />
-      {/* A plain img: the shades lie on the picture point for point, and a resized one would not line up. */}
-      <img src={at("wide", "webp")} alt="" className={className} style={style} decoding={eager ? "auto" : "async"} fetchPriority={eager ? "high" : "auto"} draggable={false} {...wide} />
-    </picture>
+/* Which of the two compositions this screen takes. The server cannot know, and nothing it draws depends on it. */
+const turned = (then: () => void) => {
+  const q = window.matchMedia(TALL);
+  q.addEventListener("change", then);
+  return () => q.removeEventListener("change", then);
+};
+const useKind = () =>
+  useSyncExternalStore<"wide" | "tall" | null>(
+    turned,
+    () => (window.matchMedia(TALL).matches ? "tall" : "wide"),
+    () => null,
   );
-}
+/** Somebody who has asked their browser to spare the line gets the pictures and no flight. */
+const thrifty = () => !!(navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData;
 
 const pct = (v: number | string) => (typeof v === "number" ? `${v}%` : v);
 /** One place in both compositions: the stylesheet takes the wide or the tall set. */
@@ -57,20 +57,28 @@ const on = (v: boolean | undefined) => (v ? "" : undefined);
 const useBefore = typeof window === "undefined" ? useEffect : useLayoutEffect;
 
 export function Flight({ children, question, country, metro, towns, place }: Props) {
+  const kind = useKind();
+  /* The visitor has moved: the rest of the pictures may come. */
+  const [more, setMore] = useState(false);
+  /* The country can be shown. */
+  const [shown, setShown] = useState(false);
   /* The climb, once it is ready to fly; until then, and wherever it cannot, the photographs cross over instead. */
   const [flies, setFlies] = useState(false);
+  /* It is known whether it flies. */
+  const [known, setKnown] = useState(false);
   const flight = useRef<Climb | null>(null);
   const came = useRef(false);
   const acts = useMemo<Act[]>(
     () => [
-      { key: "country", label: country.answer, beats: 1, delay: () => (came.current ? 0 : 420) },
+      /* The first climb waits a moment for the flight, not for ever. */
+      { key: "country", label: country.answer, beats: 1, delay: () => (came.current ? 0 : known ? 420 : 1500) },
       { key: "metro", label: metro.answer, beats: ORDER.length + 2, delay: (b) => (b === 0 ? (flight.current ? 2300 : 1300) : 230) },
     ],
-    [country.answer, metro.answer],
+    [country.answer, known, metro.answer],
   );
-  const film = useFilm("game", acts);
+  /* The first climb is the page's to make; after it the choice is the visitor's, and no second act follows by itself. */
+  const film = useFilm("game", acts, { between: 2 ** 31 - 1 });
   const { act, beat, playing, take } = film;
-  /* The first climb is the page's to make; after it the choice is the visitor's. */
   useEffect(() => {
     if (beat) came.current = true;
     if (playing && act === 0 && beat === acts[0].beats) take();
@@ -80,62 +88,77 @@ export function Flight({ children, question, country, metro, towns, place }: Pro
   const [chosen, setChosen] = useState(false);
   /* Set on a tall screen while the picture is held and the words change under it. */
   const [locked, setLocked] = useState(false);
-  /* The rest of the pictures wait for the first one. */
-  const [more, setMore] = useState(false);
   const scene = useRef<HTMLDivElement>(null);
   const air = useRef<HTMLDivElement>(null);
+  const line = useRef<HTMLElement>(null);
   useEffect(() => {
-    if (!scene.current || !air.current) return;
-    const tall = window.matchMedia(TALL);
-    const io = new IntersectionObserver(([e]) => setChosen(e.boundingClientRect.top < window.innerHeight * (tall.matches ? 0.8 : 0.6)), { threshold: Array.from({ length: 21 }, (_, i) => i / 20) });
+    if (!scene.current || !kind) return;
+    /* On from the moment the scene's head passes a line on the screen, and off below it, also after a jump from the foot of the page to the top. */
+    const io = new IntersectionObserver(([e]) => setChosen(e.isIntersecting), { rootMargin: `100000px 0px ${kind === "tall" ? "-20%" : "-40%"} 0px` });
     io.observe(scene.current);
-    /* Held, the picture's foot stays at seven tenths of the screen. */
-    const foot = new IntersectionObserver(([e]) => setLocked(!e.isIntersecting), { rootMargin: "-71% 0px 0px 0px" });
-    foot.observe(air.current);
-    const load = () => setMore(true);
-    const t = document.readyState === "complete" ? window.setTimeout(load, 60) : 0;
-    if (!t) window.addEventListener("load", load, { once: true });
+    return () => io.disconnect();
+  }, [kind]);
+  useEffect(() => {
+    if (!scene.current || !line.current) return;
+    /* The line stands where the picture is caught, and leaves the screen as it is. */
+    const held = new IntersectionObserver(([e]) => setLocked(!e.isIntersecting && e.boundingClientRect.top < 0));
+    held.observe(line.current);
+    /* The first move, or a page opened on the scene itself; where data is spared, the scene itself. */
+    const move = () => setMore(true);
+    const landed = new IntersectionObserver(([e]) => e.isIntersecting && move(), { rootMargin: "0px 0px -2px 0px" });
+    landed.observe(scene.current);
+    if (!thrifty()) window.addEventListener("scroll", move, { once: true, passive: true });
     return () => {
-      io.disconnect();
-      foot.disconnect();
-      window.clearTimeout(t);
-      window.removeEventListener("load", load);
+      held.disconnect();
+      landed.disconnect();
+      window.removeEventListener("scroll", move);
     };
   }, []);
 
-  const up = chosen && act === 0 && beat >= 1;
+  const up = chosen && shown && act === 0 && beat >= 1;
   const over = chosen && act === 1;
   const ground = useRef<HTMLDivElement>(null);
   const sky = useRef<HTMLDivElement>(null);
   const now = useRef({ up, over });
+  /* Made for one shape of screen, and made again when a tablet is turned: the browser takes other pictures then. */
   useEffect(() => {
-    if (!more || prefersReducedMotion()) return;
+    if (!more || !kind) return;
     let gone = false;
-    const tall = window.matchMedia(TALL);
     const drop = () => {
       flight.current?.end();
       flight.current = null;
       setFlies(false);
     };
     const ready = async () => {
+      const shots = [...air.current!.querySelectorAll("img")];
+      for (let i = 0; i < 60 && !shots.every((x) => x.currentSrc.includes(kind)); i++) await new Promise((r) => window.setTimeout(r, 50));
+      if (gone) return;
+      /* A browser may refuse to decode ahead of time. That is no reason to hide a picture that has come. */
+      const nation = shots.find((x) => x.currentSrc.includes("nation"))!;
+      await nation.decode().catch((e) => {
+        if (!nation.naturalWidth) throw e;
+      });
+      if (gone) return;
+      setShown(true);
+      if (thrifty() || prefersReducedMotion()) return;
       const { climb } = await import("./climb");
       if (gone || !air.current || !sky.current) return;
-      const made = await climb(air.current, sky.current, STAGES[tall.matches ? "tall" : "wide"], `${DIR}/lights.bin`, drop);
+      const made = await climb(air.current, sky.current, STAGES[kind], `${DIR}/lights.bin`, drop);
+      /* Too late for the first change: let the photographs finish crossing over before it takes their place. */
+      if (now.current.up) await new Promise((r) => window.setTimeout(r, 1500));
       if (gone) return made?.end();
       made?.rest(now.current.up ? 1 : 0);
       flight.current = made;
       setFlies(!!made);
     };
-    const t = window.setTimeout(() => ready().catch(() => {}), 300);
-    /* The pictures change with the shape of the screen, and the flight was made for these two. */
-    tall.addEventListener("change", drop);
+    ready()
+      .catch(() => {})
+      .finally(() => !gone && setKnown(true));
     return () => {
       gone = true;
-      window.clearTimeout(t);
-      tall.removeEventListener("change", drop);
       drop();
     };
-  }, [more]);
+  }, [kind, more]);
   useBefore(() => {
     now.current = { up, over };
     flight.current?.go(up ? 1 : 0, over);
@@ -164,6 +187,7 @@ export function Flight({ children, question, country, metro, towns, place }: Pro
 
   return (
     <section className={s.flight} data-up={on(up)} data-over={on(over)} data-flies={on(flies)} data-locked={on(locked)} data-scene={chosen ? "choice" : "opening"}>
+      <i ref={line} className={s.line} aria-hidden="true" />
       <div className={`${o.wrap} ${s.open}`}>{children}</div>
       <div ref={scene} className={s.second}>
         <div {...film.rootProps} aria-labelledby="game-title" className={`${o.wrap} ${s.choose}`}>
@@ -180,7 +204,7 @@ export function Flight({ children, question, country, metro, towns, place }: Pro
           <div className={s.sides}>
             {[country, metro].map((side, i) => (
               /* Until script arrives both answers are open to every reader. */
-              <div key={side.answer} {...film.panelProps(i)} {...(more ? null : { inert: false, "aria-hidden": undefined })} className={s.side}>
+              <div key={side.answer} {...film.panelProps(i)} {...(kind ? null : { inert: false, "aria-hidden": undefined })} className={s.side}>
                 <noscript>
                   <p className={o.title}>{side.answer}</p>
                   {side === country && <Shot name="nation" />}
@@ -200,8 +224,8 @@ export function Flight({ children, question, country, metro, towns, place }: Pro
                 <div className={s.note}>
                   <h3 className={o.sub}>{side.note.title}</h3>
                   <p className={o.small}>{side.note.detail}</p>
+                  <p className={`${o.fine} ${s.legend}`}>{side.legend}</p>
                 </div>
-                {side.legend && <p className={`${o.fine} ${s.legend}`}>{side.legend}</p>}
               </div>
             ))}
           </div>
@@ -223,7 +247,7 @@ export function Flight({ children, question, country, metro, towns, place }: Pro
         >
           <div ref={ground} className={s.frame} data-shot="metro">
             <Shot name="metro" eager />
-            {more && ORDER.map((l) => <Shot key={l} name={l} shade className={s.shade} style={{ ...box(SHADES[l]), opacity: out(l) ? 1 : 0 }} />)}
+            {more && (act === 1 || !thrifty()) && ORDER.map((l) => <Shot key={l} name={l} shade className={s.shade} style={{ ...box(SHADES[l]), opacity: out(l) ? 1 : 0 }} />)}
           </div>
           {more && (
             <div className={s.frame} data-shot="nation">
@@ -236,7 +260,7 @@ export function Flight({ children, question, country, metro, towns, place }: Pro
               {towns.map((t) => {
                 const { wide, tall } = SPOTS[t];
                 return (
-                  <li key={t} style={{ ...mark("w", wide), ...mark("t", tall) }} data-w={wide.as ?? "up"} data-t={tall.as ?? "up"} data-quiet={[wide.quiet && "wide", tall.quiet && "tall"].filter(Boolean).join(" ") || undefined} data-close={on(tall.y > 70)} data-lit={on(lit(t))} data-only={on(only === t)}>
+                  <li key={t} style={{ ...mark("w", wide), ...mark("t", tall) }} data-w={wide.as ?? "up"} data-t={tall.as ?? "up"} data-quiet={[wide.quiet && "wide", tall.quiet && "tall"].filter(Boolean).join(" ") || undefined} data-close={on(tall.y > 70)} data-heart={on(t === place)} data-lit={on(lit(t))} data-only={on(only === t)}>
                     <span>{t}</span>
                   </li>
                 );

@@ -51,6 +51,38 @@
   }
 }
 
+/* The last row of the opening, in the evening: the dark ground of the footer rises into the figure, and the sun is behind it. */
+.horizon {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  container-type: inline-size;
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-end;
+  gap: 1.75rem;
+  overflow: hidden;
+  margin: 0;
+  padding-inline: max(var(--edge), (100% - var(--wide)) / 2);
+  color: #0c0d10;
+}
+.horizon span {
+  padding-bottom: 1.1rem;
+  font-size: var(--t-body);
+  line-height: 1.3;
+  letter-spacing: -0.012em;
+}
+/* A longer amount is set smaller, and stays clear of the words above it. */
+.horizon b {
+  margin-bottom: -0.02em;
+  font-size: min(29cqw, 26rem, 60cqw / var(--w));
+  font-weight: 460;
+  font-variant-numeric: tabular-nums;
+  line-height: 0.74;
+  letter-spacing: -0.058em;
+  white-space: nowrap;
+}
+
 /* The last word stays under the title in size; on a phone its sky is shorter. */
 .page [data-page-close] h2 {
   font-size: min(1.25rem + 4.4vw, (100vw - 2 * var(--edge)) / 8.75);
@@ -70,7 +102,24 @@
     min-height: 0;
     padding-block: 4.5rem 8.5rem;
   }
+  .horizon {
+    justify-content: space-between;
+    gap: 0;
+  }
+  .horizon span {
+    width: 6.5rem;
+  }
+  .horizon b {
+    font-size: min(36cqw, 8.6rem, (100cqw - 7rem) / var(--w));
+  }
   .next a {
     padding-block: 1.05rem 1.15rem;
+  }
+}
+/* No sky here: the figure takes the visitor's own color, without the plate a browser lays behind text. */
+@media (forced-colors: active) {
+  .horizon {
+    forced-color-adjust: none;
+    color: CanvasText;
   }
 }

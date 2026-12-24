@@ -24,13 +24,14 @@ export function Digest({ sentence, first, record, children }: { sentence: string
   const ninety = sentence.replace("thirty (30)", "ninety (90)");
   const [mine, setMine] = useState<string | null>(null);
   const text = mine ?? (film.beat > 0 ? ninety : sentence);
-  const [shown, setShown] = useState({ text: sentence, hex: first });
+  /* What the wall shows, and what it showed before. */
+  const [wall, setWall] = useState({ hex: first, was: first });
   const [fast, setFast] = useState(false);
 
   useEffect(() => {
     let live = true;
     if (!globalThis.crypto?.subtle) return;
-    sha256(text).then((hex) => live && setShown({ text, hex }));
+    sha256(text).then((hex) => live && setWall((w) => (w.hex === hex ? w : { hex, was: w.hex })));
     return () => {
       live = false;
     };
@@ -41,7 +42,7 @@ export function Digest({ sentence, first, record, children }: { sentence: string
     setFast(typed);
     setMine(to);
   };
-  const changed = Array.from(shown.hex).filter((c, i) => c !== first[i]).length;
+  const changed = Array.from(wall.hex).filter((c, i) => c !== first[i]).length;
   const edits = [
     { label: "Ninety days", to: ninety },
     { label: "No last period", to: sentence.slice(0, -1) },
@@ -68,14 +69,21 @@ export function Digest({ sentence, first, record, children }: { sentence: string
           {changed ? `${changed} of 64 characters changed` : "All 64 characters as they were"}
         </p>
       </div>
-      <p className="sr-only">SHA-256 of the sentence: {shown.hex}</p>
+      <p className="sr-only">SHA-256 of the sentence: {wall.hex}</p>
       <div className={s.room} aria-hidden="true">
-        <div className={s.wall} data-fast={fast ? "" : undefined} data-moved={shown.text !== sentence || mine !== null ? "" : undefined}>
-          {Array.from(shown.hex, (c, i) => (
-            <span key={`${i}${c}`} data-state={!changed ? undefined : c === first[i] ? "kept" : "changed"} style={{ "--i": i } as CSSProperties}>
-              {c}
-            </span>
-          ))}
+        <div className={s.wall} data-fast={fast ? "" : undefined}>
+          {Array.from(wall.hex, (c, i) => {
+            const was = wall.was[i];
+            return (
+              <span key={i} data-state={!changed ? undefined : c === first[i] ? "kept" : "changed"} style={{ "--i": i } as CSSProperties}>
+                {/* The old character holds its place until its own turn comes. */}
+                {was !== c && <s key={was + c}>{was}</s>}
+                <b key={c} data-new={was !== c ? "" : undefined}>
+                  {c}
+                </b>
+              </span>
+            );
+          })}
         </div>
       </div>
       <dl className={s.record}>

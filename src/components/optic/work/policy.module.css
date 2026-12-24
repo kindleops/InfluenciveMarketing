@@ -1,7 +1,24 @@
+.root {
+  position: relative;
+}
+@media (min-width: 860px) {
+  .root h2 {
+    padding-right: 4.5rem;
+  }
+}
+/* Beside the heading on a desk; in the hand, in the free corner under the tables. */
+.root .transport {
+  position: absolute;
+  top: clamp(0.3rem, 0.6vw, 0.8rem);
+  right: max(var(--edge), (100% - var(--wide)) / 2);
+  z-index: 4;
+}
 /* Ink on paper-white: a fence of 473 marks over a floor of 125 tables. Every
    horizontal place is counted in marks, so the drawing is true at any width. */
 .drawing {
   --ink-line: #3b45b4;
+  --mark: #111118;
+  --cell: rgb(17 17 34 / 0.13);
   /* On a desk the fence is one row of 473 marks. */
   --across: 473;
   --pitch: 2px;
@@ -14,11 +31,24 @@
   --cells: 2.6rem;
   position: relative;
   width: calc(var(--across) * var(--pitch));
-  margin: clamp(1.75rem, 1rem + 2vw, 3rem) auto 0;
+  /* It hangs from the edge the text hangs from. */
+  margin: clamp(1.75rem, 1rem + 2vw, 3rem) 0 0 max(var(--edge), (100% - var(--wide)) / 2);
+}
+/* A mark needs whole pixels, so the pitch grows in steps: half a pixel only where the screen has one. */
+@media (min-width: 1280px) and (min-resolution: 2dppx) {
+  .drawing {
+    --pitch: 2.5px;
+  }
 }
 @media (min-width: 1440px) {
   .drawing {
     --pitch: 3px;
+  }
+}
+/* Here 1,419 pixels are wider than the column, and it runs from wall to wall. */
+@media (min-width: 1440px) and (max-width: 1539px) {
+  .drawing {
+    margin-inline: auto;
   }
 }
 /* In the hand it is eleven rows of forty-three. */
@@ -118,7 +148,7 @@
 .fence {
   height: var(--fence);
   opacity: 0.66;
-  background: repeating-linear-gradient(90deg, #111118 0 1px, transparent 1px var(--pitch));
+  background: repeating-linear-gradient(90deg, var(--mark) 0 1px, transparent 1px var(--pitch));
 }
 .tables {
   display: grid;
@@ -129,7 +159,7 @@
 }
 .tables i {
   border-radius: 1.5px;
-  background: rgb(17 17 34 / 0.13);
+  background: var(--cell);
   transition: background-color 300ms var(--e-fade);
 }
 @media (min-width: 1000px) {
@@ -137,7 +167,7 @@
     background: var(--ink-line);
   }
   .tables i[data-hit="system"][data-in="desk"] {
-    background: #111118;
+    background: var(--mark);
   }
 }
 @media (max-width: 999px) {
@@ -145,7 +175,7 @@
     background: var(--ink-line);
   }
   .tables i[data-hit="system"][data-in="hand"] {
-    background: #111118;
+    background: var(--mark);
   }
 }
 /* The marks stand aside for the one that is let through. */
@@ -171,7 +201,7 @@
   height: 5px;
   margin-left: -14px;
   border-radius: 1px;
-  background: #111118;
+  background: var(--mark);
   transform: scaleX(0);
 }
 .shut[data-on] {
@@ -182,15 +212,17 @@
   top: calc(var(--in) + var(--fence) + var(--gapy) + var(--cells));
   left: var(--sys);
   height: 4rem;
-  background: #111118;
+  background: var(--mark);
   transform-origin: 50% 100%;
 }
 .below {
   position: absolute;
   bottom: 0;
   left: calc(var(--sys) + 14px);
-  max-width: 24ch;
+  width: max-content;
+  max-width: 13rem;
   margin: 0;
+  text-wrap: balance;
 }
 .plan {
   padding-bottom: 4rem;
@@ -225,12 +257,20 @@
     height: 3.3rem;
   }
   .below {
-    right: calc(100% - var(--sys) + 12px);
     bottom: 0.1rem;
+  }
+}
+/* Up to here its label would run past the column, so it stands on the other side of the line. */
+@media (max-width: 1139px) {
+  .below {
+    right: calc(100% - var(--sys) + 12px);
     left: auto;
-    max-width: 13.5rem;
     text-align: right;
-    text-wrap: balance;
+  }
+}
+@media (max-width: 859px) {
+  .root .transport {
+    inset: auto auto 0.1rem var(--edge);
   }
 }
 @media (max-width: 374px) {
@@ -247,10 +287,17 @@
   }
 }
 @media (forced-colors: active) {
-  .fence,
-  .tables i,
-  .path,
-  .shut {
+  .plan {
+    --ground: Canvas;
+    --ink-line: Highlight;
+    --mark: CanvasText;
+    --cell: color-mix(in srgb, CanvasText 38%, Canvas);
     forced-color-adjust: none;
+  }
+  .fence {
+    opacity: 1;
+  }
+  .root .transport {
+    border: 1px solid ButtonText;
   }
 }

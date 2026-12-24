@@ -1,41 +1,14 @@
 import Link from "next/link";
-import { fmtDate } from "@/components/editorial/Article";
 import type { LocationPage } from "@/content/commercial/types";
 import { industryBySlug, serviceBySlug } from "@/seo/registry";
 import { Room } from "../Optic";
 import o from "../optic.module.css";
 import m from "./market.module.css";
-import { heading, listed, sentences, set, whole } from "./words";
+import { day, heading, listed, sentences, whole } from "./words";
 
-/* The market on paper, its rules, and who the work is for. Every word is the market entry's. */
+/* The market's rules, and who the work is for. Every word is the market entry's. */
 
-type Note = LocationPage["landscape"][number];
-
-/** The market as reading: set as the library's pages are, a note in the margin beside the paragraph it belongs to. */
-export function Reading({ title, paragraphs }: { title: string; paragraphs: { text: string; note: Note }[] }) {
-  return (
-    <Room ground="porcelain" aria-labelledby="market-title">
-      <div className={o.wrap}>
-        <h2 id="market-title" className={`${o.display} ${m.title}`}>
-          {heading(title)}
-        </h2>
-        <div className={m.column}>
-          {paragraphs.map((p) => (
-            <div key={p.text} className={m.beside}>
-              <p>{set(p.text)}</p>
-              <div className={m.aside}>
-                <h3 className={o.sub}>{heading(p.note.title)}</h3>
-                <p className={o.small}>{whole(p.note.detail)}</p>
-              </div>
-            </div>
-          ))}
-        </div>
-      </div>
-    </Room>
-  );
-}
-
-/** The rules, as a page of law: what it says, then what it changes. The heading stays beside them as they pass. */
+/** The rules, as an annotated page of law: what each one changes, and in the margin what it says. */
 export function Rules({ title, rules, updated }: { title: string; rules: LocationPage["rules"]; updated: string }) {
   return (
     <Room aria-labelledby="rules-title">
@@ -49,13 +22,13 @@ export function Rules({ title, rules, updated }: { title: string; rules: Locatio
             return (
               <section key={r.title}>
                 <h3 className={o.title}>{heading(r.title)}</h3>
-                <p className={m.says}>{all.slice(0, -1).join(" ")}</p>
+                <p className={m.says}>{whole(all.slice(0, -1).join(" "))}</p>
                 <p className={m.changes}>{whole(all[all.length - 1])}</p>
               </section>
             );
           })}
-          <p className={o.small}>
-            Last updated <time dateTime={updated}>{fmtDate(updated)}</time>. General information, not legal or tax advice.
+          <p className={`${o.small} ${m.updated}`}>
+            Last updated <time dateTime={updated}>{day(updated)}</time>. General information, not legal or tax advice.
           </p>
         </div>
       </div>

@@ -271,11 +271,13 @@ export function Day({ day, who, intro }: { day: WorkDay; who: Who; intro: ReactN
             <Tally day={day} r={result} t={t} work={work} />
           </div>
 
-          <div className={s.plane}>
+          {/* The keyboard finds every piece of work in its place: papers still to come would take the focus unseen. */}
+          <div className={s.plane} onFocusCapture={(e) => running && e.target.matches(":focus-visible") && stop()}>
             <div className={s.band}>
-              <h3 className={s.zone}>
-                Always a person <span>No setting changes these</span>
-              </h3>
+              <div className={s.zone}>
+                <h3>Always a person</h3>
+                <p>No setting changes these</p>
+              </div>
               <div className={s.bandRow}>{work.filter(always).map(scrap)}</div>
             </div>
 
@@ -375,9 +377,10 @@ export function Day({ day, who, intro }: { day: WorkDay; who: Who; intro: ReactN
             </div>
 
             <div className={s.rules}>
-              <h3 className={s.zone}>
-                Settled by a rule <span>No model involved</span>
-              </h3>
+              <div className={s.zone}>
+                <h3>Settled by a rule</h3>
+                <p>No model involved</p>
+              </div>
               <div className={s.ruleCol}>{work.filter((w) => w.rule).map(scrap)}</div>
             </div>
           </div>

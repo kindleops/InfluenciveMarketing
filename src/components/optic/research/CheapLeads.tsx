@@ -34,7 +34,7 @@ function Stack({ leads, price, seed }: { leads: number; price: number; seed: num
 export function CheapLeads({ children }: { children: ReactNode }) {
   const line = work(DEFAULTS).cost;
   return (
-    <div className={s.scene} style={{ "--line": line / CARD } as CSSProperties}>
+    <div className={s.scene} data-wide="" style={{ "--line": line / CARD } as CSSProperties}>
       <div className={`${o.wrap} ${s.set}`}>
         <div className={s.title}>{children}</div>
         <p className={s.allowance}>

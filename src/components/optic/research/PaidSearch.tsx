@@ -3,6 +3,7 @@ import { heading } from "@/components/reading/typeset";
 import { published, resolveRelated } from "@/seo/registry";
 import { Close, Crumbs, Optic, Room } from "../Optic";
 import o from "../optic.module.css";
+import { Horizon } from "./Horizon";
 import { Numbers } from "./Numbers";
 import { Opening } from "./Opening";
 import { Questions } from "./Questions";
@@ -57,7 +58,7 @@ export function PaidSearch() {
           </Opening>
           <Report report={report} questions={<Questions faqs={report.faqs ?? []} />} />
         </Room>
-        <Room as="section" ground="void" tight aria-labelledby="next-title">
+        <Room as="section" ground="void" tight aria-labelledby="next-title" data-wide="">
           <div className={o.wrap}>
             <h2 id="next-title" className={o.small}>
               Read next
@@ -84,7 +85,7 @@ export function PaidSearch() {
             </p>
           </div>
         </Room>
-        <Close title="Bring us your real numbers" lead="Deal value, margin, close rates and what a click costs you now. They show where to look first." href="/start" />
+        <Close title="Bring us your real numbers" lead="Deal value, margin, close rates and what a click costs you now. They show where to look first." href="/start" sun={74} object={<Horizon />} />
       </Numbers>
     </Optic>
   );

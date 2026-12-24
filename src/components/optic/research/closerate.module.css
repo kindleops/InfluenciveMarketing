@@ -8,6 +8,7 @@
  *   --half  half the way from one slot to the next, so the light stops between them
  *   --rise  how steep it is, height over width, so an amount wider than the
  *           ground it stands on can be lifted clear of the slope beside it
+ *   --room  how wide the amount may be, in ems: a longer one is set smaller
  */
 .room {
   /* It lies inside the porcelain article, so it brings its own dark. */
@@ -25,6 +26,7 @@
   --H: clamp(13rem, 25.5vw, 26rem);
   --amount: clamp(4.25rem, 2.2rem + 6vw, 8.5rem);
   --rise: 0.275;
+  --room: 3.75;
 }
 .words {
   position: relative;
@@ -96,7 +98,7 @@
   bottom: calc(max(var(--high) * var(--H), var(--n) * 1em * var(--rise)) + 1.2rem);
   margin-right: -0.058em;
   color: var(--ink);
-  font-size: var(--amount);
+  font-size: calc(var(--amount) * min(1, var(--room) / var(--n)));
   font-weight: 460;
   font-variant-numeric: tabular-nums;
   line-height: 0.74;
@@ -232,9 +234,10 @@
     margin-top: calc(var(--amount) * -0.25);
   }
 }
+/* As far as the slope lets them: the amount climbs beside the words, never into them. */
 @media (min-width: 1200px) {
   .area {
-    margin-top: -9.5rem;
+    margin-top: max(-9.5rem, 4.5rem - 14.9vw);
   }
 }
 @media (max-width: 859px) {
@@ -242,9 +245,23 @@
     --H: 58vw;
     --amount: clamp(2.9rem, 14vw, 7rem);
     --rise: 0.66;
+    --room: 5.75;
   }
   .area {
     margin-top: 0.5rem;
+  }
+}
+/* On a phone the wall is a little lower, so the amount at its very top still stops short of the words. */
+@media (max-width: 599px) {
+  .spread {
+    --H: calc(58vw - 2rem);
+    --rise: 0.58;
+  }
+  .area {
+    margin-top: 2.5rem;
+  }
+  .amount small {
+    bottom: calc(100% + 0.7rem);
   }
 }
 /* On a phone the five stand in a row, each under its own ratio's name. */
@@ -287,6 +304,15 @@
     clip-path: inset(50%);
   }
 }
+/* Five names in a row that is not yet long enough for them take a second line. */
+@media (min-width: 860px) and (max-width: 1319px) {
+  .marks {
+    height: 8rem;
+  }
+  .marks span {
+    max-width: 4.5rem;
+  }
+}
 @media (min-width: 860px) {
   .marks[data-full="100"] span {
     position: absolute;
@@ -306,5 +332,30 @@
   }
   .marks[data-full="100"] li:nth-child(even) {
     top: 2.9rem;
+  }
+}
+
+/* ---- A visitor's own colors: the wall drawn in ink, the shut slots in gray --- */
+@media (forced-colors: active) {
+  .shut {
+    fill: GrayText;
+    opacity: 0.4;
+  }
+  .lit {
+    fill: CanvasText;
+  }
+  .floor {
+    display: none;
+  }
+  .post {
+    background: CanvasText;
+  }
+  .grip {
+    border: 1px solid CanvasText;
+    background: Canvas;
+  }
+  .marks button[aria-pressed="true"] b {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
   }
 }

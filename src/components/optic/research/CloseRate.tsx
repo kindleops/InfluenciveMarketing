@@ -7,6 +7,7 @@ import o from "../optic.module.css";
 import { DEFAULTS, ems, fmt, snap, usd, work } from "./model";
 import { useNumbers } from "./Numbers";
 import { Field } from "./Rate";
+import { whole } from "./words";
 import s from "./closerate.module.css";
 
 /*
@@ -85,7 +86,7 @@ export function CloseRate({ figure: { title, caption, figure }, children }: Prop
     : `Holds your other inputs fixed: ${usd(cost)} allowable acquisition cost, ${fmt(v.qualified)} of every 100 leads qualified, ${fmt(v.conversion)} of every 100 visitors converting. Only the qualified-to-won rate changes. The ceiling scales in direct proportion to it.`;
 
   return (
-    <Room as="div" ground="void" className={s.room}>
+    <Room as="div" ground="void" className={s.room} data-wide="">
       <div className={`${o.wrap} ${s.spread}`}>
         <div className={s.words}>{children}</div>
         <figure className={s.figure} aria-labelledby={`${id}-t`} style={{ "--at": at.toFixed(4), "--high": high.toFixed(4), "--n": ems(amount).toFixed(3), "--half": `${(50 / across(full)).toFixed(3)}%` } as CSSProperties}>
@@ -128,7 +129,7 @@ export function CloseRate({ figure: { title, caption, figure }, children }: Prop
             ))}
           </ol>
           <figcaption>
-            <strong id={`${id}-t`}>{title}.</strong> {holds}
+            <strong id={`${id}-t`}>{title}.</strong> {whole(holds)}
           </figcaption>
         </figure>
       </div>

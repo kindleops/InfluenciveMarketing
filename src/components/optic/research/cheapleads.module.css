@@ -144,6 +144,7 @@
   font-size: var(--t-small);
   line-height: 1.3;
   letter-spacing: -0.01em;
+  text-wrap: balance;
 }
 .allowance b {
   font-weight: 620;
@@ -200,5 +201,19 @@
   }
   .campaign figcaption {
     padding-top: 1.75rem;
+  }
+}
+
+/* ---- A visitor's own colors: the same still life as a line drawing ---------- */
+@media (forced-colors: active) {
+  .stack i {
+    border: 1px solid CanvasText;
+    border-bottom-width: 0;
+  }
+  .stack i:last-child {
+    background: CanvasText;
+  }
+  .thread {
+    background: Highlight;
   }
 }

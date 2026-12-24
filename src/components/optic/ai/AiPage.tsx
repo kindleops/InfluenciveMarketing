@@ -16,7 +16,8 @@ import { Worth } from "./Worth";
  *   3. The instrument (decisions/flagship/ai): the same business's whole day,
  *      and how much of it may be settled without asking.
  *   4. The sum that says whether a task is worth automating.
- *   5. When to say no, what the work covers, the questions, the close.
+ *   5. When to say no, what the work covers, the questions.
+ *   6. The close: the same invoice, approved, at the end of the day.
  */
 const SLUG = "ai-automation";
 
@@ -28,6 +29,25 @@ const AREAS = [
   { title: "Approval and exceptions", text: "You set how sure it must be and how much a mistake may cost. Anything past either limit waits for a person, in a queue with a named owner." },
   { title: "Evaluation and cost", text: "Every change tested on real examples. Every run logged with what it cost, and an alert when one fails." },
 ];
+
+/** The invoice of the opening, approved, and the glass at rest on it. The sky behind them belongs to the close. */
+function Rest() {
+  return (
+    <picture className={s.rest}>
+      <source media="(max-width: 699px)" type="image/avif" srcSet="/optic/ai/rest-tall.avif" />
+      <source media="(max-width: 699px)" type="image/webp" srcSet="/optic/ai/rest-tall.webp" />
+      <source type="image/avif" srcSet="/optic/ai/rest-wide.avif" />
+      <img
+        src="/optic/ai/rest-wide.webp"
+        alt="The invoice on the same desk at dusk. The $300.00 for freight is ringed and ticked in pen, and the glass rests on the page"
+        width={1920}
+        height={875}
+        loading="lazy"
+        decoding="async"
+      />
+    </picture>
+  );
+}
 
 export function AiPage() {
   const { p, start, groups } = serviceLinks(SLUG);
@@ -64,7 +84,7 @@ export function AiPage() {
         <Room ground="porcelain" id="more" tight aria-labelledby="more-title" style={{ paddingTop: 0 }}>
           <Onward groups={groups} />
         </Room>
-        <Close title="Which task eats your week?" lead="Tell us what it is and how often. We reply with whether it is worth automating." href={start} sun={38} />
+        <Close className={s.end} title="Which task eats your week?" lead="Tell us what it is and how often. We reply with whether it is worth automating." href={start} sun={64} object={<Rest />} />
       </Optic>
     </>
   );

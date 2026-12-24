@@ -1,33 +1,4 @@
-/* The market on paper, the rules, and the list. Type and grounds come from ../optic.module.css. */
-
-/* ---- Reading --------------------------------------------------------------- */
-.title {
-  max-width: 11em;
-}
-/* The library's reading setting (components/reading/reading.module.css, .prose). */
-.column {
-  margin-top: clamp(2.5rem, 1.6rem + 4vw, 5.5rem);
-  color: #36383e;
-  font-family: var(--font-text);
-  font-size: clamp(1.1875rem, 1.02rem + 0.42vw, 1.375rem);
-  font-optical-sizing: auto;
-  line-height: 1.62;
-}
-.beside > p {
-  max-width: 27.5em;
-  margin: 0;
-  text-wrap: pretty;
-  hanging-punctuation: first;
-}
-.beside + .beside {
-  margin-top: 1.05em;
-}
-.aside {
-  font-family: var(--font-sans);
-}
-.aside h3 {
-  margin-bottom: 0.35rem;
-}
+/* The rules, and the list. Type and grounds come from ../optic.module.css. */
 
 /* ---- Rules ----------------------------------------------------------------- */
 .law {
@@ -36,7 +7,8 @@
 }
 .rules {
   display: grid;
-  gap: clamp(3.25rem, 2rem + 5vw, 6.5rem);
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(3.25rem, 2rem + 5vw, 6rem);
 }
 /* What the law says, in the type a law is read in. */
 .says {
@@ -94,10 +66,15 @@
 .services a:hover {
   text-decoration-color: currentColor;
 }
+.sectors a:active,
+.services a:active {
+  opacity: 0.62;
+}
 /* The services read as one sentence. */
 .services {
   max-width: 17em;
   margin-top: clamp(3.5rem, 2.4rem + 4.6vw, 7rem);
+  line-height: 1.14;
   text-wrap: balance;
 }
 .services li {
@@ -111,49 +88,44 @@
   margin-top: 1.75rem;
 }
 
-@media (min-width: 860px) {
-  /* A note hangs from the line it belongs to, on the same kind of leader the towns have, and keeps the right of the page. */
-  .beside {
+/* A page of law with its margin: the text of the law stands beside what it changes. */
+@media (min-width: 1000px) {
+  .law,
+  .rules section {
     display: grid;
     grid-template-columns: repeat(12, minmax(0, 1fr));
-    gap: 0 var(--gap);
-    align-items: start;
+    column-gap: var(--gap);
   }
-  .beside + .beside {
-    margin-top: 1.9em;
-  }
-  .beside > p {
-    grid-column: 1 / 7;
-  }
-  .aside {
-    position: relative;
-    grid-column: 8 / -1;
-    padding-top: 0.12rem;
-  }
-  .aside p {
-    max-width: 27rem;
-  }
-  .aside::before {
-    content: "";
-    position: absolute;
-    top: 1.02rem;
-    right: calc(100% + 0.9rem);
-    width: calc((100% + var(--gap)) / 5 - 0.9rem);
-    height: 1px;
-    background: var(--ink-3);
-    opacity: 0.5;
-  }
-  .law {
-    grid-template-columns: repeat(12, minmax(0, 1fr));
-  }
-  .law h2 {
-    grid-column: 1 / 6;
-    position: sticky;
-    top: calc(var(--header-h) + 2.5rem);
-    align-self: start;
-  }
+  .law > *,
   .rules {
+    grid-column: 1 / -1;
+  }
+  .law h2,
+  .rules h3,
+  .changes {
     grid-column: 6 / -1;
+  }
+  .rules section {
+    grid-template-rows: auto 1fr;
+    align-items: first baseline;
+  }
+  .says {
+    grid-area: 1 / 1 / span 2 / 5;
+    max-width: 24em;
+    margin: 0;
+    font-size: var(--t-body);
+  }
+  .changes {
+    margin-top: 0.7rem;
+  }
+  .updated {
+    margin-left: calc(5 / 12 * (100% + var(--gap)));
+  }
+}
+@media (min-width: 860px) {
+  /* One pitch for every row, whatever its note runs to. */
+  .sectors {
+    grid-auto-rows: 1fr;
   }
   .sectors li {
     grid-template-columns: repeat(12, minmax(0, 1fr));
@@ -166,11 +138,13 @@
     grid-column: 6 / 12;
   }
 }
-@media (max-width: 859px) {
-  .aside {
-    margin: 1rem 0 0.4rem;
-    padding-left: 1rem;
-    border-left: 1px solid var(--line);
+@media (max-width: 859px), (pointer: coarse) {
+  /* Every line of the sentence holds links, so its lines stand a finger apart. */
+  .services {
+    line-height: max(1.16em, 2.75rem);
+  }
+  .services a {
+    padding-block: 0.1rem;
   }
   .sectors a {
     display: inline-block;

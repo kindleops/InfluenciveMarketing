@@ -13,7 +13,8 @@
   max-width: 1602px;
   margin-inline: auto;
 }
-.sheet {
+/* Named with its element, so the paper keeps its own corner inside the frame in any load order. */
+div.sheet {
   --ink: #191612;
   --ink-2: #47413a;
   --ink-3: #5f584d;
@@ -482,7 +483,7 @@
   .hero {
     padding: calc(var(--header-h) + 0.25rem) 0.5rem 0.5rem;
   }
-  .sheet {
+  div.sheet {
     padding: 0.9rem 1rem 1.5rem;
   }
   .folio {

@@ -1283,3 +1283,22 @@
     letter-spacing: -0.01em;
   }
 }
+
+/* On a phone the requests lie edge to edge, and their round corners cut off what is outside: the ring is inside. */
+@media (max-width: 699px) {
+  .root .asks button:focus-visible {
+    border-radius: 5px;
+    outline: 2px solid #2b1710;
+    outline-offset: -6px;
+  }
+}
+/* Forced colors take the cards away from under the requests: each keeps an edge. */
+@media (forced-colors: active) {
+  .root .asks button {
+    background: Canvas;
+  }
+  .root .asks button:not(:focus-visible) {
+    outline: 1px solid;
+    outline-offset: -1px;
+  }
+}

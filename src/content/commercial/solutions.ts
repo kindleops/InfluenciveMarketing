@@ -278,7 +278,7 @@ export const solutionPages: SolutionPage[] = [
       },
       {
         q: "Do you run outbound or cold email?",
-        a: "Our focus is inbound and account-based programs — search, content, paid and conversion. We work alongside outbound teams so their messages and marketing's tell the same story, but we don't run bulk cold outreach.",
+        a: "Our focus is inbound and account-based programs: search, content, paid and conversion. We work alongside outbound teams so their messages and marketing's tell the same story, but we don't run bulk cold outreach.",
       },
       {
         q: "How soon will we see more pipeline?",
