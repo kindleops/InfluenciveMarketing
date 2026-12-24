@@ -1,0 +1,557 @@
+/*
+ * One sheet, two lights. The left half of the screen is the app itself in
+ * daylight; the right half is what runs behind it. There is no frame round
+ * either: the change of ground is the line between them, and the heading
+ * is one sentence that crosses it.
+ */
+.room[data-ground] {
+  padding: 0;
+}
+.sides {
+  position: relative;
+  padding: clamp(4.5rem, 3rem + 5.4vw, 8rem) var(--edge) clamp(4rem, 2.8rem + 4vw, 6.5rem);
+}
+.half {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.front {
+  --ink: #111118;
+  --ink-2: rgb(17 17 24 / 0.72);
+  --ink-3: rgb(17 17 24 / 0.62);
+  --line: rgb(17 17 34 / 0.13);
+  --focus: #3a3f9e;
+  --key: rgb(17 17 34 / 0.06);
+  --key-on: #111118;
+  --key-ink: #fff;
+  color: var(--ink);
+}
+.back {
+  --key: rgb(240 240 255 / 0.09);
+  --key-on: #f4f4f7;
+  --key-ink: #111118;
+}
+.words p {
+  max-width: 54ch;
+  margin-top: 0.75rem;
+}
+.words h3 {
+  max-width: 21em;
+}
+
+/* ---- Controls: the same keys on both sides --------------------------------- */
+.keys {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 1.5rem;
+}
+.keys button:not(:has(svg)) {
+  height: 44px;
+  padding: 0 1.05rem;
+  border-radius: var(--r-control);
+  background: var(--key);
+  color: var(--ink);
+  font-size: var(--t-small);
+  font-weight: 510;
+  letter-spacing: -0.01em;
+  transition:
+    background var(--m-micro) var(--e-fade),
+    color var(--m-micro) var(--e-fade);
+}
+.keys button:not(:has(svg)):hover {
+  background: color-mix(in oklab, var(--ink) 15%, transparent);
+}
+.keys button[aria-pressed="true"]:not(:has(svg)) {
+  background: var(--key-on);
+  color: var(--key-ink);
+}
+.note {
+  max-width: 56ch;
+  margin-top: 1.15rem;
+}
+
+/* ---- The app ----------------------------------------------------------------- */
+.app {
+  --u: 1rem;
+  flex: 1;
+  margin-top: clamp(1.75rem, 1.4rem + 1.3vw, 2.75rem);
+  font-size: var(--u);
+}
+.bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1em;
+  min-height: 3.5em;
+}
+.bar > b {
+  font-size: 1.5em;
+  font-weight: 560;
+  letter-spacing: -0.03em;
+}
+.compose {
+  display: flex;
+  align-items: center;
+  gap: 0.35em;
+  height: 3.25em;
+  padding: 0.3em;
+  border-radius: 0.95em;
+  background: #fff;
+  box-shadow:
+    0 0 0 1px rgb(17 17 34 / 0.07),
+    0 1px 2px rgb(24 24 60 / 0.08),
+    0 14px 28px -18px rgb(24 24 60 / 0.35);
+}
+.compose span {
+  display: grid;
+  align-items: center;
+  min-width: 11.6em;
+  height: 100%;
+  padding: 0 0.85em;
+  border-radius: 0.65em;
+  white-space: nowrap;
+}
+.compose button {
+  height: 100%;
+  padding: 0 1.15em;
+  border-radius: 0.65em;
+  background: linear-gradient(180deg, #34343f, #17171f);
+  color: #fff;
+  font-size: 1em;
+  font-weight: 550;
+  letter-spacing: -0.01em;
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.2),
+    0 1px 2px rgb(10 10 34 / 0.4);
+  transition: scale var(--m-micro) var(--e-fade);
+}
+.compose button:active {
+  scale: 0.97;
+}
+.app ul {
+  height: 28.7em;
+  margin: 0.75em 0 0;
+  padding: 0;
+  overflow: hidden;
+  list-style: none;
+}
+.app li {
+  position: relative;
+  display: grid;
+  grid-template-columns: 2.5em minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.9em;
+  height: 4.1em;
+  border-top: 1px solid var(--line);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .app li:first-child {
+    animation: arrive 520ms var(--e-settle);
+  }
+}
+@keyframes arrive {
+  from {
+    margin-top: -4.1em;
+    opacity: 0;
+  }
+}
+.app li > i {
+  display: grid;
+  place-items: center;
+  width: 3.08em;
+  height: 3.08em;
+  border-radius: 50%;
+  background: linear-gradient(150deg, rgb(var(--sky-5)), rgb(var(--sky-2) / 0.75));
+  color: #24275c;
+  font-size: 0.8125em;
+  font-style: normal;
+  font-weight: 620;
+}
+.who {
+  display: grid;
+  min-width: 0;
+}
+.who b {
+  overflow: hidden;
+  font-size: 1.0625em;
+  font-weight: 550;
+  letter-spacing: -0.015em;
+  line-height: 1.35;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.who small {
+  color: var(--ink-3);
+  font-size: 0.875em;
+  line-height: 1.35;
+}
+.state {
+  font-size: 0.9375em;
+  color: var(--ink-3);
+  text-align: right;
+}
+.state[data-state="moving"] {
+  color: #3a3f9e;
+}
+.state[data-state="held"],
+.state[data-state="again"] {
+  padding: 0.16em 0.5em;
+  border-radius: 2px 5px 3px 4px;
+  background: rgb(var(--sky-3) / 0.42);
+  color: var(--ink);
+}
+
+/* Keyboard only: a ring you can follow from the back of the room. */
+.app [data-ring] {
+  outline: 3px solid #3a3f9e;
+  outline-offset: 2px;
+}
+.app li[data-ring] {
+  outline-offset: -4px;
+  border-radius: 14px;
+}
+.compose [data-ring] + button,
+.compose button[data-ring] {
+  position: relative;
+}
+
+/* Largest text: twice the size, laid out again rather than cut. */
+.app[data-large] {
+  --u: clamp(1.5rem, 1.1rem + 1.2vw, 2rem);
+}
+.app[data-large] .bar {
+  flex-wrap: wrap;
+  gap: 0.4em 1em;
+}
+.app[data-large] .compose {
+  width: 100%;
+}
+.app[data-large] .compose span {
+  flex: 1;
+  min-width: 0;
+}
+.app[data-large] ul {
+  height: calc(28.7rem + 3.5rem - 6.9em + 0.75rem);
+  overflow-y: auto;
+  overscroll-behavior: auto;
+}
+.app[data-large] li {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.15em;
+  height: auto;
+  padding-block: 0.6em;
+}
+.app[data-large] li > i {
+  display: none;
+}
+.app[data-large] .who b {
+  white-space: normal;
+}
+.app[data-large] .state {
+  justify-self: start;
+  text-align: left;
+}
+
+/* Slow connection: the layout first, at its final size; then names; then the live part. */
+.app[data-load] li > i,
+.app[data-load] .who b,
+.app[data-load] .who small,
+.app[data-load] .state,
+.app[data-load] .compose span {
+  transition: color 240ms var(--e-fade);
+}
+.app[data-load="0"] :is(.who b, .who small, .state, .compose span, li > i),
+.app[data-load="1"] :is(.who small, .state, .compose span, li > i),
+.app[data-load="2"] :is(.state) {
+  color: transparent;
+  background: linear-gradient(rgb(17 17 34 / 0.09) 0 0) left center / 100% 0.72em no-repeat;
+}
+.app[data-load="0"] li > i,
+.app[data-load="1"] li > i {
+  background: rgb(17 17 34 / 0.07);
+}
+
+/* ---- The code ------------------------------------------------------------------ */
+.source {
+  margin-top: clamp(1.75rem, 1.4rem + 1.3vw, 2.75rem);
+}
+.files {
+  display: flex;
+  gap: 1.35rem;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.files button {
+  flex: none;
+  height: 44px;
+  color: var(--ink-3);
+  font-size: var(--t-small);
+  font-weight: 510;
+  letter-spacing: -0.01em;
+  transition: color var(--m-micro) var(--e-fade);
+}
+.files button:hover,
+.files button[aria-selected="true"] {
+  color: var(--ink);
+}
+.source pre {
+  min-height: 15.6rem;
+  margin: 0.35rem 0 0;
+  color: rgb(236 236 246 / 0.86);
+  font-size: 0.84375rem;
+  line-height: 1.56rem;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.source code {
+  display: block;
+  font: inherit;
+}
+.source code > span {
+  --hot: transparent;
+  display: block;
+  background: var(--hot);
+  box-shadow:
+    -0.7rem 0 0 var(--hot),
+    0.7rem 0 0 var(--hot);
+  transition:
+    background 260ms var(--e-fade),
+    box-shadow 260ms var(--e-fade);
+}
+/* The line that has just run. */
+.source [data-hot] {
+  --hot: rgb(var(--sky-2) / 0.2);
+}
+
+/* ---- Where the request is, and what was written down ----------------------------- */
+.path {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin: 0.9rem 0 0;
+  padding-top: 0.85rem;
+  border-top: 1px solid var(--line);
+}
+.path span {
+  color: var(--ink-3);
+  font-size: var(--t-small);
+  font-weight: 510;
+  letter-spacing: -0.01em;
+  line-height: 1.35;
+  transition: color var(--m-interface) var(--e-fade);
+}
+.path small {
+  display: block;
+  color: var(--ink-3);
+  font-size: 0.75rem;
+  font-weight: 400;
+  letter-spacing: 0;
+  white-space: nowrap;
+}
+.path [data-lit] {
+  color: var(--ink);
+}
+.path [data-down],
+.path [data-down] small {
+  color: rgb(var(--sky-3));
+}
+/* Each line has a slot counted up from the newest and moves by transform, so nothing shifts. */
+.trace {
+  --slot: 1.5rem;
+  position: relative;
+  height: calc(6 * var(--slot));
+  margin: 0.8rem 0 0;
+  padding: 0;
+  overflow: hidden;
+  list-style: none;
+  font-size: 0.75rem;
+}
+.trace li {
+  position: absolute;
+  inset: auto 0 0;
+  display: grid;
+  grid-template-columns: 4.1rem 3.2rem minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.75rem;
+  height: var(--slot);
+  color: var(--ink-2);
+  white-space: nowrap;
+  transform: translateY(calc(var(--k) * var(--slot) * -1));
+  transition: transform 360ms var(--e-settle);
+  animation: line 360ms var(--e-settle) both;
+}
+@keyframes line {
+  from {
+    opacity: 0;
+  }
+}
+.trace li > * {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.trace time {
+  color: var(--ink-3);
+}
+.trace b {
+  font-weight: 500;
+}
+.trace span {
+  color: var(--ink);
+}
+.trace em {
+  font-style: normal;
+}
+.trace [data-kind="warn"] em,
+.trace [data-kind="err"] em {
+  color: rgb(var(--sky-3));
+}
+
+/* ---- Side by side ------------------------------------------------------------------ */
+@media (min-width: 980px) {
+  .sides {
+    --mid: clamp(1.75rem, 2.9vw, 3.25rem);
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: calc(2 * var(--mid));
+    padding-inline: max(var(--edge), (100% - var(--wide)) / 2);
+  }
+  .sides::before {
+    content: "";
+    position: absolute;
+    inset: 0 50% 0 0;
+    z-index: -1;
+    background: #f2f1f6;
+  }
+  .sides h2 {
+    display: contents;
+  }
+  .sides h2 span {
+    margin-bottom: clamp(2.25rem, 1.6rem + 2.6vw, 4rem);
+    white-space: nowrap;
+  }
+  .sides h2 span:first-child {
+    justify-self: end;
+    margin-right: calc(-1 * var(--mid) + 0.14em);
+    color: #111118;
+  }
+  .sides h2 span:last-child {
+    margin-left: calc(-1 * var(--mid) + 0.14em);
+  }
+  .choose {
+    display: none;
+  }
+  .words {
+    min-height: 7.6rem;
+  }
+}
+
+/* ---- One side at a time -------------------------------------------------------------- */
+@media (max-width: 979px) {
+  .sides {
+    transition: background var(--m-interface) var(--e-fade);
+  }
+  .sides[data-side="front"] {
+    background: #f2f1f6;
+  }
+  .sides[data-side="front"] h2 {
+    color: #111118;
+  }
+  .sides[data-side="front"] .back,
+  .sides[data-side="back"] .front {
+    display: none;
+  }
+  .choose {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.25rem;
+    max-width: 24rem;
+    margin: 1.5rem 0 1.75rem;
+    padding: 0.25rem;
+    border-radius: 14px;
+    background: rgb(17 17 34 / 0.07);
+  }
+  .sides[data-side="back"] .choose {
+    background: rgb(240 240 255 / 0.1);
+  }
+  .choose button {
+    height: 44px;
+    border-radius: 11px;
+    color: rgb(17 17 24 / 0.72);
+    font-size: var(--t-small);
+    font-weight: 530;
+  }
+  .sides[data-side="back"] .choose button {
+    color: var(--ink-2);
+  }
+  .choose button[aria-pressed="true"],
+  .sides[data-side="back"] .choose button[aria-pressed="true"] {
+    background: #fff;
+    color: #111118;
+    box-shadow: 0 1px 2px rgb(24 24 60 / 0.16);
+  }
+}
+@media (max-width: 520px) {
+  .bar {
+    flex-wrap: wrap;
+    gap: 0.6rem;
+  }
+  .compose {
+    width: 100%;
+  }
+  .compose span {
+    flex: 1;
+    min-width: 0;
+  }
+  .app ul {
+    height: 16.4em;
+  }
+  .app[data-large] ul {
+    height: 13rem;
+  }
+  .keys {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .front .keys button:last-child {
+    grid-column: 1 / -1;
+  }
+  .keys button:not(:has(svg)) {
+    padding-inline: 0.6rem;
+  }
+  .source pre {
+    font-size: 0.75rem;
+    line-height: 1.35rem;
+  }
+  .path {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .trace {
+    --slot: 2.6rem;
+  }
+  .trace li {
+    grid-template-columns: 3.1rem minmax(0, 1fr);
+    align-content: center;
+    gap: 0 0.6rem;
+  }
+  .trace time {
+    display: none;
+  }
+  .trace em {
+    grid-column: 2;
+    color: var(--ink-3);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sides,
+  .trace li,
+  .source code > span,
+  .path span {
+    animation: none;
+    transition: none;
+  }
+}

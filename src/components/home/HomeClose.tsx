@@ -1,63 +1,49 @@
 import Link from "next/link";
-import type { CSSProperties } from "react";
 import { needs } from "@/content/intake";
-import { CloseLight } from "@/components/kit/Kit";
 import { Button } from "@/components/ui/Button";
-import { SplitText } from "@/components/ui/Typography";
-import styles from "./HomeClose.module.css";
+import { Optic, Room, Sky } from "@/components/optic/Optic";
+import o from "@/components/optic/optic.module.css";
+import s from "./HomeClose.module.css";
+
+/* The page has been about work that repeats, so those two choices come first here. The shared list keeps its order. */
+const FIRST: string[] = ["automation", "ai"];
+const choices = [...FIRST.flatMap((id) => needs.filter((n) => n.id === id)), ...needs.filter((n) => !FIRST.includes(n.id))];
 
 /**
- * The final call to action — "What should I do next?"
- *
- * The headline returns at the hero's scale, then the question is asked. The first intake question
- * is asked right here; each answer deep-links into the consultation flow.
+ * The last word, and the first question of the brief: each choice opens the
+ * intake with itself chosen. The pane is glass with a low sun behind one
+ * corner, sharp beside it and dissolved through it.
  */
 export function HomeClose() {
   return (
-    <section className={styles.cta} aria-labelledby="cta-title">
-      <CloseLight />
-      <div className="container">
-        <div className={styles.inner}>
-          <p className={styles.eyebrow} data-reveal="fade">
-            Start a project
-          </p>
-          <SplitText
-            as="h2"
-            id="cta-title"
-            className={`t-display-1 t-lit ${styles.title}`}
-            lines={["The next version", <>of your company <em className="t-accent">starts here.</em></>]}
-          />
-          {/* The rising-chart illustration that stood here (the Ascent over
-              glass planes) read as an invented result and was removed
-              (Phase II immediate fixes). The question follows the headline. */}
-          <div className={styles.stageGap} aria-hidden="true" />
-
-          <div
-            className={`glass ${styles.ask}`}
-            data-level="3"
-            data-pointer-light=""
-            data-reveal="scale"
-            style={{ "--reveal-delay": "240ms" } as CSSProperties}
-          >
-            <p className={styles.askQ}>What do you need help with?</p>
-            <ul className={styles.chips} role="list">
-              {needs.map((n, i) => (
-                <li key={n.id} style={{ "--i": i } as CSSProperties}>
-                  <Link href={`/start?need=${n.id}`} className={styles.chip}>
-                    {n.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-            <div className={styles.askFoot}>
-              <span>About three minutes — and everything we need for a genuinely useful first conversation.</span>
-              <Button href="/start" arrow magnetic>
-                Start a Project
-              </Button>
+    <Optic>
+      <Room ground="sky" className={s.close} aria-labelledby="cta-title">
+        <Sky className={s.sky} />
+        <div className={`${o.wrap} ${s.inner}`}>
+          <h2 id="cta-title" className={o.display}>
+            Bring us the work that keeps repeating
+          </h2>
+          <div className={s.stand}>
+            <i className={s.sun} aria-hidden="true" />
+            <div className={`${o.pane} ${s.ask}`}>
+              <p className={o.title}>What do you need help with?</p>
+              <ul className={s.choices} role="list">
+                {choices.map((n) => (
+                  <li key={n.id}>
+                    <Link href={`/start?need=${n.id}`}>{n.label}</Link>
+                  </li>
+                ))}
+              </ul>
+              <div className={s.foot}>
+                <p className={o.small}>About three minutes, and enough for a useful first conversation.</p>
+                <Button href="/start" size="lg" arrow>
+                  Start a Project
+                </Button>
+              </div>
             </div>
           </div>
         </div>
-      </div>
-    </section>
+      </Room>
+    </Optic>
   );
 }

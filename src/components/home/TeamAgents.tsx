@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type KeyboardEvent, type MouseEvent } from "react";
+import { useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type KeyboardEvent, type MouseEvent, type ReactNode } from "react";
 import s from "./teams.module.css";
 import { useScrollEdges } from "./useScrollEdges";
 import { DESKS, type Desk } from "@/content/team-desks";
@@ -310,7 +310,7 @@ function finished(items: Item[], job: string): Row[] {
 /** Items already handled in the finished frame: everything not held for a person. */
 const doneCount = (items: Item[]) => items.filter((i) => !i.hold).length;
 
-export function TeamAgents() {
+export function TeamAgents({ children }: { children: ReactNode }) {
   const [active, setActive] = useState(0);
   const [jobIdx, setJobIdx] = useState(0);
   const tabs = useRef<(HTMLButtonElement | null)[]>([]);
@@ -407,20 +407,20 @@ export function TeamAgents() {
   useEffect(() => {
     if (still || !visible || !playing) return;
     const t = setTimeout(() => {
-      setRows((rs) => {
-        let out = rs.map((r) => (r.stage < 4 && !(r.stage === 3 && r.item.hold && !r.approved) ? { ...r, stage: r.stage + 1 } : r));
-        out.forEach((r, i) => {
-          if (r.stage === 4 && rs[i].stage === 3) handled.current += 1;
-        });
-        const newest = out[0];
-        if (!newest || newest.stage >= 3) {
-          const items = job.items;
-          const item = items[next.current];
-          next.current = (next.current - 1 + items.length) % items.length;
-          out = [{ key: `${job.title}-${Date.now()}`, item, stage: 0, approved: false }, ...out].slice(0, items.length);
-        }
-        return out;
+      // Worked out from this render's rows (any change to them restarts the
+      // clock), so one tick is one step however often React runs an updater.
+      let out = rows.map((r) => (r.stage < 4 && !(r.stage === 3 && r.item.hold && !r.approved) ? { ...r, stage: r.stage + 1 } : r));
+      out.forEach((r, i) => {
+        if (r.stage === 4 && rows[i].stage === 3) handled.current += 1;
       });
+      const newest = out[0];
+      if (!newest || newest.stage >= 3) {
+        const items = job.items;
+        const item = items[next.current];
+        next.current = (next.current - 1 + items.length) % items.length;
+        out = [{ key: `${job.title}-${Date.now()}`, item, stage: 0, approved: false }, ...out].slice(0, items.length);
+      }
+      setRows(out);
       setCount(handled.current);
     }, TICK_MS);
     return () => clearTimeout(t);
@@ -506,6 +506,7 @@ export function TeamAgents() {
 
   return (
     <div className={s.wrap}>
+      <div className={s.words}>{children}</div>
       <div ref={tablist} className={s.tabs} role="tablist" aria-label="Teams" onKeyDown={onKey}>
         {TEAMS.map((t, i) => (
           <button
@@ -529,11 +530,12 @@ export function TeamAgents() {
       <div id="team-panel" className={s.panel} role="tabpanel" aria-labelledby={`team-tab-${team.id}`}>
         <ul className={s.jobs} role="list" key={team.id}>
           {team.jobs.map((j, i) => (
-            <li key={j.title} style={{ "--i": i } as CSSProperties}>
+            <li key={j.title}>
               <button type="button" className={s.job} aria-pressed={i === jobIdx} onClick={() => pickJob(i)}>
-                <span className={s.jobTitle}>{j.title}</span>
-                <span className={s.jobDoes}>{j.does}</span>
-                <span className={s.jobPerson}>{j.person}</span>
+                <span className={s.jobTitle}>{j.title}</span>{" "}
+                <span className={s.jobText}>
+                  <span>{j.does}</span> <span>{j.person}</span>
+                </span>
               </button>
             </li>
           ))}
@@ -542,10 +544,6 @@ export function TeamAgents() {
         <div ref={space} className={s.workspace}>
           <div ref={surface} className={s.surface} data-still={still || undefined} aria-label={`Example work: ${job.title}`} role="region">
             <div className={s.sHead}>
-              <span className={s.sTitle}>
-                <small>Agent queue</small>
-                {job.title}
-              </span>
               <span className={s.sStats} aria-hidden="true">
                 <span>
                   <b>{count}</b> handled

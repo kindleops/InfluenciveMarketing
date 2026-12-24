@@ -21,7 +21,7 @@ import { brand } from "@/config/brand";
  * Every value is an example (a fictional run, not a live system).
  * The first frame (server render included) is the objective, already
  * written, so the run starts where the page starts and nothing jumps back
- * when it begins. While on screen it loops in about 22 seconds, holding on
+ * when it begins. While on screen it loops in about 25 seconds, resting on
  * the outcome before it starts again. A visitor can pause it or pick a stage.
  * Reduced motion shows each stage complete, starting from the outcome.
  */
@@ -41,7 +41,7 @@ const STAGES: { id: StageId; name: string; meta: string; ticks: number; span: [n
   { id: "permissions", name: "Permissions", meta: "Policy · sales agent", ticks: 18, span: [2.46, 2.52], marks: [], dur: "60 ms" },
   { id: "execute", name: "Execute", meta: "Gmail · Slack", ticks: 56, span: [2.52, 94.1], marks: ["gmail", "slack"], dur: "1m 32s" },
   { id: "record", name: "Record", meta: "Audit log · 7 entries", ticks: 16, span: [94.1, 94.2], marks: [], dur: "0.1 s" },
-  { id: "outcome", name: "Outcome", meta: "Landed in 3 tools", ticks: 56, span: [94.2, 94.2], marks: [], dur: "1m 34s" },
+  { id: "outcome", name: "Outcome", meta: "Landed in 3 tools", ticks: 82, span: [94.2, 94.2], marks: [], dur: "1m 34s" },
 ];
 const EXEC_I = 6;
 
@@ -60,8 +60,7 @@ const KIDS: { name: string; marks: Mk[]; span: [number, number]; dur: string; fr
 const x = (sec: number) => (sec <= 5 ? (sec / 5) * 0.56 : 0.62 + ((sec - 5) / 90) * 0.38);
 const AXIS: [string, number][] = [
   ["0", 0],
-  ["2 s", 2],
-  ["4 s", 4],
+  ["3 s", 3],
   ["1m 30s", 95],
 ];
 
@@ -522,6 +521,8 @@ export function IntelligenceEngine() {
       ref={root}
       className={s.engine}
       data-still={still || undefined}
+      data-run={playing && !still ? "playing" : "paused"}
+      data-run-person={(stage === EXEC_I && t >= APPROVE_AT - 15) || stage > EXEC_I || undefined}
       role="group"
       aria-roledescription="illustration"
       aria-label="Example run: an AI system turns a written objective into a finished, approved result"
