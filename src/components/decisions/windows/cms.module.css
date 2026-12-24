@@ -139,8 +139,9 @@
   color: #3a3d44;
   line-height: 1.5;
 }
+/* The page is longer than its window: its picture runs down to the horizon. */
 .art {
-  height: 96px;
+  height: 188px;
   border-radius: 6px;
   overflow: hidden;
 }
@@ -243,5 +244,25 @@
   }
   .field:nth-of-type(n + 4) {
     display: none;
+  }
+}
+/* A tall window in a hand shows the page itself too, down to the horizon. */
+@container scene (max-width: 560px) and (min-height: 540px) {
+  .page {
+    gap: 10px;
+    padding: 18px 16px;
+  }
+  .pTitle {
+    font-size: 1.375rem;
+  }
+  .page .pLine {
+    display: block;
+  }
+  .art {
+    display: block;
+    height: 150px;
+  }
+  .blocks {
+    display: flex;
   }
 }

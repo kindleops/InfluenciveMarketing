@@ -164,6 +164,19 @@
   color: #8a4b06;
 }
 
+/* At a desk the columns run on past the horizon; the card beside them is as tall as its words. */
+@container scene (min-width: 601px) {
+  .body {
+    padding-bottom: 0;
+  }
+  .col {
+    border-end-start-radius: 0;
+    border-end-end-radius: 0;
+  }
+  .side {
+    align-self: start;
+  }
+}
 @container scene (max-width: 760px) {
   .body[data-side] {
     grid-template-columns: minmax(0, 1fr);

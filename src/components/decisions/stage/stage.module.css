@@ -39,7 +39,7 @@
 @media (max-width: 979px) {
   .stage {
     --z: 1.08;
-    --st-aside: 256px;
+    --st-aside: 264px;
   }
 }
 @media (max-width: 720px) {

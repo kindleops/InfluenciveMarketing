@@ -279,3 +279,25 @@
     height: 84px;
   }
 }
+/* A tall window in a hand shows the open post the way the feed will. */
+@container scene (max-width: 600px) and (min-height: 540px) {
+  .preview {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+    padding: 12px;
+  }
+  .art {
+    height: 208px;
+    border-radius: 8px;
+  }
+  .caption {
+    font-size: 0.8125rem;
+    line-height: 1.5;
+  }
+  .checks {
+    padding: 4px 12px;
+  }
+  .checks > div {
+    min-height: 34px;
+  }
+}

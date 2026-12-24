@@ -233,3 +233,15 @@
     padding: 7px 12px;
   }
 }
+/* A tall window in a hand has room for the measures under the gauges and for what each fix did. */
+@container scene (max-width: 600px) and (min-height: 540px) {
+  .vitals {
+    display: grid;
+  }
+  .lText span {
+    display: inline;
+  }
+  .list li {
+    padding: 10px 12px;
+  }
+}

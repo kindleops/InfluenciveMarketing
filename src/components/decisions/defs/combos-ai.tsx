@@ -363,7 +363,7 @@ export const AI_DEMOS: Record<string, Demo> = {
               kicker: "Product · Rain shell, men's",
               title: "Packable rain shell with pit zips",
               lines: ["Fit note, from 12 reviews: runs small through the chest. Size up if you layer.", "Three-layer fabric, taped seams, hood adjusts one-handed."],
-              art: <StillLife kind="bag" bg="#e4e8de" accent="#4d5b3a" />,
+              art: <StillLife kind="shell" bg="#e4e8de" accent="#4d6b4a" />,
             }}
             fields={[
               { k: "Fabric weight", v: "Missing", to: "From the supplier sheet", at: 1200 },

@@ -8,7 +8,7 @@ import { useId, type ReactNode } from "react";
  * ones shown in a wide strip keep their subject in the middle of the height.
  */
 
-type Still = "bottle" | "bag" | "pan" | "shoe" | "jar" | "glasses" | "frames" | "stoneware";
+type Still = "bottle" | "bag" | "pan" | "shoe" | "shell" | "jar" | "glasses" | "frames" | "stoneware";
 
 export function StillLife({ kind, bg = "#e9e2d6", ink = "#2c2a27", accent = "#b8743f", label }: { kind: Still; bg?: string; ink?: string; accent?: string; label?: string }) {
   const id = useId().replace(/:/g, "");
@@ -84,6 +84,21 @@ export function StillLife({ kind, bg = "#e9e2d6", ink = "#2c2a27", accent = "#b8
           <ellipse cx="146" cy="148" rx="60" ry="12" fill={shade(ink, 0.12)} />
           <rect x="220" y="140" width="80" height="9" rx="4.5" fill={ink} transform="rotate(-8 220 144)" />
           <ellipse cx="120" cy="142" rx="22" ry="3" fill="#fff" opacity="0.12" />
+        </g>
+      )}
+      {kind === "shell" && (
+        <g>
+          {/* A rain shell on its back: sleeves, body, storm flap, zips at the pit and the pocket, hood. */}
+          <path d="M126 66 C 112 72, 101 82, 96 98 L82 158 C 81 163, 84 166, 88 167 L103 170 L124 104 Z" fill={shade(accent, -0.2)} />
+          <path d="M194 66 C 208 72, 219 82, 224 98 L238 158 C 239 163, 236 166, 232 167 L217 170 L196 104 Z" fill={shade(accent, -0.3)} />
+          <path d="M126 65 C 138 59, 182 59, 194 65 C 202 72, 205 86, 205 102 L208 172 C 208 175, 206 176, 203 176 L117 176 C 114 176, 112 175, 112 172 L115 102 C 115 86, 118 72, 126 65 Z" fill={`url(#${id}b)`} />
+          <path d="M134 66 C 130 44, 142 32, 160 32 C 178 32, 190 44, 186 66 C 176 76, 144 76, 134 66 Z" fill={shade(accent, -0.12)} />
+          <path d="M142 64 C 140 50, 148 42, 160 42 C 172 42, 180 50, 178 64 C 170 70, 150 70, 142 64 Z" fill={shade(accent, -0.42)} />
+          <path d="M160 71 V176" stroke={ink} strokeWidth="2.4" opacity="0.7" />
+          <path d="M156 72 V176" stroke="#fff" strokeWidth="1" opacity="0.18" />
+          <path d="M119 92 L130 118 M201 92 L190 118 M126 146 L140 134 M194 146 L180 134" stroke={ink} strokeWidth="1.8" strokeLinecap="round" opacity="0.55" />
+          <rect x="176" y="96" width="13" height="4" rx="1.5" fill="#f3efe7" opacity="0.85" />
+          <path d="M122 74 C 118 88, 118 120, 116 168" stroke="#fff" strokeWidth="2" opacity="0.2" fill="none" />
         </g>
       )}
       {kind === "shoe" && (
