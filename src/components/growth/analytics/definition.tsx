@@ -13,7 +13,7 @@ export const ANALYTICS: GrowthDef = {
   toolLink: "Compare the models",
   tool: {
     title: "Who gets the credit?",
-    lead: "Lay out a customer's journey and see how five common models split the same sale.",
+    lead: "Lay out a customer’s journey and see how five common models split the same sale.",
     note: "None of the five is the truth. A holdout test, where one group sees no ads, measures the real effect.",
     node: <Credit guide="/guides/marketing-attribution-models" />,
   },

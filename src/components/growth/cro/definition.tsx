@@ -14,7 +14,7 @@ export const CRO: GrowthDef = {
   tool: {
     title: "How long does the test need?",
     layout: "wide",
-    lead: "Put in your page's numbers. See how many visitors each version needs, and how many weeks that takes, before anything is built.",
+    lead: "Put in your page’s numbers. See how many visitors each version needs, and how many weeks that takes, before anything is built.",
     note: "If the answer is months, the change is too small for the traffic. Test something bolder, or fix it without a test.",
     node: <SampleSize guide="/guides/landing-page-optimization" />,
   },
@@ -24,7 +24,7 @@ export const CRO: GrowthDef = {
     areas: [
       { title: "Research", text: "Where visitors stall and why, from their own sessions and words.", tools: [{ mark: "hotjar", name: "Hotjar" }, { mark: "ga4", name: "GA4" }], items: ["Funnels", "Heatmaps", "Recordings", "Surveys"] },
       { title: "Test design", text: "One clear change per test, with the metric and sample fixed before launch.", tools: [{ mark: "tile", name: "Optimizely" }, { mark: "ga4", name: "GA4" }], items: ["Hypotheses", "Primary metric", "Guardrails", "Sample size"] },
-      { title: "Builds", text: "Variations built to the live site's standard.", tools: [{ mark: "tile", name: "Optimizely" }, { mark: "googletagmanager", name: "Tag Manager" }], items: ["Device QA", "Flicker checks", "Event tracking"] },
+      { title: "Builds", text: "Variations built to the live site’s standard.", tools: [{ mark: "tile", name: "Optimizely" }, { mark: "googletagmanager", name: "Tag Manager" }], items: ["Device QA", "Flicker checks", "Event tracking"] },
       { title: "Analysis", text: "Results read once, at the planned sample, with the interval shown.", tools: [{ mark: "googlebigquery", name: "BigQuery" }, { mark: "ga4", name: "GA4" }], items: ["Intervals", "Ratio checks", "Write-ups"] },
       { title: "Landing pages", text: "Pages for paid traffic, matched to the ad behind them.", tools: [{ mark: "ads", name: "Google Ads" }, { mark: "meta", name: "Meta" }], items: ["Message match", "Offer clarity", "Page speed", "Proof"] },
       { title: "Forms and checkout", text: "Fewer fields, clearer errors, no surprise costs.", tools: [{ mark: "ga4", name: "GA4" }], items: ["Form analytics", "Error states", "Payment options"] },

@@ -45,7 +45,7 @@ export default function AutomationsPage() {
       <Chapter
         id="library"
         title={`${Count} flows, step by step`}
-        lead="Filter by department, industry, objective, tool or the problem you're trying to fix. Each card shows the steps, where a person stays in charge, and a way to start one like it."
+        lead="Filter by department, industry, objective, tool or the problem you’re trying to fix. Each card shows the steps, where a person stays in charge, and a way to start one like it."
         light
         tone="violet"
       >

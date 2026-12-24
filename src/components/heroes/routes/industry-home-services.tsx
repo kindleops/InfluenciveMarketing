@@ -149,7 +149,7 @@ export default function Hero({ data }: { data: HeroData }) {
                 <b>3</b> technicians out
               </span>
             </p>
-            <div className={s.map} role="img" aria-label="Example service area in five zones, with three technicians' routes from the depot and the newest inquiry marked.">
+            <div className={s.map} role="img" aria-label="Example service area in five zones, with three technicians’ routes from the depot and the newest inquiry marked.">
               <svg viewBox="0 0 520 340" preserveAspectRatio="xMidYMid meet" focusable="false">
                 {[70, 140, 210, 280].map((y) => (
                   <path key={y} d={`M0 ${y}H520`} className={s.road} />

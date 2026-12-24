@@ -70,7 +70,7 @@ export type OpsEvent = { day: number; time: string; phase: Phase; d: DisciplineI
 export const NOW = 14;
 
 export const EVENTS: OpsEvent[] = [
-  { day: 1, time: "08:40", phase: "evolve", d: "report", text: "Last month's report approved by the client owner" },
+  { day: 1, time: "08:40", phase: "evolve", d: "report", text: "Last month’s report approved by the client owner" },
   { day: 1, time: "09:15", phase: "monitor", d: "security", text: "Dependency scan: 2 advisories; 1 patched, 1 not reachable from code" },
   { day: 2, time: "10:05", phase: "maintain", d: "infra", text: "Release v41 promoted from preview after approval" },
   { day: 2, time: "16:30", phase: "monitor", d: "ai", text: "Golden set run after a prompt change: 47 of 50 pass (gate: 45)" },
@@ -99,7 +99,7 @@ export const EVENTS: OpsEvent[] = [
   { day: 15, time: "—", phase: "optimize", d: "infra", text: "Planned: cache rules for image routes" },
   { day: 16, time: "—", phase: "maintain", d: "search", text: "Planned: 2 listing mismatches corrected" },
   { day: 18, time: "—", phase: "maintain", d: "security", text: "Planned: backup restore test" },
-  { day: 19, time: "—", phase: "evolve", d: "growth", text: "Planned: next month's content calendar sent for approval" },
+  { day: 19, time: "—", phase: "evolve", d: "growth", text: "Planned: next month’s content calendar sent for approval" },
   { day: 21, time: "—", phase: "optimize", d: "automation", text: "Planned: batch window moved off peak hours" },
   { day: 22, time: "—", phase: "evolve", d: "errors", text: "Planned: saved filters for the staff list, from the allowance" },
   { day: 24, time: "—", phase: "evolve", d: "ai", text: "Planned: model update evaluated before any switch" },

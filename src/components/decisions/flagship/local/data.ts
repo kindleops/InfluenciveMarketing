@@ -105,7 +105,7 @@ export const ATLAS: Record<string, AtlasData> = {
       review: {
         who: "Homeowner, Ashby",
         text: "They had a new water heater in by two in the afternoon and took the old tank away.",
-        reply: "Thank you for having us on a Sunday. We're glad the hot water was back before your guests left.",
+        reply: "Thank you for having us on a Sunday. We’re glad the hot water was back before your guests left.",
         checks: ["No street or house number", "Answered by the office", "Every reviewer asked the same way"],
         note: "Every customer is asked for a review, happy or not, and nothing is offered in return.",
       },
@@ -136,7 +136,7 @@ export const ATLAS: Record<string, AtlasData> = {
 
   "dental-medical-practices": {
     kicker: "Local search, read from the street",
-    title: ["A different map", "from every patient's front door."],
+    title: ["A different map", "from every patient’s front door."],
     intro:
       "Map results are not one ranking. They change with the search, the street it is typed on and the practices nearby. Choose a search, an office and a catchment, compare the practices around you, then follow one patient from the map to the chair.",
     label: LABEL,
@@ -177,7 +177,7 @@ export const ATLAS: Record<string, AtlasData> = {
         who: "Reviewer, Fernside",
         text: "Seen before lunch on the day I called, and clear about the cost before anything started.",
         reply: "Thank you for taking the time to write this. Comments like these mean a lot to the whole team. The front desk.",
-        checks: ["No treatment named", "Doesn't confirm a visit", "Signed by the office"],
+        checks: ["No treatment named", "Doesn’t confirm a visit", "Signed by the office"],
         note: "Review requests go out through a platform that has signed a business associate agreement.",
       },
       call: {
@@ -240,7 +240,7 @@ export const ATLAS: Record<string, AtlasData> = {
           { k: "Office", v: "Old Mill · staffed weekdays" },
           { k: "New cases", v: "Calls answered around the clock" },
           { k: "Consultations", v: "In person or by video" },
-          { k: "Name", v: "The firm's real name, no keywords" },
+          { k: "Name", v: "The firm’s real name, no keywords" },
         ],
         actions: ["Call", "Website", "Directions"],
       },
@@ -248,12 +248,12 @@ export const ATLAS: Record<string, AtlasData> = {
         who: "Reviewer, Tidewater",
         text: "They explained every step and returned every call the same day.",
         reply: "Thank you for taking the time to write this. We appreciate the kind words.",
-        checks: ["Doesn't confirm a client relationship", "No case details", "No promise of results"],
+        checks: ["Doesn’t confirm a client relationship", "No case details", "No promise of results"],
         note: "Requests go out once a matter closes, with nothing offered in return.",
       },
       call: {
         title: "Intake call from the profile",
-        route: ["Tracking line, shown on the profile", "Intake team · the firm's main number stays listed"],
+        route: ["Tracking line, shown on the profile", "Intake team · the firm’s main number stays listed"],
         rows: [
           { k: "Source", v: "Business Profile · tracking line" },
           { k: "Time", v: "9:12 am · 6 min" },
@@ -319,7 +319,7 @@ export const ATLAS: Record<string, AtlasData> = {
       review: {
         who: "Homeowner, Larkfield",
         text: "They showed us where the corner had settled and finished in three days.",
-        reply: "Thank you for having us. We're glad the house feels solid again.",
+        reply: "Thank you for having us. We’re glad the house feels solid again.",
         checks: ["No street or house number", "Photos checked for plates and faces", "Signed by the office"],
         note: "Review requests point to Google first, not to a lead platform.",
       },
@@ -402,7 +402,7 @@ export const ATLAS: Record<string, AtlasData> = {
           { k: "Time", v: "9:04 am · 7 min" },
           { k: "Assigned", v: "Agent on duty" },
         ],
-        rules: ["The broker's name on the page the call came from", "Contact saved to the CRM with its source"],
+        rules: ["The broker’s name on the page the call came from", "Contact saved to the CRM with its source"],
       },
       booked: {
         title: "Listing appointment set",
@@ -423,7 +423,7 @@ export const ATLAS: Record<string, AtlasData> = {
     kicker: "Local search, read from the street",
     title: ["Three shops in one market,", "each ranked on its own streets."],
     intro:
-      "A chain's visibility is never one number; each location wins or loses its own few miles. Choose a search, a shop and a market radius, compare the competitors around it, then follow one driver from the map to a booked bay.",
+      "A chain’s visibility is never one number; each location wins or loses its own few miles. Choose a search, a shop and a market radius, compare the competitors around it, then follow one driver from the map to a booked bay.",
     label: "Example chain on an invented map · simulated rankings, not a forecast",
     own: { name: "Gearloft Auto Service", short: "Gearloft", mark: "G", p: [[2.1, 1.9, 2.0, 1.8], [1.9, 2.1, 1.8, 1.6], [1.8, 1.6, 2.1, 1.9]] },
     keywords: [
@@ -454,7 +454,7 @@ export const ATLAS: Record<string, AtlasData> = {
         rows: [
           { k: "Store code", v: "GL-07 · Larkfield" },
           { k: "Hours", v: "From the master sheet · Sat 8 am to 4 pm" },
-          { k: "Phone", v: "The shop's own line, not the call center" },
+          { k: "Phone", v: "The shop’s own line, not the call center" },
           { k: "Website", v: "/locations/larkfield" },
         ],
         actions: ["Call", "Directions", "Book", "Website"],
@@ -463,18 +463,18 @@ export const ATLAS: Record<string, AtlasData> = {
         who: "Customer, Old Mill",
         text: "Clear quote before they touched the car, and done the same afternoon.",
         reply: "Thanks for coming in. Glad we could get you back on the road the same day. The Larkfield shop.",
-        checks: ["Replied by the shop manager", "Inside the brand's reply rules", "Answered within a day"],
+        checks: ["Replied by the shop manager", "Inside the brand’s reply rules", "Answered within a day"],
         note: "Head office owns names and categories; each shop answers its own reviews.",
       },
       call: {
         title: "Call to the Larkfield shop",
-        route: ["Larkfield's own number on its profile", "Larkfield service desk, not the call center"],
+        route: ["Larkfield’s own number on its profile", "Larkfield service desk, not the call center"],
         rows: [
           { k: "Source", v: "Larkfield profile · local line" },
           { k: "Time", v: "5:43 pm · 2 min" },
           { k: "Routed to", v: "Larkfield service desk" },
         ],
-        rules: ["Each shop's own number on its profile", "Logged per location, ranked against the others"],
+        rules: ["Each shop’s own number on its profile", "Logged per location, ranked against the others"],
       },
       booked: {
         title: "Brake inspection booked",

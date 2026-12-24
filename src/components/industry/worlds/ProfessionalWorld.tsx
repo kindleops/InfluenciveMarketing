@@ -631,7 +631,7 @@ function Approval({ signed, what, shown }: { signed: boolean; what: "letter" | "
   return (
     <div className={s.approval} data-signed={signed ? "" : undefined} data-hidden={!shown ? "" : undefined}>
       <span className={s.approvalTag}>{signed ? "Approved" : "Draft"}</span>
-      <p>{signed ? `Approved by Imogen Hart, Partner · 10:42 am · ${what === "letter" ? "sent to the client's private workspace" : "sent by email; intake closed"}` : "Drafted from the intake record. Nothing is sent until a partner reads and approves it."}</p>
+      <p>{signed ? `Approved by Imogen Hart, Partner · 10:42 am · ${what === "letter" ? "sent to the client’s private workspace" : "sent by email; intake closed"}` : "Drafted from the intake record. Nothing is sent until a partner reads and approves it."}</p>
     </div>
   );
 }
@@ -681,7 +681,7 @@ function FolioWorkspace(props: {
             ))}
           </tbody>
         </table>
-        <p className={s.small}>{sc.conflict ? "The intake record, the check result and the decline letter are kept for six years under the example retention policy." : "Each client's records carry their client ID; a client's session can only read rows with its own ID."}</p>
+        <p className={s.small}>{sc.conflict ? "The intake record, the check result and the decline letter are kept for six years under the example retention policy." : "Each client’s records carry their client ID; a client’s session can only read rows with its own ID."}</p>
       </div>
     );
   }
@@ -1028,7 +1028,7 @@ const SCENARIOS: Record<Sc, Scenario> = {
     email: "mara@finchrow.example.com",
     revenue: "$14M",
     sector: "Food manufacturing",
-    need: "We're considering selling a minority stake to fund a second production site. We need a valuation and someone to run the investor process with us.",
+    need: "We’re considering selling a minority stake to fund a second production site. We need a valuation and someone to run the investor process with us.",
     timing: "Start within three weeks",
     budget: "$40k–$60k",
     answers: [
@@ -1047,7 +1047,7 @@ const SCENARIOS: Record<Sc, Scenario> = {
       { item: "Independent valuation of the business", ok: true, note: "Core service" },
       { item: "Investor process management", ok: true, note: "Core service" },
       { item: "Data room preparation", ok: true, note: "Part of the process service" },
-      { item: "Legal documentation", ok: false, note: "Handled by the client's own counsel" },
+      { item: "Legal documentation", ok: false, note: "Handled by the client’s own counsel" },
     ],
     phases: [
       { name: "Phase 1 · Valuation", hours: [12, 24, 30, 40] },
@@ -1068,7 +1068,7 @@ const SCENARIOS: Record<Sc, Scenario> = {
     email: "jonah@caldermarine.example.com",
     revenue: "$6M",
     sector: "Marine distribution",
-    need: "Our financial controller leaves at the end of the month. We need interim finance leadership, a 13-week cash forecast and someone to file this year's taxes.",
+    need: "Our financial controller leaves at the end of the month. We need interim finance leadership, a 13-week cash forecast and someone to file this year’s taxes.",
     timing: "Immediately",
     budget: "$15k–$25k",
     answers: [
