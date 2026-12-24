@@ -1,4 +1,4 @@
-.page {
+div.page {
   --font-paper: var(--font-agreement), "Times New Roman", Times, serif;
 }
 .whole {
@@ -176,7 +176,7 @@
 }
 
 /* The last word: the desk of the opening again, its far edge where the sky ends. */
-.page .end {
+div.page .end {
   /* The far edge of the desk lies 9.2 hundredths of the width below the top of the picture. The sky ends there. */
   --shown: 38vw;
   --desk: calc(var(--shown) - 9.2vw);
@@ -235,7 +235,7 @@
   }
 }
 @media (max-width: 859px) {
-  .page {
+  div.page {
     --room-tight: 3.4rem;
   }
   .unchecked li {
@@ -251,7 +251,7 @@
   .plan::before {
     bottom: -3rem;
   }
-  .page .end {
+  div.page .end {
     --shown: 98vw;
     --desk: calc(var(--shown) - 16.8vw);
     padding-block: 4.25rem calc(var(--desk) + 2.75rem);

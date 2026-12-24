@@ -10,7 +10,7 @@
  *           ground it stands on can be lifted clear of the slope beside it
  *   --room  how wide the amount may be, in ems: a longer one is set smaller
  */
-.room {
+div.room {
   /* It lies inside the porcelain article, so it brings its own dark. */
   --ground: #08080b;
   --ink: #f4f4f7;

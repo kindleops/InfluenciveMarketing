@@ -961,7 +961,7 @@
   .head .lead {
     font-size: 1.0625rem;
   }
-  .go {
+  div.go {
     column-gap: 1.25rem;
   }
   .sun,

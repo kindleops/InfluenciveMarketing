@@ -298,20 +298,20 @@
 }
 
 /* ---- 6. Questions, and where next --------------------------------------------------- */
-.rest > :global(section) + :global(section) {
+div.rest > :global(section) + :global(section) {
   margin-top: clamp(5rem, 3rem + 5vw, 8.5rem);
 }
 
 /* A plus keeps the color of its words where the reader's system sets the colors. */
 @media (forced-colors: active) {
-  :is(.spread, .rest) :global(:is(details, section) :is(button, summary) svg) {
+  :is(.spread, div.rest) :global(:is(details, section) :is(button, summary) svg) {
     color: inherit;
   }
 }
 
 /* Four groups of links: two and two, where four do not fit side by side. */
 @media (min-width: 700px) and (max-width: 999px) {
-  .rest > :global([id="related"]) :global(div):has(> :global(nav)) {
+  div.rest > :global([id="related"]) :global(div):has(> :global(nav)) {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
@@ -486,7 +486,7 @@
 
 /* ---- A phone ------------------------------------------------------------------------------- */
 @media (max-width: 699px) {
-  .argument {
+  section.argument {
     padding-block: 2.75rem;
   }
   .reading {
@@ -503,38 +503,38 @@
   }
 
   /* Names run into their sentences, as in a printed list. */
-  .included {
+  div.included {
     padding-block: 2.5rem 1rem;
   }
-  .included > :global(section) h2 {
+  div.included > :global(section) h2 {
     color: var(--ink);
     font-size: var(--t-title);
     font-weight: 510;
     line-height: 1.12;
     letter-spacing: -0.028em;
   }
-  .included > :global(section) ul {
+  div.included > :global(section) ul {
     display: grid;
     gap: 0.7rem;
     margin-top: 0.9rem;
   }
-  .included > :global(section) li {
+  div.included > :global(section) li {
     display: block;
     padding: 0;
     border: 0;
     font-size: var(--t-small);
     line-height: 1.46;
   }
-  .included > :global(section) :is(h3, p) {
+  div.included > :global(section) :is(h3, p) {
     display: inline;
     font-size: inherit;
     line-height: inherit;
     letter-spacing: -0.006em;
   }
-  .included > :global(section) h3 {
+  div.included > :global(section) h3 {
     font-weight: 560;
   }
-  .included > :global(section) h3::after {
+  div.included > :global(section) h3::after {
     content: ". ";
   }
 
@@ -574,16 +574,16 @@
     gap: 0.35rem;
     margin: 0.35rem 0 1.1rem;
   }
-  .rest {
+  div.rest {
     padding-block: 2.5rem 0.75rem;
   }
-  .rest > :global(section) + :global(section) {
+  div.rest > :global(section) + :global(section) {
     margin-top: 2.5rem;
   }
-  .rest > :global([id="related"]) h2 {
+  div.rest > :global([id="related"]) h2 {
     margin-bottom: 0.9rem;
   }
-  .rest :global(summary) {
+  div.rest :global(summary) {
     text-wrap: balance;
   }
 }
@@ -596,8 +596,8 @@
   .spread .fold > div:last-child > :is(ol, h3):first-child {
     margin-top: 0.35rem;
   }
-  .rest > :global(section) + :global(section),
-  .rest > :global([id="related"]) h2 {
+  div.rest > :global(section) + :global(section),
+  div.rest > :global([id="related"]) h2 {
     margin-block: 0;
   }
 }

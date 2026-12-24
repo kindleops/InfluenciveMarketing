@@ -24,12 +24,12 @@
   padding-block: 0.35rem 2.25rem;
 }
 /* Three lines on any phone: the longest, "High-Ticket Services", fills the width. */
-.heading {
+h1.heading {
   margin-top: 0.1rem;
   max-width: 9em;
   font-size: min(var(--t-display), (100vw - 2 * var(--edge)) / 8.5);
 }
-.heading span {
+h1.heading span {
   white-space: nowrap;
 }
 .chain {
@@ -416,7 +416,7 @@ label.lit {
 
 /* With room for it, "in" goes with what it introduces. */
 @media (min-width: 700px) and (min-height: 560px) {
-  .heading span:nth-of-type(2)::after {
+  h1.heading span:nth-of-type(2)::after {
     content: "\a";
     white-space: pre;
   }
@@ -431,7 +431,7 @@ label.lit {
     --F: min(0.97 * var(--P), (100cqw - 13.4rem) / max(var(--w1), var(--w2)), (100cqw - 17rem) / var(--w3), (100cqw - 19rem) / var(--w4));
     padding-block: 0.5rem 3.5rem;
   }
-  .heading {
+  h1.heading {
     max-width: none;
     font-size: min(var(--t-display), 7.4vw);
     white-space: nowrap;
@@ -479,10 +479,10 @@ label.lit {
     align-self: start;
     justify-self: start;
   }
-  .heading span:last-of-type {
+  h1.heading span:last-of-type {
     white-space: normal;
   }
-  .heading {
+  h1.heading {
     z-index: 1;
     align-self: end;
     justify-self: start;

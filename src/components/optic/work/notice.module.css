@@ -100,12 +100,12 @@
   }
 }
 /* Two sentences on two lines: neither moves the other as the days change. */
-.verdict {
+p.verdict {
   min-height: 2.24em;
   margin-top: clamp(1.75rem, 1.2rem + 1.4vw, 2.5rem);
   text-wrap: pretty;
 }
-.verdict > span {
+p.verdict > span {
   display: block;
   font-variant-numeric: tabular-nums;
 }
@@ -123,20 +123,20 @@
   .marks {
     font-size: var(--t-fine);
   }
-  .verdict {
+  p.verdict {
     min-height: 3.4em;
     margin-top: 1.25rem;
   }
 }
 /* In the hand the first sentence always has one line and the second at most two, so nothing moves. */
 @media (max-width: 599px) {
-  .verdict {
+  p.verdict {
     min-height: 4.05em;
     font-size: min(var(--t-sub), 4.25vw);
     line-height: 1.35;
     text-wrap: wrap;
   }
-  .verdict > span:last-child {
+  p.verdict > span:last-child {
     text-wrap: balance;
   }
 }

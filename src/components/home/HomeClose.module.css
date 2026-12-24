@@ -64,7 +64,7 @@
   }
 }
 
-.ask {
+div.ask {
   --pane-r: clamp(20px, 1rem + 1vw, 30px);
   padding: clamp(1.35rem, 0.9rem + 2vw, 2.6rem);
   /* Its own colour is indigo where the sky is behind it and rose where the sun is, or warm light would turn to mud. */
@@ -74,7 +74,7 @@
 }
 /* The thickness of the glass: a band inside the edge that is clearer and
    brighter than the face, so what is behind it shows through it bent. */
-.ask::before {
+div.ask::before {
   content: "";
   position: absolute;
   inset: 0;
@@ -148,17 +148,17 @@
 }
 
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-  .ask {
+  div.ask {
     background: linear-gradient(142deg, #3b4384, #262b5e 60%, #2f2f5c);
   }
 }
 @media (prefers-reduced-transparency: reduce) {
-  .ask {
+  div.ask {
     background: #23264f;
     -webkit-backdrop-filter: none;
     backdrop-filter: none;
   }
-  .ask::before {
+  div.ask::before {
     display: none;
   }
 }

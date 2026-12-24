@@ -231,7 +231,7 @@
 .note h3 {
   margin-bottom: 0.35rem;
 }
-.legend {
+p.legend {
   text-wrap: balance;
 }
 /* The towns by name, in the order the road meets them. The one lit in the picture is the one lit here. */
@@ -266,7 +266,7 @@
   opacity: 0.62;
 }
 
-.maps {
+p.maps {
   max-width: 46rem;
   margin-top: clamp(2.5rem, 4vw, 3.5rem);
 }
@@ -365,7 +365,7 @@
     margin-top: var(--title-top);
     font-size: var(--title);
   }
-  .open > .lead {
+  .open > p.lead {
     display: contents;
   }
   .offer {
@@ -425,7 +425,7 @@
   .note {
     margin-top: 1.25rem;
   }
-  .legend {
+  p.legend {
     max-width: 26rem;
     margin-top: 1.25rem;
   }
@@ -552,7 +552,7 @@
     margin-top: auto;
     font-size: min(var(--t-display), 10.6svh);
   }
-  .lead {
+  p.lead {
     max-width: 35rem;
     margin-top: clamp(1.1rem, 0.8rem + 1vw, 1.75rem);
   }
@@ -590,7 +590,7 @@
     min-height: 1.85rem;
   }
   .towns,
-  .legend {
+  p.legend {
     margin-top: clamp(0.8rem, 2.2svh, 1.25rem);
   }
   /* The two names in the west leave as soon as the title moves, and stay away while the question stands there. */
@@ -628,7 +628,7 @@
     font-size: var(--t-headline);
   }
   /* The words end before the road, and before the first lights of San Marcos. */
-  .lead {
+  p.lead {
     max-width: min(35rem, 55vw);
   }
   .side {
@@ -644,7 +644,7 @@
   .note h3 + p {
     text-wrap: balance;
   }
-  .legend {
+  p.legend {
     max-width: 24rem;
   }
   .flight[data-scene="opening"] .names li[data-quiet~="wide"] {
@@ -673,7 +673,7 @@
     background: linear-gradient(90deg, rgb(var(--night) / 0.82), rgb(var(--night) / 0.64) 44%, rgb(var(--night) / 0) 72%);
     mask-image: none;
   }
-  .lead {
+  p.lead {
     max-width: min(35rem, 52vw);
   }
   .answers button {

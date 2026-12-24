@@ -37,7 +37,7 @@
   max-width: 13em;
 }
 .sectors,
-.services {
+ul.services {
   margin: 0;
   padding: 0;
   list-style: none;
@@ -52,38 +52,38 @@
   gap: 0.35rem var(--gap);
 }
 .sectors a,
-.services a {
+ul.services a {
   text-decoration: underline 1px;
   text-decoration-color: color-mix(in oklab, currentColor 26%, transparent);
   text-underline-offset: 0.18em;
   transition: text-decoration-color var(--m-micro) var(--e-fade);
 }
-.services a {
+ul.services a {
   text-decoration-thickness: 2px;
   text-underline-offset: 0.12em;
 }
 .sectors a:hover,
-.services a:hover {
+ul.services a:hover {
   text-decoration-color: currentColor;
 }
 .sectors a:active,
-.services a:active {
+ul.services a:active {
   opacity: 0.62;
 }
 /* The services read as one sentence. */
-.services {
+ul.services {
   max-width: 17em;
   margin-top: clamp(3.5rem, 2.4rem + 4.6vw, 7rem);
   line-height: 1.14;
   text-wrap: balance;
 }
-.services li {
+ul.services li {
   display: inline;
 }
-.services li:not(:last-child)::after {
+ul.services li:not(:last-child)::after {
   content: ", ";
 }
-.area {
+p.area {
   max-width: 34rem;
   margin-top: 1.75rem;
 }
@@ -118,7 +118,7 @@
   .changes {
     margin-top: 0.7rem;
   }
-  .updated {
+  p.updated {
     margin-left: calc(5 / 12 * (100% + var(--gap)));
   }
 }
@@ -140,10 +140,10 @@
 }
 @media (max-width: 859px), (pointer: coarse) {
   /* Every line of the sentence holds links, so its lines stand a finger apart. */
-  .services {
+  ul.services {
     line-height: max(1.16em, 2.75rem);
   }
-  .services a {
+  ul.services a {
     padding-block: 0.1rem;
   }
   .sectors a {
@@ -153,7 +153,7 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .sectors a,
-  .services a {
+  ul.services a {
     transition: none;
   }
 }

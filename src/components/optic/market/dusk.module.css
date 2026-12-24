@@ -3,7 +3,7 @@
  * signature sky ends on the photograph's horizon, and the photograph lends
  * only its land; the last of the light still lies on the far ground.
  */
-.close {
+section.close {
   --land: clamp(15rem, 20vw, 27rem);
   /* Where the photograph's horizon is, and how high the photograph stands. */
   --skyline: 0.207;
@@ -11,7 +11,7 @@
   padding-block: clamp(5.5rem, 3rem + 6vw, 8.5rem) calc(var(--land) + clamp(3rem, 5vw, 5.5rem));
 }
 /* The sky ends where the land begins. */
-.close > :first-child {
+section.close > :first-child {
   bottom: var(--land);
 }
 .dusk {
@@ -49,7 +49,7 @@
   mask-image: linear-gradient(transparent 15.6%, rgb(0 0 0 / 0.07) 16.9%, rgb(0 0 0 / 0.26) 18%, rgb(0 0 0 / 0.62) 19.2%, rgb(0 0 0 / 0.9) 20.1%, #000 20.7%);
 }
 @media (max-aspect-ratio: 1/1) {
-  .close {
+  section.close {
     --land: clamp(15rem, 38vw, 26rem);
     --skyline: 0.428;
     --photo: 181.8182vw;

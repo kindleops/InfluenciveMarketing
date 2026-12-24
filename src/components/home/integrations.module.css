@@ -51,7 +51,7 @@
 .list div:last-child dd {
   color: var(--ink);
 }
-.note {
+p.note {
   max-width: 62ch;
   margin-top: 1.5rem;
 }

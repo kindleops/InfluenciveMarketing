@@ -92,7 +92,7 @@
 .edits button:active {
   opacity: 0.62;
 }
-.count {
+p.count {
   color: #343b9f;
 }
 .room {
@@ -183,7 +183,7 @@
   .record {
     display: none;
   }
-  .count {
+  p.count {
     order: -1;
     width: 100%;
     padding-top: 0.5rem;

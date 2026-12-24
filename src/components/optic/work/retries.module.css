@@ -163,14 +163,14 @@
   gap: 1rem var(--gap);
   margin-top: 0.75rem;
 }
-.says {
+p.says {
   min-height: 2.24em;
   text-wrap: pretty;
 }
-.says span {
+p.says span {
   opacity: 0;
 }
-.says [data-on] {
+p.says [data-on] {
   opacity: 1;
   transition: opacity var(--m-interface) var(--e-fade);
 }
@@ -183,7 +183,7 @@
 }
 /* Room for the longest answer at each width, so nothing below moves when the hour does. */
 @media (max-width: 1329px) {
-  .says {
+  p.says {
     min-height: 3.36em;
   }
 }
@@ -193,18 +193,18 @@
   }
 }
 @media (min-width: 810px) and (max-width: 859px) {
-  .says {
+  p.says {
     min-height: 2.24em;
   }
 }
 /* In the hand it is set like the verdict under the date: what happened on one line, what came of it on two at most. */
 @media (max-width: 599px) {
-  .says {
+  p.says {
     min-height: 4.05em;
     font-size: min(var(--t-sub), 4.25vw);
     line-height: 1.35;
   }
-  .says span {
+  p.says span {
     display: block;
     text-wrap: balance;
   }
@@ -214,7 +214,7 @@
     animation: none;
   }
   .try,
-  .says [data-on] {
+  p.says [data-on] {
     transition: none;
   }
 }

@@ -381,7 +381,7 @@
 .value:focus-visible {
   text-decoration-color: rgb(var(--sky-3));
 }
-.quiet {
+p.quiet {
   margin-top: 1.15rem;
 }
 .sum {
