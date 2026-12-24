@@ -83,7 +83,7 @@ export function Stage({
   const tabs = useRef<(HTMLButtonElement | null)[]>([]);
   const elapsed = useRef(0);
   const touched = useRef(false);
-  const held = useRef({ hover: false, hidden: false });
+  const away = useRef(false);
   const uid = useId().replace(/:/g, "");
 
   useEffect(() => {
@@ -106,7 +106,7 @@ export function Stage({
     if (!el) return;
     const io = new IntersectionObserver(
       ([e]) => {
-        held.current.hidden = !e.isIntersecting;
+        away.current = !e.isIntersecting;
         if (e.isIntersecting && !seen) {
           setSeen(true);
           if (!touched.current && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) setPlaying(true);
@@ -139,7 +139,7 @@ export function Stage({
     const tick = (now: number) => {
       const dt = Math.min(64, now - last);
       last = now;
-      if (!held.current.hidden && !document.hidden) elapsed.current += dt;
+      if (!away.current && !document.hidden) elapsed.current += dt;
       paint();
       if (elapsed.current >= scenes[index].duration * PACE) {
         setPlayed((p) => (p.includes(index) ? p : [...p, index]));
@@ -208,10 +208,6 @@ export function Stage({
         data-still={still ? "" : undefined}
         data-started={seen ? "" : undefined}
         data-bare={identity ? undefined : ""}
-        onPointerEnter={(e) => {
-          if (e.pointerType === "mouse") held.current.hover = true;
-        }}
-        onPointerLeave={() => (held.current.hover = false)}
       >
         <div className={s.bar}>
           {identity && (
@@ -269,37 +265,37 @@ export function Stage({
 
         <div className={s.screen}>
           <div className={s.canvas}>
-          {scenes.map((sc, i) => {
-            const on = i === index;
-            return (
-              <div
-                key={sc.key}
-                role="tabpanel"
-                id={`${uid}-panel-${sc.key}`}
-                aria-labelledby={`${uid}-tab-${sc.key}`}
-                className={s.panel}
-                data-scene={sc.key}
-                data-on={on ? "" : undefined}
-                data-behind={i === index - 1 ? "" : undefined}
-                data-stacked={on && index > 0 ? "" : undefined}
-                data-run={on && run && playing ? "" : undefined}
-                data-rest={on && rest ? "" : undefined}
-                aria-hidden={!on || undefined}
-                inert={!on || undefined}
-              >
-                {/* The first scene is standing there already; every later one arrives. */}
-                <div key={`v-${shows[i]}`} className={s.view} data-aside={sc.aside ? "" : undefined} data-arrives={shows[i] ? "" : undefined}>
-                  <div className={s.main}>{sc.view}</div>
-                  {sc.aside && (
-                    <div className={s.aside} style={{ "--aside-at": `${sc.asideAt ?? 900}ms` } as CSSProperties}>
-                      {sc.aside}
-                    </div>
-                  )}
+            {scenes.map((sc, i) => {
+              const on = i === index;
+              return (
+                <div
+                  key={sc.key}
+                  role="tabpanel"
+                  id={`${uid}-panel-${sc.key}`}
+                  aria-labelledby={`${uid}-tab-${sc.key}`}
+                  className={s.panel}
+                  data-scene={sc.key}
+                  data-on={on ? "" : undefined}
+                  data-behind={i === index - 1 ? "" : undefined}
+                  data-stacked={on && index > 0 ? "" : undefined}
+                  data-run={on && run && playing ? "" : undefined}
+                  data-rest={on && rest ? "" : undefined}
+                  aria-hidden={!on || undefined}
+                  inert={!on || undefined}
+                >
+                  {/* The first scene is standing there already; every later one arrives. */}
+                  <div key={`v-${shows[i]}`} className={s.view} data-aside={sc.aside ? "" : undefined} data-arrives={shows[i] ? "" : undefined}>
+                    <div className={s.main}>{sc.view}</div>
+                    {sc.aside && (
+                      <div className={s.aside} style={{ "--aside-at": `${sc.asideAt ?? 900}ms` } as CSSProperties}>
+                        {sc.aside}
+                      </div>
+                    )}
+                  </div>
+                  {on && run && !rest && <Cursor key={`c-${token}`} />}
                 </div>
-                {on && run && !rest && <Cursor key={`c-${token}`} />}
-              </div>
-            );
-          })}
+              );
+            })}
           </div>
         </div>
       </div>

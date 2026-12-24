@@ -1,14 +1,14 @@
-import Link from "next/link";
-import { Close, Page } from "@/components/kit/Kit";
+import { Close } from "@/components/optic/Optic";
 import { JsonLd } from "@/components/seo/JsonLd";
-import { breadcrumbLd, collectionLd } from "@/seo/jsonld";
 import { HUB_LINES } from "@/content/hub-lines";
+import { breadcrumbLd, collectionLd } from "@/seo/jsonld";
 import type { Entry } from "@/seo/registry";
 import type { Demo } from "../defs/types";
+import type { Hour } from "../material/direction";
 import { Stage } from "../stage/Stage";
 import { Hero } from "./Hero";
-import { Block } from "./Lower";
-import s from "./lower.module.css";
+import { Block, Index } from "./Lower";
+import { Page } from "./Page";
 
 /*
  * The index of a decision family (/use-cases, /compare, /alternatives). The
@@ -24,6 +24,7 @@ export function DecisionsHub({
   entries,
   demo,
   close,
+  hour,
 }: {
   path: string;
   name: string;
@@ -33,33 +34,21 @@ export function DecisionsHub({
   /** The index's own film. */
   demo: Demo;
   close: { title: string; body: string; href: string; cta?: string };
+  /** The hour its pages share. */
+  hour?: Hour;
 }) {
   return (
     <>
       <JsonLd data={collectionLd({ name, description: lead, path, items: entries.map((e) => ({ name: e.title, path: e.path })) })} />
       <JsonLd data={breadcrumbLd([{ name: "Home", path: "/" }, { name, path }])} />
-      <Page>
+      <Page hour={hour}>
         <Hero crumbs={[{ name, path }]} title={title} lead={lead} primary={{ label: "See every page", href: "#index" }} secondary={{ label: "Start a project", href: close.href }}>
           <Stage id="demo" scenes={demo.scenes} label={demo.label} />
         </Hero>
-        <Block id="index" paper title={<>Every page, <em>and what it covers.</em></>}>
-          <ul className={s.index}>
-            {entries.map((e) => (
-              <li key={e.slug}>
-                <Link href={e.path} className={s.indexLink}>
-                  <span className={s.indexText}>
-                    <b>{e.title}</b>
-                    <span>{HUB_LINES[e.path] ?? e.summary}</span>
-                  </span>
-                  <span className={s.indexGo} aria-hidden="true">
-                    →
-                  </span>
-                </Link>
-              </li>
-            ))}
-          </ul>
+        <Block id="index" ground="porcelain" title="Every page, and what it covers">
+          <Index items={entries.map((e) => ({ href: e.path, title: e.title, text: HUB_LINES[e.path] ?? e.summary }))} />
         </Block>
-        <Close title={close.title} body={close.body} href={close.href} cta={close.cta} />
+        <Close title={close.title} lead={close.body} href={close.href} action={close.cta} />
       </Page>
     </>
   );

@@ -2,7 +2,6 @@ import type { ReactNode } from "react";
 import { Crumbs } from "@/components/optic/Optic";
 import o from "@/components/optic/optic.module.css";
 import { Button } from "@/components/ui/Button";
-import type { Hour } from "../material/direction";
 import s from "./page.module.css";
 
 /*
@@ -21,7 +20,6 @@ export function Hero({
   secondary,
   children,
   id = "hero-title",
-  hour = "dusk",
 }: {
   crumbs: { name: string; path: string }[];
   title: [string, string];
@@ -30,19 +28,16 @@ export function Hero({
   secondary?: { label: string; href: string };
   children: ReactNode;
   id?: string;
-  /** The hour of the sky behind the film (../material/direction.ts). */
-  hour?: Hour;
 }) {
   // A title whose first part is a sentence of its own has a deck under it;
   // one that runs on is one headline.
   const whole = /[.?!]$/.test(title[0].trim());
-  const letters = whole ? title[0].length : title[0].length + title[1].length + 1;
   return (
-    <section className={s.hero} aria-labelledby={id} data-hour={hour}>
+    <section className={s.hero} aria-labelledby={id}>
       <div className={`${o.wrap} ${s.words}`}>
         <Crumbs trail={[{ name: "Home", path: "/" }, ...crumbs]} />
         <div className={s.head}>
-          <h1 id={id} className={s.h1} data-length={letters <= 26 ? "short" : letters <= 44 ? "mid" : "long"}>
+          <h1 id={id} className={s.h1} data-length={lengthOf(whole ? title[0] : title.join(" "))}>
             <span className={s.line}>{keepWhole(title[0])}</span> <span className={whole ? s.deck : s.line}>{title[1]}</span>
           </h1>
           <div className={s.way}>
@@ -74,6 +69,18 @@ export function Hero({
   );
 }
 
+/**
+ * How long a headline is, measured by the wider of its two lines when it is
+ * set in two as evenly as its words allow. The size follows from it, so a
+ * headline stays at two lines on a desk and the film starts at one height.
+ */
+function lengthOf(t: string): "short" | "mid" | "long" {
+  if (t.length <= 26) return "short";
+  const words = t.split(" ");
+  const widest = Math.min(...words.slice(1).map((_, i) => Math.max(words.slice(0, i + 1).join(" ").length, words.slice(i + 1).join(" ").length)));
+  return widest <= 23 ? "mid" : "long";
+}
+
 /** Keeps hyphenated words (multi-location) from breaking at the hyphen; the text is unchanged. */
 function keepWhole(t: string): ReactNode {
   return t.split(/(\S+-\S+)/).map((part, i) =>
@@ -90,10 +97,4 @@ function keepWhole(t: string): ReactNode {
 /** A phrase that stays on one line, in any heading. */
 export function Whole({ children }: { children: ReactNode }) {
   return <span className={s.whole}>{children}</span>;
-}
-
-/** The first sentence of a passage, to set apart from the rest of it (Editorial). */
-export function firstSentence(t: string) {
-  const m = t.match(/^.+?[.!?](?=\s|$)/);
-  return (m ? m[0] : t).trim();
 }

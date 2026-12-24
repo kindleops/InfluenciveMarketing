@@ -1,12 +1,14 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { ALTERNATIVE_DEMOS } from "@/components/decisions/defs/compare";
-import { Hero, firstSentence } from "@/components/decisions/page/Hero";
-import { Checklist, Routes } from "@/components/decisions/page/Interactive";
-import { Block, Editorial, Questions, Retro } from "@/components/decisions/page/Lower";
+import { Checklist } from "@/components/decisions/page/Checklist";
+import { Hero } from "@/components/decisions/page/Hero";
+import { Asks, Block, Passage, Rows, Table, unstopped } from "@/components/decisions/page/Lower";
+import { Page } from "@/components/decisions/page/Page";
 import lower from "@/components/decisions/page/lower.module.css";
 import { Stage } from "@/components/decisions/stage/Stage";
-import { Close, Page } from "@/components/kit/Kit";
+import { Close } from "@/components/optic/Optic";
+import o from "@/components/optic/optic.module.css";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { articleLd, breadcrumbLd } from "@/seo/jsonld";
 import { published, resolveRelated } from "@/seo/registry";
@@ -16,10 +18,10 @@ import { pageMetadata } from "@/seo/site";
  * Alternatives (/alternatives/<slug>): what else a company could do instead
  * of one familiar route, with each route's trade-offs.
  *
- *   1. The hero, and a short film of the work covered another way
+ *   1. The opening, and a short film of the work covered another way
  *      (components/decisions/defs/compare). No business is named.
  *   2. What you'd be replacing, beside the usual reasons to change.
- *   3. Every realistic route, master and detail, on paper.
+ *   3. Every realistic route, with what it suits and what it costs.
  *   4. How to decide, as steps to tick off; questions; the close.
  *
  * Kept from the page this replaces: metadata and canonical, the Article,
@@ -52,8 +54,6 @@ export default async function AlternativesPage({ params }: Props) {
   ];
   const start = `/start?need=unsure&from=${path}`;
   const related = resolveRelated(p.related, path);
-  const [first, ...more] = p.replacing.body;
-  const line = firstSentence(first);
 
   return (
     <>
@@ -64,22 +64,26 @@ export default async function AlternativesPage({ params }: Props) {
           <Stage id="demo" scenes={demo.scenes} label={demo.label} />
         </Hero>
 
-        <Block id="replacing" title={p.replacing.heading}>
-          <div className={lower.angle}>
-            <Editorial line={line} body={[first.slice(line.length).trim(), ...more].filter(Boolean)} />
-            <Retro title="Why people look elsewhere" items={p.reasons} />
+        <Block id="replacing" ground="porcelain" title={unstopped(p.replacing.heading)}>
+          <div className={lower.lists}>
+            <Passage text={p.replacing.body} />
+            <div>
+              <h3 className={o.title}>Why people look elsewhere</h3>
+              <Rows items={p.reasons} />
+            </div>
           </div>
         </Block>
 
-        <Block id="options" paper title={<>Every realistic route, <em>with its trade-offs.</em></>}>
-          <Routes routes={p.options} label="The routes" />
+        <Block id="options" ground="void" title="Every realistic route, with its trade-offs">
+          <Table columns={[{ name: "Best for" }, { name: "Trade-offs" }]} rows={p.options.map((r) => ({ name: r.name, cells: [r.bestFor, r.tradeoffs] }))} stack />
         </Block>
 
-        <Block id="decide" title={<>How to choose <em>between them.</em></>}>
+        <Block id="decide" ground="porcelain" beside title="How to choose between them">
           <Checklist items={p.howToDecide} storageKey={`alternatives:${p.slug}`} label="Work through these first" done="done" />
         </Block>
 
-        <Questions
+        <Asks
+          ground="void"
           faqs={p.faqs}
           groups={[
             { label: "Other alternatives", links: published.alternatives.filter((x) => x.slug !== p.slug).map((x) => ({ label: x.name, href: `/alternatives/${x.slug}` })) },
@@ -87,7 +91,7 @@ export default async function AlternativesPage({ params }: Props) {
           ]}
         />
 
-        <Close title="Not sure which route fits?" body="Tell us what you have today and what isn’t working. We’ll tell you which route we’d take in your position, even when it isn’t us." href={start} cta="Get a straight answer" />
+        <Close title="Not sure which route fits?" lead="Tell us what you have today and what isn’t working. We’ll tell you which route we’d take in your position, even when it isn’t us." href={start} action="Get a straight answer" />
       </Page>
     </>
   );

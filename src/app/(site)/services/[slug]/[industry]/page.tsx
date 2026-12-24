@@ -3,17 +3,12 @@ import { notFound } from "next/navigation";
 import { Chapters } from "@/components/decisions/chapters/Chapters";
 import { COMBO_DEMOS } from "@/components/decisions/defs/combos";
 import { Flagship } from "@/components/decisions/flagship/Flagship";
-import { directionFor } from "@/components/decisions/material/direction";
-import { Hero, firstSentence } from "@/components/decisions/page/Hero";
-import { Sheet } from "@/components/decisions/page/Interactive";
-import { Block, Editorial, Questions } from "@/components/decisions/page/Lower";
-import { Measure } from "@/components/decisions/page/Measure";
-import { measureItems } from "@/components/decisions/page/measures";
-import lower from "@/components/decisions/page/lower.module.css";
+import { groundAfter, hourOf } from "@/components/decisions/material/direction";
+import { Hero } from "@/components/decisions/page/Hero";
+import { Asks, Block, Lists } from "@/components/decisions/page/Lower";
+import { Kept, Page } from "@/components/decisions/page/Page";
 import { Stage } from "@/components/decisions/stage/Stage";
-import { Close } from "@/components/kit/Kit";
-import { Optic } from "@/components/optic/Optic";
-import { PointerLight } from "@/components/premium/Premium";
+import { Close } from "@/components/optic/Optic";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { CHAPTERS } from "@/content/commercial/chapters";
 import { INDUSTRY_IN_WORDS, SERVICE_IN_WORDS, comboClose } from "@/content/commercial/combos-words";
@@ -35,18 +30,15 @@ import { pageMetadata } from "@/seo/site";
  * service folders (services/backend-development and the like) delegate their
  * nested pages here with the slug fixed.
  *
- *   0. Art direction (components/decisions/material/direction.ts): the
- *      page's environment, its chapters' score and its hero's treatment,
- *      deterministic per service and industry.
- *   1. The hero: the service for the industry in two tones, and the work
- *      itself as a short film in the software it is done in, set at a
- *      fictional business in the industry (components/decisions/defs/combos).
- *   2. Why the service changes here. Pages with chapters
- *      (content/commercial/chapters) make the case in three chapters, each
- *      with its own visual, then list what gets measured; the others keep
- *      the case in prose beside each measure shown in the tool it is read in.
- *   3. Where we start and what goes wrong, on one paper sheet with two views.
- *   4. Questions and the onward index; the close.
+ *   1. The opening: the service for the industry, and the work itself as a
+ *      short film in the software it is done in, set at a fictional
+ *      business in the industry (components/decisions/defs/combos). The
+ *      service sets the hour of the sky it stands in.
+ *   2. The service's own instrument, where there is one, set at that business.
+ *   3. Why the service changes here: three chapters, each with its picture
+ *      (content/commercial/chapters), and what gets measured.
+ *   4. Where we start and what goes wrong, side by side.
+ *   5. Questions, every page this one leads on to, and the close.
  *
  * Kept from the page this replaces: metadata and canonical, the Service,
  * BreadcrumbList and FAQPage JSON-LD, every priority, pitfall, measure and
@@ -107,17 +99,11 @@ export default async function ComboLanding({ params }: Props) {
     0,
     8,
   );
-  // A short opening sentence that only sets up the next one is not pulled out on its own.
-  const angleFirst = firstSentence(c.angle[0]);
-  const angleLine =
-    angleFirst.length < 60
-      ? `${angleFirst} ${firstSentence(c.angle[0].slice(angleFirst.length).trim())}`.trim()
-      : angleFirst;
   const industryWord = sentence(ind.name);
   const serviceWord = sentence(service.name, true);
   const chapters = CHAPTERS[`${c.service}/${c.industry}`];
-  // The page's art direction: its environment, its chapters' score, its hero.
-  const look = directionFor(c.service, c.industry);
+  // The rooms below take turns, starting from the ground the instrument ends on.
+  const [first, second] = groundAfter(c.service);
   const angleTitle = `What changes about ${SERVICE_IN_WORDS[c.service] ?? sentence(service.name)} for ${INDUSTRY_IN_WORDS[c.industry] ?? industryWord}`;
   const close = comboClose(c.service, c.industry);
 
@@ -133,14 +119,13 @@ export default async function ComboLanding({ params }: Props) {
         })}
       />
       <JsonLd data={breadcrumbLd([{ name: "Home", path: "/" }, ...trail])} />
-      <Optic>
+      <Page hour={hourOf(c.service)}>
         <Hero
           crumbs={trail}
           title={[`${serviceWord} for ${industryWord}.`, demo.tagline]}
           lead={c.lead}
           primary={{ label: "Start a project", href: start }}
           secondary={{ label: "Where we start", href: "#priorities" }}
-          hour={look.hour}
         >
           <Stage
             id="demo"
@@ -150,63 +135,38 @@ export default async function ComboLanding({ params }: Props) {
           />
         </Hero>
 
-        <Flagship
-          service={c.service}
-          industry={c.industry}
-          identity={demo.identity}
+        <Kept>
+          <Flagship
+            service={c.service}
+            industry={c.industry}
+            identity={demo.identity}
+          />
+        </Kept>
+
+        <Chapters
+          id="angle"
+          ground={first}
+          title={angleTitle}
+          prose={c.angle}
+          chapters={chapters}
+          measures={c.measures}
         />
 
-        <PointerLight>
-          {chapters ? (
-            <Chapters
-              id="angle"
-              title={angleTitle}
-              chapters={chapters}
-              measures={c.measures}
-              direction={look}
-            />
-          ) : (
-            <Block id="angle" title={angleTitle}>
-              <div className={lower.angle}>
-                <Editorial
-                  line={angleLine}
-                  body={[
-                    c.angle[0].slice(angleLine.length).trim(),
-                    ...c.angle.slice(1),
-                  ].filter(Boolean)}
-                />
-                <Measure
-                  account={demo.identity?.name}
-                  items={measureItems(c.service, c.measures)}
-                />
-              </div>
-            </Block>
-          )}
+        <Block
+          id="priorities"
+          ground={second}
+          title={["First steps", "and common mistakes"]}
+        >
+          <Lists
+            lists={[
+              { title: "Where we start", items: c.priorities },
+              { title: "What goes wrong", items: c.pitfalls },
+            ]}
+          />
+        </Block>
 
-          <Block
-            id="priorities"
-            paper
-            title="First steps and common mistakes"
-          >
-            <Sheet
-              label="Priorities and pitfalls"
-              views={[
-                {
-                  key: "priorities",
-                  label: "Where we start",
-                  items: c.priorities,
-                },
-                {
-                  key: "pitfalls",
-                  label: "What goes wrong",
-                  items: c.pitfalls,
-                },
-              ]}
-            />
-          </Block>
-        </PointerLight>
-
-        <Questions
+        <Asks
+          ground={first}
           faqs={c.faqs}
           groups={[
             {
@@ -243,8 +203,8 @@ export default async function ComboLanding({ params }: Props) {
           ]}
         />
 
-        <Close title={close.title} body={close.body} href={start} />
-      </Optic>
+        <Close title={close.title} lead={close.body} href={start} />
+      </Page>
     </>
   );
 }

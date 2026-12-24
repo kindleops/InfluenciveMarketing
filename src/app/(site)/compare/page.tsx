@@ -20,6 +20,7 @@ export default function CompareHub() {
       title={["Choices,", "compared honestly."]}
       lead="Side-by-side comparisons of the decisions companies make about how to grow, including the ones where the answer isn’t an agency."
       entries={entries}
+      hour="nightfall"
       demo={COMPARE_HUB}
       close={{ title: "Still weighing it up?", body: "Tell us what you’re deciding between and what matters most to you. The honest answer is sometimes not an agency.", href: "/start?need=unsure&from=/compare", cta: "Get a straight answer" }}
     />

@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { USE_CASE_DEMOS } from "@/components/decisions/defs/use-cases";
-import { Hero, firstSentence } from "@/components/decisions/page/Hero";
-import { Checklist, Sheet } from "@/components/decisions/page/Interactive";
-import { Block, Editorial, Questions } from "@/components/decisions/page/Lower";
+import { Checklist } from "@/components/decisions/page/Checklist";
+import { Hero } from "@/components/decisions/page/Hero";
+import { Asks, Block, Lists, Passage, unstopped } from "@/components/decisions/page/Lower";
+import { Page } from "@/components/decisions/page/Page";
 import { Stage } from "@/components/decisions/stage/Stage";
-import { Close, Page } from "@/components/kit/Kit";
+import { Close } from "@/components/optic/Optic";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { breadcrumbLd, serviceLd } from "@/seo/jsonld";
 import { published, resolveRelated } from "@/seo/registry";
@@ -14,10 +15,10 @@ import { pageMetadata } from "@/seo/site";
 /*
  * A use case (/use-cases/<slug>): a moment a company is in.
  *
- *   1. The hero: the moment in two tones, and the work as a short film set
- *      at a fictional business in that moment (components/decisions/defs/use-cases).
- *   2. The situation, as an editorial case.
- *   3. What goes wrong and how we'd run it, on one paper sheet.
+ *   1. The opening: the moment, and the work as a short film set at a
+ *      fictional business in that moment (components/decisions/defs/use-cases).
+ *   2. The situation.
+ *   3. What goes wrong and how we'd run it, side by side.
  *   4. The checklist; questions; the close.
  *
  * Kept from the page this replaces: metadata and canonical, the Service,
@@ -54,37 +55,35 @@ export default async function UseCaseLanding({ params }: Props) {
   ];
   const start = `/start?from=${path}`;
   const related = resolveRelated(p.related, path);
-  const [first, ...more] = p.situation.body;
-  const line = firstSentence(first);
 
   return (
     <>
       <JsonLd data={serviceLd({ name: p.name, description: p.metaDescription, path, serviceType: p.name })} />
       <JsonLd data={breadcrumbLd([{ name: "Home", path: "/" }, ...trail])} />
-      <Page>
+      <Page hour="daybreak">
         <Hero crumbs={trail} title={p.hero.title} lead={p.hero.lead} primary={{ label: "Start a project", href: start }} secondary={{ label: "The checklist", href: "#checklist" }}>
           <Stage id="demo" scenes={demo.scenes} identity={demo.identity} label={demo.label} />
         </Hero>
 
-        <Block id="situation" layout="split" title={p.situation.heading}>
-          <Editorial line={line} body={[first.slice(line.length).trim(), ...more].filter(Boolean)} />
+        <Block id="situation" ground="porcelain" beside title={unstopped(p.situation.heading)}>
+          <Passage text={p.situation.body} />
         </Block>
 
-        <Block id="plan" paper title={<>What goes wrong, <em>and how we&rsquo;d run it.</em></>}>
-          <Sheet
-            label="Risks and plan"
-            views={[
-              { key: "risks", label: "What goes wrong", items: p.risks },
-              { key: "plan", label: "How we’d run it", items: p.plan.map((x) => ({ ...x, title: untimed(x.title) })) },
+        <Block id="plan" ground="void" title={["What goes wrong,", "and how we’d run it"]}>
+          <Lists
+            lists={[
+              { title: "What goes wrong", items: p.risks },
+              { title: "How we’d run it", items: p.plan.map((x) => ({ ...x, title: untimed(x.title) })) },
             ]}
           />
         </Block>
 
-        <Block id="checklist" layout="split" title={<>What done <em>looks like.</em></>}>
-          <Checklist items={p.checklist} storageKey={`use-case:${p.slug}`} label="Checklist" done="done" />
+        <Block id="checklist" ground="porcelain" title="What done looks like">
+          <Checklist items={p.checklist} storageKey={`use-case:${p.slug}`} done="done" wide />
         </Block>
 
-        <Questions
+        <Asks
+          ground="void"
           faqs={p.faqs}
           groups={[
             { label: "Use cases", links: published.useCases.filter((x) => x.slug !== p.slug).map((x) => ({ label: x.name, href: `/use-cases/${x.slug}` })) },
@@ -92,7 +91,7 @@ export default async function UseCaseLanding({ params }: Props) {
           ]}
         />
 
-        <Close title="In the middle of this now?" body="Tell us where things stand. A person will read it and reply with what they’d do first." href={start} />
+        <Close title="In the middle of this now?" lead="Tell us where things stand. A person will read it and reply with what they’d do first." href={start} />
       </Page>
     </>
   );
