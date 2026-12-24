@@ -431,7 +431,7 @@ export const servicePages: ServicePage[] = [
       eyebrow: "Social Media",
       title: ["Presence with a purpose.", "Every post earns its place."],
       lead:
-        "We plan organic social, creator partnerships and paid social support as one program, so each does the job it's suited to — and nobody expects a content calendar to do the work of a media budget.",
+        "We plan organic social, creator partnerships and paid social support as one program, so each does the job it’s suited to, and nobody expects a content calendar to do the work of a media budget.",
     },
     problem: {
       heading: "Posting more is not a strategy.",

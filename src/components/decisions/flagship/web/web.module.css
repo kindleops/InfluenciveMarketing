@@ -77,7 +77,7 @@
 
 .inner {
   /* The text over the wall, as deep as it runs (--said is measured), and where on the screen the stage lands. */
-  --head: max(88px, var(--said, 0px) + 20px);
+  --head: max(104px, var(--said, 0px) + 20px);
   --land: 0px;
   display: flex;
   flex-direction: column;

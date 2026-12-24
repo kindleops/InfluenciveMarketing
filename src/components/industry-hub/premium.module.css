@@ -17,6 +17,11 @@
   background-clip: text;
   color: transparent !important;
 }
+/* Room for the tails of g, p and y, which the clipped ink used to cut off. */
+.tone.tone {
+  padding-bottom: 0.16em;
+  margin-bottom: -0.16em;
+}
 
 /*
  * A soft shade behind the headline, so the ink holds its contrast over a

@@ -7,7 +7,7 @@ import { SampleSize } from "./SampleSize";
 
 export const CRO: GrowthDef = {
   slug: "cro",
-  title: ["Find what's in the way.", "Then prove it's gone."],
+  title: ["Find what’s in the way.", "Then prove it’s gone."],
   lead: "We find out why visitors stop, test the fix with a sample set in advance, and call the result only when the sample is in.",
   film: <CroFilm id="demo" />,
   toolLink: "Size a test",

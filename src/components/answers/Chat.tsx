@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useState, type CSSProperties, type FormEvent } from "react";
 import { openSearch } from "@/components/search/CommandPalette";
+import { useAppleKeys } from "@/components/search/shortcut";
 import { BrandMark } from "@/components/brand/BrandMark";
 import s from "./chat.module.css";
 
@@ -67,6 +68,7 @@ export function Orb({ state = "idle", size = 40 }: { state?: Phase | "idle"; siz
 
 /** The follow-up composer: a real input that hands the question to search. */
 function Composer({ placeholder = "Ask a follow-up…" }: { placeholder?: string }) {
+  const shortcut = useAppleKeys() ? "⌘K" : "Ctrl K";
   const [draft, setDraft] = useState("");
   const submit = (e: FormEvent) => {
     e.preventDefault();
@@ -80,7 +82,7 @@ function Composer({ placeholder = "Ask a follow-up…" }: { placeholder?: string
       </label>
       <input id="chat-ask" value={draft} onChange={(e) => setDraft(e.target.value)} placeholder={placeholder} autoComplete="off" />
       <kbd className={s.kbd} aria-hidden="true">
-        ⌘K
+        {shortcut}
       </kbd>
       <button type="submit" className={s.send} aria-label="Search the answers">
         <SendIcon />
@@ -207,6 +209,7 @@ function StreamFaq({ q, a, orb, quiet }: { q: string; a: string; orb: boolean; q
  * another, each answer streaming in beneath with a link to the full page.
  */
 export function AskDemo({ items, total }: { items: { q: string; a: string; href: string }[]; total: number }) {
+  const shortcut = useAppleKeys() ? "⌘K" : "Ctrl K";
   const [i, setI] = useState(0);
   const [typed, setTyped] = useState("");
   const [phase, setPhase] = useState<Phase>("idle");
@@ -295,7 +298,7 @@ export function AskDemo({ items, total }: { items: { q: string; a: string; href:
           </Link>
           <button type="button" className={s.demoSearch} onClick={() => openSearch()}>
             Ask your own
-            <kbd>⌘K</kbd>
+            <kbd>{shortcut}</kbd>
           </button>
         </div>
       </div>

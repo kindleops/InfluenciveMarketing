@@ -1,15 +1,15 @@
 import type { Metadata } from "next";
 import { benchMetadata } from "@/components/bench/eng/ServiceBench";
-import { BrandingPage } from "@/components/decisions/flagship/brand/BrandingPage";
+import { BrandPage } from "@/components/optic/brand/BrandPage";
 
 /*
- * /services/branding, a page of its own: the specimen-sheet hero, the
- * argument, and the studio table where three identities are created and
- * applied (src/components/decisions/flagship/brand).
+ * /services/branding. The page is composed in components/optic/brand around
+ * the studio table (components/decisions/flagship/brand); its title,
+ * description, structured data, FAQs and links come from the registry entry,
+ * as on every service page.
  *
- * This static segment takes /services/branding from services/[slug]; its
- * [industry] child keeps any industry pages on the shared combo page.
- * Delete this folder to restore the template here.
+ * This static segment takes the path from services/[slug]; its [industry]
+ * child keeps any industry pages on the shared combo page.
  */
 
 export function generateMetadata(): Metadata {
@@ -17,5 +17,5 @@ export function generateMetadata(): Metadata {
 }
 
 export default function BrandingServicePage() {
-  return <BrandingPage />;
+  return <BrandPage />;
 }

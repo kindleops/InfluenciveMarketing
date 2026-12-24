@@ -493,4 +493,7 @@
   :global([data-on]) > .app .chart {
     animation: none;
   }
+  .toast[data-on] {
+    opacity: 0;
+  }
 }

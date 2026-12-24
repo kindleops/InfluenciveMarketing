@@ -1,0 +1,523 @@
+/*
+ * /services/branding (BrandPage.tsx): three photographs and the reading
+ * between them. The photographs run edge to edge and nothing frames them.
+ * An upright screen has its own pictures and its own layout; the question is
+ * the same as in shots.ts: (max-width: 859px), (max-aspect-ratio: 1/1).
+ */
+@property --brand-lamp {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 2.7;
+}
+@property --brand-house {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+
+/* ---- A photograph and its lights ------------------------------------------ */
+.picture {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  isolation: isolate;
+  overflow: hidden;
+}
+.picture img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: var(--crop, 50% 50%);
+}
+/* Light adds. */
+.flood,
+.light,
+.flat,
+.rake {
+  position: absolute;
+  inset: 0;
+  mix-blend-mode: plus-lighter;
+  pointer-events: none;
+}
+
+/* ---- 1. Painted steel ------------------------------------------------------ */
+.funnel {
+  --crop: 66% 60%;
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  min-height: clamp(43rem, 100svh, 64rem);
+  overflow: hidden;
+  background: #15173c;
+}
+.words {
+  display: grid;
+  grid-template-rows: 1fr auto auto auto auto 1fr;
+  justify-items: start;
+  padding-block: 6.5rem clamp(1.5rem, 1rem + 1.4vw, 2.5rem);
+}
+.words > nav {
+  grid-row: 2;
+  --ink-3: rgb(246 244 255 / 0.76);
+}
+.words h1 {
+  grid-row: 3;
+  max-width: 11.6ch;
+  margin-top: 0.35rem;
+}
+.words > :global(p):first-of-type {
+  grid-row: 4;
+  max-width: 34ch;
+  margin-top: clamp(1.1rem, 0.9rem + 0.8vw, 1.75rem);
+  color: rgb(246 244 255 / 0.9);
+}
+.words > div {
+  grid-row: 5;
+  margin-top: clamp(1.5rem, 1.2rem + 1vw, 2.25rem);
+}
+.words > .credit {
+  grid-row: 6;
+  align-self: end;
+  color: rgb(246 244 255 / 0.86);
+}
+/* A line of small print with a thumb's worth of room around its link. */
+.credit a {
+  padding-block: 0.95rem;
+}
+/* On at once without script; with it, on a moment after the picture. If the
+   script never arrives, the light still does. */
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  .flood {
+    animation: strike 1200ms cubic-bezier(0.2, 0.7, 0.2, 1) 6s backwards;
+  }
+  .flood[data-lit] {
+    animation: struck 1200ms cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+  }
+}
+/* A lamp of this size takes the current, then comes up to its color. */
+@keyframes strike {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes struck {
+  0% {
+    opacity: 0;
+  }
+  16% {
+    opacity: 0.55;
+  }
+}
+
+/* ---- 2. The argument -------------------------------------------------------- */
+.reading {
+  max-width: 41rem;
+  margin: clamp(2.5rem, 1.6rem + 3vw, 5rem) 0 0;
+}
+.reading > :global(p):first-child {
+  margin: 0;
+  font-size: var(--t-title);
+  font-weight: 440;
+  line-height: 1.3;
+  letter-spacing: -0.022em;
+  text-wrap: pretty;
+}
+.reading > :global(p) + :global(p) {
+  max-width: none;
+  margin-top: 1.3em;
+  font-size: var(--t-lede);
+  line-height: 1.5;
+}
+
+/* ---- 4. Glazed clay ---------------------------------------------------------- */
+.wall {
+  --brand-lamp: 2.7;
+  --glide: 260ms;
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  align-content: end;
+  height: clamp(38rem, 100svh, 62rem);
+  overflow: hidden;
+  background: #06120f;
+  touch-action: pan-y;
+  transition: --brand-lamp var(--glide) cubic-bezier(0.33, 0, 0.3, 1);
+}
+.light {
+  opacity: clamp(0, 1 - max(var(--brand-lamp) - var(--n), var(--n) - var(--brand-lamp)), 1);
+}
+/* The foot of the wall falls into shade, and the sentence stands there. */
+.wall .picture::after {
+  content: "";
+  position: absolute;
+  inset: 40% 0 0;
+  background: linear-gradient(180deg, transparent, rgb(3 10 9 / 0.62) 58%, rgb(3 10 9 / 0.86));
+}
+.said {
+  padding-bottom: clamp(1.75rem, 1rem + 2.4vw, 3.5rem);
+  pointer-events: none;
+}
+.said > :global(p):first-child {
+  max-width: 21ch;
+  font-size: var(--t-headline);
+  font-weight: 490;
+  line-height: 1.04;
+  letter-spacing: -0.038em;
+}
+.said > :global(p) + :global(p) {
+  margin-top: 1rem;
+  color: rgb(240 246 244 / 0.78);
+}
+.wall > .lamp {
+  position: absolute;
+  right: max(var(--edge), (100% - var(--wide)) / 2);
+  bottom: clamp(1.1rem, 0.5rem + 2vw, 2.8rem);
+}
+
+/* ---- The hand on a light ------------------------------------------------------- */
+.lamp {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  color: rgb(246 244 255 / 0.8);
+  font-size: var(--t-small);
+}
+.lamp input {
+  appearance: none;
+  width: 13rem;
+  height: 44px;
+  margin: 0;
+  background: none;
+  cursor: grab;
+  touch-action: pan-y;
+}
+.lamp input:active {
+  cursor: grabbing;
+}
+.lamp input::-webkit-slider-runnable-track {
+  height: 1px;
+  background: rgb(246 244 255 / 0.5);
+}
+.lamp input::-moz-range-track {
+  height: 1px;
+  background: rgb(246 244 255 / 0.5);
+}
+.lamp input::-webkit-slider-thumb {
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  margin-top: -9.5px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 36% 30%, #fff 0 30%, #ffe9d2 72%, #f6c9a2);
+  box-shadow: 0 1px 3px rgb(0 0 0 / 0.6);
+}
+.lamp input::-moz-range-thumb {
+  width: 20px;
+  height: 20px;
+  border: 0;
+  border-radius: 50%;
+  background: radial-gradient(circle at 36% 30%, #fff 0 30%, #ffe9d2 72%, #f6c9a2);
+  box-shadow: 0 1px 3px rgb(0 0 0 / 0.6);
+}
+.lamp input:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 0;
+  border-radius: 22px;
+}
+
+/* ---- 5. The work ----------------------------------------------------------------- */
+/* After the ledger, a spread: the order on one page, the reader on the other. */
+.spread {
+  display: grid;
+  gap: 3rem var(--gap);
+  margin-top: clamp(3rem, 1rem + 7vw, 9rem);
+}
+.spread :is(ol, ul) {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.spread ol {
+  gap: clamp(1.1rem, 0.7rem + 1.4vw, 2.1rem);
+  margin-top: clamp(1.25rem, 0.8rem + 2vw, 2.75rem);
+}
+.spread ol p {
+  max-width: 46ch;
+  margin-top: 0.35rem;
+}
+.spread .fold > div > h3:first-child {
+  margin-top: clamp(1.25rem, 0.8rem + 2vw, 2.75rem);
+}
+.spread ul {
+  gap: 0.6rem;
+  margin: 0.7rem 0 clamp(1.4rem, 1rem + 1.2vw, 2.25rem);
+}
+.spread ul li {
+  max-width: 38ch;
+  color: var(--ink-2);
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+
+/* ---- 6. Questions, and where next --------------------------------------------------- */
+.rest .fold {
+  margin-top: clamp(5rem, 3rem + 5vw, 8.5rem);
+}
+.rest .fold h2 {
+  margin-bottom: clamp(1.75rem, 1.2rem + 1.6vw, 3rem);
+}
+
+/* ---- 7. Pressed paper ---------------------------------------------------------------- */
+.hall {
+  --glide: 160ms;
+  --crop: 100% 50%;
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  align-items: center;
+  min-height: clamp(42rem, 100svh, 62rem);
+  overflow: hidden;
+  background: #050507;
+  transition: --brand-house var(--glide) cubic-bezier(0.45, 0, 0.2, 1);
+}
+.flat {
+  opacity: var(--brand-house);
+}
+.rake {
+  opacity: calc(1 - 0.94 * var(--brand-house));
+}
+.last h2 {
+  max-width: 7.5ch;
+}
+.last > :global(p) {
+  max-width: 30ch;
+  margin-top: clamp(1rem, 0.8rem + 0.8vw, 1.6rem);
+}
+.last > div {
+  margin-top: clamp(1.75rem, 1.4rem + 1.2vw, 2.75rem);
+}
+.hall > .lamp {
+  position: absolute;
+  left: max(var(--edge), (100% - var(--wide)) / 2);
+  bottom: clamp(1.1rem, 0.5rem + 2vw, 2.8rem);
+}
+.lampName {
+  white-space: nowrap;
+}
+
+@media (min-width: 700px) {
+  .spread {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  }
+}
+@media (min-width: 860px) {
+  .reading {
+    margin-left: calc((100% + var(--gap)) / 12 * 5);
+  }
+}
+
+/* A hand still moves the lights here; they arrive without gliding. */
+@media (prefers-reduced-motion: reduce) {
+  .wall,
+  .hall {
+    transition: none;
+  }
+}
+
+/* ---- Upright screens: their own pictures, their own order ------------------------------ */
+@media (max-width: 859px), (max-aspect-ratio: 1/1) {
+  .funnel {
+    --crop: 100% 66%;
+    min-height: clamp(52rem, 100svh, 74rem);
+  }
+  .words {
+    grid-template-rows: auto;
+    align-content: start;
+    padding-top: 4.75rem;
+  }
+  .words > * {
+    grid-row: auto !important;
+  }
+  .words h1 {
+    margin-top: 0;
+  }
+  .words > .credit {
+    align-self: start;
+    margin-top: 0.8rem;
+  }
+
+  /* The picture, the hand on its light, then the words, on the black it runs into. */
+  .hall {
+    --crop: 50% 50%;
+    display: block;
+    min-height: 0;
+    padding-bottom: clamp(2.25rem, 1rem + 5vw, 5rem);
+  }
+  .hall > .picture {
+    position: relative;
+    height: clamp(20.5rem, 78vw, 46rem);
+  }
+  .hall > .lamp {
+    position: static;
+    padding-inline: var(--edge);
+  }
+  .last h2 {
+    max-width: 12ch;
+    margin-top: 0.9rem;
+  }
+  .last > div {
+    margin-top: 1.5rem;
+  }
+}
+/* The narrowest phones need one more line of title, so the picture starts lower. */
+@media (max-width: 359px) {
+  .funnel {
+    min-height: 61rem;
+  }
+}
+@media (max-width: 859px) {
+  .wall {
+    height: clamp(26rem, 54svh, 46rem);
+  }
+  .said > :global(p):first-child {
+    font-size: var(--t-title);
+    line-height: 1.12;
+  }
+  .said > :global(p) + :global(p) {
+    margin-top: 0.6rem;
+  }
+}
+
+/* ---- A phone ------------------------------------------------------------------------------- */
+@media (max-width: 699px) {
+  .argument {
+    padding-block: 2.75rem;
+  }
+  .reading {
+    margin-top: 1.25rem;
+  }
+  .reading > :global(p):first-child {
+    font-size: 1.1875rem;
+    line-height: 1.36;
+  }
+  .reading > :global(p) + :global(p) {
+    margin-top: 0.9em;
+    font-size: 1rem;
+    line-height: 1.5;
+  }
+  /* The scroll and a finger carry the light here; the rail waits for a keyboard. */
+  .wall > .lamp:not(:focus-within) {
+    clip-path: inset(50%);
+  }
+
+  /* Names run into their sentences, as in a printed list. */
+  .included {
+    padding-block: 2.5rem 1rem;
+  }
+  .included > div:first-child h2 {
+    color: var(--ink);
+    font-size: var(--t-title);
+    font-weight: 510;
+    line-height: 1.12;
+    letter-spacing: -0.028em;
+  }
+  .included > div:first-child ul {
+    display: grid;
+    gap: 0.7rem;
+    margin-top: 0.9rem;
+  }
+  .included > div:first-child li {
+    display: block;
+    padding: 0;
+    border: 0;
+    font-size: var(--t-small);
+    line-height: 1.46;
+  }
+  .included > div:first-child :is(h3, p) {
+    display: inline;
+    font-size: inherit;
+    line-height: inherit;
+    letter-spacing: -0.006em;
+  }
+  .included > div:first-child h3 {
+    font-weight: 560;
+  }
+  .included > div:first-child h3::after {
+    content: ". ";
+  }
+
+  /* Three headings, one of them open. */
+  .fold h2 {
+    font-size: var(--t-title);
+    font-weight: 510;
+    letter-spacing: -0.028em;
+  }
+  .fold h2 button {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    min-height: 60px;
+    font: inherit;
+    letter-spacing: inherit;
+    text-align: left;
+    cursor: pointer;
+  }
+  .fold h2 svg {
+    flex: none;
+    width: 14px;
+    height: 14px;
+    color: var(--ink-3);
+    transition: transform var(--m-interface) var(--e-settle);
+  }
+  .fold h2 button[aria-expanded="true"] svg {
+    transform: rotate(45deg);
+  }
+  .spread {
+    gap: 0;
+    margin-top: 1.75rem;
+  }
+  .spread .fold {
+    border-top: 1px solid var(--line);
+  }
+  .spread .fold > div {
+    padding-bottom: 1.5rem;
+  }
+  .spread .fold > div > :is(ol, h3):first-child {
+    margin-top: 0.35rem;
+  }
+  .spread ol {
+    gap: 0.9rem;
+  }
+  .spread h3 {
+    font-size: 1.0625rem;
+    letter-spacing: -0.012em;
+  }
+  .spread :is(ol p, ul li) {
+    margin-top: 0;
+    font-size: var(--t-small);
+    line-height: 1.46;
+  }
+  .spread ul {
+    gap: 0.35rem;
+    margin: 0.35rem 0 1.1rem;
+  }
+  .rest {
+    padding-block: 2.5rem 0.75rem;
+  }
+  .rest .fold {
+    margin-top: 0;
+  }
+  .rest .fold h2 {
+    margin-bottom: 0;
+  }
+  .rest .fold h2 button {
+    min-height: 64px;
+    font-size: var(--t-sub);
+    font-weight: 510;
+    letter-spacing: -0.017em;
+  }
+}

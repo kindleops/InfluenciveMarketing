@@ -1,0 +1,205 @@
+.page {
+  --font-paper: var(--font-agreement), "Times New Roman", Times, serif;
+}
+.whole {
+  white-space: nowrap;
+}
+.aside a {
+  white-space: nowrap;
+}
+.aside {
+  max-width: 44ch;
+  margin-top: 1rem !important;
+}
+/* What it would not date: quieter than the date, and beside it. */
+.refusal {
+  display: grid;
+  gap: 1rem var(--gap);
+  margin-top: clamp(2.5rem, 1.6rem + 3.4vw, 5rem);
+  padding-top: clamp(1.4rem, 1rem + 1vw, 2.1rem);
+  border-top: 1px solid var(--line);
+}
+.log {
+  --ground: #0c0c0e;
+}
+.retries {
+  margin-top: clamp(3.5rem, 2.4rem + 4vw, 6.5rem);
+}
+.split {
+  display: grid;
+  gap: 1.25rem var(--gap);
+}
+.policy .split {
+  margin-bottom: clamp(1rem, 1vw, 2rem);
+}
+.count {
+  max-width: none;
+  margin-top: clamp(2rem, 1.4rem + 1.8vw, 3.25rem) !important;
+}
+.count span {
+  color: var(--ink-2);
+}
+
+/* Where it stands on the left; what was not checked, and how the rest was, on the right. */
+.status {
+  display: grid;
+  gap: clamp(2.75rem, 2rem + 2.4vw, 4.5rem) clamp(2rem, 6vw, 7rem);
+}
+.stands p,
+.unchecked ul {
+  margin-top: clamp(1rem, 0.8rem + 0.8vw, 1.6rem);
+}
+.unchecked ul {
+  margin-block-end: 0;
+  margin-inline: 0;
+  padding: 0;
+  list-style: none;
+}
+.unchecked li {
+  max-width: none;
+  padding-block: 0.8rem;
+  border-top: 1px solid var(--line);
+}
+.basis {
+  margin: 0;
+  padding: 0 0 1.25rem;
+}
+.basis > div {
+  padding-block: 0.95rem;
+  border-top: 1px solid var(--line);
+}
+.basis dt {
+  font-weight: 530;
+  letter-spacing: -0.012em;
+}
+.basis dd {
+  margin: 0.25rem 0 0;
+  color: var(--ink-2);
+  font-size: var(--t-small);
+  line-height: 1.55;
+}
+.basis b {
+  color: var(--ink);
+  font-weight: 530;
+}
+.foot {
+  display: grid;
+  gap: 1.75rem;
+}
+.services ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.5rem;
+  margin: 0.3rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+.services a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--ink-2);
+  text-decoration: underline;
+  text-decoration-color: color-mix(in oklab, currentColor 30%, transparent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.28em;
+  transition: color var(--m-micro) var(--e-fade);
+}
+.services a:hover {
+  color: var(--ink);
+}
+.start {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.5rem;
+}
+
+/* The next product, as wide as the page. */
+.nextLink {
+  position: relative;
+  display: block;
+  height: clamp(23rem, 43vw, 42rem);
+  overflow: hidden;
+}
+.nextLink:focus-visible {
+  outline-offset: -4px;
+}
+.nextLink img {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: max(1440px, min(100vw, 1600px));
+  max-width: none;
+  height: auto;
+  translate: -50% -3.2rem;
+  transition: scale 1200ms var(--e-settle);
+}
+.nextLink:hover img {
+  scale: 1.012;
+}
+.nextLink::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 26%, rgb(8 8 11 / 0.95) 60%, var(--ground) 80%);
+}
+.nextLink > div {
+  position: absolute;
+  inset-inline: 0;
+  bottom: clamp(2.5rem, 1.5rem + 3vw, 4.5rem);
+  z-index: 1;
+  display: grid;
+  gap: 0.9rem;
+}
+
+@media (min-width: 860px) {
+  .refusal,
+  .split {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    align-items: start;
+  }
+  .split {
+    align-items: end;
+  }
+  .status {
+    grid-template-columns: minmax(0, 6fr) minmax(0, 6fr);
+    grid-template-rows: auto 1fr;
+  }
+  .unchecked {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+  }
+  .foot {
+    align-self: end;
+  }
+}
+@media (max-width: 859px) {
+  .count {
+    font-size: var(--t-sub) !important;
+    line-height: 1.4 !important;
+    letter-spacing: -0.017em !important;
+  }
+  .page {
+    --room-tight: 3.4rem;
+  }
+  .unchecked li {
+    font-size: var(--t-small);
+  }
+  .nextLink::after {
+    background: linear-gradient(180deg, transparent 18%, rgb(8 8 11 / 0.97) 50%, var(--ground) 70%);
+  }
+  .nextLink img {
+    left: 0;
+    width: 1440px;
+    translate: -375px -12.6rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .nextLink img {
+    transition: none;
+  }
+  .nextLink:hover img {
+    scale: none;
+  }
+}

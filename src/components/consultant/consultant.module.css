@@ -442,6 +442,21 @@
   .sheet {
     width: 100%;
   }
+  /* A thumb needs 44px. */
+  .close,
+  .ghost,
+  .primary,
+  .secondary,
+  .chips button {
+    min-height: 44px;
+  }
+  .close,
+  .send {
+    min-width: 44px;
+  }
+  .send {
+    height: 44px;
+  }
   .turn {
     max-width: 94%;
   }

@@ -80,7 +80,7 @@ const PARTS: Part[] = [
     tag: "Plan → act → check",
     x: 50,
     y: 21,
-    what: "The loop at the centre. It decides the next step, calls a tool, reads the result and decides again, until the job is done or a rule says stop.",
+    what: "The loop at the center. It decides the next step, calls a tool, reads the result and decides again, until the job is done or a rule says stop.",
     put: ["A step limit on every run", "Explicit stop conditions: done, blocked, or needs a person", "A fixed workflow instead, wherever the steps never change"],
   },
   {
@@ -313,7 +313,7 @@ const SCENARIO = Object.fromEntries(SCENARIOS.map((x) => [x.id, x])) as Record<S
 const STEP_MS = 900;
 
 const DESCRIPTION =
-  "Diagram of a production agent. A written objective enters the orchestration loop at the centre, which plans each step under cost controls. " +
+  "Diagram of a production agent. A written objective enters the orchestration loop at the center, which plans each step under cost controls. " +
   "Memory and context feed the loop from the left; evaluations check its output on the right; observability traces every run. " +
   "Every tool call passes through a permission gate before it reaches the tools. Refused actions and out-of-policy cases become exceptions, which go to a person for approval. " +
   "When a tool fails, recovery retries or switches to a fallback and returns to the loop. Approvals, tool calls and recoveries all write to the audit trail at the bottom.";

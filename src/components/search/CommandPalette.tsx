@@ -2,7 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useId, useMemo, useRef, useState } from "react";
-import { AnimatePresence, motion } from "motion/react";
+import { AnimatePresence, MotionConfig, motion } from "motion/react";
 import { useMediaQuery } from "@/lib/useMediaQuery";
 import { prepare, search, type Hit } from "./match";
 import { useAppleKeys } from "./shortcut";
@@ -152,6 +152,7 @@ export function CommandPalette() {
   };
 
   return (
+    <MotionConfig reducedMotion="user">
     <AnimatePresence>
       {open && (
         <motion.div ref={scrim} className={s.scrim} data-lenis-prevent="" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.25 }} onMouseDown={(e) => e.target === e.currentTarget && hide()}>
@@ -240,6 +241,7 @@ export function CommandPalette() {
         </motion.div>
       )}
     </AnimatePresence>
+    </MotionConfig>
   );
 }
 

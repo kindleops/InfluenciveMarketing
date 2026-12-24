@@ -238,7 +238,7 @@
   font-size: 13px;
   color: var(--f-ink-2);
 }
-.portalNav span {
+.portalNav > span {
   padding: 6px 8px;
   border-radius: 6px;
 }

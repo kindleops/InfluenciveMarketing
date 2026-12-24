@@ -739,7 +739,7 @@ export function Verdict({ label, text }: { label: string; text: string }) {
  */
 export function CloseSection({ id, title, text, kind, need }: { id: string; title: [ReactNode, ReactNode]; text?: ReactNode; kind: "project" | "convert"; need?: NeedId }) {
   return (
-    <section className={`${c.close} ${HEAD_FACE}`} data-close={kind} data-page-close={kind === "convert" ? "" : undefined} aria-labelledby={id} data-chapter={kind === "project" ? "10|Start a project" : undefined}>
+    <section className={`${c.close} ${HEAD_FACE}`} data-close={kind} data-page-close={kind === "convert" ? "" : undefined} aria-labelledby={id}>
       <CloseLight />
       <div className="container">
         <h2 id={id} className={`t-statement ${c.title} ${pm.ink}`}>

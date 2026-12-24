@@ -298,6 +298,11 @@
   background-clip: text;
   color: transparent !important;
 }
+/* Room for the tails of g, p and y, which the clipped ink used to cut off. */
+.tone.tone {
+  padding-bottom: 0.16em;
+  margin-bottom: -0.16em;
+}
 
 /* The close's light (CloseLight): a fine grid fading up from the bottom, a
    horizon (the top of a very wide dark ellipse, lit along its rim) with brand

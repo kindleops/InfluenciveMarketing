@@ -317,7 +317,7 @@ function Automate({ beat }: { beat: number }) {
           <div className={s.gMsg}>
             <p className={s.gSubject}>Re: Thursday order</p>
             <div className={s.gFrom}>
-              <Avatar letter="N" bg="#7b5ea7" round />
+              <Avatar letter="M" bg="#7b5ea7" round />
               <p>
                 <b>Maeve</b> <span>maeve@larchstreet.example</span>
                 <small>to orders@quintrell.example</small>

@@ -163,6 +163,12 @@
   background-clip: text;
   color: transparent !important;
 }
+/* Room for the tails of g, p and y, which the clipped ink used to cut off. */
+.ink.ink,
+.inkTone.inkTone {
+  padding-bottom: 0.16em;
+  margin-bottom: -0.16em;
+}
 
 /* ---- Heading rise -------------------------------------------------------- */
 .rise {

@@ -14,7 +14,7 @@ const ACTS: FilmAct[] = [
 
 export function PaidFilm({ id }: { id: string }) {
   return (
-    <Film id={id} label={`Paid media demonstration: ${ACCOUNT.name}'s Google Ads, Ads Manager, GA4 and Looker Studio`} account={ACCOUNT} acts={ACTS}>
+    <Film id={id} label={`Paid media demonstration: ${ACCOUNT.name}'s Google Ads, Ads Manager, GA4 and Looker Studio`} account={ACCOUNT} acts={ACTS} tall>
       {(act, stage) => (act === 0 ? <GoogleAdsAct {...stage} /> : act === 1 ? <AdsManagerAct {...stage} /> : <AnalyticsAct {...stage} />)}
     </Film>
   );

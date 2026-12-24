@@ -1,0 +1,148 @@
+/* The whole width is twenty-one hours. */
+.scale {
+  --thumb: 30px;
+  --h: clamp(7rem, 15vw, 14rem);
+  position: relative;
+  margin-top: clamp(2rem, 1.4rem + 2vw, 3.25rem);
+  padding: 0 calc(var(--thumb) / 2);
+}
+.arcs {
+  display: block;
+  width: 100%;
+  height: var(--h);
+  overflow: visible;
+}
+.arcs path {
+  fill: none;
+  stroke: rgb(240 240 255 / 0.2);
+  stroke-width: 1.25;
+  vector-effect: non-scaling-stroke;
+  transition: stroke 320ms var(--e-fade);
+}
+.arcs path[data-made] {
+  stroke: rgb(var(--sky-5) / 0.95);
+}
+/* The server is away for as long as this line is solid. */
+.down {
+  position: absolute;
+  top: var(--h);
+  left: calc(var(--thumb) / 2);
+  width: calc((100% - var(--thumb)) * var(--x));
+  height: 3px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, rgb(var(--sky-3) / 0.9), rgb(var(--sky-3)));
+}
+.scale::after {
+  content: "";
+  position: absolute;
+  top: calc(var(--h) + 1px);
+  left: calc(var(--thumb) / 2);
+  right: calc(var(--thumb) / 2);
+  z-index: -1;
+  height: 1px;
+  background: rgb(240 240 255 / 0.28);
+}
+.try,
+.wait {
+  position: absolute;
+  left: calc(var(--thumb) / 2 + (100% - var(--thumb)) * var(--x));
+}
+.try {
+  top: calc(var(--h) - 12px);
+  width: 2px;
+  height: 13px;
+  margin-left: -1px;
+  background: rgb(240 240 255 / 0.3);
+  transition:
+    background-color 200ms var(--e-fade),
+    height 320ms var(--e-settle);
+}
+.try[data-state="failed"] {
+  background: rgb(var(--sky-5));
+}
+/* The one that gets through goes on past the line. */
+.try[data-state="through"] {
+  z-index: 1;
+  width: 4px;
+  height: 52px;
+  margin-left: -2px;
+  border-radius: 2px;
+  background: #fff;
+}
+.wait {
+  top: calc(var(--h) - 2.4rem);
+  color: var(--ink-2);
+  font-size: var(--t-small);
+  translate: -50% 0;
+}
+.range {
+  position: relative;
+  z-index: 2;
+  display: block;
+  width: calc(100% + var(--thumb));
+  height: 56px;
+  margin: 2px calc(var(--thumb) / -2) 0;
+  background: none;
+  appearance: none;
+  cursor: ew-resize;
+  touch-action: pan-y;
+}
+.range::-webkit-slider-runnable-track {
+  height: 56px;
+  background: none;
+}
+.range::-moz-range-track {
+  height: 56px;
+  background: none;
+}
+.range::-webkit-slider-thumb {
+  width: var(--thumb);
+  height: 56px;
+  appearance: none;
+  border: 0;
+  background:
+    radial-gradient(circle at 50% 38px, rgb(244 176 148) 0 9px, transparent 9.6px),
+    linear-gradient(rgb(244 176 148), rgb(244 176 148)) 50% 0 / 2px 34px no-repeat;
+}
+.range::-moz-range-thumb {
+  width: var(--thumb);
+  height: 56px;
+  border: 0;
+  border-radius: 0;
+  background:
+    radial-gradient(circle at 50% 38px, rgb(244 176 148) 0 9px, transparent 9.6px),
+    linear-gradient(rgb(244 176 148), rgb(244 176 148)) 50% 0 / 2px 34px no-repeat;
+}
+.range:focus-visible {
+  border-radius: 6px;
+}
+.foot {
+  display: grid;
+  gap: 1rem var(--gap);
+  margin-top: 0.75rem;
+}
+.says {
+  min-height: 2.24em;
+  text-wrap: pretty;
+}
+.says span {
+  color: var(--ink-2);
+}
+@media (min-width: 860px) {
+  .foot {
+    grid-template-columns: minmax(0, 8fr) minmax(0, 3fr);
+    align-items: baseline;
+    justify-content: space-between;
+  }
+}
+@media (max-width: 859px) {
+  .says {
+    min-height: 4.6em;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .arcs path,
+  .try {
+    transition: none;
+  }
+}

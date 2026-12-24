@@ -283,6 +283,9 @@
   .film {
     height: 540px;
   }
+  .film[data-tall] {
+    height: 584px;
+  }
   .bar {
     grid-template-columns: minmax(0, 1fr) auto;
     grid-template-areas:

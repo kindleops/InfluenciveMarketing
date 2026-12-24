@@ -13,7 +13,7 @@ import type { Demo } from "./types";
  */
 
 export const crawl = (nav = ["Issues", "Pages", "Links"]) => ({ name: "Site crawler", mark: <Icon name="search" size={16} />, nav });
-export const analytics = (nav = ["Reports", "Explore"]) => ({ name: "Google Analytics", mark: <Icon name="chart" size={16} />, nav });
+export const analytics = (nav = ["Reports", "Explore"]) => ({ name: "Reporting", mark: <Icon name="chart" size={16} />, nav });
 
 export const SEO_DEMOS: Record<string, Demo> = {
   /* A cookware store: thousands of filter URLs, collections that should rank, products that share a manufacturer's copy. */

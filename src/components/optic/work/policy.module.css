@@ -1,0 +1,256 @@
+/* Ink on paper-white: a fence of 473 marks over a floor of 125 tables. Every
+   horizontal place is counted in marks, so the drawing is true at any width. */
+.drawing {
+  --ink-line: #3b45b4;
+  /* On a desk the fence is one row of 473 marks. */
+  --across: 473;
+  --pitch: 2px;
+  --own: calc(var(--pitch) * 55);
+  --other: calc(var(--pitch) * 255);
+  --sys: calc(var(--pitch) * 395.4);
+  --in: 8.5rem;
+  --fence: 6.5rem;
+  --gapy: 4rem;
+  --cells: 2.6rem;
+  position: relative;
+  width: calc(var(--across) * var(--pitch));
+  margin: clamp(1.75rem, 1rem + 2vw, 3rem) auto 0;
+}
+@media (min-width: 1440px) {
+  .drawing {
+    --pitch: 3px;
+  }
+}
+/* In the hand it is eleven rows of forty-three. */
+@media (max-width: 999px) {
+  .drawing {
+    --across: 43;
+    --pitch: 8px;
+    --own: calc(var(--pitch) * 4.3);
+    --other: calc(var(--pitch) * 25);
+    --sys: calc(var(--pitch) * 38.7);
+    --in: 7rem;
+    --row: 0.8125rem;
+    --fence: calc(11 * var(--row));
+    --gapy: 2.1rem;
+    --cells: 4.4rem;
+  }
+  @supports (width: round(down, 9px, 1px)) {
+    .drawing {
+      --pitch: round(down, calc((100vw - 2 * var(--edge)) / 43), 1px);
+    }
+  }
+}
+@media (min-width: 600px) and (max-width: 999px) {
+  .drawing {
+    --row: 1.15rem;
+    --cells: 7rem;
+  }
+}
+
+.askers {
+  position: absolute;
+  inset: 0 0 auto;
+}
+.askers p {
+  position: absolute;
+  top: 0;
+  margin: 0;
+  font-size: var(--t-small);
+  line-height: 1.4;
+}
+.askers b,
+.below b {
+  display: block;
+  color: var(--ink);
+  font-size: var(--t-body);
+  font-weight: 530;
+  letter-spacing: -0.012em;
+}
+.askers span {
+  display: block;
+  margin-top: 0.2rem;
+  color: var(--ink-2);
+}
+.askers .own {
+  left: calc(var(--own) + 14px);
+  width: calc(var(--other) - var(--own) - 24px);
+}
+.askers .other {
+  left: calc(var(--other) + 14px);
+  width: calc(var(--across) * var(--pitch) - var(--other) - 14px);
+}
+.plan {
+  position: relative;
+  padding-top: var(--in);
+}
+.path {
+  position: absolute;
+  z-index: 2;
+  width: 2px;
+  margin-left: -1px;
+  background: var(--ink-line);
+  transform: scaleY(0);
+  transform-origin: 50% 0;
+}
+.path[data-on] {
+  transform: none;
+  transition: transform 560ms cubic-bezier(0.5, 0, 0.2, 1);
+}
+.ownIn,
+.otherIn {
+  top: 0.2rem;
+  height: calc(var(--in) - 0.2rem);
+}
+.ownIn,
+.ownOut,
+.open {
+  left: var(--own);
+}
+.otherIn,
+.shut {
+  left: var(--other);
+}
+.ownOut {
+  top: calc(var(--in) - 1px);
+  height: calc(var(--fence) + var(--gapy) + 2px);
+}
+.fence {
+  height: var(--fence);
+  opacity: 0.66;
+  background: repeating-linear-gradient(90deg, #111118 0 1px, transparent 1px var(--pitch));
+}
+.tables {
+  display: grid;
+  grid-template-columns: repeat(125, minmax(0, 1fr));
+  gap: 2px;
+  height: var(--cells);
+  margin-top: var(--gapy);
+}
+.tables i {
+  border-radius: 1.5px;
+  background: rgb(17 17 34 / 0.13);
+  transition: background-color 300ms var(--e-fade);
+}
+@media (min-width: 1000px) {
+  .tables i[data-hit="own"][data-in="desk"] {
+    background: var(--ink-line);
+  }
+  .tables i[data-hit="system"][data-in="desk"] {
+    background: #111118;
+  }
+}
+@media (max-width: 999px) {
+  .tables i[data-hit="own"][data-in="hand"] {
+    background: var(--ink-line);
+  }
+  .tables i[data-hit="system"][data-in="hand"] {
+    background: #111118;
+  }
+}
+/* The marks stand aside for the one that is let through. */
+.open {
+  position: absolute;
+  z-index: 1;
+  top: calc(var(--in) - 1px);
+  width: 13px;
+  height: calc(var(--fence) + 2px);
+  margin-left: -6.5px;
+  background: var(--ground);
+  transform: scaleX(0);
+}
+.open[data-on] {
+  transform: none;
+  transition: transform 300ms var(--e-settle);
+}
+.shut {
+  position: absolute;
+  z-index: 3;
+  top: calc(var(--in) - 4px);
+  width: 28px;
+  height: 5px;
+  margin-left: -14px;
+  border-radius: 1px;
+  background: #111118;
+  transform: scaleX(0);
+}
+.shut[data-on] {
+  transform: none;
+  transition: transform 260ms var(--e-settle);
+}
+.system {
+  top: calc(var(--in) + var(--fence) + var(--gapy) + var(--cells));
+  left: var(--sys);
+  height: 4rem;
+  background: #111118;
+  transform-origin: 50% 100%;
+}
+.below {
+  position: absolute;
+  bottom: 0;
+  left: calc(var(--sys) + 14px);
+  max-width: 24ch;
+  margin: 0;
+}
+.plan {
+  padding-bottom: 4rem;
+}
+@media (max-width: 999px) {
+  .askers b,
+  .below b {
+    font-size: var(--t-small);
+    line-height: 1.35;
+  }
+  .askers .own {
+    left: calc(var(--own) + 12px);
+    width: calc(var(--other) - var(--own) - 18px);
+  }
+  .askers .other {
+    left: calc(var(--other) + 12px);
+    width: calc(var(--across) * var(--pitch) - var(--other) - 12px);
+  }
+  .fence {
+    -webkit-mask: repeating-linear-gradient(180deg, #000 0 62%, transparent 62% 100%) 0 0 / 100% var(--row);
+    mask: repeating-linear-gradient(180deg, #000 0 62%, transparent 62% 100%) 0 0 / 100% var(--row);
+  }
+  .tables {
+    grid-template-columns: repeat(25, minmax(0, 1fr));
+    grid-template-rows: repeat(5, minmax(0, 1fr));
+    gap: 3px;
+  }
+  .plan {
+    padding-bottom: 3.3rem;
+  }
+  .system {
+    height: 3.3rem;
+  }
+  .below {
+    right: calc(100% - var(--sys) + 12px);
+    bottom: 0.1rem;
+    left: auto;
+    max-width: 13.5rem;
+    text-align: right;
+    text-wrap: balance;
+  }
+}
+@media (max-width: 374px) {
+  .drawing {
+    --in: 9.75rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .path[data-on],
+  .open[data-on],
+  .shut[data-on],
+  .tables i {
+    transition: none;
+  }
+}
+@media (forced-colors: active) {
+  .fence,
+  .tables i,
+  .path,
+  .shut {
+    forced-color-adjust: none;
+  }
+}

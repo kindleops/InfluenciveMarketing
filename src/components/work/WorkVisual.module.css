@@ -795,6 +795,9 @@
   .idColors {
     grid-template-columns: repeat(2, 1fr);
   }
+  .swatch {
+    height: auto;
+  }
   .tokensCard {
     display: none;
   }

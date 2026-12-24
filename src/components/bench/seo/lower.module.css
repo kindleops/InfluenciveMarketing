@@ -34,6 +34,7 @@
   --g-ink: #15161a;
   --g-ink-2: #3a3c42;
   --g-ink-3: #5f6167;
+  color-scheme: light;
   min-width: 0;
   border-radius: 14px;
   background: linear-gradient(158deg, #fbf9f4, var(--g-shell) 40%, #ece7dc);

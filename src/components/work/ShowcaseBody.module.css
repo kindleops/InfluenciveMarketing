@@ -13,7 +13,7 @@
   .head {
     grid-template-columns: minmax(0, 3fr) minmax(0, 9fr);
     gap: var(--space-7);
-    align-items: end;
+    align-items: first baseline;
   }
 }
 .h2 {

@@ -82,7 +82,7 @@ function Identity() {
           <p style={{ fontSize: "2.1em" }}>Display</p>
           <p style={{ fontSize: "1.45em" }}>Heading</p>
           <p style={{ fontSize: "1em" }}>Body copy set for reading</p>
-          <p className={styles.mono}>LABEL · 0.72 · +14%</p>
+          <p className={styles.mono}>LABEL · 0.72 · +0.14em</p>
         </div>
         <div className={`${styles.sheet} ${styles.idMotion}`}>
           <span className={styles.micro}>Motion curve</span>

@@ -428,7 +428,7 @@ export function Recorder({ head }: { head: ReactNode }) {
           </button>
         </LaneRow>
 
-        <LaneRow k="workers" name="Workers" still={tape0.workers} read={<><b>{sampleAt.up}</b> of {MAX_W} running, {busyText(sampleAt.busy)}{starting ? `, ${starting} starting` : ""} · slowest answers (p95) <b data-tone={sampleAt.p95 > 200 ? "bad" : undefined}>{sampleAt.p95} ms</b></>}>
+        <LaneRow k="workers" name="Workers" still={tape0.workers} read={<><b>{sampleAt.up}</b> of {MAX_W} running, {busyText(sampleAt.busy)}{starting ? `, ${starting} starting` : ""} · <span className={s.whole}>slowest answers (p95) <b data-tone={sampleAt.p95 > 200 ? "bad" : undefined}>{sampleAt.p95} ms</b></span></>}>
           <button type="button" className={s.key} data-danger="" disabled={stopAt < 0} onClick={() => act((x) => stopWorker(x))}>
             Stop a worker
           </button>

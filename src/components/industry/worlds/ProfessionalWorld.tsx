@@ -738,7 +738,7 @@ function FolioWorkspace(props: {
             <li>
               <b>INV-0912 · {sc.onSignature.label}</b>
               <span>
-                {usd(m.invoice)} · {approved ? "Issued Dec 11 · due Dec 25" : "Draft — issued on approval"}
+                {usd(m.invoice)} · {approved ? "Issued Dec 11 · due Dec 25" : "Draft, issued on approval"}
               </span>
             </li>
           </ul>

@@ -29,9 +29,9 @@ export const WORLDS: Record<WorldId, WorldCopy> = {
     id: "professional",
     tone: "violet",
     eyebrow: "The client operating layer",
-    title: ["From first enquiry", "to a private client workspace."],
+    title: ["From first inquiry", "to a private client workspace."],
     lead: "Intake that qualifies before anyone spends an hour, conflict and scope checks, a private workspace per client with documents, approvals and billing, and the business intelligence a partner actually reads.",
-    try: ["Submit an enquiry and watch it qualified, checked and routed.", "Open the client's private workspace and approve a document.", "Read the practice dashboard: utilisation, pipeline and realisation from the example data."],
+    try: ["Submit an inquiry and watch it qualified, checked and routed.", "Open the client's private workspace and approve a document.", "Read the practice dashboard: utilization, pipeline and realization from the example data."],
   },
   homeservices: {
     id: "homeservices",
@@ -62,8 +62,8 @@ export const WORLDS: Record<WorldId, WorldCopy> = {
     tone: "gold",
     eyebrow: "Hospitality and luxury",
     title: ["Every guest known.", "Every detail anticipated."],
-    lead: "The guest journey for hospitality and luxury brands, from first enquiry to return visit: a reservation and concierge layer that remembers preferences, private client service, and an editorial presence worthy of the property.",
-    try: ["Follow a guest from enquiry to arrival and see each preference carried forward.", "Open the concierge desk and fulfil a request.", "Compare the editorial site on a phone and a large screen."],
+    lead: "The guest journey for hospitality and luxury brands, from first inquiry to return visit: a reservation and concierge layer that remembers preferences, private client service, and an editorial presence worthy of the property.",
+    try: ["Follow a guest from inquiry to arrival and see each preference carried forward.", "Open the concierge desk and fulfill a request.", "Compare the editorial site on a phone and a large screen."],
   },
 };
 

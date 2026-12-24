@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { keepHyphens } from "@/components/reading/Prose";
+import { heading } from "@/components/reading/typeset";
 import { published, resolveRelated } from "@/seo/registry";
 import { Close, Crumbs, Optic, Room } from "../Optic";
 import o from "../optic.module.css";
@@ -52,7 +52,7 @@ export function PaidSearch() {
               />
             </div>
             <h1 className={`${o.display} ${s.heading}`}>
-              {report.title.split(PHRASES).map((words, i) => (i % 2 ? <span key={words}>{keepHyphens(words)}</span> : keepHyphens(words)))}
+              {report.title.split(PHRASES).map((words, i) => (i % 2 ? <span key={words}>{heading(words)}</span> : heading(words)))}
             </h1>
           </Opening>
           <Report report={report} questions={<Questions faqs={report.faqs ?? []} />} />

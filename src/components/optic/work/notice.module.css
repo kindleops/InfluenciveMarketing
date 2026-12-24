@@ -1,0 +1,133 @@
+/* The date is the picture. Everything else on the screen is quieter than it. */
+.date {
+  margin: clamp(2rem, 1rem + 3.6vw, 4rem) 0 0 -0.03em;
+  color: #fff;
+  font-size: min(var(--t-monument), 12.9vw);
+  font-weight: 460;
+  line-height: 0.95;
+  letter-spacing: -0.056em;
+  white-space: nowrap;
+  transition: color 240ms var(--e-fade);
+}
+.date[data-late] {
+  color: rgb(240 240 248 / 0.4);
+}
+/* Seventy-two days, each its own line; the ones that still count are lit. */
+.scale {
+  --thumb: 30px;
+  position: relative;
+  margin-top: clamp(1.75rem, 1rem + 2vw, 3rem);
+}
+.ticks {
+  position: absolute;
+  inset: 0 calc(var(--thumb) / 2 - 1px) auto;
+  height: 44px;
+  background: linear-gradient(90deg, #fff calc(var(--due) * 100% + 2px), rgb(240 240 255 / 0.34) 0);
+  -webkit-mask: repeating-linear-gradient(90deg, #000 0 2px, transparent 2px calc((100% - 2px) / 71));
+  mask: repeating-linear-gradient(90deg, #000 0 2px, transparent 2px calc((100% - 2px) / 71));
+}
+.range {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 72px;
+  margin: 0;
+  background: none;
+  appearance: none;
+  cursor: ew-resize;
+  touch-action: pan-y;
+}
+.range::-webkit-slider-runnable-track {
+  height: 72px;
+  background: none;
+}
+.range::-moz-range-track {
+  height: 72px;
+  background: none;
+}
+/* The hand on the day: a line through the ticks and a place to hold it. */
+.range::-webkit-slider-thumb {
+  width: var(--thumb);
+  height: 72px;
+  appearance: none;
+  border: 0;
+  background:
+    radial-gradient(circle at 50% calc(100% - 15px), #fff 0 9px, transparent 9.6px),
+    linear-gradient(#fff, #fff) 50% 0 / 2px calc(100% - 20px) no-repeat;
+}
+.range::-moz-range-thumb {
+  width: var(--thumb);
+  height: 72px;
+  border: 0;
+  border-radius: 0;
+  background:
+    radial-gradient(circle at 50% calc(100% - 15px), #fff 0 9px, transparent 9.6px),
+    linear-gradient(#fff, #fff) 50% 0 / 2px calc(100% - 20px) no-repeat;
+}
+.range:focus-visible {
+  outline-offset: 6px;
+  border-radius: 6px;
+}
+.marks {
+  position: relative;
+  height: 1.6rem;
+  margin: 0.35rem calc(var(--thumb) / 2) 0;
+  color: var(--ink-3);
+  font-size: var(--t-small);
+}
+.marks > span {
+  position: absolute;
+  left: calc(var(--x) * 100%);
+  white-space: nowrap;
+}
+.marks > .end {
+  right: 0;
+  left: auto;
+}
+.short {
+  display: none;
+}
+.verdict {
+  min-height: 1.12em;
+  margin-top: clamp(1.75rem, 1.2rem + 1.4vw, 2.5rem);
+  text-wrap: pretty;
+}
+.verdict span {
+  color: var(--ink-2);
+}
+@media (max-width: 859px) {
+  .date {
+    font-size: 17.6vw;
+    line-height: 0.92;
+  }
+  .date > span {
+    display: block;
+  }
+  .short {
+    display: inline;
+  }
+  .long {
+    display: none;
+  }
+  .marks {
+    font-size: var(--t-fine);
+  }
+  .third {
+    display: none;
+  }
+  .verdict {
+    min-height: 3.4em;
+    margin-top: 1.25rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .date {
+    transition: none;
+  }
+}
+@media (forced-colors: active) {
+  .ticks {
+    forced-color-adjust: none;
+    background: CanvasText;
+  }
+}

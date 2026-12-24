@@ -45,7 +45,7 @@ const OUT = { duration: 380, easing: "cubic-bezier(0.4, 0, 1, 1)" };
 const IN = { duration: 520, delay: 90, easing: "cubic-bezier(0.2, 0.7, 0.2, 1)", fill: "backwards" as const };
 const GAP = 1100;
 
-export function Film({ id, label, account, acts, children }: { id: string; label: string; account: Account; acts: FilmAct[]; children: (act: number, stage: Stage) => ReactNode }) {
+export function Film({ id, label, account, acts, tall, children }: { id: string; label: string; account: Account; acts: FilmAct[]; /** Its fullest scene needs more room on a phone. */ tall?: boolean; children: (act: number, stage: Stage) => ReactNode }) {
   const last = (a: number) => acts[a].beats.length;
   const [film, setFilm] = useState<State>({ act: 0, beat: 0 });
   const [playing, setPlaying] = useState(false);
@@ -220,6 +220,7 @@ export function Film({ id, label, account, acts, children }: { id: string; label
         data-act={acts[film.act].key}
         data-playing={playing ? "" : undefined}
         data-still={still ? "" : undefined}
+        data-tall={tall ? "" : undefined}
         role="region"
         aria-label={label}
       >

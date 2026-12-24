@@ -44,7 +44,7 @@ const OUTLINE = [
 ];
 const SOURCES = [
   "Manufacturer’s installation guide, membrane systems",
-  "Inspection notes from 40 example roofs, anonymised",
+  "Inspection notes from 40 example roofs, anonymized",
   "Interview with a site manager, 26 years on roofs",
 ];
 

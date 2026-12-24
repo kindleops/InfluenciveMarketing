@@ -1,0 +1,69 @@
+.title {
+  max-width: 17ch;
+}
+/* Rows are 66px apart in the capture; the failed call is at 603 to 669. */
+.band {
+  --side: max(var(--edge), (100% - var(--wide)) / 2);
+  position: relative;
+  margin-top: clamp(1.75rem, 1rem + 2.4vw, 3.25rem);
+}
+.view {
+  --top: 471px;
+  position: relative;
+  height: 331px;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent calc(var(--side) - 22px), #000 calc(var(--side) - 8px), #000 calc(var(--side) + 900px), transparent calc(var(--side) + 1010px));
+  mask-image: linear-gradient(90deg, transparent calc(var(--side) - 22px), #000 calc(var(--side) - 8px), #000 calc(var(--side) + 900px), transparent calc(var(--side) + 1010px));
+}
+.view img {
+  position: absolute;
+  top: calc(-1 * var(--top));
+  left: calc(var(--side) - 332px);
+  width: 1600px;
+  max-width: none;
+  height: 1000px;
+}
+.view::before,
+.view::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  z-index: 1;
+  background: rgb(12 12 14 / 0.5);
+}
+.view::before {
+  top: 0;
+  height: calc(603px - var(--top));
+}
+.view::after {
+  top: calc(670px - var(--top));
+  bottom: 0;
+}
+.says {
+  width: calc(100% - 2 * var(--edge));
+  max-width: 46ch;
+  margin: 1.25rem 0 0 var(--side);
+}
+/* Where the application leaves an empty margin, the words stand in it, level with the row. */
+@media (min-width: 1240px) {
+  .says {
+    position: absolute;
+    top: calc(636px - 471px);
+    left: calc(var(--side) + 940px);
+    right: var(--side);
+    width: auto;
+    margin: 0;
+    transform: translateY(-50%);
+  }
+}
+@media (max-width: 859px) {
+  .view {
+    --top: 537px;
+    height: 199px;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+  .view img {
+    left: calc(var(--edge) - 332px);
+  }
+}

@@ -1,0 +1,171 @@
+/* The words stand on the dark desk; the phone and the paper leave by the right and the bottom. */
+.hero {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: flex-end;
+  min-height: clamp(43rem, 100svh, 78rem);
+  overflow: hidden;
+  background: #03040a;
+}
+.copy {
+  position: relative;
+  z-index: 1;
+  padding-block: 7rem clamp(2.5rem, 1rem + 3.4vw, 4.75rem);
+  pointer-events: none;
+}
+.copy > * {
+  width: fit-content;
+  pointer-events: auto;
+}
+.copy h1 {
+  margin: 0.05em 0 0 -0.035em;
+}
+.copy h1 + p {
+  max-width: 27ch;
+  margin-top: clamp(1.25rem, 0.9rem + 1.2vw, 2.1rem);
+}
+.copy > div {
+  margin-top: clamp(1.4rem, 1.1rem + 1vw, 2rem);
+}
+.copy .note {
+  max-width: 40ch;
+  margin-top: clamp(1.4rem, 1rem + 1.2vw, 2.25rem);
+  color: var(--ink-2);
+}
+
+/* The photograph covers the room at its own proportions, so a point in the
+   picture is a point on the page at every size. */
+.picture {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  container-type: size;
+}
+.frame {
+  --from: 0.95;
+  --w: max(100cqw, 100cqh * 16 / 9);
+  position: absolute;
+  top: 50%;
+  left: calc((100cqw - var(--w)) * var(--from) + 3.5cqw);
+  width: var(--w);
+  aspect-ratio: 16 / 9;
+  translate: 0 -50%;
+  isolation: isolate;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 17%);
+  mask-image: linear-gradient(90deg, transparent, #000 17%);
+}
+.frame img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.picture::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(180deg, rgb(3 4 10 / 0.82), rgb(3 4 10 / 0.36) 7%, transparent 16%);
+}
+/* The screen's own light. It wakes once. */
+.frame .screen {
+  mix-blend-mode: plus-lighter;
+  animation: wake 760ms cubic-bezier(0.3, 0.7, 0.2, 1) 800ms both;
+}
+@keyframes wake {
+  from {
+    opacity: 0;
+  }
+}
+
+/* The photographed button, as a link of exactly its shape. */
+.sign {
+  position: absolute;
+  inset: 0;
+  clip-path: var(--wide);
+  outline: none;
+  mix-blend-mode: plus-lighter;
+  transition: background var(--m-interface) var(--e-fade);
+}
+.sign:hover {
+  background: rgb(255 255 255 / 0.2);
+}
+.ring {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  opacity: 0;
+  pointer-events: none;
+}
+.ring polygon {
+  fill: none;
+  stroke: var(--focus);
+  stroke-width: 5;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+.sign:focus-visible + .ring {
+  opacity: 1;
+}
+.tallOnly {
+  display: none;
+}
+
+@media (min-width: 860px) and (max-width: 1239px) {
+  .frame {
+    --from: 0.6;
+  }
+}
+
+/* A phone gets its own photograph: the title in the dark above, the phone in the hand below. */
+@media (max-width: 859px) {
+  .hero {
+    display: block;
+    min-height: 0;
+  }
+  .copy {
+    padding-block: 6.25rem 0;
+  }
+  .copy h1 + p {
+    max-width: 30ch;
+  }
+  .picture {
+    position: relative;
+    inset: auto;
+    aspect-ratio: 11 / 15;
+    margin-top: -33vw;
+    container-type: inline-size;
+  }
+  .frame {
+    inset: 0;
+    width: 100%;
+    aspect-ratio: auto;
+    translate: none;
+    -webkit-mask-image: linear-gradient(180deg, transparent 4%, #000 27%);
+    mask-image: linear-gradient(180deg, transparent 4%, #000 27%);
+  }
+  .picture::after {
+    content: none;
+  }
+  .sign {
+    clip-path: var(--tall);
+  }
+  .wideOnly {
+    display: none;
+  }
+  .tallOnly {
+    display: inline;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .frame .screen {
+    animation: none;
+  }
+  .sign {
+    transition: none;
+  }
+}

@@ -28,7 +28,7 @@ const SERVICES: IntakeService[] = published.services.map((s) => {
 
 export default function StartPage() {
   return (
-    <section className={styles.page} aria-labelledby="start-title">
+    <section className={styles.page} aria-labelledby="start-title" data-page-close="">
       <AmbientGlow color="brand" size={1300} x="70%" y="0%" intensity={0.2} drift />
       <AmbientGlow color="violet" size={700} x="5%" y="80%" intensity={0.06} />
       <div className="container">
