@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef, type PointerEvent } from "react";
 import { prefersReducedMotion } from "@/lib/motion";
+import { byHand } from "../film";
 import { Lamp } from "./Lamp";
 import { Photo } from "./Photo";
 import { WALL, developed } from "./shots";
@@ -96,6 +97,7 @@ export function Wall({ alt, children }: { alt: string; children: React.ReactNode
 
   const carry = (e: PointerEvent<HTMLDivElement>) => {
     if (e.pointerType === "touch" && !e.buttons) return;
+    if (e.pointerType === "mouse" && e.type === "pointermove" && !byHand(e)) return;
     if (e.target instanceof HTMLInputElement) return;
     held.current = true;
     const r = e.currentTarget.getBoundingClientRect();

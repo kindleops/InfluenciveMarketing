@@ -2,6 +2,7 @@
 
 import { useRef, useState, type CSSProperties } from "react";
 import { Button } from "@/components/ui/Button";
+import { byHand } from "../film";
 import o from "../optic.module.css";
 import s from "./architecture.module.css";
 
@@ -88,7 +89,7 @@ export function Architecture({ title, lead, start }: { title: string; lead: stri
               <button
                 type="button"
                 aria-pressed={lit === i}
-                onPointerEnter={(e) => e.pointerType === "mouse" && light(i)}
+                onPointerMove={(e) => lit !== i && byHand(e) && light(i)}
                 onPointerDown={(e) => {
                   was.current = e.pointerType === "mouse" ? null : lit;
                 }}

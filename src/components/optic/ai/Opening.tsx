@@ -4,7 +4,7 @@ import { useCallback, useEffect, useLayoutEffect, useRef, useState, type FocusEv
 import { Button } from "@/components/ui/Button";
 import { prefersReducedMotion } from "@/lib/motion";
 import { useMediaQuery } from "@/lib/useMediaQuery";
-import { Transport, useFilm, type Act } from "../film";
+import { byHand, Transport, useFilm, type Act } from "../film";
 import o from "../optic.module.css";
 import { Desk, INK_BOX, SHEET_BOX, type Mark, type Shot } from "./desk";
 import type { Paper as Glazed } from "./lens";
@@ -152,6 +152,8 @@ export function Opening({ lead, start }: { lead: string; start: string }) {
   const greeted = useRef(false);
   const hand = useRef(false);
   const drag = useRef(false);
+  /** The value under the mouse. */
+  const aimed = useRef<string | null>(null);
   /** Where a finger came down, before it is known what it wants, and how far the glass was from it. */
   const press = useRef<{ x: number; y: number; dx: number; dy: number } | null>(null);
 
@@ -331,7 +333,7 @@ export function Opening({ lead, start }: { lead: string; start: string }) {
       hold(e);
     }
     if (drag.current) return bring(x + (from?.dx ?? 0), y + (from?.dy ?? 0));
-    if (e.pointerType !== "mouse" || playing || !beside(e)) return;
+    if (!byHand(e) || playing || !beside(e)) return;
     if (!led) setLed(true);
     bring(x, y);
   };
@@ -361,7 +363,19 @@ export function Opening({ lead, start }: { lead: string; start: string }) {
     const shot: Shot = { fan, path: [{ to, ms: 760 }] };
     return (
       <span className={s.whole}>
-        <button type="button" className={s.value} onClick={() => point(shot)} onPointerEnter={(e) => e.pointerType === "mouse" && !playing && point(shot)}>
+        <button
+          type="button"
+          className={s.value}
+          onClick={() => point(shot)}
+          onPointerMove={(e) => {
+            if (playing || aimed.current === label || !byHand(e)) return;
+            aimed.current = label;
+            point(shot);
+          }}
+          onPointerLeave={() => {
+            aimed.current = null;
+          }}
+        >
           {label}
         </button>
         {after}

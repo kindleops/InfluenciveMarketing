@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useRef, useState, type KeyboardEvent, type RefObject } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState, type KeyboardEvent, type PointerEvent, type RefObject } from "react";
 import { prefersReducedMotion as still } from "@/lib/motion";
 import o from "./optic.module.css";
 
@@ -39,6 +39,9 @@ type Options = {
 };
 
 export type Film = ReturnType<typeof useFilm>;
+
+/** A mouse that was moved: not one that lay still while the page slid under it or opened under it. Only a hand ends a performance. */
+export const byHand = (e: PointerEvent) => e.pointerType === "mouse" && (e.movementX !== 0 || e.movementY !== 0);
 
 const after = (from: number, last: number) => Array.from({ length: Math.max(0, last - from) }, (_, i) => from + 1 + i);
 
