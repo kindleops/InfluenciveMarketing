@@ -30,6 +30,8 @@ import env from "./environments.module.css";
  */
 
 export type EnvName = "dusk" | "nightfall" | "daybreak" | "porcelain";
+/** The hours of the signature sky, behind the opening of a decision page. */
+export type Hour = "dusk" | "nightfall" | "daybreak";
 export type Archetype = "split" | "immersive" | "isolated" | "editorial" | "daylight" | "diagram";
 export type HeroFrame = "window" | "pane" | "bleed";
 export type HeroSecond = "tint" | "light" | "deck";
@@ -38,6 +40,8 @@ export type Motion = "settle" | "brisk" | "slow";
 export type Direction = {
   key: string;
   environment: EnvName;
+  /** The hour of the sky behind the opening: one per service. */
+  hour: Hour;
   /** The environment's class (on the hero and the chapters). */
   envClass: string;
   lightClass: string;
@@ -62,6 +66,17 @@ const MOTION: Record<string, Motion> = {
   "content-marketing": "slow",
 };
 const LIGHTS = ["dusk", "nightfall", "daybreak"] as const;
+/** Machines work at night, search and reading begin the day, the rest is dusk. */
+const HOURS: Record<string, Hour> = {
+  "ai-automation": "nightfall",
+  "ai-agent-development": "nightfall",
+  "marketing-automation": "nightfall",
+  "marketing-analytics": "nightfall",
+  "web-app-development": "nightfall",
+  seo: "daybreak",
+  "local-seo": "daybreak",
+  "content-marketing": "daybreak",
+};
 
 const ARCHETYPES: Archetype[] = ["split", "immersive", "isolated", "editorial", "daylight", "diagram"];
 /** Visuals that need the width: never small, as marginalia. */
@@ -149,6 +164,7 @@ export function directionFor(service: string, industry: string): Direction {
   return {
     key,
     environment,
+    hour: HOURS[service] ?? "dusk",
     envClass: env[environment],
     lightClass: env.porcelain,
     score: SCORES.get(key) ?? ["split", "immersive", "daylight"],

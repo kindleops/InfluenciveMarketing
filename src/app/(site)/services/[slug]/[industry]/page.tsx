@@ -11,7 +11,8 @@ import { Measure } from "@/components/decisions/page/Measure";
 import { measureItems } from "@/components/decisions/page/measures";
 import lower from "@/components/decisions/page/lower.module.css";
 import { Stage } from "@/components/decisions/stage/Stage";
-import { Close, Page } from "@/components/kit/Kit";
+import { Close } from "@/components/kit/Kit";
+import { Optic } from "@/components/optic/Optic";
 import { PointerLight } from "@/components/premium/Premium";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { CHAPTERS } from "@/content/commercial/chapters";
@@ -132,20 +133,14 @@ export default async function ComboLanding({ params }: Props) {
         })}
       />
       <JsonLd data={breadcrumbLd([{ name: "Home", path: "/" }, ...trail])} />
-      <Page>
+      <Optic>
         <Hero
           crumbs={trail}
           title={[`${serviceWord} for ${industryWord}.`, demo.tagline]}
           lead={c.lead}
           primary={{ label: "Start a project", href: start }}
           secondary={{ label: "Where we start", href: "#priorities" }}
-          look={{
-            envClass: look.envClass,
-            ...look.hero,
-            seed: look.seed,
-            flip: look.flip,
-            style: look.style,
-          }}
+          hour={look.hour}
         >
           <Stage
             id="demo"
@@ -249,7 +244,7 @@ export default async function ComboLanding({ params }: Props) {
         />
 
         <Close title={close.title} body={close.body} href={start} />
-      </Page>
+      </Optic>
     </>
   );
 }

@@ -5,9 +5,11 @@ import s from "./stage.module.css";
 
 /*
  * The stage for the decision pages' demonstrations (service-by-industry,
- * solutions, use cases, comparisons and alternatives): one product frame
- * that plays a short film of two or three scenes, each a real kind of
- * software at work on the page's own scenario.
+ * solutions, use cases, comparisons and alternatives): a short film of two
+ * or three scenes, each a real kind of software at work on the page's own
+ * scenario. The software has no frame around it. It stands at the page's
+ * full width, drawn larger than life (--z in stage.module.css), under one
+ * line of words: whose account it is, the scenes, and pause or replay.
  *
  * Every scene is rendered on the server (its words are in the HTML); the
  * inactive ones are hidden. A scene's motion is CSS timed by --at delays
@@ -213,15 +215,10 @@ export function Stage({
       >
         <div className={s.bar}>
           {identity && (
-            <div className={s.identity}>
-              <span className={s.avatar} style={identity.color ? { background: identity.color } : undefined} aria-hidden="true">
-                {identity.mark}
-              </span>
-              <span className={s.idText}>
-                <span className={s.idName}>{identity.name}</span>
-                {identity.line && <span className={s.idLine}>{identity.line}</span>}
-              </span>
-            </div>
+            <p className={s.identity}>
+              <span className={s.idName}>{identity.name}</span>
+              {identity.line && <span className={s.idLine}>{identity.line}</span>}
+            </p>
           )}
           <div className={s.tabs} role="tablist" aria-label="Scenes" onKeyDown={onKey} data-count={scenes.length}>
             {scenes.map((sc, i) => (
@@ -270,7 +267,8 @@ export function Stage({
           )}
         </div>
 
-        <div className={s.canvas}>
+        <div className={s.screen}>
+          <div className={s.canvas}>
           {scenes.map((sc, i) => {
             const on = i === index;
             return (
@@ -289,7 +287,8 @@ export function Stage({
                 aria-hidden={!on || undefined}
                 inert={!on || undefined}
               >
-                <div key={`v-${shows[i]}`} className={s.view} data-aside={sc.aside ? "" : undefined}>
+                {/* The first scene is standing there already; every later one arrives. */}
+                <div key={`v-${shows[i]}`} className={s.view} data-aside={sc.aside ? "" : undefined} data-arrives={shows[i] ? "" : undefined}>
                   <div className={s.main}>{sc.view}</div>
                   {sc.aside && (
                     <div className={s.aside} style={{ "--aside-at": `${sc.asideAt ?? 900}ms` } as CSSProperties}>
@@ -301,6 +300,7 @@ export function Stage({
               </div>
             );
           })}
+          </div>
         </div>
       </div>
     </StageContext.Provider>
@@ -323,9 +323,8 @@ function Cursor() {
       .map((c) => ({ el: c, at: Number(c.dataset.at ?? 0) * PACE, hold: Number(c.dataset.hold ?? 0) * PACE }))
       .sort((a, b) => a.at - b.at);
     if (!cues.length) return;
-    const box = frame.getBoundingClientRect();
-    let x = box.width * 0.9;
-    let y = box.height * 1.02;
+    let x = frame.offsetWidth * 0.9;
+    let y = frame.offsetHeight * 1.02;
     const start = performance.now();
     let last = start;
     let raf = 0;
@@ -335,10 +334,12 @@ function Cursor() {
       const dt = Math.min(64, now - last);
       last = now;
       const f = frame.getBoundingClientRect();
+      // The scene is drawn larger than its own lengths; the pointer is placed in those.
+      const z = f.width / frame.offsetWidth || 1;
       const cue = cues.find((c) => t < c.at + c.hold + 220) ?? cues[cues.length - 1];
       const r = cue.el.getBoundingClientRect();
-      const tx = r.left - f.left + r.width * 0.5;
-      const ty = r.top - f.top + r.height * 0.58;
+      const tx = (r.left - f.left + r.width * 0.5) / z;
+      const ty = (r.top - f.top + r.height * 0.58) / z;
       const pressed = t >= cue.at && t < cue.at + Math.max(160, cue.hold);
       const k = 1 - Math.exp(-dt / (pressed && cue.hold ? 36 : 90));
       x += (tx - x) * k;

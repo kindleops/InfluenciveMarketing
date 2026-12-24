@@ -1,157 +1,133 @@
 /*
- * The decision pages' product frame: a dark bar (the account and the
- * scenes, as tabs that fill while their scene plays) over a light canvas
- * where each scene's software works. One frame shadow, a lit top edge,
- * nothing that glows.
+ * The decision pages' film (Stage.tsx). A line of words chooses the scene;
+ * under it the scene's software stands at the page's full width, straight
+ * in the sky, its foot cut by the horizon. No frame, no bar, no canvas.
+ *
+ * The software is written at its own size (12 to 13px) and drawn larger by
+ * --z, so it reads from a chair: nothing in it is under 14px at a desk, nor
+ * under 12.5px in a hand. Lengths inside .canvas are the software's own.
  */
 .stage {
   --st-ease: cubic-bezier(0.2, 0.7, 0.2, 1);
   /* The film's pace (Stage.tsx PACE, PACE_D): cue times scale by --pace, motion lengths by --pace-d. */
   --pace: 0.62;
   --pace-d: 0.8;
+  /* How much larger than itself the software is drawn. */
+  --z: 1.25;
   --st-h: 452px;
-  /* The card beside a window, as a share of the canvas. */
+  /* The card beside a window, as a share of the scene. */
   --st-aside: min(30%, 270px);
+  /* How far the window in front stands from the one behind it. */
+  --step: 14px;
   position: relative;
-  border-radius: 14px;
-  overflow: hidden;
-  background: #f5f4f1;
-  box-shadow:
-    inset 0 1px 0 rgb(255 255 255 / 0.1),
-    0 0 0 1px rgb(255 255 255 / 0.08),
-    0 24px 60px -28px rgb(0 0 0 / 0.6),
-    0 2px 6px rgb(0 0 0 / 0.25);
-  isolation: isolate;
-  color: #17191d;
+}
+@media (min-width: 1600px) {
+  .stage {
+    --z: 1.35;
+  }
+}
+@media (max-width: 1359px) {
+  .stage {
+    --z: 1.2;
+  }
+}
+@media (max-width: 1179px) {
+  .stage {
+    --z: 1.12;
+  }
+}
+@media (max-width: 979px) {
+  .stage {
+    --z: 1.08;
+  }
+}
+@media (max-width: 720px) {
+  .stage {
+    --z: 1.1;
+    --step: 0px;
+  }
 }
 
-/* ---- The bar ----------------------------------------------------------- */
+/* ---- The line of words --------------------------------------------------- */
 .bar {
   display: flex;
-  align-items: center;
-  gap: 16px;
-  min-height: 72px;
-  padding: 10px 14px 10px 18px;
-  background: linear-gradient(180deg, #1d2025, #17191d);
-  color: #f4f5f7;
-  border-bottom: 1px solid rgb(0 0 0 / 0.4);
+  align-items: flex-end;
+  gap: clamp(1.25rem, 3vw, 3rem);
+  width: min(100% - 2 * var(--edge), var(--wide));
+  margin-inline: auto;
+  padding-bottom: 1.375rem;
 }
 .identity {
   display: flex;
-  align-items: center;
-  gap: 10px;
-  min-width: 0;
-  flex: 0 1 220px;
-}
-.avatar {
-  flex: none;
-  display: grid;
-  place-items: center;
-  width: 28px;
-  height: 28px;
-  border-radius: 8px;
-  background: #3a4a8c;
-  color: #fff;
-  font-size: 0.8125rem;
-  font-weight: 600;
-}
-.idText {
-  display: flex;
+  flex: 0 1 17rem;
   flex-direction: column;
   min-width: 0;
+  margin: 0;
 }
 .idName {
-  font-size: 0.875rem;
-  font-weight: 560;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  font-size: 1.0625rem;
+  font-weight: 540;
+  line-height: 1.35;
+  letter-spacing: -0.014em;
 }
 .idLine {
-  font-size: 0.75rem;
-  color: rgb(244 245 247 / 0.66);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  color: var(--ink-2);
+  font-size: var(--t-small);
+  line-height: 1.4;
 }
 .tabs {
   display: flex;
-  flex: 1 1 auto;
-  justify-content: flex-start;
-  gap: 4px;
+  flex: 1 1 0;
   min-width: 0;
-  padding: 3px;
-  border-radius: 10px;
-  background: rgb(255 255 255 / 0.04);
-  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.07);
 }
 .tab {
   position: relative;
   display: flex;
+  flex: 1 1 0;
   flex-direction: column;
   align-items: flex-start;
-  gap: 1px;
-  flex: 0 1 200px;
   min-width: 0;
-  min-height: 48px;
-  padding: 7px 14px 10px;
+  min-height: 44px;
+  padding: 0.875rem 1.25rem 0 0;
   border: 0;
-  border-radius: 8px;
   background: none;
-  color: rgb(244 245 247 / 0.66);
+  color: var(--ink-2);
   font: inherit;
   text-align: left;
   cursor: pointer;
-  transition: background-color 200ms var(--st-ease), color 200ms var(--st-ease);
+  transition: color 200ms var(--st-ease);
 }
-.tab:hover {
-  color: #f4f5f7;
-  background: rgb(255 255 255 / 0.05);
-}
+.tab:hover,
 .tab[aria-selected="true"] {
-  background: #f5f4f1;
-  color: #17191d;
-}
-.tab:focus-visible {
-  outline: 2px solid var(--brand-bright);
-  outline-offset: 2px;
+  color: var(--ink);
 }
 .tabLabel {
-  font-size: 0.8125rem;
-  font-weight: 600;
-  letter-spacing: -0.005em;
+  font-size: 1.0625rem;
+  font-weight: 540;
+  line-height: 1.35;
+  letter-spacing: -0.014em;
 }
 .tabCaption {
   max-width: 100%;
-  font-size: 0.75rem;
-  white-space: nowrap;
   overflow: hidden;
+  font-size: var(--t-small);
+  line-height: 1.4;
   text-overflow: ellipsis;
-  opacity: 0.86;
+  white-space: nowrap;
 }
-.tab[aria-selected="true"] .tabCaption {
-  color: #4b5059;
-  opacity: 1;
-}
+/* One line runs over all the scenes and fills as the film plays. */
 .track {
   position: absolute;
-  left: 14px;
-  right: 14px;
-  bottom: 5px;
+  inset: 0 0 auto;
   height: 2px;
-  border-radius: 2px;
-  background: rgb(255 255 255 / 0.1);
-  overflow: hidden;
-}
-.tab[aria-selected="true"] .track {
-  background: rgb(23 25 29 / 0.1);
+  background: rgb(246 244 255 / 0.26);
 }
 .track span {
   position: absolute;
   inset: 0;
-  background: currentColor;
-  transform-origin: left;
+  background: var(--ink);
   transform: scaleX(var(--p, 0));
+  transform-origin: left;
 }
 .stage[data-still] .track span {
   transform: scaleX(0);
@@ -160,40 +136,35 @@
   transform: scaleX(1);
 }
 .play {
-  flex: none;
   display: grid;
+  flex: none;
   place-items: center;
   width: 44px;
   height: 44px;
-  margin-left: auto;
   border: 0;
   border-radius: 50%;
-  background: none;
-  color: rgb(244 245 247 / 0.8);
+  background: rgb(246 244 255 / 0.14);
+  color: var(--ink);
   cursor: pointer;
-  transition: background-color 160ms var(--st-ease), color 160ms var(--st-ease);
+  transition: background-color 160ms var(--st-ease);
 }
 .play:hover {
-  color: #fff;
-  background: rgb(255 255 255 / 0.08);
-}
-.play:focus-visible {
-  outline: 2px solid var(--brand-bright);
-  outline-offset: 0;
+  background: rgb(246 244 255 / 0.24);
 }
 
-.tab {
-  flex: 1 1 0;
-  max-width: 300px;
+/* ---- The software -------------------------------------------------------- */
+.screen {
+  width: min(100% - 2 * var(--edge), var(--wide));
+  margin-inline: auto;
 }
-
-/* ---- The canvas -------------------------------------------------------- */
 .canvas {
+  zoom: var(--z);
   position: relative;
-  background: #e8e6e1;
   display: grid;
   height: var(--st-h);
-  overflow: hidden;
+  color: #17191d;
+  /* Cut at the horizon only: the shadows fall freely to the sides. */
+  clip-path: inset(-60px -60px 0);
 }
 .panel {
   grid-area: 1 / 1;
@@ -204,53 +175,56 @@
 .panel:not([data-on]) {
   visibility: hidden;
 }
-.panel[data-on] .view {
-  animation: arrive 420ms var(--st-ease) both;
+/* A new window comes up from behind the horizon, in front of the last one. */
+.panel[data-on] .view[data-arrives] {
+  animation: arrive 700ms cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 @keyframes arrive {
   from {
     opacity: 0;
-    transform: translateY(8px);
+    transform: translateY(72px);
+  }
+  30% {
+    opacity: 1;
   }
 }
 .view {
   position: absolute;
   inset: 0;
-  overflow: hidden;
 }
-/* The main app sits on the canvas as a window of its own. */
 .main {
   position: absolute;
-  inset: 14px 14px 0;
+  inset: 0;
   container: scene / size;
   overflow: hidden;
-  border-radius: 10px 10px 0 0;
+  border-radius: 12px 12px 0 0;
   background: #fff;
   box-shadow:
-    0 0 0 1px rgb(23 25 29 / 0.08),
-    0 10px 30px -14px rgb(23 25 29 / 0.35);
+    0 0 0 1px rgb(12 12 30 / 0.16),
+    0 2px 5px rgb(8 8 24 / 0.2),
+    0 26px 60px -24px rgb(8 8 24 / 0.6);
 }
-/* A second app from the same workflow, layered in front with more depth. */
+/* A second app from the same workflow, nearer to us, on the same ground. */
 .aside {
   position: absolute;
-  right: 18px;
-  bottom: 18px;
+  right: 0;
+  bottom: 0;
   z-index: 4;
   width: var(--st-aside);
-  max-height: calc(100% - 56px);
+  max-height: calc(100% - 30px);
   container: scene / inline-size;
   overflow: hidden;
-  border-radius: 12px;
+  border-radius: 12px 12px 0 0;
   background: #fff;
   color: #17191d;
   box-shadow:
-    0 0 0 1px rgb(23 25 29 / 0.1),
-    0 22px 48px -16px rgb(23 25 29 / 0.5),
-    0 4px 10px -4px rgb(23 25 29 / 0.2);
+    0 0 0 1px rgb(12 12 30 / 0.16),
+    0 2px 5px rgb(8 8 24 / 0.2),
+    0 26px 60px -24px rgb(8 8 24 / 0.6);
 }
 .view[data-aside] .main {
-  /* The window ends 12px before the card: its last column is where the answers are, so nothing sits on it. */
-  right: calc(var(--st-aside) + 30px);
+  /* The window ends before the card: its last column is where the answers are, so nothing sits on it. */
+  right: calc(var(--st-aside) + 14px);
 }
 .panel[data-on] .aside {
   animation: lift calc(560ms * var(--pace-d)) var(--st-ease) calc(var(--aside-at, 900ms) * var(--pace)) both;
@@ -261,14 +235,13 @@
 @keyframes lift {
   from {
     opacity: 0;
-    transform: translate3d(14px, 26px, 0) scale(0.96);
+    transform: translate3d(0, 34px, 0);
   }
 }
 /*
  * Depth: from the second scene on, the app the work came from stays behind
- * the one it was handed to, set back and a little dimmer, so each scene is
- * two windows and a card rather than one window and a card. The window
- * steps back as the next one arrives in front of it.
+ * the one it was handed to, a step back and a little darker, so each scene
+ * is a small skyline rather than one pane.
  */
 .panel[data-behind] {
   visibility: visible;
@@ -283,28 +256,27 @@
   display: none;
 }
 .panel[data-behind] .main {
-  right: 14px;
-  translate: -6px -4px;
-  scale: 0.955;
+  right: 0;
+  bottom: -14px;
+  scale: 0.985;
   transform-origin: 0 0;
-  filter: saturate(0.7) brightness(0.96);
-  box-shadow: 0 0 0 1px rgb(23 25 29 / 0.08);
+  filter: brightness(0.9);
   transition:
-    translate 560ms var(--st-ease),
     scale 560ms var(--st-ease),
     filter 560ms var(--st-ease);
 }
+/* Only its edge shows, so its words leave: half a line of text is noise. */
+.panel[data-behind] .main > * {
+  opacity: 0;
+  transition: opacity 420ms var(--st-ease) 160ms;
+}
 /* With a card on the right, the window behind stops where the one in front does. */
 .canvas:has(.panel[data-on] .view[data-aside]) .panel[data-behind] .main {
-  right: calc(var(--st-aside) + 30px);
+  right: calc(var(--st-aside) + 14px);
 }
 .panel[data-stacked] .main {
-  top: 30px;
-  left: 30px;
-  box-shadow:
-    0 0 0 1px rgb(23 25 29 / 0.1),
-    0 -6px 24px -10px rgb(23 25 29 / 0.28),
-    0 18px 40px -16px rgb(23 25 29 / 0.45);
+  top: var(--step);
+  left: var(--step);
 }
 
 /*
@@ -315,7 +287,6 @@
 .stage:not([data-started]) .view *,
 .stage:not([data-started]) .view *::before,
 .stage:not([data-started]) .view *::after,
-.stage:not([data-started]) .aside,
 .stage:not([data-started]) .view {
   animation: none !important;
 }
@@ -371,7 +342,7 @@
     animation: none !important;
     transition: none !important;
   }
-  .panel[data-on] .view {
+  .panel[data-on] .view[data-arrives] {
     animation: none;
   }
   .cursor {
@@ -382,81 +353,52 @@
   }
 }
 
-/* ---- Tablet and phone -------------------------------------------------- */
-@media (max-width: 980px) {
-  .identity {
-    flex-basis: 170px;
-  }
+/* ---- Tablet and phone ---------------------------------------------------- */
+@media (max-width: 979px) {
   .tabCaption {
     display: none;
   }
-  .tab {
-    justify-content: center;
-    min-height: 44px;
-    padding: 0 12px 6px;
+  .identity {
+    flex-basis: 12rem;
   }
 }
 @media (max-width: 720px) {
-  .stage {
-    --st-h: 452px;
-  }
   .bar {
     flex-wrap: wrap;
-    gap: 8px 10px;
-    min-height: 0;
-    padding: 10px 6px 8px 12px;
+    align-items: center;
+    gap: 0.75rem 1rem;
+    padding-bottom: 1rem;
   }
   .identity {
     flex: 1 1 0;
-  }
-  .play {
-    width: 44px;
-    height: 44px;
   }
   .tabs {
     order: 3;
     flex: 1 0 100%;
-    justify-content: stretch;
-    margin-right: 6px;
   }
   .tab {
-    flex: 1 1 0;
-    align-items: center;
-    padding: 0 6px 6px;
+    padding: 0.625rem 0.5rem 0 0;
   }
   .tabLabel {
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
     max-width: 100%;
-  }
-  .track {
-    left: 10px;
-    right: 10px;
-  }
-}
-@media (max-width: 720px) {
-  .panel[data-behind] {
-    visibility: hidden;
-  }
-  .panel[data-stacked] .main {
-    top: 8px;
-    left: 8px;
+    overflow: hidden;
+    font-size: var(--t-small);
+    text-overflow: ellipsis;
+    white-space: nowrap;
   }
   .stage[data-bare] .bar {
     flex-wrap: nowrap;
-    padding: 8px 4px 8px 8px;
   }
   .stage[data-bare] .tabs {
     order: 0;
     flex: 1 1 auto;
-    margin-right: 0;
   }
-  .stage[data-bare] .tab {
-    max-width: none;
+  /* In a hand the software runs from edge to edge, like a sheet coming up from below. */
+  .screen {
+    width: 100%;
   }
-  .main {
-    inset: 8px 8px 0;
+  .panel[data-behind] {
+    visibility: hidden;
   }
   /*
    * A phone has no room beside the window, so the card sits under it and the
@@ -473,20 +415,18 @@
   .view[data-aside] {
     display: grid;
     grid-template-rows: minmax(0, 1fr) auto;
-    gap: 8px;
-    padding: 8px;
   }
   .view[data-aside] .main,
   .panel[data-stacked] .view[data-aside] .main {
     position: relative;
     inset: auto;
-    border-radius: 10px;
   }
   .view[data-aside] .aside {
     position: relative;
     inset: auto;
     width: auto;
     max-height: none;
+    margin: 12px 14px 0;
   }
 }
 @media (max-width: 360px) {
@@ -500,11 +440,7 @@
     --st-h: 680px;
   }
   /* Four scene names still read whole on the narrowest phones. */
-  .tab {
-    padding: 0 3px 6px;
-  }
   .tabLabel {
-    font-size: 0.75rem;
-    letter-spacing: -0.01em;
+    font-size: var(--t-fine);
   }
 }
