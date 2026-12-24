@@ -50,7 +50,7 @@ export function Builder({
             <Icon name="grid" size={12} />
           </span>
           <span className={phoneAt ? `${s.dev} ${s.devPhone}` : s.dev} style={phoneAt ? at(phoneAt, 260) : undefined} {...(phoneAt ? cue(phoneAt - 80) : {})}>
-            <Icon name="phone" size={12} />
+            <Icon name="device" size={12} />
           </span>
         </span>
       } />

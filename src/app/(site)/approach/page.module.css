@@ -3,22 +3,34 @@
   gap: var(--space-7) var(--space-6);
   margin-top: var(--space-9);
 }
+.working li {
+  display: grid;
+  gap: var(--space-4);
+  align-content: start;
+  padding-top: var(--space-5);
+  border-top: 1px solid var(--border-default);
+}
+/* Commitments beside each other share their rows: number, title, text. A
+   title on two lines moves every text in its row, not only its own. */
 @media (min-width: 760px) {
   .working {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: var(--space-4);
+  }
+  .working li {
+    grid-row: span 3;
+    grid-template-rows: subgrid;
+  }
+}
+@media (min-width: 760px) and (max-width: 1199px) {
+  .working li:nth-child(-n + 2) {
+    padding-bottom: var(--space-6);
   }
 }
 @media (min-width: 1200px) {
   .working {
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }
-}
-.working li {
-  display: grid;
-  gap: var(--space-3);
-  align-content: start;
-  padding-top: var(--space-5);
-  border-top: 1px solid var(--border-default);
 }
 .idx {
   font-family: var(--font-mono);
@@ -27,6 +39,7 @@
 }
 .title {
   font-size: var(--fs-heading);
+  line-height: var(--lh-title);
   letter-spacing: -0.03em;
   font-weight: 500;
 }

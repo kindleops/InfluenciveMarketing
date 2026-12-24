@@ -28,6 +28,8 @@
   place-items: center;
 }
 .cell {
+  --dot: 34px;
+  position: relative;
   display: grid;
 }
 .cell > span {
@@ -36,8 +38,8 @@
 .dot {
   display: grid;
   place-items: center;
-  width: 34px;
-  height: 34px;
+  width: var(--dot);
+  height: var(--dot);
   border-radius: 50%;
   font-size: 0.75rem;
   font-weight: 650;
@@ -51,11 +53,22 @@
 .pin {
   position: absolute;
   left: 50%;
-  top: 50%;
-  translate: -50% -100%;
-  color: #17191d;
-  filter: drop-shadow(0 2px 2px rgb(0 0 0 / 0.25));
+  /* Its point rests just inside the top of the dot. */
+  bottom: calc(50% + var(--dot) / 2 - 5px);
+  width: 16px;
+  height: 20px;
+  translate: -50% 0;
+  overflow: visible;
+  fill: #17191d;
+  stroke: #fff;
+  stroke-width: 1.5;
+  paint-order: stroke;
+  filter: drop-shadow(0 2px 2px rgb(0 0 0 / 0.3));
   pointer-events: none;
+}
+.pin circle {
+  fill: #fff;
+  stroke: none;
 }
 .gridSide {
   display: flex;
@@ -259,8 +272,9 @@
   color: var(--good);
   font-weight: 560;
 }
-.post {
+.reply .post {
   display: inline-grid;
+  justify-items: center;
   margin-top: 10px;
 }
 .post > span {
@@ -302,12 +316,12 @@
     place-items: stretch;
   }
   .cell {
+    --dot: min(30px, 100%);
     place-items: center;
     min-height: 0;
   }
   .dot {
     width: auto;
-    height: min(30px, 100%);
     aspect-ratio: 1;
   }
   .review {
@@ -324,7 +338,7 @@
   }
 }
 @container scene (max-width: 380px) {
-  .dot {
-    height: min(27px, 100%);
+  .cell {
+    --dot: min(27px, 100%);
   }
 }

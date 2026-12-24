@@ -49,7 +49,7 @@ export default function WorkPage() {
           disciplines: w.disciplines,
           duration: w.duration,
         }))}
-        legend={[...new Set<WorkKind>([...work.map((w) => w.kind), "client"])].map((k) => ({ label: WORK_KIND[k].label, look: look(k), note: WORK_KIND[k].note }))}
+        legend={groups.map((g) => ({ label: WORK_KIND[g.kind].label, look: look(g.kind), note: WORK_KIND[g.kind].note }))}
       />
 
       {groups.map((g) => {
@@ -65,8 +65,8 @@ export default function WorkPage() {
               </p>
             </div>
             <div className={styles.list}>
-              {g.items.map((item, i) => (
-                <CaseStudyPreview key={item.slug} item={item} index={i} layout="feature" media={item.shots?.length ? <WorkCover item={item} /> : undefined} />
+              {g.items.map((item) => (
+                <CaseStudyPreview key={item.slug} item={item} layout="feature" media={item.shots?.length ? <WorkCover item={item} /> : undefined} />
               ))}
             </div>
           </Section>

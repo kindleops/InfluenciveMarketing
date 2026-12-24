@@ -420,6 +420,21 @@
   outline-offset: 2px;
   border-radius: 14px;
 }
+/* On the knob, not around the track: there the ring ran through the words above and below it. */
+.track input:focus-visible,
+.slide input:focus-visible {
+  outline: none;
+}
+.track input:focus-visible::-webkit-slider-thumb,
+.slide input:focus-visible::-webkit-slider-thumb {
+  outline: 2px solid #3b3a86;
+  outline-offset: 3px;
+}
+.track input:focus-visible::-moz-range-thumb,
+.slide input:focus-visible::-moz-range-thumb {
+  outline: 2px solid #3b3a86;
+  outline-offset: 3px;
+}
 .needs {
   position: absolute;
   inset: 0 0 auto;

@@ -34,11 +34,11 @@ export const LOCAL_DEMOS: Record<string, Demo> = {
             app={localGrid()}
             keyword="truck accident lawyer"
             area="Cobb County, Georgia"
-            before={ranks(11, 2.2, 3, 16)}
-            after={ranks(2, 1.2, 3, 16)}
+            before={ranks(0.6, 3.8, 0, 16)}
+            after={ranks(0.6, 0.95, 0, 16)}
+            office={16}
             at={700}
             keywords={["truck accident lawyer", "car accident attorney", "personal injury lawyer", "wrongful death attorney"]}
-            summary={{ label: "Grid points in the top three", from: 2, to: 19 }}
           />
         ),
       },
@@ -140,11 +140,10 @@ export const LOCAL_DEMOS: Record<string, Demo> = {
             app={localGrid()}
             keyword="dental implants"
             area="Central San Diego"
-            before={ranks(12, 2.0, 5)}
-            after={ranks(2, 1.3, 5)}
+            before={ranks(1, 3.5, 2)}
+            after={ranks(0.7, 1, 2)}
             at={700}
             keywords={["dental implants", "dentist near me", "emergency dentist", "invisalign dentist"]}
-            summary={{ label: "Grid points in the top three", from: 1, to: 17 }}
           />
         ),
       },
@@ -249,11 +248,11 @@ export const LOCAL_DEMOS: Record<string, Demo> = {
             app={localGrid(["Markets", "Locations", "Keywords"])}
             keyword="brake repair near me"
             area="North Austin market"
-            before={ranks(8, 2.1, 7, 10)}
-            after={ranks(2, 1.0, 7, 10)}
+            before={ranks(0.6, 2, 7, 10)}
+            after={ranks(0.6, 0.8, 7, 10)}
+            office={10}
             at={700}
             keywords={["brake repair near me", "oil change", "state inspection", "check engine light"]}
-            summary={{ label: "Grid points in the top three", from: 6, to: 24 }}
           />
         ),
       },
@@ -342,10 +341,10 @@ export const LOCAL_DEMOS: Record<string, Demo> = {
             keyword="foundation repair"
             area="Johnson County, Kansas"
             before={ranks(13, 1.8, 9, 18)}
-            after={ranks(2, 1.4, 9, 18)}
+            after={ranks(0.8, 0.9, 9, 18)}
+            office={18}
             at={700}
             keywords={["foundation repair", "basement waterproofing", "pier installation", "bowed basement wall"]}
-            summary={{ label: "Grid points in the top three", from: 0, to: 15 }}
           />
         ),
       },

@@ -40,7 +40,7 @@
 }
 .body {
   display: grid;
-  grid-template-columns: 150px minmax(0, 1fr) 190px;
+  grid-template-columns: 156px minmax(0, 1fr) 190px;
   gap: 12px;
   padding: 12px;
   min-height: 0;
@@ -67,8 +67,8 @@
 .lib li {
   display: flex;
   align-items: center;
-  gap: 7px;
-  padding: 6px 8px;
+  gap: 6px;
+  padding: 6px 7px;
   border-radius: 6px;
   border: 1px solid var(--line-2);
   background: #fafaf8;

@@ -440,7 +440,7 @@
   color: var(--ti);
 }
 .rows b {
-  font: 500 0.74rem/1.4 var(--font-mono);
+  font: 500 0.75rem/1.4 var(--font-mono);
   text-align: right;
   color: #9ff0c4;
 }

@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useEffect, useId, useState } from "react";
 import { Arrow } from "@/components/ui/Button";
 import { topicId } from "./topics";
+import { curly } from "./typeset";
 import s from "./library.module.css";
 
 type Item = { slug: string; question: string; topic: string; lead: string };
@@ -12,6 +13,15 @@ type Item = { slug: string; question: string; topic: string; lead: string };
 const LIMIT = 5;
 /** The same, on a phone (hidden by the stylesheet). */
 const PHONE_LIMIT = 3;
+/** A list folds only when that puts away more than two rows. */
+const folds = (n: number, limit: number) => n > limit + 2;
+
+/** For matching: lower case, and either kind of quote finds the other. */
+const plain = (t: string) =>
+  t
+    .toLowerCase()
+    .replace(/[‘’]/g, "'")
+    .replace(/[“”]/g, '"');
 
 /**
  * Every question, grouped by topic, filterable as you type and by topic.
@@ -34,9 +44,9 @@ export function AnswersLibrary({ items, topics }: { items: Item[]; topics: strin
     return () => window.removeEventListener("hashchange", fromHash);
   }, [topics]);
 
-  const words = query.toLowerCase().split(/\s+/).filter(Boolean);
+  const words = plain(query).split(/\s+/).filter(Boolean);
   const filtering = words.length > 0 || topic !== "All";
-  const match = (it: Item) => (topic === "All" || it.topic === topic) && words.every((w) => `${it.question} ${it.lead} ${it.topic}`.toLowerCase().includes(w));
+  const match = (it: Item) => (topic === "All" || it.topic === topic) && words.every((w) => plain(`${it.question} ${it.lead} ${it.topic}`).includes(w));
   const count = items.filter(match).length;
 
   return (
@@ -68,10 +78,12 @@ export function AnswersLibrary({ items, topics }: { items: Item[]; topics: strin
         {topics.map((t) => {
           const all = items.filter((it) => it.topic === t);
           const shown = all.filter(match);
-          const folded = !filtering && !open.includes(t) && all.length > PHONE_LIMIT;
+          const closed = !filtering && !open.includes(t);
+          const folded = closed && folds(all.length, LIMIT);
+          const foldedPhone = closed && folds(all.length, PHONE_LIMIT);
           const tid = topicId(t);
           return (
-            <section key={t} id={tid} className={s.topic} hidden={shown.length === 0} data-folded={folded ? "" : undefined} aria-labelledby={`${tid}-title`}>
+            <section key={t} id={tid} className={s.topic} hidden={shown.length === 0} data-folded={foldedPhone ? "" : undefined} aria-labelledby={`${tid}-title`}>
               <div className={s.topicHead}>
                 <h2 id={`${tid}-title`} className={s.topicTitle}>
                   {t}
@@ -82,17 +94,17 @@ export function AnswersLibrary({ items, topics }: { items: Item[]; topics: strin
                 {all.map((it) => {
                   const i = shown.indexOf(it);
                   return (
-                    <li key={it.slug} hidden={i < 0 || (folded && i >= LIMIT)} data-extra={folded && i >= PHONE_LIMIT ? "" : undefined}>
+                    <li key={it.slug} hidden={i < 0 || (folded && i >= LIMIT)} data-extra={foldedPhone && i >= PHONE_LIMIT ? "" : undefined}>
                       <Link href={`/answers/${it.slug}`} className={s.row}>
-                        <span className={s.q}>{it.question}</span>
-                        <span className={s.lead}>{it.lead}</span>
+                        <span className={s.q}>{curly(it.question)}</span>
+                        <span className={s.lead}>{curly(it.lead)}</span>
                       </Link>
                     </li>
                   );
                 })}
               </ul>
-              {folded && (
-                <button type="button" className={s.more} data-phone-only={all.length <= LIMIT ? "" : undefined} aria-expanded={false} aria-controls={`${tid}-list`} onClick={() => setOpen((o) => [...o, t])}>
+              {foldedPhone && (
+                <button type="button" className={s.more} data-phone-only={folded ? undefined : ""} aria-expanded={false} aria-controls={`${tid}-list`} onClick={() => setOpen((o) => [...o, t])}>
                   All {all.length} questions on {t} <Arrow />
                 </button>
               )}

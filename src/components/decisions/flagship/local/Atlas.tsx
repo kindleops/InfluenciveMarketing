@@ -87,7 +87,9 @@ const edgesOf = (ov: HTMLElement | null, st: HTMLElement | null): Box[] => {
 };
 /** A grid point fades before a panel's edge would slice it. */
 const EDGE = 12;
-const nearEdge = (b: Box, cuts: Box[]) => cuts.some((c) => b.r > c.l - EDGE && b.l < c.r + EDGE && b.b > c.t - EDGE && b.t < c.b + EDGE);
+const nearEdge = (b: Box, cuts: Box[], m = EDGE) => cuts.some((c) => b.r > c.l - m && b.l < c.r + m && b.b > c.t - m && b.t < c.b + m);
+/** Where something of a known extent (per unit of scale) stands around its ground point. */
+const boxAt = (p: { x: number; y: number }, sc: number, e: Box): Box => ({ l: p.x + e.l * sc, r: p.x + e.r * sc, t: p.y + e.t * sc, b: p.y + e.b * sc });
 
 const MAJOR = new Set(["Larkfield", "Harbor Row", "Northgate", "Old Mill"]);
 const NAMES: { name: string; at: Pt; kind: "district" | "park" | "water"; rank: 1 | 2 }[] = [
@@ -95,11 +97,13 @@ const NAMES: { name: string; at: Pt; kind: "district" | "park" | "water"; rank: 
   { name: "Mill River", at: { x: 640, y: 392 }, kind: "water", rank: 2 },
   { name: "The Bay", at: { x: 1500, y: 760 }, kind: "water", rank: 1 },
 ];
-const nearest = (p: Pt) => {
-  let best = DISTRICTS[0];
-  for (const d of DISTRICTS) if (Math.hypot(d.at.x - p.x, d.at.y - p.y) < Math.hypot(best.at.x - p.x, best.at.y - p.y)) best = d;
+const nearest = (p: Pt, among = DISTRICTS) => {
+  let best = among[0];
+  for (const d of among) if (Math.hypot(d.at.x - p.x, d.at.y - p.y) < Math.hypot(best.at.x - p.x, best.at.y - p.y)) best = d;
   return best.name;
 };
+/** Districts a business can have an address in. */
+const STREETS = DISTRICTS.filter((d) => !d.park);
 
 const mi = (v: number) => `${v.toFixed(1).replace(/\.0$/, "")} mi`;
 
@@ -146,23 +150,25 @@ export function Atlas({
   const keyword = data.keywords[kw];
   const own: Listing = useMemo(() => ({ id: "own", at: here.at, p: data.own.p[place] }), [here, data.own.p, place]);
   const rivals: Listing[] = useMemo(() => data.rivals.map((r) => ({ id: r.id, at: r.at, p: r.p })), [data.rivals]);
-  const points = useMemo(() => grid(here.at, n), [here, n]);
+  const journey = step > 0;
+  const lattice = useMemo(() => grid(here.at, n), [here, n]);
+  // The searcher, where the journey's search is made. A phone's sparser grid may have
+  // no point there, so for the journey its nearest point moves to them: the number on
+  // the map and the three results are then the same at every size.
+  const searcher = data.journey.from.at;
+  const jPoint = useMemo(() => {
+    let best = 0;
+    lattice.forEach((p, i) => {
+      if (Math.hypot(p.x - searcher.x, p.y - searcher.y) < Math.hypot(lattice[best].x - searcher.x, lattice[best].y - searcher.y)) best = i;
+    });
+    return best;
+  }, [lattice, searcher]);
+  const points = useMemo(() => (journey ? lattice.map((p, i) => (i === jPoint ? searcher : p)) : lattice), [lattice, journey, jPoint, searcher]);
   const water = useMemo(() => points.map((p) => inSea(p)), [points]);
   const ranks = useMemo(() => rankGrid(points, [own, ...rivals], others, kw, keyword.reach, seed + kw), [points, own, rivals, others, kw, keyword.reach, seed]);
 
-  // The searcher: the grid point nearest where the journey's search is made.
-  const jPoint = useMemo(() => {
-    const at = data.journey.from.at;
-    let best = 0;
-    points.forEach((p, i) => {
-      if (Math.hypot(p.x - at.x, p.y - at.y) < Math.hypot(points[best].x - at.x, points[best].y - at.y)) best = i;
-    });
-    return best;
-  }, [points, data.journey.from.at]);
-  const searcher = points[jPoint];
   /** The grid's centre is the office itself: its position shows on the office's pin. */
   const center = (n * n - 1) / 2;
-  const journey = step > 0;
 
   // What each point shows.
   const inR = points.map((p, i) => !water[i] && dist(p, here.at) <= radius + 1e-6);
@@ -177,7 +183,7 @@ export function Atlas({
   const avg = inCount ? points.reduce((t, _, i) => t + (inR[i] ? Math.min(ranks.own[i], OUT) : 0), 0) / inCount : 0;
 
   // Districts inside the catchment: each point goes to its nearest name.
-  const distOf = useMemo(() => points.map(nearest), [points]);
+  const distOf = useMemo(() => points.map((p) => nearest(p)), [points]);
   const districts = useMemo(() => {
     const by = new Map<string, number[]>();
     points.forEach((_, i) => {
@@ -204,6 +210,8 @@ export function Atlas({
   }, [own, rivals, others, searcher, data.journey.keyword, data.keywords, seed]);
   const who = view === "a" ? data.rivals[0].short : view === "b" ? data.rivals[1].short : data.own.short;
   const nameOf = (id: string) => (id === "own" ? data.own.name : (data.rivals.find((r) => r.id === id)?.name ?? "Another listing"));
+  /** In the map's results an unnamed listing is told apart by the district it is in. */
+  const resultName = (l: Listing) => (l.id.startsWith("other") ? `Another listing in ${nearest(l.at, STREETS)}` : nameOf(l.id));
 
   // ---- Camera ---------------------------------------------------------------
   const cam = (() => {
@@ -270,7 +278,9 @@ export function Atlas({
     raf: 0,
     late: 0,
     /** A grid point's puck around its ground point, per unit of scale (read at rest). */
-    pk: null as { l: number; r: number; t: number; b: number } | null,
+    pk: null as Box | null,
+    /** The searcher's tag, the same way. */
+    tag: null as Box | null,
     at: new Map<string, { x: number; y: number; s: number }>(),
   });
 
@@ -287,10 +297,19 @@ export function Atlas({
     const over = (r: DOMRect, b: DOMRect, m: number) => r.right > b.left - m && r.left < b.right + m && r.bottom > b.top - m && r.top < b.bottom + m;
     const panes = [...(root.current?.querySelectorAll<HTMLElement>("[data-occ]") ?? [])].map((el) => el.getBoundingClientRect()).filter((b) => b.width > 0 && b.height > 0);
     const world = worldRef.current?.getBoundingClientRect();
+    const e = eng.current;
+    const o = flatRef.current?.getBoundingClientRect();
     for (const [key, el] of all) {
-      if (key[0] === "g" || key[0] === "n" || (key === "s" && !el.hasAttribute("data-on"))) continue;
+      if (key[0] === "g" || key[0] === "n") continue;
       const chip = el.querySelector<HTMLElement>("[data-chip]");
       if (!chip) continue;
+      if (key === "s") {
+        // Learn the tag's extent around its ground point, for the frames in motion.
+        const a = e.at.get(key);
+        const t = chip.getBoundingClientRect();
+        if (o && a && a.s > 0 && t.width > 0) e.tag = { l: (t.left - o.left - a.x) / a.s, r: (t.right - o.left - a.x) / a.s, t: (t.top - o.top - a.y) / a.s, b: (t.bottom - o.top - a.y) / a.s };
+        if (!el.hasAttribute("data-on")) continue;
+      }
       // A label a panel would cut folds to its mark; the searcher's tag steps out.
       el.removeAttribute("data-cut");
       const r = chip.getBoundingClientRect();
@@ -303,9 +322,7 @@ export function Atlas({
     // Names stay out of the far mist, where they would read as smudges.
     const mist = world && root.current ? world.top + world.height * (parseFloat(getComputedStyle(root.current).getPropertyValue("--names-top")) || 0) : 0;
     const pucks: DOMRect[] = [];
-    const e = eng.current;
     const cuts = edges();
-    const o = flatRef.current?.getBoundingClientRect();
     for (const [key, el] of all) {
       if (key[0] !== "g") continue;
       const puck = el.querySelector<HTMLElement>("[data-puck]");
@@ -386,6 +403,7 @@ export function Atlas({
       };
       const cuts = e.pk ? edges() : [];
       const m = matrix(g, c);
+      const end = matrix(g, e.cam.to);
       pl.style.transform = m.toString();
       for (const [key, el] of marks()) {
         const tw = e.pts.get(key);
@@ -401,10 +419,18 @@ export function Atlas({
         el.style.transform = `translate(${p.x.toFixed(1)}px, ${p.y.toFixed(1)}px) scale(${sc.toFixed(3)})`;
         if (key[0] === "g") {
           e.at.set(key, { x: p.x, y: p.y, s: sc });
-          const pk = e.pk;
-          if (pk) {
-            const edge = nearEdge({ l: p.x + pk.l * sc, r: p.x + pk.r * sc, t: p.y + pk.t * sc, b: p.y + pk.b * sc }, cuts);
+          if (e.pk) {
+            const edge = nearEdge(boxAt(p, sc, e.pk), cuts);
             if (edge !== el.hasAttribute("data-edge")) el.toggleAttribute("data-edge", edge);
+          }
+        }
+        if (key === "s") {
+          e.at.set(key, { x: p.x, y: p.y, s: sc });
+          if (e.tag && cuts.length) {
+            // The tag steps out as the camera sets off for a place where a panel would cover it, and back in once it is clear.
+            const to = project(g, end, tw.to);
+            const cut = nearEdge(boxAt(p, sc, e.tag), cuts, 4) || nearEdge(boxAt(to, g.z0 * e.cam.to.z * to.k, e.tag), cuts, 4);
+            if (cut !== el.hasAttribute("data-cut")) el.toggleAttribute("data-cut", cut);
           }
         }
         el.style.zIndex = name ? "1" : String(Math.round(p.y) + (key[0] === "g" ? 2000 : 8000));
@@ -1183,7 +1209,7 @@ export function Atlas({
               {pack.map((l, i) => (
                 <li key={l.id} data-own={l.id === "own" ? "" : undefined}>
                   <span className={s.packPos}>{i + 1}</span>
-                  <span className={s.packName}>{nameOf(l.id)}</span>
+                  <span className={s.packName}>{resultName(l)}</span>
                   <span className={s.packMeta}>{mi(dist(searcher, l.at))} away</span>
                   {l.id === "own" && <span className={s.chip}>Example</span>}
                 </li>

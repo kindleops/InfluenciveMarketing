@@ -87,7 +87,7 @@ export const paidSearchEconomics: Research = {
 
     { type: "h2", text: "How to read the account every week" },
     { type: "p", text: "A weekly review should take under an hour and end with decisions, not a screenshot of a dashboard. Read it in this order." },
-    { type: "checklist", items: [
+    { type: "ol", items: [
       "Cost per qualified lead by campaign and intent tier, compared with the allowable figure the model gives at your current qualified rate.",
       "Lead-to-qualified rate this week against the trailing month. A drop is a traffic, landing page or follow-up problem, and the fix differs for each.",
       "Median time to first response on paid search leads, and how many were never contacted.",

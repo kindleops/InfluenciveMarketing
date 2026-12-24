@@ -9,5 +9,5 @@ import { CloseSection } from "@/components/landing/Landing";
  * `stepAside`, so the page ends with this close alone.
  */
 export function ProjectCTA() {
-  return <CloseSection id="cta-title" kind="project" title={["The next version of your company", "starts here."]} />;
+  return <CloseSection id="cta-title" kind="project" title={["What should we", "build first?"]} />;
 }

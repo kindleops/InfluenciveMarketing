@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Close, Page } from "@/components/kit/Kit";
 import { SOLUTIONS_HUB } from "@/components/decisions/defs/hubs";
-import { Hero, firstSentence } from "@/components/decisions/page/Hero";
+import { Hero } from "@/components/decisions/page/Hero";
 import { Block } from "@/components/decisions/page/Lower";
 import { Systems } from "@/components/decisions/page/Systems";
 import s from "@/components/decisions/page/lower.module.css";
@@ -45,7 +45,7 @@ export default function SolutionsHub() {
               <li key={e.slug}>
                 <Link href={e.path} className={s.outcomeLink}>
                   <b>{e.title}</b>
-                  <span>{firstSentence(e.summary)}</span>
+                  <span>{e.summary}</span>
                 </Link>
               </li>
             ))}

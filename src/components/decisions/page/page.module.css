@@ -52,7 +52,8 @@
   display: inline-flex;
   align-items: center;
 }
-.crumbs li + li::before {
+/* The slash ends its step, so a trail that wraps never starts a line with one. */
+.crumbs li:not(:last-child)::after {
   content: "/";
   margin: 0 9px;
   color: rgb(244 245 247 / 0.34);
@@ -288,10 +289,12 @@
     font-size: 0.9375rem;
   }
 }
+.whole {
+  white-space: nowrap;
+}
 .h1 .whole {
   display: inline;
   color: inherit;
-  white-space: nowrap;
 }
 
 /* Premium layer: the headline's first line keeps the primary tone. */

@@ -86,7 +86,7 @@
   position: relative;
   height: 1.4rem;
   font-family: var(--font-mono);
-  font-size: 0.625rem;
+  font-size: 0.75rem;
   font-variant-numeric: tabular-nums;
   color: var(--bone-dim);
 }
@@ -94,6 +94,7 @@
   position: absolute;
   top: 0;
   transform: translateX(-50%);
+  white-space: nowrap;
 }
 .axis span:first-child {
   transform: none;
@@ -418,7 +419,7 @@
   .board {
     --lane: 7px;
     --gap: 2px;
-    --row: calc(var(--lane) * 7 + var(--gap) * 6 + 1.35rem);
+    --row: calc(var(--lane) * 7 + var(--gap) * 6 + 1.5rem);
   }
   .funnel {
     height: 2.75rem;
@@ -427,7 +428,7 @@
     display: none;
   }
   .band {
-    grid-template-columns: 2.2rem minmax(0, 1fr);
+    grid-template-columns: 2.6rem minmax(0, 1fr);
   }
   /* Wrap each clause the same way before and after the webfont. */
   .title {
@@ -450,7 +451,7 @@
     padding: 0;
     list-style: none;
     font-family: var(--font-mono);
-    font-size: 0.625rem;
+    font-size: 0.75rem;
     color: var(--bone-dim);
   }
   .plot {
@@ -483,7 +484,8 @@
     display: flex;
     justify-content: space-between;
     font-family: var(--font-mono);
-    font-size: 0.5625rem;
+    font-size: 0.75rem;
+    line-height: 1.2;
     color: var(--bone-dim);
   }
   .under {

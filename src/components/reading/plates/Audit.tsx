@@ -44,7 +44,7 @@ export function AuditPlate({ bare }: { bare?: boolean }) {
   });
   const height = y;
   return (
-    <Plate label="A technical SEO audit's findings, sorted into a plan" caption="The same findings, ranked by what they stop and how many pages one fix reaches." bare={bare}>
+    <Plate label="A technical SEO audit’s findings, sorted into a plan" caption="The same findings, ranked by what they stop and how many pages one fix reaches." bare={bare}>
       <Win title="Audit plan" meta="example.com" glyph={<SearchGlyph />}>
         <div className={s.list} style={{ height: height + 8 } as CSSProperties}>
           <p className={s.export} style={{ "--y": "0px" } as CSSProperties} aria-hidden="true">

@@ -93,8 +93,8 @@
   padding: 0 0.45rem;
   overflow: hidden;
   font-family: var(--font-mono);
-  font-size: 0.5625rem;
-  letter-spacing: 0.06em;
+  font-size: 0.75rem;
+  letter-spacing: -0.02em;
   white-space: nowrap;
   color: #16110c;
   background: var(--site);
@@ -137,7 +137,7 @@
   left: 0.35rem;
   bottom: 0.35rem;
   font-family: var(--font-mono);
-  font-size: 0.5625rem;
+  font-size: 0.75rem;
   color: var(--plat);
 }
 .flag {
@@ -251,8 +251,8 @@
 .caption {
   margin: 0.45rem 0 0;
   font-family: var(--font-mono);
-  font-size: 0.625rem;
-  letter-spacing: 0.08em;
+  font-size: 0.75rem;
+  letter-spacing: 0.02em;
   color: var(--plat-dim);
 }
 
@@ -260,6 +260,15 @@
 @media (min-width: 1024px) {
   .drawer {
     height: 7.4rem;
+  }
+}
+
+/* Tablets: six doors across, so a sign's longest street name needs its full width. */
+@media (max-width: 860px) {
+  .sign {
+    gap: 0.15rem;
+    padding: 0 0.3rem;
+    letter-spacing: -0.04em;
   }
 }
 
@@ -279,8 +288,8 @@
     transform: translateY(-3px) scale(1.03);
   }
   .sign {
-    font-size: 0.5rem;
     padding: 0 0.35rem;
+    letter-spacing: 0;
   }
   .sign span + span {
     display: none;

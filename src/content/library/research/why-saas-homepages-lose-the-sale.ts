@@ -36,7 +36,7 @@ export const saasHomepages: Research = {
     { type: "h2", text: "The shortlist is decided before anyone books a demo" },
     { type: "p", text: "Software buying has moved upstream. A buyer hears about a category, searches, asks peers, reads comparison pages and visits a handful of vendor sites. Most of that happens without a salesperson involved. Sales often meets the buyer only after a shortlist exists." },
     { type: "p", text: "It also rarely happens alone. A mid-market purchase usually involves a buying group: the person with the problem, their manager, someone from finance, often IT or security, and occasionally procurement. Each arrives at the homepage at a different moment, with a different question, and most will never talk to your sales team before the choice is made." },
-    { type: "figure", title: "The buyer's path before the demo", caption: "Read left to right. The homepage sits at the second and third steps, where a vendor is kept or dropped. The demo request comes last, after the decision that matters has been made.", figure: { kind: "flow", steps: [
+    { type: "figure", title: "The buyer's path before the demo", caption: "Read top to bottom. The homepage sits at the second and third steps, where a vendor is kept or dropped. The demo request comes last, after the decision that matters has been made.", figure: { kind: "flow", steps: [
       { label: "Trigger", detail: "A problem becomes costly enough that someone starts looking. They search the problem, not your category name." },
       { label: "Long list", detail: "Search, peers and comparison pages produce a handful of vendors. Each gets one homepage visit." },
       { label: "Five-second filter", detail: "The buyer decides whether this is for companies like theirs and their problem. Most vendors are dropped here." },
@@ -110,7 +110,7 @@ export const saasHomepages: Research = {
 
     { type: "h2", text: "What to do this quarter" },
     { type: "p", text: "None of this requires a redesign. Most of it is copy, a few new pages and a change in what the primary call to action asks for. Work in this order, because the early steps change what the later ones need to say." },
-    { type: "checklist", items: [
+    { type: "ol", items: [
       "Rewrite the hero so it names what the product does and who it is for, then run the squint test with three people in your market.",
       "Replace the logo wall, or add beneath it, three customers who resemble your core buyer, each with the team and use case named.",
       "Add an ungated product tour and link it next to the demo button as an equal, not a footnote.",

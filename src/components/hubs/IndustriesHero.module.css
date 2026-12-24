@@ -652,7 +652,7 @@
   }
 }
 
-/* ---- Phones: the wall comes first, three swatches across --------------- */
+/* ---- Phones: the heading, then the wall, three swatches across --------- */
 @media (max-width: 639px) {
   .root {
     padding-bottom: 2rem;
@@ -672,8 +672,10 @@
     margin-top: 1.1rem;
     font-size: clamp(2.3rem, 1.2rem + 4.8vw, 2.9rem);
   }
-  .wall {
+  .wallWrap {
     order: 2;
+  }
+  .wall {
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 6px;
     margin-top: 1.25rem;
@@ -710,6 +712,15 @@
   .tile:hover .motif,
   .tile:focus-visible .motif {
     transform: scale(0.62);
+  }
+  /* The longest name runs to three lines: the two short appointments sit side by side, clear of it. */
+  .tile[data-m="dental-medical-practices"] i:nth-child(n + 2) {
+    top: calc(2rem + 37px);
+    height: 11px;
+  }
+  .tile[data-m="dental-medical-practices"] i:nth-child(3) {
+    left: calc(2.4rem + 6px + 40%);
+    width: 28%;
   }
   .thesis {
     display: none;

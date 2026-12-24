@@ -87,7 +87,7 @@ export const ATLAS: Record<string, AtlasData> = {
     radius: { label: "Service area", min: 1, max: 4, value: 2.5, note: "A burst pipe calls the nearest van. A new water heater is worth a longer drive." },
     journey: {
       keyword: 0,
-      from: { district: "Ashby", at: { x: 420, y: 860 }, when: "Sun 7:10 am", line: "No hot water, and guests at noon. Searched from the kitchen." },
+      from: { district: "Ashby", at: { x: 420, y: 780 }, when: "Sun 7:10 am", line: "No hot water, and guests at noon. Searched from the kitchen." },
       profile: {
         name: "Tervale Plumbing & Air",
         rating: "4.8",

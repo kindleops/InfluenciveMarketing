@@ -233,14 +233,21 @@
   }
 }
 
-/* ---- Full-screen menu: native-feeling sheet --------------------------- */
+/* ---- Full-screen menu: native-feeling sheet ---------------------------
+   Three parts. The bar stays above it with the logo, search and Close; the
+   list takes the middle, and scrolls when a screen is too short for it; the
+   ways in hold the bottom edge, under the thumb. The list starts below the
+   bar, so a row can never pass behind the logo or Close. */
 .menu {
+  --menu-row: clamp(56px, 7svh, 84px);
   position: fixed;
   inset: 0;
   z-index: var(--z-menu);
   display: flex;
   flex-direction: column;
-  background: rgb(7 8 10 / 0.95);
+  padding-top: calc(var(--header-h) + 8px);
+  /* All but opaque: at 0.95 the page's headline could be read through it. */
+  background: rgb(7 8 10 / 0.985);
   -webkit-backdrop-filter: blur(28px) saturate(150%);
   backdrop-filter: blur(28px) saturate(150%);
   opacity: 0;
@@ -248,8 +255,7 @@
   transition:
     opacity 420ms var(--ease-out),
     visibility 0s linear 420ms;
-  overscroll-behavior: contain;
-  overflow-y: auto;
+  overflow: hidden;
 }
 .menu[data-open] {
   opacity: 1;
@@ -267,12 +273,21 @@
 }
 .menuInner {
   position: relative;
+  flex: 1;
+  min-height: 0;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  gap: var(--space-8);
-  min-height: 100%;
-  padding: calc(var(--header-h) + var(--space-7)) var(--gutter) max(var(--space-6), env(safe-area-inset-bottom));
+}
+/* The list fades at both ends, so a row cut by a short screen reads as more
+   to come and not as a mistake. */
+.menuScroll {
+  flex: 1;
+  min-height: 0;
+  padding: 10px var(--gutter) 28px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-mask-image: linear-gradient(180deg, transparent, #000 10px calc(100% - 28px), transparent);
+  mask-image: linear-gradient(180deg, transparent, #000 10px calc(100% - 28px), transparent);
 }
 .menuList {
   display: grid;
@@ -292,66 +307,78 @@
   transform: none;
   transition-delay: calc(20ms + var(--i) * 18ms);
 }
-.menuLink {
-  display: grid;
-  grid-template-columns: 1fr;
-  grid-template-rows: auto auto;
-  align-items: baseline;
-  padding: 0.95rem 0;
-  border-bottom: 1px solid var(--border-hairline);
+@media (prefers-reduced-motion: reduce) {
+  .menuList li,
+  .menuFoot {
+    transform: none;
+  }
 }
-.menuLabel {
-  font-size: clamp(2rem, 1.2rem + 4vw, 3.2rem);
+.menuLink {
+  display: flex;
+  align-items: center;
+  min-height: var(--menu-row);
+  border-bottom: 1px solid var(--border-hairline);
+  font-size: min(clamp(2rem, 1.2rem + 4vw, 3.2rem), var(--menu-row) * 0.62);
   line-height: 1;
   letter-spacing: -0.045em;
   font-weight: var(--weight-display);
 }
-.menuDesc {
-  margin-top: 0.4rem;
-  font-size: var(--fs-small);
-  color: var(--text-muted);
-}
-.menuFoot {
-  display: grid;
-  gap: var(--space-5);
-  justify-items: start;
-}
-.menuCta {
-  width: 100%;
-}
-.menuSignIn {
-  border: 0;
-  background: transparent;
-  font-family: inherit;
-  text-align: left;
-  cursor: pointer;
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 1rem;
-  width: 100%;
-  padding: 0.95rem 1.1rem;
-  border-radius: var(--radius-pill);
-  box-shadow: inset 0 0 0 1px var(--border-default);
-  color: var(--text-primary);
-  font-size: var(--fs-small);
-  font-weight: 500;
-  text-decoration: none;
-}
-.menuSignInHint {
-  font-size: var(--fs-label);
-  font-weight: 400;
-  color: var(--text-muted);
-}
-.menuSignIn:focus-visible {
-  outline: 2px solid var(--brand-bright);
-  outline-offset: 3px;
-}
 .menuEmail {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  margin-top: var(--space-4);
   font-family: var(--font-mono);
   font-size: var(--fs-label);
   letter-spacing: 0.04em;
   color: var(--text-muted);
+}
+.menuFoot {
+  flex: none;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  padding: 12px var(--gutter) calc(14px + env(safe-area-inset-bottom));
+}
+.menuCta {
+  grid-column: 1 / -1;
+  width: 100%;
+}
+.menuPill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  height: 48px;
+  padding: 0 0.75rem;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  box-shadow: inset 0 0 0 1px var(--border-default);
+  font-family: inherit;
+  font-size: var(--fs-small);
+  font-weight: 500;
+  color: var(--text-primary);
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.menuPill:focus-visible {
+  outline: 2px solid var(--brand-bright);
+  outline-offset: 3px;
+  border-radius: var(--radius-pill);
+}
+/* Wide enough, or a phone on its side: the three stand in one row. */
+@media (min-width: 561px) {
+  .menuFoot {
+    grid-template-columns: 1.4fr 1fr 1fr;
+  }
+  .menuCta {
+    grid-column: auto;
+  }
+  .menuPill {
+    height: 58px;
+  }
 }
 
 @media (min-width: 1081px) {
@@ -476,6 +503,27 @@
   background: rgb(255 255 255 / 0.07);
   box-shadow: inset 0 0 0 1px var(--border-default), inset 0 1px 0 rgb(255 255 255 / 0.1);
 }
+/* The gathered bar is narrower than what it carries: the word folds away and
+   the icon and shortcut stay, so "Start a Project" keeps inside the capsule. */
+.searchLabel {
+  max-width: 4rem;
+  overflow: hidden;
+  white-space: nowrap;
+  transition:
+    max-width var(--dur-reveal) var(--ease-out),
+    margin var(--dur-reveal) var(--ease-out),
+    opacity var(--dur-ui) var(--ease-soft);
+}
+.header[data-scrolled] .searchLabel {
+  max-width: 0;
+  margin-right: -0.55rem;
+  opacity: 0;
+}
+@media (prefers-reduced-motion: reduce) {
+  .searchLabel {
+    transition: none;
+  }
+}
 .searchKey {
   display: inline-grid;
   place-items: center;
@@ -487,6 +535,29 @@
   color: var(--text-muted);
   background: rgb(255 255 255 / 0.05);
   box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.1);
+}
+/* A PC keyboard reads "Ctrl K". The page only learns which keyboard it has
+   once it runs, so the words are drawn over the ⌘K they replace and nothing
+   beside them moves. */
+.searchKey[data-ctrl] {
+  position: relative;
+  color: transparent;
+  background: none;
+  box-shadow: none;
+}
+@media (min-width: 1241px) {
+  .search:has(.searchKey[data-ctrl]) > :not(.searchKey) {
+    translate: -3px 0;
+  }
+}
+.searchKey[data-ctrl]::after {
+  content: "Ctrl K";
+  position: absolute;
+  right: -2px;
+  font-family: var(--font-sans);
+  font-size: var(--fs-label);
+  white-space: nowrap;
+  color: var(--text-muted);
 }
 @media (max-width: 1480px) {
   .searchLabel {
@@ -665,6 +736,17 @@
     width: 40px;
     padding: 0;
     justify-content: center;
+  }
+}
+
+/* The narrowest of them: at 10px the bar is still up to 44px wider than the
+   screen has room for, and the button stood out of the capsule. */
+@media (min-width: 1081px) and (max-width: 1140px) {
+  .bar {
+    gap: var(--space-4);
+  }
+  .link {
+    padding: 0 7px;
   }
 }
 

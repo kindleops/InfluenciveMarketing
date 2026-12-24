@@ -15,6 +15,7 @@ import { Close, Page } from "@/components/kit/Kit";
 import { PointerLight } from "@/components/premium/Premium";
 import { JsonLd } from "@/components/seo/blocks";
 import { CHAPTERS } from "@/content/commercial/chapters";
+import { INDUSTRY_IN_WORDS, SERVICE_IN_WORDS, comboClose } from "@/content/commercial/combos-words";
 import { DISCIPLINE_NEED } from "@/seo/accents";
 import { breadcrumbLd, serviceLd } from "@/seo/jsonld";
 import {
@@ -99,20 +100,11 @@ export default async function ComboLanding({ params }: Props) {
   const sameIndustry = combosFor({ industry: c.industry }).filter(
     (x) => x.service !== c.service,
   );
-  const related = resolveRelated(
-    {
-      services: [service.slug],
-      industries: [ind.slug],
-      ...pick(service.related, ind.related),
-    },
-    path,
-  ).slice(0, 8);
-  // One sentence of lead; a very short first sentence takes its pair with it, so it never reads as cut off.
-  const first = firstSentence(c.lead);
-  const lead =
-    first.length < 60
-      ? `${first} ${firstSentence(c.lead.slice(first.length).trim())}`.trim()
-      : first;
+  // The service's and the industry's own pages are in the first group already.
+  const related = resolveRelated(pick(service.related, ind.related), path).slice(
+    0,
+    8,
+  );
   // A short opening sentence that only sets up the next one is not pulled out on its own.
   const angleFirst = firstSentence(c.angle[0]);
   const angleLine =
@@ -121,15 +113,14 @@ export default async function ComboLanding({ params }: Props) {
       : angleFirst;
   const industryWord = sentence(ind.name, false);
   const serviceWord = sentence(service.name, true);
+  // Link labels in the same sentence case as the headline.
+  const label = (x: { service: string; industry: string }) =>
+    `${sentence(serviceBySlug(x.service)!.name, true)} for ${sentence(industryBySlug(x.industry)!.name, false)}`;
   const chapters = CHAPTERS[`${c.service}/${c.industry}`];
   // The page's art direction: its environment, its chapters' score, its hero.
   const look = directionFor(c.service, c.industry);
-  const angleTitle = (
-    <>
-      What changes about {sentence(service.name, false, true)}{" "}
-      <em>in {industryWord}.</em>
-    </>
-  );
+  const angleTitle = `What changes about ${SERVICE_IN_WORDS[c.service] ?? sentence(service.name, false, true)} for ${INDUSTRY_IN_WORDS[c.industry] ?? industryWord}`;
+  const close = comboClose(c.service, c.industry);
 
   return (
     <>
@@ -147,7 +138,7 @@ export default async function ComboLanding({ params }: Props) {
         <Hero
           crumbs={trail}
           title={[`${serviceWord} for ${industryWord}.`, demo.tagline]}
-          lead={lead}
+          lead={c.lead}
           primary={{ label: "Start a project", href: start }}
           secondary={{ label: "Where we start", href: "#priorities" }}
           look={{
@@ -202,11 +193,7 @@ export default async function ComboLanding({ params }: Props) {
           <Block
             id="priorities"
             paper
-            title={
-              <>
-                Where we start, <em>and what goes wrong.</em>
-              </>
-            }
+            title="First steps and common mistakes"
           >
             <Sheet
               label="Priorities and pitfalls"
@@ -233,26 +220,26 @@ export default async function ComboLanding({ params }: Props) {
               label: "The full picture",
               links: [
                 {
-                  label: `${service.name}: the full service`,
+                  label: `${serviceWord}: the full service`,
                   href: `/services/${service.slug}`,
                 },
                 {
-                  label: `Marketing for ${ind.name}`,
+                  label: `Marketing for ${industryWord}`,
                   href: `/industries/${ind.slug}`,
                 },
               ],
             },
             {
-              label: `${service.name}, other industries`,
+              label: `${serviceWord}, other industries`,
               links: sameService.map((x) => ({
-                label: comboTitle(x),
+                label: label(x),
                 href: `/services/${x.service}/${x.industry}`,
               })),
             },
             {
-              label: `For ${ind.name}`,
+              label: `For ${industryWord}`,
               links: sameIndustry.map((x) => ({
-                label: comboTitle(x),
+                label: label(x),
                 href: `/services/${x.service}/${x.industry}`,
               })),
             },
@@ -263,11 +250,7 @@ export default async function ComboLanding({ params }: Props) {
           ]}
         />
 
-        <Close
-          title={`Tell us where ${service.name} stands today.`}
-          body="A person reads every brief and replies with a first view."
-          href={start}
-        />
+        <Close title={close.title} body={close.body} href={start} />
       </Page>
     </>
   );

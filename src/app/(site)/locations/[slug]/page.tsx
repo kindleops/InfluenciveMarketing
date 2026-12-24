@@ -11,6 +11,7 @@ import { Onward } from "@/components/reading/Onward";
 import { Band, Masthead, ReadingClose, ReadingPage, Sheet } from "@/components/reading/Parts";
 import { Prose, fmtDate, headingId } from "@/components/reading/Prose";
 import { Toc } from "@/components/reading/Toc";
+import { curly, heading, setFaqs } from "@/components/reading/typeset";
 import r from "@/components/reading/reading.module.css";
 import m from "@/components/reading/market.module.css";
 import { breadcrumbLd, faqLd, serviceLd } from "@/seo/jsonld";
@@ -19,6 +20,10 @@ import { abs, pageMetadata, SITE } from "@/seo/site";
 
 type Props = { params: Promise<{ slug: string }> };
 const get = (slug: string) => published.locations.find((p) => p.slug === slug);
+
+/* A place whose name needs its article inside a sentence. */
+const WITH_ARTICLE = ["District of Columbia", "San Francisco Bay Area"];
+const inSentence = (place: string) => (WITH_ARTICLE.includes(place) ? `the ${place}` : place);
 
 /* Market pages: written for each market, honest about how we're present. */
 export function generateStaticParams() {
@@ -58,7 +63,7 @@ export default async function MarketPage({ params }: Props) {
     market: p.market.heading,
     landscape: "How growth works in this market",
     sectors: "The industries we focus on here",
-    rules: `What changes the marketing in ${p.region}`,
+    rules: `What changes the marketing in ${inSentence(p.region)}`,
     services: `Services for ${short} companies`,
   };
   const opening: ArticleBlock[] = [{ type: "h2", text: h.market }, ...p.market.body.map((text) => ({ type: "p" as const, text }))];
@@ -78,7 +83,7 @@ export default async function MarketPage({ params }: Props) {
           kicker={[<b key="k">Market</b>, `${p.region} · ${p.area}`]}
           title={
             <>
-              {p.hero.title[0]} <span>{p.hero.title[1]}</span>
+              {heading(p.hero.title[0])} <span>{heading(p.hero.title[1])}</span>
             </>
           }
           titleSize={p.hero.title.join(" ").length > 56 ? "long" : undefined}
@@ -91,15 +96,15 @@ export default async function MarketPage({ params }: Props) {
           }
           figure={<MarketPlate slug={p.slug} city={p.city} code={p.regionCode} timeZone={p.timeZone} covers={p.serviceArea} />}
         />
-        <Sheet side={<Toc label={`In ${short}`} items={contents} />} label={`The ${short} market`}>
+        <Sheet side={<Toc label={`In ${inSentence(short)}`} items={contents} />} label={`The ${short} market`}>
           <Prose blocks={opening} />
           <div className={`${r.prose} ${m.next}`}>
             <h2 id={headingId(h.landscape)}>{h.landscape}</h2>
             <div className={m.field}>
               {p.landscape.map((x) => (
                 <section key={x.title} className={m.note}>
-                  <h3>{x.title}</h3>
-                  <p>{x.detail}</p>
+                  <h3>{heading(x.title)}</h3>
+                  <p>{curly(x.detail)}</p>
                 </section>
               ))}
             </div>
@@ -112,7 +117,7 @@ export default async function MarketPage({ params }: Props) {
                   <h3>
                     <Link href={`/industries/${x.industry}`}>{industryBySlug(x.industry)?.name ?? x.industry}</Link>
                   </h3>
-                  <p>{x.note}</p>
+                  <p>{curly(x.note)}</p>
                 </div>
               ))}
             </div>
@@ -125,8 +130,8 @@ export default async function MarketPage({ params }: Props) {
               </p>
               {p.rules.map((x) => (
                 <section key={x.title} className={m.rule}>
-                  <h3>{x.title}</h3>
-                  <p>{x.detail}</p>
+                  <h3>{heading(x.title)}</h3>
+                  <p>{curly(x.detail)}</p>
                 </section>
               ))}
             </div>
@@ -149,12 +154,12 @@ export default async function MarketPage({ params }: Props) {
       </article>
 
       {p.faqs.length > 0 && (
-        <Band id="faq" title={`Questions about ${short}`}>
-          <Queries faqs={p.faqs} ask="/start" />
+        <Band id="faq" title={`Questions about ${inSentence(short)}`}>
+          <Queries faqs={setFaqs(p.faqs)} ask="/start" />
         </Band>
       )}
       <Onward entries={resolveRelated({ ...p.related, services: p.services }, path).slice(0, 8)} />
-      <ReadingClose title={`Growing in ${short}?`} lead="Tell us where things stand and what needs to change. We reply with what we would do first, and why." />
+      <ReadingClose title={`Growing in ${inSentence(short)}?`} lead="Tell us where things stand and what needs to change. We reply with what we would do first, and why." />
     </ReadingPage>
   );
 }

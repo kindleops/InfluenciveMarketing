@@ -16,13 +16,13 @@ export const playbooks: Playbook[] = [
     atAGlance: {
       time: "Two to three weeks to set up, then a weekly cycle",
       team: "Paid social lead, creative strategist, designer or video editor, analyst part-time",
-      tools: ["Meta Ads Manager", "TikTok Ads Manager", "A shared creative tracker", "Analytics or CRM for downstream quality"],
+      tools: ["Meta Ads Manager", "TikTok Ads Manager", "a shared creative tracker", "analytics or CRM for downstream quality"],
       output: "A steady flow of tested ads, a documented library of what works and why, and agreed rules for scaling, iterating and retiring creative.",
     },
     body: [
       { type: "p", text: "On Meta, TikTok and similar platforms, broad targeting and automated delivery now decide most of who sees an ad. What the advertiser still controls is the ad itself — and the creative does double duty, persuading the viewer and signaling to the delivery system who the ad is for. That makes the volume, variety and quality of creative the main driver of performance. Most teams know this and respond by making more ads. Without a system, that produces a lot of ads and very little learning." },
       { type: "p", text: "A creative testing system fixes that. It turns creative production into a loop: form a hypothesis, make ads that test it, judge them against rules set in advance, record what was learned, and feed that into the next brief." },
-      { type: "h2", text: "Phase one: set up the system (weeks one to three)" },
+      { type: "h2", text: "Set up the system (weeks one to three)" },
       { type: "steps", items: [
         { title: "Choose the optimization event and a quality check", detail: "Optimize toward the deepest conversion event with enough volume for the platform to learn from. Then decide how you'll check quality downstream — revenue, qualified leads, repeat purchase — so a cheap-but-useless winner doesn't slip through." },
         { title: "Audit existing creative", detail: "Tag every ad that has run in the recent past by concept, format, hook and audience. Patterns in what already worked are the fastest source of first hypotheses." },
@@ -61,7 +61,7 @@ export const playbooks: Playbook[] = [
       { type: "callout", title: "Uneven spend isn't a verdict", text: "When several ads share an ad set, the platform will push most of the budget to one or two of them quickly. An ad that received almost no spend hasn't lost; it's untested. Either retest it in a cleaner setup or record it as inconclusive — don't file it as a failure." },
       { type: "h2", text: "Decision rules, written before launch" },
       { type: "p", text: "The point of pre-agreed rules is to stop the team rereading results until they say what someone hoped. Set the thresholds relative to your own target cost per result, and write them in the tracker header so nobody has to remember them." },
-      { type: "checklist", items: [
+      { type: "list", items: [
         "Minimum to judge: an ad is only called a win or loss once it has spent a set multiple of the target cost per result, or reached a set number of conversions.",
         "Early cut: if leading indicators — hook rate, hold rate, click-through — are far below the account norm after a modest spend, pause it without waiting for conversions.",
         "Win: beats the current benchmark on the primary metric over at least a full week, and downstream quality holds up.",
@@ -131,7 +131,7 @@ export const playbooks: Playbook[] = [
     atAGlance: {
       time: "Two to four weeks to implement, then a monthly review",
       team: "Marketing operations or RevOps owner, sales or front-desk lead, CRM administrator",
-      tools: ["CRM such as HubSpot or Salesforce", "Form and scheduling tools", "Routing and notification automation", "Call tracking where phone leads matter"],
+      tools: ["CRM such as HubSpot or Salesforce", "form and scheduling tools", "routing and notification automation", "call tracking where phone leads matter"],
       output: "Every inbound lead reaches a named owner automatically, gets a first response inside an agreed window, and follows a defined cadence — with response time reported every week.",
     },
     body: [
@@ -192,7 +192,7 @@ export const playbooks: Playbook[] = [
         "At minimum, a first-thing-next-morning queue that's worked before anything else.",
       ] },
       { type: "h2", text: "Phase five: measure and review (ongoing)" },
-      { type: "checklist", items: [
+      { type: "list", items: [
         "Median time to first response — use the median, because averages are distorted by a few leads that waited days.",
         "Share of leads responded to within the target window, by source, team and owner.",
         "Time to first response by hour of day and day of week, to find coverage gaps.",
@@ -244,7 +244,7 @@ export const playbooks: Playbook[] = [
     atAGlance: {
       time: "Four to six weeks to plan and launch the first cluster, then a quarterly cycle",
       team: "SEO lead, content strategist, subject-matter experts, writers and an editor, a developer for templates and linking",
-      tools: ["Google Search Console", "A keyword research tool", "A site crawler", "A shared content calendar"],
+      tools: ["Google Search Console", "a keyword research tool", "a site crawler", "a shared content calendar"],
       output: "A mapped cluster with a hub page, prioritized supporting pages, internal linking rules and a maintenance schedule — published and measured as one unit.",
     },
     body: [
@@ -308,7 +308,7 @@ export const playbooks: Playbook[] = [
       { type: "p", text: "Pick a publishing cadence the team can sustain and keep to it. A steady rhythm is easier to maintain, and easier to measure, than bursts followed by silence." },
       { type: "h2", text: "Phase five: measure the cluster as a unit" },
       { type: "p", text: "Judge the cluster, not the individual article. Tag every URL in the cluster so reports roll up, and track:" },
-      { type: "checklist", items: [
+      { type: "list", items: [
         "Impressions and clicks across the cluster's full query set in Search Console.",
         "The number of distinct queries the cluster ranks for, which shows breadth of coverage.",
         "The hub's position for the head term.",

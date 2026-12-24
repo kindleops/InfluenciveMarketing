@@ -50,6 +50,8 @@ export interface IndustryHub {
   lead: string;
   /** The service map. */
   moments: HubMoment[];
+  /** One quiet line under the map, said once for the page: what is invented. */
+  note: string;
   /** The section after the hero that shows how the services connect, set by the industry. */
   connect: { title: string; lead: string; artefact: ReactNode };
   /** The offer: every published service, grouped. Missing services are added by the page. */

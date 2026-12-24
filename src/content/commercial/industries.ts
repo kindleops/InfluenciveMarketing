@@ -287,7 +287,7 @@ export const industryPages: IndustryPage[] = [
   },
   {
     slug: "professional-services",
-    name: "Professional Services",
+    name: "Professional services",
     metaTitle: "Professional Services Marketing for Law & Advisory Firms",
     metaDescription:
       "Marketing for law, accounting, consulting and advisory firms — expertise-led content, partner visibility and referral pipelines that bring in the right work.",
@@ -295,7 +295,7 @@ export const industryPages: IndustryPage[] = [
     secondaryQueries: ["accounting firm marketing", "consulting firm marketing agency", "b2b professional services marketing"],
     updated: "2026-09-29",
     hero: {
-      eyebrow: "Professional Services",
+      eyebrow: "Professional services",
       title: ["Expertise is the product.", "Make it visible."],
       lead:
         "Law, accounting, consulting and advisory firms sell judgment, and clients choose people they already trust. We build marketing that makes your partners' expertise findable, credible and easy to refer — and points it at the work you actually want.",
@@ -380,7 +380,7 @@ export const industryPages: IndustryPage[] = [
   },
   {
     slug: "home-services",
-    name: "Home Services",
+    name: "Home services",
     metaTitle: "Home Services Marketing Agency for Trades & Local Pros",
     metaDescription:
       "Local SEO, Google Business Profile, Local Services Ads and call tracking for trades and home services — built to win the job before a competitor calls back.",
@@ -388,7 +388,7 @@ export const industryPages: IndustryPage[] = [
     secondaryQueries: ["home service marketing", "contractor marketing agency", "hvac marketing agency", "plumbing marketing agency", "local services ads management"],
     updated: "2026-09-29",
     hero: {
-      eyebrow: "Home Services",
+      eyebrow: "Home services",
       title: ["Win the call.", "Then win the job."],
       lead:
         "For trades and residential services, homeowners usually hire whoever shows up first and answers fastest. We build the local visibility, the call tracking and the response process that decide both.",

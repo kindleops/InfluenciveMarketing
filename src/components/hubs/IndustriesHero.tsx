@@ -158,7 +158,7 @@ export function IndustriesHero({
           </div>
         </div>
 
-        <PointerLight>
+        <PointerLight className={s.wallWrap}>
           <ul className={s.wall} aria-label="Industries">
             {swatches.map((w, i) => (
               <li key={w.slug}>

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { ProjectCTA } from "@/components/home/ProjectCTA";
 import { IndustriesHero, WALL_ORDER } from "@/components/hubs/IndustriesHero";
+import { hospitalityHeadline } from "@/components/industry-hub/hospitality/headline";
 import { Chapter } from "@/components/landing/Landing";
 import { Cards, JsonLd } from "@/components/seo/blocks";
 import { breadcrumbLd, collectionLd } from "@/seo/jsonld";
@@ -8,11 +9,11 @@ import { allEntries, published } from "@/seo/registry";
 import { pageMetadata } from "@/seo/site";
 
 const lead =
-  "Every market has its own economics, rules and buying behavior. These pages set out how the work changes in each — what matters, what goes wrong, and where we’d start.";
+  "Every market has its own economics, rules and buying behavior. These pages set out how the work changes in each: what matters, what goes wrong and where we’d start.";
 
 export const metadata: Metadata = pageMetadata({
   title: "Industries",
-  description: "How we approach marketing for high-ticket industries — law firms, real estate, dental and medical practices, multi-location brands, B2B SaaS, fintech and more.",
+  description: "How we approach marketing for high-ticket industries: law firms, real estate, dental and medical practices, multi-location brands, B2B SaaS, fintech and more.",
   path: "/industries",
 });
 
@@ -23,9 +24,10 @@ export default function IndustriesHub() {
     const k = WALL_ORDER.indexOf(slug);
     return k < 0 ? WALL_ORDER.length : k;
   };
+  // Each swatch quotes the headline its page opens with; hospitality opens with its hub's own.
   const swatches = [...published.industries]
     .sort((a, b) => rank(a.slug) - rank(b.slug))
-    .map((p) => ({ slug: p.slug, name: p.name, thesis: `${p.hero.title[0]} ${p.hero.title[1]}` }));
+    .map((p) => ({ slug: p.slug, name: p.name, thesis: (p.slug === "hospitality-luxury" ? hospitalityHeadline : p.hero.title).join(" ") }));
 
   return (
     <>

@@ -186,7 +186,7 @@ export const localAiAnswers: AnswerPage[] = [
     question: "Why is my business not showing on Google Maps?",
     topic: "Local SEO",
     shortAnswer:
-      "A business usually isn't showing on Google Maps for one of four reasons: the Business Profile isn't verified yet, it has been suspended or is under review after an edit, a duplicate listing is competing with it, or it exists but ranks too low to appear for the searches you're trying. Search your exact business name in Maps first; if it appears, visibility is a ranking problem rather than a listing problem.",
+      "A business usually isn’t showing on Google Maps for one of four reasons: the Business Profile isn’t verified yet, it has been suspended or is under review after an edit, a duplicate listing is competing with it, or it exists but ranks too low to appear for the searches you’re trying. Search your exact business name in Maps first; if it appears, visibility is a ranking problem rather than a listing problem.",
     keyPoints: [
       "Searching your exact business name separates a missing listing from a low-ranking one.",
       "New verifications and major edits can take time to appear while Google reviews them.",
@@ -422,7 +422,7 @@ export const localAiAnswers: AnswerPage[] = [
     primaryQuery: "how to rank in ai overviews",
     secondaryQueries: ["how to rank in google ai overviews", "how does ai overview affect seo", "how to rank content in ai overview"],
     updated: "2026-09-30",
-    question: "How do you rank in Google's AI Overviews?",
+    question: "How do you rank in Google’s AI Overviews?",
     topic: "AI search",
     shortAnswer:
       "To rank in AI Overviews, a page has to be indexed by Google and eligible to appear with a snippet in normal search results; Google says there are no extra technical requirements or special markup. Beyond that, the same fundamentals apply: crawlable text, clear answers to specific questions, content that covers the related sub-questions people ask, and signals that the source is knowledgeable and trustworthy.",

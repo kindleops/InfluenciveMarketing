@@ -1,4 +1,4 @@
-import type { CSSProperties, ReactNode } from "react";
+import { Fragment, type CSSProperties, type ReactNode } from "react";
 import { at, cue } from "@/components/industry-hub/cue";
 import m from "@/components/industry-hub/motion.module.css";
 import { Icon, type Tone } from "./ui";
@@ -14,6 +14,17 @@ import s from "./sheet.module.css";
  */
 
 export type Cell = string | { v: string; to?: string; at?: number; tone?: Tone; bold?: boolean; cue?: boolean };
+
+/** An address wraps after its slashes. */
+const atSlashes = (v: string): ReactNode =>
+  v.startsWith("/") && v.length > 1
+    ? v.match(/\/?[^/]+\/?/g)?.map((part, i) => (
+        <Fragment key={i}>
+          {i > 0 && <wbr />}
+          {part}
+        </Fragment>
+      ))
+    : v;
 
 export function Sheet({
   title,
@@ -43,27 +54,39 @@ export function Sheet({
   const cols = widths ?? head.map((_, i) => (i === 0 ? "minmax(0, 1.7fr)" : "minmax(0, 1fr)"));
   const letters = "ABCDEFGH";
   const hide = new Set(wide ?? []);
-  const grid = { "--cols": cols.join(" "), "--cols-narrow": cols.filter((_, i) => !hide.has(i)).join(" ") } as CSSProperties;
+  // On a narrow window words wrap and figures stay on one line, so each column is at least as wide as its longest figure.
+  const said = (c: Cell | undefined) => (typeof c === "string" ? c : `${c?.v ?? ""} ${c?.to ?? ""}`);
+  const worded = (c: Cell | undefined) => /[a-z]{2}/i.test(said(c));
+  // A column of words reads from the left there.
+  const words = new Set(head.flatMap((_, i) => (rows.some((r) => worded(r[i])) ? [i] : [])));
+  const grid = {
+    "--cols": cols.join(" "),
+    "--cols-narrow": cols
+      .filter((_, i) => !hide.has(i))
+      .map((c) => c.replace("minmax(0,", "minmax(min-content,"))
+      .join(" "),
+  } as CSSProperties;
   const cell = (c: Cell, i: number, key: string): ReactNode => {
     const o = typeof c === "string" ? { v: c } : c;
     const cls = [s.cell, i > 0 ? s.n : "", hide.has(i) ? s.wide : "", o.bold ? s.b : ""].filter(Boolean).join(" ");
+    const kind = { "data-text": words.has(i) ? "" : undefined, "data-figure": worded(c) ? undefined : "" };
     if (o.to !== undefined && o.at !== undefined) {
       return (
-        <span key={key} className={`${cls} ${m.mark}`} data-tone={o.tone ?? "info"} style={at(o.at, 600, { "--mark-from": "transparent" })} {...(o.cue ? cue(o.at - 250) : {})}>
+        <span key={key} className={`${cls} ${m.mark}`} {...kind} data-tone={o.tone ?? "info"} style={at(o.at, 600, { "--mark-from": "transparent" })} {...(o.cue ? cue(o.at - 250) : {})}>
           <span className={s.swapBox}>
             <span className={`${s.was} ${m.out}`} style={at(o.at)}>
-              {o.v}
+              {atSlashes(o.v)}
             </span>
             <span className={m.swap} style={at(o.at + 60)}>
-              {o.to}
+              {atSlashes(o.to)}
             </span>
           </span>
         </span>
       );
     }
     return (
-      <span key={key} className={o.at !== undefined ? `${cls} ${m.mark}` : cls} data-tone={o.at !== undefined ? (o.tone ?? "info") : undefined} style={o.at !== undefined ? at(o.at, 600, { "--mark-from": "transparent" }) : undefined} {...(o.cue && o.at !== undefined ? cue(o.at - 250) : {})}>
-        {o.v}
+      <span key={key} className={o.at !== undefined ? `${cls} ${m.mark}` : cls} {...kind} data-tone={o.at !== undefined ? (o.tone ?? "info") : undefined} style={o.at !== undefined ? at(o.at, 600, { "--mark-from": "transparent" }) : undefined} {...(o.cue && o.at !== undefined ? cue(o.at - 250) : {})}>
+        {atSlashes(o.v)}
       </span>
     );
   };
@@ -114,7 +137,7 @@ export function Sheet({
               1
             </span>
             {head.map((h, i) => (
-              <span key={h} role="columnheader" className={[s.cell, s.h, i > 0 ? s.n : "", hide.has(i) ? s.wide : ""].join(" ")}>
+              <span key={h} role="columnheader" className={[s.cell, s.h, i > 0 ? s.n : "", hide.has(i) ? s.wide : ""].join(" ")} data-text={words.has(i) ? "" : undefined}>
                 {h}
               </span>
             ))}
@@ -143,6 +166,15 @@ export function Sheet({
               ))}
             </div>
           )}
+          {/* A tall phone window has room under a short sheet: its empty rows carry on. */}
+          {Array.from({ length: 8 }, (_, i) => (
+            <div key={`e-${i}`} className={`${s.row} ${s.empty}`} aria-hidden="true">
+              <span className={s.rn}>{rows.length + (total ? 3 : 2) + i}</span>
+              {head.map((_, ci) => (
+                <span key={ci} className={s.slot} data-wide={hide.has(ci) ? "" : undefined} />
+              ))}
+            </div>
+          ))}
         </div>
         <div className={s.tabs} aria-hidden="true">
           <Icon name="plus" size={13} />

@@ -20,7 +20,7 @@ import s from "./industry-dental-medical-practices.module.css";
 
 const DAYS = ["Mon", "Tue", "Wed", "Thu", "Fri"];
 const HOURS = [8, 9, 10, 11, 12, 13, 14, 15, 16];
-/* [day, chair, first half hour from 08:00, length in half hours, walk-in] */
+/* [day, chair, first half hour from 8:00, length in half hours, walk-in] */
 const PALE: [number, number, number, number, boolean?][] = [
   [0, 0, 0, 2], [0, 0, 3, 1, true], [0, 0, 6, 2], [0, 0, 11, 2], [0, 0, 15, 1, true],
   [0, 1, 1, 2], [0, 1, 5, 1], [0, 1, 9, 2], [0, 1, 13, 1, true], [0, 2, 2, 2], [0, 2, 8, 1], [0, 2, 12, 2],
@@ -40,8 +40,8 @@ const LINES: { id: string; label: string; blocks: Block[] }[] = [
     id: "implants",
     label: "Implants",
     blocks: [
-      { day: 1, chair: 0, at: 2, len: 3, name: "Implant consult", path: "Call answered 09:12 → consult Tue → plan accepted" },
-      { day: 2, chair: 2, at: 6, len: 4, name: "Implant consult + CBCT", path: "Evening form → called back 08:35 → consult Wed" },
+      { day: 1, chair: 0, at: 2, len: 3, name: "Implant consult", path: "Call answered 9:12 am → consult Tue → plan accepted" },
+      { day: 2, chair: 2, at: 6, len: 4, name: "Implant consult + CBCT", path: "Evening form → called back 8:35 am → consult Wed" },
       { day: 3, chair: 1, at: 8, len: 6, name: "Implant placement", path: "Referral → consult last week → placement Thu" },
     ],
   },
@@ -50,7 +50,7 @@ const LINES: { id: string; label: string; blocks: Block[] }[] = [
     label: "Aligners",
     blocks: [
       { day: 0, chair: 1, at: 2, len: 3, name: "Aligner consult + scan", path: "Search ad → booked online → consult Mon" },
-      { day: 2, chair: 0, at: 7, len: 3, name: "Aligner consult", path: "Call answered 12:48 → consult Wed → plan accepted" },
+      { day: 2, chair: 0, at: 7, len: 3, name: "Aligner consult", path: "Call answered 12:48 pm → consult Wed → plan accepted" },
       { day: 4, chair: 2, at: 4, len: 4, name: "Aligner fit", path: "Follow-up after nine days → plan accepted → fit Fri" },
     ],
   },
@@ -58,17 +58,15 @@ const LINES: { id: string; label: string; blocks: Block[] }[] = [
     id: "aesthetics",
     label: "Aesthetics",
     blocks: [
-      { day: 1, chair: 2, at: 2, len: 3, name: "Aesthetic consult", path: "Reviews read → call 10:05 → consult Tue" },
+      { day: 1, chair: 2, at: 2, len: 3, name: "Aesthetic consult", path: "Reviews read → call 10:05 am → consult Tue" },
       { day: 3, chair: 0, at: 9, len: 4, name: "Veneers prep", path: "Consult last month → plan accepted → prep Thu" },
       { day: 4, chair: 1, at: 2, len: 3, name: "Aesthetic consult", path: "Profile message → consult Fri → deciding" },
     ],
   },
 ];
 
-const clock = (half: number) => {
-  const m = 8 * 60 + half * 30;
-  return `${String(Math.floor(m / 60)).padStart(2, "0")}:${String(m % 60).padStart(2, "0")}`;
-};
+/** The book's clock: one working day from 8 in the morning, so no am or pm. */
+const clock = (half: number) => `${((7 + Math.floor(half / 2)) % 12) + 1}:${half % 2 ? "30" : "00"}`;
 const place = (day: number, chair: number, at: number, len: number) =>
   ({ "--c": 2 + day * 3 + chair, "--mc": 2 + chair, "--r": 2 + at, "--n": len }) as CSSProperties;
 
@@ -111,7 +109,7 @@ export default function Hero({ data }: { data: HeroData }) {
           <ul className={s.key} aria-hidden="true">
             <li>
               <i />
-              Hygiene and check-ups
+              Hygiene and checkups
             </li>
             <li>
               <i data-k="walk" />
@@ -143,7 +141,7 @@ export default function Hero({ data }: { data: HeroData }) {
           ))}
           {HOURS.map((h, i) => (
             <span key={h} className={s.hour} style={{ "--r": 2 + i * 2 } as CSSProperties}>
-              {String(h).padStart(2, "0")}:00
+              {clock((h - HOURS[0]) * 2)}
             </span>
           ))}
           {PALE.map(([d, c, a, n, walk]) => (

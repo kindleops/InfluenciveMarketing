@@ -1,5 +1,5 @@
 import { Ads, SideList } from "../windows/Ads";
-import { ProductUI, Regions } from "../windows/Art";
+import { Pump, Regions } from "../windows/Art";
 import { Invite, Note } from "../windows/Aside";
 import { Board } from "../windows/Board";
 import { Brand } from "../windows/Brand";
@@ -14,8 +14,7 @@ import { Report } from "../windows/Report";
 import { Run } from "../windows/Run";
 import { Sheet } from "../windows/Sheet";
 import { Icon, Mark } from "../windows/ui";
-import { analytics } from "./combos-seo";
-import { adsApp, runApp } from "./helpers";
+import { adsApp, reportApp, runApp } from "./helpers";
 import type { Demo } from "./types";
 
 /*
@@ -77,7 +76,7 @@ export const SOLUTION_DEMOS: Record<string, Demo> = {
               h1: "Centrifugal pumps for water treatment",
               sub: "Select by flow, head and fluid. Spec sheets for every model.",
               cta: "Request a quote",
-              visual: <ProductUI color="#1e4f7a" />,
+              visual: <Pump color="#1e4f7a" />,
               blocks: [
                 { title: "Selector", body: "Flow and head to a shortlist." },
                 { title: "Spec sheets", body: "Same links as before." },
@@ -231,13 +230,13 @@ export const SOLUTION_DEMOS: Record<string, Demo> = {
           <Run
             app={runApp()}
             meta="Runs on each demo request"
-            trigger={{ app: <Icon name="doc" size={15} />, label: "Demo request", title: "Head of People, 420 employees", from: "Logistics company, Ohio", lines: ["Uses spreadsheets for reviews", "Asked about payroll sync", "Came from the comparison page"] }}
+            trigger={{ app: <Icon name="doc" size={15} />, label: "Demo request", title: "Head of People, 420 employees", from: "Logistics company, Ohio", lines: ["Read the PTO accrual guide, from search", "Runs three shift patterns", "Asked if accrual can differ by site"] }}
             steps={[
               { icon: <Icon name="search" size={14} />, label: "Check the profile", detail: "Size, industry and role match the agreed profile", at: 800, done: "Fits" },
-              { icon: <Icon name="users" size={14} />, label: "Find the account", detail: "Existing account; owned by the Midwest rep", at: 1400, done: "Matched" },
+              { icon: <Icon name="users" size={14} />, label: "Find the owner", detail: "420 staff in Ohio: mid-market, Central", at: 1400, done: "Matched" },
               { icon: <Icon name="calendar" size={14} />, label: "Offer times", detail: "The rep's calendar, within one business day", at: 2000, done: "Booked" },
             ]}
-            result={{ app: <Mark slug="hubspot" size={14} />, label: "CRM", title: "Sales-qualified lead", fields: [{ k: "Owner", v: "Midwest account executive" }, { k: "Source", v: "Organic, comparison page" }, { k: "Stage", v: "Meeting booked", at: 2500 }] }}
+            result={{ app: <Mark slug="hubspot" size={14} />, label: "CRM", title: "Logistics company · 420 seats", fields: [{ k: "Owner", v: "Mid-market AE, Central" }, { k: "Source", v: "Search, PTO accrual guide" }, { k: "Stage", v: "Meeting booked", at: 2500 }] }}
             approve={{ who: "Sales lead", action: "Accept lead", done: "Accepted", rule: "Sales accepts or returns every lead with a reason", at: 2900 }}
           />
         ),
@@ -277,7 +276,7 @@ export const SOLUTION_DEMOS: Record<string, Demo> = {
         view: (
           <Report
             scene="programs"
-            app={analytics(["Pipeline", "Programs"])}
+            app={reportApp(["Pipeline", "Programs"])}
             title="Pipeline by program"
             range="Two quarters"
             filters={["Sales-accepted only", "From the CRM"]}
@@ -288,8 +287,8 @@ export const SOLUTION_DEMOS: Record<string, Demo> = {
             ]}
             chart={{
               label: "Sales-accepted leads",
-              series: [24, 26, 25, 31, 38, 44, 49, 52],
-              compare: [25, 24, 26, 25, 27, 26, 27, 28],
+              series: [24, 26, 25, 31, 38, 44, 47, 49],
+              compare: [19, 20, 19, 20, 21, 20, 21, 22],
               compareLabel: "Prior two quarters",
               xs: ["Jan", "Mar", "May", "Jul"],
               mark: { i: 3, text: "Shared definition live" },
@@ -308,7 +307,7 @@ export const SOLUTION_DEMOS: Record<string, Demo> = {
     ],
   },
 
-  /* A mattress brand: the real number in finance's model, spend that adds nothing, then a holdout. */
+  /* A meal kit brand: the real number in finance's model, spend that adds nothing, then a holdout. */
   "lower-acquisition-cost": {
     tagline: "Without starving growth.",
     label: "Acquisition cost demonstration: a direct-to-consumer brand's cost model, wasted spend and a holdout test",
@@ -334,7 +333,7 @@ export const SOLUTION_DEMOS: Record<string, Demo> = {
             total={["Blended, new customers only", "$900,000", { v: "6,770", to: "4,310", at: 2900 }, { v: "$133", to: "$209", at: 3100, tone: "info" }]}
             formulas={[
               { cell: "C4", text: "=NewCustomers(brand) − returning − would-have-bought", at: 1300 },
-              { cell: "E7", text: "=B7 / C7", at: 3100 },
+              { cell: "D7", text: "=B7 / C7", at: 3100 },
             ]}
             tabs={["By channel", "Payback", "Assumptions"]}
           />
@@ -361,12 +360,12 @@ export const SOLUTION_DEMOS: Record<string, Demo> = {
             account="Thimbleway · US"
             columns={["Goal", "New customers", "Spend"]}
             campaigns={[
-              { name: "Retargeting: site visitors, 30 days", type: "Paid social", on: true, budget: "$2,100/day", goal: "Purchases", result: "1,420", cost: "$61,400", flip: 1100, note: "Most of these buyers were already in checkout; the holdout will confirm." },
-              { name: "Brand search", type: "Search", on: true, budget: "$900/day", goal: "Purchases", result: "2,010", cost: "$24,800", edit: { at: 1700, field: "budget", to: "$400/day" } },
-              { name: "Prospecting: video", type: "Paid social", on: true, budget: "$3,000/day", goal: "New customers", result: "1,880", cost: "$88,900" },
-              { name: "Search: meal kit delivery", type: "Search", on: true, budget: "$1,400/day", goal: "New customers", result: "1,150", cost: "$39,700" },
+              { name: "Retargeting: site visitors, 30 days", type: "Paid social", on: true, budget: "$1,550/day", goal: "Purchases", result: "1,120", cost: "$140,000", flip: 1100, note: "Most of these buyers were already in checkout; the holdout will confirm." },
+              { name: "Brand search", type: "Search", on: true, budget: "$1,050/day", goal: "Purchases", result: "1,840", cost: "$96,000", edit: { at: 1700, field: "budget", to: "$500/day" } },
+              { name: "Prospecting: video", type: "Paid social", on: true, budget: "$4,600/day", goal: "New customers", result: "2,060", cost: "$412,000" },
+              { name: "Search: meal kit delivery", type: "Search", on: true, budget: "$2,100/day", goal: "New customers", result: "1,210", cost: "$188,000" },
             ]}
-            side={<SideList title="Found so far" items={[{ k: "Overlapping retargeting", v: "$61,400", tone: "warn" }, { k: "Brand terms bid up", v: "$14,200", tone: "warn", at: 1800 }, { k: "Discount stacking", v: "$9,600", tone: "warn", at: 2200 }]} />}
+            side={<SideList title="Found so far" items={[{ k: "Overlapping retargeting", v: "$140,000", tone: "warn" }, { k: "Brand terms bid up", v: "$14,200", tone: "warn", at: 1800 }, { k: "Discount stacking", v: "$9,600", tone: "warn", at: 2200 }]} />}
           />
         ),
       },
@@ -447,10 +446,10 @@ export const SOLUTION_DEMOS: Record<string, Demo> = {
             title="Revenue credited by channel, last quarter"
             models={{ from: "Last click", to: "Position-based", at: 1300 }}
             rows={[
-              { channel: "Brand search", a: 410, b: 250, aLabel: "$410k", bLabel: "$250k" },
+              { channel: "Brand search", a: 450, b: 250, aLabel: "$450k", bLabel: "$250k" },
               { channel: "Paid social", a: 120, b: 260, aLabel: "$120k", bLabel: "$260k" },
-              { channel: "Email", a: 210, b: 170, aLabel: "$210k", bLabel: "$170k" },
-              { channel: "Organic search", a: 140, b: 190, aLabel: "$140k", bLabel: "$190k" },
+              { channel: "Email", a: 230, b: 170, aLabel: "$230k", bLabel: "$170k" },
+              { channel: "Organic search", a: 150, b: 190, aLabel: "$150k", bLabel: "$190k" },
               { channel: "Showroom visit", a: 40, b: 120, aLabel: "$40k", bLabel: "$120k" },
             ]}
             paths={[
@@ -472,8 +471,8 @@ export const SOLUTION_DEMOS: Record<string, Demo> = {
             app={{ name: "Experiments", mark: <Icon name="split" size={16} />, nav: ["Tests", "Regions", "Results"] }}
             name="Geo test: paid social paused in 8 markets"
             meta="5 weeks · 16 matched markets"
-            a={{ label: "Paid social on", art: <Regions on color="#5b4636" /> }}
-            b={{ label: "Paid social off", art: <Regions on={false} color="#5b4636" /> }}
+            a={{ label: "Paid social on", art: <Regions on count={16} color="#5b4636" /> }}
+            b={{ label: "Paid social off", art: <Regions on={false} count={16} color="#5b4636" /> }}
             metric={{ label: "Revenue per 1,000 households", prefix: "$", a: 412, b: 351, lowA: 392, highA: 432, lowB: 331, highB: 371, min: 300, max: 460 }}
             result={{ status: "Clear lift", text: "Pausing paid social cost real revenue, more than last click credited. Its budget stays.", at: 2400 }}
           />
@@ -549,7 +548,7 @@ export const SOLUTION_DEMOS: Record<string, Demo> = {
         view: (
           <Report
             scene="read"
-            app={analytics(["Launch", "Segments"])}
+            app={reportApp(["Launch", "Segments"])}
             title="Electrical subcontractors, first eight weeks"
             range="8 weeks"
             filters={["New segment only", "From the CRM"]}
@@ -569,9 +568,9 @@ export const SOLUTION_DEMOS: Record<string, Demo> = {
             table={{
               head: ["Channel", "Demos", "Customers"],
               rows: [
-                { label: "Trade association list", value: "26", delta: "5" },
-                { label: "Search", value: "21", delta: "4" },
-                { label: "Calculator page", value: "17", delta: "2" },
+                { label: "Trade association list", value: "26", delta: "5", tone: "plain" },
+                { label: "Search", value: "21", delta: "4", tone: "plain" },
+                { label: "Calculator page", value: "17", delta: "2", tone: "plain" },
               ],
             }}
           />

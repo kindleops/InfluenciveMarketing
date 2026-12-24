@@ -5,8 +5,26 @@ import { Wordmark } from "@/components/brand/BrandMark";
 import { Button } from "@/components/ui/Button";
 import { SplitText } from "@/components/ui/Typography";
 import { AmbientGlow } from "@/components/ui/Surface";
+import type { ReactNode } from "react";
 import { BackToTop } from "./BackToTop";
+import { FooterFolds } from "./FooterFolds";
 import styles from "./SiteFooter.module.css";
+
+/**
+ * One group of links. On a phone it folds behind its title; from 720px up it
+ * stands open under a plain label, and the fold has no control of its own.
+ */
+function Group({ title, children }: { title: string; children: ReactNode }) {
+  return (
+    <nav aria-label={title} className={styles.col}>
+      <details className={styles.fold} data-footer-fold="">
+        <summary>{title}</summary>
+        <p className="t-label">{title}</p>
+        <ul role="list">{children}</ul>
+      </details>
+    </nav>
+  );
+}
 
 export function SiteFooter() {
   const social = brand.social.filter((s) => s.href);
@@ -53,34 +71,29 @@ export function SiteFooter() {
           </div>
 
           {footerNav.map((group) => (
-            <nav key={group.title} aria-label={group.title} className={styles.col}>
-              <p className="t-label">{group.title}</p>
-              <ul role="list">
-                {group.items.map((item) => (
-                  <li key={item.href + item.label}>
-                    <Link href={item.href} className={styles.link}>
-                      {item.label}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </nav>
+            <Group key={group.title} title={group.title}>
+              {group.items.map((item) => (
+                <li key={item.href + item.label}>
+                  <Link href={item.href} className={styles.link}>
+                    {item.label}
+                  </Link>
+                </li>
+              ))}
+            </Group>
           ))}
 
           {social.length > 0 && (
-            <nav aria-label="Social" className={styles.col}>
-              <p className="t-label">Social</p>
-              <ul role="list">
-                {social.map((s) => (
-                  <li key={s.label}>
-                    <a href={s.href} className={styles.link} target="_blank" rel="noreferrer noopener">
-                      {s.label}
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </nav>
+            <Group title="Social">
+              {social.map((s) => (
+                <li key={s.label}>
+                  <a href={s.href} className={styles.link} target="_blank" rel="noreferrer noopener">
+                    {s.label}
+                  </a>
+                </li>
+              ))}
+            </Group>
           )}
+          <FooterFolds />
         </div>
 
         <div className={styles.base}>

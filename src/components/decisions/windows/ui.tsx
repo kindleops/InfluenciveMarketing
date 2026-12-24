@@ -10,7 +10,7 @@ import w from "./win.module.css";
  */
 
 export type IconName =
-  | "search" | "home" | "chart" | "list" | "user" | "users" | "mail" | "phone" | "bolt" | "check" | "x" | "clock" | "pin" | "star"
+  | "search" | "home" | "chart" | "list" | "user" | "users" | "mail" | "phone" | "device" | "bolt" | "check" | "x" | "clock" | "pin" | "star"
   | "doc" | "tag" | "gear" | "bell" | "grid" | "cart" | "card" | "calendar" | "chat" | "lock" | "link" | "flag" | "eye" | "plus" | "arrow" | "spark" | "shield" | "filter" | "globe" | "layers" | "play" | "pause" | "split" | "inbox" | "image" | "box";
 
 const ICON: Record<IconName, string> = {
@@ -22,6 +22,8 @@ const ICON: Record<IconName, string> = {
   users: "M9 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7Zm-6 9a6 6 0 0 1 12 0M16 4.5a3.5 3.5 0 0 1 0 6.5M18 14a6 6 0 0 1 3 6",
   mail: "M3.5 6.5h17v11h-17Zm0 0L12 13l8.5-6.5",
   phone: "M6.5 3.5h3l1.5 4-2 1.3a11 11 0 0 0 6.2 6.2l1.3-2 4 1.5v3A2 2 0 0 1 18.5 20 15.5 15.5 0 0 1 4 5.5a2 2 0 0 1 2.5-2Z",
+  // A phone as a screen, where "phone" is a call.
+  device: "M9 3.5h6a2 2 0 0 1 2 2v13a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2v-13a2 2 0 0 1 2-2ZM11 17.5h2",
   bolt: "M13 3 5 13.5h6L10 21l8-10.5h-6Z",
   check: "m5 12.5 4.5 4.5L19 7.5",
   x: "M6 6l12 12M18 6 6 18",
@@ -59,18 +61,18 @@ const ICON: Record<IconName, string> = {
 export function Icon({ name, size = 14, stroke = 1.7, className, style }: { name: IconName; size?: number; stroke?: number; className?: string; style?: CSSProperties }) {
   const filled = name === "play" || name === "star";
   return (
-    <svg className={className} style={style} width={size} height={size} viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+    <svg className={className} style={{ flex: "none", ...style }} width={size} height={size} viewBox="0 0 24 24" aria-hidden="true" focusable="false">
       <path d={ICON[name]} fill={filled ? "currentColor" : "none"} stroke={filled ? "none" : "currentColor"} strokeWidth={stroke} strokeLinecap="round" strokeLinejoin="round" />
     </svg>
   );
 }
 
-/** An integration's mark in its owner's color. Marks belong to their owners. */
-export function Mark({ slug, size = 14 }: { slug: LogoSlug; size?: number }) {
+/** An integration's mark in its owner's color, or in white where its app's bar is dark (light). Marks belong to their owners. */
+export function Mark({ slug, size = 14, light = false }: { slug: LogoSlug; size?: number; light?: boolean }) {
   const l = LOGOS[slug];
   return (
     <svg width={size} height={size} viewBox="0 0 24 24" aria-hidden="true" focusable="false" style={{ flex: "none" }}>
-      <path d={l.path} fill={`#${l.hex === "000000" ? "17191d" : l.hex}`} />
+      <path d={l.path} fill={light ? "#fff" : `#${l.hex === "000000" ? "17191d" : l.hex}`} />
     </svg>
   );
 }

@@ -97,7 +97,8 @@ export function compose(site: Site, st: State): PageData[] {
     { ...base, id: "who", kind: "who", name: who.name, path: who.path, blocks: [{ t: "head", title: who.title, lead: who.lead }, { t: "shot", pic: pic(site, "who") }, { t: "rows", items: who.rows }, { t: "band", text: home.band }] },
     { ...base, id: "visit", kind: "visit", name: visit.name, path: visit.path, blocks: [{ t: "head", title: visit.title, lead: visit.lead }, { t: "form", rows: visit.rows, fields: visit.fields }, { t: "shot", pic: pic(site, "visit") }] },
     { ...base, id: "read", kind: "read", name: read.title.length < 26 ? read.title : site.nav[2] === visit.name ? "Reading" : site.nav[2], path: read.path, blocks: [{ t: "head", title: read.title, lead: read.by }, { t: "text", by: read.by, paras: read.paras }, { t: "more", items: list.entries.slice(1, 3).map((x) => ({ name: x.name, line: x.line, pic: of(x) })) }] },
-    { ...base, id: "search", kind: "search", name: "In search", path: "Search listing", blocks: [{ t: "serp", title: short, url: site.host, desc: site.seo.desc }] },
+    // The listing shows no menu and no foot, so a change to either is not a change to it.
+    { menu: [], foot: "", act: "", id: "search", kind: "search", name: "In search", path: "Search listing", blocks: [{ t: "serp", title: short, url: site.host, desc: site.seo.desc }] },
   ];
   if (st.page.on) pages.push(draftPage(site, st, base));
   return pages;

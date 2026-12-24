@@ -9,20 +9,38 @@ import { mobileExtraNav, primaryCta, primaryNav, servicesMenu, signInLink } from
 import { brand } from "@/config/brand";
 import { getLenis } from "@/components/system/SmoothScroll";
 import { openSearch } from "@/components/search/CommandPalette";
+import { useAppleKeys } from "@/components/search/shortcut";
 import { openConsultant } from "@/components/consultant/ConsultantHost";
 import styles from "./SiteHeader.module.css";
+
+function PersonIcon() {
+  return (
+    <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+      <circle cx="8" cy="5.5" r="2.75" stroke="currentColor" strokeWidth="1.4" />
+      <path d="M2.75 13.5c.9-2.3 2.9-3.5 5.25-3.5s4.35 1.2 5.25 3.5" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" />
+    </svg>
+  );
+}
 
 export function SiteHeader() {
   const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
   const [hidden, setHidden] = useState(false);
   const [open, setOpen] = useState(false);
-  // The services flyout is CSS hover/focus driven; after a choice it stays
-  // shut until the pointer (or focus) leaves, so it never lingers over the
-  // page it just opened.
+  // The services flyout is CSS hover/focus driven; after a choice, or Escape,
+  // it stays shut until the pointer or the focus comes back to it, so it never
+  // lingers over the page it just opened.
   const [megaOff, setMegaOff] = useState(false);
+  // The two facts the CSS reads, kept here so the link can say whether its
+  // panel is open.
+  const [megaAt, setMegaAt] = useState({ pointer: false, focus: false });
+  const megaOpen = (megaAt.pointer || megaAt.focus) && !megaOff;
+  const windowLeft = useRef(false);
   const [hl, setHl] = useState<{ x: number; w: number; on: boolean }>({ x: 0, w: 0, on: false });
+  const appleKeys = useAppleKeys();
+  const headerRef = useRef<HTMLElement>(null);
   const listRef = useRef<HTMLUListElement>(null);
+  const megaRef = useRef<HTMLLIElement>(null);
   const menuRef = useRef<HTMLDivElement>(null);
   const toggleRef = useRef<HTMLButtonElement>(null);
 
@@ -54,29 +72,46 @@ export function SiteHeader() {
 
   const close = useCallback(() => setOpen(false), []);
 
+  // A new page puts both menus away. Only a new one: on arrival there is
+  // nothing to close, and a menu opened that early used to shut again.
   const lastPath = useRef(pathname);
   useEffect(() => {
+    if (lastPath.current === pathname) return;
+    lastPath.current = pathname;
     close();
-    if (lastPath.current !== pathname) {
-      lastPath.current = pathname;
-      setMegaOff(true);
-    }
+    setMegaOff(true);
   }, [pathname, close]);
 
   // Once the pointer moves anywhere outside the flyout, it may open again.
   useEffect(() => {
     if (!megaOff) return;
     // Real movement only: hiding the panel makes the browser re-hit-test
-    // under a still pointer, which must not count as leaving.
+    // under a still pointer, which must not count as leaving. And not while
+    // the link still has the focus (it was clicked, or Escape returned to it):
+    // the panel would open by itself over the page.
     const onMove = (e: PointerEvent) => {
       if (!e.movementX && !e.movementY) return;
-      if (!(e.target as Element | null)?.closest?.(`.${styles.hasMenu}`)) setMegaOff(false);
+      const item = megaRef.current;
+      if (!item?.contains(e.target as Node) && !item?.contains(document.activeElement)) setMegaOff(false);
     };
     window.addEventListener("pointermove", onMove, { passive: true });
     return () => window.removeEventListener("pointermove", onMove);
   }, [megaOff]);
 
-  // Menu: lock scroll, trap focus, close on Escape.
+  // Escape shuts the flyout. From inside it, focus returns to Services, and
+  // the next Tab moves on to the next link instead of through the panel.
+  useEffect(() => {
+    if (!megaOpen) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== "Escape") return;
+      setMegaOff(true);
+      if (megaRef.current?.contains(document.activeElement)) megaRef.current.querySelector("a")?.focus();
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [megaOpen]);
+
+  // Menu: lock scroll, keep the page behind out of reach, close on Escape.
   useEffect(() => {
     const lenis = getLenis();
     if (!open) {
@@ -86,37 +121,50 @@ export function SiteHeader() {
     }
     lenis?.stop();
     document.documentElement.style.overflow = "hidden";
-    const menu = menuRef.current;
-    const focusables = () =>
-      Array.from(menu?.querySelectorAll<HTMLElement>("a[href], button:not([disabled])") ?? []).concat(
-        toggleRef.current ? [toggleRef.current] : [],
-      );
-    focusables()[0]?.focus();
+    // The bar stays in use above the menu, so the two make one round of stops:
+    // logo, search, Close, then the menu from top to bottom.
+    const parts = [headerRef.current, menuRef.current];
+    const stops = () =>
+      parts
+        .flatMap((el) => Array.from(el?.querySelectorAll<HTMLElement>("a[href], button:not([disabled])") ?? []))
+        .filter((el) => el.getClientRects().length > 0);
+    const behind = Array.from(headerRef.current?.parentElement?.children ?? []).filter(
+      (el): el is HTMLElement => el instanceof HTMLElement && el.matches("main, footer, .skip-link"),
+    );
+    behind.forEach((el) => (el.inert = true));
+    menuRef.current?.querySelector<HTMLElement>("a[href]")?.focus();
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
         setOpen(false);
         toggleRef.current?.focus();
       }
       if (e.key === "Tab") {
-        const items = focusables();
-        const first = items[0];
-        const lastItem = items[items.length - 1];
-        if (e.shiftKey && document.activeElement === first) {
-          e.preventDefault();
-          lastItem?.focus();
-        } else if (!e.shiftKey && document.activeElement === lastItem) {
-          e.preventDefault();
-          first?.focus();
-        }
+        const items = stops();
+        const at = items.indexOf(document.activeElement as HTMLElement);
+        const past = e.shiftKey ? at <= 0 : at === items.length - 1;
+        if (!past) return;
+        e.preventDefault();
+        items[e.shiftKey ? items.length - 1 : 0]?.focus();
       }
     };
+    // A link to the page already on screen brings no new page to close the menu.
+    const onClick = (e: MouseEvent) => {
+      if ((e.target as Element).closest?.("a")?.pathname === window.location.pathname) close();
+    };
+    // A tablet turned on its side gets the wide bar, which has no menu.
+    const wide = window.matchMedia("(min-width: 1081px)");
     window.addEventListener("keydown", onKey);
+    window.addEventListener("click", onClick);
+    wide.addEventListener("change", close);
     return () => {
       window.removeEventListener("keydown", onKey);
+      window.removeEventListener("click", onClick);
+      wide.removeEventListener("change", close);
+      behind.forEach((el) => (el.inert = false));
       document.documentElement.style.removeProperty("overflow");
       lenis?.start();
     };
-  }, [open]);
+  }, [open, close]);
 
   const moveHighlight = (el: HTMLElement) => {
     const list = listRef.current;
@@ -128,13 +176,48 @@ export function SiteHeader() {
 
   const isActive = (href: string) => pathname === href || pathname.startsWith(href + "/");
 
+  const flyout = {
+    ref: megaRef,
+    "data-off": megaOff || undefined,
+    onPointerEnter: (e: React.PointerEvent) => {
+      if (e.pointerType === "touch") return;
+      setMegaAt((v) => ({ ...v, pointer: true }));
+      setMegaOff(false);
+    },
+    onPointerLeave: () => setMegaAt((v) => ({ ...v, pointer: false })),
+    onFocus: (e: React.FocusEvent<HTMLLIElement>) => {
+      // Coming back to this window is not arriving at the link.
+      const back = windowLeft.current;
+      windowLeft.current = false;
+      if (back || e.currentTarget.contains(e.relatedTarget as Node)) return;
+      setMegaAt((v) => ({ ...v, focus: true }));
+      setMegaOff(false);
+    },
+    onBlur: (e: React.FocusEvent<HTMLLIElement>) => {
+      windowLeft.current = e.target === document.activeElement;
+      if (windowLeft.current || e.currentTarget.contains(e.relatedTarget as Node)) return;
+      setMegaAt((v) => ({ ...v, focus: false }));
+      setMegaOff(false);
+    },
+    onClick: (e: React.MouseEvent) => {
+      const link = (e.target as HTMLElement).closest("a");
+      if (!link) return;
+      setMegaOff(true);
+      // A link in the panel loses the focus as the panel goes.
+      if (link.closest("#services-menu")) setMegaAt((v) => ({ ...v, focus: false }));
+    },
+  };
+
   return (
     <>
       <header
+        ref={headerRef}
         className={styles.header}
         data-scrolled={scrolled || undefined}
         data-hidden={(hidden && !open) || undefined}
         data-open={open || undefined}
+        // Focus is never on something out of sight: a Tab into the hidden bar brings it back.
+        onFocus={() => setHidden(false)}
       >
         <div className={styles.bar}>
           <span className={styles.material} aria-hidden="true" />
@@ -155,25 +238,13 @@ export function SiteHeader() {
                 <li
                   key={item.href}
                   className={item.href === "/services" ? styles.hasMenu : undefined}
-                  {...(item.href === "/services"
-                    ? {
-                        "data-off": megaOff || undefined,
-                        onFocus: (e: React.FocusEvent<HTMLLIElement>) => {
-                          if (!e.currentTarget.contains(e.relatedTarget as Node)) setMegaOff(false);
-                        },
-                        onBlur: (e: React.FocusEvent<HTMLLIElement>) => {
-                          if (!e.currentTarget.contains(e.relatedTarget as Node)) setMegaOff(false);
-                        },
-                        onClick: (e: React.MouseEvent) => {
-                          if ((e.target as HTMLElement).closest("a")) setMegaOff(true);
-                        },
-                      }
-                    : {})}
+                  {...(item.href === "/services" ? flyout : {})}
                 >
                   <Link
                     href={item.href}
                     className={styles.link}
                     aria-current={isActive(item.href) ? "page" : undefined}
+                    {...(item.href === "/services" ? { "aria-expanded": megaOpen, "aria-controls": "services-menu" } : {})}
                     onPointerEnter={(e) => moveHighlight(e.currentTarget)}
                     onFocus={(e) => moveHighlight(e.currentTarget)}
                     onBlur={() => setHl((h) => ({ ...h, on: false }))}
@@ -186,7 +257,7 @@ export function SiteHeader() {
                     )}
                   </Link>
                   {item.href === "/services" && (
-                    <div className={styles.mega}>
+                    <div id="services-menu" className={styles.mega}>
                       <div className={styles.megaInner}>
                         {servicesMenu.map((g) => (
                           <div key={g.title} className={styles.megaCol} data-group={g.title}>
@@ -221,7 +292,13 @@ export function SiteHeader() {
           </nav>
 
           <div className={styles.actions}>
-            <button type="button" className={styles.search} onClick={openSearch} aria-label="Search the site" aria-keyshortcuts="Meta+K Control+K">
+            <button
+              type="button"
+              className={styles.search}
+              onClick={openSearch}
+              aria-label="Search the site"
+              aria-keyshortcuts="Meta+K Control+K"
+            >
               <svg width="15" height="15" viewBox="0 0 18 18" fill="none" aria-hidden="true">
                 <circle cx="8" cy="8" r="5.5" stroke="currentColor" strokeWidth="1.6" />
                 <path d="m12.2 12.2 3.6 3.6" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
@@ -229,7 +306,7 @@ export function SiteHeader() {
               <span className={styles.searchLabel} aria-hidden="true">
                 Search
               </span>
-              <kbd className={styles.searchKey} aria-hidden="true">
+              <kbd className={styles.searchKey} data-ctrl={!appleKeys || undefined} aria-hidden="true">
                 ⌘K
               </kbd>
             </button>
@@ -238,10 +315,7 @@ export function SiteHeader() {
               Ask
             </button>
             <Link href={signInLink.href} className={styles.signIn} aria-current={isActive(signInLink.href) ? "page" : undefined}>
-              <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-                <circle cx="8" cy="5.5" r="2.75" stroke="currentColor" strokeWidth="1.4" />
-                <path d="M2.75 13.5c.9-2.3 2.9-3.5 5.25-3.5s4.35 1.2 5.25 3.5" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" />
-              </svg>
+              <PersonIcon />
               <span className={styles.signInLabel}>{signInLink.label}</span>
             </Link>
             <Button href={primaryCta.href} size="md" arrow magnetic className={styles.cta}>
@@ -276,54 +350,49 @@ export function SiteHeader() {
         aria-hidden={!open}
         inert={!open}
         role="dialog"
-        aria-modal="true"
         aria-label="Site menu"
       >
         <div className={styles.menuLight} aria-hidden="true" />
         <nav aria-label="Mobile" className={styles.menuInner}>
-          <ul role="list" className={styles.menuList}>
-            {primaryNav.map((item, i) => (
-              <li key={item.href} style={{ "--i": i } as CSSProperties}>
-                <Link href={item.href} className={styles.menuLink} aria-current={isActive(item.href) ? "page" : undefined}>
-                  <span className={styles.menuLabel}>{item.label}</span>
-                  <span className={styles.menuDesc}>{item.description}</span>
-                </Link>
-              </li>
-            ))}
-            {mobileExtraNav.map((item, n) => (
-              <li key={item.href} style={{ "--i": primaryNav.length + n } as CSSProperties}>
-                <Link href={item.href} className={styles.menuLink} aria-current={isActive(item.href) ? "page" : undefined}>
-                  <span className={styles.menuLabel}>{item.label}</span>
-                  <span className={styles.menuDesc}>{item.description}</span>
-                </Link>
-              </li>
-            ))}
-          </ul>
+          <div className={styles.menuScroll} data-lenis-prevent="">
+            <ul role="list" className={styles.menuList}>
+              {[...primaryNav, ...mobileExtraNav].map((item, i) => (
+                <li key={item.href} style={{ "--i": i } as CSSProperties}>
+                  <Link href={item.href} className={styles.menuLink} aria-current={isActive(item.href) ? "page" : undefined}>
+                    {item.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+            {brand.email && (
+              <a href={`mailto:${brand.email}`} className={styles.menuEmail}>
+                {brand.email}
+              </a>
+            )}
+          </div>
           <div className={styles.menuFoot} style={{ "--i": primaryNav.length + mobileExtraNav.length } as CSSProperties}>
             <Button href={primaryCta.href} size="lg" arrow className={styles.menuCta}>
               {primaryCta.label}
             </Button>
             <button
               type="button"
-              className={styles.menuSignIn}
+              className={styles.menuPill}
               aria-haspopup="dialog"
               onClick={() => {
                 setOpen(false);
+                // The panel gives focus back to whatever opened it, and this
+                // button is about to leave with the menu.
+                toggleRef.current?.focus();
                 openConsultant();
               }}
             >
-              <span>Ask {brand.name} Intelligence</span>
-              <span className={styles.menuSignInHint}>Find what fits your business</span>
+              <span className={styles.askOrb} aria-hidden="true" />
+              Ask Intelligence
             </button>
-            <Link href={signInLink.href} className={styles.menuSignIn}>
-              <span>Client sign in</span>
-              <span className={styles.menuSignInHint}>Projects, approvals and invoices</span>
+            <Link href={signInLink.href} className={styles.menuPill} aria-current={isActive(signInLink.href) ? "page" : undefined}>
+              <PersonIcon />
+              {signInLink.label}
             </Link>
-            {brand.email && (
-              <a href={`mailto:${brand.email}`} className={styles.menuEmail}>
-                {brand.email}
-              </a>
-            )}
           </div>
         </nav>
       </div>

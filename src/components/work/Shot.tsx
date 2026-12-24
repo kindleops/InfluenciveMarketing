@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import type { WorkShot } from "@/content/work";
 
 /** Intrinsic sizes of the published captures (see src/content/work/products.ts). */
@@ -13,7 +14,7 @@ export function shotNamed(shots: WorkShot[] | undefined, name: string | undefine
  * A published capture: WebP in two renditions, sized so the box is reserved
  * before it loads. Lazy unless `eager`.
  */
-export function ShotImg({ shot, sizes, eager = false, className }: { shot: WorkShot; sizes: string; eager?: boolean; className?: string }) {
+export function ShotImg({ shot, sizes, eager = false, className, style }: { shot: WorkShot; sizes: string; eager?: boolean; className?: string; style?: CSSProperties }) {
   const { w, h, sm } = shotSize(shot);
   return (
     // eslint-disable-next-line @next/next/no-img-element -- pre-sized static captures, already WebP in two renditions
@@ -27,6 +28,7 @@ export function ShotImg({ shot, sizes, eager = false, className }: { shot: WorkS
       loading={eager ? "eager" : "lazy"}
       decoding="async"
       className={className}
+      style={style}
     />
   );
 }

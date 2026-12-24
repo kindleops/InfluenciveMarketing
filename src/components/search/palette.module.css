@@ -15,6 +15,9 @@
   width: min(100%, 44rem);
   max-height: min(72vh, 40rem);
   display: grid;
+  /* One column that may not grow with its content: the longest title used to
+     push every row past the edge of a phone. */
+  grid-template-columns: minmax(0, 1fr);
   grid-template-rows: auto auto minmax(0, 1fr) auto;
   overflow: hidden;
 }
@@ -38,6 +41,32 @@
 }
 .field input::placeholder {
   color: var(--text-faint);
+}
+/* Close: the "esc" key at a desk, a button the size of a thumb on a touch
+   screen. Its reach is wider than the key it draws. */
+.close {
+  position: relative;
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+}
+.close::after {
+  content: "";
+  position: absolute;
+  inset: -12px -8px;
+}
+.close svg {
+  display: none;
+}
+.close:focus-visible {
+  outline: 2px solid var(--brand-bright);
+  outline-offset: 3px;
 }
 .panel kbd {
   display: inline-grid;
@@ -141,18 +170,67 @@
   align-items: center;
   gap: 0.3rem;
 }
+@media (max-width: 599px), (hover: none) {
+  .field {
+    padding-block: 0.5rem;
+    padding-right: 0.5rem;
+  }
+  .close {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    color: var(--text-secondary);
+    background: rgb(255 255 255 / 0.05);
+    box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.1);
+  }
+  .close::after {
+    content: none;
+  }
+  .close kbd {
+    display: none;
+  }
+  .close svg {
+    display: block;
+  }
+  .foot {
+    display: none;
+  }
+}
+/* On a phone the panel takes the top of the screen and ends above the
+   keyboard; the palette keeps --view-* on the part that is really visible. */
 @media (max-width: 599px) {
+  .scrim {
+    padding: calc(var(--view-top, 0px) + max(10px, env(safe-area-inset-top))) 10px 0;
+  }
+  .panel {
+    max-height: calc(var(--view-h, 100svh) - 20px - env(safe-area-inset-top));
+  }
+  /* A deeper ground than at a desk: here the panel lies on the page's own
+     words, and they could be read between the results. */
+  .panel.panel[data-liquid] {
+    --g-fill: rgb(14 16 22 / 0.9);
+  }
+  .label {
+    font-size: var(--fs-label);
+  }
   .row {
     grid-template-columns: minmax(0, 1fr) auto;
   }
-  .kind {
-    grid-row: auto;
+  .title {
+    grid-row: 1;
     grid-column: 1;
+  }
+  .kind {
+    grid-row: 1;
+    grid-column: 2;
+    font-size: var(--fs-label);
+    letter-spacing: 0.06em;
   }
   .summary {
-    grid-column: 1;
+    grid-row: 2;
+    grid-column: 1 / -1;
   }
-  .foot {
+  .enter {
     display: none;
   }
 }

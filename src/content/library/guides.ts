@@ -393,7 +393,7 @@ export const guides: Guide[] = [
       { type: "callout", title: "Only use proof you can stand behind", text: "Real reviews, real customer names with permission, real certifications. Invented urgency — countdown timers that reset, stock warnings that aren't true — erodes trust once noticed and can run afoul of advertising and consumer protection rules." },
       { type: "h2", text: "Speed is part of the offer" },
       { type: "p", text: "Every paid click is bought before the page loads. If the page is slow, some of those visitors are gone before they see anything. Google's Core Web Vitals give a useful standard: a good experience means Largest Contentful Paint within 2.5 seconds, Interaction to Next Paint within 200 milliseconds and Cumulative Layout Shift of 0.1 or less, measured at the 75th percentile of real page loads. Landing pages often fail these for avoidable reasons:" },
-      { type: "checklist", items: [
+      { type: "list", items: [
         "Hero images and background video that are far larger than the space they fill.",
         "Tag managers carrying scripts for tools nobody uses anymore.",
         "Third-party widgets — chat, heatmaps, review embeds — loading before the main content.",

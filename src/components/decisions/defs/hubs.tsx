@@ -236,6 +236,8 @@ export const ALTERNATIVES_HUB: Demo = {
           scene="team"
           app={{ name: "Calendar", mark: <Icon name="calendar" size={16} />, color: "#1a73e8" }}
           day="Marketing manager · week of Apr 6"
+          view="Week"
+          phone={[1, 2, 3]}
           cols={[{ name: "Mon" }, { name: "Tue" }, { name: "Wed" }, { name: "Thu" }, { name: "Fri" }]}
           hours={["9 AM", "10 AM", "11 AM", "12 PM", "1 PM", "2 PM", "3 PM"]}
           slots={[
@@ -298,7 +300,7 @@ export const ALTERNATIVES_HUB: Demo = {
             kicker: "Home",
             title: "Stoneware made by hand",
             lines: ["Mugs, bowls and serving pieces, thrown and glazed in the studio.", "Classes on weekday evenings."],
-            art: <StillLife kind="jar" bg="#ece3d4" accent="#9a5b34" />,
+            art: <StillLife kind="stoneware" bg="#ece3d4" accent="#9a5b34" />,
           }}
           fields={[
             { k: "Search title", v: "Home", to: "Handmade stoneware mugs and bowls", at: 1200 },

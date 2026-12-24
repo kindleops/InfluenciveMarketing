@@ -12,7 +12,7 @@ const QUESTIONS = ["What is this, and is it for me?", "Why should I believe it?"
 
 export function LandingPlate({ bare }: { bare?: boolean }) {
   return (
-    <Plate label="An ad's promise and the landing page that keeps it" caption="The headline repeats the ad’s promise; the page answers the visitor’s questions in the order they ask them." bare={bare}>
+    <Plate label="An ad’s promise and the landing page that keeps it" caption="The headline repeats the ad’s promise; the page answers the visitor’s questions in the order they ask them." bare={bare}>
       <div className={s.stage}>
         <div className={s.ad}>
           <span className={s.adMeta}>

@@ -92,10 +92,26 @@
 .brandLink {
   justify-self: start;
 }
-.col {
-  display: grid;
-  gap: var(--space-4);
-  align-content: start;
+.col :global(.t-label) {
+  margin-bottom: var(--space-4);
+}
+/* From 720px up a group stands open whatever its state, and its label is
+   plain text. A browser that cannot reach inside a closed <details> shows the
+   title as a control instead, until FooterFolds opens the group. */
+@media (min-width: 720px) {
+  .fold::details-content {
+    content-visibility: visible;
+  }
+  .fold > summary {
+    display: none;
+  }
+}
+@supports not selector(::details-content) {
+  @media (min-width: 720px) {
+    .fold:not([open]) > summary {
+      display: list-item;
+    }
+  }
 }
 /* Column headings are plain small type, not tracked capitals. */
 .col :global(.t-label) {
@@ -136,6 +152,97 @@
   }
 }
 
+/* On a phone the groups fold: four titles, each a full row for the thumb, in
+   place of forty-two links. */
+@media (max-width: 719.98px) {
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+    padding-block: var(--space-7) 0;
+  }
+  .brandCol {
+    padding-bottom: var(--space-7);
+  }
+  /* The wordmark's touch height, without moving anything around it. */
+  .brandLink {
+    padding-block: 9px;
+    margin-block: -9px;
+  }
+  .col {
+    border-top: 1px solid var(--border-hairline);
+  }
+  .col :global(.t-label) {
+    display: none;
+  }
+  .fold > summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 56px;
+    list-style: none;
+    font-size: 1.0625rem;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    color: var(--text-primary);
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .fold > summary::-webkit-details-marker {
+    display: none;
+  }
+  .fold > summary::after {
+    content: "";
+    width: 8px;
+    height: 8px;
+    margin: 0 4px 4px;
+    border: solid var(--text-muted);
+    border-width: 0 1.5px 1.5px 0;
+    rotate: 45deg;
+    transition:
+      rotate var(--dur-ui) var(--ease-out),
+      margin var(--dur-ui) var(--ease-out);
+  }
+  .fold[open] > summary::after {
+    margin-block: 4px 0;
+    rotate: 225deg;
+  }
+  .fold > summary:focus-visible {
+    outline: 2px solid var(--brand-bright);
+    outline-offset: 2px;
+    border-radius: 6px;
+  }
+  .fold {
+    interpolate-size: allow-keywords;
+  }
+  .fold::details-content {
+    height: 0;
+    overflow: clip;
+    transition:
+      height var(--dur-ui) var(--ease-out),
+      content-visibility var(--dur-ui) allow-discrete;
+  }
+  .fold[open]::details-content {
+    height: auto;
+  }
+  .col ul {
+    grid-template-columns: repeat(auto-fill, minmax(9rem, 1fr));
+    column-gap: var(--space-4);
+    padding-bottom: var(--space-5);
+  }
+  .col .link {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    padding-block: 0.25rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fold::details-content,
+  .fold > summary::after {
+    transition: none;
+  }
+}
+
 .base {
   display: flex;
   flex-wrap: wrap;
@@ -149,6 +256,21 @@
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-5);
+}
+
+@media (max-width: 719.98px) {
+  .base {
+    gap: var(--space-1) var(--space-5);
+    padding-block: var(--space-4) calc(var(--space-6) + env(safe-area-inset-bottom));
+  }
+  .base :global(.t-micro) {
+    font-size: var(--fs-label);
+  }
+  .legal .link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
 }
 
 /* The horizon: the positioning at architectural scale, set into the floor
@@ -188,4 +310,10 @@
   height: 0.14em;
   border-radius: 50%;
   background: rgb(255 255 255 / 0.175);
+}
+/* A phone has read these four words on the page above. */
+@media (max-width: 719.98px) {
+  .horizon {
+    display: none;
+  }
 }

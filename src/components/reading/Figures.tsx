@@ -2,6 +2,7 @@ import type { CSSProperties } from "react";
 import type { Figure as FigureSpec } from "@/content/library/types";
 import { InView } from "./InView";
 import { Model } from "./Model";
+import { curly } from "./typeset";
 import s from "./figure.module.css";
 
 /*
@@ -27,12 +28,12 @@ export function Figure({ n, title, caption, figure }: { n: number; title: string
         {figure.kind === "calculator" && <span className={s.flag}>Your numbers</span>}
       </header>
       <p id={`${id}-title`} className={s.title}>
-        {title}
+        {curly(title)}
       </p>
       <InView className={s.body}>
         <Body figure={figure} />
       </InView>
-      <figcaption className={s.caption}>{caption}</figcaption>
+      <figcaption className={s.caption}>{curly(caption)}</figcaption>
     </figure>
   );
 }
@@ -45,8 +46,8 @@ function Body({ figure: f }: { figure: FigureSpec }) {
           {f.steps.map((st, i) => (
             <li key={st.label} style={{ "--i": i } as CSSProperties}>
               <span className={s.node} aria-hidden="true" />
-              <b>{st.label}</b>
-              <span>{st.detail}</span>
+              <b>{curly(st.label)}</b>
+              <span>{curly(st.detail)}</span>
             </li>
           ))}
         </ol>
@@ -81,8 +82,8 @@ function Body({ figure: f }: { figure: FigureSpec }) {
                 <tr key={p.label} style={{ "--i": i } as CSSProperties}>
                   <th scope="row">
                     <span className={s.key} aria-hidden="true" />
-                    {p.label}
-                    <small>{p.detail}</small>
+                    {curly(p.label)}
+                    <small>{curly(p.detail)}</small>
                   </th>
                   <td className={s.share}>{p.value}</td>
                   <td className={s.amt}>{total ? money((total * p.value) / 100) : ""}</td>
@@ -111,14 +112,16 @@ function Body({ figure: f }: { figure: FigureSpec }) {
             {f.rows.map((r, i) => (
               <tr key={r.label} data-mark={r.note ? "" : undefined} style={{ "--i": i } as CSSProperties}>
                 <th scope="row">
-                  {r.label}
-                  {r.note && <small>{r.note}</small>}
+                  {curly(r.label)}
+                  {r.note && <small>{curly(r.note)}</small>}
                 </th>
                 <td>
-                  <span className={s.track} aria-hidden="true">
-                    <span style={{ "--w": r.value / max } as CSSProperties} />
+                  <span className={s.bar}>
+                    <span className={s.track} aria-hidden="true">
+                      <span style={{ "--w": r.value / max } as CSSProperties} />
+                    </span>
+                    <span className={s.val}>{fmt(r.value)}</span>
                   </span>
-                  <span className={s.val}>{fmt(r.value)}</span>
                 </td>
               </tr>
             ))}
@@ -132,12 +135,12 @@ function Body({ figure: f }: { figure: FigureSpec }) {
         <ol className={s.formula} role="list">
           {f.lines.map((l, i) => (
             <li key={l.label} style={{ "--i": i } as CSSProperties}>
-              <b>{l.label}</b>
+              <b>{curly(l.label)}</b>
               <span className={s.expr}>
                 <span className="sr-only">equals </span>
-                {l.expr}
+                {curly(l.expr)}
               </span>
-              <span className={s.means}>{l.means}</span>
+              <span className={s.means}>{curly(l.means)}</span>
             </li>
           ))}
         </ol>
@@ -154,21 +157,21 @@ function Body({ figure: f }: { figure: FigureSpec }) {
       return (
         <div className={s.matrix}>
           <span className={s.yAxis} aria-hidden="true">
-            <span>{f.y[1]}</span>
-            <span>{f.y[0]}</span>
+            <span>{curly(f.y[1])}</span>
+            <span>{curly(f.y[0])}</span>
           </span>
           <ul className={s.quads} role="list">
             {quads.map(([q, where], i) => (
               <li key={q.label} style={{ "--i": i } as CSSProperties}>
-                <span className={s.where}>{where}</span>
-                <b>{q.label}</b>
-                <span>{q.detail}</span>
+                <span className={s.where}>{curly(where)}</span>
+                <b>{curly(q.label)}</b>
+                <span>{curly(q.detail)}</span>
               </li>
             ))}
           </ul>
           <span className={s.xAxis} aria-hidden="true">
-            <span>{f.x[0]}</span>
-            <span>{f.x[1]}</span>
+            <span>{curly(f.x[0])}</span>
+            <span>{curly(f.x[1])}</span>
           </span>
         </div>
       );

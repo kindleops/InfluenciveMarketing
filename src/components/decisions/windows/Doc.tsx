@@ -73,7 +73,7 @@ export function Doc({
             );
           })}
         </div>
-        <div className={s.margin}>
+        <div className={s.margin} data-comments={comments.length ? "" : undefined}>
           {comments.map((c, i) => (
             <div key={i} className={`${s.comment} ${m.rise}`} style={at(c.at)} data-resolved={c.resolve ? "" : undefined}>
               <div className={s.who}>

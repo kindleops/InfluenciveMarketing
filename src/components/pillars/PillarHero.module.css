@@ -584,6 +584,13 @@
   }
 }
 
+/* The last two points stand too close here for two names on one line: the last goes under it. */
+@media (max-width: 679px) {
+  .stage[data-now] span {
+    translate: 0 1.35rem;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .elev path,
   .elevM path,

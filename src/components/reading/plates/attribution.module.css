@@ -62,6 +62,7 @@
 }
 .touches li {
   display: grid;
+  align-content: start;
   gap: 2px;
   min-width: 0;
   font-size: 13px;

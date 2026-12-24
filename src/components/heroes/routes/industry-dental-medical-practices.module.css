@@ -142,9 +142,10 @@
 .hour {
   grid-column: 1;
   grid-row: var(--r) / span 2;
-  margin-top: -0.45rem;
+  margin-top: -0.55rem;
   font-family: var(--font-mono);
-  font-size: 0.625rem;
+  font-size: 0.75rem;
+  letter-spacing: -0.02em;
   font-variant-numeric: tabular-nums;
   color: var(--text-muted);
 }

@@ -13,7 +13,7 @@ import { Serp } from "../windows/Serp";
 import { Sheet } from "../windows/Sheet";
 import { Speed } from "../windows/Speed";
 import { Icon, Mark } from "../windows/ui";
-import { analytics } from "./combos-seo";
+import { reportApp } from "./helpers";
 import type { Demo } from "./types";
 
 /*
@@ -66,7 +66,7 @@ export const COMPARE_DEMOS: Record<string, Demo> = {
         view: (
           <Report
             scene="stop"
-            app={analytics(["Acquisition", "Channels"])}
+            app={reportApp(["Acquisition", "Channels"])}
             title="Clicks by channel, before and after a budget pause"
             range="12 weeks"
             filters={["Paid search and organic"]}
@@ -81,14 +81,14 @@ export const COMPARE_DEMOS: Record<string, Demo> = {
               compare: [26, 26, 27, 27, 28, 28, 29, 30, 31, 31, 32, 33],
               compareLabel: "Organic clicks",
               xs: ["Sep", "Oct", "Nov"],
-              mark: { i: 7, text: "Budget paused" },
+              mark: { i: 6, text: "Budget paused", low: true },
             }}
             table={{
               head: ["Trait", "Paid search", "Organic"],
               rows: [
-                { label: "First results", value: "Same day", delta: "Months" },
-                { label: "When you stop", value: "Stops", delta: "Decays slowly" },
-                { label: "What you keep", value: "Data", delta: "Pages" },
+                { label: "First results", value: "Same day", delta: "Months", tone: "plain" },
+                { label: "When you stop", value: "Stops", delta: "Decays slowly", tone: "plain" },
+                { label: "What you keep", value: "Data", delta: "Pages", tone: "plain" },
               ],
             }}
           />
@@ -446,6 +446,8 @@ export const ALTERNATIVE_DEMOS: Record<string, Demo> = {
             app={{ name: "Marketing calendar", mark: <Icon name="calendar" size={16} />, color: "#3a4a8c" }}
             day="A month of the first year"
             views={["Week", "Month"]}
+            view="Month"
+            phone={[0, 1, 2]}
             cols={[
               { name: "First hire", sub: "In-house" },
               { name: "Agency", sub: "Paid search" },
@@ -505,9 +507,9 @@ export const ALTERNATIVE_DEMOS: Record<string, Demo> = {
             title="Last year's agency work, reassigned"
             meta="Same goals"
             columns={[
-              { name: "Specialists", cards: [card("Paid media", "Specialists", THEM, { arrive: 1000 })] },
+              { name: "Outside specialists", cards: [card("Paid media", "Specialist", THEM, { arrive: 1000 }), card("Design", "Freelancer", "#d6e6d6", { arrive: 2000 })] },
               { name: "Fractional", cards: [card("Plan and budget", "Fractional", THIRD, { arrive: 1500 })] },
-              { name: "In-house", cards: [card("Social and email", "In-house", YOU), card("Design", "Freelancer", "#d6e6d6", { arrive: 2000 })] },
+              { name: "In-house", cards: [card("Social and email", "In-house", YOU)] },
             ]}
             side={{ title: "Trade-off", items: [{ k: "Depth", v: "Higher" }, { k: "Coordination", v: "More yours" }, { k: "One contract", v: "No" }] }}
           />
@@ -571,9 +573,9 @@ export const ALTERNATIVE_DEMOS: Record<string, Demo> = {
             ]}
             items={[
               { title: "Compress gallery images", detail: "Upload smaller files", who: "Yes, in the builder", tone: "good", at: 1700 },
-              { title: "Reduce unused JavaScript", detail: "Template and app scripts load on every page", who: "No: the platform's code", tone: "bad", at: 2200 },
-              { title: "Third-party code blocks the page", detail: "The booking app's widget", who: "Partly: swap the app", tone: "warn", at: 2700 },
-              { title: "Serve a client portal", detail: "Logins and shared files", who: "Not supported", tone: "bad", at: 3200 },
+              { title: "Serve a client portal", detail: "Logins and shared files", who: "Not supported", tone: "bad", at: 2200 },
+              { title: "Reduce unused JavaScript", detail: "Template and app scripts load on every page", who: "No: the platform's code", tone: "bad", at: 2700 },
+              { title: "Third-party code blocks the page", detail: "The booking app's widget", who: "Partly: swap the app", tone: "warn", at: 3200 },
             ]}
           />
         ),
@@ -612,7 +614,7 @@ export const ALTERNATIVE_DEMOS: Record<string, Demo> = {
         duration: 5000,
         view: (
           <Record
-            app={{ name: "Contractors", mark: <Mark slug="notion" size={16} />, color: "#2b2b2b" }}
+            app={{ name: "Contractors", mark: <Mark slug="notion" size={16} light />, color: "#2b2b2b" }}
             nav={["People", "Projects", "Contracts", "Invoices"]}
             navOn={0}
             tabs={["Checks", "Work", "Notes", "Files"]}

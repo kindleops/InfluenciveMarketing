@@ -18,25 +18,25 @@ import s from "./industry-home-services.module.css";
 
 type Inq = { ch: "CALL" | "FORM" | "LSA" | "TEXT"; what: string; where: string; tag: string; hold?: boolean; x: number; y: number };
 const INQ: Inq[] = [
-  { ch: "CALL", what: "Furnace won't ignite", where: "Orchard", tag: "Answered · booked 11:30", x: 360, y: 205 },
+  { ch: "CALL", what: "Furnace won’t ignite", where: "Orchard", tag: "Answered · booked 11:30", x: 360, y: 205 },
   { ch: "FORM", what: "Water heater quote", where: "North", tag: "Estimate sent", x: 140, y: 92 },
-  { ch: "LSA", what: "AC not cooling, upstairs", where: "Harbour", tag: "Fee waiver held", hold: true, x: 395, y: 98 },
+  { ch: "LSA", what: "No heat upstairs", where: "Harbor", tag: "Fee waiver held", hold: true, x: 395, y: 98 },
   { ch: "TEXT", what: "Missed call, texted back", where: "Central", tag: "Replied in 40 s", x: 170, y: 215 },
   { ch: "CALL", what: "Burst pipe under sink", where: "Station", tag: "Dispatched · Marco L.", x: 300, y: 292 },
-  { ch: "CALL", what: "Duct cleaning, 2 floors", where: "Orchard", tag: "Booked Fri 08:00", x: 430, y: 230 },
-  { ch: "FORM", what: "Thermostat install", where: "North", tag: "Booked Thu 14:00", x: 95, y: 120 },
+  { ch: "CALL", what: "Duct cleaning, 2 floors", where: "Orchard", tag: "Booked Fri 8 am", x: 430, y: 230 },
+  { ch: "FORM", what: "Thermostat install", where: "North", tag: "Booked Thu 2 pm", x: 95, y: 120 },
   { ch: "LSA", what: "Out of area", where: "—", tag: "Lead disputed", x: 500, y: 320 },
 ];
 const SLOTS = 7;
 const at = (n: number) => INQ[((n % INQ.length) + INQ.length) % INQ.length];
-const clock = (n: number) => {
-  const m = 592 + n * 4;
-  return `${String(Math.floor(m / 60) % 24).padStart(2, "0")}:${String(m % 60).padStart(2, "0")}`;
-};
+/* The board's clock: one working day, starting at 9:52 in the morning. */
+const minute = (n: number) => 592 + n * 4;
+const clock = (n: number) => `${(Math.floor(minute(n) / 60) + 11) % 12 + 1}:${String(minute(n) % 60).padStart(2, "0")}`;
+const half = (n: number) => (Math.floor(minute(n) / 60) % 24 < 12 ? "am" : "pm");
 
 const ZONES: { name: string; d: string; cov: number; lx: number; ly: number }[] = [
   { name: "NORTH", d: "M30 30 L240 22 L256 140 L46 158 Z", cov: 0.34, lx: 52, ly: 50 },
-  { name: "HARBOUR", d: "M240 22 L486 44 L494 150 L256 140 Z", cov: 0.26, lx: 400, ly: 64 },
+  { name: "HARBOR", d: "M240 22 L486 44 L494 150 L256 140 Z", cov: 0.26, lx: 400, ly: 64 },
   { name: "CENTRAL", d: "M46 158 L256 140 L272 254 L66 282 Z", cov: 0.4, lx: 66, ly: 270 },
   { name: "ORCHARD", d: "M256 140 L494 150 L482 268 L272 254 Z", cov: 0.3, lx: 404, ly: 170 },
   { name: "STATION · THIN", d: "M66 282 L272 254 L482 268 L456 330 L96 330 Z", cov: 0.1, lx: 190, ly: 322 },
@@ -48,7 +48,7 @@ const ROUTES: { d: string; c: string }[] = [
 ];
 
 const DAY: { tech: string; trade: string; jobs: [number, number, string, boolean?][] }[] = [
-  { tech: "Dana R.", trade: "HVAC", jobs: [[7.5, 9, "Okafor"], [9.5, 11, "Brandt"], [11.5, 12.5, "Alvarez · furnace"], [14, 15.5, "Nguyen"]] },
+  { tech: "Dana R.", trade: "HVAC", jobs: [[7.5, 9, "Okafor"], [9.5, 11, "Brandt"], [11.5, 12.5, "Alvarez · heat"], [14, 15.5, "Nguyen"]] },
   { tech: "Marco L.", trade: "PLB", jobs: [[8, 9, "Hollis"], [9.7, 12, "Ferreira · burst pipe", true], [13.5, 15, "Kowalski"]] },
   { tech: "Priya S.", trade: "HVAC+PLB", jobs: [[8, 9.5, "Mensah"], [10, 11, "Duarte"], [11.5, 12.5, "Haddad"], [12.75, 14, "Lindgren"]] },
 ];
@@ -94,7 +94,9 @@ export default function Hero({ data }: { data: HeroData }) {
             <HeroCrumbs crumbs={data.crumbs} className={s.crumbs} />
             <span className={s.status}>
               <i aria-hidden="true" />
-              Dispatch · Thursday <b>{clock(tick)}</b> · example data
+              <span>
+                Dispatch · Thursday <b>{`${clock(tick)} ${half(tick)}`}</b> · example data
+              </span>
             </span>
           </div>
           <h1 id="page-title" className={`${s.title} ${pm.rise}`}>
@@ -142,7 +144,7 @@ export default function Hero({ data }: { data: HeroData }) {
 
           <div className={s.pane}>
             <p className={s.paneHead}>
-              <span>Coverage · today&apos;s routes</span>
+              <span>Coverage · today’s routes</span>
               <span>
                 <b>3</b> technicians out
               </span>
@@ -201,10 +203,10 @@ export default function Hero({ data }: { data: HeroData }) {
               <div className={s.call}>
                 <p className={s.callMeta}>
                   <span>Line 2 · answered, 1st ring</span>
-                  <span>00:48</span>
+                  <span>0:48</span>
                 </p>
                 <p className={s.say}>
-                  <b>Caller:</b> Upstairs AC is blowing warm and it&apos;s 31° out.
+                  <b>Caller:</b> The heat is out upstairs and it’s 31° outside.
                 </p>
                 <p className={s.say}>
                   <b>Reception:</b> I can get Dana to you this afternoon, 2 to 4. Shall I book it?
@@ -212,13 +214,13 @@ export default function Hero({ data }: { data: HeroData }) {
               </div>
               <ul className={s.recent} aria-label="Earlier calls, example data">
                 <li>
-                  <span>09:47</span> Water heater quote <em>estimate sent</em>
+                  <span>9:47</span> Water heater quote <em>estimate sent</em>
                 </li>
                 <li>
-                  <span>09:31</span> Burst pipe, emergency <em>Marco dispatched</em>
+                  <span>9:31</span> Burst pipe <em>Marco dispatched</em>
                 </li>
                 <li>
-                  <span>09:24</span> Duct cleaning <em>booked Fri 08:00</em>
+                  <span>9:24</span> Duct cleaning <em>booked Fri 8 am</em>
                 </li>
               </ul>
               <div className={s.hold} data-ok={ok ? "" : undefined}>

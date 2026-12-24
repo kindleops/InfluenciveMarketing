@@ -14,7 +14,7 @@ import s from "./industry-law-firms.module.css";
  * above one example week of calls, drawn midnight to midnight as fine ticks:
  * answered calls in bone, voicemails hollow, uncovered hours hatched. At the
  * right the band narrows through the intake gates to a signature line. One
- * real control turns on live answering after 17:00 and fills the evening
+ * real control turns on live answering after 5 pm and fills the evening
  * hours. On phones the day wraps into four six-hour rows. Example data.
  */
 
@@ -51,6 +51,8 @@ const DARK: [number, number, number][] = DAYS.flatMap((_, d): [number, number, n
 const LIVE: [number, number, number][] = DAYS.map((_, d) => [d, LATE, 24]);
 
 const f = (n: number) => Math.round(n * 10000) / 10000;
+/** An hour of the day as a US office writes it: 12 am, 9 am, noon, 5 pm. */
+const hour = (h: number) => (h === 12 ? "noon" : `${((h + 11) % 12) + 1} ${h % 24 < 12 ? "am" : "pm"}`);
 /** Split a span of hours into pieces that sit on the four six-hour rows. */
 function pieces(d: number, a: number, b: number) {
   const out: CSSProperties[] = [];
@@ -79,7 +81,7 @@ export default function Hero({ data }: { data: HeroData }) {
       <div className="container">
         <div className={s.top}>
           <HeroCrumbs crumbs={data.crumbs} />
-          <p className={s.log}>Call log · one example week · 00:00–24:00</p>
+          <p className={s.log}>Call log · one example week · midnight to midnight</p>
         </div>
         <h1 id="page-title" className={`${s.title} ${pm.rise}`}>
           <span className={s.clause}>
@@ -101,7 +103,7 @@ export default function Hero({ data }: { data: HeroData }) {
             <div className={s.axis} aria-hidden="true">
               {[0, 3, 6, 9, 12, 15, 18, 21, 24].map((h) => (
                 <span key={h} style={{ left: `${(h / 24) * 100}%` }}>
-                  {String(h).padStart(2, "0")}
+                  {hour(h)}
                 </span>
               ))}
             </div>
@@ -111,8 +113,8 @@ export default function Hero({ data }: { data: HeroData }) {
               ))}
             </ul>
             <ul className={s.rows} aria-hidden="true">
-              {["00", "06", "12", "18"].map((h) => (
-                <li key={h}>{h}h</li>
+              {[0, 6, 12, 18].map((h) => (
+                <li key={h}>{hour(h)}</li>
               ))}
             </ul>
             <div className={s.plot} aria-hidden="true">
@@ -125,9 +127,9 @@ export default function Hero({ data }: { data: HeroData }) {
               <span className={s.cut} style={{ "--x": f(LATE / 24), "--r": 2, "--x6": f(5 / 6) } as CSSProperties} />
               {[0, 1, 2, 3].map((r) => (
                 <span key={`a${r}`} className={s.rowAxis} style={{ "--r": r } as CSSProperties}>
-                  <span>{String(r * 6).padStart(2, "0")}:00</span>
-                  <span>{String(r * 6 + 3).padStart(2, "0")}:00</span>
-                  <span>{String(r * 6 + 6).padStart(2, "0")}:00</span>
+                  <span>{hour(r * 6)}</span>
+                  <span>{hour(r * 6 + 3)}</span>
+                  <span>{hour(r * 6 + 6)}</span>
                 </span>
               ))}
             </div>
@@ -150,7 +152,7 @@ export default function Hero({ data }: { data: HeroData }) {
             </ul>
             <button type="button" className={s.toggle} aria-pressed={live} onClick={() => setLive((v) => !v)}>
               <span className={s.switch} aria-hidden="true" />
-              Live answering after 17:00
+              Live answering after 5 pm
             </button>
             <p className={s.note} aria-live="polite">
               {live

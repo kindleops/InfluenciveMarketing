@@ -57,20 +57,19 @@
   gap: var(--space-4);
   align-content: start;
 }
+/* The label, then where the entry stands: at both ends of one line, or one
+   under the other from the left when a line is too short for both. */
 .metaTop {
   display: flex;
   flex-wrap: wrap;
-  row-gap: 0.6rem;
   align-items: center;
-  gap: var(--space-4);
+  justify-content: space-between;
+  gap: 0.6rem var(--space-4);
   font-family: var(--font-mono);
   font-size: var(--fs-label);
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--text-muted);
-}
-.index {
-  color: var(--text-faint);
 }
 .kind {
   max-width: 100%;
@@ -89,7 +88,6 @@
   color: var(--brand-bright);
 }
 .duration {
-  margin-left: auto;
   white-space: nowrap;
 }
 

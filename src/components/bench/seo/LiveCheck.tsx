@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useId, useState, type FormEvent } from "react";
+import { useEffect, useId, useState, type CSSProperties, type FormEvent } from "react";
 import { Button } from "@/components/ui/Button";
 import type { CheckEvent, LiveCheckResult } from "@/server/seo-live-check";
 import type { AuditRead } from "@/server/audit";
@@ -19,15 +19,24 @@ import s from "./livecheck.module.css";
  *
  * When the check is off (SEO_LIVE_CHECK), or before the page knows, the
  * console offers the check by way of /start instead. That is also what the
- * server HTML carries, so the section works without script.
+ * server HTML carries, so the section works without script. Before a check has
+ * run, the frame says what each file tells us and what is looked for in each
+ * area (src/server/audit-findings.ts), so it is worth reading as it stands.
  */
 
 type Phase = "idle" | "running" | "done";
 type Reads = Partial<Record<AuditRead["file"], AuditRead>>;
-const FILES: { file: AuditRead["file"]; label: string }[] = [
-  { file: "robots", label: "robots.txt" },
-  { file: "homepage", label: "Homepage" },
-  { file: "sitemap", label: "Sitemap" },
+const FILES: { file: AuditRead["file"]; label: string; tells: string }[] = [
+  { file: "robots", label: "robots.txt", tells: "What crawlers may open" },
+  { file: "homepage", label: "Homepage", tells: "Titles, headings, links" },
+  { file: "sitemap", label: "Sitemap", tells: "The pages you list" },
+];
+const AREAS: { area: string; looks: string }[] = [
+  { area: "Sitemap and indexability", looks: "Rules, tags or a missing sitemap that keep pages out of search" },
+  { area: "Metadata", looks: "The title, the description and the preview a shared link shows" },
+  { area: "Structured data", looks: "What the page tells engines about the business, and whether it parses" },
+  { area: "Mobile", looks: "Whether the page is set up to fit a phone" },
+  { area: "Accessibility signals", looks: "Image descriptions, heading order, form labels, page language" },
 ];
 const SEVERITY = { high: "High", medium: "Medium", low: "Low", info: "Note" } as const;
 const ORDER = { high: 0, medium: 1, low: 2, info: 3 } as const;
@@ -98,6 +107,8 @@ export function LiveCheck({ start }: { start: string }) {
   const areas = [...new Set(findings.map((f) => f.area))];
   const counts = { high: 0, medium: 0, low: 0, info: 0 };
   for (const f of findings) counts[f.severity]++;
+  /** Nothing has been read: the rows say what each file is read for. */
+  const fresh = phase === "idle" && Object.keys(reads).length === 0;
 
   return (
     <div className={s.frame} data-live={live ? "" : undefined} data-phase={phase} data-testid="live-check">
@@ -143,17 +154,22 @@ export function LiveCheck({ start }: { start: string }) {
 
       <div className={s.body}>
         <ol className={s.reads} role="list" aria-label="What was read">
-          {FILES.map(({ file, label }) => {
+          {FILES.map(({ file, label, tells }) => {
             const r = reads[file];
             const state = r ? (r.ok ? "ok" : "miss") : phase === "running" ? "reading" : "idle";
             return (
               <li key={file} className={s.read} data-state={state}>
                 <span className={s.readName}>{label}</span>
-                <span className={s.readValue}>{describe(file, r, result, phase)}</span>
+                <span className={s.readValue}>{fresh ? tells : describe(file, r, result, phase)}</span>
                 {r && <span className={s.readMs}>{r.ms} ms</span>}
               </li>
             );
           })}
+          {fresh && (
+            <li className={s.unread}>
+              Not read yet.{live && " Nothing you type is stored."}
+            </li>
+          )}
           {result && (
             <li className={s.summary}>
               <span className={s.readName}>{result.site}</span>
@@ -172,16 +188,16 @@ export function LiveCheck({ start }: { start: string }) {
           )}
           {!result && !error && (
             <div className={s.empty}>
-              <p className={s.emptyHead}>{phase === "running" ? "Reading the site" : "Findings by area"}</p>
-              <ul role="list" className={s.ghost} aria-hidden="true">
-                {["Sitemap and indexability", "Metadata", "Structured data", "Mobile", "Accessibility signals"].map((a, i) => (
-                  <li key={a} style={{ animationDelay: `${i * 90}ms` }}>
-                    <span>{a}</span>
-                    <span />
+              <p className={s.emptyHead}>{phase === "running" ? "Reading the site" : "What we look for"}</p>
+              <ul role="list" className={s.looks}>
+                {AREAS.map(({ area, looks }, i) => (
+                  <li key={area} style={{ "--i": i } as CSSProperties}>
+                    <span className={s.look}>{area}</span>
+                    <span>{looks}</span>
                   </li>
                 ))}
               </ul>
-              {!live && <p className={s.emptyNote}>Severity, the evidence for each finding, what passed and what a public read cannot see.</p>}
+              <p className={s.emptyNote}>Every finding comes with its severity and the evidence for it, next to what passed and what a public read cannot see.</p>
             </div>
           )}
           {result && (
@@ -270,7 +286,7 @@ export function LiveCheck({ start }: { start: string }) {
 }
 
 function describe(file: AuditRead["file"], r: AuditRead | undefined, result: LiveCheckResult | null, phase: Phase): string {
-  if (!r) return phase === "running" ? "Reading" : "Not read yet";
+  if (!r) return phase === "running" ? "Reading" : "Not read";
   if (r.file === "robots") {
     if (!r.ok) return r.status ? `Not found (${r.status})` : "Not found";
     if (result && !result.read.robots.allowsCrawling) return "Found · blocks all crawlers";

@@ -169,7 +169,7 @@
   font-weight: 600;
 }
 
-@container scene (max-width: 680px) {
+@container scene (max-width: 660px) {
   .body {
     grid-template-columns: minmax(0, 1fr);
     padding: 10px;

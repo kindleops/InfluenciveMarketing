@@ -83,9 +83,15 @@
   .principle:nth-child(even) {
     padding-left: var(--space-8);
   }
+  /* A pair shares its rows, so both titles and both texts start on one line. */
+  .principles > .principle {
+    grid-row: span 2;
+    grid-template-rows: subgrid;
+  }
 }
 .principle {
   display: grid;
+  align-content: start;
   grid-template-columns: 3rem 1fr;
   grid-template-areas:
     "num title"

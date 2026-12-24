@@ -20,6 +20,8 @@ const FOLD: Record<string, string> = {
 };
 export function words(t: string) {
   return (t.toLowerCase().replace(/n·m/g, "nm").match(/[a-z0-9]+(?:-[a-z0-9]+)?/g) ?? [])
+    // Common words go before their endings are cut: "does" would be left as "doe" and count against the answer.
+    .filter((w) => !STOP.has(w))
     .map((w) => FOLD[w] ?? w)
     .map((w) => {
       const s = w.length > 4 ? w.replace(/(ing|ed|es|s)$/, "") : w.length > 3 ? w.replace(/s$/, "") : w;

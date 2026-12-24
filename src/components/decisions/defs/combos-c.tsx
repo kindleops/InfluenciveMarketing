@@ -203,7 +203,7 @@ export const COMBOS_C: Record<string, Demo> = {
         view: (
           <Cms
             app={{ name: "Site CMS", mark: <Mono ch="D" color="#2f4858" /> }}
-            site="darrowfieldroofing.example"
+            site="darrowfield.example"
             tree={[
               { label: "Services", status: "6" },
               { label: "Roof replacement", depth: 1, on: true, status: "Draft", tone: "warn" },

@@ -37,7 +37,7 @@ export function ClusterPlate({ bare }: { bare?: boolean }) {
             {EDGES.map(([x, y], i) => {
               const [x1, y1] = at(x);
               const [x2, y2] = at(y);
-              return <path key={`${x}-${y}`} d={`M${x1} ${y1}L${x2} ${y2}`} pathLength={1} style={{ "--i": i } as CSSProperties} vectorEffect="non-scaling-stroke" />;
+              return <path key={`${x}-${y}`} d={`M${x1} ${y1}L${x2} ${y2}`} style={{ "--i": i, "--x": `${x1}%`, "--y": `${y1}%` } as CSSProperties} vectorEffect="non-scaling-stroke" />;
             })}
           </svg>
           <ul className={s.nodes} role="list">
@@ -56,7 +56,7 @@ export function ClusterPlate({ bare }: { bare?: boolean }) {
         </div>
         <p className={s.state}>
           <span className={s.sA}>Six pages, no links between them</span>
-          <span className={s.sB}>Every page two clicks from the hub</span>
+          <span className={s.sB}>Every page one click from the hub</span>
         </p>
       </Win>
     </Plate>

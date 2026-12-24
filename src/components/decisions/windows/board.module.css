@@ -56,6 +56,16 @@
   padding: 9px 10px;
   min-width: 0;
 }
+/* Four cards in a column sit a little closer, so the last one is whole. */
+.cards:has(> :nth-child(4)) {
+  gap: 6px;
+}
+.cards:has(> :nth-child(4)) > .card {
+  padding-block: 7px;
+}
+.cards:has(> :nth-child(4)) .cFoot {
+  margin-top: 5px;
+}
 .cTitle {
   font-weight: 600;
   line-height: 1.3;
@@ -127,6 +137,33 @@
   text-align: right;
 }
 
+/* A changing state reads as a field updating: the old word leaves, the new one arrives in place. */
+.field {
+  display: inline-grid;
+  /* As far in as a pill's own word, so a column's states end on one line. */
+  padding-inline-end: 8px;
+  font-size: 0.75rem;
+  font-weight: 560;
+  color: var(--soft);
+}
+.field > span {
+  grid-area: 1 / 1;
+  justify-self: end;
+  white-space: nowrap;
+}
+.field [data-tone="good"] {
+  color: #1e6b3f;
+}
+.field [data-tone="bad"] {
+  color: #a3261d;
+}
+.field [data-tone="info"] {
+  color: #1f4fbf;
+}
+.field [data-tone="warn"] {
+  color: #8a4b06;
+}
+
 @container scene (max-width: 760px) {
   .body[data-side] {
     grid-template-columns: minmax(0, 1fr);
@@ -148,28 +185,26 @@
   .cNote {
     display: none;
   }
+  /* The state is on a line of its own here, so its words start where a pill's would. */
+  .field {
+    padding-inline: 8px 0;
+  }
+  .field > span {
+    justify-self: start;
+  }
 }
-
-/* A changing state reads as a field updating: the old word leaves, the new one arrives in place. */
-.field {
-  display: inline-grid;
-  font-size: 0.75rem;
-  font-weight: 560;
-  color: var(--soft);
-}
-.field > span {
-  grid-area: 1 / 1;
-  white-space: nowrap;
-}
-.field [data-tone="good"] {
-  color: #1e6b3f;
-}
-.field [data-tone="bad"] {
-  color: #a3261d;
-}
-.field [data-tone="info"] {
-  color: #1f4fbf;
-}
-.field [data-tone="warn"] {
-  color: #8a4b06;
+/* A tall phone window has room for the rest of the board: the later columns go under the first two. */
+@container scene (max-width: 600px) and (min-height: 540px) {
+  .cols {
+    grid-auto-rows: auto;
+  }
+  .col:nth-child(n + 3) {
+    display: block;
+  }
+  .col:nth-child(3):last-child {
+    grid-column: 1 / -1;
+  }
+  .col:nth-child(3):last-child .cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }

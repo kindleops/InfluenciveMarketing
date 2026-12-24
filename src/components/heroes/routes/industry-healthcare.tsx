@@ -21,7 +21,7 @@ import s from "./industry-healthcare.module.css";
 const FIELDS: { v: string; secret?: boolean }[] = [
   { v: "Knee pain", secret: true },
   { v: "Dr. Osei", secret: true },
-  { v: "Tue 09:40", secret: true },
+  { v: "Tue 9:40 am", secret: true },
   { v: "booking_completed" },
   { v: "location 3" },
 ];

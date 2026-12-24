@@ -26,7 +26,7 @@ export function SectionDock({ items, cta }: { items: { id: string; label: string
     sections.forEach((el) => spy.observe(el));
 
     const hero = document.querySelector("main section");
-    const end = document.querySelector('[aria-labelledby="cta-title"]') ?? document.querySelector("footer");
+    const end = document.querySelector('[aria-labelledby="cta-title"], [data-page-close]') ?? document.querySelector("footer");
     let pastHero = false;
     let atEnd = false;
     // An interactive demonstration has its own controls along its bottom

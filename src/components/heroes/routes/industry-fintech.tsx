@@ -18,9 +18,9 @@ import s from "./industry-fintech.module.css";
  */
 
 const NOTES = [
-  { n: 1, phrase: "Growth", id: "C-007", date: "3 Dec", text: "Growth is counted as activated users, not installs or sign-ups." },
-  { n: 2, phrase: "clears compliance", id: "C-014", date: "3 Dec", text: "Claims, landing pages and app store text go through compliance review before launch, inside the workflow." },
-  { n: 3, phrase: "second login", id: "C-021", date: "5 Dec", text: "Activation, here: an example user returns and completes a first real action. Illustrative, not a benchmark." },
+  { n: 1, phrase: "Growth", id: "C-007", date: "Dec 3", text: "Growth is counted as activated users, not installs or sign-ups." },
+  { n: 2, phrase: "clears compliance", id: "C-014", date: "Dec 3", text: "Claims, landing pages and app store text go through compliance review before launch, inside the workflow." },
+  { n: 3, phrase: "second login", id: "C-021", date: "Dec 5", text: "Activation, here: an example user returns and completes a first real action. Illustrative, not a benchmark." },
 ];
 const LOGINS = [0, 4, 7, 9, 13, 16, 20, 24, 27];
 const at = (d: number) => `${(d / 30) * 100}%`;

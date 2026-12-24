@@ -12,7 +12,7 @@ import s from "./industry-multi-location.module.css";
 /*
  * Multi-location: "The wall of doors". Centered and architectural, no map.
  * Twelve identical shopfronts in fine line work are the brand's governed
- * core; each carries a small local layer in its own warm colour. Hovering,
+ * core; each carries a small local layer in its own warm color. Hovering,
  * focusing or tapping a door lifts it and opens its two layers side by side
  * in the drawer below: what the brand governs and what this site supplies.
  * One door is flagged, to show monitoring. Fictional sites, example data.
@@ -20,18 +20,18 @@ import s from "./industry-multi-location.module.css";
 
 type Site = { street: string; hours: string; manager: string; reviews: number; unique: string; parking: string; photos: number; color: string; flag?: string };
 const SITES: Site[] = [
-  { street: "Harbor St", hours: "7–19", manager: "R. Okafor", reviews: 212, unique: "Same-day collection", parking: "Rear lot, Mill Lane", photos: 14, color: "#e2824f" },
-  { street: "Mill Lane", hours: "8–18", manager: "M. Lindqvist", reviews: 96, unique: "Step-free entrance", parking: "Street, pay and display", photos: 9, color: "#e8b04a" },
-  { street: "Station Rd", hours: "6–20", manager: "A. Duarte", reviews: 341, unique: "Early commuter hours", parking: "Station car park", photos: 22, color: "#d9776f" },
-  { street: "Elm Row", hours: "9–17", manager: "S. Haddad", reviews: 58, unique: "Appointments only", parking: "Two bays at the front", photos: 6, color: "#c98f5a" },
-  { street: "Quay Side", hours: "8–21", manager: "J. Mensah", reviews: 177, unique: "Late Thursday", parking: "Quay multi-storey", photos: 11, color: "#e39a6d", flag: "Hours conflict with 2 directories" },
-  { street: "Market Sq", hours: "8–18", manager: "L. Brandt", reviews: 264, unique: "Saturday market stall", parking: "None, bus stop opposite", photos: 17, color: "#d4a35f" },
-  { street: "Bridge St", hours: "7–19", manager: "P. Nguyen", reviews: 133, unique: "Repairs on site", parking: "Customer bays, rear", photos: 12, color: "#cf6f52" },
-  { street: "Orchard Way", hours: "9–18", manager: "K. Alvarez", reviews: 71, unique: "Children's corner", parking: "Retail park, free", photos: 8, color: "#e0b07a" },
-  { street: "Canal Walk", hours: "8–19", manager: "T. Ferreira", reviews: 189, unique: "Bike parking and pump", parking: "Towpath, cycle only", photos: 15, color: "#c77b8a" },
-  { street: "High St", hours: "8–20", manager: "D. Kowalski", reviews: 402, unique: "Sunday opening", parking: "High St car park", photos: 25, color: "#dd8c3c" },
-  { street: "Park Gate", hours: "9–17", manager: "N. Hollis", reviews: 44, unique: "Home visits", parking: "Visitor spaces, gate B", photos: 5, color: "#b8865b" },
-  { street: "Kings Parade", hours: "8–19", manager: "E. Osei", reviews: 158, unique: "Click and collect locker", parking: "Underground, 2 hours free", photos: 13, color: "#e6a07f" },
+  { street: "Harbor St", hours: "7–7", manager: "R. Okafor", reviews: 212, unique: "Same-day pickup", parking: "Rear lot, Mill Lane", photos: 14, color: "#e2824f" },
+  { street: "Mill Lane", hours: "8–6", manager: "M. Lindqvist", reviews: 96, unique: "Step-free entrance", parking: "Street, metered", photos: 9, color: "#e8b04a" },
+  { street: "Station Rd", hours: "6–8", manager: "A. Duarte", reviews: 341, unique: "Early commuter hours", parking: "Station parking lot", photos: 22, color: "#d9776f" },
+  { street: "Elm Row", hours: "9–5", manager: "S. Haddad", reviews: 58, unique: "Appointments only", parking: "Two spaces in front", photos: 6, color: "#c98f5a" },
+  { street: "Pier Ave", hours: "8–9", manager: "J. Mensah", reviews: 177, unique: "Open late Thursday", parking: "Pier Ave garage", photos: 11, color: "#e39a6d", flag: "Hours conflict with 2 directories" },
+  { street: "Market Sq", hours: "8–6", manager: "L. Brandt", reviews: 264, unique: "Saturday market stand", parking: "None, bus stop opposite", photos: 17, color: "#d4a35f" },
+  { street: "Bridge St", hours: "7–7", manager: "P. Nguyen", reviews: 133, unique: "Repairs on site", parking: "Customer spaces, rear", photos: 12, color: "#cf6f52" },
+  { street: "Orchard Way", hours: "9–6", manager: "K. Alvarez", reviews: 71, unique: "Kids’ corner", parking: "Shopping center, free", photos: 8, color: "#e0b07a" },
+  { street: "Canal Walk", hours: "8–7", manager: "T. Ferreira", reviews: 189, unique: "Bike parking and pump", parking: "Canal path, bikes only", photos: 15, color: "#c77b8a" },
+  { street: "Main St", hours: "8–8", manager: "D. Kowalski", reviews: 402, unique: "Open Sundays", parking: "Main St garage", photos: 25, color: "#dd8c3c" },
+  { street: "Park Gate", hours: "9–5", manager: "N. Hollis", reviews: 44, unique: "Home visits", parking: "Visitor spaces, gate B", photos: 5, color: "#b8865b" },
+  { street: "Kings Ave", hours: "8–7", manager: "E. Osei", reviews: 158, unique: "Order pickup locker", parking: "Underground, 2 hours free", photos: 13, color: "#e6a07f" },
 ];
 const BRAND = ["Name and category", "Page template, v4", "Tracking plan", "Review reply policy"];
 const no = (i: number) => `No. ${String(i + 1).padStart(2, "0")}`;
@@ -88,7 +88,7 @@ export default function Hero({ data }: { data: HeroData }) {
               {no(sel)} · {site.street}
             </p>
             <p className={s.siteMeta}>
-              Open {site.hours} · manager {site.manager} · {site.reviews} reviews
+              Open {site.hours.replace("–", " am–")} pm · {site.manager} · {site.reviews} reviews
             </p>
             {site.flag && <p className={s.alert}>{site.flag} · example</p>}
           </div>
@@ -110,7 +110,7 @@ export default function Hero({ data }: { data: HeroData }) {
             </ul>
           </div>
         </div>
-        <p className={s.caption}>Fictional sites, example data. Hover, focus or tap a door.</p>
+        <p className={s.caption}>Fictional sites, example data. Choose a door.</p>
 
         <p className={s.lead}>{data.lead}</p>
         <div className={s.ctas}>

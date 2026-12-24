@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Arrow } from "@/components/ui/Button";
 import { KIND_LABEL, type Entry } from "@/seo/registry";
+import { curly } from "./typeset";
 import s from "./onward.module.css";
 
 /*
@@ -22,8 +23,8 @@ export function Onward({ entries, title = "Keep reading", id = "related" }: { en
               <Link href={e.path} className={s.row}>
                 <span className={s.kind}>{e.label ?? KIND_LABEL[e.kind]}</span>
                 <span className={s.main}>
-                  <span className={s.name}>{e.title}</span>
-                  <span className={s.sum}>{e.summary}</span>
+                  <span className={s.name}>{curly(e.title)}</span>
+                  <span className={s.sum}>{curly(e.summary)}</span>
                 </span>
                 <Arrow className={s.arrow} />
               </Link>

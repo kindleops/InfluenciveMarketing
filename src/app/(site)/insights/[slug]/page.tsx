@@ -45,7 +45,7 @@ export default async function InsightPage({ params }: Props) {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <JsonLd data={breadcrumbLd([{ name: "Home", path: "/" }, { name: "Insights", path: "/insights" }, { name: a.title, path }])} />
       <ArticleTemplate
-        trail={[{ name: "Home", path: "/" }, { name: "Insights", path: "/insights" }, { name: a.title }]}
+        trail={[{ name: "Home", path: "/" }, { name: "Insights", path: "/insights" }]}
         kicker={[<b key="k">Essay</b>, a.category]}
         title={a.title}
         dek={a.dek}

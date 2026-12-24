@@ -175,11 +175,10 @@ export const SEO_MORE: Record<string, Demo> = {
             app={localGrid()}
             keyword="urgent care near me"
             area="Westerville, Ohio"
-            before={ranks(9, 2.4, 1)}
-            after={ranks(1, 1.1, 1)}
+            before={ranks(0.5, 2.8, 0)}
+            after={ranks(0.4, 0.8, 0)}
             at={700}
             keywords={["urgent care near me", "walk in clinic", "x-ray urgent care", "pediatric urgent care"]}
-            summary={{ label: "Grid points in the top three", from: 4, to: 23 }}
           />
         ),
       },

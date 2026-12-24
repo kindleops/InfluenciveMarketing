@@ -131,13 +131,17 @@
   margin: 0;
   font-weight: 560;
   text-align: right;
+  text-wrap: balance;
   min-width: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
 }
 .lines dd[data-tone="good"] {
   color: var(--good);
+}
+.lines dd[data-tone="warn"] {
+  color: #8a4b06;
+}
+.lines dd[data-tone="bad"] {
+  color: #a3261d;
 }
 .actionBox {
   display: inline-grid;

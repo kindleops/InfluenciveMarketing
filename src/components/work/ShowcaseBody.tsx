@@ -19,7 +19,7 @@ function splitLead(text: string): [string, string] {
 /**
  * The case-file body for own products and internal systems: captures or an
  * individual walkthrough, what it is, what it does as verified, how it is
- * built, where it stands, and the services it uses. Everything comes from
+ * built, where it stands, and the services behind it. Everything comes from
  * src/content/work; nothing is added here.
  */
 export function ShowcaseBody({ item, related }: { item: WorkItem; related: { slug: string; name: string }[] }) {
@@ -146,7 +146,7 @@ export function ShowcaseBody({ item, related }: { item: WorkItem; related: { slu
 
       {related.length > 0 && (
         <Section tone="dark" labelledBy="services-title" spacing="tight">
-          {head("services-title", "Services", "The services it uses")}
+          {head("services-title", "Services", "The services behind it")}
           <ul className={s.related}>
             {related.map((r) => (
               <li key={r.slug}>

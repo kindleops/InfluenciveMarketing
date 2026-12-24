@@ -13,12 +13,10 @@ import styles from "./CaseStudyPreview.module.css";
  */
 export function CaseStudyPreview({
   item,
-  index,
   layout = "stacked",
   media,
 }: {
   item: WorkItem;
-  index: number;
   layout?: "stacked" | "feature";
   media?: ReactNode;
 }) {
@@ -43,7 +41,6 @@ export function CaseStudyPreview({
 
       <div className={styles.meta} data-reveal="up" style={{ "--reveal-delay": "120ms" } as CSSProperties}>
         <div className={styles.metaTop}>
-          <span className={styles.index}>{String(index + 1).padStart(2, "0")}</span>
           <span className={styles.kind} data-kind={item.kind}>
             {kind.tag}
           </span>

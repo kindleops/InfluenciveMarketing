@@ -32,7 +32,7 @@ export const acquisitionAnatomy: Research = {
   body: [
     { type: "p", text: "A company spending about $50,000 a month on acquisition has crossed a line. It is too much money to run on instinct and too little to hide mistakes inside. At this level the question stops being which channel to try and becomes how the pieces fit together." },
     { type: "p", text: "What follows is a blueprint for that system: how we would structure the spend and the machinery around it. It is not a client story, and it is not a promise of results. The right split depends on your margins, your sales cycle, how much demand already exists for what you sell, and what you have already built." },
-    { type: "figure", title: "The system, end to end", caption: "Read left to right. Each stage hands something to the next, and the last stage feeds the first. A break at any handoff shows up as a cost problem in the media accounts, even when the media is fine.", figure: { kind: "flow", steps: [
+    { type: "figure", title: "The system, end to end", caption: "Read top to bottom. Each stage hands something to the next, and the last stage feeds the first. A break at any handoff shows up as a cost problem in the media accounts, even when the media is fine.", figure: { kind: "flow", steps: [
       { label: "Signal", detail: "Economics, targets and customer insight set what the system is allowed to spend and who it is for." },
       { label: "Capture", detail: "Media reaches people who are searching, and creates interest among people who are not yet." },
       { label: "Convert", detail: "Landing pages, offers and forms turn a visit into a named lead or a purchase." },

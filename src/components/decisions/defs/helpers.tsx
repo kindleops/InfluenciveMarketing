@@ -11,6 +11,8 @@ export const profileApp = (nav = ["Profile", "Reviews", "Posts"]) => ({ name: "B
 export const adsApp = (name = "Ads Manager", nav = ["Campaigns", "Assets", "Goals"]) => ({ name, mark: <Icon name="bolt" size={16} />, nav });
 export const runApp = (nav = ["Runs", "Workflows", "Rules"]) => ({ name: "n8n", mark: <Mark slug="n8n" size={16} />, nav });
 export const agentApp = (nav = ["Calls", "Scripts", "Handoffs"]) => ({ name: `${brand.name} voice agent`, mark: <Mono ch={brand.name[0]} color="#17191d" />, nav });
+/** A report drawn from several sources (ad spend, the CRM, Search Console), so it is no single product's screen. */
+export const reportApp = (nav: string[]) => ({ name: "Reporting", mark: <Icon name="chart" size={16} />, nav });
 export const crmApp = (name: string) => ({ name, mark: <Mark slug="hubspot" size={16} />, nav: ["Contacts", "Deals", "Reports"] });
 
 /**

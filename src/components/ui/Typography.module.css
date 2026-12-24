@@ -43,7 +43,8 @@
   display: grid;
   gap: var(--space-6);
 }
-.headingMain {
+/* The measure is the heading's own: its size sets the length of the line. */
+.headingMain > * {
   max-width: 18ch;
 }
 .lead {
@@ -59,7 +60,7 @@
     justify-self: end;
     padding-bottom: 0.7rem;
   }
-  .split .headingMain {
+  .split .headingMain > * {
     max-width: none;
   }
 }
@@ -67,7 +68,7 @@
   justify-items: center;
   text-align: center;
 }
-.center .headingMain {
+.center .headingMain > * {
   max-width: 20ch;
 }
 

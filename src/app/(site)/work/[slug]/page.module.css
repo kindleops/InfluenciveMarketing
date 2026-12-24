@@ -33,7 +33,7 @@
   box-shadow: inset 0 0 0 1px var(--border-default);
 }
 
-/* ---- Editorial two-column rhythm --------------------------------------- */
+/* ---- Editorial two-column rhythm: the heading, then its content -------- */
 .editorial {
   display: grid;
   gap: var(--space-6);
@@ -43,9 +43,39 @@
     grid-template-columns: minmax(0, 3fr) minmax(0, 9fr);
     gap: var(--space-7);
   }
-  .editorial > p:first-child,
-  .editorial > :first-child {
-    padding-top: 0.6rem;
+}
+/* The heading stands at the top of its section, however long the content is. */
+.head {
+  display: grid;
+  gap: var(--space-4);
+  align-content: start;
+}
+/* Beside its content, both open on one rule, so number stands by number and
+   name by name. Lists bring their own rule. */
+@media (min-width: 1000px) {
+  .head,
+  .opening {
+    padding-top: var(--space-5);
+    border-top: 1px solid var(--border-default);
+  }
+}
+.headNo {
+  font-family: var(--font-mono);
+  font-size: var(--fs-label);
+  letter-spacing: 0.04em;
+  color: var(--text-secondary);
+}
+.headTitle {
+  max-width: 16ch;
+  font-size: var(--fs-display-3);
+  line-height: var(--lh-heading);
+  letter-spacing: -0.035em;
+  font-weight: var(--weight-display);
+  color: var(--text-primary);
+}
+@media (min-width: 1000px) {
+  .headTitle {
+    font-size: clamp(1.9rem, 1.15rem + 1.3vw, 2.4rem);
   }
 }
 .statement {
@@ -60,22 +90,42 @@
   display: grid;
   gap: var(--space-6);
 }
+.steps li {
+  display: grid;
+  gap: var(--space-4);
+  align-content: start;
+  padding-top: var(--space-5);
+  border-top: 1px solid var(--border-default);
+}
+/* Steps beside each other share their rows: number, name, text. */
 @media (min-width: 800px) {
   .steps {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .steps li {
+    grid-row: span 3;
+    grid-template-rows: subgrid;
+  }
+}
+@media (min-width: 800px) and (max-width: 1199px) {
+  .steps li:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
   }
 }
 @media (min-width: 1200px) {
   .steps {
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }
-}
-.steps li {
-  display: grid;
-  gap: var(--space-3);
-  align-content: start;
-  padding-top: var(--space-5);
-  border-top: 1px solid var(--border-default);
+  /* Five steps stand as three and two, so no column is left empty. */
+  .steps[data-count="5"] {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+  .steps[data-count="5"] li {
+    grid-column: span 2;
+  }
+  .steps[data-count="5"] li:nth-child(n + 4) {
+    grid-column: span 3;
+  }
 }
 .stepIdx {
   font-family: var(--font-mono);
@@ -84,17 +134,19 @@
 }
 .stepName {
   font-size: var(--fs-heading);
+  line-height: var(--lh-title);
   letter-spacing: -0.03em;
   font-weight: 500;
 }
 .stepDetail {
+  max-width: 54ch;
   font-size: var(--fs-small);
   color: var(--text-secondary);
 }
 
 .system {
   display: grid;
-  border-top: 1px solid var(--border-subtle);
+  border-top: 1px solid var(--border-default);
 }
 @media (min-width: 800px) {
   .system {
@@ -107,15 +159,22 @@
   .component:nth-child(even) {
     padding-left: var(--space-7);
   }
+  /* A pair shares its rows, so both texts start on one line. */
+  .component {
+    grid-row: span 2;
+    grid-template-rows: subgrid;
+  }
 }
 .component {
   display: grid;
-  gap: var(--space-3);
+  gap: var(--space-4);
+  align-content: start;
   padding-block: var(--space-7);
   border-bottom: 1px solid var(--border-subtle);
 }
 .componentName {
   font-size: var(--fs-heading);
+  line-height: var(--lh-title);
   letter-spacing: -0.03em;
   font-weight: 500;
 }
@@ -137,9 +196,11 @@
   display: flex;
   align-items: baseline;
   gap: var(--space-5);
-  padding-block: var(--space-5);
+  /* The part of the line height given up below is kept as space. */
+  padding-block: calc(var(--space-5) + 0.185em);
   border-top: 1px solid var(--border-subtle);
   font-size: clamp(1.5rem, 1.1rem + 1.4vw, 2.4rem);
+  line-height: var(--lh-title);
   letter-spacing: -0.035em;
   font-weight: var(--weight-display);
 }
@@ -277,14 +338,23 @@
   padding-block: var(--space-5);
   border-top: 1px solid var(--border-subtle);
 }
+.evidence li:first-child {
+  border-top-color: var(--border-default);
+}
 .evidence li:last-child {
   border-bottom: 1px solid var(--border-subtle);
 }
 @media (min-width: 900px) {
   .evidence li {
     grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
     align-items: baseline;
   }
+  /* The claim takes both rows, so a long one does not push the file path away. */
+  .evClaim {
+    grid-row: 1 / span 2;
+  }
+  .evSupport,
   .evRef {
     grid-column: 2;
   }
@@ -342,6 +412,13 @@
   gap: 0.6rem;
   list-style: none;
   padding: 0;
+}
+@media (min-width: 1000px) {
+  .related {
+    align-content: start;
+    padding-top: var(--space-5);
+    border-top: 1px solid var(--border-default);
+  }
 }
 .related a {
   display: inline-flex;

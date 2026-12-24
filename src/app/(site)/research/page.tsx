@@ -6,9 +6,10 @@ import { JsonLd } from "@/components/seo/blocks";
 import { FORMAT_LABEL } from "@/components/reading/labels";
 import { Onward } from "@/components/reading/Onward";
 import { Band, Masthead, ReadingClose, ReadingPage } from "@/components/reading/Parts";
-import { fmtDate, keepHyphens } from "@/components/reading/Prose";
+import { fmtDate } from "@/components/reading/Prose";
 import { Contents, Shelf } from "@/components/reading/Shelf";
 import { coverFor } from "@/components/reading/plates";
+import { curly, heading } from "@/components/reading/typeset";
 import { breadcrumbLd, collectionLd } from "@/seo/jsonld";
 import { allEntries, published } from "@/seo/registry";
 import { textOf, wordCount } from "@/seo/quality";
@@ -45,7 +46,7 @@ export default function ResearchHub() {
   const library = allEntries();
   const items = ordered.map((r) => ({
     href: `/research/${r.slug}`,
-    title: keepHyphens(r.title),
+    title: r.title,
     dek: r.dek,
     meta: [FORMAT_LABEL[r.format], `${minutes(r)} min read`, ...(hasModel(r) ? ["Includes a model you can run"] : [])],
     cover: coverFor("research", r.slug, true),
@@ -66,7 +67,7 @@ export default function ResearchHub() {
           ...(inDesign.length ? [`${inDesign.length} ${inDesign.length === 1 ? "study" : "studies"} in design`] : []),
           ...(updated ? [`Updated ${fmtDate(updated)}`] : []),
         ]}
-        figure={reports.length > 0 ? <Contents title="In this collection" groups={[{ title: "Reports", items: ordered.map((r) => ({ href: `/research/${r.slug}`, title: keepHyphens(r.title), meta: FORMAT_LABEL[r.format] })) }]} /> : undefined}
+        figure={reports.length > 0 ? <Contents title="In this collection" groups={[{ title: "Reports", items: ordered.map((r) => ({ href: `/research/${r.slug}`, title: r.title, meta: FORMAT_LABEL[r.format] })) }]} /> : undefined}
       />
 
       {reports.length > 0 && <Shelf label="All reports" groups={[{ id: "reports", title: "Reports", note: "Each says what kind of piece it is and what it rests on.", items }]} />}
@@ -85,12 +86,12 @@ export default function ResearchHub() {
                   <i aria-hidden="true" />
                   {st.status}
                 </span>
-                <h3 className={h.studyTitle}>{st.title}</h3>
-                <p className={h.question}>{st.question}</p>
+                <h3 className={h.studyTitle}>{heading(st.title)}</h3>
+                <p className={h.question}>{curly(st.question)}</p>
                 <p className={h.protocolLabel}>The protocol</p>
                 <ol className={h.protocol} role="list">
                   {st.protocol.map((p) => (
-                    <li key={p}>{p}</li>
+                    <li key={p}>{curly(p)}</li>
                   ))}
                 </ol>
               </li>

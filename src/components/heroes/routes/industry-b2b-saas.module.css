@@ -385,12 +385,12 @@
   border-left: 1px solid var(--edge);
   font-size: 0.78rem;
 }
-.trace h2 {
+.trace .traceHead {
   margin: 0 0 0.85rem;
   font-family: var(--font-mono);
-  font-size: 0.625rem;
+  font-size: 0.75rem;
   font-weight: 400;
-  letter-spacing: 0.12em;
+  letter-spacing: 0;
   text-transform: uppercase;
   color: var(--dim);
 }

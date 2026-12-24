@@ -5,7 +5,7 @@ import { breadcrumbLd, collectionLd } from "@/seo/jsonld";
 import type { Entry } from "@/seo/registry";
 import type { Demo } from "../defs/types";
 import { Stage } from "../stage/Stage";
-import { Hero, firstSentence } from "./Hero";
+import { Hero } from "./Hero";
 import { Block } from "./Lower";
 import s from "./lower.module.css";
 
@@ -13,7 +13,7 @@ import s from "./lower.module.css";
  * The index of a decision family (/use-cases, /compare, /alternatives). The
  * hero's film is the index's own (defs/hubs.tsx): the decision the family
  * helps with, not a reel of the pages' first scenes. Below it, every page
- * with its first sentence, and the close.
+ * with what it covers, and the close.
  */
 export function DecisionsHub({
   path,
@@ -48,7 +48,7 @@ export function DecisionsHub({
                 <Link href={e.path} className={s.indexLink}>
                   <span className={s.indexText}>
                     <b>{e.title}</b>
-                    <span>{firstSentence(e.summary)}</span>
+                    <span>{e.summary}</span>
                   </span>
                   <span className={s.indexGo} aria-hidden="true">
                     →

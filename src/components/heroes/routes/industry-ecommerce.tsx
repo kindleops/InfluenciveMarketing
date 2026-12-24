@@ -12,7 +12,7 @@ import s from "./industry-ecommerce.module.css";
  * Ecommerce: a boutique at dusk, composed like a magazine cover. One piece,
  * lit from above, holds the centre; the headline takes two opposite corners.
  * Choose a glaze (discovery); hover, focus or tap a detail on the shelf and
- * the system behind it shows: payments, inventory, fulfilment, marketing,
+ * the system behind it shows: payments, inventory, fulfillment, marketing,
  * retention. Fictional brand, example data.
  */
 
@@ -29,7 +29,7 @@ const SPOTS: { id: Sys; side: "l" | "r"; x: number; y: number; label: (g: (typeo
   { id: "mkt", side: "l", x: -2, y: 14, label: (g) => `New glaze · ${g.name}`, sys: "Marketing", state: "Thu email · social set", body: () => "Featured in Thursday's email and a paid social set; the creative is tested in pairs, judged on margin, not clicks." },
   { id: "pay", side: "r", x: 100, y: 28, label: () => "$68.00 · Add to bag", sys: "Payments", state: "authorized · $68.00", body: () => "Card authorized and fraud-checked in the checkout; settles Friday. Refunds and disputes land in the same ledger." },
   { id: "inv", side: "l", x: -6, y: 50, label: (g) => `${g.left} left in ${g.name}`, sys: "Inventory", state: "North 1 · City 5", body: (g) => `${g.left} across two stockrooms, synced every five minutes. A reorder is drafted at 4 and waits for a buyer to approve.` },
-  { id: "ful", side: "r", x: 104, y: 60, label: () => "Ships tomorrow", sys: "Fulfilment", state: "bin A-04-4 · wave 3", body: () => "Bin A-04-4, pick wave 3, ground service 3–5 days. The promise on the page is read from the warehouse, not typed in." },
+  { id: "ful", side: "r", x: 104, y: 60, label: () => "Ships tomorrow", sys: "Fulfillment", state: "bin A-04-4 · wave 3", body: () => "Bin A-04-4, pick wave 3, ground service 3–5 days. The promise on the page is read from the warehouse, not typed in." },
   { id: "ret", side: "r", x: 97, y: 80, label: () => "Care guide after delivery", sys: "Retention", state: "day 2 · day 9 · day 60", body: () => "Care guide on day 2, a review request on day 9, a refill of the matching glaze on day 60, if they have not reordered." },
 ];
 

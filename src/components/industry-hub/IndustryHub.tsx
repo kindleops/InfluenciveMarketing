@@ -86,6 +86,7 @@ export function IndustryHubPage({ def, path, faqs, onward }: Props) {
             </div>
           </div>
           <ServiceMap moments={moments} label={`Services for ${def.label.toLowerCase()}`} />
+          <p className={s.note}>{def.note}</p>
           {/* On a phone the way in follows the map, so the map is in the first screen. */}
           <div className={s.phoneCtas}>
             <Button href={start} size="lg" arrow>

@@ -20,11 +20,11 @@ import { pageMetadata } from "@/seo/site";
  *      (components/decisions/defs/compare). No business is named.
  *   2. What you'd be replacing, beside the usual reasons to change.
  *   3. Every realistic route, master and detail, on paper.
- *   4. How to decide, as a checklist; questions; the close.
+ *   4. How to decide, as steps to tick off; questions; the close.
  *
  * Kept from the page this replaces: metadata and canonical, the Article,
  * BreadcrumbList and FAQPage JSON-LD, every reason, route, trade-off,
- * decision question and FAQ, and the related links.
+ * decision step and FAQ, and the related links.
  */
 
 type Props = { params: Promise<{ slug: string }> };
@@ -60,7 +60,7 @@ export default async function AlternativesPage({ params }: Props) {
       <JsonLd data={articleLd({ title: p.metaTitle, description: p.metaDescription, path, published: p.updated, updated: p.updated })} />
       <JsonLd data={breadcrumbLd([{ name: "Home", path: "/" }, ...trail])} />
       <Page>
-        <Hero crumbs={trail} title={p.hero.title} lead={firstSentence(p.hero.lead)} primary={{ label: "Compare the routes", href: "#options" }} secondary={{ label: "How to decide", href: "#decide" }}>
+        <Hero crumbs={trail} title={p.hero.title} lead={p.hero.lead} primary={{ label: "Compare the routes", href: "#options" }} secondary={{ label: "How to decide", href: "#decide" }}>
           <Stage id="demo" scenes={demo.scenes} label={demo.label} />
         </Hero>
 
@@ -76,7 +76,7 @@ export default async function AlternativesPage({ params }: Props) {
         </Block>
 
         <Block id="decide" title={<>How to choose <em>between them.</em></>}>
-          <Checklist items={p.howToDecide} storageKey={`alternatives:${p.slug}`} label="Questions to answer" done="answered" />
+          <Checklist items={p.howToDecide} storageKey={`alternatives:${p.slug}`} label="Work through these first" done="done" />
         </Block>
 
         <Questions

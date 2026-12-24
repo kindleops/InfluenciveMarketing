@@ -6,7 +6,7 @@ import s from "./WorkHero.module.css";
 
 /*
  * /work: a catalogue raisonné. The headline's second line is a paper tag on
- * a string ("labelled honestly." is literally a label), and the focal object
+ * a string ("labeled honestly." is literally a label), and the focal object
  * is the ledger: every published entry with its number, its honest kind,
  * its disciplines and its timeline, straight from src/content/work. Built
  * work wears a solid tag; a concept wears a dashed outline. Server-rendered;
@@ -44,7 +44,7 @@ export function WorkHero({
       <div className="container">
         <div className={s.top}>
           <HeroCrumbs crumbs={crumbs} />
-          <p className={s.mark}>Catalogue of work · {entries.length} entries · each one labelled by kind</p>
+          <p className={s.mark}>Catalog of work · {entries.length} entries · each one labeled by kind</p>
         </div>
 
         <h1 id="page-title" className={s.title}>

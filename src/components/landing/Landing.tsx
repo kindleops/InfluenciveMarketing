@@ -733,12 +733,13 @@ export function Verdict({ label, text }: { label: string; text: string }) {
  * The page's one close, in the homepage's "ways in" voice: a statement, the
  * first intake question as chips (the choice is carried into /start), and
  * three routes in. ProjectCTA renders it with the shared line; Convert
- * renders it with the page's own line. One tone: the page's two-tone
+ * renders it with the page's own line, and the site footer's statement steps
+ * aside after either (SiteFooter.module.css). One tone: the page's two-tone
  * statement, if it has one, is its hero.
  */
 export function CloseSection({ id, title, text, kind, need }: { id: string; title: [ReactNode, ReactNode]; text?: ReactNode; kind: "project" | "convert"; need?: NeedId }) {
   return (
-    <section className={`${c.close} ${HEAD_FACE}`} data-close={kind} aria-labelledby={id} data-chapter={kind === "project" ? "10|Start a project" : undefined}>
+    <section className={`${c.close} ${HEAD_FACE}`} data-close={kind} data-page-close={kind === "convert" ? "" : undefined} aria-labelledby={id} data-chapter={kind === "project" ? "10|Start a project" : undefined}>
       <CloseLight />
       <div className="container">
         <h2 id={id} className={`t-statement ${c.title} ${pm.ink}`}>

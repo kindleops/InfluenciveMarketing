@@ -7,7 +7,7 @@ import s from "./industry-professional-services.module.css";
 
 /*
  * Professional services: a sheet of good paper on a dark desk. The type is
- * set centred, like a letterhead; the enquiry card, its conflict-check seal
+ * set centered, like a letterhead; the inquiry card, its conflict-check seal
  * and the client's private workspace lie at the edges with plenty of air.
  * The only motion is the seal pressed once. Fictional practice, example data.
  */
@@ -34,7 +34,7 @@ function Seal() {
           CLEARED
         </text>
         <text x="60" y="74" textAnchor="middle" fontSize="12.6" letterSpacing="0.6">
-          11 XII
+          DEC 11
         </text>
       </g>
     </svg>
@@ -66,13 +66,13 @@ export default function Hero({ data }: { data: HeroData }) {
 
         <div className={s.desk}>
           <p className={s.sr}>
-            Illustration with example data: an enquiry from a fictional client is fit-scored, cleared by a conflict check and opened as a matter with its own private
+            Illustration with example data: an inquiry from a fictional client is fit-scored, cleared by a conflict check and opened as a matter with its own private
             client workspace.
           </p>
           <div className={s.card} aria-hidden="true">
             <div className={s.cardHead}>
-              <span>Enquiry · No. 0417</span>
-              <span>09:14</span>
+              <span>Inquiry · No. 0417</span>
+              <span>9:14 am</span>
             </div>
             <p className={s.cardTitle}>Minority stake sale — valuation and process</p>
             <ul className={s.rows}>
@@ -113,7 +113,7 @@ export default function Hero({ data }: { data: HeroData }) {
             </ul>
             <p className={s.folioFoot}>Visible to Mara Ellison · this client only</p>
           </div>
-          <p className={s.caption}>An example enquiry becoming a matter: a fictional practice, example data.</p>
+          <p className={s.caption}>An example inquiry becoming a matter: a fictional practice, example data.</p>
         </div>
       </div>
     </section>

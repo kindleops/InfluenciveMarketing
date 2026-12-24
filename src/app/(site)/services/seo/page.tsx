@@ -114,8 +114,8 @@ export default function SeoServicePage() {
               <h2 id="check-title" className={check.h2}>
                 Check your own site.
               </h2>
-              <p className={check.lead}>Type your address and a real check runs now: your robots.txt, homepage and sitemap, read as a search engine reads them, with what we find, area by area.</p>
-              <p className={check.note}>Read-only, and nothing is stored. Rankings, traffic and AI citations need access we only get with you.</p>
+              <p className={check.lead}>A real check reads your robots.txt, homepage and sitemap the way a search engine does, and says what it finds, area by area.</p>
+              <p className={check.note}>It only reads: nothing on your site changes. Rankings, traffic and AI citations need access we only get with you.</p>
             </div>
             <LiveCheck start={start} />
           </div>

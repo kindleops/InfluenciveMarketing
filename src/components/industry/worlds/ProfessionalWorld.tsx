@@ -6,8 +6,8 @@ import s from "./professional.module.css";
 
 /*
  * Professional services: quiet authority. Ink and paper with one oxblood
- * accent, editorial serif type, fine rules. The hero is an enquiry becoming
- * a matter; the system chapter is a practice's matter desk, from enquiry to
+ * accent, editorial serif type, fine rules. The hero is an inquiry becoming
+ * a matter; the system chapter is a practice's matter desk, from inquiry to
  * the partner's dashboard. Every name, number and firm here is fictional.
  */
 
@@ -33,11 +33,11 @@ export function Hero() {
   }, []);
   const active = LAYERS.find((l) => l.id === focus);
   return (
-    <div ref={ref} className={`${s.vars} ${s.hero}`} data-run={run ? "" : undefined} data-focus={focus ?? undefined} role="group" aria-label="An enquiry becoming a matter — illustration with example data">
+    <div ref={ref} className={`${s.vars} ${s.hero}`} data-run={run ? "" : undefined} data-focus={focus ?? undefined} role="group" aria-label="An inquiry becoming a matter: an illustration with example data">
       <div className={s.hCard} data-layer="intake" aria-hidden="true">
         <div className={s.hCardHead}>
-          <span>Enquiry · No. 0417</span>
-          <span>09:14</span>
+          <span>Inquiry · No. 0417</span>
+          <span>9:14 am</span>
         </div>
         <p className={s.hCardTitle}>Minority stake sale — valuation and process</p>
         <dl className={s.hFields}>
@@ -59,7 +59,7 @@ export function Hero() {
       </div>
 
       <div className={s.hStamp} data-layer="checks" aria-hidden="true">
-        <Seal top="CONFLICT CHECK" bottom="SCOPE CONFIRMED" mid="CLEARED" sub="11 XII" id="pw-hero-seal" />
+        <Seal top="CONFLICT CHECK" bottom="SCOPE CONFIRMED" mid="CLEARED" sub="DEC 11" id="pw-hero-seal" />
       </div>
 
       <svg className={s.hLink} viewBox="0 0 100 20" preserveAspectRatio="none" aria-hidden="true">
@@ -115,7 +115,7 @@ export function Hero() {
           ))}
         </div>
         <p className={s.hNote} aria-live="polite">
-          {active ? active.note : "An example enquiry becoming a matter — fictional practice, example data."}
+          {active ? active.note : "An example inquiry becoming a matter: a fictional practice, example data."}
         </p>
       </div>
     </div>
@@ -194,7 +194,7 @@ const routeFor = (score: number) => (score >= 75 ? { who: "Imogen Hart", why: "P
 function stepsFor(sc: Scenario): Step[] {
   const c = sc.conflict;
   return [
-    { id: "enquiry", label: "Enquiry submitted", ms: 3000 },
+    { id: "inquiry", label: "Inquiry submitted", ms: 3000 },
     { id: "qualify", label: "Qualification questions", ms: 3600 },
     { id: "score", label: "Fit score and routing", ms: 3000 },
     { id: "conflict", label: "Conflict check", ms: 3400 },
@@ -255,13 +255,13 @@ export function Experience() {
   const reveal = (n: number, at: number) => (i > at ? n : i === at ? portion(n, Math.min(1, p * 1.3)) : 0);
 
   return (
-    <section ref={sim.ref} className={`${s.vars} ${s.desk}`} aria-label="Matter desk simulation: an enquiry to a private client workspace, with example data" data-demo="">
+    <section ref={sim.ref} className={`${s.vars} ${s.desk}`} aria-label="Matter desk simulation: an inquiry to a private client workspace, with example data" data-demo="">
       <header className={s.letterhead}>
         <div className={s.firm}>
           <b>Dunstrel Advisory</b>
           <span>Matter desk · a fictional practice</span>
         </div>
-        <Radios label="Choose an enquiry to submit" value={scId} onChange={choose} options={(Object.keys(SCENARIOS) as Sc[]).map((k) => ({ id: k, label: SCENARIOS[k].label }))} />
+        <Radios label="Choose an inquiry to submit" value={scId} onChange={choose} options={(Object.keys(SCENARIOS) as Sc[]).map((k) => ({ id: k, label: SCENARIOS[k].label }))} />
       </header>
 
       <div className={s.deskBody}>
@@ -290,7 +290,7 @@ export function Experience() {
             </span>
           </div>
           <div key={`${scId}-${i}`} className={s.sheetBody} tabIndex={0} role="region" aria-label={`${sim.step.label} (scrollable)`}>
-            {i === 0 && <FolioEnquiry sc={sc} shown={reveal(8, 0)} onSubmit={submit} />}
+            {i === 0 && <FolioInquiry sc={sc} shown={reveal(8, 0)} onSubmit={submit} />}
             {i === 1 && <FolioQualify sc={sc} shown={reveal(5, 1)} />}
             {i === 2 && <FolioScore sc={sc} score={m.score} />}
             {i === 3 && <FolioConflict sc={sc} shown={reveal(sc.parties.length + 1, 3)} />}
@@ -316,7 +316,7 @@ export function Experience() {
           <h3>Practice · this simulation</h3>
           <dl className={s.recFigs}>
             <div>
-              <dt>Utilisation, next 30 days</dt>
+              <dt>Utilization, next 30 days</dt>
               <dd>
                 {pct(m.booked, m.cap)}
                 {m.engaged && <small>+{(((m.booked - BASE_BOOKED) / m.cap) * 100).toFixed(1)} pts</small>}
@@ -334,7 +334,7 @@ export function Experience() {
               </dd>
             </div>
             <div>
-              <dt>Realisation, quarter to date</dt>
+              <dt>Realization, quarter to date</dt>
               <dd>{pct(REAL.billed, REAL.std)}</dd>
             </div>
           </dl>
@@ -364,7 +364,7 @@ function model(sc: Scenario, i: number, approved: boolean) {
   const fee = lines.reduce((a, l) => a + l.total, 0);
   const invoice = Math.round(fee * sc.onSignature.share);
   const engaged = approved && i >= 7 && !sc.conflict;
-  const stage = i < 2 ? "enquiry" : sc.conflict && i >= 3 ? "declined" : i < 6 ? "qualified" : engaged ? "engaged" : "proposed";
+  const stage = i < 2 ? "inquiry" : sc.conflict && i >= 3 ? "declined" : i < 6 ? "qualified" : engaged ? "engaged" : "proposed";
   const pipe: Record<"qualified" | "proposed" | "engaged", Bucket> = {
     qualified: { ...PIPE.qualified },
     proposed: { ...PIPE.proposed },
@@ -379,7 +379,7 @@ function model(sc: Scenario, i: number, approved: boolean) {
   const scopeText = sc.conflict ? "Not run — conflict" : sc.scope!.every((x) => x.ok) ? "Confirmed" : `Confirmed · ${sc.scope!.filter((x) => !x.ok).length} exclusion`;
   type Row = [string, string, boolean, ("ok" | "flag" | undefined)?];
   const record: Row[] = [
-    ["Enquiry", `${sc.no} · ${sc.time}`, true],
+    ["Inquiry", `${sc.no} · ${sc.time}`, true],
     ["Client", sc.company, true],
     ["Fit", `${score} / 100`, i >= 2],
     ["Routed to", route.who, i >= 2],
@@ -395,10 +395,10 @@ type Model = ReturnType<typeof model>;
 
 /* ---- Folios ----------------------------------------------------------------- */
 
-function FolioEnquiry({ sc, shown, onSubmit }: { sc: Scenario; shown: number; onSubmit: () => void }) {
+function FolioInquiry({ sc, shown, onSubmit }: { sc: Scenario; shown: number; onSubmit: () => void }) {
   const fields: [string, string][] = [
     ["Name", `${sc.contact}, ${sc.role}`],
-    ["Organisation", sc.company],
+    ["Organization", sc.company],
     ["Email", sc.email],
     ["Annual revenue", sc.revenue],
     ["Sector", sc.sector],
@@ -407,7 +407,7 @@ function FolioEnquiry({ sc, shown, onSubmit }: { sc: Scenario; shown: number; on
   ];
   return (
     <div className={s.form}>
-      <p className={s.kicker}>Website enquiry form · received {sc.time} · intake@example.com</p>
+      <p className={s.kicker}>Website inquiry form · received {sc.time} · intake@example.com</p>
       <dl className={s.formGrid}>
         {fields.map(([k, v], n) => (
           <div key={k} data-hidden={n >= shown ? "" : undefined}>
@@ -421,7 +421,7 @@ function FolioEnquiry({ sc, shown, onSubmit }: { sc: Scenario; shown: number; on
         {sc.need}
       </blockquote>
       <button type="button" className={s.primary} onClick={onSubmit}>
-        Submit this enquiry
+        Submit this inquiry
       </button>
     </div>
   );
@@ -516,8 +516,8 @@ function FolioConflict({ sc, shown }: { sc: Scenario; shown: number }) {
         ))}
       </ul>
       <div className={s.checkSeal} data-hidden={shown <= sc.parties.length ? "" : undefined}>
-        <Seal id="pw-desk-seal" top="CONFLICT CHECK" bottom={sc.conflict ? "REFER TO PARTNER" : "NO PARTY MATCH"} mid={sc.conflict ? "CONFLICT" : "CLEAR"} sub="11 XII" flag={sc.conflict} />
-        <p>{sc.conflict ? "A named party is a current client. The practice cannot act; no detail of the other matter is shared with the enquirer." : "No party matches the register. The result and the search terms are kept on the matter record."}</p>
+        <Seal id="pw-desk-seal" top="CONFLICT CHECK" bottom={sc.conflict ? "REFER TO PARTNER" : "NO PARTY MATCH"} mid={sc.conflict ? "CONFLICT" : "CLEAR"} sub="DEC 11" flag={sc.conflict} />
+        <p>{sc.conflict ? "A named party is a current client. The practice cannot act; no detail of the other matter is shared with the inquirer." : "No party matches the register. The result and the search terms are kept on the matter record."}</p>
       </div>
     </div>
   );
@@ -556,9 +556,9 @@ function FolioLetter({ sc, m, shown, signed }: { sc: Scenario; m: Model; shown: 
   if (sc.conflict)
     return (
       <div className={s.letter}>
-        <p className={s.letterMeta}>Dunstrel Advisory · {sc.no} · 11 December 2026</p>
+        <p className={s.letterMeta}>Dunstrel Advisory · {sc.no} · December 11, 2026</p>
         <p data-hidden={shown < 1 ? "" : undefined}>Dear {first},</p>
-        <p data-hidden={shown < 2 ? "" : undefined}>Thank you for your enquiry about the earn-out dispute. Having completed our standard checks, we are not able to act for you on this matter.</p>
+        <p data-hidden={shown < 2 ? "" : undefined}>Thank you for your inquiry about the earn-out dispute. Having completed our standard checks, we are not able to act for you on this matter.</p>
         <p data-hidden={shown < 3 ? "" : undefined}>For reasons of professional confidentiality we cannot say more. This is not a view on the merits of your position.</p>
         <p data-hidden={shown < 4 ? "" : undefined}>We would suggest an independent adviser with transaction dispute experience. We keep only the intake record and the result of our checks; nothing you sent has been shared.</p>
         <p data-hidden={shown < 5 ? "" : undefined}>With regret, and every good wish for a swift resolution.</p>
@@ -567,7 +567,7 @@ function FolioLetter({ sc, m, shown, signed }: { sc: Scenario; m: Model; shown: 
     );
   return (
     <div className={s.letter}>
-      <p className={s.letterMeta}>Dunstrel Advisory · Engagement letter · {sc.no} · 11 December 2026</p>
+      <p className={s.letterMeta}>Dunstrel Advisory · Engagement letter · {sc.no} · December 11, 2026</p>
       <p data-hidden={shown < 1 ? "" : undefined}>
         Dear {first}, thank you for asking us to act for {sc.company}. This letter sets out what we will do, what we will not, and how we will charge for it.
       </p>
@@ -631,7 +631,7 @@ function Approval({ signed, what, shown }: { signed: boolean; what: "letter" | "
   return (
     <div className={s.approval} data-signed={signed ? "" : undefined} data-hidden={!shown ? "" : undefined}>
       <span className={s.approvalTag}>{signed ? "Approved" : "Draft"}</span>
-      <p>{signed ? `Approved by Imogen Hart, Partner · 10:42 · ${what === "letter" ? "sent to the client's private workspace" : "sent by email; intake closed"}` : "Drafted from the intake record. Nothing is sent until a partner reads and approves it."}</p>
+      <p>{signed ? `Approved by Imogen Hart, Partner · 10:42 am · ${what === "letter" ? "sent to the client's private workspace" : "sent by email; intake closed"}` : "Drafted from the intake record. Nothing is sent until a partner reads and approves it."}</p>
     </div>
   );
 }
@@ -655,7 +655,7 @@ function FolioWorkspace(props: {
       <div className={s.ws}>
         {!sc.conflict && <ViewSwitch view={view} setView={setView} sc={sc} />}
         <p className={s.kicker}>
-          Signed in as Imogen Hart · partner view across {rows.length} client workspaces{sc.conflict ? " · no workspace was opened for this enquiry" : ""}
+          Signed in as Imogen Hart · partner view across {rows.length} client workspaces{sc.conflict ? " · no workspace was opened for this inquiry" : ""}
         </p>
         <table className={s.table}>
           <thead>
@@ -703,7 +703,7 @@ function FolioWorkspace(props: {
           <ul className={s.docs}>
             <li>
               <b>Engagement letter</b>
-              <span>{approved ? "Approved by you · 11:06" : "Awaiting your approval"}</span>
+              <span>{approved ? "Approved by you · 11:06 am" : "Awaiting your approval"}</span>
             </li>
             <li>
               <b>Information request list</b>
@@ -711,7 +711,7 @@ function FolioWorkspace(props: {
             </li>
             <li>
               <b>Mutual confidentiality agreement</b>
-              <span>Signed · 10 Dec</span>
+              <span>Signed · Dec 10</span>
             </li>
           </ul>
         )}
@@ -721,7 +721,7 @@ function FolioWorkspace(props: {
             <p>Approving confirms the scope, the exclusion and the fee estimate. The first invoice of {usd(m.invoice)} is then issued here.</p>
             {approved ? (
               <div className={s.approvedRow}>
-                <span>Approved by {sc.contact} · 11:06</span>
+                <span>Approved by {sc.contact} · 11:06 am</span>
                 <button type="button" className={s.ghost} onClick={() => setApproved(false)}>
                   Undo (simulation only)
                 </button>
@@ -738,7 +738,7 @@ function FolioWorkspace(props: {
             <li>
               <b>INV-0912 · {sc.onSignature.label}</b>
               <span>
-                {usd(m.invoice)} · {approved ? "Issued 11 Dec · due 25 Dec" : "Draft — issued on approval"}
+                {usd(m.invoice)} · {approved ? "Issued Dec 11 · due Dec 25" : "Draft — issued on approval"}
               </span>
             </li>
           </ul>
@@ -755,7 +755,7 @@ function FolioWorkspace(props: {
             </li>
             <li data-hidden={!approved ? "" : undefined} aria-hidden={!approved || undefined}>
               <b>Workspace</b>
-              <span>Letter approved. Work starts Monday 14 December.</span>
+              <span>Letter approved. Work starts Monday, December 14.</span>
             </li>
           </ul>
         )}
@@ -790,7 +790,7 @@ function FolioDashboard({ sc, m, goApprove }: { sc: Scenario; m: Model; goApprov
     <div className={s.dash}>
       <dl className={s.dashFigs}>
         <div>
-          <dt>Utilisation · next 30 days</dt>
+          <dt>Utilization · next 30 days</dt>
           <dd>
             {pct(m.booked, m.cap)}
             <small>
@@ -808,7 +808,7 @@ function FolioDashboard({ sc, m, goApprove }: { sc: Scenario; m: Model; goApprov
           </dd>
         </div>
         <div>
-          <dt>Realisation · QTD</dt>
+          <dt>Realization · QTD</dt>
           <dd>
             {pct(REAL.billed, REAL.std)}
             <small>
@@ -857,10 +857,10 @@ function FolioDashboard({ sc, m, goApprove }: { sc: Scenario; m: Model; goApprov
       </div>
       <div className={s.dashNote}>
         {sc.conflict ? (
-          <p>The conflicted enquiry never entered the pipeline; it is counted once under declined. Nothing else moved.</p>
+          <p>The conflicted inquiry never entered the pipeline; it is counted once under declined. Nothing else moved.</p>
         ) : m.engaged ? (
           <p>
-            {sc.company} moved from letter sent to engaged ({usd(m.fee)}) when the client approved; {m.people.reduce((a, t) => a + t.add, 0)} hours were booked into the next 30 days. Realisation is unchanged until time is recorded and billed against the matter.
+            {sc.company} moved from letter sent to engaged ({usd(m.fee)}) when the client approved; {m.people.reduce((a, t) => a + t.add, 0)} hours were booked into the next 30 days. Realization is unchanged until time is recorded and billed against the matter.
           </p>
         ) : (
           <>
@@ -872,10 +872,10 @@ function FolioDashboard({ sc, m, goApprove }: { sc: Scenario; m: Model; goApprov
         )}
       </div>
       <table className={s.real}>
-        <caption>Realisation by fee earner · quarter to date</caption>
+        <caption>Realization by timekeeper · quarter to date</caption>
         <thead>
           <tr>
-            <th scope="col">Fee earner</th>
+            <th scope="col">Timekeeper</th>
             <th scope="col" className={s.num}>
               Hours
             </th>
@@ -886,7 +886,7 @@ function FolioDashboard({ sc, m, goApprove }: { sc: Scenario; m: Model; goApprov
               Billed
             </th>
             <th scope="col" className={s.num}>
-              Realised
+              Realized
             </th>
           </tr>
         </thead>
@@ -1011,7 +1011,7 @@ const TEAM = [
 const REAL = { std: TEAM.reduce((a, t) => a + t.qtdHours * t.rate, 0), billed: TEAM.reduce((a, t) => a + t.billed, 0) };
 const PIPE = { qualified: { n: 3, v: 64000 }, proposed: { n: 2, v: 58500 }, engaged: { n: 9, v: 412300 }, declined: 4 };
 const OTHER_SPACES = [
-  { client: "Wexley Dental Group", docs: 6, appr: 0, inv: "$12,600 due 18 Dec" },
+  { client: "Wexley Dental Group", docs: 6, appr: 0, inv: "$12,600 due Dec 18" },
   { client: "Harrow & Pine Studio", docs: 4, appr: 1, inv: "None open" },
   { client: "Norland Freight", docs: 9, appr: 0, inv: "$8,240 paid" },
 ];
@@ -1020,10 +1020,10 @@ const SCENARIOS: Record<Sc, Scenario> = {
   finch: {
     id: "finch",
     label: "Finch Row · stake sale",
-    no: "ENQ-0417",
-    time: "09:14",
+    no: "INQ-0417",
+    time: "9:14 am",
     contact: "Mara Ellison",
-    role: "Founder and MD",
+    role: "Founder and CEO",
     company: "Finch Row Bakeries",
     email: "mara@finchrow.example.com",
     revenue: "$14M",
@@ -1035,7 +1035,7 @@ const SCENARIOS: Record<Sc, Scenario> = {
       { q: "Is the work a service we offer?", a: "Valuation and investor process", pts: 30, max: 30 },
       { q: "Is the budget within our range?", a: "$40k–$60k", pts: 20, max: 20 },
       { q: "Can we staff the timing?", a: "Three weeks; team at 75.5% of capacity", pts: 14, max: 20 },
-      { q: "Are we speaking with the decision-maker?", a: "Founder and MD", pts: 15, max: 15 },
+      { q: "Are we speaking with the decision-maker?", a: "Founder and CEO", pts: 15, max: 15 },
       { q: "Do we know the sector?", a: "Adjacent: consumer goods", pts: 9, max: 15 },
     ],
     parties: [
@@ -1047,7 +1047,7 @@ const SCENARIOS: Record<Sc, Scenario> = {
       { item: "Independent valuation of the business", ok: true, note: "Core service" },
       { item: "Investor process management", ok: true, note: "Core service" },
       { item: "Data room preparation", ok: true, note: "Part of the process service" },
-      { item: "Legal documentation", ok: false, note: "Handled by the client's own solicitors" },
+      { item: "Legal documentation", ok: false, note: "Handled by the client's own counsel" },
     ],
     phases: [
       { name: "Phase 1 · Valuation", hours: [12, 24, 30, 40] },
@@ -1060,8 +1060,8 @@ const SCENARIOS: Record<Sc, Scenario> = {
   calder: {
     id: "calder",
     label: "Calder Marine · interim CFO",
-    no: "ENQ-0418",
-    time: "10:02",
+    no: "INQ-0418",
+    time: "10:02 am",
     contact: "Jonah Reyes",
     role: "CEO",
     company: "Calder Marine Supply",
@@ -1081,7 +1081,7 @@ const SCENARIOS: Record<Sc, Scenario> = {
     parties: [
       { name: "Calder Marine Supply", kind: "Prospective client", result: "No match" },
       { name: "Jonah Reyes", kind: "Director", result: "No match" },
-      { name: "Harbour Line Credit", kind: "Lender", result: "No match" },
+      { name: "Harbor Line Credit", kind: "Lender", result: "No match" },
     ],
     scope: [
       { item: "Interim finance lead, ten weeks", ok: true, note: "Core service" },
@@ -1099,8 +1099,8 @@ const SCENARIOS: Record<Sc, Scenario> = {
   ostrander: {
     id: "ostrander",
     label: "Ostrander · earn-out dispute",
-    no: "ENQ-0419",
-    time: "11:20",
+    no: "INQ-0419",
+    time: "11:20 am",
     contact: "Celia Ostrander",
     role: "Director",
     company: "Ostrander Group",
@@ -1111,7 +1111,7 @@ const SCENARIOS: Record<Sc, Scenario> = {
     timing: "Within a month",
     budget: "$30k–$40k",
     answers: [
-      { q: "Is the work a service we offer?", a: "Earn-out and completion accounts", pts: 26, max: 30 },
+      { q: "Is the work a service we offer?", a: "Earn-out and closing accounts", pts: 26, max: 30 },
       { q: "Is the budget within our range?", a: "$30k–$40k", pts: 16, max: 20 },
       { q: "Can we staff the timing?", a: "Within a month", pts: 16, max: 20 },
       { q: "Are we speaking with the decision-maker?", a: "Director", pts: 15, max: 15 },

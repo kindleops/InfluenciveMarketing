@@ -7,6 +7,7 @@ import { fmtDate } from "@/components/reading/Prose";
 import { readingStyles as s } from "@/components/reading/Parts";
 import { coverFor } from "@/components/reading/plates";
 import { FORMAT_LABEL } from "@/components/reading/labels";
+import { curly } from "@/components/reading/typeset";
 import { articleLd, breadcrumbLd, faqLd } from "@/seo/jsonld";
 import { published, resolveRelated } from "@/seo/registry";
 import { textOf, wordCount } from "@/seo/quality";
@@ -38,7 +39,7 @@ export default async function ResearchPage({ params }: Props) {
       <JsonLd data={breadcrumbLd([{ name: "Home", path: "/" }, { name: "Research", path: "/research" }, { name: r.title, path }])} />
       {r.faqs && r.faqs.length > 0 && <JsonLd data={faqLd(r.faqs)} />}
       <ArticleTemplate
-        trail={[{ name: "Home", path: "/" }, { name: "Research", path: "/research" }, { name: r.title }]}
+        trail={[{ name: "Home", path: "/" }, { name: "Research", path: "/research" }]}
         kicker={[<b key="k">Research</b>, FORMAT_LABEL[r.format]]}
         title={r.title}
         dek={r.dek}
@@ -50,17 +51,14 @@ export default async function ResearchPage({ params }: Props) {
               <h2 id="short-title" className={s.briefLabel}>
                 The short version
               </h2>
-              <ol className={s.points} role="list">
-                {r.keyPoints.map((k, i) => (
-                  <li key={k}>
-                    <span aria-hidden="true">{i + 1}</span>
-                    {k}
-                  </li>
+              <ul className={s.points} role="list">
+                {r.keyPoints.map((k) => (
+                  <li key={k}>{curly(k)}</li>
                 ))}
-              </ol>
+              </ul>
               <p className={s.basis}>
                 <b>What this rests on</b>
-                {r.basis} <Link href="/research#standards">How we publish</Link>
+                {curly(r.basis)} <Link href="/research#standards">How we publish</Link>
               </p>
             </section>
             {m && (
@@ -71,19 +69,19 @@ export default async function ResearchPage({ params }: Props) {
                 <dl className={s.glance}>
                   <div>
                     <dt>Sample</dt>
-                    <dd>{m.sample}</dd>
+                    <dd>{curly(m.sample)}</dd>
                   </div>
                   <div>
                     <dt>Period</dt>
-                    <dd>{m.period}</dd>
+                    <dd>{curly(m.period)}</dd>
                   </div>
                   <div>
                     <dt>Sources</dt>
-                    <dd>{m.sources.join("; ")}</dd>
+                    <dd>{curly(m.sources.join("; "))}</dd>
                   </div>
                   <div>
                     <dt>Limitations</dt>
-                    <dd>{m.limitations.join(" ")}</dd>
+                    <dd>{curly(m.limitations.join(" "))}</dd>
                   </div>
                 </dl>
               </section>

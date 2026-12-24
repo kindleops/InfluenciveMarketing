@@ -1,6 +1,6 @@
 "use client";
 
-import { useId, useState } from "react";
+import { useId, useState, type ChangeEvent } from "react";
 import t from "../tool.module.css";
 import s from "./nap.module.css";
 
@@ -71,12 +71,22 @@ function Column({ title, v, set }: { title: string; v: Nap; set: (v: Nap) => voi
   return (
     <fieldset className={s.col}>
       <legend className={s.legend}>{title}</legend>
-      {(["name", "address", "phone"] as const).map((k) => (
-        <label key={k} className={s.input} htmlFor={`${id}-${k}`}>
-          <span>{k === "name" ? "Business name" : k === "address" ? "Address" : "Phone"}</span>
-          <input id={`${id}-${k}`} value={v[k]} onChange={(e) => set({ ...v, [k]: e.target.value })} autoComplete="off" spellCheck={false} />
-        </label>
-      ))}
+      {(["name", "address", "phone"] as const).map((k) => {
+        const props = {
+          id: `${id}-${k}`,
+          value: v[k],
+          onChange: (e: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => set({ ...v, [k]: e.target.value }),
+          autoComplete: "off",
+          spellCheck: false,
+        };
+        return (
+          <label key={k} className={s.input} htmlFor={props.id}>
+            <span>{k === "name" ? "Business name" : k === "address" ? "Address" : "Phone"}</span>
+            {/* An address is read whole, against the other one: its field wraps rather than cut it. */}
+            {k === "address" ? <textarea rows={2} {...props} /> : <input {...props} />}
+          </label>
+        );
+      })}
     </fieldset>
   );
 }

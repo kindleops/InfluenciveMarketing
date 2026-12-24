@@ -11,7 +11,9 @@
    heavy and condensed. Restated here so it never depends on load order. */
 .title {
   max-width: 16ch;
-  margin: 0;
+  /* Room for the g, y and p, which the ink would cut at the box's edge. */
+  margin: 0 0 -0.14em;
+  padding-bottom: 0.14em;
   font-family: var(--s3-archivo, var(--font-sans));
   font-weight: 660;
   font-variation-settings: "wdth" 84;

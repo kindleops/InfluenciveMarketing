@@ -540,7 +540,6 @@ export const COMBOS_F: Record<string, Demo> = {
             after={ranks(1, 0.8, 5, 17)}
             at={700}
             keywords={["real estate agent", "realtor near me", "real estate office", "listing agent"]}
-            summary={{ label: "Grid points in the top three", from: 0, to: 18 }}
           />
         ),
         aside: (
