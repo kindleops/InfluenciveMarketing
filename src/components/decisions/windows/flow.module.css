@@ -181,3 +181,16 @@
     max-width: none;
   }
 }
+/* A tall window in a hand has room for the message too: it stands under its flow and runs on past the horizon. */
+@container scene (max-width: 660px) and (min-height: 540px) {
+  .body {
+    grid-template-rows: auto minmax(0, 1fr);
+    gap: 10px;
+    padding-bottom: 0;
+  }
+  .preview {
+    display: flex;
+    border-end-start-radius: 0;
+    border-end-end-radius: 0;
+  }
+}

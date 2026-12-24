@@ -1,4 +1,4 @@
-import { StillLife } from "../windows/Art";
+import { HouseDusk, StillLife } from "../windows/Art";
 import { Note, Phone } from "../windows/Aside";
 import { Call } from "../windows/Call";
 import { Cms } from "../windows/Cms";
@@ -194,7 +194,7 @@ export const AI_DEMOS: Record<string, Demo> = {
             preview={{
               from: "Your agent at Orlinde Realty",
               subject: "Two new homes in NoDa under your budget",
-              art: <StillLife kind="bottle" bg="#e6ece8" accent="#2e5a4c" />,
+              art: <HouseDusk glow="#f0c98a" />,
               lines: ["You saved a search for 3 beds near the light rail.", "Two came on this week; one has the yard you asked about."],
               cta: "See both homes",
             }}
