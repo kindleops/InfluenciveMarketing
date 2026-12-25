@@ -8,13 +8,6 @@
   gap: var(--space-6);
   max-width: 60rem;
 }
-.quote blockquote p {
-  font-family: var(--font-serif);
-  font-size: clamp(1.8rem, 1.2rem + 2.2vw, 3.2rem);
-  line-height: 1.15;
-  letter-spacing: -0.015em;
-  color: var(--text-primary);
-}
 .quote figcaption {
   display: flex;
   flex-wrap: wrap;
@@ -25,12 +18,8 @@
   font-weight: 500;
 }
 .qRole {
-  color: var(--text-muted);
+  color: var(--ink-2);
   font-size: var(--fs-small);
-}
-.qLink {
-  font-size: var(--fs-small);
-  color: var(--light);
 }
 .logos {
   display: grid;
@@ -39,7 +28,7 @@
   align-items: center;
   margin-top: var(--space-7);
   padding-block: var(--space-7);
-  border-block: 1px solid var(--border-hairline);
+  border-block: 1px solid var(--line);
 }
 .logo {
   height: 28px;

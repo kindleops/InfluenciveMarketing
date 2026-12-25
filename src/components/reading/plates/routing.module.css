@@ -1,45 +1,54 @@
+/* One inbound lead: what it says, the rules it meets, who owns it, and the days after. */
 .grid {
   display: grid;
-  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  gap: 20px 40px;
 }
 .lead {
   display: grid;
   align-content: space-between;
-  gap: 14px;
-  padding: 14px 16px 16px;
-  border-right: 1px solid var(--p-line);
+  gap: 18px;
 }
 .fields {
   display: grid;
-  gap: 8px;
+  gap: 9px;
   margin: 0;
-  font-size: 13px;
 }
-.fields dt {
-  font-size: 12px;
+.fields :is(dt, dd) {
+  margin: 0;
+}
+.fields dt,
+.owner > span:first-child {
   color: var(--p-ink-3);
+  font-size: 12.5px;
+  line-height: 1.3;
 }
 .fields dd {
-  margin: 0;
-  font-weight: 560;
+  font-size: 15px;
+  font-weight: 510;
+  letter-spacing: -0.02em;
 }
 .owner {
   display: grid;
-  gap: 4px;
+  gap: 2px;
   margin: 0;
-  font-size: 12px;
-  color: var(--p-ink-3);
 }
 .ownerState {
   display: grid;
 }
-.oA,
-.oB {
+.ownerState > span {
   grid-area: 1 / 1;
-  justify-self: start;
+  font-size: 22px;
+  font-weight: 500;
+  letter-spacing: -0.036em;
+  line-height: 1.1;
+  white-space: normal;
   transition:
-    opacity 260ms var(--p-ease) 620ms,
-    transform 260ms var(--p-ease) 620ms;
+    opacity 260ms var(--p-ease) 760ms,
+    transform 260ms var(--p-ease) 760ms;
+}
+.ownerState .oA {
+  color: var(--p-ink-3);
 }
 [data-phase="a"] .oB,
 [data-phase="r"] .oB,
@@ -47,126 +56,85 @@
   opacity: 0;
   transform: translateY(4px);
 }
-/* Doubled: outranks the global reset for lists with role="list". */
 .rules.rules {
   margin: 0;
-  padding: 8px 14px;
+  padding: 0;
   list-style: none;
 }
 .rules li {
   display: grid;
-  grid-template-columns: 18px minmax(0, 1fr);
-  gap: 1px 8px;
-  padding: 7px 0;
-  border-bottom: 1px solid var(--p-line);
-  font-size: 13px;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 1px 16px;
+  align-items: baseline;
+  padding: 11px 0;
+  border-top: var(--p-hair) solid var(--p-line);
+  font-size: 13.5px;
   line-height: 1.35;
 }
 .rules li:last-child {
-  border-bottom: 0;
-}
-.tick {
-  grid-row: span 2;
-  display: grid;
-  place-items: center;
-  width: 16px;
-  height: 16px;
-  margin-top: 1px;
-  border-radius: 50%;
-  background: var(--p-ink);
-  color: var(--p-paper);
-  transition:
-    background-color 200ms var(--p-ease) calc(var(--i) * 140ms),
-    color 200ms var(--p-ease) calc(var(--i) * 140ms);
+  border-bottom: var(--p-hair) solid var(--p-line);
 }
 .result {
-  font-size: 12.5px;
-  font-weight: 560;
-  color: var(--p-ink-2);
-  transition: opacity 200ms var(--p-ease) calc(var(--i) * 140ms);
-}
-[data-phase="a"] .tick,
-[data-phase="r"] .tick {
-  background: var(--p-sunk);
-  color: transparent;
-  box-shadow: inset 0 0 0 1px var(--p-line-2);
+  color: var(--p-indigo);
+  font-weight: 540;
+  text-align: right;
+  transition: opacity 260ms var(--p-ease) calc(var(--i) * 180ms);
 }
 [data-phase="a"] .result,
 [data-phase="r"] .result {
   opacity: 0;
 }
-/* Doubled: outranks the global reset for lists with role="list". */
 .cadence.cadence {
+  position: relative;
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
-  margin: 0;
-  padding: 12px 16px 16px;
+  gap: 12px;
+  margin: 26px 0 0;
+  padding: 0;
   list-style: none;
-  border-top: 1px solid var(--p-line);
-  background: var(--p-chrome);
 }
+/* The days after: a rule that fills at the first touch. */
 .cadence li {
   position: relative;
   display: grid;
+  align-content: start;
   gap: 1px;
-  padding-top: 16px;
-  padding-right: 8px;
-  font-size: 12px;
-  line-height: 1.3;
+  padding-top: 11px;
   color: var(--p-ink-3);
+  font-size: 12.5px;
+  line-height: 1.32;
 }
-.cadence li::before {
+.cadence li::before,
+.cadence li[data-first]::after {
   content: "";
   position: absolute;
-  top: 4px;
-  left: 0;
-  right: 0;
-  height: 1px;
-  background: var(--p-line-2);
+  inset: 0 0 auto;
+  height: 3px;
+  background: var(--p-lavender);
+}
+.cadence li[data-first]::after {
+  background: var(--p-indigo);
+  transform-origin: left;
+  transition: transform 520ms var(--p-ease) 900ms;
+}
+[data-phase="a"] .cadence li[data-first]::after,
+[data-phase="r"] .cadence li[data-first]::after {
+  transform: scaleX(0);
 }
 .cadence b {
-  font-weight: 560;
   color: var(--p-ink);
+  font-weight: 530;
 }
-.pip {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 9px;
-  height: 9px;
-  border-radius: 50%;
-  background: var(--p-paper);
-  box-shadow: inset 0 0 0 1.5px var(--p-ink-3);
-}
-.cadence li[data-first] .pip {
-  background: var(--p-green);
-  box-shadow: none;
-  transition: background-color 240ms var(--p-ease) 760ms;
-}
-[data-phase="a"] .cadence li[data-first] .pip,
-[data-phase="r"] .cadence li[data-first] .pip {
-  background: var(--p-paper);
-  box-shadow: inset 0 0 0 1.5px var(--p-ink-3);
-}
-@container (max-width: 440px) {
+@container (max-width: 480px) {
   .grid {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  .lead {
-    border-right: 0;
-    border-bottom: 1px solid var(--p-line);
     grid-template-columns: minmax(0, 1fr);
   }
   .fields {
     grid-template-columns: repeat(3, auto);
-    justify-content: start;
-    gap: 4px 22px;
+    justify-content: space-between;
   }
   .cadence.cadence {
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    row-gap: 10px;
-  }
-  .cadence li:nth-child(n + 4) {
-    display: none;
+    row-gap: 16px;
   }
 }

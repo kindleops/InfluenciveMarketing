@@ -1,19 +1,12 @@
 import type { ReactNode } from "react";
 import p from "../plate.module.css";
 
-/* A light product window: a title bar (no fake window controls) and a body. */
-export function Win({ title, meta, glyph, children, className }: { title: ReactNode; meta?: ReactNode; glyph?: ReactNode; children: ReactNode; className?: string }) {
+/* What is drawn, by name, and the drawing under it. */
+export function Win({ title, meta, children, className }: { title: ReactNode; meta?: ReactNode; children: ReactNode; className?: string }) {
   return (
-    <div className={[p.win, className].filter(Boolean).join(" ")}>
+    <div className={className}>
       <div className={p.bar}>
-        <span className={p.barTitle}>
-          {glyph && (
-            <span className={p.glyph} aria-hidden="true">
-              {glyph}
-            </span>
-          )}
-          {title}
-        </span>
+        <span className={p.barTitle}>{title}</span>
         {meta && <span className={p.barMeta}>{meta}</span>}
       </div>
       {children}

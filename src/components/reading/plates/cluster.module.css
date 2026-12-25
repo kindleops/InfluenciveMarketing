@@ -1,11 +1,7 @@
+/* A topic mapped: one hub, the pages round it, and the page that sells. */
 .stage {
   position: relative;
-  aspect-ratio: 16 / 11;
-  margin: 10px;
-  border-radius: 8px;
-  background:
-    radial-gradient(circle at 1px 1px, rgb(23 24 28 / 0.12) 1px, transparent 1.2px) 0 0 / 16px 16px,
-    var(--p-sunk);
+  aspect-ratio: 16 / 9;
 }
 .edges {
   position: absolute;
@@ -18,11 +14,11 @@
    lines come out broken. */
 .edges path {
   fill: none;
-  stroke: var(--p-ink-2);
-  stroke-width: 1.25;
+  stroke: var(--p-ink);
+  stroke-width: 1;
   transform-box: view-box;
   transform-origin: var(--x) var(--y);
-  transition: transform 520ms var(--p-ease) calc(var(--i) * 70ms + 520ms);
+  transition: transform 620ms var(--p-ease) calc(var(--i) * 80ms + 520ms);
 }
 [data-phase="a"] .edges path,
 [data-phase="r"] .edges path {
@@ -42,57 +38,55 @@
   top: var(--y);
   display: grid;
   justify-items: center;
-  gap: 1px;
-  padding: 6px 10px 7px;
-  border-radius: 8px;
+  padding: 5px 11px 7px;
   background: var(--p-paper);
-  box-shadow:
-    0 0 0 1px var(--p-line-2),
-    0 6px 14px -8px rgb(0 0 0 / 0.35);
-  transform: translate(-50%, -50%);
+  text-align: center;
   white-space: nowrap;
+  transform: translate(-50%, -50%);
   transition:
-    left 640ms var(--p-ease) calc(var(--i) * 50ms),
-    top 640ms var(--p-ease) calc(var(--i) * 50ms),
-    box-shadow 200ms var(--p-ease);
+    left 760ms var(--p-ease) calc(var(--i) * 50ms),
+    top 760ms var(--p-ease) calc(var(--i) * 50ms);
 }
 [data-phase="a"] .node,
 [data-phase="r"] .node {
   --x: var(--ax);
   --y: var(--ay);
 }
-.node:hover {
-  box-shadow:
-    0 0 0 1.5px var(--p-ink),
-    0 8px 18px -8px rgb(0 0 0 / 0.4);
-}
 .role {
-  font-size: 12px;
-  font-weight: 600;
-  color: var(--p-ink);
+  color: var(--p-ink-3);
+  font-size: 12.5px;
 }
 .path {
-  font-family: var(--font-mono);
-  font-size: 12px;
-  color: var(--p-ink-3);
+  font-size: 15px;
+  font-weight: 510;
+  letter-spacing: -0.022em;
+  line-height: 1.25;
+}
+.path span {
+  display: inline-block;
+  white-space: nowrap;
 }
 .node[data-kind="hub"] {
-  background: var(--p-ink);
-  box-shadow: 0 8px 18px -8px rgb(0 0 0 / 0.5);
+  padding: 13px 22px 15px;
+  border-radius: 6px;
+  background: linear-gradient(160deg, #2a2a35, #0e0e14 60%);
+  color: #fff;
 }
-.node[data-kind="hub"] .role,
+.node[data-kind="hub"] .role {
+  color: rgb(255 255 255 / 0.76);
+}
 .node[data-kind="hub"] .path {
-  color: var(--p-paper);
+  font-size: 21px;
+  letter-spacing: -0.034em;
 }
-.node[data-kind="money"] .role {
-  color: var(--p-cobalt);
+.node[data-kind="money"] .path {
+  color: var(--p-indigo);
 }
 .state {
   display: grid;
-  margin: 0;
-  padding: 0 14px 12px;
-  font-size: 12px;
-  font-weight: 560;
+  margin: 12px 0 0;
+  font-size: 14px;
+  font-weight: 510;
 }
 .sA,
 .sB {
@@ -100,11 +94,9 @@
   transition: opacity 240ms var(--p-ease);
 }
 .sA {
-  color: var(--p-red);
   opacity: 0;
 }
 .sB {
-  color: var(--p-green);
   transition-delay: 900ms;
 }
 [data-phase="a"] .sA,
@@ -116,14 +108,27 @@
   opacity: 0;
   transition-delay: 0ms;
 }
-@container (max-width: 440px) {
+@container (max-width: 560px) {
   .stage {
-    aspect-ratio: 1 / 1;
+    aspect-ratio: 1 / 1.06;
   }
   .node {
-    padding: 5px 7px;
+    padding: 4px 6px;
   }
   .path {
-    display: none;
+    font-size: 13px;
+    max-width: 118px;
+    white-space: normal;
+  }
+  .node[data-kind="hub"] {
+    padding: 10px 14px 12px;
+  }
+  .node[data-kind="hub"] .path {
+    font-size: 16px;
+  }
+}
+@container (max-width: 330px) {
+  .stage {
+    aspect-ratio: 1 / 1.34;
   }
 }

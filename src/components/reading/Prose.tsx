@@ -1,4 +1,5 @@
-import type { ReactNode } from "react";
+import c from "@/components/optic/controls.module.css";
+import o from "@/components/optic/optic.module.css";
 import type { ArticleBlock } from "@/content/library/types";
 import { Figure } from "./Figures";
 import { curly, heading } from "./typeset";
@@ -6,7 +7,12 @@ import s from "./reading.module.css";
 
 export { curly } from "./typeset";
 
-/* The text of a reading page, block by block, on the paper sheet. */
+/*
+ * The text of a reading page, block by block. Every block is a child of one
+ * grid (reading.module.css, .sheet): text keeps to the reading column, steps
+ * and the pull sentence run on to the right edge, and tables and figures
+ * take the whole page.
+ */
 
 export const headingId = (t: string) =>
   t
@@ -17,16 +23,17 @@ export const headingId = (t: string) =>
 
 export const fmtDate = (iso: string) => new Intl.DateTimeFormat("en-US", { month: "long", day: "numeric", year: "numeric", timeZone: "UTC" }).format(new Date(`${iso}T12:00:00Z`));
 
+/** Ruled across the page, the first column as each row's name. On a phone every row is a record of its own. */
 export function Table({ caption, columns, rows }: { caption: string; columns: string[]; rows: string[][] }) {
   return (
-    <div className={s.tableWrap} tabIndex={0} role="region" aria-label={curly(caption)}>
-      <table className={s.table}>
-        <caption className="sr-only">{curly(caption)}</caption>
+    <div className={s.tableRoom} data-wide="">
+      <table className={s.table} data-columns={columns.length}>
+        <caption>{curly(caption)}</caption>
         <thead>
           <tr>
-            {columns.map((c) => (
-              <th key={c} scope="col">
-                {curly(c)}
+            {columns.map((x) => (
+              <th key={x} scope="col">
+                {curly(x)}
               </th>
             ))}
           </tr>
@@ -53,14 +60,18 @@ export function Table({ caption, columns, rows }: { caption: string; columns: st
   );
 }
 
-function Block({ b, fig }: { b: ArticleBlock; fig: number }) {
+function Block({ b }: { b: ArticleBlock }) {
   switch (b.type) {
     case "p":
       return <p>{curly(b.text)}</p>;
     case "h2":
-      return <h2 id={headingId(b.text)}>{heading(b.text)}</h2>;
+      return (
+        <h2 id={headingId(b.text)} className={s.h2}>
+          {heading(b.text)}
+        </h2>
+      );
     case "h3":
-      return <h3>{heading(b.text)}</h3>;
+      return <h3 className={o.title}>{heading(b.text)}</h3>;
     case "list":
       return (
         <ul>
@@ -71,35 +82,34 @@ function Block({ b, fig }: { b: ArticleBlock; fig: number }) {
       );
     case "ol":
       return (
-        <ol>
+        <ol className={s.order}>
           {b.items.map((x) => (
             <li key={x}>{curly(x)}</li>
           ))}
         </ol>
       );
     case "quote":
-      return <blockquote>{curly(b.text)}</blockquote>;
     case "pullquote":
       return (
-        <figure className={s.pull}>
-          <blockquote>{curly(b.text)}</blockquote>
-        </figure>
+        <blockquote className={s.pull}>
+          <p>{curly(b.text)}</p>
+        </blockquote>
       );
     case "callout":
       return (
         <div className={s.callout} role="note">
           <strong>{curly(b.title)}</strong>
-          {curly(b.text)}
+          <p>{curly(b.text)}</p>
         </div>
       );
     case "checklist":
       return (
-        <ul className={s.check}>
+        <ul className={`${c.choices} ${s.checks}`} role="list">
           {b.items.map((x) => (
             <li key={x}>
-              <label>
-                <input type="checkbox" className={s.box} />
-                {curly(x)}
+              <label className={c.choice}>
+                <input type="checkbox" />
+                <span>{curly(x)}</span>
               </label>
             </li>
           ))}
@@ -107,13 +117,11 @@ function Block({ b, fig }: { b: ArticleBlock; fig: number }) {
       );
     case "steps":
       return (
-        <ol className={s.steps}>
+        <ol className={s.steps} role="list">
           {b.items.map((x) => (
             <li key={x.title}>
-              <span>
-                <strong>{curly(x.title)}</strong>
-                {curly(x.detail)}
-              </span>
+              <strong>{curly(x.title)}</strong>
+              <span>{curly(x.detail)}</span>
             </li>
           ))}
         </ol>
@@ -121,35 +129,10 @@ function Block({ b, fig }: { b: ArticleBlock; fig: number }) {
     case "table":
       return <Table caption={b.caption} columns={b.columns} rows={b.rows} />;
     case "figure":
-      return <Figure n={fig} title={b.title} caption={b.caption} figure={b.figure} />;
+      return <Figure title={b.title} caption={b.caption} figure={b.figure} />;
   }
 }
 
-/* What a margin note can hang from: text, a list, a table or a figure. */
-const holds = (b: ArticleBlock) => b.type !== "h2" && b.type !== "h3" && b.type !== "callout";
-
 export function Prose({ blocks }: { blocks: ArticleBlock[] }) {
-  let fig = 0;
-  const out: ReactNode[] = [];
-  blocks.forEach((b, i) => {
-    if (b.type === "figure") fig++;
-    const prev = blocks[i - 1];
-    const next = blocks[i + 1];
-    // Already set, with the block it follows.
-    if (b.type === "callout" && prev && holds(prev)) return;
-    const block = <Block key={i} b={b} fig={fig} />;
-    // A note and the block it follows are one unit, so the note never
-    // stands beside the section after it.
-    out.push(
-      next?.type === "callout" && holds(b) ? (
-        <div key={i} className={s.noted}>
-          {block}
-          <Block b={next} fig={fig} />
-        </div>
-      ) : (
-        block
-      ),
-    );
-  });
-  return <div className={s.prose}>{out}</div>;
+  return blocks.map((b, i) => <Block key={i} b={b} />);
 }

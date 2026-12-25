@@ -1,0 +1,334 @@
+/* The company's own products, a scene to each (Products.tsx). */
+.head {
+  padding-bottom: 0 !important;
+}
+.headWords {
+  display: grid;
+  gap: 1.1rem;
+}
+@media (min-width: 53.75em) {
+  .headWords {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    column-gap: var(--gap);
+    align-items: end;
+  }
+}
+
+/* ---- What the scenes share -------------------------------------------------- */
+.scene {
+  --from: max(var(--edge), (100vw - var(--wide)) / 2);
+  overflow: clip;
+}
+.words {
+  position: relative;
+  z-index: 3;
+}
+.words h3 {
+  margin-left: -0.045em;
+}
+.stands {
+  margin-top: 0.6rem;
+}
+.see {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-top: 0.35rem;
+}
+/* The whole scene answers to the link. */
+.see::after {
+  content: "";
+  position: absolute;
+  inset: -120vh -100vw;
+}
+.picture {
+  position: relative;
+}
+/* A capture here has the size its scene gives it, on every screen. */
+.scene .picture > div,
+.scene .desk > div {
+  width: auto;
+  margin-inline: 0;
+}
+@media (max-width: 53.6875em) {
+  .scene[data-work] {
+    padding-block: clamp(3.25rem, 2.4rem + 4vw, 5.5rem) 0;
+  }
+  .words h3 + div {
+    margin-top: 1rem;
+  }
+  .picture {
+    margin-top: 1.5rem;
+  }
+}
+@media (min-width: 53.75em) {
+  .words {
+    display: grid;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    column-gap: var(--gap);
+    align-items: end;
+    padding-top: clamp(4rem, 6.6vw, 8rem);
+  }
+  .picture {
+    margin-top: clamp(2.5rem, 3.6vw, 4.5rem);
+  }
+}
+
+/* ---- SignPro: the page that is signed, and the record of it -------------------- */
+/* Both captures share the product's black, and so does the room: neither has a frame. */
+.scene[data-work="signpro"] {
+  background: linear-gradient(#08080b, #0b0b0c 40%);
+}
+.desk {
+  display: grid;
+}
+.desk > div:first-child {
+  -webkit-mask: linear-gradient(#000 86%, transparent);
+  mask: linear-gradient(#000 86%, transparent);
+}
+.desk > div:last-child {
+  -webkit-mask: linear-gradient(#000 74%, transparent);
+  mask: linear-gradient(#000 74%, transparent);
+}
+@media (max-width: 53.6875em) {
+  .scene .desk > div {
+    width: min(100% - 1.5rem, 30rem);
+    margin-inline: auto;
+  }
+  .desk > div:last-child {
+    margin-top: 0.75rem;
+  }
+}
+@media (min-width: 53.75em) {
+  .desk {
+    grid-template-columns: minmax(0, 1040fr) minmax(0, 450fr);
+    align-items: end;
+    column-gap: 3vw;
+  }
+}
+
+/* ---- Reivesti: the house, and its plan lying in front ----------------------------- */
+.scene[data-work="reivesti"] {
+  --ink: #0f1a2c;
+  --ink-2: rgb(15 26 44 / 0.86);
+  --focus: #0f1a2c;
+  background: linear-gradient(
+    #aebdcc 0%,
+    #b7c5d3 6.7%,
+    #c0ccd6 13.3%,
+    #c8d3db 20%,
+    #d0d8dc 26.7%,
+    #d7dbde 33.3%,
+    #dbe1e4 53.3%,
+    #dbe1e4 60%,
+    #dae0e2 66.7%,
+    #c5cdc5 73.3%,
+    #abb4a6 80%,
+    #aab3a3 86.7%,
+    #a9ae9f 93.3%,
+    #939786 96.7%,
+    #c7c5ba 97.3%
+  );
+}
+.plan {
+  border-radius: var(--r-paper);
+  background: #f3efe8;
+  box-shadow:
+    0 1px 2px rgb(30 40 60 / 0.3),
+    0 26px 44px -18px rgb(30 40 60 / 0.5),
+    0 60px 90px -40px rgb(30 40 60 / 0.6);
+}
+@media (max-width: 53.6875em) {
+  .scene[data-work="reivesti"] {
+    background: linear-gradient(#a9b9c9, #b2c6da 70%, #8a8c81 71%);
+  }
+  .house {
+    -webkit-mask: linear-gradient(transparent, #000 16%);
+    mask: linear-gradient(transparent, #000 16%);
+  }
+  .scene .picture > .plan {
+    width: min(76vw, 26rem);
+    margin: -3vw var(--edge) 2.25rem auto;
+  }
+}
+@media (min-width: 53.75em) {
+  .scene[data-work="reivesti"] {
+    height: clamp(34rem, 58vw, 62rem);
+  }
+  .scene[data-work="reivesti"] .words {
+    position: absolute;
+    inset: 0 0 auto;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  }
+  .scene[data-work="reivesti"] .words > * {
+    grid-column: 2;
+  }
+  .scene[data-work="reivesti"] .words h3 + div {
+    margin-top: 1.1rem;
+  }
+  .scene[data-work="reivesti"] .picture {
+    position: static;
+  }
+  .scene .picture > .house {
+    position: absolute;
+    inset: 0 auto 0 -17vw;
+    height: 100%;
+    -webkit-mask: linear-gradient(270deg, transparent, #000 12%);
+    mask: linear-gradient(270deg, transparent, #000 12%);
+  }
+  .scene .picture > .plan {
+    position: absolute;
+    z-index: 2;
+    right: var(--from);
+    bottom: 5.5vw;
+    width: calc(
+      (min(100vw - 2 * var(--edge), var(--wide)) - var(--gap)) * 5 / 12
+    );
+  }
+}
+
+/* ---- Biluxr: one request, on a phone and on a desk ------------------------------------ */
+.scene[data-work="biluxr"] {
+  background: #070708;
+}
+.scene[data-work="biluxr"] h3 {
+  font-family: var(--font-quiet), Georgia, serif;
+  font-weight: 380;
+  letter-spacing: -0.04em;
+}
+.phone {
+  background: #0a0a0b;
+  box-shadow:
+    0 0 0 1px rgb(255 255 255 / 0.16),
+    0 0 40px 2px rgb(7 7 8 / 0.9);
+}
+@media (max-width: 53.6875em) {
+  .scene[data-work="biluxr"] .picture {
+    display: flex;
+    flex-direction: column-reverse;
+  }
+  .scene .picture > .phone {
+    width: min(100% - 2 * var(--edge), 24.375rem);
+    margin-inline: var(--edge);
+    border-radius: 26px;
+  }
+  .scene .picture > .office {
+    margin: 1.5rem 0 0 var(--edge);
+    -webkit-mask: linear-gradient(#000 80%, transparent);
+    mask: linear-gradient(#000 80%, transparent);
+  }
+}
+@media (min-width: 53.75em) {
+  .scene[data-work="biluxr"] .words {
+    grid-template-columns: minmax(0, 4fr) minmax(0, 4fr) minmax(0, 4fr);
+  }
+  .scene[data-work="biluxr"] .words > h3 {
+    grid-column: 2;
+  }
+  .scene .picture > .office {
+    width: calc(100vw - var(--from) - 26vw);
+    margin-left: auto;
+  }
+  .scene .picture > .phone {
+    position: absolute;
+    left: var(--from);
+    bottom: 0;
+    width: clamp(18rem, 27.5vw, 29rem);
+    border-radius: 34px 34px 0 0;
+  }
+}
+
+/* ---- AGNTEI: its amber as the wall, the floor and one mission --------------------------- */
+.scene[data-work="agntei"] {
+  --ink: #1c1204;
+  --ink-2: rgb(28 18 4 / 0.88);
+  --focus: #1c1204;
+  background: linear-gradient(168deg, #e6bd74, #d3a252 55%, #b98a3c);
+}
+.floor,
+.mission {
+  background: #0b0b0c;
+  box-shadow:
+    0 0 0 1px rgb(28 18 4 / 0.5),
+    0 60px 120px -30px rgb(60 36 4 / 0.75);
+}
+@media (max-width: 53.6875em) {
+  .scene .picture > .floor {
+    margin-right: var(--edge);
+    border-radius: 0 14px 0 0;
+  }
+  .scene .picture > .mission {
+    position: relative;
+    margin: -14vw 0 0 calc(var(--edge) * 2);
+    border-radius: 16px 0 0 0;
+    box-shadow:
+      0 0 0 1px rgb(255 236 200 / 0.16),
+      0 -20px 50px rgb(0 0 0 / 0.7);
+  }
+}
+@media (min-width: 53.75em) {
+  .scene .picture > .floor {
+    width: calc(100vw - var(--from) - 8vw);
+    border-radius: 0 14px 0 0;
+  }
+  .scene .picture > .mission {
+    position: absolute;
+    right: var(--from);
+    bottom: 0;
+    width: clamp(18rem, 27vw, 28rem);
+    border-radius: 18px 18px 0 0;
+    box-shadow:
+      0 0 0 1px rgb(255 236 200 / 0.2),
+      0 0 80px 10px rgb(0 0 0 / 0.65);
+  }
+}
+
+/* A tablet: the captures stand at the size they have on a screen, one below the other. */
+@media (min-width: 43.75em) and (max-width: 53.6875em) {
+  .scene .desk > div:first-child {
+    width: auto;
+    margin-inline: 0;
+  }
+  .scene .desk > div:last-child {
+    width: 26rem;
+    margin: 0.75rem var(--edge) 0 auto;
+  }
+  .scene .picture > .mission {
+    width: 23rem;
+    margin: -14vw var(--edge) 0 auto;
+    border-radius: 16px 16px 0 0;
+  }
+}
+
+/* ---- This website: only its other side ----------------------------------------------------- */
+.scene[data-work="this-website"] {
+  background: linear-gradient(#08080b, #0a0a0f);
+}
+@media (min-width: 53.75em) {
+  .scene[data-work="this-website"] .words {
+    position: absolute;
+    inset: 0 0 clamp(3.5rem, 6vw, 7rem);
+    grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+    grid-template-rows: 1fr auto;
+  }
+  .scene[data-work="this-website"] .words > * {
+    grid-column: 1;
+  }
+  .scene[data-work="this-website"] .words h3 + div {
+    margin-top: 1.1rem;
+  }
+  .scene[data-work="this-website"] {
+    padding-top: clamp(4rem, 6.6vw, 8rem);
+  }
+  .scene[data-work="this-website"] .picture {
+    margin-top: 0;
+  }
+  .scene .picture > .portal {
+    width: max(56rem, 74vw);
+    margin-left: calc(
+      var(--from) + min(100vw - 2 * var(--edge), var(--wide)) * 0.355
+    );
+    border-radius: 14px 0 0 0;
+    box-shadow: 0 0 0 1px rgb(222 212 252 / 0.14);
+  }
+}

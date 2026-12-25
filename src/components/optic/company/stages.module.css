@@ -1,0 +1,297 @@
+/*
+ * The seven stages (Stages.tsx).
+ *
+ * As served: an ordered list, one stage under the other. With script, room
+ * and motion allowed, the frame holds still and the stages change in it.
+ */
+.track {
+  --paper: #f7f6fb;
+}
+.frame,
+.stages {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.frame {
+  width: min(100% - 2 * var(--edge), var(--wide));
+  margin-inline: auto;
+}
+
+/* ---- The names: the way along ------------------------------------------------- */
+.rail ol {
+  position: relative;
+  display: flex;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.rail ol::-webkit-scrollbar {
+  display: none;
+}
+.rail li {
+  flex: none;
+}
+.rail a {
+  display: flex;
+  align-items: center;
+  min-height: 48px;
+  padding-right: 1.5rem;
+  color: var(--ink-3);
+  font-size: var(--t-body);
+  letter-spacing: -0.012em;
+  transition: color var(--m-micro) var(--e-fade);
+}
+.rail a:hover {
+  color: var(--ink);
+}
+.rail a:focus-visible {
+  outline-offset: -3px;
+}
+@media (min-width: 53.75em) {
+  .rail ol {
+    display: grid;
+    grid-template-columns: repeat(var(--n), minmax(0, 1fr));
+    border-top: 1px solid var(--line);
+  }
+}
+
+/* ---- One stage ----------------------------------------------------------------- */
+.stage {
+  scroll-margin-top: var(--header-h);
+}
+.name {
+  overflow: clip;
+  margin: 0 0 0 -0.055em;
+  padding: 0.04em 0 0.17em 0.02em;
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-optical-sizing: auto;
+  font-size: calc(min(17vw, 20rem, 27svh) * var(--loose, 1));
+  font-weight: 450;
+  line-height: 0.86;
+  letter-spacing: -0.062em;
+}
+.name span {
+  display: block;
+}
+/* An A has no stem to hang out: it stands on the edge itself. */
+.stage[id="stage-architect"] .name {
+  margin-left: 0;
+}
+.what p + p {
+  margin-top: 0.8rem;
+}
+.what > :first-child {
+  max-width: 17em;
+}
+
+/* ---- What you hold at the end of it: three sheets, the last on top ---------------- */
+.hold > p {
+  margin-bottom: 0.9rem;
+}
+.hold {
+  position: relative;
+}
+.hold ul {
+  --strip: clamp(2.9rem, 2.2rem + 1.9vw, 4.4rem);
+  position: relative;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.hold li {
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: var(--strip);
+  padding-inline: clamp(1.1rem, 0.6rem + 1.5vw, 2rem);
+  border-radius: var(--r-paper) var(--r-paper) 0 0;
+  color: #15151d;
+  background: linear-gradient(#e4e2ee, #cfccdd);
+  font-size: clamp(1.1875rem, 1rem + 0.75vw, 1.75rem);
+  font-weight: 510;
+  letter-spacing: -0.026em;
+}
+/* Each sheet lies a little nearer than the one behind it. */
+.hold li:nth-child(1) {
+  margin-inline: 3.4%;
+  background: linear-gradient(#c4c1d4, #a9a6bd);
+}
+.hold li:nth-child(2) {
+  margin-inline: 1.7%;
+  background: linear-gradient(#dcdae7, #c3c0d3);
+}
+.hold li:nth-child(3) {
+  background: var(--paper);
+}
+.hold li:nth-child(n + 2) {
+  box-shadow: 0 -10px 22px -8px rgb(12 12 34 / 0.4);
+}
+.drawing {
+  display: block;
+  width: 100%;
+  height: auto;
+  padding-bottom: 1.5rem;
+  background: linear-gradient(var(--paper), #eceaf4);
+}
+.hold li:nth-child(3),
+.drawing {
+  position: relative;
+}
+
+@media (max-width: 53.6875em) {
+  .stage {
+    padding-block: 2.5rem;
+  }
+  .what {
+    margin-top: 0.9rem;
+  }
+  .hold {
+    margin-top: 1.75rem;
+  }
+}
+@media (min-width: 53.75em) {
+  .stage {
+    display: grid;
+    grid-template: auto auto / minmax(0, 5fr) minmax(0, 7fr);
+    column-gap: clamp(2.5rem, 6vw, 6.5rem);
+    padding-block: 4rem;
+  }
+  .name {
+    grid-column: 1 / -1;
+    margin-bottom: 0.08em;
+  }
+  .what {
+    align-self: end;
+  }
+}
+
+/* ---- Held on the screen ---------------------------------------------------------- */
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) and (min-width: 22em) and (min-height: 38em) {
+  .track {
+    /* A screen, a stretch of scroll to each further stage, and a rest on the last. */
+    height: calc(100svh + (var(--n) - 0.6) * var(--step));
+    --step: 46svh;
+  }
+  .frame {
+    position: sticky;
+    top: 0;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    height: 100svh;
+    overflow: clip;
+    padding-top: calc(var(--header-h) + 0.25rem);
+  }
+  .rail,
+  .stages {
+    width: min(100% - 2 * var(--edge), var(--wide));
+    margin-inline: auto;
+  }
+  .rail a[aria-current] {
+    color: var(--ink);
+  }
+  .stages {
+    position: relative;
+    flex: 1;
+    min-height: 0;
+    touch-action: pan-y pinch-zoom;
+  }
+  .stage {
+    position: absolute;
+    inset: 0;
+    padding-block: 0;
+  }
+  .stage:not([data-place="here"]) {
+    pointer-events: none;
+  }
+  /* The words travel as one column of type: the next name rises as the last one leaves. */
+  .name span {
+    transition: transform 720ms var(--e-settle);
+  }
+  .stage[data-place="before"] .name span {
+    transform: translateY(-155%);
+  }
+  .stage[data-place="after"] .name span {
+    transform: translateY(155%);
+  }
+  .what,
+  .hold {
+    transition:
+      opacity 260ms var(--e-fade) 90ms,
+      transform 760ms var(--e-settle);
+  }
+  .stage:not([data-place="here"]) :is(.what, .hold) {
+    opacity: 0;
+    transition-delay: 0ms;
+    transition-duration: 160ms, 760ms;
+  }
+  /* The sheets come up out of the drawer. */
+  .stage[data-place="after"] .hold {
+    transform: translateY(5rem);
+  }
+}
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) and (min-width: 53.75em) and (min-height: 38em) {
+  .rail ol::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: calc(100% / var(--n));
+    height: 2px;
+    background: linear-gradient(90deg, rgb(var(--sky-5)), rgb(var(--sky-2)));
+    transform: translateX(calc(var(--at) * 100%));
+    transition: transform 620ms var(--e-settle);
+  }
+  .frame {
+    padding-top: calc(var(--header-h) + 0.75rem);
+  }
+  .stage {
+    grid-template-rows: auto minmax(0, 1fr);
+    padding-top: clamp(0.75rem, 3svh, 2.5rem);
+  }
+  .what {
+    padding-bottom: clamp(2.25rem, 6svh, 4.5rem);
+  }
+  .hold ul {
+    --strip: clamp(2.75rem, 6.6svh, 4rem);
+  }
+}
+/* A phone has the names under the thumb. */
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) and (min-width: 22em) and (max-width: 53.6875em) and (min-height: 38em) {
+  .track {
+    --step: 40svh;
+  }
+  .frame {
+    padding-top: calc(var(--header-h) + 0.5rem);
+  }
+  .rail {
+    order: 2;
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    background: var(--ground);
+    border-top: 1px solid var(--line);
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+  .rail ol {
+    padding-inline: var(--edge);
+  }
+  .rail a {
+    min-height: 56px;
+  }
+  .name {
+    font-size: calc(min(18.6vw, 9rem, 13svh) * var(--loose, 1));
+  }
+  .hold {
+    margin-top: clamp(1rem, 2.6svh, 1.75rem);
+  }
+}
+@media (forced-colors: active) {
+  .hold li {
+    border: 1px solid CanvasText;
+  }
+}

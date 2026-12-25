@@ -1,70 +1,72 @@
-/* Doubled: outranks the global reset for lists with role="list". */
+/* Four requests, read and routed; one goes to a person. */
 .list.list {
   margin: 0;
-  padding: 4px 16px 6px;
+  padding: 0;
   list-style: none;
 }
 .item {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  grid-template-areas:
-    "from out"
-    "text out";
-  align-items: center;
-  gap: 2px 14px;
-  padding: 11px 0;
-  border-bottom: 1px solid var(--p-line);
-  transition: background-color 200ms var(--p-ease);
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
+  align-items: end;
+  gap: 2px 24px;
+  padding: 13px 0 14px;
+  border-top: var(--p-hair) solid var(--p-line);
 }
 .item:last-child {
-  border-bottom: 0;
+  border-bottom: var(--p-hair) solid var(--p-line);
 }
 .from {
-  grid-area: from;
-  font-size: 12px;
+  grid-column: 1;
   color: var(--p-ink-3);
+  font-size: 12.5px;
 }
 .text {
-  grid-area: text;
-  font-size: 13.5px;
-  line-height: 1.35;
-  color: var(--p-ink);
+  grid-column: 1;
+  font-size: 17px;
+  font-weight: 490;
+  letter-spacing: -0.026em;
+  line-height: 1.22;
 }
 .out {
-  grid-area: out;
+  grid-area: 1 / 2 / span 2;
   display: grid;
-  justify-items: end;
 }
 .wait,
 .done {
   grid-area: 1 / 1;
   transition:
-    opacity 260ms var(--p-ease) calc(var(--i) * 160ms + 60ms),
-    transform 260ms var(--p-ease) calc(var(--i) * 160ms + 60ms);
+    opacity 260ms var(--p-ease) calc(var(--i) * 180ms + 60ms),
+    transform 260ms var(--p-ease) calc(var(--i) * 180ms + 60ms);
 }
 .wait {
-  align-self: center;
-  justify-self: end;
-  font-size: 12.5px;
-  color: var(--p-ink-2);
+  align-self: end;
+  color: var(--p-ink-3);
+  font-size: 13px;
   font-variant-numeric: tabular-nums;
   opacity: 0;
 }
 .done {
   display: grid;
-  justify-items: end;
-  gap: 4px;
+  gap: 2px;
 }
 .label {
-  font-size: 12px;
-  color: var(--p-ink-2);
-}
-.label b {
-  font-weight: 600;
+  color: var(--p-ink-3);
+  font-size: 12.5px;
   font-variant-numeric: tabular-nums;
 }
-.item[data-tone="warn"] .label b {
-  color: var(--p-amber);
+.label b {
+  font-weight: 450;
+}
+.done > span:last-child {
+  color: var(--p-ink);
+  font-size: 17px;
+  font-weight: 490;
+  letter-spacing: -0.026em;
+  line-height: 1.22;
+  white-space: normal;
+}
+.item[data-tone="warn"] .done > span:last-child {
+  color: var(--p-indigo);
 }
 [data-phase="a"] .wait,
 [data-phase="r"] .wait {
@@ -73,26 +75,23 @@
 [data-phase="a"] .done,
 [data-phase="r"] .done {
   opacity: 0;
-  transform: translateX(6px);
+  transform: translateY(4px);
 }
 @container (max-width: 420px) {
   .item {
     grid-template-columns: minmax(0, 1fr);
-    grid-template-areas:
-      "from"
-      "text"
-      "out";
   }
-  .out,
-  .done {
-    justify-items: start;
+  .out {
+    grid-area: auto;
   }
-  .done {
-    grid-template-columns: auto auto;
-    align-items: center;
-    gap: 8px;
+  .label {
+    display: none;
+  }
+  .done > span:last-child {
+    color: var(--p-ink-2);
+    font-size: 14px;
   }
   .wait {
-    justify-self: start;
+    font-size: 14px;
   }
 }

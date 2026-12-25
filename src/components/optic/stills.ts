@@ -198,6 +198,22 @@ const SERIES: Record<string, Omit<Photograph, "still">> = {
     light: "night",
     alt: "",
   },
+  "about-ampersand": {
+    light: "night",
+    alt: "A tall piece of metal type with a polished, mirror-image ampersand on top, edged in indigo ink, standing on black paper beside the peach ampersand it has just printed.",
+  },
+  "approach-chest": {
+    light: "morning",
+    alt: "A porcelain-white plan chest with brass pulls: seven drawers labeled Diagnose, Architect, Design, Build, Launch, Optimize and Scale, the last one open on the drawing of a system with one part in peach.",
+  },
+  "multi-location-street": {
+    light: "night",
+    alt: "A model street of identical small shops in pale plaster at night, numbered No. 1 to No. 6, each on a plinth engraved with its street. Warm light stands in every window but one: No. 5, Pier Ave, is dark.",
+  },
+  "real-estate-house": {
+    light: "morning",
+    alt: "A small white model house in low morning sun, its door ajar and its windows dark except for one on the ground floor, where a warm lamp is on.",
+  },
 };
 
 /** Both frames of a picture are there. Read while the page is built. */

@@ -1,35 +1,32 @@
+/* A crawler's export, sorted into the plan the guide ends on. */
 .list {
   position: relative;
-  margin: 6px 0 0;
-  padding: 0 16px;
 }
 .export,
 .head {
   position: absolute;
-  left: 16px;
-  right: 16px;
-  top: 0;
+  inset: 0 0 auto;
   display: flex;
-  align-items: center;
+  align-items: flex-end;
   justify-content: space-between;
-  height: 30px;
+  height: 48px;
   margin: 0;
+  padding-bottom: 7px;
+  border-bottom: var(--p-hair) solid var(--p-ink);
   font-size: 12.5px;
   transform: translateY(var(--y));
   transition: opacity 260ms var(--p-ease);
 }
 .export {
   color: var(--p-ink-3);
-  font-weight: 560;
 }
 .head {
-  border-bottom: 1px solid var(--p-line-2);
-  opacity: 1;
   transition-delay: calc(var(--i) * 80ms + 420ms);
 }
 .head b {
-  font-weight: 600;
-  color: var(--p-ink);
+  font-size: 15px;
+  font-weight: 530;
+  letter-spacing: -0.02em;
 }
 .head span {
   color: var(--p-ink-3);
@@ -42,24 +39,16 @@
 .row {
   --y: var(--yb);
   position: absolute;
-  left: 16px;
-  right: 16px;
-  top: 0;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto auto;
+  inset: 0 0 auto;
+  display: flex;
   align-items: center;
-  gap: 10px;
-  height: 34px;
-  border-bottom: 1px solid var(--p-line);
-  font-size: 13px;
-  color: var(--p-ink);
+  justify-content: space-between;
+  gap: 12px;
+  height: 32px;
+  border-bottom: var(--p-hair) solid var(--p-line);
+  font-size: 13.5px;
   transform: translateY(var(--y));
-  transition:
-    transform 620ms var(--p-ease) calc(var(--i) * 45ms),
-    background-color 200ms var(--p-ease);
-}
-.row:hover {
-  background: var(--p-sunk);
+  transition: transform 760ms var(--p-ease) calc(var(--i) * 45ms);
 }
 .text {
   overflow: hidden;
@@ -67,16 +56,10 @@
   text-overflow: ellipsis;
 }
 .where {
-  font-size: 12px;
+  flex: none;
   color: var(--p-ink-3);
+  font-size: 12.5px;
 }
-.tag {
-  min-width: 92px;
-  justify-content: center;
-  transition: opacity 240ms var(--p-ease) calc(var(--i) * 45ms + 380ms);
-}
-
-/* As exported: one undifferentiated list, nothing ranked yet. */
 [data-phase="a"] .row,
 [data-phase="r"] .row {
   --y: var(--ya);
@@ -89,26 +72,8 @@
 [data-phase="b"] .export {
   transition-delay: 0ms;
 }
-[data-phase="a"] .tag,
-[data-phase="r"] .tag {
-  opacity: 0;
-}
-
 @container (max-width: 400px) {
   .where {
-    display: none;
-  }
-  .tag {
-    min-width: 0;
-  }
-  .row {
-    font-size: 12.5px;
-  }
-}
-/* On the narrowest plates the tier headings carry the ranking alone, so
-   every finding reads in full. */
-@container (max-width: 360px) {
-  span.tag {
     display: none;
   }
 }

@@ -1,43 +1,35 @@
-.table {
-  padding: 4px 16px 0;
-  font-size: 13px;
-}
+/* The redirect map: every old address and where it goes now. */
 .head,
 .row {
   display: grid;
-  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr) 64px;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr) 90px;
   align-items: center;
   gap: 12px;
 }
 .head {
-  height: 32px;
-  font-size: 12px;
-  font-weight: 560;
+  padding-bottom: 7px;
+  border-bottom: var(--p-hair) solid var(--p-ink);
   color: var(--p-ink-3);
-  border-bottom: 1px solid var(--p-line-2);
+  font-size: 12.5px;
 }
 .row {
-  height: 38px;
-  border-bottom: 1px solid var(--p-line);
-  transition: background-color 200ms var(--p-ease);
-}
-.row:hover {
-  background: var(--p-sunk);
+  height: 40px;
+  border-bottom: var(--p-hair) solid var(--p-line);
 }
 .from,
 .to {
   overflow: hidden;
+  font-size: 14px;
+  letter-spacing: -0.016em;
   white-space: nowrap;
   text-overflow: ellipsis;
-  font-family: var(--font-mono);
-  font-size: 12px;
-  letter-spacing: -0.01em;
 }
 .from {
   color: var(--p-ink-2);
 }
 .to {
   display: grid;
+  font-weight: 520;
 }
 .toA,
 .toB,
@@ -45,76 +37,62 @@
 .tagB {
   grid-area: 1 / 1;
   transition:
-    opacity 260ms var(--p-ease) calc(var(--i, 0) * 110ms),
-    transform 260ms var(--p-ease) calc(var(--i, 0) * 110ms);
+    opacity 300ms var(--p-ease) calc(var(--i, 0) * 130ms),
+    transform 300ms var(--p-ease) calc(var(--i, 0) * 130ms);
 }
 .toA,
 .toB {
   overflow: hidden;
   text-overflow: ellipsis;
 }
-.row[data-a="404"] .toA {
-  font-family: var(--font-sans);
-  font-size: 12.5px;
-  color: var(--p-red);
-}
-.row[data-a="chain"] .toA {
-  color: var(--p-amber);
-}
-.toB {
-  color: var(--p-ink);
+.row:not([data-a="ok"]) .toA {
+  color: var(--p-indigo);
 }
 .status {
   display: grid;
   justify-items: end;
+  font-variant-numeric: tabular-nums;
 }
-/* Before: as found. After: mapped. */
-.toB,
-.tagB {
-  opacity: 1;
+.head span:last-child {
+  text-align: right;
 }
+/* As found, then mapped. */
 .toA,
 .tagA {
   opacity: 0;
   transform: translateY(-4px);
 }
-[data-phase="a"] .toA,
-[data-phase="r"] .toA,
-[data-phase="a"] .tagA,
-[data-phase="r"] .tagA {
+[data-phase="a"] :is(.toA, .tagA),
+[data-phase="r"] :is(.toA, .tagA) {
   opacity: 1;
   transform: none;
 }
-[data-phase="a"] .toB,
-[data-phase="r"] .toB,
-[data-phase="a"] .tagB,
-[data-phase="r"] .tagB {
+[data-phase="a"] :is(.toB, .tagB),
+[data-phase="r"] :is(.toB, .tagB) {
   opacity: 0;
   transform: translateY(4px);
 }
-.row[data-a="ok"] .toA,
-.row[data-a="ok"] .tagA {
+.row[data-a="ok"] :is(.toA, .tagA) {
   visibility: hidden;
 }
-.row[data-a="ok"] .toB,
-.row[data-a="ok"] .tagB {
+.row[data-a="ok"] :is(.toB, .tagB) {
   opacity: 1 !important;
   transform: none !important;
 }
 .foot {
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
-  gap: 8px 20px;
+  align-items: baseline;
+  gap: 6px 22px;
   margin: 0;
-  padding: 14px 16px 16px;
-  font-size: 12.5px;
+  padding-top: 14px;
   color: var(--p-ink-3);
+  font-size: 12.5px;
 }
 .foot b {
   margin-left: 4px;
-  font-weight: 600;
   color: var(--p-ink);
+  font-weight: 540;
   font-variant-numeric: tabular-nums;
 }
 .swap::after {
@@ -128,8 +106,7 @@
   display: grid;
   margin-left: auto;
 }
-.ready .tagA,
-.ready .tagB {
+.ready :is(.tagA, .tagB) {
   --i: 6;
   justify-self: end;
 }
@@ -138,23 +115,32 @@
     display: none;
   }
   .row {
-    grid-template-columns: minmax(0, 1fr) 56px;
+    grid-template-columns: minmax(0, 1fr) 52px;
+    row-gap: 1px;
     height: auto;
-    padding: 7px 0;
-    row-gap: 2px;
+    padding: 9px 0;
+  }
+  .row:first-of-type,
+  .head + .row {
+    border-top: 1px solid var(--p-ink);
+  }
+  .from,
+  .to {
+    font-size: 15px;
   }
   .from {
-    grid-column: 1;
+    font-size: 13px;
   }
   .to {
-    grid-column: 1;
-    grid-row: 2;
+    grid-area: 2 / 1;
   }
   .status {
-    grid-column: 2;
-    grid-row: 1 / span 2;
+    grid-area: 1 / 2 / span 2;
   }
   .ready {
     margin-left: 0;
+  }
+  .ready :is(.tagA, .tagB) {
+    justify-self: start;
   }
 }

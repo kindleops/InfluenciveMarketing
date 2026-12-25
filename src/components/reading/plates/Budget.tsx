@@ -4,10 +4,10 @@ import { Win } from "./Win";
 import s from "./budget.module.css";
 
 /*
- * /research/anatomy-of-a-50k-month-acquisition-system: the report's
- * example month as a planning sheet, split into the report's seven layers
- * in its own shares. Every amount is there from the first frame; the
- * movement only fills the bar, one layer at a time.
+ * /research/anatomy-of-a-50k-month-acquisition-system: the report's example
+ * month as one bar, cut into the report's seven layers in its own shares,
+ * and the three kinds of work they add up to. What each layer is for stands
+ * in the report's own figure.
  */
 const PARTS: { label: string; value: number; layer: "media" | "make" | "run" }[] = [
   { label: "Demand capture media", value: 30, layer: "media" },
@@ -18,53 +18,34 @@ const PARTS: { label: string; value: number; layer: "media" | "make" | "run" }[]
   { label: "Measurement and tooling", value: 5, layer: "run" },
   { label: "Team and management", value: 11, layer: "run" },
 ];
+const LAYERS = (
+  [
+    ["media", "Media"],
+    ["make", "What the media runs on"],
+    ["run", "Measurement and people"],
+  ] as const
+).map(([layer, name]) => ({ name, value: PARTS.filter((p) => p.layer === layer).reduce((n, p) => n + p.value, 0) }));
 const usd = (n: number) => new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 0 }).format(n);
 
 export function BudgetPlate({ bare }: { bare?: boolean }) {
   return (
     <Plate label="An example fifty thousand dollar month, split into seven layers" caption="The report’s example month. Media is only part of it; the rest is what makes the media work." bare={bare}>
-      <Win title="Monthly acquisition plan" meta="One month, by layer" glyph={<Glyph />}>
-        <div className={s.body}>
-          <p className={s.total}>
-            <span>Monthly budget</span>
-            <b>$50,000</b>
-          </p>
-          <div className={s.bar} aria-hidden="true">
-            {PARTS.map((p, i) => (
-              <span key={p.label} className={s.seg} data-layer={p.layer} style={{ flexGrow: p.value, "--i": i } as CSSProperties} />
-            ))}
-          </div>
-          <ul className={s.rows} role="list">
-            {PARTS.map((p, i) => (
-              <li key={p.label} style={{ "--i": i } as CSSProperties}>
-                <span className={s.key} data-layer={p.layer} aria-hidden="true" />
-                <span className={s.label}>{p.label}</span>
-                <span className={s.amt}>{usd(p.value * 500)}</span>
-              </li>
-            ))}
-          </ul>
-          <p className={s.legend}>
-            <span>
-              <i data-layer="media" /> Media
-            </span>
-            <span>
-              <i data-layer="make" /> What the media runs on
-            </span>
-            <span>
-              <i data-layer="run" /> Measurement and people
-            </span>
-          </p>
+      <Win title="Monthly acquisition plan" meta="One month, by layer">
+        <p className={s.total}>$50,000</p>
+        <div className={s.bar} aria-hidden="true">
+          {PARTS.map((p, i) => (
+            <span key={p.label} className={s.seg} data-layer={p.layer} style={{ flexGrow: p.value, "--i": i } as CSSProperties} />
+          ))}
         </div>
+        <ul className={s.parts} role="list">
+          {LAYERS.map((l) => (
+            <li key={l.name} style={{ flex: `${l.value} 1 0` }}>
+              <b>{usd(l.value * 500)}</b>
+              {l.name}
+            </li>
+          ))}
+        </ul>
       </Win>
     </Plate>
-  );
-}
-
-function Glyph() {
-  return (
-    <svg width="11" height="11" viewBox="0 0 12 12">
-      <rect x="1.5" y="4" width="9" height="4" rx="1" fill="none" stroke="currentColor" strokeWidth="1.4" />
-      <path d="M5 4v4M8 4v4" stroke="currentColor" strokeWidth="1.4" />
-    </svg>
   );
 }

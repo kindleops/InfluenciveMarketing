@@ -17,30 +17,19 @@ const RESULTS = [
 export function AnswerPlate({ bare }: { bare?: boolean }) {
   return (
     <Plate label="A results page with a written AI answer citing its sources" caption="The answer is written from pages the system could crawl, read and trust. Being one of them starts with the basics." bare={bare}>
-      <div className={s.win}>
-        <div className={s.query}>
-          <svg width="14" height="14" viewBox="0 0 15 15" aria-hidden="true">
-            <circle cx="6.5" cy="6.5" r="4.6" fill="none" stroke="currentColor" strokeWidth="1.4" />
-            <path d="M10 10l3.4 3.4" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" />
-          </svg>
-          <span>what size heat pump for an older house</span>
-        </div>
+      <div>
+        <p className={s.query}>what size heat pump for an older house</p>
         <div className={s.body}>
-          <div className={s.ai}>
-            <div className={s.aiInner}>
-              <span className={s.aiLabel}>AI answer</span>
-              <p className={s.aiText}>
-                Size comes from a heating load calculation, not floor area. In an older house, insulation, air leaks and window type can change the result a lot, so an installer should measure them before quoting.
-              </p>
-              <span className={s.cites}>
-                {RESULTS.map((r, i) => (
-                  <span key={r.site} className={s.cite} data-own={r.own ? "" : undefined} style={{ "--i": i } as CSSProperties}>
-                    <i>{i + 1}</i>
-                    {r.site}
-                  </span>
-                ))}
-              </span>
-            </div>
+          <div>
+            <span className={s.aiLabel}>AI answer</span>
+            <p className={s.aiText}>Size comes from a heating load calculation, not floor area. In an older house, insulation, air leaks and window type can change the result a lot, so an installer should measure them before quoting.</p>
+            <span className={s.cites}>
+              {RESULTS.map((r, i) => (
+                <span key={r.site} className={s.cite} data-own={r.own ? "" : undefined} style={{ "--i": i } as CSSProperties}>
+                  {r.site}
+                </span>
+              ))}
+            </span>
           </div>
           <ol className={s.results} role="list">
             {RESULTS.map((r) => (

@@ -26,7 +26,7 @@ const TOUCHES = [
 export function RoutingPlate({ bare }: { bare?: boolean }) {
   return (
     <Plate label="An inbound lead routed to an owner, with its follow-up cadence" caption="Routed by a few written rules, owned by a named person, followed up on a set cadence." bare={bare}>
-      <Win title="New quote request" meta="Web form" glyph={<Glyph />}>
+      <Win title="New quote request" meta="Web form">
         <div className={s.grid}>
           <div className={s.lead}>
             <dl className={s.fields}>
@@ -58,12 +58,7 @@ export function RoutingPlate({ bare }: { bare?: boolean }) {
           <ol className={s.rules} role="list">
             {RULES.map((r, i) => (
               <li key={r.rule} style={{ "--i": i } as CSSProperties}>
-                <span className={s.tick} aria-hidden="true">
-                  <svg width="9" height="9" viewBox="0 0 12 12">
-                    <path d="M2.5 6.2 5 8.5l4.5-5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-                  </svg>
-                </span>
-                <span className={s.rule}>{r.rule}</span>
+                <span>{r.rule}</span>
                 <span className={s.result}>{r.result}</span>
               </li>
             ))}
@@ -72,7 +67,6 @@ export function RoutingPlate({ bare }: { bare?: boolean }) {
         <ol className={s.cadence} role="list" aria-label="Follow-up cadence">
           {TOUCHES.map((t, i) => (
             <li key={t.when} data-first={i === 0 ? "" : undefined}>
-              <span className={s.pip} aria-hidden="true" />
               <b>{t.when}</b>
               <span>{t.how}</span>
             </li>
@@ -80,13 +74,5 @@ export function RoutingPlate({ bare }: { bare?: boolean }) {
         </ol>
       </Win>
     </Plate>
-  );
-}
-
-function Glyph() {
-  return (
-    <svg width="11" height="11" viewBox="0 0 12 12">
-      <path d="M1.5 6h6M5.5 3l3 3-3 3M10.5 1.5v9" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" />
-    </svg>
   );
 }
