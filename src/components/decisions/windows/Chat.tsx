@@ -22,6 +22,7 @@ export function Chat({
   topic,
   msgs,
   compose,
+  roomy,
 }: {
   scene?: string;
   workspace: string;
@@ -31,6 +32,8 @@ export function Chat({
   msgs: Msg[];
   /** A message written at `at` and sent when it is whole. */
   compose?: { text: string; at: number; who: string; color?: string; when: string };
+  /** A short thread: set larger in a phone's tall window. */
+  roomy?: boolean;
 }) {
   const sent = compose ? compose.at + 1000 : 0;
   return (
@@ -50,26 +53,26 @@ export function Chat({
             <span className={s.roomName}># {channel}</span>
             {topic && <span className={s.topic}>{topic}</span>}
           </div>
-          <div className={s.msgs}>
+          <div className={s.msgs} data-roomy={roomy ? "" : undefined}>
             {msgs.map((g, i) => (
               <Message key={i} g={g} />
             ))}
             {compose && <Message g={{ who: compose.who, color: compose.color, when: compose.when, text: compose.text, at: sent + 160 }} />}
           </div>
-          {compose && (
-            <div className={s.compose} aria-hidden="true">
-              <span className={s.draft}>
+          <div className={compose ? s.compose : `${s.compose} ${s.idle}`} aria-hidden="true">
+            <span className={s.draft}>
+              {compose && (
                 <span className={m.fade} style={at(compose.at, 700)}>
                   <span className={m.out} style={at(sent + 60, 160)}>
                     {compose.text}
                   </span>
                 </span>
-              </span>
-              <span className={s.send} {...cue(sent)}>
-                <Icon name="arrow" size={14} stroke={2} />
-              </span>
-            </div>
-          )}
+              )}
+            </span>
+            <span className={s.send} {...(compose ? cue(sent) : {})}>
+              <Icon name="arrow" size={14} stroke={2} />
+            </span>
+          </div>
         </section>
       </div>
     </div>
@@ -191,15 +194,17 @@ export function Desk({
           </div>
         </div>
         <div className={s.cust}>
-          <span className={s.custHead}>{order.title}</span>
-          <dl className={s.custLines}>
-            {order.lines.map((l) => (
-              <div key={l.k}>
-                <dt>{l.k}</dt>
-                <dd>{l.v}</dd>
-              </div>
-            ))}
-          </dl>
+          <div className={s.custMain}>
+            <span className={s.custHead}>{order.title}</span>
+            <dl className={s.custLines}>
+              {order.lines.map((l) => (
+                <div key={l.k}>
+                  <dt>{l.k}</dt>
+                  <dd>{l.v}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
           {order.items.map((it) => (
             <span key={it} className={s.item}>
               <Icon name="box" size={13} />

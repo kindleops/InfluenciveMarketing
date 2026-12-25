@@ -108,6 +108,7 @@ export const COMBOS_A: Record<string, Demo> = {
         duration: 5000,
         view: (
           <Record
+            view="rail"
             app={{ name: "Clio Grow", mark: <Mono ch="R" color="#3d3550" />, color: "#2b2540" }}
             nav={["Inbox", "Leads", "Matters", "Reports"]}
             navOn={1}
@@ -350,6 +351,7 @@ export const COMBOS_A: Record<string, Demo> = {
         duration: 5000,
         view: (
           <Record
+            view="file"
             app={{ name: "Brokerage CRM", mark: <Icon name="home" size={16} />, color: "#2c4430" }}
             nav={["People", "Deals", "Tasks", "Reports"]}
             navOn={0}
@@ -480,6 +482,7 @@ export const COMBOS_A: Record<string, Demo> = {
         duration: 4600,
         view: (
           <Report
+            view="ledger"
             scene="requests"
             app={analytics(["Reports", "Locations", "Explore"])}
             title="Appointment requests from location pages"
@@ -584,6 +587,7 @@ export const COMBOS_A: Record<string, Demo> = {
         duration: 5000,
         view: (
           <Record
+            view="rail"
             app={{ name: "Brokerage CRM", mark: <Icon name="home" size={16} />, color: "#1d4152" }}
             nav={["People", "Deals", "Tasks", "Reports"]}
             navOn={1}

@@ -597,6 +597,7 @@ export const COMBOS_H: Record<string, Demo> = {
         duration: 5000,
         view: (
           <Report
+            view="ledger"
             scene="response"
             app={{ name: "BoldTrail · Reports", mark: <Icon name="chart" size={16} />, nav: ["Leads", "Agents", "Sources"] }}
             title="Lead response and appointments"

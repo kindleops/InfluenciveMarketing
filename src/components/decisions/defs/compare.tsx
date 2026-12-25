@@ -293,6 +293,7 @@ export const COMPARE_DEMOS: Record<string, Demo> = {
         duration: 5400,
         view: (
           <Doc
+            roomy
             title="Scope of work · website rebuild"
             share="Share"
             blocks={[
@@ -363,6 +364,7 @@ export const COMPARE_DEMOS: Record<string, Demo> = {
         duration: 5200,
         view: (
           <Doc
+            roomy
             title="Marketing plan · next two quarters"
             share="Share"
             blocks={[
@@ -592,6 +594,7 @@ export const ALTERNATIVE_DEMOS: Record<string, Demo> = {
         duration: 5200,
         view: (
           <Chat
+            roomy
             workspace="Your company"
             channel="freelance-roster"
             channels={["general", "freelance-roster", "launch", "design"]}
@@ -612,6 +615,7 @@ export const ALTERNATIVE_DEMOS: Record<string, Demo> = {
         duration: 5000,
         view: (
           <Record
+            view="file"
             app={{ name: "Contractors", mark: <Mark slug="notion" size={16} light />, color: "#2b2b2b" }}
             nav={["People", "Projects", "Contracts", "Invoices"]}
             navOn={0}

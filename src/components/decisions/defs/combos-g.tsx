@@ -204,6 +204,7 @@ export const COMBOS_G: Record<string, Demo> = {
         duration: 5000,
         view: (
           <Report
+            view="bars"
             scene="orders"
             app={analytics(["Reports", "Acquisition", "Explore"])}
             title="Orders from social"
@@ -295,6 +296,7 @@ export const COMBOS_G: Record<string, Demo> = {
         duration: 5000,
         view: (
           <Record
+            view="file"
             app={{ name: "Omnisend", mark: <Icon name="mail" size={16} />, color: "#1d5d7a" }}
             nav={["Contacts", "Segments", "Automations", "Reports"]}
             navOn={0}
@@ -399,6 +401,7 @@ export const COMBOS_G: Record<string, Demo> = {
         duration: 5000,
         view: (
           <Report
+            view="ledger"
             scene="contribution"
             app={{ name: "Looker Studio", mark: <Icon name="chart" size={16} />, nav: ["Overview", "Channels", "Tests"] }}
             title="Contribution after returns"
@@ -491,6 +494,7 @@ export const COMBOS_G: Record<string, Demo> = {
         duration: 5000,
         view: (
           <Record
+            view="rail"
             app={{ name: "Quarlen admin", mark: <Mono ch="Q" color="#3c3f8f" />, color: "#3c3f8f" }}
             nav={["Payments", "Payees", "Approvals", "Audit log"]}
             navOn={1}

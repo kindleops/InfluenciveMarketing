@@ -181,10 +181,25 @@
 /* A tall phone window has room for the paths the credit comes from, under the chart. */
 @container scene (max-width: 660px) and (min-height: 540px) {
   .body {
-    grid-template-rows: auto minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr) auto;
+  }
+  .main {
+    display: flex;
+    flex-direction: column;
+  }
+  .rows {
+    flex: 1;
+    grid-auto-rows: minmax(min-content, 1fr);
+  }
+  .bar {
+    height: 12px;
   }
   .paths {
     display: block;
+  }
+  .paths li:last-child {
+    padding-bottom: 0;
+    border-bottom: 0;
   }
 }
 /* On a tablet a path and what it led to share a line. */

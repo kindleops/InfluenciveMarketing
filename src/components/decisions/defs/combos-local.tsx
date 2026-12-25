@@ -72,6 +72,7 @@ export const LOCAL_DEMOS: Record<string, Demo> = {
         duration: 5000,
         view: (
           <Record
+            view="rail"
             app={{ name: "Intake", mark: <Mono ch="V" color="#4a2f2a" />, color: "#3a2622" }}
             person={{ name: "Caller ending 0147", line: "Truck collision · Cobb County", initials: "07", color: "#7a5a52" }}
             props={[

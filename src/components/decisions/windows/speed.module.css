@@ -237,13 +237,19 @@
     padding: 7px 12px;
   }
 }
-/* A tall window in a hand has room for the measures under the gauges and for what each fix did. */
+/* In a hand there is room for what each fix did, and the rows share the height that is left. */
+@container scene (max-width: 600px) and (min-height: 440px) {
+  .lText span {
+    display: inline;
+  }
+  .list li {
+    flex: 1 0 auto;
+  }
+}
+/* A tall window has room for the measures under the gauges as well. */
 @container scene (max-width: 600px) and (min-height: 540px) {
   .vitals {
     display: grid;
-  }
-  .lText span {
-    display: inline;
   }
   .list li {
     padding: 10px 12px;

@@ -265,6 +265,7 @@ export const COMBOS_C: Record<string, Demo> = {
         duration: 5000,
         view: (
           <Record
+            view="file"
             app={{ name: "Field service", mark: <Icon name="list" size={16} />, color: "#2f4858" }}
             nav={["Schedule", "Requests", "Jobs", "Invoices"]}
             navOn={1}
@@ -426,6 +427,7 @@ export const COMBOS_C: Record<string, Demo> = {
         duration: 5200,
         view: (
           <Doc
+            roomy
             title="Winter ads · search and social"
             app="Docs · ad copy for review"
             blocks={[

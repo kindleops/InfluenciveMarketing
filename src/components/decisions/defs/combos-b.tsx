@@ -41,6 +41,7 @@ export const COMBOS_B: Record<string, Demo> = {
         duration: 5200,
         view: (
           <Doc
+            roomy
             title="DUI search ads · Hillsborough and Pinellas"
             app="Docs · ad copy for review"
             blocks={[
@@ -425,6 +426,7 @@ export const COMBOS_B: Record<string, Demo> = {
         duration: 4800,
         view: (
           <Report
+            view="bars"
             scene="bookings"
             app={analytics(["Reports", "Explore"])}
             title="Appointments booked on the site"
@@ -484,6 +486,7 @@ export const COMBOS_B: Record<string, Demo> = {
         duration: 5200,
         view: (
           <Doc
+            roomy
             title="North End neighborhood guide"
             app="Docs · site content"
             blocks={[
@@ -539,6 +542,7 @@ export const COMBOS_B: Record<string, Demo> = {
         duration: 5000,
         view: (
           <Record
+            view="rail"
             app={{ name: "Lofty CRM", mark: <Icon name="home" size={16} />, color: "#2a2f3a" }}
             nav={["Leads", "Listings", "Tasks", "Reports"]}
             navOn={0}

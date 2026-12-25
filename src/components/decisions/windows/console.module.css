@@ -351,6 +351,12 @@
     font-size: 1.125rem;
   }
 }
+@container scene (max-width: 640px) and (min-height: 540px) {
+  .chart {
+    flex: 1 1000 96px;
+    max-height: 16rem;
+  }
+}
 @container scene (max-width: 380px) {
   .main {
     padding: 10px 12px;

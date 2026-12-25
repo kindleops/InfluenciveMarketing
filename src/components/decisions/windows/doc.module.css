@@ -214,6 +214,16 @@
   .page {
     padding: 16px 18px;
   }
+  .page[data-roomy] {
+    row-gap: 10px;
+    font-size: 0.9375rem;
+  }
+  .page[data-roomy] .h1 {
+    font-size: 1.4375rem;
+  }
+  .page[data-roomy] .h2 {
+    font-size: 1rem;
+  }
   .margin {
     padding: 0;
   }

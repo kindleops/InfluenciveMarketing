@@ -247,6 +247,7 @@ export const SOLUTION_DEMOS: Record<string, Demo> = {
         duration: 5000,
         view: (
           <Record
+            view="file"
             app={{ name: "HubSpot", mark: <Mark slug="hubspot" size={16} />, color: "#2d3e50" }}
             person={{ name: "Head of People", line: "Logistics company · 420 employees", initials: "HP", color: "#7c3aed" }}
             props={[
@@ -274,6 +275,7 @@ export const SOLUTION_DEMOS: Record<string, Demo> = {
         duration: 4200,
         view: (
           <Report
+            view="ledger"
             scene="programs"
             app={reportApp(["Pipeline", "Programs"])}
             title="Pipeline by program"
@@ -546,6 +548,7 @@ export const SOLUTION_DEMOS: Record<string, Demo> = {
         duration: 4200,
         view: (
           <Report
+            view="bars"
             scene="read"
             app={reportApp(["Launch", "Segments"])}
             title="Electrical subcontractors, first eight weeks"

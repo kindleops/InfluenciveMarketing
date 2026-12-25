@@ -373,6 +373,7 @@ export const USE_CASE_DEMOS: Record<string, Demo> = {
         duration: 4200,
         view: (
           <Report
+            view="bars"
             scene="recover"
             app={{ name: "Search performance", mark: <Icon name="search" size={16} />, nav: ["Pages", "Queries", "Devices"] }}
             title="Recipes section after the fixes"

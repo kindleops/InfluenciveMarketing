@@ -80,6 +80,7 @@ export const AI_DEMOS: Record<string, Demo> = {
         duration: 4800,
         view: (
           <Record
+            view="file"
             app={{ name: "Practice management", mark: <Mono ch="Q" color="#3f3a5a" />, color: "#2f2b45" }}
             person={{ name: "Client couple, Beaverton", line: "Estate plan · blended family", initials: "BF", color: "#6b6590" }}
             props={[

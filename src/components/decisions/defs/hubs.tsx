@@ -33,6 +33,7 @@ export const SOLUTIONS_HUB: Demo = {
       duration: 5000,
       view: (
         <Record
+          view="rail"
           app={{ name: "CRM", mark: <Icon name="users" size={16} />, color: "#334155" }}
           person={{ name: "Operations director", line: "Regional HVAC company · 60 staff", initials: "OD", color: "#0f766e" }}
           props={[
@@ -69,6 +70,7 @@ export const SOLUTIONS_HUB: Demo = {
       duration: 5200,
       view: (
         <Doc
+          roomy
           title="Customer acquisition system · outline for the HVAC company"
           share="Share"
           blocks={[
@@ -103,6 +105,7 @@ export const USE_CASES_HUB: Demo = {
       duration: 5900,
       view: (
         <Chat
+          roomy
           workspace="Your company"
           channel="marketing"
           channels={["general", "marketing", "launch", "web"]}
@@ -205,6 +208,7 @@ export const COMPARE_HUB: Demo = {
       duration: 5000,
       view: (
         <Chat
+          roomy
           workspace="Your company"
           channel="leadership"
           channels={["general", "leadership", "marketing"]}
@@ -318,6 +322,7 @@ export const ALTERNATIVES_HUB: Demo = {
       duration: 4600,
       view: (
         <Chat
+          roomy
           workspace="Your company"
           channel="contractors"
           channels={["general", "contractors", "site"]}

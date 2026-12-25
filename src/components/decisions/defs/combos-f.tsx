@@ -204,6 +204,7 @@ export const COMBOS_F: Record<string, Demo> = {
         duration: 5000,
         view: (
           <Report
+            view="ledger"
             scene="bookings"
             app={analytics(["Reports", "Monetization", "Explore"])}
             title="Direct bookings across the three hotels"

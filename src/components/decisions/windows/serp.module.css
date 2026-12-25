@@ -368,3 +368,16 @@
     display: none;
   }
 }
+/* A tall phone window without an AI answer has room for the tracker's line and its page. */
+@container scene (max-width: 640px) and (min-height: 600px) {
+  .app:not(:has(.answer)) .tracker {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 12px 14px;
+  }
+  .app:not(:has(.answer)) :is(.trLine, .trFacts) {
+    display: block;
+  }
+  .app:not(:has(.answer)) .trLine {
+    height: 52px;
+  }
+}

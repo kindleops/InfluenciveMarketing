@@ -264,6 +264,14 @@
     display: none;
   }
 }
+/* In a hand the window is tall, and the page's picture has the room for its subject. */
+@container scene (max-width: 600px) and (min-height: 600px) {
+  @container page (max-width: 420px) {
+    .pVisual {
+      height: 168px;
+    }
+  }
+}
 /* In a low window the phone is short, and the block just added is the point: the page leaves it room. */
 @container scene (max-height: 539px) {
   @container page (max-width: 420px) {

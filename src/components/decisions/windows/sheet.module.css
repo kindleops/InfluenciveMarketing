@@ -253,6 +253,10 @@
   .swapBox > span {
     overflow: visible;
   }
+  /* As tall as a finger needs: the figures carry the window, and few rows are left empty. */
+  .row {
+    min-height: 2.625rem;
+  }
   .cell[data-text] {
     justify-content: flex-start;
     text-align: left;
@@ -278,5 +282,10 @@
 @container scene (max-width: 19.75rem) {
   .cell {
     overflow-wrap: anywhere;
+  }
+}
+@container scene (max-width: 560px) and (min-height: 540px) {
+  .row {
+    min-height: 3rem;
   }
 }

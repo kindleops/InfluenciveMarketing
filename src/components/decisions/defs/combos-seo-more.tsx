@@ -225,6 +225,7 @@ export const SEO_MORE: Record<string, Demo> = {
         duration: 5200,
         view: (
           <Doc
+            roomy
             title="Practice page: cost segregation studies"
             share="Share"
             blocks={[

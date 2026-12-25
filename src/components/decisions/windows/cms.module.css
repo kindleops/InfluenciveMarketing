@@ -259,6 +259,12 @@
     display: none;
   }
 }
+/* With a card under the window there is room for the page's first paragraph. */
+@container scene (max-width: 560px) and (min-height: 420px) {
+  .page > .pTitle + .pLine {
+    display: block;
+  }
+}
 /* A tall window in a hand shows the page itself too, down to the horizon. */
 @container scene (max-width: 560px) and (min-height: 540px) {
   .page {

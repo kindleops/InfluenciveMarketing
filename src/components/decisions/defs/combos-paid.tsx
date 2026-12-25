@@ -193,6 +193,7 @@ export const PAID_DEMOS: Record<string, Demo> = {
         duration: 5000,
         view: (
           <Record
+            view="file"
             app={{ name: "Salesforce", mark: <Icon name="globe" size={16} />, color: "#0b5cab" }}
             person={{ name: "Theo R.", line: "VP Logistics · regional grocer, 14 DCs", initials: "TR", color: "#3e5c8a" }}
             props={[
@@ -330,6 +331,7 @@ export const PAID_DEMOS: Record<string, Demo> = {
         duration: 5200,
         view: (
           <Doc
+            roomy
             title="Q3 ad copy · paid social and search"
             share="Share"
             blocks={[
@@ -386,6 +388,7 @@ export const PAID_DEMOS: Record<string, Demo> = {
         duration: 4200,
         view: (
           <Report
+            view="bars"
             scene="cohorts"
             app={analytics(["Cohorts", "Funnel"])}
             title="Paid cohorts after sign-up"

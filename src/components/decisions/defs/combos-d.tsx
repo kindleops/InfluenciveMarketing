@@ -160,6 +160,7 @@ export const COMBOS_D: Record<string, Demo> = {
         duration: 5000,
         view: (
           <Report
+            view="bars"
             scene="bookings"
             app={analytics(["Reports", "Monetization", "Explore"])}
             title="Direct bookings from organic search"
@@ -418,6 +419,7 @@ export const COMBOS_D: Record<string, Demo> = {
         duration: 5000,
         view: (
           <Record
+            view="file"
             app={{ name: "Brokerage CRM", mark: <Icon name="home" size={16} />, color: "#22384f" }}
             nav={["People", "Deals", "Tasks", "Reports"]}
             navOn={0}

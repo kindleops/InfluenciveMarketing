@@ -172,6 +172,14 @@
   background: #007a5a;
   color: #fff;
 }
+/* Where nobody writes during the scene, the box is only part of a phone's screen (below). */
+.idle {
+  display: none;
+}
+.idle .send {
+  background: #eceef1;
+  color: #7c828c;
+}
 
 /* ---- Desk ---------------------------------------------------------------- */
 .deskTop {
@@ -327,6 +335,11 @@
   border-left: 1px solid var(--line);
   background: #fafafa;
   overflow: hidden;
+}
+.custMain {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
 }
 .custHead {
   font-weight: 650;
@@ -555,6 +568,29 @@
   .conv {
     padding: 10px 12px;
   }
+  /* The facts come after the conversation where the window has room for them whole: what finds none goes to a hidden second column. */
+  .deskBody {
+    grid-template-rows: auto minmax(0, 1fr);
+  }
+  .cust {
+    display: flex;
+    flex-wrap: wrap;
+    align-content: flex-start;
+    gap: 5px 40px;
+    padding: 5px 14px;
+    border-left: 0;
+    border-top: 1px solid var(--line);
+  }
+  .cust::before {
+    content: "";
+  }
+  .cust > *,
+  .cust::before {
+    width: 100%;
+  }
+  .custMain {
+    gap: 5px;
+  }
   .evBody {
     grid-template-columns: minmax(0, 1fr);
     grid-template-rows: max-content minmax(0, 1fr);
@@ -584,8 +620,17 @@
 }
 /* A tall window in a hand has room for the queue again: what came in, and where each one went. */
 @container scene (max-width: 560px) and (min-height: 540px) {
+  .compose {
+    display: flex;
+  }
+  /* A short thread is set larger. */
+  .msgs[data-roomy] {
+    gap: 16px;
+    padding-top: 14px;
+    font-size: 0.9375rem;
+  }
   .deskBody {
-    grid-template-rows: auto minmax(0, 1fr);
+    grid-template-rows: auto auto minmax(0, 1fr);
   }
   .queue {
     display: flex;

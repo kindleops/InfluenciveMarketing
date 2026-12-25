@@ -21,6 +21,7 @@ export function Doc({
   blocks,
   comments,
   share,
+  roomy,
 }: {
   scene?: string;
   title: string;
@@ -29,6 +30,8 @@ export function Doc({
   blocks: Block[];
   comments: { who: string; color?: string; role?: string; text: string; at: number; reply?: { who: string; color?: string; text: string; at: number }; resolve?: number; anchor?: number }[];
   share?: string;
+  /** A short text: set larger in a phone's tall window. */
+  roomy?: boolean;
 }) {
   return (
     <div className={w.app}>
@@ -47,7 +50,7 @@ export function Doc({
         {share && <span className={s.share}>{share}</span>}
       </div>
       <div className={s.body}>
-        <div className={s.page}>
+        <div className={s.page} data-roomy={roomy ? "" : undefined}>
           {blocks.map((b, i) => {
             return (
               <p key={i} className={s[b.kind]}>

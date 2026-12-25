@@ -173,6 +173,7 @@ export const COMBOS_E: Record<string, Demo> = {
         duration: 5000,
         view: (
           <Report
+            view="ledger"
             scene="pipeline"
             app={{ name: "HubSpot", mark: <Mark slug="hubspot" size={16} />, nav: ["Reports", "Attribution", "Content"] }}
             title="Content and pipeline"
@@ -280,6 +281,7 @@ export const COMBOS_E: Record<string, Demo> = {
         duration: 5000,
         view: (
           <Report
+            view="bars"
             scene="trials"
             app={analytics(["Cohorts", "Funnels", "Explore"])}
             title="Trials to paid workspaces"
@@ -462,6 +464,7 @@ export const COMBOS_E: Record<string, Demo> = {
         duration: 5000,
         view: (
           <Record
+            view="rail"
             app={hubspot}
             person={{ name: "Fleet manager", line: "Regional HVAC company · 140 vehicles", initials: "FM", color: "#8c6a3c" }}
             props={[
