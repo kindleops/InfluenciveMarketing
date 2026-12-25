@@ -2,6 +2,7 @@ import { Ads, SearchAd, SideList } from "../windows/Ads";
 import { HouseDusk } from "../windows/Art";
 import { Note, Phone } from "../windows/Aside";
 import { Builder } from "../windows/Builder";
+import { Knee } from "../windows/Clinical";
 import { Cms } from "../windows/Cms";
 import { Doc } from "../windows/Doc";
 import { Record } from "../windows/Record";
@@ -76,6 +77,7 @@ export const COMBOS_C: Record<string, Demo> = {
               kicker: "Physicians · Sports medicine",
               title: "Sports medicine: knees, shoulders and ACL care",
               lines: ["Board-certified orthopedic surgeons seeing new patients in Greer on Tuesdays and in Simpsonville on Thursdays. Referral not required."],
+              art: <Knee />,
               blocks: ["Physicians here", "Conditions treated", "Plans accepted", "Locations and days", "Book a visit"],
             }}
             fields={[

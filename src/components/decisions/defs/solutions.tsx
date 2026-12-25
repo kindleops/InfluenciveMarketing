@@ -197,14 +197,18 @@ export const SOLUTION_DEMOS: Record<string, Demo> = {
               { name: "Ready", cards: [
                 { title: "Agent kit and talk track", owner: "Brand lead", status: { text: "Ready" } },
                 { title: "Claims letter templates", owner: "Claims ops", status: { text: "Ready" } },
+                { title: "Call center script", owner: "Member service", status: { text: "Ready" }, more: true },
+                { title: "Email signatures", owner: "IT", status: { text: "Ready" }, more: true },
               ] },
               { name: "Launching", cards: [
                 { title: "Website and app", owner: "Digital", status: { text: "Staging", tone: "info" }, change: { at: 1600, text: "Live" } },
+                { title: "Social profiles", owner: "Digital", status: { text: "Scheduled", tone: "info" }, more: true },
                 { title: "Agent office signs", owner: "Facilities", arrive: 1100, status: { text: "Ordered", tone: "info" } },
               ] },
               { name: "Later", cards: [
                 { title: "Policy documents", owner: "Underwriting", note: "At each renewal" },
-                { title: "Vehicle decals", owner: "Facilities", leave: 1100 },
+                { title: "Vehicle decals", owner: "Facilities", note: "After the office signs", more: true },
+                { title: "Agent office signs", owner: "Facilities", leave: 1100 },
               ] },
             ]}
             side={{ title: "Rollout rules", items: [{ k: "Agents hear first", v: "Yes" }, { k: "Old stock", v: "Used up" }, { k: "Guidelines", v: "Published" }] }}
@@ -529,13 +533,18 @@ export const SOLUTION_DEMOS: Record<string, Demo> = {
               { name: "Marketing", cards: [
                 { title: "Retainage calculator page", owner: "Content", status: { text: "Building", tone: "info" }, change: { at: 1500, text: "Live" } },
                 { title: "Search: retainage software", owner: "Paid media", status: { text: "Ready" } },
+                { title: "Webinar: retainage at closeout", owner: "Content", status: { text: "Scheduled", tone: "info" }, more: true },
+                { title: "Email to pilot companies", owner: "Lifecycle", note: "Commercial subs only", more: true },
               ] },
               { name: "Sales", cards: [
                 { title: "Controller demo script", owner: "Sales lead", status: { text: "Ready" } },
+                { title: "Per-project price sheet", owner: "Finance", status: { text: "Ready" }, more: true },
                 { title: "Trade association list, 600", owner: "SDR team", arrive: 1100, status: { text: "Loaded", tone: "info" } },
               ] },
               { name: "Product", cards: [
                 { title: "Lien waiver templates", owner: "Product", status: { text: "Beta", tone: "info" }, change: { at: 2200, text: "Shipped" } },
+                { title: "Sample job for the demo", owner: "Product", status: { text: "Ready" }, more: true },
+                { title: "Import from spreadsheets", owner: "Engineering", status: { text: "Beta", tone: "info" }, more: true },
               ] },
             ]}
           />

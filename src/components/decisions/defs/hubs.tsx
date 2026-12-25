@@ -272,9 +272,13 @@ export const ALTERNATIVES_HUB: Demo = {
             { name: "In scope", cards: [
               { title: "Radio and streaming spots", owner: "Agency", ownerColor: THEM, status: { text: "In production", tone: "info" } },
               { title: "Out-of-home buy", owner: "Agency", ownerColor: THEM, status: { text: "Booked", tone: "good" } },
+              { title: "Campaign look and script", owner: "Agency", ownerColor: THEM, status: { text: "Done", tone: "good" }, more: true },
+              { title: "Spots cut for streaming", owner: "Agency", ownerColor: THEM, note: "Three lengths", more: true },
             ] },
             { name: "Needs you", cards: [
               { title: "Approve the script", owner: "You", ownerColor: YOU, change: { at: 1500, text: "Approved", tone: "good" } },
+              { title: "Pick the billboard sites", owner: "You", ownerColor: YOU, status: { text: "Done", tone: "good" }, more: true },
+              { title: "Send the logo files", owner: "You", ownerColor: YOU, status: { text: "Done", tone: "good" }, more: true },
             ] },
             { name: "Outside the scope", cards: [
               { title: "Landing page for the spots", owner: "Unassigned", ownerColor: "#e4e2dc", arrive: 2200 },

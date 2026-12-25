@@ -1,9 +1,9 @@
-import { HouseDusk } from "../windows/Art";
 import { Invite, Note } from "../windows/Aside";
 import { Ads, SideList } from "../windows/Ads";
 import { Cms } from "../windows/Cms";
 import { Console } from "../windows/Console";
 import { Doc } from "../windows/Doc";
+import { Bungalow, Clinic, Courthouse } from "../windows/Places";
 import { Record } from "../windows/Record";
 import { Report } from "../windows/Report";
 import { Schedule } from "../windows/Schedule";
@@ -54,6 +54,7 @@ export const COMBOS_A: Record<string, Demo> = {
                 "Judges weigh the custody factors in 23 Pa.C.S. § 5328, with the child’s safety first. This page walks through each one and what evidence speaks to it.",
                 "Written by the partner who leads the custody practice, admitted in Pennsylvania. Reviewed for the Rules of Professional Conduct.",
               ],
+              art: <Courthouse />,
               blocks: ["The custody factors", "Filing in the Family Division", "Relocation", "Your first consultation"],
             }}
             fields={[
@@ -274,7 +275,7 @@ export const COMBOS_A: Record<string, Demo> = {
                 "Mostly 1900s to 1940s bungalows and Craftsman homes on narrow lots, many with alley garages. Hyde Park’s shops sit at the north edge.",
                 "Recent sales from the MLS, with each listing broker named. School boundaries from the district’s own map.",
               ],
-              art: <HouseDusk glow="#e7bf73" />,
+              art: <Bungalow />,
             }}
             fields={[
               { k: "URL", v: "/communities/north-end", mono: true },
@@ -409,6 +410,7 @@ export const COMBOS_A: Record<string, Demo> = {
                 "Three veterinarians and a surgical suite. Open until 8 PM on weekdays, with parking behind the building.",
                 "Formerly Marlbeck Animal Clinic: the same team, in the same building.",
               ],
+              art: <Clinic kind="animals" accent="#2f6b57" />,
               blocks: ["Veterinarians here", "Services at this hospital", "Hours and parking", "Nearby hospitals"],
             }}
             fields={[

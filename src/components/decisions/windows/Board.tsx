@@ -27,6 +27,34 @@ export interface BoardCard {
   arrive?: number;
   /** It leaves this column at this time. */
   leave?: number;
+  /** One of the further cards a board carries: a phone shows it while its column has fewer than two, or not at all ("desk"). */
+  more?: boolean | "desk";
+}
+
+/** The cards of a column that a phone shows: its own, then further ones up to two. A card on its way out gives its place to one of those. */
+function near(cards: BoardCard[]) {
+  let free = 2 - cards.filter((x) => !x.more && !x.leave).length;
+  const added = cards.filter((x) => x.more === true && free-- > 0);
+  return cards.filter((x) => added.includes(x) || (!x.more && !(x.leave && added.length)));
+}
+
+/** How many cards a column holds: the number turns when the last of them has come or gone. */
+function Held({ cards, className }: { cards: BoardCard[]; className?: string }) {
+  const before = cards.filter((x) => !x.arrive).length;
+  const after = cards.filter((x) => !x.leave).length;
+  const turn = Math.max(0, ...cards.map((x) => x.arrive ?? x.leave ?? 0));
+  return (
+    <span className={`${s.held} ${className ?? ""}`}>
+      {before !== after && (
+        <span className={m.out} style={at(turn, 200)}>
+          {before}
+        </span>
+      )}
+      <span className={before !== after ? m.swap : undefined} style={before !== after ? at(turn + 80, 300) : undefined}>
+        {after}
+      </span>
+    </span>
+  );
 }
 
 export function Board({
@@ -49,55 +77,60 @@ export function Board({
         <div className={s.board}>
           <p className={s.title}>{title}</p>
           <div className={s.cols} style={{ ["--n" as string]: columns.length }}>
-            {columns.map((c, ci) => (
-              <div key={c.name} className={s.col}>
-                <p className={s.colHead}>
-                  {c.name}
-                  <span>{c.note ?? c.cards.filter((x) => !x.leave).length}</span>
-                </p>
-                <ul className={s.cards}>
-                  {c.cards.map((x, i) => {
-                    const motion = x.arrive ? m.drop : x.leave ? m.out : m.rise;
-                    const when = x.arrive ?? x.leave ?? 80 + ci * 90 + i * 60;
-                    return (
-                      <li key={x.title} className={`${w.card} ${s.card} ${motion}`} style={at(when, x.arrive ? 420 : 340)} {...(x.arrive ? cue(x.arrive - 80) : {})}>
-                        <p className={s.cTitle}>{x.title}</p>
-                        {x.note && <p className={s.cNote}>{x.note}</p>}
-                        {(x.owner || x.status || x.change) && (
-                          <p className={s.cFoot}>
-                            {x.owner && (
-                              <span className={s.owner}>
-                                <Face who={x.owner} color={x.ownerColor} />
-                                {x.owner}
-                              </span>
-                            )}
-                            {(x.status || x.change) && (
-                              <span className={s.state}>
-                                {x.change ? (
-                                  // A state that changes is a field updating, not a pill that flips color.
-                                  <span className={s.field}>
-                                    {x.status && (
-                                      <span className={m.out} style={at(x.change.at, 200)}>
-                                        {x.status.text}
+            {columns.map((c, ci) => {
+              const few = near(c.cards);
+              const all = few.length === c.cards.length;
+              return (
+                <div key={c.name} className={s.col}>
+                  <p className={s.colHead}>
+                    {c.name}
+                    {c.note ? <span>{c.note}</span> : <Held cards={c.cards} className={all ? undefined : s.wide} />}
+                    {!c.note && !all && <Held cards={few} className={s.narrow} />}
+                  </p>
+                  <ul className={s.cards} data-many={few.length > 3 ? "" : undefined}>
+                    {c.cards.map((x, i) => {
+                      const motion = x.arrive ? m.drop : x.leave ? m.out : m.rise;
+                      const when = x.arrive ?? x.leave ?? 80 + ci * 90 + i * 60;
+                      return (
+                        <li key={x.title} className={`${w.card} ${s.card} ${motion} ${few.includes(x) ? "" : s.wide}`} data-place={x.leave ? "leaves" : x.more ? "more" : undefined} style={at(when, x.arrive ? 420 : 340)} {...(x.arrive ? cue(x.arrive - 80) : {})}>
+                          <p className={s.cTitle}>{x.title}</p>
+                          {x.note && <p className={s.cNote}>{x.note}</p>}
+                          {(x.owner || x.status || x.change) && (
+                            <p className={s.cFoot}>
+                              {x.owner && (
+                                <span className={s.owner}>
+                                  <Face who={x.owner} color={x.ownerColor} />
+                                  {x.owner}
+                                </span>
+                              )}
+                              {(x.status || x.change) && (
+                                <span className={s.state}>
+                                  {x.change ? (
+                                    // A state that changes is a field updating, not a pill that flips color.
+                                    <span className={s.field}>
+                                      {x.status && (
+                                        <span className={m.out} style={at(x.change.at, 200)}>
+                                          {x.status.text}
+                                        </span>
+                                      )}
+                                      <span className={m.swap} data-tone={x.change.tone ?? "good"} style={at(x.change.at + 80, 300)} {...cue(x.change.at - 60)}>
+                                        {x.change.text}
                                       </span>
-                                    )}
-                                    <span className={m.swap} data-tone={x.change.tone ?? "good"} style={at(x.change.at + 80, 300)} {...cue(x.change.at - 60)}>
-                                      {x.change.text}
                                     </span>
-                                  </span>
-                                ) : (
-                                  x.status && <Status tone={x.status.tone ?? "plain"}>{x.status.text}</Status>
-                                )}
-                              </span>
-                            )}
-                          </p>
-                        )}
-                      </li>
-                    );
-                  })}
-                </ul>
-              </div>
-            ))}
+                                  ) : (
+                                    x.status && <Status tone={x.status.tone ?? "plain"}>{x.status.text}</Status>
+                                  )}
+                                </span>
+                              )}
+                            </p>
+                          )}
+                        </li>
+                      );
+                    })}
+                  </ul>
+                </div>
+              );
+            })}
           </div>
         </div>
         {side && (

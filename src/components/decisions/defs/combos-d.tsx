@@ -4,6 +4,7 @@ import { Desk } from "../windows/Chat";
 import { Cms } from "../windows/Cms";
 import { Doc } from "../windows/Doc";
 import { Flow } from "../windows/Flow";
+import { RowHouses } from "../windows/Places";
 import { Planner } from "../windows/Planner";
 import { Record } from "../windows/Record";
 import { Report } from "../windows/Report";
@@ -636,7 +637,7 @@ export const COMBOS_D: Record<string, Demo> = {
             preview={{
               from: "Your agent, Dovecraig Realty",
               subject: "Three years in your Fan District home",
-              art: <HouseDusk glow="#efc27c" />,
+              art: <RowHouses />,
               lines: ["Row houses on your block have sold between $585K and $640K this year.", "Your estimate is ready, and I’m happy to walk you through it."],
               cta: "See your home’s estimate",
             }}

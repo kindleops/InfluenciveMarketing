@@ -1,10 +1,10 @@
-import { HouseDusk } from "../windows/Art";
 import { Note, Phone } from "../windows/Aside";
 import { Cms } from "../windows/Cms";
 import { Console } from "../windows/Console";
 import { Doc } from "../windows/Doc";
 import { RankGrid } from "../windows/Local";
 import { Listing } from "../windows/Local";
+import { Clinic, DesertHouse } from "../windows/Places";
 import { Record } from "../windows/Record";
 import { Schedule } from "../windows/Schedule";
 import { Serp } from "../windows/Serp";
@@ -140,6 +140,7 @@ export const SEO_MORE: Record<string, Demo> = {
               kicker: "Clintonville clinic",
               title: "Urgent care in Clintonville, open until 9 PM",
               lines: ["Walk in or reserve a time for sprains, sore throats, fevers and minor cuts. X-ray and lab on site.", "Medically reviewed by the clinic’s medical director, family medicine. Last reviewed March 2026."],
+              art: <Clinic accent="#2f5d7c" />,
               blocks: ["Hours", "What we treat", "When to go to the ER", "Insurance accepted"],
             }}
             fields={[
@@ -331,7 +332,7 @@ export const SEO_MORE: Record<string, Demo> = {
               kicker: "Chandler, Arizona",
               title: "Plumbers in Chandler: slab leaks, water heaters and drains",
               lines: ["Most Chandler homes built in the 1990s sit on slabs with copper lines under them. We find slab leaks with acoustic and thermal tools before anyone opens a floor.", "Recent jobs: tankless swap near Ocotillo, slab leak reroute off Ray Road, main line cleared in Fulton Ranch."],
-              art: <HouseDusk />,
+              art: <DesertHouse />,
             }}
             fields={[
               { k: "URL", v: "/chandler", mono: true },

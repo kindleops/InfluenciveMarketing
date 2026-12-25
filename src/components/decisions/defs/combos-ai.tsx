@@ -1,10 +1,11 @@
-import { HouseDusk, StillLife } from "../windows/Art";
+import { StillLife } from "../windows/Art";
 import { Note, Phone } from "../windows/Aside";
 import { Call } from "../windows/Call";
 import { Cms } from "../windows/Cms";
 import { Desk } from "../windows/Chat";
 import { Doc } from "../windows/Doc";
 import { Flow } from "../windows/Flow";
+import { Bungalow } from "../windows/Places";
 import { Record } from "../windows/Record";
 import { Run } from "../windows/Run";
 import { Schedule } from "../windows/Schedule";
@@ -195,7 +196,7 @@ export const AI_DEMOS: Record<string, Demo> = {
             preview={{
               from: "Your agent at Orlinde Realty",
               subject: "Two new homes in NoDa under your budget",
-              art: <HouseDusk glow="#f0c98a" />,
+              art: <Bungalow siding="#a7a08c" door="#3f5f6d" />,
               lines: ["You saved a search for 3 beds near the light rail.", "Two came on this week; one has the yard you asked about."],
               cta: "See both homes",
             }}

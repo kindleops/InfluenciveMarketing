@@ -427,6 +427,7 @@ export const COMBOS_H: Record<string, Demo> = {
                 name: "Briefed",
                 cards: [
                   { title: "Is a home sleep test covered?", owner: "Content lead", note: "Top front-desk question" },
+                  { title: "Restless legs at night", owner: "Content lead", note: "Front-desk question", more: true },
                   { title: "CPAP masks: when to try another style", owner: "Content lead", leave: 1100 },
                 ],
               },
@@ -434,6 +435,7 @@ export const COMBOS_H: Record<string, Demo> = {
                 name: "In draft",
                 cards: [
                   { title: "CPAP isn’t working for me. What now?", owner: "Writer", note: "Interview done" },
+                  { title: "Sleeping after a night shift", owner: "Writer", note: "Interview done", more: true },
                   { title: "CPAP masks: when to try another style", owner: "Writer", arrive: 1200, status: { text: "Drafting", tone: "info" } },
                 ],
               },
@@ -441,11 +443,15 @@ export const COMBOS_H: Record<string, Demo> = {
                 name: "Clinical review",
                 cards: [
                   { title: "Insomnia without pills: what CBT-I involves", owner: "Sleep psychologist", status: { text: "In review", tone: "warn" }, change: { at: 2600, text: "Approved", tone: "good" } },
+                  { title: "Snoring, or sleep apnea?", owner: "Sleep physician", status: { text: "In review", tone: "warn" }, more: "desk" },
                 ],
               },
               {
                 name: "Ready",
-                cards: [{ title: "Your sleep study night, step by step", owner: "Sleep technologist", note: "Patient story · authorization signed" }],
+                cards: [
+                  { title: "Your sleep study night, step by step", owner: "Sleep technologist", note: "Patient story · authorization signed" },
+                  { title: "Caring for a CPAP at home", owner: "Clinic nurse", more: true },
+                ],
               },
             ]}
             side={{
@@ -710,6 +716,7 @@ export const COMBOS_H: Record<string, Demo> = {
                 name: "Waiting on client",
                 cards: [
                   { title: "Sole proprietor, Schedule C", owner: "Client", note: "Mileage log requested" },
+                  { title: "Two W-2s and a home sale", owner: "Client", note: "Closing papers requested", more: true },
                   { title: "Household 1040", owner: "Client", note: "K-1 requested", leave: 1600 },
                 ],
               },
@@ -717,16 +724,23 @@ export const COMBOS_H: Record<string, Demo> = {
                 name: "Ready to prepare",
                 cards: [
                   { title: "Retired couple, RMDs", owner: "Tax preparer" },
+                  { title: "Teacher, second job", owner: "Tax preparer", more: true },
                   { title: "Household 1040", owner: "Tax preparer", arrive: 1700, status: { text: "Documents in", tone: "good" } },
                 ],
               },
               {
                 name: "In review",
-                cards: [{ title: "Rental owner, Schedule E", owner: "Manager", status: { text: "In review", tone: "warn" }, change: { at: 2600, text: "Approved", tone: "good" } }],
+                cards: [
+                  { title: "Rental owner, Schedule E", owner: "Manager", status: { text: "In review", tone: "warn" }, change: { at: 2600, text: "Approved", tone: "good" } },
+                  { title: "Consultant, home office", owner: "Manager", status: { text: "In review", tone: "warn" }, more: true },
+                ],
               },
               {
                 name: "Filed",
-                cards: [{ title: "S corporation owner", owner: "Partner", note: "E-file accepted" }],
+                cards: [
+                  { title: "S corporation owner", owner: "Partner", note: "E-file accepted" },
+                  { title: "First joint return", owner: "Partner", note: "E-file accepted", more: true },
+                ],
               },
             ]}
             side={{

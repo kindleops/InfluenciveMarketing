@@ -112,9 +112,9 @@ export const COMPARE_DEMOS: Record<string, Demo> = {
             title="Next quarter, in-house"
             meta="Team of two"
             columns={[
-              { name: "Doing now", cards: [card("Customer email program", "Marketer", YOU, { note: "Knows every segment" }), card("Sales enablement deck", "Marketer", YOU)] },
-              { name: "Hiring for", cards: [card("Paid search", "Open role", YOU, { status: { text: "Interviewing", tone: "info" } }), card("Analytics setup", "Open role", YOU, { arrive: 1300, status: { text: "Not started", tone: "warn" } })] },
-              { name: "Waiting", cards: [card("Website refresh", "Marketer", YOU, { note: "After the hires" })] },
+              { name: "Doing now", cards: [card("Customer email program", "Marketer", YOU, { note: "Knows every segment" }), card("Sales enablement deck", "Marketer", YOU), card("Webinar with the product team", "Marketer", YOU, { more: true }), card("Customer story, second draft", "Marketer", YOU, { note: "Interviewed in person", more: true })] },
+              { name: "Hiring for", cards: [card("Paid search", "Open role", YOU, { status: { text: "Interviewing", tone: "info" } }), card("Ad and page design", "Freelancer", "#d6e6d6", { note: "Covers until the hire", more: true }), card("Analytics setup", "Open role", YOU, { arrive: 1300, status: { text: "Not started", tone: "warn" } })] },
+              { name: "Waiting", cards: [card("Website refresh", "Marketer", YOU, { note: "After the hires" }), card("Pricing page test", "Marketer", YOU, { note: "Needs the analytics", more: true })] },
             ]}
             side={{ title: "Strong on", items: [{ k: "Business context", v: "Deep" }, { k: "Small requests", v: "Fast" }, { k: "Specialist skills", v: "One at a time" }] }}
           />
@@ -204,9 +204,9 @@ export const COMPARE_DEMOS: Record<string, Demo> = {
             title="Spring campaign, agency"
             meta="One lead"
             columns={[
-              { name: "In progress", cards: [card("Copy, designs and page", "Agency team", THEM, { status: { text: "In review", tone: "info" }, change: { at: 1600, text: "Ready" } })] },
-              { name: "Handoffs", cards: [card("Inside the agency", "Agency lead", THEM, { note: "Not your job" })] },
-              { name: "Needs you", cards: [card("Approve the page", "You", YOU, { arrive: 1800 })] },
+              { name: "In progress", cards: [card("Copy, designs and page", "Agency team", THEM, { status: { text: "In review", tone: "info" }, change: { at: 1600, text: "Ready" } }), card("Ads setup and tracking", "Agency team", THEM, { more: true }), card("Cover if one is out", "Agency lead", THEM, { note: "Someone else steps in", more: true })] },
+              { name: "Handoffs", cards: [card("Inside the agency", "Agency lead", THEM, { note: "Not your job" }), card("Copy to designer", "Agency lead", THEM, { status: { text: "Done", tone: "good" }, more: true }), card("Designs to developer", "Agency lead", THEM, { status: { text: "Done", tone: "good" }, more: true }), card("Page URL to ads", "Agency lead", THEM, { status: { text: "Next" }, more: true })] },
+              { name: "Needs you", cards: [card("One brief, to the lead", "You", YOU, { status: { text: "Done", tone: "good" }, more: true }), card("Approve the page", "You", YOU, { arrive: 1800 })] },
             ]}
             side={{ title: "Strong on", items: [{ k: "Accountability", v: "One contract" }, { k: "Cover", v: "Built in" }, { k: "Choice of who", v: "Less" }] }}
           />
@@ -394,9 +394,9 @@ export const COMPARE_DEMOS: Record<string, Demo> = {
             title="Agency: this quarter"
             meta="Several specialists"
             columns={[
-              { name: "Running", cards: [card("Paid search and social", "Agency team", THEM), card("Landing pages", "Agency team", THEM, { status: { text: "Building", tone: "info" }, change: { at: 1500, text: "Live" } })] },
-              { name: "Reporting", cards: [card("Results read-out", "Agency lead", THEM, { arrive: 1800 })] },
-              { name: "Needs a leader", cards: [card("Budget split", "Your CEO", YOU, { note: "The agency advises; you decide", status: { text: "Open", tone: "warn" } })] },
+              { name: "Running", cards: [card("Paid search and social", "Agency team", THEM), card("Landing pages", "Agency team", THEM, { status: { text: "Building", tone: "info" }, change: { at: 1500, text: "Live" } }), card("Partner co-marketing page", "Agency team", THEM, { status: { text: "In review", tone: "info" }, more: true }), card("Trade show follow-up emails", "Agency team", THEM, { more: true })] },
+              { name: "Reporting", cards: [card("Tracking check", "Agency team", THEM, { status: { text: "Done", tone: "good" }, more: true }), card("Spend by channel", "Agency lead", THEM, { note: "Sent every Monday", more: true }), card("Results read-out", "Agency lead", THEM, { arrive: 1800 })] },
+              { name: "Needs a leader", cards: [card("Budget split", "Your CEO", YOU, { note: "The agency advises; you decide", status: { text: "Open", tone: "warn" } }), card("Which segment comes first", "Your CEO", YOU, { status: { text: "Open", tone: "warn" }, more: true }), card("Who to hire next", "Your CEO", YOU, { status: { text: "Open", tone: "warn" }, more: true })] },
             ]}
           />
         ),
@@ -507,9 +507,9 @@ export const ALTERNATIVE_DEMOS: Record<string, Demo> = {
             title="Last year’s agency work, reassigned"
             meta="Same goals"
             columns={[
-              { name: "Outside specialists", cards: [card("Paid media", "Specialist", THEM, { arrive: 1000 }), card("Design", "Freelancer", "#d6e6d6", { arrive: 2000 })] },
-              { name: "Fractional", cards: [card("Plan and budget", "Fractional", THIRD, { arrive: 1500 })] },
-              { name: "In-house", cards: [card("Social and email", "In-house", YOU)] },
+              { name: "Outside specialists", cards: [card("Search and content", "Specialist", THEM, { more: true }), card("Website changes", "Freelancer", "#d6e6d6", { more: true }), card("Paid media", "Specialist", THEM, { arrive: 1000 }), card("Design", "Freelancer", "#d6e6d6", { arrive: 2000 })] },
+              { name: "Fractional", cards: [card("Reports from your CRM", "Fractional", THIRD, { note: "Pipeline, not clicks", more: true }), card("Briefs for the specialists", "Fractional", THIRD, { more: true }), card("Plan and budget", "Fractional", THIRD, { arrive: 1500 })] },
+              { name: "In-house", cards: [card("Social and email", "In-house", YOU), card("One owner across channels", "Marketing lead", YOU, { note: "What sales asked for", more: true }), card("Events and sales materials", "In-house", YOU, { more: true })] },
             ]}
             side={{ title: "Trade-off", items: [{ k: "Depth", v: "Higher" }, { k: "Coordination", v: "More yours" }, { k: "One contract", v: "No" }] }}
           />

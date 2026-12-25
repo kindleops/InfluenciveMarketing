@@ -1,9 +1,11 @@
 import { Ads, SearchAd } from "../windows/Ads";
-import { HouseDusk, Interior } from "../windows/Art";
+import { Interior } from "../windows/Art";
 import { Note, Phone } from "../windows/Aside";
 import { Builder } from "../windows/Builder";
+import { Implant } from "../windows/Clinical";
 import { Cms } from "../windows/Cms";
 import { Doc } from "../windows/Doc";
+import { Bungalow } from "../windows/Places";
 import { Record } from "../windows/Record";
 import { Report } from "../windows/Report";
 import { Run } from "../windows/Run";
@@ -407,6 +409,7 @@ export const COMBOS_B: Record<string, Demo> = {
               kicker: "Treatments · Implants",
               title: "Replacing a missing tooth with an implant",
               lines: ["Who it suits, what the visits involve, how cost and financing work, and the dentist who places them."],
+              art: <Implant accent="#2f6d5a" />,
               blocks: ["Hero", "Who it suits", "Visits and healing", "Cost and financing", "Before and after"],
             }}
             fields={[
@@ -520,7 +523,7 @@ export const COMBOS_B: Record<string, Demo> = {
               h1: "Homes for sale in Boise’s North End",
               sub: "Listings from the MLS, with saved searches and alerts.",
               cta: "Save this search",
-              visual: <HouseDusk />,
+              visual: <Bungalow siding="#8a9aa3" door="#7a4a2a" />,
               blocks: [
                 { title: "Recent sales", body: "North End closings, month by month." },
                 { title: "Commute", body: "Downtown, Boise State, the foothills." },

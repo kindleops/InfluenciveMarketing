@@ -1,8 +1,8 @@
-import { HouseDusk } from "../windows/Art";
 import { Invite, Note, Phone } from "../windows/Aside";
 import { Cms } from "../windows/Cms";
 import { Listing, RankGrid } from "../windows/Local";
 import { Perf } from "../windows/Perf";
+import { SplitLevel } from "../windows/Places";
 import { Record } from "../windows/Record";
 import { Sheet } from "../windows/Sheet";
 import { Icon, Mono } from "../windows/ui";
@@ -317,7 +317,7 @@ export const LOCAL_DEMOS: Record<string, Demo> = {
               kicker: "Project · Overland Park, Kansas",
               title: "Settling corner on a 1978 split-level, stabilized with 11 steel piers",
               lines: ["Cracks over the garage door and a sticking back door. Piers driven to load-bearing strata, then the corner lifted back toward level.", "Crew of four, permit pulled with the city, done in three days."],
-              art: <HouseDusk glow="#e9b866" />,
+              art: <SplitLevel />,
             }}
             fields={[
               { k: "URL", v: "/projects/overland-park-piers", mono: true },

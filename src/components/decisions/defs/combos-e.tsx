@@ -105,6 +105,7 @@ export const COMBOS_E: Record<string, Demo> = {
                 name: "Briefed",
                 cards: [
                   { title: "Cycle counts without stopping picking", owner: "Content lead", note: "From six support tickets" },
+                  { title: "Slotting fast movers", owner: "Content lead", note: "From a discovery call", more: true },
                   { title: "Billing for kitting and returns", owner: "Content lead", leave: 1100 },
                 ],
               },
@@ -112,6 +113,7 @@ export const COMBOS_E: Record<string, Demo> = {
                 name: "In draft",
                 cards: [
                   { title: "Dock scheduling tools, compared", owner: "Writer", note: "Interview done" },
+                  { title: "Lot and expiry tracking for food", owner: "Writer", note: "Outline approved", more: true },
                   { title: "Billing for kitting and returns", owner: "Writer", arrive: 1200, status: { text: "Drafting", tone: "info" } },
                 ],
               },
@@ -119,12 +121,14 @@ export const COMBOS_E: Record<string, Demo> = {
                 name: "Expert review",
                 cards: [
                   { title: "How 3PLs bill for storage", owner: "Sales engineer", status: { text: "In review", tone: "warn" }, change: { at: 2600, text: "Approved" } },
+                  { title: "EDI, before go-live", owner: "Onboarding lead", status: { text: "In review", tone: "warn" }, more: "desk" },
                 ],
               },
               {
                 name: "Ready",
                 cards: [
                   { title: "3PL client onboarding checklist", owner: "Customer success", note: "Template · ungated" },
+                  { title: "Dock schedule sheet", owner: "Writer", note: "Template · ungated", more: "desk" },
                 ],
               },
             ]}
