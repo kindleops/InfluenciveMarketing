@@ -41,7 +41,7 @@ export default function ManagedServices() {
     <Optic>
       <JsonLd data={breadcrumbLd(TRAIL)} />
       {photo ? (
-        <Opening {...photo} title={TITLE} measure={10} lead={LEAD} trail={TRAIL} href={START} aside={aside} />
+        <Opening {...photo} title={TITLE} measure={10} long lead={LEAD} trail={TRAIL} href={START} aside={aside} />
       ) : (
         <section className={`${o.room} ${s.opening}`} data-ground="void" aria-labelledby="page-title">
           <div className={o.wrap}>

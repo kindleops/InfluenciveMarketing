@@ -16,7 +16,7 @@ const description =
 
 export const metadata: Metadata = pageMetadata({ title, description, path: "/architect" });
 
-const ALT = "A blueprint on indigo paper, unrolled and held down by a steel ruler and a brass weight: the plan of a software system in fine white lines, with one part circled in peach pencil";
+const ALT = "A blueprint on indigo paper, one end still rolled, held down by a steel ruler and a brass weight. It draws a software system as a floor plan, and one sentence is circled in peach pencil: A person approves anything that changes money, records or commitments.";
 
 const RULES = [
   { title: "What comes first", text: "Each objective and team adds weight to Build, Automate or Grow. The leading pillar is recommended, plus any that scores at least half as much." },
@@ -57,7 +57,8 @@ export default function ArchitectPage() {
         still="architect-cyanotype"
         alt={ALT}
         title="Plan the project before the first call"
-        measure={11}
+        measure={[11, 7]}
+        shift={6}
         lead="Answer five questions, and fixed rules draft the blueprint we would discuss on a first call."
         trail={[
           { name: "Home", path: "/" },

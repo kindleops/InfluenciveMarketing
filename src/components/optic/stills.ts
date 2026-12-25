@@ -78,7 +78,8 @@ const SERIES: Record<string, Omit<Photograph, "still">> = {
   },
   "reading-booklets": {
     light: "morning",
-    alt: "Slim stapled booklets in low morning sun, some standing with their corners slightly open, some fanned out on porcelain, their covers in indigo, lavender, porcelain and black with one in peach, each carrying the title of a report, guide or playbook.",
+    alt: "Slim booklets in morning sun, some standing, some fanned out. Each cover carries the title of a report, guide, playbook or essay from this library; the peach one is Speed to lead.",
+    shift: 4,
   },
   "grow-lens": {
     light: "night",
@@ -86,7 +87,8 @@ const SERIES: Record<string, Omit<Photograph, "still">> = {
   },
   "managed-watchclock": {
     light: "night",
-    alt: "A night watchman’s clock: a heavy round recorder in steel with a leather strap and the station key in its lock. Behind the glass a paper dial names the stations of the round, with a small punched mark at each hour; the last one is peach.",
+    alt: "A night watchman’s clock in brushed steel, in a stitched leather case, with a numbered brass key in its lock. The paper dial names the stations of the round, among them Security, Automations and AI agents, and the last punched mark is peach.",
+    shift: 7,
   },
   "build-joint": {
     light: "night",
@@ -103,7 +105,7 @@ const SERIES: Record<string, Omit<Photograph, "still">> = {
   },
   "social-contacts": {
     light: "night",
-    alt: "A glowing light table in a dark studio, covered with strips of film and contact sheets; some frames are circled in red grease pencil, and a loupe magnifies one of them.",
+    alt: "Strips of film from one Thursday of photographing lamps, on a lit table in a dark studio. One frame is circled in peach grease pencil, and a loupe enlarges another.",
   },
   "automation-pigeonholes": {
     light: "morning",
@@ -221,7 +223,8 @@ const SERIES: Record<string, Omit<Photograph, "still">> = {
   },
   "real-estate-house": {
     light: "morning",
-    alt: "A small white model house in low morning sun, its door ajar and its windows dark except for one on the ground floor, where a warm lamp is on.",
+    alt: "A porcelain model of a small house in morning sun, white on white. Its door is ajar and its windows are dark, except for one on the ground floor that glows peach.",
+    shift: 5,
   },
 };
 

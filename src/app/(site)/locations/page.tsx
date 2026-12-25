@@ -36,8 +36,6 @@ const inLine = (name: string, i: number) => (i === 0 || /^[A-Z0-9]{2}/.test(name
 export default function MarketsHub() {
   const markets = published.locations;
   if (!markets.length) notFound();
-  const zones = new Set(markets.map((x) => x.timeZone.split(" (")[0]));
-  const industries = new Set(markets.flatMap((x) => x.sectors.map((y) => y.industry)));
   const regions = AREAS.map((name) => ({
     name,
     cities: markets
@@ -58,15 +56,15 @@ export default function MarketsHub() {
       <Optic>
         <Opening
           still="locations-relief"
-          alt={`The United States as a plaster relief on a table, seen low from the south in morning light, with ${markets.length} brass pins standing where our markets are and throwing long shadows.`}
+          alt="The United States in white plaster relief, seen from the southeast in low morning light, with Florida in front. Brass pins with small flags stand at the cities, among them Miami, Atlanta, Houston, Dallas, Denver and Chicago, and throw long shadows. The flag of Austin is peach."
           light="morning"
           trail={TRAIL}
           title={`Marketing in ${markets.length} US markets, city by city`}
-          measure={10}
+          measure={[10, 9]}
+          shift={3}
           lead="Each page covers the city’s economy, how people search there, its main industries and the state rules that shape the marketing."
           href="/start"
           aside={{ label: "See the cities", href: "#index" }}
-          note={`One pin for each market, in ${zones.size} time zones and ${industries.size} industries.`}
         />
         <Room bleed id="index" aria-labelledby="index-title">
           <h2 id="index-title" className="sr-only">

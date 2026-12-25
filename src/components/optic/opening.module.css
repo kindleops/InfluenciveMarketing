@@ -74,9 +74,6 @@
 
 /* ---- The whole screen ---------------------------------------------------- */
 @media (min-width: 70em) {
-  .title {
-    max-width: var(--beside);
-  }
   .title[data-long] {
     font-size: calc(var(--t-display) * 0.8);
   }
@@ -135,6 +132,9 @@
   /* The quiet part of the picture is 38 of its 100 parts wide. */
   .words > * {
     max-width: min(36vw, 40rem);
+  }
+  .words > .title {
+    max-width: min(36vw, 40rem, var(--beside, 100vw));
   }
   .words > .lead {
     max-width: min(29vw, 21em);
