@@ -288,7 +288,7 @@ export function FlowRoute({ flows, label }: { flows: Flow[]; label: string }) {
             return (
               <div key={i} className={s.layer} data-role={when === "now" ? "in" : undefined} data-when={when} style={{ "--i": i } as CSSProperties}>
                 <Director screen={screens[i]} still={still || when === "past" || (when === "now" && !playing)} hold={when === "next" || !begun} pace={PACE}>
-                  <ScreenWindow sys={st.sys} screen={screens[i]} />
+                  <ScreenWindow bare sys={st.sys} screen={screens[i]} />
                 </Director>
               </div>
             );

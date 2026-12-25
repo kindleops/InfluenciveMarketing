@@ -669,7 +669,8 @@ export function TeamAgents({ children }: { children: ReactNode }) {
                 );
               })}
             </ol>
-            <p className={s.foot}>Touches {systems.join(", ")}.</p>
+            {/* The desk beside the list shows these tools, and is hidden from assistive technology. */}
+            <p className="sr-only">Touches {systems.join(", ")}.</p>
             <p className="sr-only" role="status">
               {said}
             </p>
@@ -707,7 +708,7 @@ export function TeamAgents({ children }: { children: ReactNode }) {
                 return (
                   <div key={`${job.title}-${n}`} className={s.layer} data-role={out ? "out" : n === 0 ? "rest" : "in"} data-ask={(isAskUp && askHeld) || undefined}>
                     <Director screen={screen} still={out || still || !playing || (n === 0 && !isAskUp)} pace={DESK_PACE} acts={acts} onDone={out ? undefined : () => setSettled(n)}>
-                      <ScreenWindow sys={d.sys} screen={screen} />
+                      <ScreenWindow bare sys={d.sys} screen={screen} />
                     </Director>
                   </div>
                 );

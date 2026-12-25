@@ -283,38 +283,41 @@
   background: var(--line);
 }
 .words {
-  max-width: 44ch;
+  max-width: 35em;
   margin: 0;
   color: var(--ink-2);
-  font-size: var(--t-small);
-  line-height: 1.5;
+  font-size: var(--t-lede);
+  line-height: 1.46;
+  letter-spacing: -0.013em;
   text-wrap: pretty;
 }
 .words span {
   color: var(--ink);
 }
+/* One line is in view: the call behind the step the route is at. What it did stands in the route above. */
 .log ol {
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
-  height: 7.5rem;
+  height: 1.6rem;
   margin: 0;
   padding: 0;
   overflow: hidden;
   list-style: none;
-  -webkit-mask: linear-gradient(transparent, #000 46%);
-  mask: linear-gradient(transparent, #000 46%);
 }
 .log li {
-  display: grid;
+  display: flex;
   flex: none;
-  grid-template-columns: 6.6rem 6rem minmax(0, 11.5rem) minmax(0, 1fr);
-  gap: 1rem;
-  height: 1.45rem;
+  justify-content: flex-end;
+  gap: 1.25rem;
+  height: 1.6rem;
   align-items: center;
   color: var(--ink-2);
-  font-size: 0.75rem;
+  font-size: var(--t-fine);
   white-space: nowrap;
+}
+.log li > :last-child {
+  display: none;
 }
 .log li > * {
   overflow: hidden;
@@ -326,12 +329,12 @@
 .log li > :nth-child(3) {
   color: var(--ink);
 }
-.log li[data-kind="human"] > :last-child {
+.log li[data-kind="human"] > :nth-child(3) {
   color: var(--person);
 }
 @media (min-width: 62.5em) {
   .foot {
-    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    grid-template-columns: minmax(0, 1fr) auto;
   }
 }
 

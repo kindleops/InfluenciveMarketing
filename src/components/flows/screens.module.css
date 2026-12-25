@@ -34,6 +34,9 @@
     0 50px 120px -30px rgb(0 0 0 / 0.95);
   text-align: left;
 }
+.win[data-bare] {
+  grid-template-rows: minmax(0, 1fr);
+}
 .win[data-dark] {
   --bg: #0f1115;
   --bg2: #161a20;

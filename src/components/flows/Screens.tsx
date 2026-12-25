@@ -64,28 +64,31 @@ const HOME_APP: Partial<Record<Screen["t"], FlowSystem>> = {
   ticket: { name: "Zendesk", logo: "zendesk" },
 };
 
-export function ScreenWindow({ sys: actor, screen }: { sys: FlowSystem; screen: Screen }) {
+/** `bare`: the tool without the browser around it, for a scene that already says which tool it is. */
+export function ScreenWindow({ sys: actor, screen, bare = false }: { sys: FlowSystem; screen: Screen; bare?: boolean }) {
   const sys = actor.name === "Agent" && screen.t !== "agent" ? (HOME_APP[screen.t] ?? actor) : actor;
   const look = LOOK[sys.name] ?? { url: sys.name.toLowerCase(), accent: "#8f9bff" };
   return (
-    <div className={s.win} data-dark={look.dark || undefined} data-app={APP_TYPES.has(screen.t) || undefined} style={{ "--acc": look.accent } as CSSProperties}>
-      <div className={s.chrome}>
-        <span className={s.nav} aria-hidden="true">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-            <path d="M15 6 9 12l6 6" />
-          </svg>
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" opacity="0.45">
-            <path d="m9 6 6 6-6 6" />
-          </svg>
-          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-            <path d="M19 12a7 7 0 1 1-2.05-4.95M19 5v4h-4" />
-          </svg>
-        </span>
-        <span className={s.url}>
-          <AppFavicon name={sys.name} slug={sys.logo} mono={sys.mono} />
-          {urlFor(sys.name, look, screen)}
-        </span>
-      </div>
+    <div className={s.win} data-dark={look.dark || undefined} data-app={APP_TYPES.has(screen.t) || undefined} data-bare={bare || undefined} style={{ "--acc": look.accent } as CSSProperties}>
+      {!bare && (
+        <div className={s.chrome}>
+          <span className={s.nav} aria-hidden="true">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M15 6 9 12l6 6" />
+            </svg>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" opacity="0.45">
+              <path d="m9 6 6 6-6 6" />
+            </svg>
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M19 12a7 7 0 1 1-2.05-4.95M19 5v4h-4" />
+            </svg>
+          </span>
+          <span className={s.url}>
+            <AppFavicon name={sys.name} slug={sys.logo} mono={sys.mono} />
+            {urlFor(sys.name, look, screen)}
+          </span>
+        </div>
+      )}
       <div className={s.body}>{APP_TYPES.has(screen.t) ? <AppBody screen={screen} /> : <Body screen={screen} />}</div>
     </div>
   );

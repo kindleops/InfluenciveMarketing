@@ -355,12 +355,6 @@
 .row[data-stage="4"]:not([data-hold]) .bar i {
   opacity: 0;
 }
-.foot {
-  margin: auto 0 0;
-  padding-top: 0.9rem;
-  color: var(--ink-3);
-  font-size: 0.8125rem;
-}
 
 /* ---- The tool that is open ---------------------------------------------------------- */
 .desk {
