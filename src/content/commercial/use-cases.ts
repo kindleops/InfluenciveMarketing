@@ -11,7 +11,7 @@ export const useCasePages: UseCasePage[] = [
     name: "Launching a New Product",
     metaTitle: "Product Launch Marketing Agency: Plan, Launch, Learn",
     metaDescription:
-      "How to plan a product launch that keeps working after launch day — positioning, launch assets, channel sequencing and measurement that lets you adjust fast.",
+      "How to plan a product launch that keeps working after launch day: positioning, launch assets, channel sequencing and measurement that lets you adjust fast.",
     primaryQuery: "product launch marketing agency",
     secondaryQueries: [
       "product launch marketing",
@@ -30,7 +30,7 @@ export const useCasePages: UseCasePage[] = [
       heading: "Most launches are planned around a date, not a question.",
       body: [
         "The typical launch is built backward from a calendar. A page gets designed, an announcement email gets scheduled, ads are booked for the morning, and the team posts everywhere at once. The energy goes into making the day look busy. A week later the spike has faded, and nobody can say whether the product found its audience or simply had a loud morning.",
-        "A launch is better understood as a sequence of questions. Who is this for? What problem do they already believe they have? What are they using instead today? What would make them try something new now, and what do they need to see before they commit? The plan should be designed to answer those quickly — messaging tested before the date, channels chosen for where the buyer actually is, and tracking in place before the first visitor arrives.",
+        "A launch is better understood as a sequence of questions. Who is this for? What problem do they already believe they have? What are they using instead today? What would make them try something new now, and what do they need to see before they commit? The plan should be designed to answer those quickly, with messaging tested before the date, channels chosen for where the buyer is, and tracking in place before the first visitor arrives.",
         "We work on launches from positioning through the first quarter in market. The goal isn’t a big day. It’s a product that keeps getting adopted after the announcement has stopped being news.",
       ],
     },
@@ -38,12 +38,12 @@ export const useCasePages: UseCasePage[] = [
       {
         title: "Positioning decided in the room",
         detail:
-          "Messaging written by the people who built the product tends to describe features in internal language. Buyers don’t recognize their own problem in it. Headlines and value propositions should be tested against real prospects — sales conversations, customer interviews or small paid tests — before the launch page is locked.",
+          "Messaging written by the people who built the product tends to describe features in internal language. Buyers don’t recognize their own problem in it. Headlines and value propositions should be tested with real prospects through sales conversations, customer interviews or small paid tests before the launch page is locked.",
       },
       {
         title: "Everything spent on one day",
         detail:
-          "Concentrating budget and announcements on a single date produces one set of results and no room to adjust. A staggered sequence — existing customers and waitlist first, then partners, then paid reach — lets each wave improve the next.",
+          "Concentrating budget and announcements on a single date produces one set of results and no room to adjust. A staggered sequence lets each wave improve the next: existing customers and waitlist first, then partners, then paid reach.",
       },
       {
         title: "Tracking added after the fact",
@@ -60,7 +60,7 @@ export const useCasePages: UseCasePage[] = [
       {
         title: "Position",
         detail:
-          "Define the primary audience, the problem they recognize, the alternatives they use today and the one claim the product can prove. The output is a short messaging framework and a list of claims worth testing — not a brand manifesto.",
+          "Define the primary audience, the problem they recognize, the alternatives they use today and the one claim the product can prove. The output is a short messaging framework and a list of claims worth testing, not a brand manifesto.",
       },
       {
         title: "Prepare",
@@ -133,7 +133,7 @@ export const useCasePages: UseCasePage[] = [
     name: "Website Migration",
     metaTitle: "Website Migration SEO: Replatform Without Losing Traffic",
     metaDescription:
-      "Redirect mapping, pre- and post-launch crawls and monitoring for replatforms, redesigns and domain moves — so organic traffic survives the migration.",
+      "Redirect mapping, pre- and post-launch crawls and monitoring for replatforms, redesigns and domain moves, so organic traffic survives the migration.",
     primaryQuery: "website migration seo",
     secondaryQueries: [
       "seo migration",
@@ -152,9 +152,9 @@ export const useCasePages: UseCasePage[] = [
     situation: {
       heading: "A migration is an SEO event, whether you plan it as one or not.",
       body: [
-        "Moving to a new CMS, redesigning templates, merging domains or changing URL structure all ask search engines to rediscover and re-evaluate the site. Every URL that changes has to be matched to its new home. The signals attached to the old page — links from other sites, relevance, history — have to be passed on. And the new templates have to render content that search engines can actually read. When those steps are skipped, organic traffic can fall sharply and take months to come back, if it comes back at all.",
+        "Moving to a new CMS, redesigning templates, merging domains or changing URL structure all ask search engines to rediscover and re-evaluate the site. Every URL that changes has to be matched to its new home. The signals attached to the old page, such as relevance, history and links from other sites, have to be passed on. And the new templates have to render content that search engines can actually read. When those steps are skipped, organic traffic can fall sharply and take months to come back, if it comes back at all.",
         "Most migration losses trace to a short list of causes: redirects that were never mapped or all point to the homepage, content cut or thinned during the redesign, noindex tags and robots rules from staging carried into production, internal links still pointing at old URLs, and JavaScript rendering that hides content from crawlers. Every one of them is preventable, and every one is far cheaper to catch before launch than after.",
-        "We join migrations as early as we can — ideally while the new site is still being scoped — and stay through the weeks after launch, when problems actually surface.",
+        "We join migrations as early as we can, ideally while the new site is still being scoped, and stay through the weeks after launch, when problems surface.",
       ],
     },
     risks: [
@@ -223,7 +223,7 @@ export const useCasePages: UseCasePage[] = [
     faqs: [
       {
         q: "How much traffic will we lose during a website migration?",
-        a: "Nobody can honestly promise a number. Some short-term fluctuation is common while search engines recrawl and reprocess the site. Sustained losses usually point to specific, fixable problems — missing redirects, lost content, indexing blocks — which is why careful mapping and monitoring matter.",
+        a: "Nobody can promise a number in good faith. Some short-term fluctuation is common while search engines recrawl and reprocess the site. Sustained losses usually point to specific, fixable problems like missing redirects, lost content or indexing blocks, which is why careful mapping and monitoring matter.",
       },
       {
         q: "How long should redirects stay in place?",
@@ -255,7 +255,7 @@ export const useCasePages: UseCasePage[] = [
     name: "Scaling Paid Media",
     metaTitle: "Scaling Paid Ads Without Losing Efficiency",
     metaDescription:
-      "How to scale paid ads past the point where more budget stops working — creative volume, conversion signal, new channels and measurement that holds up.",
+      "How to scale paid ads past the point where more budget stops working, through creative volume, conversion signal, new channels and measurement that holds up.",
     primaryQuery: "scaling paid ads",
     secondaryQueries: [
       "how to scale paid ads",
@@ -268,7 +268,7 @@ export const useCasePages: UseCasePage[] = [
       eyebrow: "Use case",
       title: ["More budget isn’t scale.", "Better inputs are."],
       lead:
-        "Every paid program reaches a point where extra spend buys less. We work on what the ad platforms depend on — creative, conversion signal, landing pages and measurement — so the next dollar is worth spending.",
+        "Every paid program reaches a point where extra spend buys less. We work on the creative, conversion signal, landing pages and measurement that ad platforms depend on, so the next dollar is worth spending.",
     },
     situation: {
       heading: "The point where extra spend stops paying back.",
@@ -287,7 +287,7 @@ export const useCasePages: UseCasePage[] = [
       {
         title: "Creative that runs out before the budget does",
         detail:
-          "As spend rises, the same ads reach the same people more often and performance decays. Scale depends on new concepts — different angles, hooks and formats — not more resized versions of the current winner.",
+          "As spend rises, the same ads reach the same people more often and performance decays. Scale depends on new concepts with different angles, hooks and formats, not more resized versions of the current winner.",
       },
       {
         title: "Optimizing toward the wrong event",
@@ -297,7 +297,7 @@ export const useCasePages: UseCasePage[] = [
       {
         title: "Landing pages built for warm traffic",
         detail:
-          "Broader audiences know less about you. Pages that relied on existing context — brand familiarity, a referral, a previous visit — convert worse as reach expands, and the ads get blamed for a page problem.",
+          "Broader audiences know less about you. Pages that relied on existing context, such as brand familiarity, a referral or a previous visit, convert worse as reach expands, and the ads get blamed for a page problem.",
       },
     ],
     plan: [
@@ -324,7 +324,7 @@ export const useCasePages: UseCasePage[] = [
       {
         title: "Expand deliberately",
         detail:
-          "When marginal returns in the main channel flatten, open new channels, placements, geographies or audiences — one at a time, with their own creative. Where spend is large enough, run geo holdouts or lift tests to confirm what’s incremental.",
+          "When marginal returns in the main channel flatten, open new channels, placements, geographies or audiences one at a time, each with its own creative. Where spend is large enough, run geo holdouts or lift tests to confirm what’s incremental.",
       },
     ],
     checklist: [
@@ -375,7 +375,7 @@ export const useCasePages: UseCasePage[] = [
     name: "Organic Traffic Drop",
     metaTitle: "Organic Traffic Drop: How to Diagnose and Recover",
     metaDescription:
-      "A structured way to diagnose an organic traffic drop — algorithm updates, technical regressions, tracking changes, seasonality and SERP shifts — then fix it.",
+      "A structured way to diagnose and then fix an organic traffic drop from algorithm updates, technical regressions, tracking changes, seasonality or SERP shifts.",
     primaryQuery: "organic traffic drop",
     secondaryQueries: [
       "why did my organic traffic drop",
@@ -388,13 +388,13 @@ export const useCasePages: UseCasePage[] = [
       eyebrow: "Use case",
       title: ["Traffic fell.", "Find out why before you fix it."],
       lead:
-        "A drop in organic traffic has a small number of possible causes, and each leaves a different fingerprint in the data. We work through them in order until the cause is clear, then fix that cause — not everything at once.",
+        "A drop in organic traffic has a small number of possible causes, and each leaves a different fingerprint in the data. We work through them in order until the cause is clear, then fix that cause rather than everything at once.",
     },
     situation: {
       heading: "Diagnose first. Most damage comes from fixing the wrong thing.",
       body: [
-        "When organic traffic falls, the instinct is to act: rewrite content, change title tags, prune pages, disavow links. Acting before diagnosing usually makes things worse. The changes pile on top of an unknown cause, and it becomes harder to tell what’s happening — or whether anything you did helped.",
-        "The possible causes are few, and they look different in the data. A tracking change shows up in analytics but not in Search Console. A technical regression tends to hit specific templates or directories from a specific date that lines up with a release. An algorithm update usually coincides with a confirmed update window and affects page types unevenly. Seasonality repeats in the same weeks of previous years. And a change in the search results themselves — more ads, AI-generated answers, new result features — can cut clicks while rankings hold steady.",
+        "When organic traffic falls, the instinct is to act: rewrite content, change title tags, prune pages, disavow links. Acting before diagnosing usually makes things worse. The changes pile on top of an unknown cause, and it becomes harder to tell what’s happening or whether anything you did helped.",
+        "The possible causes are few, and they look different in the data. A tracking change shows up in analytics but not in Search Console. A technical regression tends to hit specific templates or directories from a specific date that lines up with a release. An algorithm update usually coincides with a confirmed update window and affects page types unevenly. Seasonality repeats in the same weeks of previous years. And a change in the search results themselves, whether more ads, AI-generated answers or new result features, can cut clicks while rankings hold steady.",
         "We work through those possibilities in order, using data you already have, until one explains the pattern. Then we fix that cause and set up the monitoring that would have caught it sooner.",
       ],
     },
@@ -494,7 +494,7 @@ export const useCasePages: UseCasePage[] = [
     name: "Growth After a Funding Round",
     metaTitle: "Marketing After Series A: Build Growth That Repeats",
     metaDescription:
-      "What to build in marketing after a funding round — positioning, measurement, channel tests and team shape — so new capital turns into repeatable growth.",
+      "What to build in marketing after a funding round so new capital turns into repeatable growth: positioning, measurement, channel tests and team shape.",
     primaryQuery: "marketing after series a",
     secondaryQueries: [
       "post funding marketing strategy",
@@ -507,12 +507,12 @@ export const useCasePages: UseCasePage[] = [
       eyebrow: "Use case",
       title: ["You raised the round.", "Now build what repeats."],
       lead:
-        "New capital raises expectations overnight. We help post-funding teams do the foundational work first — positioning, measurement, disciplined channel tests — so spending accelerates what works instead of hiding what doesn’t.",
+        "New capital raises expectations overnight. We help post-funding teams do the foundational work on positioning, measurement and disciplined channel tests first, so spending accelerates what works instead of hiding what doesn’t.",
     },
     situation: {
       heading: "Capital changes the question from “does it work” to “does it repeat.”",
       body: [
-        "A funding round resets expectations for marketing almost immediately. The plan presented to investors assumes a growth rate that the founder-led motion — referrals, the founders’ network, early outbound — probably can’t deliver on its own. There’s pressure to hire quickly, spend quickly and show a pipeline curve that matches the deck.",
+        "A funding round resets expectations for marketing almost immediately. The plan presented to investors assumes a growth rate that the founder-led motion of referrals, the founders’ network and early outbound probably can’t deliver on its own. There’s pressure to hire quickly, spend quickly and show a pipeline curve that matches the deck.",
         "The teams that use the capital well tend to do a few unglamorous things first. They sharpen positioning so it holds up with buyers who have never heard of the company or met the founders. They build measurement that connects spend to pipeline and revenue before scaling spend. They run structured channel tests to find what’s repeatable, rather than committing a year of budget to one bet. And they shape the team around what the tests reveal, instead of hiring a full department on day one.",
         "We work with post-funding teams as a bridge: doing the foundational work, running the first channel tests, and helping define the in-house team that will own the program long term.",
       ],
@@ -581,7 +581,7 @@ export const useCasePages: UseCasePage[] = [
     faqs: [
       {
         q: "What should our first marketing hire be after raising?",
-        a: "It depends on the constraint. If strategy and positioning are unclear, you need senior judgment first — a head of marketing or a fractional leader. If the strategy is clear and you need output, a hands-on generalist or channel specialist is usually the better first hire.",
+        a: "It depends on the constraint. If strategy and positioning are unclear, you need senior judgment first, from a head of marketing or a fractional leader. If the strategy is clear and you need output, a hands-on generalist or channel specialist is usually the better first hire.",
       },
       {
         q: "How much of the round should go to marketing?",
@@ -597,7 +597,7 @@ export const useCasePages: UseCasePage[] = [
       },
       {
         q: "Is this only relevant for venture-backed companies?",
-        a: "No. Any company with new capital to deploy — from investors, a lender or a strong year — faces the same choice between spending quickly and learning first.",
+        a: "No. Any company with new capital to deploy, whether from investors, a lender or a strong year, faces the same choice between spending quickly and learning first.",
       },
     ],
     related: {
@@ -614,7 +614,7 @@ export const useCasePages: UseCasePage[] = [
     name: "Supporting an In-House Team",
     metaTitle: "Marketing Agency to Support Your In-House Team",
     metaDescription:
-      "How an agency can extend an in-house marketing team without taking it over — specialist depth, extra capacity and systems work, with ownership kept inside.",
+      "How an agency can extend an in-house marketing team with specialist depth, extra capacity and systems work, without taking it over. Ownership stays in-house.",
     primaryQuery: "marketing agency to support in-house team",
     secondaryQueries: [
       "agency to support in-house marketing",
@@ -627,12 +627,12 @@ export const useCasePages: UseCasePage[] = [
       eyebrow: "Use case",
       title: ["More capacity for the team", "you already have."],
       lead:
-        "In-house teams hold context no outside partner can match. We add the specialist depth and capacity they don’t have — working in their tools, to their priorities, and leaving capability behind.",
+        "In-house teams hold context no outside partner can match. We add the specialist depth and capacity they don’t have, work in their tools and to their priorities, and leave capability behind.",
     },
     situation: {
       heading: "Your team knows the business. It can’t cover every specialty.",
       body: [
-        "In-house marketing teams carry knowledge no agency can replicate: the product, the customers, the history of what’s been tried and the internal relationships that get things done. What they rarely have is depth in every specialty the plan now demands — technical SEO, paid media at scale, marketing automation, analytics engineering, brand and web design — or the capacity to take on a major project while keeping day-to-day programs running.",
+        "In-house marketing teams carry knowledge no agency can replicate: the product, the customers, the history of what’s been tried and the internal relationships that get things done. What they rarely have is depth in every specialty the plan now demands, from technical SEO and paid media at scale to marketing automation, analytics engineering, brand and web design. And few have the capacity to take on a major project while keeping day-to-day programs running.",
         "The usual answer is hiring, which is slow and hard to justify for skills needed part of the time. The usual alternative, handing a channel to an agency, often creates a parallel team with its own reporting, its own priorities and knowledge that leaves when the contract ends.",
         "We work the other way: inside your team’s systems, to your team’s roadmap, with the explicit aim of leaving capability behind. Your people keep ownership of strategy and of the relationship with the rest of the business. We bring specialist depth and extra hands.",
       ],
@@ -663,7 +663,7 @@ export const useCasePages: UseCasePage[] = [
       {
         title: "Map the gaps",
         detail:
-          "With your marketing lead, compare what the plan requires with what the team can do today — skills, capacity and systems. Decide what we should cover, what’s worth hiring for and what can be dropped.",
+          "With your marketing lead, compare what the plan requires with what the team can do today across skills, capacity and systems. Decide what we should cover, what’s worth hiring for and what can be dropped.",
       },
       {
         title: "Agree on the operating model",
@@ -705,7 +705,7 @@ export const useCasePages: UseCasePage[] = [
       },
       {
         q: "What work is best kept in-house, and what’s best outsourced?",
-        a: "Brand voice, customer knowledge, cross-functional coordination and strategy usually belong in-house. Specialist, project-based or uneven work — migrations, automation builds, technical SEO, paid media at scale, analytics engineering — is where outside support tends to earn its cost.",
+        a: "Brand voice, customer knowledge, cross-functional coordination and strategy usually belong in-house. Outside support tends to earn its cost on specialist, project-based or uneven work: migrations, automation builds, technical SEO, paid media at scale and analytics engineering.",
       },
       {
         q: "Can you work inside our tools and processes?",

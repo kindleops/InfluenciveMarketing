@@ -235,48 +235,34 @@ html {
 }
 
 /* ---- Headline voices ---------------------------------------------------
-   Three deliberate voices, each with its own role, face and scale, so a
-   page never repeats one treatment (Voice in ui/Typography.tsx):
+   One face and one ink. Weight eases as size grows, so a heading has the
+   same color on the page whatever its size (the refined pages' scale:
+   components/optic/optic.module.css).
 
-   .t-statement  A page's main statement (hero, the close): the approved
-                 homepage's Archivo, heavy and condensed on its width axis,
-                 at display size. The only voice that may keep a two-tone
-                 line (em.t-accent), and a page has at most one.
-   .t-head       Section headings (the default): Archivo, semi-bold and
-                 condensed, one tone, mid scale. A heading split only for
-                 the old two-tone effect reads as one sentence; an em inside
-                 it is ignored.
-   .t-editorial  The argument and the editorial families: Newsreader roman,
-                 lighter, one tone. Never italic.
+   .t-statement  A page's own statement: its title, its closing line.
+   .t-head       Section headings (the default).
+   .t-editorial  Long reading only (guides, playbooks, research, insights):
+                 Newsreader roman, one ink, never italic.
 
-   Archivo arrives through --s3-archivo, which HEAD_FACE (Typography.tsx)
-   exposes on the element; without it the site sans stands in, unchanged.
-   The width axis is set with font-variation-settings because the face is
-   declared without a font-stretch range. The italic-serif accent line is
-   retired; nothing here sets one. */
-.t-head {
-  font-family: var(--s3-archivo, var(--font-sans));
-  font-weight: 620;
-  font-variation-settings: "wdth" 86;
-  letter-spacing: -0.03em;
-  line-height: 0.98;
+   A heading that arrives in two parts reads as one sentence: an em inside
+   it carries no second color. */
+.t-head,
+.t-statement {
+  font-family: var(--font-sans);
+  font-optical-sizing: auto;
   color: var(--text-primary);
   text-wrap: balance;
   font-kerning: normal;
 }
-.t-head em,
-.t-head em.t-accent {
-  font-style: normal;
-  color: inherit;
+.t-head {
+  font-weight: 490;
+  letter-spacing: -0.04em;
+  line-height: 1.02;
 }
 .t-statement {
-  font-family: var(--s3-archivo, var(--font-sans));
-  font-weight: 660;
-  font-variation-settings: "wdth" 84;
-  letter-spacing: -0.035em;
-  line-height: 0.94;
-  text-wrap: balance;
-  font-kerning: normal;
+  font-weight: 480;
+  letter-spacing: -0.047em;
+  line-height: 0.98;
 }
 .t-editorial {
   font-family: var(--font-text);
@@ -287,23 +273,11 @@ html {
   color: var(--text-primary);
   text-wrap: balance;
 }
-.t-editorial em,
-.t-editorial em.t-accent {
+.t-head em,
+.t-statement em,
+.t-editorial em {
   font-style: normal;
   color: inherit;
-}
-
-/* Two-tone display type (the statement voice): the accent is a quieter
-   second voice, not a different typeface. */
-em.t-accent {
-  font-style: normal;
-  color: var(--text-tone);
-}
-.t-serif {
-  font-family: var(--font-serif);
-  font-style: italic;
-  font-weight: 400;
-  letter-spacing: -0.015em;
 }
 
 .t-dim {
@@ -311,54 +285,6 @@ em.t-accent {
 }
 .t-faint {
   color: var(--text-faint);
-}
-
-/* Light that lives inside type: a very restrained metallic gradient. */
-.t-lit {
-  background: linear-gradient(
-    180deg,
-    var(--light) 0%,
-    var(--light) 42%,
-    rgb(236 232 225 / 0.62) 100%
-  );
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
-
-/* Split headings: light is applied per line, because background-clip:text
-   cannot paint through children promoted to their own layers. */
-[data-split].t-lit {
-  background: none;
-  color: var(--text-primary);
-}
-[data-split="lines"].t-lit .split-line > span,
-[data-split="chars"].t-lit .char {
-  background: linear-gradient(180deg, #fffefb 0%, var(--light) 45%, rgb(244 245 247 / 0.72) 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
-/* Inside a lit (background-clipped) line the second tone must be opaque,
-   otherwise the parent's light paints straight through it. */
-.t-lit em.t-accent,
-.t-lit em.t-accent .char {
-  background: none;
-  color: var(--text-tone-solid);
-  -webkit-text-fill-color: var(--text-tone-solid);
-}
-
-.t-spectral {
-  background: linear-gradient(
-    100deg,
-    var(--spectral-silver) 0%,
-    var(--light) 38%,
-    var(--spectral-violet) 62%,
-    var(--spectral-gold) 100%
-  );
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
 }
 
 /* ---- Layout primitives ----------------------------------------------- */

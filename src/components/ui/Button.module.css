@@ -1,3 +1,15 @@
+/*
+ * One physical button, in two materials.
+ *
+ *   primary    glazed porcelain, very slightly domed; obsidian where the
+ *              ground is porcelain itself
+ *   secondary  optical glass: it takes the hue of whatever is behind it
+ *
+ * Both sit under the site's one light: it arrives from the upper left and
+ * comes back warm from the lower right. The highlight follows the pointer,
+ * and a press seats the button in its place. A ground may hand down its own
+ * --btn-* values (see optic.module.css); without them it stands on the dark.
+ */
 .button {
   --tx: 0px;
   --ty: 0px;
@@ -8,203 +20,119 @@
   justify-content: center;
   gap: 0.85rem;
   border-radius: var(--radius-pill);
-  font-weight: 500;
-  letter-spacing: -0.012em;
+  font-weight: 520;
+  letter-spacing: -0.014em;
   white-space: nowrap;
-  overflow: hidden;
   transform: translate3d(var(--tx), var(--ty), 0);
   transition:
-    transform 700ms var(--ease-out),
+    transform 520ms var(--ease-out),
+    translate 420ms var(--ease-out),
+    scale 420ms var(--ease-out),
     background-color var(--dur-ui) var(--ease-soft),
-    box-shadow var(--dur-ui) var(--ease-soft),
+    box-shadow 420ms var(--ease-out),
     color var(--dur-ui) var(--ease-soft);
   -webkit-tap-highlight-color: transparent;
 }
 .button[data-magnet-active] {
   transition:
-    transform 220ms var(--ease-soft),
-    background-color var(--dur-ui) var(--ease-soft),
+    transform 260ms var(--ease-soft),
+    translate 260ms var(--ease-soft),
+    scale 260ms var(--ease-soft),
     box-shadow var(--dur-ui) var(--ease-soft);
-}
-/* Liquid compression: pressed, the pill gives a little more vertically
-   than horizontally, then recovers on the house curve. */
-.button:active {
-  transform: translate3d(var(--tx), var(--ty), 0) scale(0.985, 0.95);
-  transition-duration: 140ms;
 }
 .button:focus-visible {
   outline-offset: 4px;
   border-radius: var(--radius-pill);
 }
 .button:disabled {
-  opacity: 0.4;
+  opacity: 0.45;
   pointer-events: none;
 }
 
 .md {
   height: 46px;
   padding: 0 1.25rem 0 1.35rem;
-  font-size: 0.925rem;
+  font-size: 0.9375rem;
 }
 .lg {
   height: 58px;
   padding: 0 1.6rem 0 1.75rem;
-  font-size: 1rem;
+  font-size: 1.0625rem;
   gap: 1rem;
 }
-
-/* Label lags slightly behind the body — reads as depth, not decoration. */
 .label {
   position: relative;
-  transform: translate3d(calc(var(--tx) * 0.2), calc(var(--ty) * 0.2), 0);
-  transition: transform 700ms var(--ease-out);
 }
 
-/* ---- Primary: lit ivory, cobalt ambient underglow -------------------- */
+/* ---- Porcelain ------------------------------------------------------------ */
 .primary {
-  background: var(--light);
-  color: var(--text-inverse);
+  background: var(--btn-face, linear-gradient(176deg, #ffffff 6%, #f7f5f4 48%, #e8e5ea));
+  color: var(--btn-ink, #0b0b10);
   box-shadow:
-    inset 0 1px 0 rgb(255 255 255 / 0.9),
-    inset 0 -1px 0 rgb(0 0 0 / 0.12),
-    0 12px 32px -14px rgb(255 255 255 / 0.275),
-    0 2px 6px -2px rgb(0 0 0 / 0.5);
+    inset 0 1px 0 var(--btn-rim, #fff),
+    inset 0 -1px 0 var(--btn-foot, rgb(38 34 70 / 0.2)),
+    inset 0 -10px 14px -13px rgb(244 176 148 / 0.9),
+    0 1px 1px rgb(0 0 0 / 0.3),
+    0 3px 6px -3px var(--btn-cast, rgb(0 0 0 / 0.5)),
+    0 18px 30px -18px var(--btn-cast, rgb(0 0 0 / 0.85));
 }
-.primary::before {
+/* The highlight under the pointer. */
+.primary::before,
+.secondary::before {
   content: "";
   position: absolute;
-  inset: 0 auto 0 0;
-  width: 45%;
+  inset: 1px;
   z-index: -1;
-  background: linear-gradient(90deg, transparent, rgb(255 255 255 / 0.14), transparent);
-  transform: translateX(-120%) skewX(-18deg);
-}
-.primary::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -2;
   border-radius: inherit;
-  background: radial-gradient(120% 140% at 50% 120%, rgb(255 255 255 / 0.11), transparent 60%);
+  background: radial-gradient(6rem 3.4rem at var(--mx, 24%) var(--my, 0%), var(--btn-lamp, #fff), transparent);
   opacity: 0;
-  transition: opacity var(--dur-ui) var(--ease-soft);
+  pointer-events: none;
+  transition: opacity 360ms var(--ease-soft);
 }
 @media (hover: hover) {
+  .primary:hover,
+  .secondary:hover {
+    translate: 0 -1px;
+  }
   .primary:hover {
-    background: #fffdf9;
     box-shadow:
-      inset 0 1px 0 rgb(255 255 255 / 1),
-      inset 0 -1px 0 rgb(0 0 0 / 0.1),
-      0 18px 44px -14px rgb(255 255 255 / 0.375),
-      0 2px 6px -2px rgb(0 0 0 / 0.5);
+      inset 0 1px 0 var(--btn-rim, #fff),
+      inset 0 -1px 0 var(--btn-foot, rgb(38 34 70 / 0.16)),
+      inset 0 -12px 16px -13px rgb(244 176 148 / 1),
+      0 1px 1px rgb(0 0 0 / 0.3),
+      0 6px 12px -5px var(--btn-cast, rgb(0 0 0 / 0.5)),
+      0 26px 40px -20px var(--btn-cast, rgb(0 0 0 / 0.9));
   }
-  .primary:hover::before {
-    animation: sheen-sweep 900ms var(--ease-in-out);
-  }
-  .primary:hover::after {
+  .primary:hover::before,
+  .secondary:hover::before {
     opacity: 1;
   }
 }
 
-/* ---- Secondary: glass pill ----------------------------------------- */
+/* ---- Glass ---------------------------------------------------------------- */
 .secondary {
-  background: rgb(255 255 255 / 0.035);
-  color: var(--text-primary);
-  -webkit-backdrop-filter: blur(12px) saturate(150%);
-  backdrop-filter: blur(12px) saturate(150%);
+  background: var(--btn-glass, linear-gradient(168deg, rgb(255 255 255 / 0.15), rgb(255 255 255 / 0.05) 46%, rgb(255 255 255 / 0.09)));
+  color: var(--btn-glass-ink, #f6f5fb);
+  -webkit-backdrop-filter: blur(16px) saturate(1.6);
+  backdrop-filter: blur(16px) saturate(1.6);
   box-shadow:
-    inset 0 0 0 1px var(--border-default),
-    inset 0 1px 0 rgb(255 255 255 / 0.08);
+    inset 0 1px 1px rgb(255 255 255 / 0.1),
+    inset 0 -10px 16px -14px rgb(244 176 148 / 0.5),
+    0 1px 2px var(--btn-cast, rgb(0 0 0 / 0.3)),
+    0 16px 28px -18px var(--btn-cast, rgb(0 0 0 / 0.75));
 }
-@media (hover: hover) {
-  .secondary:hover {
-    background: rgb(255 255 255 / 0.075);
-    box-shadow:
-      inset 0 0 0 1px var(--border-strong),
-      inset 0 1px 0 rgb(255 255 255 / 0.14),
-      0 14px 36px -18px rgb(255 255 255 / 0.225);
-  }
-}
-
-/* ---- Ghost: text with arrow --------------------------------------- */
-.ghost {
-  height: auto;
-  padding: 0.35rem 0;
-  border-radius: var(--radius-xs);
-  color: var(--text-primary);
-  overflow: visible;
-}
-.ghost .label {
-  background: linear-gradient(currentColor, currentColor) right 100% / 0 1px no-repeat;
-  transition: background-size 420ms var(--ease-out);
-  padding-bottom: 2px;
-}
-@media (hover: hover) {
-  .ghost:hover .label {
-    background-size: 100% 1px;
-    background-position: left 100%;
-  }
-}
-
-/* ---- Arrow: exits right, re-enters from left ------------------------ */
-.arrowWrap {
-  position: relative;
-  display: inline-grid;
-  place-items: center;
-  width: 26px;
-  height: 26px;
-  margin-right: -0.55rem;
-  border-radius: 50%;
-  overflow: hidden;
-  flex: none;
-}
-.primary .arrowWrap {
-  background: var(--text-inverse);
-  color: var(--light);
-}
-.secondary .arrowWrap {
-  background: rgb(255 255 255 / 0.08);
-}
-.ghost .arrowWrap {
-  margin-right: 0;
-  width: 18px;
-}
-.lg .arrowWrap {
-  width: 30px;
-  height: 30px;
-}
-.arrowA,
-.arrowB {
-  grid-area: 1 / 1;
-  transition: transform 460ms var(--ease-out);
-}
-.arrowB {
-  transform: translateX(-190%);
-}
-@media (hover: hover) {
-  .button:hover .arrowA {
-    transform: translateX(190%);
-  }
-  .button:hover .arrowB {
-    transform: translateX(0);
-  }
-}
-
-/* Secondary: a point of light traces the rim on hover. */
 .secondary::before {
+  background: radial-gradient(6rem 3.4rem at var(--mx, 24%) var(--my, 0%), var(--btn-glass-lamp, rgb(226 222 255 / 0.2)), transparent);
+}
+/* Its lip: lavender where the light arrives, peach where it leaves. */
+.secondary::after {
   content: "";
   position: absolute;
   inset: 0;
-  border-radius: inherit;
   padding: 1px;
+  border-radius: inherit;
   pointer-events: none;
-  background: conic-gradient(
-    from var(--edge-angle),
-    transparent 0deg,
-    transparent 220deg,
-    rgb(255 255 255 / 0.95) 300deg,
-    transparent 340deg
-  );
+  background: var(--btn-lip, linear-gradient(152deg, rgb(232 228 255 / 0.78), rgb(255 255 255 / 0.17) 26%, rgb(255 255 255 / 0.08) 62%, rgb(250 206 184 / 0.52)));
   -webkit-mask:
     linear-gradient(#000 0 0) content-box,
     linear-gradient(#000 0 0);
@@ -212,20 +140,97 @@
   mask:
     linear-gradient(#000 0 0) content-box exclude,
     linear-gradient(#000 0 0);
-  opacity: 0;
-  transition: opacity var(--dur-ui) var(--ease-soft);
-  animation: edge-spin 2.2s linear infinite paused;
+}
+
+/* Pressed, it seats: down, a little smaller, its shadow gone under it. */
+.button:active {
+  scale: 0.982;
+  translate: 0 1px;
+  transition-duration: 110ms;
+}
+.primary:active {
+  box-shadow:
+    inset 0 2px 5px rgb(38 34 70 / 0.26),
+    inset 0 -1px 0 var(--btn-rim, #fff),
+    0 1px 1px rgb(0 0 0 / 0.4);
+}
+.secondary:active {
+  box-shadow:
+    inset 0 2px 6px rgb(0 0 0 / 0.36),
+    0 1px 1px rgb(0 0 0 / 0.3);
+}
+
+/* ---- Text with an arrow ---------------------------------------------------- */
+.ghost {
+  height: auto;
+  padding: 0.35rem 0;
+  border-radius: var(--radius-xs);
+  color: inherit;
+}
+.ghost .label {
+  padding-bottom: 2px;
+  background: linear-gradient(currentColor, currentColor) right 100% / 0 1px no-repeat;
+  transition: background-size 420ms var(--ease-out);
 }
 @media (hover: hover) {
-  .secondary:hover::before {
-    opacity: 1;
-    animation-play-state: running;
+  .ghost:hover .label {
+    background-size: 100% 1px;
+    background-position: left 100%;
   }
 }
 .ghost:focus-visible {
   border-radius: var(--radius-xs);
 }
 
+/* ---- The arrow's well -------------------------------------------------------- */
+.arrowWrap {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 26px;
+  height: 26px;
+  margin-right: -0.55rem;
+  border-radius: 50%;
+}
+.lg .arrowWrap {
+  width: 32px;
+  height: 32px;
+  margin-right: -0.7rem;
+}
+.primary .arrowWrap {
+  background: var(--btn-well, linear-gradient(160deg, #26262f, #0b0b10 60%));
+  color: var(--btn-well-ink, #f7f5f0);
+  box-shadow:
+    inset 0 1px 1px rgb(0 0 0 / 0.5),
+    0 1px 0 rgb(255 255 255 / 0.7);
+}
+.secondary .arrowWrap {
+  background: color-mix(in oklab, currentColor 12%, transparent);
+}
+.ghost .arrowWrap {
+  width: 18px;
+  margin-right: 0;
+}
+.arrowWrap svg {
+  transition: translate 420ms var(--ease-out);
+}
+@media (hover: hover) {
+  .button:hover .arrowWrap svg {
+    translate: 2px 0;
+  }
+}
+.button:active .arrowWrap svg {
+  translate: 3px 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .button:hover,
+  .button:active,
+  .button .arrowWrap svg {
+    translate: none;
+    scale: none;
+  }
+}
 /* Forced colors drop the fill and the shadow; an edge keeps it a button. */
 @media (forced-colors: active) {
   .button {

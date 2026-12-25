@@ -496,7 +496,7 @@ function Storefront({ o, i, change, place, back }: { o: Order; i: number; change
                 <p className={s.mailHead}>
                   <b>Hollowfield</b> <span>Wed 9:00 am · to ada.lindqvist@example.com</span>
                 </p>
-                <p className={s.mailSubject}>Your refund is on its way — and a mug that holds more</p>
+                <p className={s.mailSubject}>Your refund is on its way, and here’s a mug that holds more</p>
                 <p>
                   We’ve refunded {usd(o.refund)} for the Tide mug. If you wanted a bigger pour, the Tall Tide holds 16 oz and comes in {GLAZE[o.c.glaze].name.toLowerCase()} too. Your Arc carafe care guide is below.
                 </p>

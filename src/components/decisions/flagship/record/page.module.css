@@ -7,7 +7,7 @@
     linear-gradient(180deg, #0b0b0f, #14152f 24%, #1c1d47 60%, #0b0b0f);
 }
 .wrap {
-  max-width: 1200px;
+  max-width: calc(var(--container) + 2 * var(--gutter));
   margin: 0 auto;
   padding: clamp(72px, 8vw, 120px) var(--k-gutter) clamp(72px, 8vw, 120px);
 }
@@ -27,7 +27,7 @@
 }
 .work em {
   font-style: normal;
-  color: #b3b0da;
+  color: inherit;
 }
 .work .lead {
   max-width: 46ch;

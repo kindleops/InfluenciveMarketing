@@ -729,7 +729,7 @@
     "title side";
   align-items: end;
   gap: 0 clamp(32px, 5vw, 80px);
-  max-width: 1200px;
+  max-width: calc(var(--container) + 2 * var(--gutter));
   margin: 0 auto;
   padding: 0 var(--k-gutter, 24px);
   pointer-events: none;
@@ -769,7 +769,7 @@
 .title em {
   display: block;
   font-style: normal;
-  color: var(--env-em, #a7a6c4);
+  color: inherit;
 }
 .side {
   grid-area: side;

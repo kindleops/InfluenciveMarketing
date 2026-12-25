@@ -137,7 +137,7 @@ export function IndustriesHero({
   return (
     <section aria-labelledby="page-title" className={s.root}>
       {/* The premium backdrop (src/components/premium): the grid, and its light behind the wall. */}
-      <Backdrop lightTop="72%" />
+      <Backdrop />
       <div className={`container ${s.inner}`}>
         <div className={s.top}>
           <HeroCrumbs crumbs={crumbs} />

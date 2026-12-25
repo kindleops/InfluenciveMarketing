@@ -30,7 +30,7 @@ export const dallas: LocationPage = {
     heading: "A headquarters town that behaves like a region.",
     body: [
       "Dallas–Fort Worth is less a city than a cluster of them. Dallas, Fort Worth, Arlington, Plano, Frisco and Irving each carry their own business districts, and growth keeps pushing north along the tollways into Collin and Denton counties. Corporate relocations over the past decades have filled the region with headquarters and large regional operations, alongside deep benches in banking, insurance, commercial real estate, logistics around DFW Airport and aviation and defense work on the Fort Worth side.",
-      "That mix produces two very different kinds of buyer. One is the corporate buyer — procurement, committees, a vendor shortlist and a long evaluation. The other is the household or small business living in a fast-growing suburb, choosing a lawyer, a builder, a dentist or a financial advisor, often with money that came from the same corporate payroll.",
+      "That mix produces two very different kinds of buyer. One is the corporate buyer, with procurement, committees, a vendor shortlist and a long evaluation. The other is the household or small business living in a fast-growing suburb, choosing a lawyer, a builder, a dentist or a financial advisor, often with money that came from the same corporate payroll.",
       "For growth, the implication is that a single metro-wide campaign usually wastes money. The companies that do well here decide early which corridors and which buyers they are built for, then plan search, paid media and the website around that choice rather than around the words “Dallas–Fort Worth”.",
     ],
   },
@@ -106,7 +106,7 @@ export const dallas: LocationPage = {
   howWeWork: {
     heading: "Run on Central Time, at a corporate pace.",
     body: [
-      "Engagements with Metroplex companies keep Central Time business hours. Each week starts with a working session with whoever owns the channel on your side — a regional marketing director, a practice manager at a firm in Uptown, the growth lead at a Frisco builder — and ends with a written update covering spend, leads by corridor, pages shipped and anything waiting on a decision. Once a month we review pipeline against the targeting choices we made for each part of the region; once a quarter we reset the plan, often timed to your budget cycle.",
+      "Engagements with Metroplex companies keep Central Time business hours. Each week starts with a working session and ends with a written update covering spend, leads by corridor, pages shipped and anything waiting on a decision. The session is with whoever owns the channel on your side, perhaps a regional marketing director, a practice manager at a firm in Uptown or the growth lead at a Frisco builder. Once a month we review pipeline against the targeting choices we made for each part of the region; once a quarter we reset the plan, often timed to your budget cycle.",
       "Many North Texas companies answer to a corporate brand team or a legal reviewer, so approvals are built into the schedule rather than squeezed in at the end. Ad copy, landing pages and anything touching TREC or bar rules go to a named approver with a clear deadline, and nothing launches without a recorded sign-off. When your sales team or intake staff take the leads, we go through their pipeline with them each month so that campaign changes follow what closes, not just what fills a form.",
     ],
   },

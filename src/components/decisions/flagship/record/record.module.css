@@ -75,7 +75,7 @@
 .h2 em {
   display: block;
   font-style: normal;
-  color: #5a57a6;
+  color: inherit;
 }
 .lead {
   font-size: clamp(1rem, 0.95rem + 0.22vw, 1.125rem);

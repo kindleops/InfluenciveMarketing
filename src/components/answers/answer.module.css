@@ -6,14 +6,6 @@
   padding-top: calc(var(--header-h) + clamp(1.5rem, 1rem + 2vh, 3rem));
   padding-bottom: clamp(3rem, 2rem + 3vw, 5rem);
 }
-.head > :global(.light-field) {
-  z-index: -1;
-}
-.head > :global(.light-field) > i:nth-child(1) {
-  --x: 80%;
-  --y: 55%;
-  --a: 0.3;
-}
 .headFrame {
   display: grid;
   gap: clamp(1.25rem, 1rem + 1vw, 1.75rem);

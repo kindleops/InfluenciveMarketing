@@ -51,7 +51,7 @@
 }
 .h2 em {
   font-style: normal;
-  color: var(--env-em);
+  color: inherit;
 }
 .lead {
   margin: 0;

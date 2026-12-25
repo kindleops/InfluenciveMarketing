@@ -3,17 +3,16 @@ import { Children, cloneElement, isValidElement, type CSSProperties, type ReactE
 import type { Faq, Item } from "@/content/commercial/types";
 import { faqLd } from "@/seo/jsonld";
 import { KIND_LABEL, type Entry } from "@/seo/registry";
-import { HEAD_FACE, SplitText, VOICE_CLASS, joinLines, type Voice } from "@/components/ui/Typography";
+import { SplitText, VOICE_CLASS, joinLines, type Voice } from "@/components/ui/Typography";
 import { Button, Arrow } from "@/components/ui/Button";
 import { LightField } from "@/components/ui/LightField";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { Figure } from "@/components/editorial/Figure";
 import { needs as NEEDS, type NeedId } from "@/content/intake";
-import { CloseLight } from "@/components/kit/Kit";
-import pm from "@/components/premium/premium.module.css";
-import { CloseWays } from "./Close";
+import { Optic, Room, Sky } from "@/components/optic/Optic";
+import { Start } from "@/components/optic/Start";
+import o from "@/components/optic/optic.module.css";
 import s from "./landing.module.css";
-import c from "./close.module.css";
 
 const NEED_IDS = NEEDS.map((n) => n.id);
 /** The routes the close always offers (see Close.tsx). */
@@ -185,7 +184,7 @@ export function ModelChapter({ tone = "blue" }: { tone?: Tone }) {
       tone={tone}
     >
       <div className={s.model}>
-        <Figure n={1} label="Interactive model" title="Allowable cost per lead and per click" caption="Change any input; every output follows. The defaults are an example, not a benchmark — the full reasoning is in our report on the economics of paid search." figure={{ kind: "calculator", model: "paid-search-economics" }} />
+        <Figure n={1} label="Interactive model" title="Allowable cost per lead and per click" caption="Change any input; every output follows. The defaults are an example, not a benchmark. The full reasoning is in our report on the economics of paid search." figure={{ kind: "calculator", model: "paid-search-economics" }} />
         <Link href="/research/paid-search-economics-high-ticket-services" className={s.modelLink}>
           Read the report behind the model →
         </Link>
@@ -288,7 +287,7 @@ export function Chapter({
   return (
     <section
       id={id}
-      className={`${s.chapter} ${HEAD_FACE}`}
+      className={s.chapter}
       data-kind={form ?? (argument ? "argument" : undefined)}
       data-head={head}
       data-voice={v}
@@ -656,27 +655,29 @@ export function Verdict({ label, text }: { label: string; text: string }) {
 }
 
 /**
- * The page's one close, in the homepage's "ways in" voice: a statement, the
- * first intake question as chips (the choice is carried into /start), and
- * three routes in. ProjectCTA renders it with the shared line; Convert
- * renders it with the page's own line, and the site footer's statement steps
- * aside after either (SiteFooter.module.css). One tone: the page's two-tone
- * statement, if it has one, is its hero.
+ * The page's one close, under the signature sky: a line, a sentence and the
+ * way in. What the page was about travels into the intake (Start). The site
+ * footer adds no second call to action after it (SiteFooter.module.css).
  */
-export function CloseSection({ id, title, text, kind, need }: { id: string; title: [ReactNode, ReactNode]; text?: ReactNode; kind: "project" | "convert"; need?: NeedId }) {
+export function CloseSection({ id, title, text, kind, need }: { id: string; title: string; text?: ReactNode; kind: "project" | "convert"; need?: NeedId }) {
   return (
-    <section className={`${c.close} ${HEAD_FACE}`} data-close={kind} data-page-close={kind === "convert" ? "" : undefined} aria-labelledby={id}>
-      <CloseLight />
-      <div className="container">
-        <h2 id={id} className={`t-statement ${c.title} ${pm.ink}`}>
-          {title[0]} {title[1]}
-        </h2>
-        {text && <p className={c.text}>{text}</p>}
-        <div className={c.body}>
-          <CloseWays need={need} />
+    <Optic>
+      <Room ground="sky" className={o.close} data-close={kind} data-page-close={kind === "convert" ? "" : undefined} aria-labelledby={id}>
+        <Sky />
+        <div className={o.wrap}>
+          <h2 id={id} className={o.display} style={{ maxWidth: "13ch" }}>
+            {title}
+          </h2>
+          {text && <p className={o.lede}>{text}</p>}
+          <div className={o.actions}>
+            <Start need={need} />
+            <Link href="/architect" className={o.link}>
+              Plan it with Project Architect
+            </Link>
+          </div>
         </div>
-      </div>
-    </section>
+      </Room>
+    </Optic>
   );
 }
 
@@ -703,7 +704,7 @@ export function Convert({ title, text, primary, secondary, stepAside }: { title:
   return (
     <>
       {link}
-      <CloseSection id="convert-title" kind="convert" title={title} text={text} need={(NEED_IDS as readonly string[]).includes(need ?? "") ? (need as NeedId) : undefined} />
+      <CloseSection id="convert-title" kind="convert" title={title.join(" ")} text={text} need={(NEED_IDS as readonly string[]).includes(need ?? "") ? (need as NeedId) : undefined} />
     </>
   );
 }
@@ -740,7 +741,7 @@ export function FaqList({ faqs, title = "What people ask before they start", sch
 export function RelatedRail({ entries }: { entries: Entry[]; title?: [string, string] }) {
   if (!entries.length) return null;
   return (
-    <section id="related" className={`${s.keep} ${HEAD_FACE}`} aria-labelledby="related-title">
+    <section id="related" className={s.keep} aria-labelledby="related-title">
       <div className="container">
         <h2 id="related-title" className={`t-head ${s.keepTitle}`}>
           Keep reading

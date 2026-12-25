@@ -11,32 +11,9 @@
   gap: var(--space-5);
   margin-bottom: var(--space-8);
 }
-.eyebrow {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.6rem;
-  font-family: var(--font-mono);
-  font-size: var(--fs-label);
-  letter-spacing: var(--tracking-label);
-  text-transform: uppercase;
-  color: var(--text-secondary);
-}
-.eyebrow span {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--light);
-  box-shadow: 0 0 12px var(--light);
-}
 .title {
   max-width: 16ch;
   color: var(--text-primary);
-}
-.title em {
-  display: block;
-  font-style: normal;
-  font-weight: 300;
-  letter-spacing: -0.03em;
 }
 .lead {
   color: var(--text-secondary);

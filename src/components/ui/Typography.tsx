@@ -1,6 +1,5 @@
 import Link from "next/link";
 import { Fragment, cloneElement, isValidElement, type CSSProperties, type ElementType, type ReactNode } from "react";
-import { archivo } from "@/components/stage3/fonts";
 import styles from "./Typography.module.css";
 
 /* ---------------------------------------------------------------------------
@@ -123,26 +122,14 @@ export function SplitText({
 }
 
 /* ---------------------------------------------------------------------------
-   Headline voices (see base.css). Three roles, three faces and scales:
-   - "statement": a page's main statement (hero, the close). Archivo, heavy
-     and condensed on its width axis, at display size; the only voice that
-     may keep a two-tone line, and a page has at most one.
-   - "section" (the default): structural section heads. Archivo, semi-bold
-     and condensed, one tone, mid scale.
-   - "editorial": the argument and the editorial families. Newsreader roman,
-     one tone, never italic.
-   Archivo is the approved homepage's heading face. It is already loaded
-   (and preloaded) on every site page by the site shell, so carrying it
-   here adds no font weight; the class only exposes its variable.
+   Headline voices (see base.css): one face and one ink on every commercial
+   page; the serif is for long reading only.
 --------------------------------------------------------------------------- */
 export type Voice = "section" | "statement" | "editorial";
 
-/** Exposes the homepage heading face (--s3-archivo) to an element. */
-export const HEAD_FACE = archivo.variable;
-
 export const VOICE_CLASS: Record<Voice, string> = {
-  section: `t-head ${HEAD_FACE}`,
-  statement: `t-lit t-statement ${HEAD_FACE}`,
+  section: "t-head",
+  statement: "t-statement",
   editorial: "t-editorial",
 };
 

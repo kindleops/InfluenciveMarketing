@@ -481,7 +481,7 @@ function Detail({ i, sc, clock, approver, go, approve }: { i: number; sc: Scenar
     const j = JOBS.alvarez;
     return (
       <Panel kicker="Web booking · 8:44" title={`L. Alvarez · ${j.work}`}>
-        <p className={s.dP}>Only windows with real capacity are offered — skill, drive time and the jobs already booked decide.</p>
+        <p className={s.dP}>Only windows with real capacity are offered, based on skill, drive time and the jobs already booked.</p>
         <ul className={s.dSlots}>
           {[["8:00–10:00", "full"], ["10:00–12:00", "picked"], ["12:00–2:00", "open"], ["2:00–4:00", "open"]].map(([w, st]) => (
             <li key={w} data-st={st}>
@@ -499,7 +499,7 @@ function Detail({ i, sc, clock, approver, go, approve }: { i: number; sc: Scenar
       <Panel kicker="Missed call · 8:47" title="T. Duarte · both lines busy">
         <div className={s.dSms} data-held="">
           <small>Draft text-back · to (555) 010-0187</small>
-          Hi, it’s Alder &amp; Pike — sorry we missed you. Reply with what’s going on and we’ll find you a time today, or book at alderpike.example.com/book
+          Hi, it’s Alder &amp; Pike. We’re sorry we missed you. Reply with what’s going on and we’ll find you a time today, or book at alderpike.example.com/book
         </div>
         <p className={s.dHold}>Held for approval · nothing is sent until a person approves it</p>
         <Act go={go} approve={approve} to={4} k="text">
@@ -514,7 +514,7 @@ function Detail({ i, sc, clock, approver, go, approve }: { i: number; sc: Scenar
       <Panel kicker="Text-back · 8:49" title="Approved, sent, answered">
         <div className={s.dSms}>
           <small>Sent 8:49 · approved by {approver("text")}</small>
-          Hi, it’s Alder &amp; Pike — sorry we missed you…
+          Hi, it’s Alder &amp; Pike. We’re sorry we missed you…
         </div>
         <div className={s.dSms} data-in="">
           <small>Reply · 8:53</small>

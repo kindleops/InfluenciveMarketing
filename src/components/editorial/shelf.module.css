@@ -2,10 +2,6 @@
   position: relative;
   isolation: isolate;
 }
-.shelf > :global(.light-field) {
-  inset: -20% -10%;
-  z-index: -1;
-}
 .list {
   display: grid;
   gap: 14px;

@@ -64,7 +64,7 @@ export function IndustryHubPage({ def, path, faqs, onward }: Props) {
           )}
         </div>
         {/* The premium backdrop (src/components/premium): the fine grid, and its light behind the map. */}
-        <Backdrop lightTop="64%" lightLeft="58%" />
+        <Backdrop />
         <div className={s.wrap}>
           <div className={s.intro}>
             <div className={`${s.heading} ${hp.heading}`}>

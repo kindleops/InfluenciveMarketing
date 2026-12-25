@@ -70,7 +70,7 @@ export function Masthead({
     <header className={s.mast}>
       {/* The premium backdrop; its light sits behind the figure when there is one. */}
       <div className={s.mastLight}>
-        <Backdrop lightLeft={figure ? "74%" : "30%"} lightTop="46%" strength={0.55} />
+        <Backdrop />
       </div>
       <div className={s.wrap}>
         <Crumbs trail={trail} />

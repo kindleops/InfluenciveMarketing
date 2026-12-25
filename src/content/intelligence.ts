@@ -42,7 +42,7 @@ export const scenarios: Scenario[] = [
       { name: "Act", detail: "Approved, sent, ticket resolved", kind: "auto" },
       { name: "Learn", detail: "Edits captured as guidance", kind: "learn" },
     ],
-    outcome: "A person makes the call — with the work already done.",
+    outcome: "A person makes the call with the work already done.",
   },
   {
     id: "content",
@@ -65,7 +65,7 @@ export const scenarios: Scenario[] = [
 
 export const useCases = [
   { name: "Lead routing & scoring", detail: "Every inbound request enriched, scored and routed in seconds." },
-  { name: "Internal copilots", detail: "Answers grounded in company knowledge — with sources." },
+  { name: "Internal copilots", detail: "Answers grounded in company knowledge, with sources." },
   { name: "Content operations", detail: "Research, drafting and publishing inside brand guardrails." },
   { name: "Customer intelligence", detail: "Signals from product, CRM and web unified into one view." },
   { name: "Reporting automation", detail: "Leadership dashboards that refresh themselves." },

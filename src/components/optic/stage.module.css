@@ -1,0 +1,57 @@
+/* A product on its ground (Stage.tsx). */
+.stage {
+  --stage-r: 22px;
+  position: relative;
+  min-width: 0;
+  border-radius: var(--stage-r);
+  background: #0e0e14;
+  box-shadow:
+    0 1px 2px rgb(0 0 0 / 0.5),
+    0 28px 56px -28px rgb(0 0 0 / 0.85),
+    0 90px 150px -70px #000;
+}
+.stage > :first-child {
+  border-radius: inherit;
+}
+/* The edge: lavender where the light arrives, peach where it leaves. */
+.stage::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  padding: 1px;
+  border-radius: inherit;
+  pointer-events: none;
+  background: linear-gradient(142deg, rgb(222 212 252 / 0.42), rgb(255 255 255 / 0.12) 22%, rgb(255 255 255 / 0.07) 66%, rgb(244 176 148 / 0.26));
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000 0 0) content-box exclude,
+    linear-gradient(#000 0 0);
+}
+[data-ground="porcelain"] .stage {
+  box-shadow:
+    0 1px 2px rgb(30 30 70 / 0.18),
+    0 26px 50px -24px rgb(30 30 70 / 0.36),
+    0 90px 150px -66px rgb(30 30 70 / 0.55);
+}
+/* Off the edge of the screen: life size, cut by the frame. */
+.stage[data-run="right"],
+.stage[data-run="both"] {
+  margin-right: calc(50% - 50vw);
+  border-start-end-radius: 0;
+  border-end-end-radius: 0;
+}
+.stage[data-run="left"],
+.stage[data-run="both"] {
+  margin-left: calc(50% - 50vw);
+  border-start-start-radius: 0;
+  border-end-start-radius: 0;
+}
+@media (max-width: 40em) {
+  .stage {
+    --stage-r: 16px;
+  }
+}

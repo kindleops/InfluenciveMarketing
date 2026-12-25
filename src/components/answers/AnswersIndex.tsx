@@ -34,7 +34,7 @@ export function AnswersIndex({ items, topics }: { items: Item[]; topics: string[
             <path d="m12.2 12.2 3.6 3.6" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
           </svg>
           <span className="sr-only">Filter questions</span>
-          <input type="search" placeholder="Filter questions — e.g. cost, Google Ads, ChatGPT" value={q} onChange={(e) => setQ(e.target.value)} />
+          <input type="search" placeholder="Filter questions, e.g. cost, Google Ads, ChatGPT" value={q} onChange={(e) => setQ(e.target.value)} />
         </label>
         <div className={s.chips} role="group" aria-label="Filter by topic">
           {["All", ...topics].map((t) => (
@@ -74,7 +74,7 @@ export function AnswersIndex({ items, topics }: { items: Item[]; topics: string[
           </section>
         );
       })}
-      {visible.length === 0 && <p className={s.none}>No question matches “{q}”. Try fewer words — or ask us directly.</p>}
+      {visible.length === 0 && <p className={s.none}>No question matches “{q}”. Try fewer words or ask us directly.</p>}
     </div>
   );
 }

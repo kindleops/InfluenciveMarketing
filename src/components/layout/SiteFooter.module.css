@@ -1,53 +1,41 @@
+/* The floor of the site: plain black, no light of its own. */
 .footer {
   position: relative;
   isolation: isolate;
-  overflow: clip;
   padding-top: var(--section-y);
-  background:
-    linear-gradient(180deg, var(--color-background) 0%, var(--color-background-warm) 100%);
-  border-top: 1px solid var(--border-hairline);
+  background: #08080b;
 }
 
 /* After a page's own close (the home page's finale, or a kit page's Close)
-   the footer does not ask again: no rule, no second call to action, just
-   the horizon line fading out and the index of the company. */
+   the footer does not ask again: no second call to action, just the index of
+   the company under the edge of the sky. */
 :global(body:has(#cta-title)) .footer,
 :global(body:has([data-page-close])) .footer {
-  padding-top: var(--space-8);
-  border-top: 0;
-  background: linear-gradient(180deg, var(--color-void) 0%, var(--color-background-warm) 100%);
-}
-:global(body:has(#cta-title)) .footer::before,
-:global(body:has([data-page-close])) .footer::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 50%;
-  width: min(70vw, 60rem);
-  height: 1px;
-  translate: -50% 0;
-  background: linear-gradient(90deg, transparent, rgb(255 255 255 / 0.2), transparent);
+  padding-top: var(--space-6);
 }
 :global(body:has(#cta-title)) .lead,
-:global(body:has(#cta-title)) .lead + :global(.hairline),
-:global(body:has([data-page-close])) .lead,
-:global(body:has([data-page-close])) .lead + :global(.hairline) {
+:global(body:has([data-page-close])) .lead {
   display: none;
 }
 
 .lead {
   display: grid;
-  gap: var(--space-7);
+  gap: var(--space-6);
   padding-bottom: var(--space-9);
 }
 .statement {
   max-width: 12ch;
+  font-size: min(clamp(2.625rem, 1.25rem + 5.1vw, 6.75rem), 13.2vw);
 }
 .leadSide {
   display: grid;
   gap: var(--space-6);
   align-content: end;
   max-width: 34rem;
+  font-size: var(--fs-lead);
+  line-height: 1.46;
+  letter-spacing: -0.013em;
+  color: var(--text-secondary);
 }
 .leadActions {
   display: flex;
@@ -56,18 +44,16 @@
   gap: var(--space-5);
 }
 .email {
-  font-family: var(--font-mono);
-  font-size: var(--fs-label);
-  letter-spacing: 0.04em;
-  color: var(--text-secondary);
-  padding-bottom: 2px;
-  background: linear-gradient(currentColor, currentColor) right 100% / 0 1px no-repeat;
-  transition: background-size 480ms var(--ease-out), color var(--dur-micro);
+  font-size: var(--fs-small);
+  color: var(--text-primary);
+  text-decoration: underline;
+  text-decoration-color: rgb(244 245 247 / 0.36);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.28em;
+  transition: text-decoration-color var(--dur-micro) var(--ease-soft);
 }
 .email:hover {
-  color: var(--text-primary);
-  background-size: 100% 1px;
-  background-position: left 100%;
+  text-decoration-color: currentColor;
 }
 @media (min-width: 64em) {
   .lead {
@@ -88,6 +74,10 @@
   gap: var(--space-4);
   align-content: start;
   max-width: 30rem;
+  font-size: var(--fs-small);
+  line-height: 1.5;
+  color: var(--text-muted);
+  text-wrap: pretty;
 }
 .brandLink {
   justify-self: start;
@@ -96,9 +86,6 @@
   .brandLink svg {
     color: CanvasText;
   }
-}
-.col :global(.t-label) {
-  margin-bottom: var(--space-4);
 }
 /* From 720px up a group stands open whatever its state, and its label is
    plain text. A browser that cannot reach inside a closed <details> shows the
@@ -118,12 +105,9 @@
     }
   }
 }
-/* Column headings are plain small type, not tracked capitals. */
-.col :global(.t-label) {
-  font-family: var(--font-sans);
+.label {
+  margin-bottom: var(--space-4);
   font-size: var(--fs-small);
-  letter-spacing: 0;
-  text-transform: none;
   color: var(--text-muted);
 }
 .col ul {
@@ -176,7 +160,7 @@
   .col {
     border-top: 1px solid var(--border-hairline);
   }
-  .col :global(.t-label) {
+  .label {
     display: none;
   }
   .fold > summary {
@@ -254,8 +238,13 @@
   justify-content: space-between;
   align-items: center;
   gap: var(--space-4);
-  padding-block: var(--space-5);
+  padding-block: var(--space-5) var(--space-6);
   border-top: 1px solid var(--border-hairline);
+  font-size: 0.8125rem;
+  color: var(--text-muted);
+}
+.base .link {
+  font-size: inherit;
 }
 .legal {
   display: flex;
@@ -268,57 +257,9 @@
     gap: var(--space-1) var(--space-5);
     padding-block: var(--space-4) calc(var(--space-6) + env(safe-area-inset-bottom));
   }
-  .base :global(.t-micro) {
-    font-size: var(--fs-label);
-  }
   .legal .link {
     display: inline-flex;
     align-items: center;
     min-height: 44px;
-  }
-}
-
-/* The horizon: the positioning at architectural scale, set into the floor
-   of the page. It is sized so the one line fits the width whole (the four
-   words measure about 16em), never cut mid-letter at either edge; the
-   second copy and the trailing dot, kept for the old drift, are not shown. */
-.horizon {
-  margin-top: var(--space-6);
-  margin-bottom: -0.18em;
-  overflow: hidden;
-  font-size: min(11rem, calc((100vw - 3rem) / 16.2));
-  font-weight: var(--weight-display);
-  line-height: 0.82;
-  letter-spacing: -0.06em;
-  white-space: nowrap;
-  user-select: none;
-}
-.horizonTrack {
-  display: flex;
-  justify-content: center;
-}
-.horizonSet + .horizonSet,
-.horizonSet > i:last-child {
-  display: none;
-}
-.horizonSet {
-  display: flex;
-  align-items: center;
-  gap: 0.28em;
-  background: linear-gradient(180deg, rgb(236 232 225 / 0.16) 0%, rgb(236 232 225 / 0.02) 88%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
-.horizonSet i {
-  width: 0.14em;
-  height: 0.14em;
-  border-radius: 50%;
-  background: rgb(255 255 255 / 0.175);
-}
-/* A phone has read these four words on the page above. */
-@media (max-width: 44.99875em) {
-  .horizon {
-    display: none;
   }
 }

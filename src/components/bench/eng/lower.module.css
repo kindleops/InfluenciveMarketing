@@ -3,7 +3,7 @@
    each page's own feature section (.feature*). Values from
    docs/creative/VISUAL-SYSTEM.md. */
 .wrap {
-  max-width: 1200px;
+  max-width: calc(var(--container) + 2 * var(--gutter));
   margin: 0 auto;
   padding: 0 var(--k-gutter);
 }
@@ -16,55 +16,9 @@
   color: var(--k-ink);
 }
 
-/* ---- a page's own section --------------------------------------------- */
-.feature {
-  padding: clamp(64px, 8vw, 112px) 0;
-  border-top: 1px solid var(--k-line);
-}
-.featureGrid {
-  display: grid;
-  grid-template-columns: minmax(0, 340px) minmax(0, 1fr);
-  gap: 32px 72px;
-  align-items: start;
-}
-.featureLead {
-  margin-top: 16px;
-  font-size: 1.0625rem;
-  line-height: 1.55;
-  color: var(--k-ink-2);
-  text-wrap: pretty;
-}
-.featureNote {
-  margin-top: 14px;
-  font-size: 0.875rem;
-  line-height: 1.5;
-  color: var(--k-ink-3);
-}
-@media (max-width: 1023px) {
-  .featureGrid {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  .featureLead {
-    max-width: 52ch;
-  }
-}
-@media (max-width: 640px) {
-  .feature {
-    padding: 56px 0 48px;
-  }
-  .featureGrid {
-    gap: 24px;
-  }
-  .featureLead {
-    margin-top: 12px;
-    font-size: 1rem;
-  }
-}
-
 /* ---- what the work covers ------------------------------------------------ */
 .scope {
   padding: clamp(64px, 8vw, 112px) 0 clamp(56px, 7vw, 96px);
-  border-top: 1px solid var(--k-line);
 }
 .scope[data-light] {
   --lx: 30%;
@@ -270,38 +224,5 @@
   .sheet[data-reveal] .area,
   .tags li {
     transition: none;
-  }
-}
-
-/* ---- the close ------------------------------------------------------------ */
-.close {
-  padding: clamp(72px, 9vw, 128px) 0 clamp(64px, 8vw, 112px);
-  border-top: 1px solid var(--k-line);
-}
-.closeGrid {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  gap: 32px 72px;
-  align-items: end;
-}
-.close .title {
-  max-width: 18ch;
-}
-.closeLead {
-  margin-top: 16px;
-  max-width: 44ch;
-  font-size: clamp(1.0625rem, 1rem + 0.3vw, 1.1875rem);
-  line-height: 1.5;
-  color: var(--k-ink-2);
-}
-@media (max-width: 760px) {
-  .closeGrid {
-    grid-template-columns: minmax(0, 1fr);
-    align-items: start;
-  }
-}
-@media (max-width: 640px) {
-  .close {
-    padding: 64px 0 56px;
   }
 }

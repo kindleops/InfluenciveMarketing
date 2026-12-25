@@ -5,21 +5,17 @@
   --k-ink: var(--text-primary);
   --k-ink-2: var(--text-secondary);
   --k-ink-3: rgb(244 245 247 / 0.56);
-  --k-gutter: 24px;
+  --k-gutter: var(--gutter);
   color: var(--k-ink);
   font-family: var(--font-sans);
 }
-@media (max-width: 640px) {
-  .page { --k-gutter: 20px; }
-}
 .wrap {
-  max-width: 1200px;
+  max-width: calc(var(--container) + 2 * var(--gutter));
   margin: 0 auto;
   padding: 0 var(--k-gutter);
 }
 .section {
   padding: clamp(56px, 7vw, 104px) 0;
-  border-top: 1px solid var(--k-line);
 }
 .section[data-paper] {
   --k-line: rgb(21 22 26 / 0.1);
@@ -264,7 +260,6 @@
   isolation: isolate;
   overflow: clip;
   padding: clamp(56px, 7vw, 104px) 0;
-  border-top: 1px solid var(--k-line);
 }
 .closeTitle {
   font-size: clamp(1.75rem, 1.2rem + 1.9vw, 2.5rem);

@@ -12,12 +12,16 @@ import type { LinkGroup } from "./Optic";
  * the shared template carried.
  */
 
-export const startHref = (slug: string) => {
+/** `encoded`: the growth pages have always sent the page they are percent-encoded. The intake reads both. */
+export const startHref = (slug: string, encoded = false) => {
   const p = serviceBySlug(slug);
-  return p ? `/start?need=${DISCIPLINE_NEED[p.discipline]}&from=/services/${p.slug}` : "/start";
+  if (!p) return "/start";
+  const from = `/services/${p.slug}`;
+  return `/start?need=${DISCIPLINE_NEED[p.discipline]}&from=${encoded ? encodeURIComponent(from) : from}`;
 };
 
-export function serviceLinks(slug: string) {
+/** `extra`: reading a page keeps beyond what its registry entry names. */
+export function serviceLinks(slug: string, extra: { label: string; href: string }[] = []) {
   const p = serviceBySlug(slug);
   if (!p) notFound();
   const path = `/services/${p.slug}`;
@@ -34,7 +38,12 @@ export function serviceLinks(slug: string) {
     { label: "Industries", links: industries },
     {
       label: "Answers and guides",
-      links: [...reading, ...answersForService(p.slug).map((a) => ({ label: a.question, href: `/answers/${a.slug}` })).filter((a) => !seen.has(a.href)), { label: "All answers", href: "/answers" }],
+      links: [
+        ...reading,
+        ...extra.filter((x) => !seen.has(x.href)),
+        ...answersForService(p.slug).map((a) => ({ label: a.question, href: `/answers/${a.slug}` })).filter((a) => !seen.has(a.href)),
+        { label: "All answers", href: "/answers" },
+      ],
     },
     { label: "Our work", links: workForService(p.slug).map((w) => ({ label: `${workName(w)} (${WORK_KIND[w.kind].label.toLowerCase()})`, href: `/work/${w.slug}` })) },
   ];

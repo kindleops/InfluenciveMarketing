@@ -16,10 +16,6 @@
     radial-gradient(90% 60% at 50% 0%, rgb(255 255 255 / 0.035), transparent 70%),
     linear-gradient(180deg, var(--color-void), #07080c 70%, var(--color-background));
 }
-.hero :global(.light-field) {
-  z-index: -1;
-  animation: field-in 2.4s var(--ease-out) both;
-}
 @keyframes field-in {
   from {
     opacity: 0;
@@ -27,28 +23,6 @@
   }
 }
 /* Pools sit behind the instrument on the right, and fall away at the foot. */
-.hero :global(.light-field) {
-  -webkit-mask-image: linear-gradient(180deg, #000 55%, transparent 100%);
-  mask-image: linear-gradient(180deg, #000 55%, transparent 100%);
-}
-.hero :global(.light-field) > i:nth-child(1) {
-  --x: 74%;
-  --y: 42%;
-  --a: 0.42;
-}
-.hero :global(.light-field) > i:nth-child(2) {
-  --x: 90%;
-  --y: 70%;
-}
-.hero :global(.light-field) > i:nth-child(3) {
-  --x: 58%;
-  --y: 84%;
-}
-.hero :global(.light-field) > i:nth-child(4) {
-  --x: 12%;
-  --y: 4%;
-  --a: 0.1;
-}
 .heroBackdrop {
   position: absolute;
   inset: 0 0 0 28%;
@@ -261,7 +235,7 @@ nav:where(.crumbsNav) {
 .chapter {
   --acc: var(--page-accent, #8fa8ff);
   --acc-rgb: var(--page-accent-rgb, 143 168 255);
-  --face: var(--s3-archivo, var(--font-sans));
+  --face: var(--font-sans);
   position: relative;
   isolation: isolate;
   overflow: clip;
@@ -285,9 +259,6 @@ nav:where(.crumbsNav) {
   border-top: 1px solid rgb(var(--acc-rgb) / 0.16);
   background: linear-gradient(180deg, rgb(var(--acc-rgb) / 0.055), transparent);
   pointer-events: none;
-}
-.chapter :global(.light-field) {
-  z-index: -1;
 }
 .chapterFrame {
   position: relative;

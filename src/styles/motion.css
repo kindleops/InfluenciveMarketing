@@ -142,7 +142,7 @@ html.js [data-above] [data-stagger]:not([data-inview]) > * {
 }
 html.js [data-above] [data-reveal],
 html.js [data-above] [data-stagger] > * {
-  animation: above-enter 1000ms var(--m-enter-ease) both;
+  animation: above-enter 720ms var(--m-enter-ease) both;
   animation-delay: calc(var(--reveal-delay, 0ms) + var(--i, 0) * var(--stagger));
 }
 html.js [data-above] [data-split="lines"]:not([data-inview]) .split-line > span {
@@ -164,8 +164,7 @@ html.js [data-above] [data-split="chars"] .char {
 @keyframes above-enter {
   from {
     opacity: 0.01;
-    transform: translate3d(0, 16px, 0);
-    filter: blur(6px);
+    transform: translate3d(0, 8px, 0);
   }
 }
 @keyframes above-line {

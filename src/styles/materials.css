@@ -265,52 +265,28 @@
 }
 
 /* ---- Light field ------------------------------------------------------- */
-/* The light liquid glass shows. Four soft pools in the site's light roles
-   drift on long, offset loops, so glass above it is never quite still.
-   Pure gradients moved by transform: no filters, no layout, cheap to
-   composite. Pools are positioned by custom properties so each scene can
-   compose its own light. */
+/* The one light behind an opening: lavender from the upper left, a warm
+   return at the lower right. It stands still. `data-key` leans it, and
+   `data-intensity="low"` halves it. */
 .light-field {
+  --lf-key: 150 158 236;
+  --lf-a: 0.17;
   position: absolute;
   inset: 0;
   z-index: 0;
   overflow: hidden;
   pointer-events: none;
-  contain: strict;
-  /* Light falls off before the scene's edge — never a hard seam. */
-  -webkit-mask-image: linear-gradient(180deg, transparent, #000 18%, #000 82%, transparent);
-  mask-image: linear-gradient(180deg, transparent, #000 18%, #000 82%, transparent);
+  background:
+    radial-gradient(74% 70% at 8% -12%, rgb(var(--lf-key) / var(--lf-a)), transparent 70%),
+    radial-gradient(56% 52% at 104% 108%, rgb(244 176 148 / calc(var(--lf-a) * 0.55)), transparent 70%);
 }
-.light-field > i {
-  --s: 46vmax;
-  position: absolute;
-  width: var(--s);
-  height: var(--s);
-  left: calc(var(--x, 50%) - var(--s) / 2);
-  top: calc(var(--y, 50%) - var(--s) / 2);
-  border-radius: 50%;
-  background: radial-gradient(closest-side, rgb(var(--c) / var(--a, 0.34)), rgb(var(--c) / 0) 100%);
-  animation: field-drift var(--d, 26s) var(--ease-in-out) infinite alternate;
-  animation-delay: var(--dl, 0s);
-  will-change: transform;
+.light-field[data-key="gold"] {
+  --lf-key: 236 206 178;
 }
-.light-field > i:nth-child(1) { --c: var(--light-blue); --x: 24%; --y: 30%; --d: 24s; }
-.light-field > i:nth-child(2) { --c: var(--light-violet); --x: 70%; --y: 46%; --d: 31s; --dl: -9s; --a: 0.28; }
-.light-field > i:nth-child(3) { --c: var(--light-teal); --x: 44%; --y: 86%; --d: 28s; --dl: -15s; --a: 0.2; --s: 38vmax; }
-.light-field > i:nth-child(4) { --c: var(--light-gold); --x: 86%; --y: 12%; --d: 35s; --dl: -4s; --a: 0.16; --s: 30vmax; }
-.light-field[data-key="gold"] > i:nth-child(1) { --c: var(--light-gold); --a: 0.24; }
-.light-field[data-key="violet"] > i:nth-child(1) { --c: var(--light-violet); }
-.light-field[data-key="teal"] > i:nth-child(1) { --c: var(--light-teal); --a: 0.26; }
-.light-field[data-key="violet"] > i:nth-child(2) { --c: var(--light-blue); }
-/* Quieter, for sections that sit between lit scenes. */
-.light-field[data-intensity="low"] > i { --a: 0.14; }
-@keyframes field-drift {
-  0% { transform: translate3d(-6%, -4%, 0) scale(1); }
-  50% { transform: translate3d(5%, 3%, 0) scale(1.12); }
-  100% { transform: translate3d(-2%, 7%, 0) scale(0.94); }
+.light-field[data-intensity="low"] {
+  --lf-a: 0.09;
 }
 @media (prefers-reduced-motion: reduce) {
-  .light-field > i { animation: none; }
 }
 
 /* ==========================================================================

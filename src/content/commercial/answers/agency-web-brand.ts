@@ -17,7 +17,7 @@ export const agencyWebBrandAnswers: AnswerPage[] = [
     ],
     updated: "2026-09-30",
     shortAnswer:
-      "A marketing agency costs whatever its scope, seniority and pricing model add up to — there is no single market rate. The figure depends on how many channels are covered, whether strategy and creative are included or only execution, how senior the people doing the work are, and whether ad spend is billed on top. Price your own case by listing the outcomes you need and asking what team and hours each one takes.",
+      "A marketing agency costs whatever its scope, seniority and pricing model add up to, so there is no single market rate. The figure depends on how many channels are covered, whether strategy and creative are included or only execution, how senior the people doing the work are, and whether ad spend is billed on top. Price your own case by listing the outcomes you need and asking what team and hours each one takes.",
     keyPoints: [
       "Agency fees come as retainers, project fees, hourly rates, a share of ad spend or performance deals.",
       "Ad spend is almost always separate from the agency fee, so check before comparing quotes.",

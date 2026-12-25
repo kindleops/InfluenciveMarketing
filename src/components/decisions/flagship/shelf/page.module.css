@@ -8,7 +8,7 @@
     linear-gradient(180deg, #0b0b0f, #171838 26%, #1c1c44 70%, #0b0b0f);
 }
 .wrap {
-  max-width: 1200px;
+  max-width: calc(var(--container) + 2 * var(--gutter));
   margin: 0 auto;
   padding: clamp(80px, 9vw, 136px) var(--k-gutter) clamp(72px, 8vw, 120px);
 }
@@ -22,7 +22,7 @@
 }
 .work em {
   font-style: normal;
-  color: #aeacd2;
+  color: inherit;
 }
 .work ul {
   margin: 0;

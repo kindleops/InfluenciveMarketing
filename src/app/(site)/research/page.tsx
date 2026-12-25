@@ -18,7 +18,7 @@ import h from "@/components/reading/hub.module.css";
 
 const reports = [...published.research].sort((a, b) => b.number - a.number);
 const description =
-  "Reports on how growth actually works — the economics, the systems and the decisions behind them. Every piece states what it rests on; nothing is invented to fill a chart.";
+  "Reports on how growth works: the economics, the systems and the decisions behind them. Every piece states what it rests on; nothing is invented to fill a chart.";
 
 export const metadata: Metadata = pageMetadata({
   title: "Research",
@@ -34,7 +34,7 @@ const hasModel = (r: Research) => r.body.some((b) => b.type === "figure" && b.fi
 const FORMATS = [
   ["analysis", "An argument built from how the work actually goes. Reasoned, specific, and clear about where it is judgment."],
   ["model", "Economics worked through with every input stated. Where it helps, you can run the model with your own numbers."],
-  ["blueprint", "How a system is put together, with an example that is labeled as an example — not a benchmark, not a promise."],
+  ["blueprint", "How a system is put together, with an example that is labeled as an example, not as a benchmark or a promise."],
   ["study", "Original data. Published only with its sample, period, sources and limitations in full, and after review."],
 ] as const;
 
@@ -77,7 +77,7 @@ export default function ResearchHub() {
       )}
 
       {inDesign.length > 0 && (
-        <Band id="lab" title="Studies in design" lead="Original research, announced with its question and its method — never with results we don’t have yet. Each gets a page when the data is in and the method has been reviewed.">
+        <Band id="lab" title="Studies in design" lead="Original research, announced with its question and its method but never with results we don’t have yet. Each gets a page when the data is in and the method has been reviewed.">
           <ul className={h.studies} role="list">
             {inDesign.map((st) => (
               <li key={st.title} className={h.study}>

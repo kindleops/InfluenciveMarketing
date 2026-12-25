@@ -51,7 +51,7 @@
 .h2 em {
   display: block;
   font-style: normal;
-  color: var(--env-em);
+  color: inherit;
 }
 .lead {
   margin: 0 0 6px;
@@ -158,7 +158,7 @@
 }
 .big em {
   font-style: normal;
-  color: var(--env-em);
+  color: inherit;
 }
 .fate {
   margin: 8px 0 0;

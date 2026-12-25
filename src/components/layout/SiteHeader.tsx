@@ -311,7 +311,6 @@ export function SiteHeader() {
               </kbd>
             </button>
             <button type="button" className={styles.ask} onClick={() => openConsultant()} aria-haspopup="dialog">
-              <span className={styles.askOrb} aria-hidden="true" />
               Ask
             </button>
             <Link href={signInLink.href} className={styles.signIn} aria-current={isActive(signInLink.href) ? "page" : undefined}>
@@ -386,7 +385,6 @@ export function SiteHeader() {
                 openConsultant();
               }}
             >
-              <span className={styles.askOrb} aria-hidden="true" />
               Ask Intelligence
             </button>
             <Link href={signInLink.href} className={styles.menuPill} aria-current={isActive(signInLink.href) ? "page" : undefined}>

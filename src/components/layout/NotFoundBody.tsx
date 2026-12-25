@@ -1,6 +1,5 @@
 import Link from "next/link";
 import { Button } from "@/components/ui/Button";
-import { AmbientGlow } from "@/components/ui/Surface";
 import styles from "@/app/not-found.module.css";
 
 /** The 404's own title, for both not-found files (the layout appends the company name). */
@@ -24,14 +23,12 @@ const PLACES = [
 export function NotFoundBody() {
   return (
     <section className={styles.page} aria-labelledby="nf-title">
-      <AmbientGlow color="brand" size={1100} x="50%" y="30%" intensity={0.18} drift />
       <div className={`container ${styles.inner}`}>
         <div className={styles.main}>
-          <p className={styles.code} aria-hidden="true">404</p>
           <h1 id="nf-title" className={styles.title}>
-            This page is not part of <em className="t-accent">the system.</em>
+            This page is not part of the site
           </h1>
-          <p className={styles.lead}>The link may be outdated, or the page may have moved.</p>
+          <p className={styles.lead}>The link may be old, or the page may have moved. Search for what you came for, or start from one of these.</p>
           <form role="search" className={styles.search} data-site-search="">
             <input name="q" type="text" aria-label="Search the site" placeholder="What were you looking for?" autoComplete="off" enterKeyHint="search" />
             <button type="submit" aria-label="Search">

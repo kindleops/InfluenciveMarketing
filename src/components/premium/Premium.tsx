@@ -1,20 +1,18 @@
 "use client";
 
-import { useEffect, useRef, type CSSProperties, type ReactNode } from "react";
+import { useEffect, useRef, type ReactNode } from "react";
 import s from "./premium.module.css";
 
 /*
  * The premium layer's client pieces. See premium.module.css.
  */
 
-/** A product frame with a travelling edge light, a bloom and a pointer highlight. */
-export function GlowFrame({
-  children,
-  className,
-}: {
-  children: ReactNode;
-  className?: string;
-}) {
+/**
+ * The frame of the home page's hero: a light that travels its edge, a bloom
+ * under it and a highlight that follows the pointer. That hero is approved as
+ * it is; every other product on the site stands on optic/Stage.
+ */
+export function GlowFrame({ children, className }: { children: ReactNode; className?: string }) {
   const ref = useRef<HTMLDivElement>(null);
   useEffect(() => {
     const el = ref.current;
@@ -87,25 +85,7 @@ export function PointerLight({
   );
 }
 
-/**
- * The hero backdrop: grid fading from the middle, light behind the product.
- * `lightLeft` (optional) moves the light off centre, for a hero whose product
- * sits to one side; the default is the middle. `strength` (0–1, optional)
- * dims the light and the grid for heroes whose headline sits beside it, such as reading pages.
- */
-export function Backdrop({ lightTop, lightLeft, strength }: { lightTop?: string; lightLeft?: string; strength?: number }) {
-  const style = {
-    ...(lightTop ? { "--pm-light-top": lightTop } : {}),
-    // The same height on a phone, as a length: headings there run to about 66rem.
-    ...(lightTop?.endsWith("%") ? { "--pm-light-phone": `${((parseFloat(lightTop) / 100) * 66).toFixed(1)}rem` } : {}),
-    ...(lightLeft ? { "--pm-light-left": lightLeft } : {}),
-    ...(strength !== undefined ? { "--pm-light-opacity": strength } : {}),
-  } as CSSProperties;
-  return (
-    <div
-      aria-hidden
-      className={s.backdrop}
-      style={Object.keys(style).length ? style : undefined}
-    />
-  );
+/** The ground behind an opening: one key light from the upper left and its warm return, both still. */
+export function Backdrop() {
+  return <div aria-hidden className={s.backdrop} />;
 }

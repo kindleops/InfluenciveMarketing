@@ -29,6 +29,13 @@
 .tabs::-webkit-scrollbar {
   display: none;
 }
+/* In a contrast theme the chosen team wears an outline; the row clips, so it lies inside. */
+@media (forced-colors: active) {
+  .tabs button[aria-selected="true"] {
+    padding-inline: 0.6rem;
+    outline-offset: -2px;
+  }
+}
 /* More teams off to one side: that edge fades rather than cutting a name. */
 .tabs[data-edge-start],
 .tabs[data-edge-end] {

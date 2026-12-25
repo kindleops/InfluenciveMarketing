@@ -22,7 +22,7 @@ export const saasHomepages: Research = {
   number: 1,
   keyPoints: [
     "The shortlist is decided before the demo. The homepage is where a buyer decides whether your product earns a meeting at all.",
-    "Every homepage has a few seconds — one scan of the first screen — to answer four questions: what is it, who is it for, why believe it, and what next.",
+    "Every homepage has a few seconds and one scan of the first screen to answer four questions: what is it, who is it for, why believe it, and what next.",
     "A single \"book a demo\" button asks a buying group at different stages to make the same high commitment. Offer tiers of commitment instead.",
     "Specific proof, visible pricing logic and something a champion can forward do more for pipeline than any redesign of the hero.",
   ],

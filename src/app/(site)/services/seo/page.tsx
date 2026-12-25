@@ -2,18 +2,17 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Console } from "@/components/bench/seo/Console";
 import { LiveCheck } from "@/components/bench/seo/LiveCheck";
-import { Fit, Index, Queries, Scope } from "@/components/bench/seo/Lower";
+import { Fit, Queries, Scope } from "@/components/bench/seo/Lower";
 import { SeoClose } from "@/components/bench/seo/Close";
 import { SITE } from "@/components/bench/seo/model";
 import lower from "@/components/bench/seo/lower.module.css";
 import check from "@/components/bench/seo/livecheck.module.css";
-import hero from "@/components/bench/seo/hero.module.css";
 import { SearchEngineering } from "@/components/decisions/flagship/organic/SearchEngineering";
-import { Headline, Page, rise } from "@/components/kit/Kit";
-import { Backdrop, GlowFrame } from "@/components/premium/Premium";
-import pm from "@/components/premium/premium.module.css";
+import { Page } from "@/components/kit/Kit";
+import { FilmOpening } from "@/components/optic/FilmOpening";
+import { Onward, Optic, Room } from "@/components/optic/Optic";
+import o from "@/components/optic/optic.module.css";
 import { JsonLd } from "@/components/seo/JsonLd";
-import { Button } from "@/components/ui/Button";
 import { DISCIPLINE_NEED } from "@/seo/accents";
 import { breadcrumbLd, faqLd, serviceLd } from "@/seo/jsonld";
 import { answersForService, combosFor, industryBySlug, resolveRelated, serviceBySlug } from "@/seo/registry";
@@ -31,10 +30,9 @@ import { pageMetadata } from "@/seo/site";
  *     address, running the public read-only audit live (SEO_LIVE_CHECK;
  *     off, it offers the check by way of /start);
  *   - what the work covers, six areas on one sheet, with who it is not for;
- *   - the questions as a query console;
- *   - the onward links as one compact band;
+ *   - the questions, which can be searched;
+ *   - the onward links;
  *   - the close.
- * All of it in this page's own folder, so it does not share the kit's lower skeleton.
  *
  * This static segment takes precedence over [slug] for /services/seo only.
  * It has no children, so /services/seo/<industry> still resolves through
@@ -76,81 +74,74 @@ export default function SeoServicePage() {
         ])}
       />
       <JsonLd data={faqLd(p.faqs)} />
-      <Page>
-        <section className={hero.hero} aria-labelledby="seo-title" data-light="silver">
-          <Backdrop />
-          <div className={hero.wrap}>
-            <h1 id="seo-title" className={hero.h1}>
-              <Headline text="Show up in search and in the answer" />
-            </h1>
-            <p className={`${hero.lead} ${pm.rise}`} style={rise(2)}>We fix what stops search engines reading your site, then build the pages that rank and get quoted in AI answers.</p>
-            <div className={`${hero.actions} ${pm.rise}`} style={rise(3)}>
-              <Button href={start} arrow>
-                Start a project
-              </Button>
-              <a href="#check" className={hero.link}>
-                Check your site
-              </a>
-            </div>
-            <div className={hero.product}>
-              <GlowFrame className={hero.frame}>
-                <Console id="demo-aeo" />
-              </GlowFrame>
-            </div>
-          </div>
-        </section>
+      <Optic>
+        <FilmOpening
+          id="seo-title"
+          title={["Show up in search", "and in the answer"]}
+          lead="We fix what stops search engines reading your site, then build the pages that rank and get quoted in AI answers."
+          aside={{ label: "Check your site", href: "#check" }}
+          href={start}
+        >
+          <Console id="demo-aeo" />
+        </FilmOpening>
 
-        <SearchEngineering service={SLUG} industry="service" identity={{ mark: SITE.initial, name: SITE.name, color: "#2f45c8" }} />
+        <Page>
+          <SearchEngineering service={SLUG} industry="service" identity={{ mark: SITE.initial, name: SITE.name, color: "#2f45c8" }} />
 
-        <section className={check.section} id="check" aria-labelledby="check-title" data-light="cobalt" data-light-at="right">
-          <div className={check.wrap}>
-            <div className={check.copy}>
-              <h2 id="check-title" className={check.h2}>
-                Check your own site.
+          <section className={check.section} id="check" aria-labelledby="check-title" data-light="cobalt" data-light-at="right">
+            <div className={check.wrap}>
+              <div className={check.copy}>
+                <h2 id="check-title" className={check.h2}>
+                  Check your own site.
+                </h2>
+                <p className={check.lead}>A real check reads your robots.txt, homepage and sitemap the way a search engine does, and says what it finds, area by area.</p>
+                <p className={check.note}>It only reads: nothing on your site changes. Rankings, traffic and AI citations need access we only get with you.</p>
+              </div>
+              <LiveCheck start={start} />
+            </div>
+          </section>
+
+          <section className={lower.scope} id="scope" aria-labelledby="scope-title" data-light="silver" data-light-at="left">
+            <div className={lower.wrap}>
+              <div className={lower.scopeHead}>
+                <h2 id="scope-title" className={lower.scopeTitle}>
+                  What the work covers
+                </h2>
+                <p className={lower.scopeLead}>Six areas, taken in the order your site needs them. The workspace above is where we run and report all six.</p>
+              </div>
+              <div className={lower.sheetStage}>
+                <Scope />
+              </div>
+              <Fit />
+            </div>
+          </section>
+        </Page>
+
+        <Room id="faq" aria-labelledby="faq-title">
+          <div className={`${o.wrap} ${o.grid}`}>
+            <div className={o.asksTitle}>
+              <h2 id="faq-title" className={o.headline}>
+                Questions
               </h2>
-              <p className={check.lead}>A real check reads your robots.txt, homepage and sitemap the way a search engine does, and says what it finds, area by area.</p>
-              <p className={check.note}>It only reads: nothing on your site changes. Rankings, traffic and AI citations need access we only get with you.</p>
             </div>
-            <LiveCheck start={start} />
-          </div>
-        </section>
-
-        <section className={lower.scope} id="scope" aria-labelledby="scope-title" data-light="silver" data-light-at="left">
-          <div className={lower.wrap}>
-            <div className={lower.scopeHead}>
-              <h2 id="scope-title" className={lower.scopeTitle}>
-                What the work covers
-              </h2>
-              <p className={lower.scopeLead}>Six areas, taken in the order your site needs them. The workspace above is where we run and report all six.</p>
+            <div className={o.asks}>
+              <Queries faqs={p.faqs} ask={start} />
             </div>
-            <div className={lower.sheetStage}>
-              <Scope />
-            </div>
-            <Fit />
           </div>
-        </section>
+        </Room>
 
-        <section className={lower.faq} id="faq" aria-labelledby="faq-title">
-          <div className={`${lower.wrap} ${lower.faqGrid}`}>
-            <h2 id="faq-title" className={lower.faqTitle}>
-              Questions
-            </h2>
-            <Queries faqs={p.faqs} ask={start} />
-          </div>
-        </section>
-
-        <Index
-          id="more"
-          title="Keep reading"
-          groups={[
-            { label: "By industry", links: industries },
-            { label: "Related", links: [...related, { label: "All services", href: "/services" }] },
-            { label: "Answers", links: [...answers, { label: "All answers", href: "/answers" }] },
-          ]}
-        />
+        <Room id="more" tight aria-labelledby="more-title" style={{ paddingTop: 0 }}>
+          <Onward
+            groups={[
+              { label: "By industry", links: industries },
+              { label: "Related", links: [...related, { label: "All services", href: "/services" }] },
+              { label: "Answers", links: [...answers, { label: "All answers", href: "/answers" }] },
+            ]}
+          />
+        </Room>
 
         <SeoClose href={start} />
-      </Page>
+      </Optic>
     </>
   );
 }

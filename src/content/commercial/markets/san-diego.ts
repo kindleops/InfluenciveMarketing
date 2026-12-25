@@ -4,7 +4,7 @@ export const sanDiego: LocationPage = {
   slug: "san-diego",
   metaTitle: "San Diego Marketing Agency for Life Sciences & Health",
   metaDescription:
-    "Marketing for San Diego biotech, healthcare, defense-adjacent and hospitality companies — search, content and paid media built around review and privacy.",
+    "Marketing for San Diego biotech, healthcare, defense-adjacent and hospitality companies, with search, content and paid media built around review and privacy.",
   primaryQuery: "san diego marketing agency",
   secondaryQueries: [
     "marketing agency in san diego",
@@ -30,7 +30,7 @@ export const sanDiego: LocationPage = {
     heading: "A research town with a coastline.",
     body: [
       "The region’s anchors are familiar. A dense life sciences cluster around Torrey Pines and Sorrento Valley draws on UC San Diego and the research institutes on the mesa. A large Navy and Marine Corps presence supports shipbuilders, defense contractors and engineering firms. A wireless and telecom base grew up around Qualcomm, and a visitor economy fills hotels from the Gaslamp Quarter to Coronado.",
-      "Each of those sells differently. Life sciences companies market to scientists, procurement and investors, with regulatory review on every word. Defense and engineering firms win through relationships, capability statements and contract vehicles more than ads. Hospitality is seasonal and ruthlessly price-compared. Health care — hospital systems, specialty clinics, dental and aesthetics — fights for patients who search close to home and read reviews carefully.",
+      "Each of those sells differently. Life sciences companies market to scientists, procurement and investors, with regulatory review on every word. Defense and engineering firms win through relationships, capability statements and contract vehicles more than ads. Hospitality is seasonal and ruthlessly price-compared. Health care, from hospital systems and specialty clinics to dental and aesthetics, fights for patients who search close to home and read reviews carefully.",
       "The cross-border economy with Tijuana and a large bilingual population add one more layer, especially for consumer health and home services in the South Bay.",
     ],
   },
@@ -111,8 +111,8 @@ export const sanDiego: LocationPage = {
   howWeWork: {
     heading: "Paced by review cycles, not just campaign calendars.",
     body: [
-      "Work runs inside the Pacific workday, with one recurring working session a week and a written update every Monday: what shipped, what’s waiting in review and what the numbers say. Every review — clinical, legal, regulatory, export — follows a documented approval path, so drafts reach the right reviewer early, comments collect in one place, and nobody has to chase a signature through a long email thread.",
-      "For life sciences companies the rhythm follows the medical-legal-regulatory cycle and the conference calendar: approved claims are stored with their references so later campaigns can reuse them, and launches line up with product news and major scientific meetings. For clinics and hospitality it runs faster — weekly booking and occupancy reporting, a monthly plan that anticipates summer and convention peaks, and a quarterly review of which services and neighborhoods earn more budget. We work next to your scientists, business development leads or front-desk managers, depending on who actually talks to the buyer.",
+      "Work runs inside the Pacific workday, with one recurring working session a week and a written update every Monday: what shipped, what’s waiting in review and what the numbers say. Every clinical, legal, regulatory or export review follows a documented approval path. Drafts reach the right reviewer early, comments collect in one place, and nobody has to chase a signature through a long email thread.",
+      "For life sciences companies the rhythm follows the medical-legal-regulatory cycle and the conference calendar: approved claims are stored with their references so later campaigns can reuse them, and launches line up with product news and major scientific meetings. For clinics and hospitality it runs faster, with weekly booking and occupancy reporting and a monthly plan that anticipates summer and convention peaks. A quarterly review decides which services and neighborhoods earn more budget. We work next to your scientists, business development leads or front-desk managers, depending on who actually talks to the buyer.",
     ],
   },
   services: ["content-marketing", "seo", "paid-media", "web-design"],

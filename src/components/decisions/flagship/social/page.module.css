@@ -32,7 +32,7 @@
   grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
   gap: 16px clamp(32px, 6vw, 88px);
   align-items: end;
-  max-width: 1200px;
+  max-width: calc(var(--container) + 2 * var(--gutter));
   margin: 0 auto clamp(32px, 4vw, 56px);
   padding: 0 var(--k-gutter);
 }
@@ -130,7 +130,7 @@
   display: grid;
   grid-template-columns: minmax(0, 3.4fr) minmax(0, 8fr);
   gap: clamp(28px, 4vw, 56px) clamp(32px, 6vw, 88px);
-  max-width: 1200px;
+  max-width: calc(var(--container) + 2 * var(--gutter));
   margin: 0 auto;
   padding: clamp(72px, 8vw, 128px) var(--k-gutter);
 }

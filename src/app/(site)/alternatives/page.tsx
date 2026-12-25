@@ -6,7 +6,7 @@ import { pageMetadata } from "@/seo/site";
 
 export const metadata: Metadata = pageMetadata({
   title: "Alternatives",
-  description: "Realistic alternatives to hiring an in-house team, a traditional agency, DIY website builders and freelance marketplaces — with the trade-offs of each.",
+  description: "Realistic alternatives to hiring an in-house team, a traditional agency, DIY website builders and freelance marketplaces, with the trade-offs of each.",
   path: "/alternatives",
 });
 

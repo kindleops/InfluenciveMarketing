@@ -67,7 +67,7 @@
   max-width: 27em;
 }
 .cause em {
-  color: var(--k-ink);
+  color: inherit;
 }
 
 /* What is handed over, each thing drawn as itself on one sheet. */
@@ -285,7 +285,7 @@
   color: var(--k-ink);
 }
 .process .big em {
-  color: var(--k-ink-2);
+  color: inherit;
 }
 .steps {
   margin: clamp(40px, 5vw, 72px) 0 0;

@@ -4,7 +4,6 @@ import { SiteFooter } from "@/components/layout/SiteFooter";
 import { RevealObserver } from "@/components/system/RevealObserver";
 import { InteractionLayer } from "@/components/system/InteractionLayer";
 import { SmoothScroll } from "@/components/system/SmoothScroll";
-import { ChapterIndicator } from "@/components/system/ChapterIndicator";
 import { CommandPalette } from "@/components/search/CommandPalette";
 import { ConsultantHost } from "@/components/consultant/ConsultantHost";
 
@@ -24,7 +23,6 @@ export function SiteChrome({ children }: { children: ReactNode }) {
       </main>
       <SiteFooter />
       <div className="grain" aria-hidden="true" />
-      <ChapterIndicator />
       <RevealObserver />
       <InteractionLayer />
       <SmoothScroll />

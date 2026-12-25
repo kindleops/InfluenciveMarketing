@@ -78,7 +78,7 @@ export const seattle: LocationPage = {
     {
       title: "My Health My Data Act",
       detail:
-        "Washington’s law defines consumer health data far more broadly than HIPAA — it can include information that merely suggests a health condition, such as browsing a treatment page or buying certain products. Collecting or sharing it needs specific consent, selling it needs a signed authorization, and consumers can sue under the state Consumer Protection Act. That reaches straight into ad pixels and audience building.",
+        "Washington’s law defines consumer health data far more broadly than HIPAA. It can include information that merely suggests a health condition, such as browsing a treatment page or buying certain products. Collecting or sharing it needs specific consent, selling it needs a signed authorization, and consumers can sue under the state Consumer Protection Act. That reaches straight into ad pixels and audience building.",
     },
     {
       title: "No geofencing around care",
@@ -111,7 +111,7 @@ export const seattle: LocationPage = {
   howWeWork: {
     heading: "Experiment-led, and written down.",
     body: [
-      "Engagements run on Pacific hours and on habits many Puget Sound teams already have. A weekly working session reviews live tests and the backlog, and a written weekly update reports results with the method attached — sample, duration, what changed — rather than a slide of charts. Experiment plans are written before anything launches, and launch windows are chosen so your team can see the first hours of data.",
+      "Engagements run on Pacific hours and on habits many Puget Sound teams already have. A weekly working session reviews live tests and the backlog, and a written weekly update reports results with the method attached (sample, duration, what changed) rather than a slide of charts. Experiment plans are written before anything launches, and launch windows are chosen so your team can see the first hours of data.",
       "Decisions sit in a shared log that a product manager, analyst or finance lead can audit later. Anything touching health-related pages, SMS or email subject lines goes past your privacy counsel before it ships, given how Washington law treats those. We work alongside in-house engineering and data teams on tagging and server-side measurement, and alongside marketplace or sales teams on where demand should land. Monthly reviews reconcile spend with margin or pipeline; quarterly reviews decide which channels and seasons get more budget, including the rainy-season push for home services.",
     ],
   },
@@ -119,7 +119,7 @@ export const seattle: LocationPage = {
   faqs: [
     {
       q: "How long does paid search take to pay off in Seattle’s B2B categories?",
-      a: "The first read on search terms, costs and lead quality comes in the opening weeks, but judging whether it pays needs pipeline data, and enterprise cycles here often run several months. We agree up front which early signals count — qualified meetings, opportunities created, cost per opportunity — so budget decisions don’t wait on closed revenue and don’t get made on clicks either.",
+      a: "The first read on search terms, costs and lead quality comes in the opening weeks, but judging whether it pays needs pipeline data, and enterprise cycles here often run several months. We agree up front on which early signals count, such as qualified meetings, opportunities created and cost per opportunity. That way budget decisions don’t wait on closed revenue and don’t get made on clicks either.",
     },
     {
       q: "We’re a dental group. Can we still advertise under My Health My Data?",

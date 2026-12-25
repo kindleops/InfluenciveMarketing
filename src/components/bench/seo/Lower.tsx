@@ -5,12 +5,11 @@ import { useEffect, useId, useRef, useState, type ReactNode, type SyntheticEvent
 import s from "./lower.module.css";
 
 /*
- * The /services/seo lower run, in the page's own world: what an engagement
- * covers, as six rows on one sheet of the workspace's paper; the questions as
- * a query console you can search (matches set bold, as a results page sets
- * them); and the onward index as one compact band. Every area, question,
- * answer and link is in the server HTML; the search only hides what does
- * not match.
+ * What /services/seo, the articles, the answers and the cities share: the
+ * questions, which can be searched (a match is marked, as a results page
+ * marks it), and, for /services/seo, what an engagement covers as six rows on
+ * one sheet of the workspace's paper. Every question and answer is in the
+ * server HTML; the search only hides what does not match.
  */
 
 const reduced = () => typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -61,7 +60,7 @@ export function Queries({ faqs, ask }: { faqs: { q: string; a: string }[]; ask: 
             <summary>
               <span>{marked(f.q, terms)}</span>
               <svg className={s.chev} width="14" height="14" viewBox="0 0 14 14" aria-hidden="true">
-                <path d="M2 5l5 5 5-5" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+                <path d="M7 1v12M1 7h12" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" />
               </svg>
             </summary>
             <p>{marked(f.a, terms)}</p>
@@ -74,56 +73,6 @@ export function Queries({ faqs, ask }: { faqs: { q: string; a: string }[]; ask: 
         )}
       </div>
     </div>
-  );
-}
-
-type Group = { label: string; links: { label: string; href: string }[] };
-
-/**
- * The onward links as one compact band: each group a line, its links run
- * on after its label. On a phone each group opens on request.
- */
-export function Index({ id, title, groups }: { id: string; title: string; groups: Group[] }) {
-  const shown = groups.filter((g) => g.links.length > 0);
-  return (
-    <section className={s.index} id={id} aria-labelledby={`${id}-title`}>
-      <div className={`${s.wrap} ${s.indexGrid}`}>
-        <h2 id={`${id}-title`} className={s.indexTitle}>
-          {title}
-        </h2>
-        <div className={s.groups}>
-          {shown.map((g) => (
-            <IndexGroup key={g.label} group={g} />
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-}
-
-function IndexGroup({ group }: { group: Group }) {
-  const [open, setOpen] = useState(false);
-  const id = useId();
-  return (
-    <nav aria-label={group.label} className={s.group} data-open={open ? "" : undefined}>
-      <h3 className={s.groupLabel}>
-        <span className={s.groupText}>{group.label}</span>
-        <button type="button" className={s.groupToggle} aria-expanded={open} aria-controls={id} onClick={() => setOpen((v) => !v)}>
-          <span>{group.label}</span>
-          <span className={s.groupCount}>{group.links.length}</span>
-          <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true">
-            <path d="M2 5l5 5 5-5" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-          </svg>
-        </button>
-      </h3>
-      <ul role="list" id={id}>
-        {group.links.map((l) => (
-          <li key={l.href}>
-            <Link href={l.href}>{l.label}</Link>
-          </li>
-        ))}
-      </ul>
-    </nav>
   );
 }
 

@@ -10,7 +10,7 @@
  */
 .page {
   --r-ease: cubic-bezier(0.2, 0.7, 0.2, 1);
-  --r-gutter: 24px;
+  --r-gutter: var(--gutter);
   --r-ink: var(--text-primary);
   --r-ink-2: var(--text-secondary);
   --r-ink-3: rgb(244 245 247 / 0.6);
@@ -25,12 +25,9 @@
   font-family: var(--font-sans);
 }
 @media (max-width: 640px) {
-  .page {
-    --r-gutter: 20px;
-  }
 }
 .wrap {
-  max-width: 1200px;
+  max-width: calc(var(--container) + 2 * var(--gutter));
   margin: 0 auto;
   padding: 0 var(--r-gutter);
 }

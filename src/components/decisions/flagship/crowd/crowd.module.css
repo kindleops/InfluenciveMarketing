@@ -56,7 +56,7 @@
 }
 .h2 em {
   font-style: normal;
-  color: var(--env-em);
+  color: inherit;
 }
 .lead {
   margin: 0 0 6px;
@@ -272,7 +272,7 @@
   font-weight: 520;
 }
 .need span {
-  color: var(--env-em);
+  color: inherit;
 }
 
 /* For phones only (Stage.tsx). */

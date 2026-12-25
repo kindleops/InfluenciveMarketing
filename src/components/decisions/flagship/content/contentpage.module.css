@@ -11,7 +11,7 @@
 }
 .say em {
   font-style: normal;
-  color: var(--k-ink-2);
+  color: inherit;
 }
 
 /* The same headline under five names, and one that has only one owner. */

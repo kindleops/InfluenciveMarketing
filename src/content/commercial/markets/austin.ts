@@ -59,7 +59,7 @@ export const austin: LocationPage = {
   sectors: [
     {
       industry: "b2b-saas",
-      note: "The core of the local startup economy — companies that need pipeline they can trace, often right after a funding round.",
+      note: "Companies at the core of the local startup economy that need pipeline they can trace, often right after a funding round.",
     },
     {
       industry: "fintech",
@@ -107,14 +107,14 @@ export const austin: LocationPage = {
     heading: "Sprint-paced, on Central Time, inside your stack.",
     body: [
       "Austin software teams tend to run in sprints, so engagements follow the same rhythm. We keep Central Time hours, join a weekly working session with your head of growth or product marketing, and send a written update each Friday: experiments shipped, what the numbers said, and the next bets ranked by expected pipeline. Monthly reviews look at pipeline by source and stage; quarterly reviews line up with your board or planning cycle, so the marketing story and the numbers in the deck match.",
-      "Decisions move through the channels your team already uses. Each experiment starts as a short written brief with a hypothesis and a stop rule, gets a yes or no from one named owner, and lands in your analytics, CRM and ad accounts rather than in a separate agency tool. For local service businesses in the northern and Hill Country suburbs the cadence is simpler — a weekly call with the owner or operations manager, lead quality checked against booked jobs — but the written record and the single approver stay the same. Where you have in-house marketers, we take a defined slice of the work and document it so they can own it later.",
+      "Decisions move through the channels your team already uses. Each experiment starts as a short written brief with a hypothesis and a stop rule, gets a yes or no from one named owner, and lands in your analytics, CRM and ad accounts rather than in a separate agency tool. For local service businesses in the northern and Hill Country suburbs the cadence is simpler: a weekly call with the owner or operations manager, and lead quality checked against booked jobs. The written record and the single approver stay the same. Where you have in-house marketers, we take a defined slice of the work and document it so they can own it later.",
     ],
   },
   services: ["seo", "paid-media", "marketing-analytics", "cro", "branding"],
   faqs: [
     {
       q: "How long does it take for SEO to produce pipeline in a crowded software category?",
-      a: "Expect bottom-of-funnel pages — comparisons, alternatives, integrations and use-case pages — to start earning qualified visits within a few months if the site is technically sound. Broad category terms, where well-funded Austin and Bay Area competitors have years of content, take much longer. We sequence the work so the pages closest to a buying decision ship first and measure them by demo requests and opportunities, not traffic.",
+      a: "Expect bottom-of-funnel pages (comparisons, alternatives, integrations and use cases) to start earning qualified visits within a few months if the site is technically sound. Broad category terms, where well-funded Austin and Bay Area competitors have years of content, take much longer. We sequence the work so the pages closest to a buying decision ship first and measure them by demo requests and opportunities, not traffic.",
     },
     {
       q: "We just raised a round. Where should marketing money go first?",
@@ -122,7 +122,7 @@ export const austin: LocationPage = {
     },
     {
       q: "Can you work alongside our in-house marketing team?",
-      a: "Yes, and with a strong in-house team it is often the right setup. We take a defined piece — a channel, a site rebuild, attribution — and hand over documentation so your team can own it later.",
+      a: "Yes, and with a strong in-house team it is often the right setup. We take a defined piece, such as a channel, a site rebuild or attribution, and hand over documentation so your team can own it later.",
     },
   ],
   related: {

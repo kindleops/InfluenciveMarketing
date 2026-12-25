@@ -39,7 +39,7 @@ export const insights: Insight[] = [
       { type: "quote", text: "Decide how the parts connect before you design any of them." },
       { type: "p", text: "When the connections are designed, improvements travel. A clearer value proposition raises conversion on every page it touches. Cleaner event data makes every channel's bidding smarter. Faster routing makes every lead more valuable. The system gets better as a whole, not just in the corner someone happened to optimize." },
       { type: "h2", text: "A simple test" },
-      { type: "p", text: "Ask whether the last meaningful thing you learned about your customers changed your website, your ads, your sales process and your product within the same month. If it did not, you do not have a system. You have a collection of services — and you are paying for the seams." },
+      { type: "p", text: "Ask whether the last meaningful thing you learned about your customers changed your website, your ads, your sales process and your product within the same month. If it did not, you have a collection of services rather than a system, and you are paying for the seams." },
     ],
   },
   {
@@ -52,7 +52,7 @@ export const insights: Insight[] = [
     body: [
       { type: "p", text: "The first wave of AI adoption in most companies looked like a feature launch: a chat widget on the site, a writing assistant in the CMS, a pilot that impressed in a demo and then quietly stalled. The tools were capable. The problem was where they were placed." },
       { type: "h2", text: "Inside the workflow, where the work happens" },
-      { type: "p", text: "Durable value comes from treating AI as a component inside an operational system — one step in a workflow with defined inputs, outputs, owners and fallbacks. Framed that way, the questions change from ‘what can the model do?’ to ‘where does judgment repeat, and what does a good decision look like?’" },
+      { type: "p", text: "Durable value comes from treating AI as a component inside an operational system, as one step in a workflow with defined inputs, outputs, owners and fallbacks. Framed that way, the questions change from ‘what can the model do?’ to ‘where does judgment repeat, and what does a good decision look like?’" },
       { type: "list", items: [
         "Classify and route every inbound request in seconds, with a confidence threshold that sends edge cases to a person.",
         "Enrich and summarize accounts before a sales conversation, from sources the team already trusts.",
@@ -62,7 +62,7 @@ export const insights: Insight[] = [
       { type: "h2", text: "Guardrails are the design" },
       { type: "p", text: "Reliable AI systems are mostly not model work. They are evaluation sets, human checkpoints, audit logs, clear escalation paths and interfaces that make it obvious when to trust an output. That is design and engineering discipline, applied to a new kind of component." },
       { type: "quote", text: "The goal is not to replace judgment. It is to stop spending judgment on work that does not need it." },
-      { type: "p", text: "Measured this way, the returns are concrete: faster speed-to-lead, fewer manual handoffs, hours returned to the team every week. None of it requires a moonshot. It requires treating AI the way you would treat any other piece of critical infrastructure — deliberately." },
+      { type: "p", text: "Measured this way, the returns are concrete: faster speed-to-lead, fewer manual handoffs, hours returned to the team every week. None of it requires a moonshot. It requires treating AI as deliberately as you would treat any other piece of critical infrastructure." },
     ],
   },
   {
@@ -75,7 +75,7 @@ export const insights: Insight[] = [
     body: [
       { type: "p", text: "Redesigns are usually justified aesthetically: the brand evolved, the site looks dated, a competitor launched something sharper. Those are real reasons. They are also the least valuable way to think about a website." },
       { type: "h2", text: "The site is where every system meets" },
-      { type: "p", text: "Paid media lands there. Search indexes it. Sales sends prospects to it. The CRM depends on what it captures, analytics depends on what it tracks, and the brand is judged by how it feels. A website is the one surface every growth system shares — which makes it the piece of infrastructure where every improvement pays off most widely." },
+      { type: "p", text: "Paid media lands there. Search indexes it. Sales sends prospects to it. The CRM depends on what it captures, analytics depends on what it tracks, and the brand is judged by how it feels. A website is the one surface every growth system shares, which makes it the piece of infrastructure where every improvement pays off most widely." },
       { type: "list", items: [
         "Architecture decides what search engines understand and what buyers can find.",
         "Components decide how quickly marketing can launch and test.",
@@ -83,7 +83,7 @@ export const insights: Insight[] = [
         "Performance decides how much of your paid traffic survives the first second.",
       ] },
       { type: "h2", text: "Beautiful is the baseline" },
-      { type: "p", text: "None of this is an argument against craft. Premium design changes how a company is perceived before a word is read, and that perception shows up in pricing power and win rates. But beauty is the baseline. The requirement is a site engineered to be operated — measured, extended and improved every week by the team that owns it." },
+      { type: "p", text: "None of this is an argument against craft. Premium design changes how a company is perceived before a word is read, and that perception shows up in pricing power and win rates. But beauty is the baseline. The requirement is a site engineered to be operated: measured, extended and improved every week by the team that owns it." },
       { type: "quote", text: "Every interaction should move the business forward." },
     ],
   },

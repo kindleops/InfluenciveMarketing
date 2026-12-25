@@ -27,7 +27,6 @@ export function WebAppsPage() {
       lead="Portals, SaaS products and internal tools, built front end to back end, shipped in small reviewed changes, and handed over complete."
       aside={{ label: "The handover", href: "#handover" }}
       demo={<WebAppDemo />}
-      light="high"
       close={{ title: "Tell us what your team needs to run on.", lead: "Tell us who will use it. We reply with the smallest version worth building first." }}
     >
       <WebApps industry="service" />

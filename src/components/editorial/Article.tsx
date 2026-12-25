@@ -287,7 +287,7 @@ export function Article({
 
       <Convert stepAside
         title={["Want this applied", "to your numbers?"]}
-        text="Tell us where you are and what you’re trying to change. We’ll tell you what we’d do first — with the reasoning."
+        text="Tell us where you are and what you’re trying to change. We’ll tell you what we’d do first and why."
         primary={{ label: "Start a conversation", href: "/start" }}
         secondary={{ label: "More research", href: "/research" }}
       />

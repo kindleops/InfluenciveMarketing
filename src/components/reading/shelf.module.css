@@ -22,9 +22,9 @@
   background: rgb(255 255 255 / 0.7);
 }
 .wrap {
-  max-width: 1200px;
+  max-width: calc(var(--container) + 2 * var(--gutter));
   margin: 0 auto;
-  padding: 0 24px;
+  padding: 0 var(--gutter);
 }
 .group {
   display: grid;

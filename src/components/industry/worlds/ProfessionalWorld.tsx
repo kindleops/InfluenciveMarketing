@@ -17,7 +17,7 @@ type Layer = "intake" | "checks" | "workspace";
 const LAYERS: { id: Layer; n: string; label: string; note: string }[] = [
   { id: "intake", n: "I", label: "Intake", note: "Five questions score fit before anyone spends an hour on a call." },
   { id: "checks", n: "II", label: "Checks", note: "Every party searched against the conflict register; the scope confirmed against what the practice offers." },
-  { id: "workspace", n: "III", label: "Workspace", note: "A private space for each client: documents, approvals, invoices and messages — their own and nothing else." },
+  { id: "workspace", n: "III", label: "Workspace", note: "A private space for each client, with only their own documents, approvals, invoices and messages." },
 ];
 
 export function Hero() {
@@ -39,7 +39,7 @@ export function Hero() {
           <span>Inquiry · No. 0417</span>
           <span>9:14 am</span>
         </div>
-        <p className={s.hCardTitle}>Minority stake sale — valuation and process</p>
+        <p className={s.hCardTitle}>Minority stake sale: valuation and process</p>
         <dl className={s.hFields}>
           <div>
             <dt>From</dt>
@@ -376,14 +376,14 @@ function model(sc: Scenario, i: number, approved: boolean) {
   const booked = people.reduce((a, t) => a + t.booked + t.add, 0);
   const cap = TEAM.reduce((a, t) => a + t.cap, 0);
   const letter = sc.conflict ? (i >= 6 ? "Decline approved · sent" : "Decline drafted") : engaged ? "Approved by the client" : i >= 6 ? "Partner approved · sent" : "Draft for partner";
-  const scopeText = sc.conflict ? "Not run — conflict" : sc.scope!.every((x) => x.ok) ? "Confirmed" : `Confirmed · ${sc.scope!.filter((x) => !x.ok).length} exclusion`;
+  const scopeText = sc.conflict ? "Not run due to conflict" : sc.scope!.every((x) => x.ok) ? "Confirmed" : `Confirmed · ${sc.scope!.filter((x) => !x.ok).length} exclusion`;
   type Row = [string, string, boolean, ("ok" | "flag" | undefined)?];
   const record: Row[] = [
     ["Inquiry", `${sc.no} · ${sc.time}`, true],
     ["Client", sc.company, true],
     ["Fit", `${score} / 100`, i >= 2],
     ["Routed to", route.who, i >= 2],
-    ["Conflicts", sc.conflict ? "Conflict — cannot act" : "Clear", i >= 3, sc.conflict ? "flag" : "ok"],
+    ["Conflicts", sc.conflict ? "Conflict: cannot act" : "Clear", i >= 3, sc.conflict ? "flag" : "ok"],
     ["Scope", scopeText, i >= 4],
     ["Letter", letter, i >= 5, engaged ? "ok" : undefined],
     ["Matter", sc.conflict ? "Not opened" : `2026-031 · ${engaged ? "Engaged" : "Proposed"}`, i >= 6],

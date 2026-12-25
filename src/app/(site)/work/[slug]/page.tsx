@@ -307,7 +307,7 @@ export default async function WorkDetail({ params }: Props) {
 
       {next && next.slug !== item.slug && (
         <section className={styles.next} aria-label="Next">
-          <Link href={`/work/${next.slug}`} className={styles.nextLink} data-cursor="Next">
+          <Link href={`/work/${next.slug}`} className={styles.nextLink}>
             <span className="container">
               <span className={styles.nextLabel}>Next · {WORK_KIND[next.kind].label}</span>
               <span className={styles.nextTitle}>

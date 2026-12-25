@@ -8,7 +8,7 @@
   color: var(--env-ink);
 }
 .wrap {
-  max-width: 1200px;
+  max-width: calc(var(--container) + 2 * var(--gutter));
   margin: 0 auto;
   padding: clamp(80px, 9vw, 136px) var(--k-gutter) clamp(72px, 8vw, 120px);
 }
@@ -28,7 +28,7 @@
 }
 .first em {
   font-style: normal;
-  color: #55536e;
+  color: inherit;
 }
 .why {
   margin: 0;

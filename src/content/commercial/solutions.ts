@@ -6,7 +6,7 @@ export const solutionPages: SolutionPage[] = [
     name: "Website Redesign",
     metaTitle: "Website Redesign Agency That Protects Traffic & Leads",
     metaDescription:
-      "A website redesign planned around search, conversion and content operations — so the new site launches without losing traffic and improves after launch.",
+      "A website redesign planned around search, conversion and content operations, so the new site launches without losing traffic and improves after launch.",
     primaryQuery: "website redesign agency",
     secondaryQueries: ["website redesign services", "website redesign company", "b2b website redesign", "redesign website without losing seo"],
     updated: "2026-09-29",
@@ -14,16 +14,16 @@ export const solutionPages: SolutionPage[] = [
       eyebrow: "Website Redesign",
       title: ["A new site should do more", "than look newer."],
       lead:
-        "Most redesigns change the surface and keep the problems. We start from what the site needs to do — for buyers, for search and for the team that runs it — and design from there, with the migration planned long before launch day.",
+        "Most redesigns change the surface and keep the problems. We start from what the site needs to do for buyers, for search and for the team that runs it, and design from there. The migration is planned long before launch day.",
     },
     outcome:
-      "A site that explains what you do to the people you want, converts the traffic it already gets, keeps the search visibility you’ve earned and can be updated by your own team without a developer ticket for every change. The redesign is judged after launch — on qualified conversions and organic performance against the old site — not on how the homepage looked in the final review. Behind it sits a design system and a set of templates that let the site keep improving, so the next redesign is a long way off.",
+      "A site that explains your business to the people you want, converts the traffic it already gets and keeps the search visibility you’ve earned. Your own team can update it without a developer ticket for every change. The redesign is judged after launch on qualified conversions and organic performance against the old site, not on how the homepage looked in the final review. Behind it sits a design system and a set of templates that let the site keep improving, so the next redesign is a long way off.",
     signs: [
       "Your positioning has changed and the site still describes the company you used to be",
       "Sales avoids sending prospects to the website",
       "Small page updates need a developer and a week of waiting",
       "Traffic holds steady but conversions don’t, and nobody can say where visitors drop",
-      "Mobile pages miss Core Web Vitals thresholds — LCP over 2.5s, INP over 200ms or CLS over 0.1",
+      "Mobile pages miss Core Web Vitals thresholds, with LCP over 2.5s, INP over 200ms or CLS over 0.1",
       "Years of additions have left duplicate pages, orphaned content and a navigation nobody owns",
     ],
     plan: [
@@ -78,7 +78,7 @@ export const solutionPages: SolutionPage[] = [
       },
       {
         q: "Will we lose search rankings when we redesign?",
-        a: "Some fluctuation after a significant change is normal. The causes of lasting losses — missing redirects, removed content, broken internal linking, blocked crawling — are preventable with a careful migration plan, which is why it’s part of the project from the first week. We don’t guarantee rankings, but we plan and monitor to protect them.",
+        a: "Some fluctuation after a significant change is normal. The causes of lasting losses, such as missing redirects, removed content, broken internal linking and blocked crawling, are preventable with a careful migration plan. That’s why the plan is part of the project from the first week. We don’t guarantee rankings, but we plan and monitor to protect them.",
       },
       {
         q: "Do we need to change CMS?",
@@ -90,7 +90,7 @@ export const solutionPages: SolutionPage[] = [
       },
       {
         q: "What happens after launch?",
-        a: "The first weeks are for monitoring and fixing — redirects, crawl errors, tracking gaps. After that we can hand over fully, with documentation and training, or stay on to run a testing and content roadmap.",
+        a: "The first weeks are for monitoring and fixing redirects, crawl errors and tracking gaps. After that we can hand over fully, with documentation and training, or stay on to run a testing and content roadmap.",
       },
     ],
     related: {
@@ -106,7 +106,7 @@ export const solutionPages: SolutionPage[] = [
     name: "Rebrand",
     metaTitle: "Rebranding Agency for Strategy, Identity & Rollout",
     metaDescription:
-      "Rebranding built on positioning first — strategy, naming where needed, identity and a rollout that carries the new brand across site, product, sales and search.",
+      "Rebranding built on positioning first: strategy, naming where needed, identity and a rollout that carries the new brand across site, product, sales and search.",
     primaryQuery: "rebranding agency",
     secondaryQueries: ["rebranding services", "brand refresh agency", "corporate rebrand", "b2b rebranding agency"],
     updated: "2026-09-29",
@@ -117,7 +117,7 @@ export const solutionPages: SolutionPage[] = [
         "A rebrand works when it resolves a real mismatch between what the company has become and how it’s perceived. We start with positioning, design an identity that expresses it, and plan the rollout so the change lands everywhere at once.",
     },
     outcome:
-      "A brand that says clearly who you serve, what you do differently and why it matters — expressed in a verbal and visual identity your teams can apply without guessing. It launches in a coordinated rollout across the website, product, sales material and channels, with the recognition and search equity you’ve already built carried forward rather than thrown away. Internally, people can explain the company the same way, which is often the change customers notice first.",
+      "A brand that says clearly who you serve, what you do differently and why it matters, in a verbal and visual identity your teams can apply without guessing. It launches in a coordinated rollout across the website, product, sales material and channels, with the recognition and search equity you’ve already built carried forward rather than thrown away. Internally, people can explain the company the same way, which is often the change customers notice first.",
     signs: [
       "The company has moved upmarket, into new markets or into new products, and the brand still reflects the old business",
       "A merger or acquisition has left two identities competing for attention",
@@ -135,12 +135,12 @@ export const solutionPages: SolutionPage[] = [
       {
         title: "Set positioning and messaging",
         detail:
-          "Who you are for, the problem you solve, what makes you different and the proof behind it — written as a messaging framework and agreed by leadership before any design work begins.",
+          "We write down who you are for, the problem you solve, what makes you different and the proof behind it. Leadership agrees on this messaging framework before any design work begins.",
       },
       {
         title: "Design the identity",
         detail:
-          "Logo, typography, color, imagery, motion and voice, explored in a few distinct directions and tested against real applications — a web page, a product screen, a sales deck — rather than judged on a blank slide.",
+          "Logo, typography, color, imagery, motion and voice are explored in a few distinct directions. We test them in real applications, such as a web page, a product screen and a sales deck, rather than judging them on a blank slide.",
       },
       {
         title: "Build the system",
@@ -206,7 +206,7 @@ export const solutionPages: SolutionPage[] = [
     name: "Lead Generation",
     metaTitle: "B2B Lead Generation Agency for Qualified Pipeline",
     metaDescription:
-      "B2B lead generation measured on qualified pipeline — search, paid, content and conversion paths built around your ideal customer, with fast sales follow-up.",
+      "B2B lead generation measured on qualified pipeline: search, paid, content and conversion paths built around your ideal customer, with fast sales follow-up.",
     primaryQuery: "b2b lead generation agency",
     secondaryQueries: ["b2b lead generation services", "b2b demand generation agency", "lead generation company", "b2b pipeline generation"],
     updated: "2026-09-29",
@@ -236,7 +236,7 @@ export const solutionPages: SolutionPage[] = [
       {
         title: "Fix the conversion paths",
         detail:
-          "Rework demo, contact and pricing pages, cut unnecessary form fields and make routing fast — with the prospect’s pages viewed and questions asked passed to whoever follows up.",
+          "Rework demo, contact and pricing pages, cut unnecessary form fields and make routing fast. Whoever follows up sees the pages the prospect viewed and the questions they asked.",
       },
       {
         title: "Build intent-led programs",
@@ -246,7 +246,7 @@ export const solutionPages: SolutionPage[] = [
       {
         title: "Nurture what isn’t ready",
         detail:
-          "Behavior-triggered email and retargeting for prospects who fit but aren’t ready to buy — useful enough that they come back when the timing changes.",
+          "Run behavior-triggered email and retargeting for prospects who fit but aren’t ready to buy, and make both useful enough to bring them back when the timing changes.",
       },
       {
         title: "Measure on pipeline",
@@ -309,7 +309,7 @@ export const solutionPages: SolutionPage[] = [
     name: "Lower Customer Acquisition Cost",
     metaTitle: "Reduce Customer Acquisition Cost Without Stalling Growth",
     metaDescription:
-      "Lower customer acquisition cost by fixing measurement, conversion and channel mix together — so efficiency improves without cutting what creates demand.",
+      "Lower customer acquisition cost by fixing measurement, conversion and channel mix together, which improves efficiency without cutting what creates demand.",
     primaryQuery: "reduce customer acquisition cost",
     secondaryQueries: ["how to lower cac", "lower customer acquisition cost", "reduce cac", "improve marketing efficiency"],
     updated: "2026-09-29",
@@ -320,7 +320,7 @@ export const solutionPages: SolutionPage[] = [
         "Cutting budget is the fastest way to lower acquisition cost for a quarter and the surest way to stall growth after it. We find where acquisition is wasteful, fix the conversion and measurement problems underneath, and rebalance toward sources that keep working.",
     },
     outcome:
-      "A lower, steadier cost to acquire a customer, measured blended across channels and set against what those customers are worth — with a clear view of which spend is incremental, which pages and steps leak, and which channels are over-credited. Growth continues because the savings come from removing waste and converting better, not from switching off the programs that create demand. Finance and marketing agree on the number, so budget conversations start from the same place.",
+      "A lower, steadier cost to acquire a customer, measured as one blended figure across channels and set against what those customers are worth. You see clearly which spend is incremental, which pages and steps leak, and which channels are over-credited. Growth continues because the savings come from removing waste and converting better, not from switching off the programs that create demand. Finance and marketing agree on the number, so budget conversations start from the same place.",
     signs: [
       "Acquisition cost has risen quarter after quarter with no clear cause",
       "Every ad platform reports strong return, but total new customers haven’t moved with spend",
@@ -339,7 +339,7 @@ export const solutionPages: SolutionPage[] = [
       {
         title: "Find the waste",
         detail:
-          "Audit spend for overlap and low incrementality — branded search that would convert anyway, retargeting aimed at people who already bought, audiences duplicated across platforms — and test the largest items with holdouts where volume allows.",
+          "Audit spend for overlap and low incrementality: branded search that would convert anyway, retargeting aimed at people who already bought, and audiences duplicated across platforms. Test the largest items with holdouts where volume allows.",
       },
       {
         title: "Fix conversion before buying more traffic",
@@ -389,7 +389,7 @@ export const solutionPages: SolutionPage[] = [
       },
       {
         q: "Do we need incrementality tests?",
-        a: "If spend on a channel is meaningful, yes — at least periodically. Holdouts and geo tests are the most direct way to see what spend actually causes, and they change budget decisions more often than any attribution model does.",
+        a: "If spend on a channel is meaningful, then yes, at least periodically. Holdouts and geo tests are the most direct way to see what spend actually causes, and they change budget decisions more often than any attribution model does.",
       },
       {
         q: "Does lowering acquisition cost mean spending less?",
@@ -409,7 +409,7 @@ export const solutionPages: SolutionPage[] = [
     name: "Marketing Attribution",
     metaTitle: "Marketing Attribution Services You Can Make Decisions On",
     metaDescription:
-      "Marketing attribution built from clean tracking, CRM data and incrementality tests — so budget decisions rest on evidence your finance team will accept too.",
+      "Marketing attribution built from clean tracking, CRM data and incrementality tests, so budget decisions rest on evidence your finance team will accept too.",
     primaryQuery: "marketing attribution services",
     secondaryQueries: ["marketing attribution consultant", "multi-touch attribution services", "attribution modeling", "marketing measurement agency"],
     updated: "2026-09-29",
@@ -443,7 +443,7 @@ export const solutionPages: SolutionPage[] = [
       {
         title: "Choose methods for the decisions you make",
         detail:
-          "Multi-touch or position-based views for channel planning, self-reported attribution for word of mouth and private sharing that tracking can’t see, and marketing mix modeling where spend and history support it — each used for what it’s good at.",
+          "Multi-touch or position-based views suit channel planning. Self-reported attribution covers word of mouth and private sharing that tracking can’t see, and marketing mix modeling works where spend and history support it. We use each for what it’s good at.",
       },
       {
         title: "Test for causality",
@@ -453,7 +453,7 @@ export const solutionPages: SolutionPage[] = [
       {
         title: "Turn it into decisions",
         detail:
-          "A standing review where the numbers are read together and budget changes are agreed and logged — so measurement changes what the team does, not just what it reports.",
+          "In a standing review, the numbers are read together and budget changes are agreed on and logged, so measurement changes what the team does as well as what it reports.",
       },
     ],
     deliverables: [
@@ -480,7 +480,7 @@ export const solutionPages: SolutionPage[] = [
       },
       {
         q: "Do we need a dedicated attribution tool?",
-        a: "Sometimes, but rarely first. Most companies get more from fixing tracking, CRM fields and reporting in the tools they already have — GA4, their CRM and a warehouse or BI layer. We recommend a dedicated tool only when the gap is clear.",
+        a: "Sometimes, but rarely first. Most companies get more from fixing tracking, CRM fields and reporting in the tools they already have: GA4, their CRM and a warehouse or BI layer. We recommend a dedicated tool only when the gap is clear.",
       },
       {
         q: "How does privacy affect attribution?",
@@ -488,7 +488,7 @@ export const solutionPages: SolutionPage[] = [
       },
       {
         q: "How long until attribution is reliable?",
-        a: "Tracking and CRM fixes usually take weeks to a quarter, depending on complexity. Enough clean data for confident channel comparisons takes longer — often a full quarter after the fixes, and longer where sales cycles are long.",
+        a: "Tracking and CRM fixes usually take weeks to a quarter, depending on complexity. Enough clean data for confident channel comparisons takes longer, often a full quarter after the fixes and more where sales cycles are long.",
       },
       {
         q: "Will this satisfy our finance team?",
@@ -513,7 +513,7 @@ export const solutionPages: SolutionPage[] = [
     name: "Go-to-Market Strategy",
     metaTitle: "Go-to-Market Strategy Consultant for Launch & Expansion",
     metaDescription:
-      "Go-to-market strategy that turns positioning, pricing, channels and sales motion into a plan your teams can run — for a new product, segment or market.",
+      "Go-to-market strategy that turns positioning, pricing, channels and sales motion into a plan your teams can run for a new product, segment or market.",
     primaryQuery: "go to market strategy consultant",
     secondaryQueries: ["go to market strategy agency", "gtm strategy consulting", "go to market plan", "b2b go to market strategy"],
     updated: "2026-09-29",
@@ -524,7 +524,7 @@ export const solutionPages: SolutionPage[] = [
         "Launching a product, entering a market or moving into a new segment forces decisions about who to sell to, what to say, how to price and which channels to use. We help you make those decisions with evidence, then turn them into a plan marketing and sales can execute.",
     },
     outcome:
-      "A go-to-market plan built on clear choices: the segment and buyer you’re targeting first, the positioning that wins them, the motion — self-serve, sales-led or partner — that fits how they buy, the channels to test and in what order, and the metrics that decide whether to scale, adjust or stop. Owners, timelines and budgets are attached, and the first programs are live, not just planned. When the market answers differently than expected, the plan has a mechanism for changing course.",
+      "A go-to-market plan built on clear choices: the segment and buyer you’re targeting first, the positioning that wins them, and the self-serve, sales-led or partner motion that fits how they buy. It also sets which channels to test and in what order, and the metrics that decide whether to scale, adjust or stop. Owners, timelines and budgets are attached, and the first programs are already live. When the market answers differently than expected, the plan has a mechanism for changing course.",
     signs: [
       "You’re launching a new product and each team has a different idea of who it’s for",
       "Early customers came through founder networks and nothing repeatable has replaced them",
@@ -537,12 +537,12 @@ export const solutionPages: SolutionPage[] = [
       {
         title: "Understand the market and the buyer",
         detail:
-          "Customer and prospect interviews, win-loss analysis, a review of how alternatives position themselves and a look at search demand — to learn how buyers describe the problem and choose between options.",
+          "Interview customers and prospects, run a win-loss analysis, review how alternatives position themselves and look at search demand. The aim is to learn how buyers describe the problem and choose between options.",
       },
       {
         title: "Make the core choices",
         detail:
-          "Target segment and ideal customer profile, positioning, pricing and packaging inputs, and the sales motion — written down with the reasoning, so they can be revisited when the evidence changes.",
+          "The target segment and ideal customer profile, positioning, pricing and packaging inputs, and the sales motion are written down with the reasoning, so they can be revisited when the evidence changes.",
       },
       {
         title: "Design the channel plan",
@@ -552,7 +552,7 @@ export const solutionPages: SolutionPage[] = [
       {
         title: "Build the launch assets",
         detail:
-          "Messaging framework, website pages, sales narrative and enablement, and the first campaign — ready for teams to use on day one.",
+          "Teams get the messaging framework, website pages, sales narrative and enablement, and the first campaign, all ready to use on day one.",
       },
       {
         title: "Launch, learn and adjust",
@@ -581,7 +581,7 @@ export const solutionPages: SolutionPage[] = [
     faqs: [
       {
         q: "How is go-to-market strategy different from a marketing plan?",
-        a: "A marketing plan decides which campaigns to run. A go-to-market strategy decides who you’re selling to, what you’re selling them, how it’s priced and how it’s sold — the choices a marketing plan depends on. We do both, in that order.",
+        a: "A marketing plan decides which campaigns to run. A go-to-market strategy decides who you’re selling to, what you’re selling them, how it’s priced and how it’s sold, and the marketing plan depends on those choices. We do both, strategy first.",
       },
       {
         q: "How long does go-to-market strategy work take?",
@@ -589,7 +589,7 @@ export const solutionPages: SolutionPage[] = [
       },
       {
         q: "Do you help with pricing?",
-        a: "We bring pricing and packaging inputs — how buyers value the product, how alternatives are packaged and what the sales motion implies — and help structure the decision. Final pricing is a business call we support rather than make.",
+        a: "We help structure the pricing and packaging decision with inputs on how buyers value the product, how alternatives are packaged and what the sales motion implies. Final pricing is a business call we support rather than make.",
       },
       {
         q: "Can you help with international expansion?",
@@ -601,7 +601,7 @@ export const solutionPages: SolutionPage[] = [
       },
       {
         q: "Do you work with early-stage or established companies?",
-        a: "Both. Early-stage companies usually need to find their first repeatable segment and channel; established companies more often need to launch a new product or enter a new market without disrupting what already works. The method is the same — evidence, choices, tests — but the scope and the risks differ.",
+        a: "Both. Early-stage companies usually need to find their first repeatable segment and channel; established companies more often need to launch a new product or enter a new market without disrupting what already works. The method of evidence, choices and tests is the same, but the scope and the risks differ.",
       },
     ],
     related: {

@@ -119,7 +119,7 @@ export const miami: LocationPage = {
   faqs: [
     {
       q: "Is Spanish-language advertising in Miami cheaper than English?",
-      a: "Sometimes, but not reliably. In some categories fewer advertisers bid on Spanish terms, so clicks cost less; in legal, immigration and real estate, the Spanish auction is just as contested. The bigger gain is usually conversion — a prospect who searched in Spanish and lands on a page written in Spanish, with someone who answers in Spanish, is far more likely to become a client. We run the two languages as separate campaigns so their costs and results can be compared directly.",
+      a: "Sometimes, but not reliably. In some categories fewer advertisers bid on Spanish terms, so clicks cost less; in legal, immigration and real estate, the Spanish auction is just as contested. The bigger gain is usually conversion. A prospect who searched in Spanish and lands on a page written in Spanish, with someone who answers in Spanish, is far more likely to become a client. We run the two languages as separate campaigns so their costs and results can be compared directly.",
     },
     {
       q: "Can you market to buyers in Latin America?",
@@ -127,7 +127,7 @@ export const miami: LocationPage = {
     },
     {
       q: "Do you handle luxury real estate marketing?",
-      a: "Yes — including development launches, listing campaigns and brand work for brokerages. We pay attention to photography, site speed and licensing disclosures, which carry more weight in this category than anywhere else.",
+      a: "Yes, including development launches, listing campaigns and brand work for brokerages. We pay attention to photography, site speed and licensing disclosures, which carry more weight in this category than anywhere else.",
     },
   ],
   related: {

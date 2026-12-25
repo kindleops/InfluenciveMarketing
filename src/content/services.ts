@@ -17,7 +17,7 @@ export const services: Service[] = [
     name: "Brand",
     statement: "Make the company impossible to confuse.",
     summary:
-      "We define what you stand for, how you sound and how you look — then codify it into a system every team and surface can use.",
+      "We define what you stand for, how you sound and how you look, then codify it into a system every team and surface can use.",
     offerings: ["Brand strategy", "Positioning", "Messaging", "Visual identity", "Design systems", "Creative direction"],
     outcomes: ["Sharper positioning in a crowded category", "An identity built for digital first", "Guidelines that live in code, not PDFs"],
     engagement: "6–12 weeks · Foundation or rebrand",
@@ -41,7 +41,7 @@ export const services: Service[] = [
     name: "Product",
     statement: "Software that feels inevitable to use.",
     summary:
-      "Product strategy, UX and interface design for SaaS and internal platforms — carried through to production-grade front-end.",
+      "Product strategy, UX and interface design for SaaS and internal platforms, carried through to a production-grade front end.",
     offerings: ["Product strategy", "UX", "UI", "Design systems", "SaaS interfaces", "Prototypes", "Front-end implementation"],
     outcomes: ["Shorter time to first value", "A design system that speeds up every release", "Interfaces that reduce support load"],
     engagement: "Ongoing squads or 10–20 week programs",
@@ -89,7 +89,7 @@ export const services: Service[] = [
     name: "Automation",
     statement: "Give the team back its time.",
     summary:
-      "AI and workflow automation across marketing, sales and operations — designed with guardrails and measured in hours returned.",
+      "AI and workflow automation across marketing, sales and operations, designed with guardrails and measured in hours returned.",
     offerings: ["AI workflows", "Marketing automation", "Sales automation", "Internal tools", "Agent workflows", "Operational automation"],
     outcomes: ["Faster speed-to-lead", "Fewer manual handoffs", "Copilots that know your business"],
     engagement: "Sprint-based · 3–10 weeks per system",
@@ -99,7 +99,7 @@ export const services: Service[] = [
     id: "transformation",
     index: "08",
     name: "Transformation",
-    statement: "Rebuild the digital core — without stopping the business.",
+    statement: "Rebuild the digital core without stopping the business.",
     summary:
       "End-to-end modernization of how a company presents, sells and operates online. Strategy, platforms and change, sequenced.",
     offerings: ["Digital strategy", "System modernization", "Growth infrastructure", "Internal platforms", "End-to-end transformation"],

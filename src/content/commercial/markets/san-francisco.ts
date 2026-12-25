@@ -24,7 +24,7 @@ export const sanFrancisco: LocationPage = {
     eyebrow: "San Francisco Bay Area · California",
     title: ["San Francisco marketing for buyers", "who read the docs"],
     lead:
-      "Bay Area companies sell to some of the most skeptical evaluators there are — engineers, finance leads, security reviewers. For software, fintech and AI teams here, we build positioning, search and paid programs judged by pipeline rather than impressions.",
+      "Bay Area companies sell to some of the most skeptical evaluators there are: engineers, finance leads and security reviewers. For software, fintech and AI teams here, we build positioning, search and paid programs judged by pipeline rather than impressions.",
   },
   market: {
     heading: "Where software sells to software.",
@@ -53,7 +53,7 @@ export const sanFrancisco: LocationPage = {
     {
       title: "Account-based paid social for enterprise",
       detail:
-        "For large deals, LinkedIn campaigns aimed at named accounts and roles usually matter more than broad search — and only pay off when CRM data shows which of those accounts actually progressed.",
+        "For large deals, LinkedIn campaigns aimed at named accounts and roles usually matter more than broad search, but they only pay off when CRM data shows which of those accounts progressed.",
     },
   ],
   sectors: [
@@ -108,14 +108,14 @@ export const sanFrancisco: LocationPage = {
     heading: "Built around sprints, pipeline and the board plan.",
     body: [
       "Engagements keep Pacific working hours and borrow the rhythm software teams already use. A weekly working session with product marketing or growth sits next to your sprint planning, so a launch, a pricing change or a new integration shows up in search and paid programs the week it ships. A short written update each week covers pipeline sourced and influenced, experiments running and anything blocked, posted in a shared Slack channel or wiki where the rest of the company can read it.",
-      "Decisions are logged in writing: what changed, why, and what would make us reverse it — a record a technical founder or a CFO can check on their own time. Messaging that touches security, compliance or model capabilities goes through your product and legal reviewers before it runs. We work alongside your sales and SDR teams on account lists, handoff rules and which opportunities count, and the monthly review reconciles marketing numbers with the CRM. Each quarter we step back with leadership to reset priorities against pipeline targets and the board plan.",
+      "Decisions are logged in writing: what changed, why, and what would make us reverse it. A technical founder or a CFO can check that record on their own time. Messaging that touches security, compliance or model capabilities goes through your product and legal reviewers before it runs. We work alongside your sales and SDR teams on account lists, handoff rules and which opportunities count, and the monthly review reconciles marketing numbers with the CRM. Each quarter we step back with leadership to reset priorities against pipeline targets and the board plan.",
     ],
   },
   services: ["seo", "content-marketing", "paid-media", "marketing-analytics"],
   faqs: [
     {
       q: "How long does SEO take in a crowded software category?",
-      a: "Longer than paid, and longer here than in most markets, because well-funded rivals have years of content and links. Bottom-of-funnel pages — comparisons, integrations, pricing and alternatives — can start earning qualified visits within a few months. Broad category terms usually take the better part of a year, which is why we pair search with paid programs that produce pipeline while organic compounds.",
+      a: "Longer than paid, and longer here than in most markets, because well-funded rivals have years of content and links. Bottom-of-funnel pages on comparisons, integrations, pricing and alternatives can start earning qualified visits within a few months. Broad category terms usually take the better part of a year, which is why we pair search with paid programs that produce pipeline while organic compounds.",
     },
     {
       q: "Do you work with companies selling to enterprise?",

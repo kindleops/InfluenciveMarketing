@@ -27,7 +27,6 @@ export function WorkflowsPage() {
       lead="Workflows across the tools you already pay for, in n8n, Make, Zapier or code, with retries, safe repeats and an owner for every failure."
       aside={{ label: "Which platform?", href: "#platform" }}
       demo={<WorkflowDemo />}
-      light="left"
       close={{ title: "Which process needs a push?", lead: "Tell us the steps and the tools. We reply with what we would remove and automate." }}
     >
       <Workflows />

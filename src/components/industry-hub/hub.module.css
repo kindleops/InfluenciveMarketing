@@ -5,7 +5,7 @@
  */
 .wrap {
   position: relative;
-  max-width: 1200px;
+  max-width: calc(var(--container) + 2 * var(--gutter));
   margin: 0 auto;
   padding: 0 var(--k-gutter);
 }
@@ -200,7 +200,7 @@
   background: radial-gradient(closest-side, rgb(255 244 222 / 0.9), rgb(255 244 222 / 0));
 }
 .connectWrap {
-  max-width: 1200px;
+  max-width: calc(var(--container) + 2 * var(--gutter));
   margin: 0 auto;
   padding: 0 var(--k-gutter);
   display: grid;
@@ -398,7 +398,7 @@
   border-top: 1px solid var(--k-line);
 }
 .qWrap {
-  max-width: 1200px;
+  max-width: calc(var(--container) + 2 * var(--gutter));
   margin: 0 auto;
   padding: 0 var(--k-gutter);
   display: grid;
@@ -458,7 +458,7 @@
   background: radial-gradient(closest-side, rgb(240 212 166 / 0.09), rgb(240 212 166 / 0));
 }
 .closeWrap {
-  max-width: 1200px;
+  max-width: calc(var(--container) + 2 * var(--gutter));
   margin: 0 auto;
   padding: 0 var(--k-gutter);
 }

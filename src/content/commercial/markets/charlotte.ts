@@ -29,7 +29,7 @@ export const charlotte: LocationPage = {
   market: {
     heading: "Finance at the center, growth at the edges.",
     body: [
-      "Charlotte is one of the country’s major banking centers. Large national banks are headquartered or have major operations uptown, and around them has grown a network of fintech companies, asset managers, insurers and the legal and consulting firms that serve them. Energy, healthcare systems, logistics and motorsports — with many racing teams around Concord and Mooresville — round out the economy.",
+      "Charlotte is one of the country’s major banking centers. Large national banks are headquartered or have major operations uptown, and around them has grown a network of fintech companies, asset managers, insurers and the legal and consulting firms that serve them. Energy, healthcare systems, logistics and motorsports round out the economy, with many racing teams around Concord and Mooresville.",
       "The metro straddles the state line. Fort Mill and Rock Hill in South Carolina are part of daily life here, and many residents live in one state and work in the other. Lake Norman to the north and Ballantyne to the south anchor affluent suburbs that keep expanding.",
       "For growth, that creates two practical constraints. Financial-services marketing faces heavy review, so speed comes from building compliance into the process rather than fighting it. And any local business serving the whole region has to account for two sets of state rules and two sets of licenses.",
     ],
@@ -114,7 +114,7 @@ export const charlotte: LocationPage = {
   faqs: [
     {
       q: "How long does it take to rank in Charlotte for financial-advisor or wealth-management searches?",
-      a: "Longer than in most categories, because banks and large advisory firms already hold strong positions and every page takes time to clear review. Narrower searches — a specific planning need, a suburb such as Ballantyne or Lake Norman, a question prospects ask before they book — usually move first, often within a few months. We plan a steady pipeline of pre-approved content so review time does not stall the program, and use paid search to test which topics bring in qualified conversations before investing in pages for them.",
+      a: "Longer than in most categories, because banks and large advisory firms already hold strong positions and every page takes time to clear review. Narrower searches usually move first, often within a few months. They cover a specific planning need, a suburb such as Ballantyne or Lake Norman, or a question prospects ask before they book. We plan a steady pipeline of pre-approved content so review time does not stall the program, and use paid search to test which topics bring in qualified conversations before investing in pages for them.",
     },
     {
       q: "Can you work with our compliance team?",

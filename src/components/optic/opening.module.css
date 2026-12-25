@@ -1,0 +1,169 @@
+/*
+ * The photographed opening (Opening.tsx). From 70em the picture is the whole
+ * first screen and the words stand in its quiet part; below that the words
+ * come first and the tall frame runs in under them.
+ */
+.opening {
+  display: grid;
+  padding-block: 0;
+  overflow: clip;
+}
+.scene,
+.words {
+  grid-area: 1 / 1;
+}
+.scene {
+  position: relative;
+  z-index: -1;
+  overflow: hidden;
+}
+.still,
+.still img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.still img {
+  object-fit: cover;
+}
+.words {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+.title {
+  margin-top: 0.12em;
+}
+.lead {
+  margin-top: clamp(1.1rem, 0.8rem + 0.9vw, 1.75rem);
+  max-width: 21em;
+}
+.actions {
+  margin-top: clamp(1.6rem, 1.2rem + 1.2vw, 2.5rem);
+}
+.note {
+  color: var(--ink-3);
+}
+
+/* The lights come up once, over a picture that is already there. */
+@media (prefers-reduced-motion: no-preference) {
+  .still img {
+    animation: settle 1.9s var(--e-settle) both;
+  }
+  .opening[data-light="night"] .scene::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: #08080b;
+    opacity: 0;
+    pointer-events: none;
+    animation: lights 1.5s var(--e-fade) both;
+  }
+}
+@keyframes settle {
+  from {
+    transform: scale(1.035);
+  }
+}
+@keyframes lights {
+  from {
+    opacity: 0.5;
+  }
+}
+
+/* ---- The whole screen ---------------------------------------------------- */
+@media (min-width: 70em) {
+  .opening {
+    min-height: clamp(41rem, 100svh, 66rem);
+  }
+  .scene {
+    position: absolute;
+    inset: 0;
+  }
+  /* Past the width of the picture it keeps to the right, and its own ground carries on to the left. */
+  .still {
+    position: absolute;
+    inset: 0 0 0 auto;
+    width: min(100%, 132rem);
+  }
+  .still img {
+    object-position: 100% 50%;
+    transform-origin: 78% 55%;
+  }
+  .words {
+    justify-content: center;
+    padding-block: calc(var(--header-h) + 2rem) 3.5rem;
+  }
+  .opening[data-place="low"] .words {
+    justify-content: flex-end;
+    padding-bottom: clamp(3.5rem, 7vh, 6rem);
+  }
+  .opening[data-place="high"] .words {
+    justify-content: flex-start;
+    padding-top: calc(var(--header-h) + clamp(2.5rem, 9vh, 6rem));
+  }
+  .words > * {
+    max-width: 40vw;
+  }
+  .note {
+    position: absolute;
+    bottom: clamp(1.75rem, 4vh, 2.75rem);
+    max-width: 26rem;
+  }
+  .opening[data-place="low"] .note {
+    position: static;
+    margin-top: 1.75rem;
+  }
+}
+
+/* ---- Words first, then the tall frame ------------------------------------ */
+@media (max-width: 69.9375em) {
+  .opening {
+    grid-template-rows: auto auto;
+  }
+  .words {
+    grid-area: 1 / 1;
+    padding-top: calc(var(--header-h) + clamp(0.5rem, 2vw, 2.5rem));
+  }
+  /* The upper fifth of the tall frame is its ground: the last lines may stand on it. */
+  .scene {
+    grid-area: 2 / 1;
+    aspect-ratio: 5 / 6;
+    margin-top: clamp(-9rem, -11vw, -2rem);
+  }
+  .still img {
+    transform-origin: 50% 70%;
+  }
+  .note {
+    display: none;
+  }
+}
+/* An upright tablet has the width for a larger title than a phone's. */
+@media (min-width: 43.75em) and (max-width: 69.9375em) {
+  .title {
+    max-width: 14ch !important;
+  }
+  .scene {
+    aspect-ratio: 1 / 1;
+  }
+}
+/* A phone on its side: words and picture stand beside each other. */
+@media (max-width: 69.9375em) and (orientation: landscape) and (max-height: 32em) {
+  .opening {
+    grid-template: auto / minmax(0, 1fr) minmax(0, 1fr);
+  }
+  .words {
+    grid-area: 1 / 1;
+    padding-block: calc(var(--header-h) + 0.5rem) 2rem;
+  }
+  .scene {
+    grid-area: 1 / 2;
+    aspect-ratio: auto;
+    margin-top: 0;
+  }
+}
+@media (forced-colors: active) {
+  .opening {
+    forced-color-adjust: none;
+  }
+}

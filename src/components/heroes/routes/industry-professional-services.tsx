@@ -74,7 +74,7 @@ export default function Hero({ data }: { data: HeroData }) {
               <span>Inquiry · No. 0417</span>
               <span>9:14 am</span>
             </div>
-            <p className={s.cardTitle}>Minority stake sale — valuation and process</p>
+            <p className={s.cardTitle}>Minority stake sale: valuation and process</p>
             <ul className={s.rows}>
               <li>
                 <span>From</span>Mara Ellison, Finch Row Bakeries

@@ -70,7 +70,7 @@ export default function Hero({ data }: { data: HeroData }) {
 
   return (
     <section aria-labelledby="page-title" className={s.hero} style={HERO_SERIFS}>
-      <Backdrop lightTop="46%" />
+      <Backdrop />
       <GlowFrame className={s.glow}>
       <div className={s.sheet} data-grid={grid ? "on" : "off"}>
         <div className={s.folio}>

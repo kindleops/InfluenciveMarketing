@@ -60,7 +60,7 @@
 
 .intro {
   position: relative;
-  max-width: 1200px;
+  max-width: calc(var(--container) + 2 * var(--gutter));
   margin: 0 auto;
   padding: 0 var(--k-gutter, 24px);
   display: grid;

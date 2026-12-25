@@ -1,16 +1,8 @@
 import type { ReactNode } from "react";
-import { notFound } from "next/navigation";
-import { Index, Queries } from "@/components/bench/seo/Lower";
-import lower from "@/components/bench/seo/lower.module.css";
-import hero from "@/components/bench/seo/hero.module.css";
-import { CloseLight, Headline, Page, rise } from "@/components/kit/Kit";
-import { Backdrop, GlowFrame } from "@/components/premium/Premium";
-import pm from "@/components/premium/premium.module.css";
-import { JsonLd } from "@/components/seo/JsonLd";
-import { Button } from "@/components/ui/Button";
-import { DISCIPLINE_NEED } from "@/seo/accents";
-import { breadcrumbLd, faqLd, serviceLd } from "@/seo/jsonld";
-import { answersForService, combosFor, industryBySlug, resolveRelated, serviceBySlug } from "@/seo/registry";
+import { Page } from "@/components/kit/Kit";
+import { FilmOpening } from "@/components/optic/FilmOpening";
+import { ServicePage } from "@/components/optic/ServicePage";
+import { startHref } from "@/components/optic/service";
 import { Scope, type Area } from "./Scope";
 import s from "./page.module.css";
 
@@ -61,54 +53,22 @@ export type GrowthDef = {
 };
 
 const PARTNER = { label: "How to choose the right partner", href: "/guides/how-to-choose-a-marketing-agency" };
-const dedupe = (links: { label: string; href: string }[]) => links.filter((l, i) => links.findIndex((m) => m.href === l.href) === i);
 
 export function GrowthPage({ def }: { def: GrowthDef }) {
-  const p = serviceBySlug(def.slug);
-  if (!p) notFound();
-  const path = `/services/${p.slug}`;
-  const start = `/start?need=${DISCIPLINE_NEED[p.discipline]}&from=${encodeURIComponent(path)}`;
-  const linked = resolveRelated(p.related, path);
-  const industries = combosFor({ service: p.slug }).map((c) => ({ label: industryBySlug(c.industry)!.name, href: `/services/${c.service}/${c.industry}` }));
-  const related = linked.map((e) => ({ label: e.title, href: e.path }));
-  const answers = answersForService(p.slug).map((a) => ({ label: a.question, href: `/answers/${a.slug}` }));
-  const titleId = `${p.slug}-title`;
-
+  const start = startHref(def.slug, true);
   return (
-    <>
-      <JsonLd data={serviceLd({ name: p.name, description: p.metaDescription, path, serviceType: p.name })} />
-      <JsonLd
-        data={breadcrumbLd([
-          { name: "Home", path: "/" },
-          { name: "Services", path: "/services" },
-          { name: p.name, path },
-        ])}
-      />
-      <JsonLd data={faqLd(p.faqs)} />
+    <ServicePage
+      slug={def.slug}
+      start={start}
+      reading={[...(def.reading ?? []), PARTNER]}
+      close={def.close}
+      opening={
+        <FilmOpening title={def.title} lead={def.lead} aside={{ label: def.toolLink, href: "#tool" }} href={start}>
+          {def.film}
+        </FilmOpening>
+      }
+    >
       <Page>
-        <section className={hero.hero} aria-labelledby={titleId} data-light="silver">
-          <Backdrop />
-          <div className={hero.wrap}>
-            <h1 id={titleId} className={hero.h1}>
-              <Headline text={def.title} />
-            </h1>
-            <p className={`${hero.lead} ${pm.rise}`} style={rise(2)}>
-              {def.lead}
-            </p>
-            <div className={`${hero.actions} ${pm.rise}`} style={rise(3)}>
-              <Button href={start} arrow>
-                Start a project
-              </Button>
-              <a href="#tool" className={hero.link}>
-                {def.toolLink}
-              </a>
-            </div>
-            <div className={hero.product}>
-              <GlowFrame className={hero.frame}>{def.film}</GlowFrame>
-            </div>
-          </div>
-        </section>
-
         {def.feature}
 
         <section className={s.toolSection} data-layout={def.tool.layout} id="tool" aria-labelledby="tool-title" data-light="cobalt" data-light-at="right">
@@ -143,41 +103,7 @@ export function GrowthPage({ def }: { def: GrowthDef }) {
             </div>
           </div>
         </section>
-
-        <section className={lower.faq} id="faq" aria-labelledby="faq-title">
-          <div className={`${lower.wrap} ${lower.faqGrid}`}>
-            <h2 id="faq-title" className={lower.faqTitle}>
-              Questions
-            </h2>
-            <Queries faqs={p.faqs} ask={start} />
-          </div>
-        </section>
-
-        <Index
-          id="more"
-          title="Keep reading"
-          groups={[
-            { label: "By industry", links: industries },
-            { label: "Related", links: dedupe([...related, ...(def.reading ?? []), PARTNER, { label: "All services", href: "/services" }]) },
-            { label: "Answers", links: [...answers, { label: "All answers", href: "/answers" }] },
-          ]}
-        />
-
-        <section className={lower.close} aria-labelledby="close-title" data-page-close="" data-light="matte">
-          <CloseLight />
-          <div className={`${lower.wrap} ${lower.closeGrid}`}>
-            <div>
-              <h2 id="close-title" className={`${lower.closeTitle} ${pm.ink}`}>
-                {def.close.title}
-              </h2>
-              <p className={lower.closeLead}>{def.close.lead}</p>
-            </div>
-            <Button href={start} size="lg" arrow>
-              Start a project
-            </Button>
-          </div>
-        </section>
       </Page>
-    </>
+    </ServicePage>
   );
 }

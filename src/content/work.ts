@@ -226,7 +226,7 @@ const CONCEPT_EVIDENCE: WorkEvidence = {
   support: "An engagement model written by the studio. It describes a plan, not delivered work: no client is named and no result is claimed.",
 };
 
-const TODO = "TODO — needs description and evidence from the owner";
+const TODO = "TODO: needs description and evidence from the owner";
 
 /** A product named by the owner but not yet described. Never published until filled in. */
 const draftProduct = (slug: string, title: string, kind: "product" | "internal" | "showcase" = "product", services: string[] = []): WorkItem => ({
@@ -372,7 +372,7 @@ export const allWork: WorkItem[] = [
       { step: "Build", detail: "Headless site with performance budgets, analytics and experimentation baked in." },
     ],
     system: [
-      { name: "Positioning architecture", detail: "Category, value and proof — one source for every team." },
+      { name: "Positioning architecture", detail: "Category, value and proof in one source for every team." },
       { name: "Identity system", detail: "Type, color, motion and layout principles, codified as tokens." },
       { name: "Design system in code", detail: "The same components power the site, decks and product marketing." },
       { name: "Conversion paths", detail: "Intent-specific journeys for each buyer profile." },

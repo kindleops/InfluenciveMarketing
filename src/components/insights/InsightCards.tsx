@@ -18,7 +18,7 @@ export function InsightCards({ items }: { items: Insight[] }) {
         const [c1, c2, c3] = palettes[a.category];
         return (
           <li key={a.slug} data-reveal="up" style={{ "--reveal-delay": `${i * 90}ms` } as CSSProperties}>
-            <Link href={`/insights/${a.slug}`} className={styles.card} data-cursor="Read">
+            <Link href={`/insights/${a.slug}`} className={styles.card}>
               <div className={styles.cover} style={{ "--c1": c1, "--c2": c2, "--c3": c3, "--seed": i } as CSSProperties}>
                 <span className={styles.l1} aria-hidden="true" />
                 <span className={styles.l2} aria-hidden="true" />

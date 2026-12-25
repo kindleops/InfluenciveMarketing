@@ -1,17 +1,13 @@
 import type { Metadata } from "next";
-import { Fragment } from "react";
 import { pageMetadata } from "@/seo/site";
-import Link from "next/link";
 import { ServiceMap } from "@/components/bench/eng/index/ServiceMap";
 import { SystemDemo } from "@/components/bench/eng/index/System";
-import hero from "@/components/bench/eng/hero.module.css";
 import l from "@/components/bench/eng/lower.module.css";
 import x from "@/components/bench/eng/index/index.module.css";
-import { CloseLight, Page, rise } from "@/components/kit/Kit";
-import { Backdrop, GlowFrame } from "@/components/premium/Premium";
-import pm from "@/components/premium/premium.module.css";
+import { Page } from "@/components/kit/Kit";
+import { FilmOpening } from "@/components/optic/FilmOpening";
+import { Close, Optic } from "@/components/optic/Optic";
 import { JsonLd } from "@/components/seo/JsonLd";
-import { Button } from "@/components/ui/Button";
 import { servicesMenu } from "@/config/navigation";
 import { breadcrumbLd } from "@/seo/jsonld";
 import { allEntries, published } from "@/seo/registry";
@@ -85,67 +81,38 @@ export default function ServicesPage() {
           { name: "Services", path: "/services" },
         ])}
       />
-      <Page>
-        <section className={hero.hero} aria-labelledby="services-title" data-light="silver">
-          <Backdrop />
-          <div className={hero.wrap}>
-            <h1 id="services-title" className={hero.h1}>
-              {["Build it.", "Automate it.", "Grow it."].map((t) => (
-                <Fragment key={t}>
-                  <span className={hero.whole}>{t}</span>{" "}
-                </Fragment>
-              ))}
-            </h1>
-            <p className={`${hero.lead} ${pm.rise}`} style={rise(2)}>
-              The software your team works in, the automation that takes work off it, and the demand that keeps it busy. One piece or the whole system.</p>
-            <div className={`${hero.actions} ${pm.rise}`} style={rise(3)}>
-              <Button href="/start?from=/services" arrow>
-                Start a project
-              </Button>
-              <Link href="/architect" className={hero.link}>
-                Scope it in a few questions
-              </Link>
-            </div>
-            <div className={hero.product}>
-              <GlowFrame className={hero.frame}>
-                <SystemDemo />
-              </GlowFrame>
-            </div>
-          </div>
-        </section>
+      <Optic>
+        <FilmOpening
+          id="services-title"
+          title={["Build it.", "Automate it.", "Grow it."]}
+          lead="The software your team works in, the automation that takes work off it, and the demand that keeps it busy. One piece or the whole system."
+          aside={{ label: "Scope it in a few questions", href: "/architect" }}
+          href="/start?from=/services"
+        >
+          <SystemDemo />
+        </FilmOpening>
 
-        <section className={x.all} id="all" aria-labelledby="all-title">
-          <div className={l.wrap}>
-            <div className={x.head}>
-              <h2 id="all-title" className={l.title}>
-                Every service, by what it does
-              </h2>
-              <p className={x.lead}>Each one stands alone. Together they run on the same data, the way they do for the roaster above.</p>
+        <Page>
+          <section className={x.all} id="all" aria-labelledby="all-title">
+            <div className={l.wrap}>
+              <div className={x.head}>
+                <h2 id="all-title" className={l.title}>
+                  Every service, by what it does
+                </h2>
+                <p className={x.lead}>Each one stands alone. Together they run on the same data, the way they do for the roaster above.</p>
+              </div>
+              <ServiceMap
+                groups={[
+                  ...all.map((g) => ({ title: g.title, line: GROUPS[g.title], items: g.items.map((i) => ({ ...i, thesis: LINES[i.slug] })) })),
+                  ...(rest.length ? [{ title: "More", line: "Brand, content and lifecycle.", items: rest.map((e) => ({ slug: e.path.replace("/services/", ""), href: e.path, label: e.title })) }] : []),
+                ]}
+              />
             </div>
-            <ServiceMap
-              groups={[
-                ...all.map((g) => ({ title: g.title, line: GROUPS[g.title], items: g.items.map((i) => ({ ...i, thesis: LINES[i.slug] })) })),
-                ...(rest.length ? [{ title: "More", line: "Brand, content and lifecycle.", items: rest.map((e) => ({ slug: e.path.replace("/services/", ""), href: e.path, label: e.title })) }] : []),
-              ]}
-            />
-          </div>
-        </section>
+          </section>
+        </Page>
 
-        <section className={l.close} aria-labelledby="close-title" data-page-close="" data-light="matte">
-          <CloseLight />
-          <div className={`${l.wrap} ${l.closeGrid}`}>
-            <div>
-              <h2 id="close-title" className={`${l.title} ${pm.ink}`}>
-                Not sure which piece you need?
-              </h2>
-              <p className={l.closeLead}>Tell us what you are building or trying to change. We reply with where we would start.</p>
-            </div>
-            <Button href="/start?from=/services" size="lg" arrow>
-              Start a project
-            </Button>
-          </div>
-        </section>
-      </Page>
+        <Close title="Not sure which piece you need?" lead="Tell us what you are building or trying to change. We reply with where we would start." href="/start?from=/services" sun={62} />
+      </Optic>
     </>
   );
 }

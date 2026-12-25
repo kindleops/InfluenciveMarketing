@@ -1,6 +1,5 @@
 import { HeroCrumbs } from "@/components/landing/HeroCrumbs";
 import { Button } from "@/components/ui/Button";
-import { HEAD_FACE } from "@/components/ui/Typography";
 import s from "./AboutHero.module.css";
 
 type Link2 = { label: string; href: string };
@@ -11,7 +10,7 @@ export function AboutHero({ title, lead, primary, secondary }: { title: [string,
     <section aria-labelledby="page-title" className={s.hero}>
       <div className={`container ${s.frame}`}>
         <HeroCrumbs crumbs={[{ name: "About", path: "/about" }]} className={s.crumbs} />
-        <h1 id="page-title" className={`${s.title} ${HEAD_FACE}`}>
+        <h1 id="page-title" className={`${s.title}`}>
           <span>{title[0]}</span> <span>{title[1]}</span>
         </h1>
         <div className={s.line} aria-hidden="true" />

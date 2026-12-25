@@ -6,7 +6,7 @@ import { PointOfView } from "@/components/home/PointOfView";
 import { ProjectCTA } from "@/components/home/ProjectCTA";
 import { ProofSection } from "@/components/proof/Proof";
 import { SectionHeading } from "@/components/ui/Typography";
-import { AmbientGlow, Section } from "@/components/ui/Surface";
+import { Section } from "@/components/ui/Surface";
 import styles from "./page.module.css";
 
 export const metadata: Metadata = pageMetadata({
@@ -48,7 +48,6 @@ export default function AboutPage() {
       />
 
       <Section tone="void" labelledBy="nature-title">
-        <AmbientGlow color="brand" size={1000} x="50%" y="50%" intensity={0.07} />
         <SectionHeading
           id="nature-title"
           layout="split"

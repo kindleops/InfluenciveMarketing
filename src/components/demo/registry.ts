@@ -59,14 +59,14 @@ export const DEMOS: Record<DemoId, DemoCopy> = {
     id: "agents",
     eyebrow: "See the work",
     title: ["A team of agents,", "on one objective."],
-    lead: "Give the system a business objective and watch specialised agents plan, research, draft and verify it together — with tool calls, shared context, guardrails and a person approving anything that leaves the building.",
+    lead: "Give the system a business objective and watch specialized agents plan, research, draft and verify it together, with tool calls, shared context and guardrails. A person approves anything that leaves the building.",
     try: ["Pick an objective and start the run.", "Inspect any agent's tool calls and outputs.", "Approve or send back the draft at the approval gate and see the run respond."],
   },
   workflow: {
     id: "workflow",
     eyebrow: "See the work",
     title: ["An inquiry arrives.", "Eight systems respond."],
-    lead: "A new customer inquiry triggers a connected process: validation, the CRM, enrichment, classification, routing, a drafted reply, a scheduled follow-up and reporting — with retries and branches where real processes need them.",
+    lead: "A new customer inquiry triggers a connected process: validation, the CRM, enrichment, classification, routing, a drafted reply, a scheduled follow-up and reporting. It has retries and branches where real processes need them.",
     try: ["Send an example inquiry through the workflow.", "Select any node to inspect what went in, what came out and how long it took.", "Switch the inquiry to see the branches: a duplicate, a large deal, an enrichment outage."],
   },
   seo: {
@@ -80,7 +80,7 @@ export const DEMOS: Record<DemoId, DemoCopy> = {
     id: "integrations",
     eyebrow: "See the work",
     title: ["Integrations that", "survive real traffic."],
-    lead: "An integration lab: pick an event and inspect the signed request, the transformation, the response and the resulting state across connected systems — including the failures resilient integrations are built for.",
+    lead: "In this integration lab, pick an event and inspect the signed request, the transformation, the response and the resulting state across connected systems, including the failures resilient integrations are built for.",
     try: ["Pick an event and send it.", "Inspect headers, signatures, payloads and the mapped record.", "Trigger a rate limit, a bad signature or a timeout and watch the retry and idempotency logic respond."],
   },
   fullstack: {
@@ -94,14 +94,14 @@ export const DEMOS: Record<DemoId, DemoCopy> = {
     id: "analytics",
     eyebrow: "See the work",
     title: ["Raw events in.", "Decisions out."],
-    lead: "Example data moves from sources through validation and transformation into metrics, segments and an executive view — with anomaly detection and recommendations that cite the numbers behind them.",
+    lead: "Example data moves from sources through validation and transformation into metrics, segments and an executive view, with anomaly detection and recommendations that cite the numbers behind them.",
     try: ["Filter by channel, region or period and watch every chart recalculate.", "Open the pipeline to see rows rejected at validation and why.", "Select the anomaly to see how it was detected."],
   },
   design: {
     id: "design",
     eyebrow: "See the work",
     title: ["From research", "to a working screen."],
-    lead: "Follow one product screen from research findings through information architecture, flows and wireframes to the design system, the finished interface and a working prototype — with the decision behind each change.",
+    lead: "Follow one product screen from research findings through information architecture, flows and wireframes to the design system, the finished interface and a working prototype. Each change shows the decision behind it.",
     try: ["Move between research, structure, wireframe, design and prototype.", "Open any decision to see the finding it answers.", "Use the prototype at desktop and phone sizes."],
   },
   brand: {
@@ -115,7 +115,7 @@ export const DEMOS: Record<DemoId, DemoCopy> = {
     id: "aeo",
     eyebrow: "AI search visibility",
     title: ["Made easy for answer", "engines to understand."],
-    lead: "See how a business's information is reorganized into clear entities, structured data and answer-ready content — and how an illustrative AI answer could change as a result. A simulation: nobody controls what external AI systems say.",
+    lead: "See how a business's information is reorganized into clear entities, structured data and answer-ready content, and how an illustrative AI answer could change as a result. A simulation: nobody controls what external AI systems say.",
     try: ["Compare the page before and after restructuring.", "Inspect the entity graph and the structured data.", "Ask a sample question and compare the illustrative answers and citations."],
   },
   cloud: {

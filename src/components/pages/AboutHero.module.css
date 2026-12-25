@@ -41,7 +41,7 @@
 .title {
   margin-top: auto;
   padding-top: clamp(2rem, 1rem + 5vh, 5rem);
-  font-family: var(--s3-archivo, var(--font-sans));
+  font-family: var(--font-sans);
   font-weight: 560;
   font-variation-settings: "wdth" 88;
   font-size: clamp(2.9rem, 1rem + 7.3vw, 8.4rem);

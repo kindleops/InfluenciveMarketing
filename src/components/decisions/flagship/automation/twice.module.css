@@ -56,7 +56,7 @@
   letter-spacing: -0.056em;
 }
 .h2 span {
-  color: var(--env-em);
+  color: inherit;
 }
 .lead {
   font-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
@@ -844,7 +844,7 @@
   }
   /* Here the heading reaches the light. */
   .h2 span {
-    color: #d6d4ee;
+    color: inherit;
   }
   .panel {
     order: 2;

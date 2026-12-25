@@ -46,7 +46,7 @@ const HOST = "calderridge.example.com";
 const PAGE_URL = `https://${HOST}/services/commercial-hvac-maintenance`;
 const ORG_ID = `https://${HOST}/#org`;
 const PERSON_ID = `https://${HOST}/about#dana-whitlock`;
-const SIM_LABEL = "Simulation — not output from any real AI system; inclusion is never guaranteed";
+const SIM_LABEL = "Simulation, not output from any real AI system; inclusion is never guaranteed";
 
 /* ---- The page, before and after ----------------------------------------- */
 
@@ -67,7 +67,7 @@ const QA: { id: string; anchor: string; q: string; a: string }[] = [
   { id: "a-qa4", anchor: "refrigerant-certification", q: "Are your technicians certified for refrigerant work?", a: "Yes. Every field technician holds EPA Section 608 Universal certification, the federal credential for servicing equipment that contains refrigerant [2]." },
 ];
 
-const SOURCES = ["ASHRAE/ACCA Standard 180 — inspection and maintenance of commercial HVAC systems", "US EPA — Section 608 technician certification"];
+const SOURCES = ["ASHRAE/ACCA Standard 180, inspection and maintenance of commercial HVAC systems", "US EPA, Section 608 technician certification"];
 const strip = (t: string) => t.replace(/ \[\d\]/g, "");
 
 /* JSON-LD built from the same data the page shows, so markup and visible text cannot drift. */
@@ -208,7 +208,7 @@ const QUESTIONS: Record<QId, { short: string; prompt: string; intent: string; ne
     before: { text: "There is not enough consistent information to answer this. The business's site mentions certifications without naming them, and the business appears under several names.", cites: [], passages: ["b-p3", "b-p1"], note: "“All the right certifications” names none." },
     after: {
       text: "Its service page states that every field technician holds EPA Section 608 Universal certification, and the page is reviewed by Service Director Dana Whitlock [1]. The page links to the EPA's description of that certification [2].",
-      cites: [{ n: 1, label: `${HOST} › #refrigerant-certification` }, { n: 2, label: "US EPA — Section 608 (linked from the page)" }],
+      cites: [{ n: 1, label: `${HOST} › #refrigerant-certification` }, { n: 2, label: "US EPA, Section 608 (linked from the page)" }],
       passages: ["a-qa4", "a-rev", "a-src"],
       note: "A named credential, a named reviewer and a source.",
     },
@@ -305,7 +305,7 @@ function PageDoc({ version, layers, hl, showEnts }: { version: Version; layers: 
             Welcome to <E>CalderRidge HVAC</E>! Our passionate team goes above and beyond to keep your building comfortable all year round. Whatever you need, we&apos;ve got the solutions.
           </p>
           <p data-hl={hl["b-p2"]}>
-            From rooftop units to the big chillers, we do it all. Call <E>Calder Mech</E> today and ask about our maintenance plans — available across the region at a great price.
+            From rooftop units to the big chillers, we do it all. Call <E>Calder Mech</E> today and ask about our maintenance plans, available across the region at a great price.
           </p>
           <p data-hl={hl["b-p3"]}>Our techs hold all the right certifications, and our response times are some of the fastest around. Proudly serving Millbrook and surrounding areas since way back.</p>
           {oldFoot}

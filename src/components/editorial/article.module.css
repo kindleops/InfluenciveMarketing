@@ -15,19 +15,6 @@
   padding-top: calc(var(--header-h) + clamp(2rem, 1rem + 4vh, 4.5rem));
   padding-bottom: clamp(2.5rem, 1.5rem + 3vw, 4.5rem);
 }
-.masthead > :global(.light-field) {
-  z-index: -1;
-}
-.masthead > :global(.light-field) > i:nth-child(1) {
-  --x: 82%;
-  --y: 20%;
-  --a: 0.3;
-}
-.masthead > :global(.light-field) > i:nth-child(2) {
-  --x: 100%;
-  --y: 70%;
-  --a: 0.18;
-}
 .crumbs {
   display: flex;
   flex-wrap: wrap;

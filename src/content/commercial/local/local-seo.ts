@@ -129,7 +129,7 @@ export const localSeo: ServicePage = {
     },
     {
       q: "What do you need from us to get started?",
-      a: "Owner or manager access to each Business Profile, access to the website and analytics, and a short list of the services and areas that matter most. After that, the things only your people can supply — real photos, staff details, answers to common questions — and we tell you exactly what to capture.",
+      a: "Owner or manager access to each Business Profile, access to the website and analytics, and a short list of the services and areas that matter most. After that we need real photos, staff details and answers to common questions, which only your people can supply. We tell you exactly what to capture.",
     },
   ],
   related: {

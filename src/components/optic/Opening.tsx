@@ -1,0 +1,95 @@
+import type { ReactNode } from "react";
+import { Button } from "@/components/ui/Button";
+import { Crumbs } from "./Optic";
+import o from "./optic.module.css";
+import s from "./opening.module.css";
+
+/*
+ * The way into a page: one photographed object, enormous, and the title in
+ * the quiet part of its picture.
+ *
+ * The pictures (public/optic/still) are one series, shot in two studios.
+ * "night" runs out into the page's black at its left and lower edges,
+ * "morning" into its porcelain, so there is no edge where the picture ends
+ * and the page begins. Each has a wide and a tall frame of its own; the tall
+ * one is for phones and upright tablets, where the words stand above it.
+ */
+
+export type StillName = string;
+
+type PictureProps = {
+  /** The file's name in public/optic/still, without its frame: "agent-badge". */
+  still: StillName;
+  /** What a visitor who cannot see it should know. */
+  alt: string;
+  /** The first picture of a page is fetched first; any other waits. */
+  first?: boolean;
+  className?: string;
+  /** Below this width the tall frame is used. */
+  tall?: string;
+};
+
+/** The photograph alone, in its two frames. */
+export function Still({ still, alt, first, className, tall = "(max-width: 69.9375em)" }: PictureProps) {
+  const at = (frame: string, type: string) => `/optic/still/${still}-${frame}.${type}`;
+  return (
+    <picture className={className}>
+      <source media={tall} type="image/avif" srcSet={at("tall", "avif")} width={1000} height={1200} />
+      <source media={tall} type="image/webp" srcSet={at("tall", "webp")} width={1000} height={1200} />
+      <source type="image/avif" srcSet={at("wide", "avif")} width={2000} height={1200} />
+      <img src={at("wide", "webp")} alt={alt} width={2000} height={1200} loading={first ? "eager" : "lazy"} fetchPriority={first ? "high" : undefined} decoding="async" />
+    </picture>
+  );
+}
+
+type OpeningProps = {
+  still: StillName;
+  alt: string;
+  /** The studio the picture was shot in: it decides the ground and the ink. */
+  light?: "night" | "morning";
+  /** Where the words stand beside the object. */
+  place?: "middle" | "low" | "high";
+  id?: string;
+  title: string;
+  /** How long a line of the title may get, in ch. */
+  measure?: number;
+  lead: ReactNode;
+  trail?: { name: string; path: string }[];
+  href: string;
+  action?: string;
+  aside?: { label: string; href: string };
+  /** One line at the foot: what the object is, when the picture alone does not say. */
+  note?: ReactNode;
+  /** Laid over the picture, in its own coordinates (a part that moves, a light that comes on). */
+  over?: ReactNode;
+  className?: string;
+};
+
+export function Opening({ still, alt, light = "night", place = "middle", id = "page-title", title, measure = 11, lead, trail, href, action = "Start a project", aside, note, over, className }: OpeningProps) {
+  return (
+    <section className={`${o.room} ${s.opening}${className ? ` ${className}` : ""}`} data-ground={light === "morning" ? "porcelain" : "void"} data-light={light} data-place={place} data-daylight={light === "morning" ? "" : undefined} aria-labelledby={id}>
+      <div className={s.scene}>
+        <Still still={still} alt={alt} first className={s.still} />
+        {over}
+      </div>
+      <div className={`${o.wrap} ${s.words}`}>
+        {trail && <Crumbs trail={trail} />}
+        <h1 id={id} className={`${o.display} ${s.title}`} style={{ maxWidth: `${measure}ch` }}>
+          {title}
+        </h1>
+        <p className={`${o.lede} ${s.lead}`}>{lead}</p>
+        <div className={`${o.actions} ${s.actions}`}>
+          <Button href={href} size="lg" arrow>
+            {action}
+          </Button>
+          {aside && (
+            <a href={aside.href} className={o.link}>
+              {aside.label}
+            </a>
+          )}
+        </div>
+        {note && <p className={`${o.small} ${s.note}`}>{note}</p>}
+      </div>
+    </section>
+  );
+}

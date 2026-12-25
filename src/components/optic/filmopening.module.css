@@ -1,0 +1,80 @@
+/* The opening that shows the product at work (FilmOpening.tsx). */
+.opening {
+  padding-block: calc(var(--header-h) + clamp(0.75rem, 0.4rem + 1.1vw, 1.75rem)) var(--room-tight);
+}
+/* The one light, from the upper left. */
+.opening[data-ground="void"]::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: -1;
+  height: 46rem;
+  pointer-events: none;
+  background: radial-gradient(70% 78% at 6% -14%, rgb(150 158 236 / 0.17), transparent 72%);
+}
+.grid {
+  display: grid;
+}
+.title {
+  text-wrap: balance;
+}
+.lead {
+  max-width: 25em;
+}
+.film {
+  min-width: 0;
+}
+@media (min-width: 60em) {
+  .grid {
+    grid-template: "trail trail" auto "title lead" 1fr "title actions" auto "film film" auto / minmax(0, 7fr) minmax(0, 5fr);
+    column-gap: clamp(2.5rem, 5vw, 6rem);
+  }
+  .trail {
+    grid-area: trail;
+  }
+  .title {
+    grid-area: title;
+    align-self: end;
+  }
+  /* Two parts are two lines. Three are three short sentences, and none of them breaks. */
+  .title[data-parts="2"] > span {
+    display: block;
+  }
+  .title[data-parts="3"] > span {
+    white-space: nowrap;
+  }
+  .lead {
+    grid-area: lead;
+    align-self: end;
+    padding-top: 0.35rem;
+    font-size: 1.125rem;
+  }
+  .actions {
+    grid-area: actions;
+    margin-top: 1.1rem;
+  }
+  .film {
+    grid-area: film;
+    margin-top: clamp(1.5rem, 1rem + 1.4vw, 2.5rem);
+  }
+}
+@media (max-width: 59.9375em) {
+  .title[data-parts="3"] > span {
+    display: block;
+  }
+  .lead {
+    margin-top: 1rem;
+  }
+  .actions {
+    margin-top: 1.5rem;
+  }
+  .film {
+    margin-top: clamp(1.75rem, 6vw, 3rem);
+  }
+}
+/* On a phone the film takes the whole width of the screen. */
+@media (max-width: 40em) {
+  .film {
+    margin-inline: calc(var(--edge) * -1 + 0.5rem);
+  }
+}

@@ -51,7 +51,7 @@ export default function Hero({ data }: { data: HeroData }) {
 
   return (
     <section aria-labelledby="page-title" className={s.hero}>
-      <Backdrop lightTop="46%" />
+      <Backdrop />
       <GlowFrame className={s.glow}>
       <div className={s.sheet}>
         <div className={s.meta}>

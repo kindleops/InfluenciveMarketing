@@ -4,8 +4,6 @@ import Link from "next/link";
 import { Suspense } from "react";
 import { brand } from "@/config/brand";
 import { IntakeFlow, type IntakeService } from "@/components/intake/IntakeFlow";
-import { AmbientGlow } from "@/components/ui/Surface";
-import { HEAD_FACE } from "@/components/ui/Typography";
 import { needs } from "@/content/intake";
 import { PILLARS } from "@/content/pillars";
 import { DISCIPLINE_NEED } from "@/seo/accents";
@@ -14,7 +12,7 @@ import styles from "./page.module.css";
 
 export const metadata: Metadata = pageMetadata({
   title: "Start a Project",
-  description: "Tell us what you are building. A short consultation intake — about three minutes.",
+  description: "Tell us what you are building. The short consultation intake takes about three minutes.",
   path: "/start",
 });
 
@@ -29,18 +27,9 @@ const SERVICES: IntakeService[] = published.services.map((s) => {
 export default function StartPage() {
   return (
     <section className={styles.page} aria-labelledby="start-title" data-page-close="">
-      <AmbientGlow color="brand" size={1300} x="70%" y="0%" intensity={0.2} drift />
-      <AmbientGlow color="violet" size={700} x="5%" y="80%" intensity={0.06} />
       <div className="container">
         <header className={styles.head}>
-          <p className={styles.eyebrow}>
-            <span aria-hidden="true" />
-            Start a project
-          </p>
-          {/* The statement voice (t-statement, Archivo) in solid ink: no lit
-              fill and no grey second tone; the second line is carried by
-              weight. */}
-          <h1 id="start-title" className={`t-display-2 t-statement ${HEAD_FACE} ${styles.title}`}>
+          <h1 id="start-title" className={`t-display-2 t-statement ${styles.title}`}>
             Let’s build what <em>does the work.</em>
           </h1>
           <p className={styles.lead}>

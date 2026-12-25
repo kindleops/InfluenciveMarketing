@@ -8,7 +8,7 @@ type Size = "md" | "lg";
 type CommonProps = {
   variant?: Variant;
   size?: Size;
-  /** Drift toward the pointer (fine pointers only, disabled for reduced motion). */
+  /** Leans a hair toward the pointer (fine pointers only, disabled for reduced motion). */
   magnetic?: boolean;
   /** Show the directional arrow glyph. */
   arrow?: boolean;
@@ -33,8 +33,7 @@ function Inner({ children, arrow }: { children: ReactNode; arrow?: boolean }) {
       <span className={styles.label}>{children}</span>
       {arrow && (
         <span className={styles.arrowWrap} aria-hidden="true">
-          <Arrow className={styles.arrowA} />
-          <Arrow className={styles.arrowB} />
+          <Arrow />
         </span>
       )}
     </>
@@ -44,7 +43,8 @@ function Inner({ children, arrow }: { children: ReactNode; arrow?: boolean }) {
 export function Button(props: AsLink | AsButton) {
   const { variant = "primary", size = "md", magnetic = false, arrow = false, children, className, ...rest } = props;
   const cls = [styles.button, styles[variant], styles[size], className].filter(Boolean).join(" ");
-  const data = magnetic ? { "data-magnetic": "" } : {};
+  /* The light on its face follows the pointer (InteractionLayer sets --mx and --my). */
+  const data = { "data-pointer-light": "", ...(magnetic ? { "data-magnetic": "" } : {}) };
 
   if ("href" in rest && rest.href !== undefined) {
     const { href, ...anchor } = rest as AsLink;

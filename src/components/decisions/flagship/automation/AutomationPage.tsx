@@ -1,19 +1,13 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { startHref } from "@/components/bench/eng/service";
 import lower from "@/components/bench/eng/lower.module.css";
-import { Index, Queries } from "@/components/bench/seo/Lower";
-import seoLower from "@/components/bench/seo/lower.module.css";
 import { RouteHero } from "@/components/heroes/RouteHero";
 import { SERVICE_HERO } from "@/components/heroes/registry";
-import { CloseLight, Page } from "@/components/kit/Kit";
-import pm from "@/components/premium/premium.module.css";
-import { JsonLd } from "@/components/seo/JsonLd";
-import { Button } from "@/components/ui/Button";
-import { WORK_KIND, workForService, workName } from "@/content/work";
+import { Page } from "@/components/kit/Kit";
+import { ServicePage } from "@/components/optic/ServicePage";
+import { startHref } from "@/components/optic/service";
 import { ACCENT_TONE, DISCIPLINE_ACCENT, DISCIPLINE_NAME } from "@/seo/accents";
-import { breadcrumbLd, faqLd, serviceLd } from "@/seo/jsonld";
-import { answersForService, combosFor, industryBySlug, resolveRelated, serviceBySlug } from "@/seo/registry";
+import { combosFor, industryBySlug, serviceBySlug } from "@/seo/registry";
 import env from "../../material/environments.module.css";
 import { Ribs, score } from "./Ribs";
 import { Twice } from "./Twice";
@@ -35,6 +29,12 @@ import s from "./page.module.css";
 
 const SLUG = "marketing-automation";
 
+/** Two ways to think it over, kept from the page this replaces. */
+const PLAN = [
+  { label: "Project Architect", href: "/architect" },
+  { label: "Ask a question", href: "/intelligence" },
+];
+
 const REGISTER: { title: string; text: string; owner: string }[] = [
   { title: "The CRM itself", text: "Objects, fields, stages and the rules for two records of one person, in HubSpot, Salesforce or the CRM you have.", owner: "Operations" },
   { title: "Capture and routing", text: "Forms, added detail, and rules that give every inquiry an owner by place, size or product. There is always a fallback, and the first reply is timed.", owner: "Sales" },
@@ -54,36 +54,32 @@ export function AutomationPage() {
   ];
   const start = startHref(SLUG);
   const combos = combosFor({ service: SLUG });
-  const industries = combos.map((c) => ({ label: industryBySlug(c.industry)!.name, href: `/services/${c.service}/${c.industry}` }));
-  const related = resolveRelated(p.related, path).map((e) => ({ label: e.title, href: e.path }));
-  const seen = new Set(related.map((r) => r.href));
-  const answers = answersForService(SLUG)
-    .map((a) => ({ label: a.question, href: `/answers/${a.slug}` }))
-    .filter((a) => !seen.has(a.href));
-  const work = workForService(SLUG).map((w) => ({ label: `${workName(w)} (${WORK_KIND[w.kind].label.toLowerCase()})`, href: `/work/${w.slug}` }));
 
   return (
-    <>
-      <JsonLd data={serviceLd({ name: p.name, description: p.metaDescription, path, serviceType: p.name })} />
-      <JsonLd data={breadcrumbLd([{ name: "Home", path: "/" }, ...trail])} />
-      <JsonLd data={faqLd(p.faqs)} />
-      <RouteHero
-        id={SERVICE_HERO[SLUG]!}
-        data={{
-          crumbs: trail,
-          eyebrow: `${p.hero.eyebrow} · ${DISCIPLINE_NAME[p.discipline]}`,
-          title: [p.hero.title[0], p.hero.title[1]],
-          lead: p.hero.lead,
-          primary: { label: "Start a project", href: start },
-          secondary: { label: "What’s included", href: "#included" },
-          facts: [
-            { label: "Engagement", value: p.engagement.model },
-            { label: "Timeframe", value: p.engagement.duration },
-          ],
-          tone: ACCENT_TONE[DISCIPLINE_ACCENT[p.discipline]],
-          name: p.name,
-        }}
-      />
+    <ServicePage
+      slug={SLUG}
+      reading={PLAN}
+      close={{ title: "What happened to last month’s inquiries?", lead: "Tell us which rules you have and where inquiries go missing. We reply with what we would try first, and what we would leave alone." }}
+      opening={
+        <RouteHero
+            id={SERVICE_HERO[SLUG]!}
+            data={{
+              crumbs: trail,
+              eyebrow: `${p.hero.eyebrow} · ${DISCIPLINE_NAME[p.discipline]}`,
+              title: [p.hero.title[0], p.hero.title[1]],
+              lead: p.hero.lead,
+              primary: { label: "Start a project", href: start },
+              secondary: { label: "What’s included", href: "#included" },
+              facts: [
+                { label: "Engagement", value: p.engagement.model },
+                { label: "Timeframe", value: p.engagement.duration },
+              ],
+              tone: ACCENT_TONE[DISCIPLINE_ACCENT[p.discipline]],
+              name: p.name,
+            }}
+          />
+      }
+    >
       <Page>
         <section className={s.problem} id="problem" aria-labelledby="problem-title">
           <div className={lower.wrap}>
@@ -236,49 +232,7 @@ export function AutomationPage() {
             </div>
           </div>
         </section>
-
-        <section className={seoLower.faq} id="faq" aria-labelledby="faq-title">
-          <div className={`${seoLower.wrap} ${seoLower.faqGrid}`}>
-            <h2 id="faq-title" className={seoLower.faqTitle}>
-              Questions
-            </h2>
-            <Queries faqs={p.faqs} ask={start} />
-          </div>
-        </section>
-
-        <Index
-          id="related"
-          title="Keep reading"
-          groups={[
-            { label: "By industry", links: industries },
-            { label: "Our work", links: work },
-            { label: "Related", links: [...related, { label: "All services", href: "/services" }] },
-            { label: "Answers", links: [...answers, { label: "All answers", href: "/answers" }] },
-            {
-              label: "Plan it",
-              links: [
-                { label: "Project Architect", href: "/architect" },
-                { label: "Ask a question", href: "/intelligence" },
-              ],
-            },
-          ]}
-        />
-
-        <section className={lower.close} aria-labelledby="close-title" data-page-close="" data-light="matte">
-          <CloseLight />
-          <div className={`${lower.wrap} ${lower.closeGrid}`}>
-            <div>
-              <h2 id="close-title" className={`${lower.title} ${pm.ink}`}>
-                What happened to last month’s inquiries?
-              </h2>
-              <p className={lower.closeLead}>Tell us which rules you have and where inquiries go missing. We reply with what we would try first, and what we would leave alone.</p>
-            </div>
-            <Button href={start} size="lg" arrow>
-              Start a project
-            </Button>
-          </div>
-        </section>
       </Page>
-    </>
+    </ServicePage>
   );
 }

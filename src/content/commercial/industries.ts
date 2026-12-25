@@ -11,7 +11,7 @@ export const industryPages: IndustryPage[] = [
     name: "Ecommerce",
     metaTitle: "Ecommerce Marketing Agency for DTC & Online Retail",
     metaDescription:
-      "Acquisition, retention and site conversion for online retail, run as one system — so paid, organic and email stop competing for credit and start compounding.",
+      "Acquisition, retention and site conversion for online retail, run as one system. Paid, organic and email build on each other instead of competing for credit.",
     primaryQuery: "ecommerce marketing agency",
     secondaryQueries: ["dtc marketing agency", "ecommerce growth agency", "online store marketing", "shopify marketing agency"],
     updated: "2026-09-29",
@@ -19,14 +19,14 @@ export const industryPages: IndustryPage[] = [
       eyebrow: "Ecommerce",
       title: ["Growth that survives", "the next algorithm change."],
       lead:
-        "Online retail lives on thin margins and fast feedback. We build the system underneath — acquisition, the store itself, and the customer relationship after the first order — so growth doesn’t depend on one channel behaving.",
+        "Online retail lives on thin margins and fast feedback. We build the system underneath, from acquisition and the store itself to the customer relationship after the first order, so growth doesn’t depend on one channel behaving.",
     },
     context: {
       heading: "One paid channel is no longer enough to grow a store",
       body: [
         "Paid social used to carry most direct-to-consumer brands on its own. Signal loss from privacy changes, rising competition in auctions and creative that fatigues in weeks have made that a fragile strategy. Brands that grew on one channel now find their acquisition cost set by forces they don’t control.",
         "What holds up is a mix: paid acquisition that is measured on contribution margin rather than platform-reported return, organic and search demand that doesn’t need to be bought every day, a store that converts the traffic it gets, and lifecycle marketing that turns first orders into second ones.",
-        "None of those pieces is new. The difference is designing them to feed each other — creative learnings informing the site, search data informing the product catalog, retention data informing who to acquire.",
+        "None of those pieces is new. The difference is designing them to feed each other, so that creative learnings inform the site, search data informs the product catalog and retention data informs who to acquire.",
       ],
     },
     challenges: [
@@ -43,7 +43,7 @@ export const industryPages: IndustryPage[] = [
       {
         title: "A store that leaks at the product page",
         detail:
-          "Slow templates, unclear shipping and returns, weak product imagery on mobile — small frictions that quietly tax every channel sending traffic.",
+          "Slow templates, unclear shipping and returns, and weak product imagery on mobile are small frictions that quietly tax every channel sending traffic.",
       },
       {
         title: "Customers who buy once",
@@ -59,9 +59,9 @@ export const industryPages: IndustryPage[] = [
       { channel: "The store", role: "Product pages, collections and checkout treated as a channel with its own roadmap and tests." },
     ],
     metrics: [
-      { title: "Contribution margin per order", detail: "Revenue after product cost, shipping, discounts and acquisition — the number that says whether growth is healthy." },
+      { title: "Contribution margin per order", detail: "The revenue left after product cost, shipping, discounts and acquisition tells you whether growth is healthy." },
       { title: "New-customer acquisition cost", detail: "Measured blended across channels, not per platform, so it reflects what a new customer really costs." },
-      { title: "Repeat purchase rate", detail: "The share of customers who order again within a set window — the clearest read on retention work." },
+      { title: "Repeat purchase rate", detail: "The share of customers who order again within a set window is the clearest read on retention work." },
       { title: "Conversion rate by entry path", detail: "Landing, product and collection pages compared by traffic source, so site fixes target where they matter." },
     ],
     firstNinetyDays: [
@@ -73,7 +73,7 @@ export const industryPages: IndustryPage[] = [
     faqs: [
       {
         q: "Do you work on Shopify?",
-        a: "Yes — we work with Shopify and Shopify Plus, and also with headless builds and other commerce platforms. The strategy doesn’t change with the platform; the implementation does.",
+        a: "Yes. We work with Shopify and Shopify Plus, and also with headless builds and other commerce platforms. The strategy doesn’t change with the platform; the implementation does.",
       },
       {
         q: "Can you take over our paid media from another agency?",
@@ -102,7 +102,7 @@ export const industryPages: IndustryPage[] = [
     name: "B2B SaaS",
     metaTitle: "B2B SaaS Marketing Agency for Pipeline, Not MQLs",
     metaDescription:
-      "Marketing for B2B software companies measured on qualified pipeline and revenue — built for long sales cycles, product-led trials and sales-led demos alike.",
+      "Marketing for B2B software companies, measured on qualified pipeline and revenue, and built for long sales cycles, product-led trials and sales-led demos alike.",
     primaryQuery: "b2b saas marketing agency",
     secondaryQueries: ["saas marketing agency", "b2b saas growth agency", "saas demand generation agency", "product-led growth agency"],
     updated: "2026-09-29",
@@ -110,12 +110,12 @@ export const industryPages: IndustryPage[] = [
       eyebrow: "B2B SaaS",
       title: ["Pipeline you can trace", "from first visit to closed deal."],
       lead:
-        "Software buyers research quietly, decide in groups and take their time. We build marketing that follows that reality — positioning that makes the choice obvious, programs aimed at accounts that can buy, and measurement that runs all the way to closed-won.",
+        "Software buyers research quietly, decide in groups and take their time. We build marketing that follows that reality, with positioning that makes the choice obvious, programs aimed at accounts that can buy, and measurement that runs all the way to closed-won.",
     },
     context: {
       heading: "Long sales cycles punish short-term measurement",
       body: [
-        "A B2B software purchase rarely happens in one visit. A champion finds you, a buying group forms, security and procurement get involved, and months can pass between the first touch and a signed contract. Marketing measured on what happens this month — form fills, MQLs, cost per lead — ends up optimizing for the part of the journey that is easiest to count and least connected to revenue.",
+        "A B2B software purchase rarely happens in one visit. A champion finds you, a buying group forms, security and procurement get involved, and months can pass between the first touch and a signed contract. When marketing is measured on this month’s form fills, MQLs and cost per lead, it ends up optimizing for the part of the journey that is easiest to count and least connected to revenue.",
         "The motion matters as much as the cycle. In a product-led company, the website’s job is to get the right people into a trial or free plan, and the product’s job is to convert them; marketing’s work continues inside onboarding. In a sales-led company, the job is to start conversations with accounts that fit and give sales context about what those accounts have already seen. Many companies run both, and the handoff between them is where pipeline most often leaks.",
         "We build for the motion you actually run: positioning that makes the category and the buyer obvious, content and search that meet buyers during research, paid programs aimed at accounts that can buy, and reporting that follows an opportunity from first touch to revenue in the CRM.",
       ],
@@ -124,7 +124,7 @@ export const industryPages: IndustryPage[] = [
       {
         title: "MQL volume that sales doesn’t trust",
         detail:
-          "When the target is a lead count, the easiest leads get produced — ebook downloads, webinar sign-ups, students and competitors. Sales stops following up, and the two teams argue about definitions instead of revenue.",
+          "When the target is a lead count, the easiest leads get produced: ebook downloads, webinar sign-ups, students and competitors. Sales stops following up, and the two teams argue about definitions instead of revenue.",
       },
       {
         title: "Trials that never reach the first real outcome",
@@ -143,17 +143,17 @@ export const industryPages: IndustryPage[] = [
       },
     ],
     channels: [
-      { channel: "Organic search & content", role: "Problem-aware, comparison and integration content that meets buyers while they research — before they fill in a form." },
+      { channel: "Organic search & content", role: "Problem-aware, comparison and integration content that meets buyers while they research, before they fill out a form." },
       { channel: "Paid search", role: "High-intent category and alternative queries, with bidding tied to opportunity value in the CRM rather than raw form fills." },
       { channel: "LinkedIn & account-based paid", role: "Reaching defined buying committees at target accounts, judged on account engagement and opportunities created." },
       { channel: "Website & onboarding", role: "Pricing, demo and sign-up paths treated as conversion surfaces, and the first in-product sessions designed with the product team." },
       { channel: "Lifecycle email & in-app", role: "Trial nurture triggered by product behavior, and expansion messaging for accounts that already pay." },
     ],
     metrics: [
-      { title: "Qualified pipeline created", detail: "Opportunities sales has accepted, valued in the CRM and traced to source — the number marketing should be held to." },
+      { title: "Qualified pipeline created", detail: "The CRM value of opportunities that sales has accepted, each traced to its source, is the number marketing should be held to." },
       { title: "Trial-to-paid and demo-to-opportunity rates", detail: "Conversion at the two moments where the motion works or doesn’t, broken out by source and segment." },
       { title: "Win rate and cycle length by source", detail: "Whether the pipeline marketing creates actually closes, and how fast, compared with other sources." },
-      { title: "Acquisition payback", detail: "How long gross margin from a new customer takes to repay what it cost to win them — the check on whether growth is efficient." },
+      { title: "Acquisition payback", detail: "How long gross margin from a new customer takes to repay what it cost to win them, which shows whether growth is efficient." },
     ],
     firstNinetyDays: [
       { title: "Weeks 1–3: Connect marketing to the CRM", detail: "Audit lifecycle stages, routing, source fields and opportunity attribution in HubSpot or Salesforce, so pipeline can be traced to the programs that created it." },
@@ -164,11 +164,11 @@ export const industryPages: IndustryPage[] = [
     faqs: [
       {
         q: "Do you work with product-led or sales-led companies?",
-        a: "Both, and the hybrids in between. We start from how revenue happens today — self-serve sign-ups, sales-assisted trials, enterprise deals — and build marketing that feeds that motion instead of forcing a new one.",
+        a: "Both, and the hybrids in between. We start from how revenue happens today, whether through self-serve sign-ups, sales-assisted trials or enterprise deals, and build marketing that feeds that motion instead of forcing a new one.",
       },
       {
         q: "Will you still report on MQLs?",
-        a: "We’ll track them as a leading indicator if your team finds them useful, but we don’t set goals on them. The targets we agree on are sales-accepted opportunities, pipeline value and, over time, revenue — numbers marketing and sales both recognize.",
+        a: "We’ll track them as a leading indicator if your team finds them useful, but we don’t set goals on them. The targets we agree on are numbers marketing and sales both recognize: sales-accepted opportunities, pipeline value and, over time, revenue.",
       },
       {
         q: "How do you handle attribution with a long sales cycle?",
@@ -196,7 +196,7 @@ export const industryPages: IndustryPage[] = [
     name: "Healthcare",
     metaTitle: "Healthcare Marketing Agency for Practices & Clinics",
     metaDescription:
-      "Patient acquisition for practices, clinics and health services — local search, reviews and paid media, with tracking designed around HIPAA limits on ad data.",
+      "Patient acquisition through local search, reviews and paid media for practices, clinics and health services, with tracking built around HIPAA limits on ad data.",
     primaryQuery: "healthcare marketing agency",
     secondaryQueries: ["medical practice marketing", "healthcare digital marketing agency", "patient acquisition marketing", "clinic marketing agency"],
     updated: "2026-09-29",
@@ -204,21 +204,21 @@ export const industryPages: IndustryPage[] = [
       eyebrow: "Healthcare",
       title: ["More patients, found locally.", "Without leaking their data."],
       lead:
-        "Practices, clinics and health services compete on trust and proximity. We build patient acquisition around local search, reviews and a website that makes booking easy — with tracking and ad setups designed around what privacy rules allow.",
+        "Practices, clinics and health services compete on trust and proximity. We build patient acquisition around local search, reviews and a website that makes booking easy, with tracking and ad setups designed around what privacy rules allow.",
     },
     context: {
       heading: "Patient acquisition runs through search, maps and trust",
       body: [
-        "Most people choosing a provider start with a search that includes a place — a service or symptom plus a neighborhood, or simply “near me.” What they see first is a map listing, a star rating and a handful of reviews. Practices that win this moment usually do it with an accurate Google Business Profile, a steady flow of genuine reviews and location pages that answer basic questions, rather than with bigger ad budgets.",
+        "Most people choosing a provider start by searching for a service or symptom plus a place, either a neighborhood or just “near me.” What they see first is a map listing, a star rating and a handful of reviews. Practices that win this moment usually do it with an accurate Google Business Profile, a steady flow of genuine reviews and location pages that answer basic questions, rather than with bigger ad budgets.",
         "The complication is data. Under HIPAA, information that links a person to a health condition, a provider or an appointment can be protected health information, and standard tracking pixels, session recordings and ad-platform conversion tags can pass exactly that kind of information to third parties. Regulators have issued guidance on tracking technologies and the rules continue to be tested, so this is an area to settle with your privacy officer or counsel rather than assume. The ad platforms add their own limits on health-related targeting and on certain services.",
-        "So the work has two halves: make the practice easy to find, choose and book, and measure that without exposing patient information. That means deciding what is tracked, where and through which tools before a campaign launches — with your compliance team in the loop from the start.",
+        "So the work has two halves: make the practice easy to find, choose and book, and measure that without exposing patient information. That means involving your compliance team from the start and deciding what is tracked, where and through which tools before a campaign launches.",
       ],
     },
     challenges: [
       {
         title: "Tracking that sends more than it should",
         detail:
-          "Default pixel and analytics setups can capture page URLs, form fields and appointment details that reveal a condition. Designing for this up front — server-side tagging, stripped parameters, vendors willing to sign a business associate agreement — is far easier than fixing it after launch.",
+          "Default pixel and analytics setups can capture page URLs, form fields and appointment details that reveal a condition. Designing for this up front, with server-side tagging, stripped parameters and vendors willing to sign a business associate agreement, is far easier than fixing it after launch.",
       },
       {
         title: "Local listings that drift out of date",
@@ -228,7 +228,7 @@ export const industryPages: IndustryPage[] = [
       {
         title: "Reviews left to chance",
         detail:
-          "Satisfied patients rarely review unprompted. Without a consistent request process — and replies that never confirm someone is a patient — ratings end up reflecting the few who were unhappy.",
+          "Satisfied patients rarely review unprompted. Without a consistent request process, ratings end up reflecting the few who were unhappy. And replies must never confirm that someone is a patient.",
       },
       {
         title: "A booking path that stalls",
@@ -245,7 +245,7 @@ export const industryPages: IndustryPage[] = [
     ],
     metrics: [
       { title: "New patient appointments by service line", detail: "Booked appointments, not form fills, broken out by the services the practice most wants to grow." },
-      { title: "Cost per new patient", detail: "Marketing spend divided by new patients actually seen — taken from scheduling data rather than ad platforms." },
+      { title: "Cost per new patient", detail: "Marketing spend divided by new patients seen, with the count taken from scheduling data rather than ad platforms." },
       { title: "Call answer and booking rate", detail: "How many calls from marketing get answered and become appointments; often the quickest improvement available." },
       { title: "Local visibility and review flow", detail: "Map-result presence for priority searches at each location, and the steady rate of new reviews over time." },
     ],
@@ -262,7 +262,7 @@ export const industryPages: IndustryPage[] = [
       },
       {
         q: "Can we advertise healthcare services on Google and Meta?",
-        a: "Generally yes, within limits. Both platforms restrict targeting based on health conditions, and some services — prescription drugs and addiction treatment, for example — require extra certification or are restricted. We check the current policies for your specific services before planning campaigns.",
+        a: "Generally yes, within limits. Both platforms restrict targeting based on health conditions, and some services, such as prescription drugs and addiction treatment, require extra certification or are restricted. We check the current policies for your specific services before planning campaigns.",
       },
       {
         q: "Do you write medical content?",
@@ -270,7 +270,7 @@ export const industryPages: IndustryPage[] = [
       },
       {
         q: "How do we get more reviews without breaking rules?",
-        a: "Ask every patient consistently, through a channel that doesn’t reveal their condition, and don’t offer incentives. When replying, never confirm the reviewer is a patient or discuss their care — one of the most common and avoidable mistakes in healthcare marketing.",
+        a: "Ask every patient consistently, through a channel that doesn’t reveal their condition, and don’t offer incentives. When replying, never confirm the reviewer is a patient or discuss their care. Doing so is one of the most common and avoidable mistakes in healthcare marketing.",
       },
       {
         q: "Do you work with multi-location groups?",
@@ -290,7 +290,7 @@ export const industryPages: IndustryPage[] = [
     name: "Professional services",
     metaTitle: "Professional Services Marketing for Law & Advisory Firms",
     metaDescription:
-      "Marketing for law, accounting, consulting and advisory firms — expertise-led content, partner visibility and referral pipelines that bring in the right work.",
+      "Marketing for law, accounting, consulting and advisory firms: expertise-led content, partner visibility and referral pipelines that bring in the right work.",
     primaryQuery: "professional services marketing agency",
     secondaryQueries: ["accounting firm marketing", "consulting firm marketing agency", "b2b professional services marketing"],
     updated: "2026-09-29",
@@ -298,13 +298,13 @@ export const industryPages: IndustryPage[] = [
       eyebrow: "Professional services",
       title: ["Expertise is the product.", "Make it visible."],
       lead:
-        "Law, accounting, consulting and advisory firms sell judgment, and clients choose people they already trust. We build marketing that makes your partners’ expertise findable, credible and easy to refer — and points it at the work you actually want.",
+        "Law, accounting, consulting and advisory firms sell judgment, and clients choose people they already trust. We build marketing that makes your partners’ expertise findable, credible and easy to refer, and points it at the work you want.",
     },
     context: {
       heading: "Referrals win the work, and visibility decides who gets referred",
       body: [
-        "Most professional services firms grow through relationships: a past client, a peer at another firm, a banker or in-house counsel who says “talk to them.” That doesn’t make marketing irrelevant — it changes its job. The person who was referred still searches the firm’s name, reads the partner’s profile and looks for evidence that the firm has handled problems like theirs. If what they find is thin or generic, the referral cools.",
-        "The second job is reaching clients before a referral happens. People looking for specialist advice search for their problem, not a firm name — a regulation, a transaction type, a dispute, a tax question. Firms that publish clear, practical thinking on those problems get found by people who don’t know them yet, and give referrers something worth forwarding.",
+        "Most professional services firms grow through relationships: a past client, a peer at another firm, a banker or in-house counsel who says “talk to them.” That doesn’t make marketing irrelevant, but it does change its job. The person who was referred still searches the firm’s name, reads the partner’s profile and looks for evidence that the firm has handled problems like theirs. If what they find is thin or generic, the referral cools.",
+        "The second job is reaching clients before a referral happens. People looking for specialist advice search for their problem, such as a regulation, a transaction type, a dispute or a tax question, rather than a firm name. Firms that publish clear, practical thinking on those problems get found by people who don’t know them yet, and give referrers something worth forwarding.",
         "Both depend on getting expertise out of busy partners without taking billable time they don’t have. And in regulated professions, advertising has its own rules: bar associations, accounting bodies and other regulators set standards on claims, testimonials and solicitation that vary by jurisdiction. We plan with those rules in view and recommend that your ethics or compliance contact reviews what goes out.",
       ],
     },
@@ -334,12 +334,12 @@ export const industryPages: IndustryPage[] = [
       { channel: "Partner & practice pages", role: "Profiles and practice pages rewritten around the matters, industries and questions each team handles." },
       { channel: "Expertise-led content", role: "Articles, briefings and guides on the specific problems clients search for, drafted from partner interviews and approved by them." },
       { channel: "Organic search", role: "Practice-area and issue pages structured so the firm is found for the problems it wants to be known for." },
-      { channel: "Email & referral nurture", role: "Useful updates for clients and referrers — regulatory changes, market notes — sent on a steady cadence." },
+      { channel: "Email & referral nurture", role: "Useful updates for clients and referrers on regulatory changes and the market, sent on a steady cadence." },
       { channel: "LinkedIn", role: "Partner-led publishing plus targeted paid distribution to decision-makers in the sectors the firm serves." },
     ],
     metrics: [
       { title: "Qualified inquiries by practice area", detail: "New matter or engagement conversations tagged by source and practice, so effort follows the work the firm wants." },
-      { title: "Referral source activity", detail: "Which relationships send work, how often and what kind — the pipeline most firms never measure." },
+      { title: "Referral source activity", detail: "Most firms never measure this pipeline: which relationships send work, how often and what kind." },
       { title: "Inquiries from profiles and published thinking", detail: "Contact that starts on a partner profile or an article, showing which people and topics draw clients in." },
       { title: "Search visibility for priority issues", detail: "Presence for the problems and matter types the firm has chosen to be known for." },
     ],
@@ -352,7 +352,7 @@ export const industryPages: IndustryPage[] = [
     faqs: [
       {
         q: "Does marketing matter for a firm that grows by referral?",
-        a: "Yes — it makes referrals convert more often and arrive more often. Referred clients check the firm and partner online before they call, and referrers pass on names more readily when they have something useful to forward.",
+        a: "Yes. It makes referrals convert more often, and it brings in more of them. Referred clients check the firm and partner online before they call, and referrers pass on names more readily when they have something useful to forward.",
       },
       {
         q: "How much partner time does this take?",
@@ -360,7 +360,7 @@ export const industryPages: IndustryPage[] = [
       },
       {
         q: "Do you know the advertising rules for lawyers and accountants?",
-        a: "We plan with the common restrictions in mind — around claims of specialization, testimonials, comparisons and solicitation. But the rules differ by jurisdiction and professional body and they change, so we recommend your ethics or compliance contact reviews campaigns and content, and we build that review into the workflow.",
+        a: "We plan for the common restrictions on claims of specialization, testimonials, comparisons and solicitation. But the rules differ by jurisdiction and professional body and they change, so we recommend that your ethics or compliance contact review campaigns and content. We build that review into the workflow.",
       },
       {
         q: "Should our partners be active on LinkedIn?",
@@ -383,7 +383,7 @@ export const industryPages: IndustryPage[] = [
     name: "Home services",
     metaTitle: "Home Services Marketing Agency for Trades & Local Pros",
     metaDescription:
-      "Local SEO, Google Business Profile, Local Services Ads and call tracking for trades and home services — built to win the job before a competitor calls back.",
+      "Local SEO, Google Business Profile, Local Services Ads and call tracking for trades and home services, built to win the job before a competitor calls back.",
     primaryQuery: "home services marketing agency",
     secondaryQueries: ["home service marketing", "contractor marketing agency", "hvac marketing agency", "plumbing marketing agency", "local services ads management"],
     updated: "2026-12-24",
@@ -397,8 +397,8 @@ export const industryPages: IndustryPage[] = [
       heading: "Most jobs are decided in the first few minutes",
       body: [
         "When a water heater fails or the air conditioning stops, the homeowner searches, scans the map results and calls two or three businesses. The ones that answer, give a clear next step and turn up when promised get the job. Marketing that stops at the click misses where the money is actually won or lost.",
-        "Local visibility is its own discipline. Map rankings lean heavily on the Google Business Profile — primary category, services, service area, reviews, photos and how actively it’s maintained — alongside service and area pages on the website. For many trades, Local Services Ads sit above everything else in the results, charge per lead rather than per click, require Google’s background and license screening, and reward businesses that respond quickly and keep their services and areas exact. Google is moving them into Performance Max campaigns on a schedule that runs into 2027, still billed by the lead.",
-        "Then there is the calendar. Demand swings with weather and season — heating in winter, cooling and roofing in summer, gutters in the fall. A good plan shifts budget and messaging ahead of those swings, and uses slower months to sell maintenance plans, replacements and planned projects.",
+        "Local visibility is its own discipline. Map rankings lean heavily on the Google Business Profile: primary category, services, service area, reviews, photos and how actively it’s maintained. Service and area pages on the website count too. For many trades, Local Services Ads sit above everything else in the results, charge per lead rather than per click, require Google’s background and license screening, and reward businesses that respond quickly and keep their services and areas exact. Google is moving them into Performance Max campaigns on a schedule that runs into 2027, still billed by the lead.",
+        "Then there is the calendar. Demand swings with weather and season, from heating in winter to cooling and roofing in summer and gutters in the fall. A good plan shifts budget and messaging ahead of those swings, and uses slower months to sell maintenance plans, replacements and planned projects.",
       ],
     },
     challenges: [
@@ -410,7 +410,7 @@ export const industryPages: IndustryPage[] = [
       {
         title: "A Business Profile set up once and forgotten",
         detail:
-          "The wrong primary category, missing services, stale photos and slow review replies all weaken map visibility — often more than anything on the website.",
+          "The wrong primary category, missing services, stale photos and slow review replies all weaken map visibility, often more than anything on the website does.",
       },
       {
         title: "Paying for leads that were never real",
@@ -433,7 +433,7 @@ export const industryPages: IndustryPage[] = [
     ],
     metrics: [
       { title: "Booked jobs by source", detail: "Calls and forms that became scheduled work, traced back to the listing, ad or page that produced them." },
-      { title: "Cost per booked job", detail: "Spend divided by jobs actually scheduled — far more useful than cost per lead when lead quality varies this much." },
+      { title: "Cost per booked job", detail: "Spend divided by jobs scheduled is far more useful than cost per lead when lead quality varies this much." },
       { title: "Speed to lead and answer rate", detail: "How quickly calls and web inquiries reach a live person, and how many are missed entirely." },
       { title: "Map visibility by service area", detail: "Where the business appears in local results for priority services across the neighborhoods and towns it covers." },
     ],
@@ -450,7 +450,7 @@ export const industryPages: IndustryPage[] = [
       },
       {
         q: "How long does local SEO take to work?",
-        a: "Profile and listing fixes can affect map visibility within weeks. Ranking in more competitive markets or across a wide service area takes months of steady reviews, content and profile activity. We don’t guarantee positions — map results also depend on where the searcher is standing.",
+        a: "Profile and listing fixes can affect map visibility within weeks. Ranking in more competitive markets or across a wide service area takes months of steady reviews, content and profile activity. We don’t guarantee positions, because map results also depend on where the searcher is standing.",
       },
       {
         q: "Why does speed to lead matter so much?",
@@ -477,7 +477,7 @@ export const industryPages: IndustryPage[] = [
     name: "Fintech",
     metaTitle: "Fintech Marketing Agency for Trust, Growth & Activation",
     metaDescription:
-      "Fintech marketing that earns trust and moves users through onboarding — with copy built for compliance review and paid media planned around financial ad rules.",
+      "Fintech marketing that earns trust and moves users through onboarding, with copy built for compliance review and paid media planned around financial ad rules.",
     primaryQuery: "fintech marketing agency",
     secondaryQueries: ["financial services marketing agency", "fintech growth agency", "fintech digital marketing", "banking app marketing"],
     updated: "2026-09-29",
@@ -490,7 +490,7 @@ export const industryPages: IndustryPage[] = [
     context: {
       heading: "In fintech, trust is the conversion rate",
       body: [
-        "A fintech product asks more of a new user than almost any other category: link a bank account, verify identity, move money, allow a credit check. Every step is a point where a hesitant person leaves. The marketing that works lowers that hesitation — plain explanations of how the product works, who it partners with or is regulated by, what it costs and how money is protected — rather than adding louder claims.",
+        "A fintech product asks more of a new user than almost any other category: link a bank account, verify identity, move money, allow a credit check. Every step is a point where a hesitant person leaves. The marketing that works lowers that hesitation instead of adding louder claims. It explains plainly how the product works, who it partners with or is regulated by, what it costs and how money is protected.",
         "The claims themselves are regulated. Depending on the product and the market, rules on financial promotions, lending and credit advertising, deposit insurance statements, investment performance and fair lending can all apply. The ad platforms add their own layer: Google requires financial services verification in many countries, and Meta treats credit and other financial products as a special ad category with limited targeting. Copy, landing pages and app store listings need compliance review built into the workflow, not bolted on at the end.",
         "Acquisition is also only half the funnel. Many sign-ups never finish verification or fund an account. The companies that grow efficiently treat onboarding and activation as marketing problems too, and judge acquisition by who becomes an active user rather than who downloads the app.",
       ],
@@ -526,9 +526,9 @@ export const industryPages: IndustryPage[] = [
     ],
     metrics: [
       { title: "Cost per activated user", detail: "Acquisition spend divided by users who finish onboarding and take a meaningful first action, such as funding an account." },
-      { title: "Onboarding completion by step", detail: "Where people drop between sign-up, verification, linking and funding — split by source, so channels are judged on quality." },
+      { title: "Onboarding completion by step", detail: "Where people drop between sign-up, verification, linking and funding, split by source so channels are judged on quality." },
       { title: "Early retention", detail: "The share of activated users still active after a set period, which shows whether acquisition brings in the right people." },
-      { title: "Compliance review cycle time", detail: "How long copy and creative take to clear review — a practical limit on how fast marketing can test and learn." },
+      { title: "Compliance review cycle time", detail: "How long copy and creative take to clear review, a practical limit on how fast marketing can test and learn." },
     ],
     firstNinetyDays: [
       { title: "Weeks 1–3: Measurement past the sign-up", detail: "Connect ad platforms, analytics and product events so acquisition is judged on activation, while keeping sensitive financial data out of third-party tools." },
@@ -539,7 +539,7 @@ export const industryPages: IndustryPage[] = [
     faqs: [
       {
         q: "Do you handle compliance approval?",
-        a: "No — sign-off belongs to your compliance or legal team, and it should. We write with the rules in mind, maintain a record of approved claims and disclosures, and build review into the schedule so it doesn’t become the bottleneck.",
+        a: "No. Sign-off belongs to your compliance or legal team, as it should. We write with the rules in mind, maintain a record of approved claims and disclosures, and build review into the schedule so it doesn’t become the bottleneck.",
       },
       {
         q: "Can we advertise financial products on Google and Meta?",
@@ -547,11 +547,11 @@ export const industryPages: IndustryPage[] = [
       },
       {
         q: "How do you measure fintech acquisition?",
-        a: "On users who activate — completing verification and taking a first meaningful action — rather than installs or sign-ups. Where privacy and data rules allow, we send activation events back to ad platforms so they optimize for quality rather than volume.",
+        a: "We count activated users, who have completed verification and taken a first meaningful action, instead of installs or sign-ups. Where privacy and data rules allow, we send activation events back to ad platforms so they optimize for quality rather than volume.",
       },
       {
         q: "Do you work with B2B fintech as well as consumer?",
-        a: "Yes. B2B fintech — payments infrastructure, finance software, embedded products — sells more like B2B SaaS, with longer cycles and technical buyers, but the same care with regulated claims and trust applies.",
+        a: "Yes. B2B fintech (payments infrastructure, finance software, embedded products) sells more like B2B SaaS, with longer cycles and technical buyers, but the same care with regulated claims and trust applies.",
       },
       {
         q: "How does a newer brand build trust?",

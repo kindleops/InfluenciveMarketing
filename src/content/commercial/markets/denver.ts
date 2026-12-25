@@ -38,7 +38,7 @@ export const denver: LocationPage = {
     {
       title: "Outdoor and lifestyle brands win on expertise",
       detail:
-        "Consumer brands with Colorado roots earn search through real knowledge — gear guides, use-case content, honest fit advice — and lose it with generic listicles. Organic and email tend to carry more of the load than in pure performance categories.",
+        "Consumer brands with Colorado roots earn search with gear guides, use-case content and candid fit advice that show real knowledge, and lose it with generic listicles. Organic and email tend to carry more of the load than in pure performance categories.",
     },
     {
       title: "Growth is suburban, north and south",
@@ -112,7 +112,7 @@ export const denver: LocationPage = {
     heading: "Mountain Time, with room to move after a storm.",
     body: [
       "The week is built around Mountain Time: working hours placed in the middle of your day, a weekly working session on what’s live and what’s next, and campaign changes timed for when your team is at work, so nobody is reacting to surprises over dinner. A written update lands each week with what changed and why, next to a live dashboard tied to your CRM or booking system.",
-      "For seasonal businesses — roofing after hail, ski-season and summer outdoor retail — we agree in advance what we can change without sign-off, such as raising budgets in hit neighborhoods or pausing a promotion that has sold through, so response time never waits on a meeting. New positioning, pricing and anything touching sensitive data go to a named approver on your side. We work alongside lean in-house marketing teams and founder-led sales at B2B companies selling nationally; a monthly review keeps spend efficient, and a quarterly review resets targets against pipeline or booked revenue.",
+      "For seasonal businesses, from roofing after hail to ski-season and summer outdoor retail, we agree in advance on what we can change without sign-off, so response time never waits on a meeting. Examples are raising budgets in hit neighborhoods and pausing a promotion that has sold through. New positioning, pricing and anything touching sensitive data go to a named approver on your side. We work alongside lean in-house marketing teams and founder-led sales at B2B companies selling nationally; a monthly review keeps spend efficient, and a quarterly review resets targets against pipeline or booked revenue.",
     ],
   },
   services: ["branding", "seo", "paid-media", "marketing-automation"],

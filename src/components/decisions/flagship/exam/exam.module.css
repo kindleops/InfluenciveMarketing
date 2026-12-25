@@ -56,7 +56,7 @@
 .h2 em {
   display: block;
   font-style: normal;
-  color: #b4b2d6;
+  color: inherit;
   text-wrap: balance;
 }
 .lead {

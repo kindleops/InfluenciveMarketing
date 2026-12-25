@@ -7,7 +7,7 @@
     linear-gradient(180deg, #f7f5fd, #e3dff8 60%, #f5e3dd);
 }
 .wrap {
-  max-width: 1200px;
+  max-width: calc(var(--container) + 2 * var(--gutter));
   margin: 0 auto;
   padding: clamp(72px, 8vw, 120px) var(--k-gutter) clamp(64px, 7vw, 104px);
 }

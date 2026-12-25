@@ -31,7 +31,6 @@ export function CustomAiPage() {
       lead="Assistants and search that answer from your own documents, respect who may read what, and are scored on your own questions before anyone depends on them."
       aside={{ label: "Try the access rules", href: "#access" }}
       demo={<CustomAiDemo />}
-      light="low"
       close={{ title: "What do people keep asking?", lead: "Tell us where the answers live. We reply with how we would ground and test it." }}
     >
       <CustomAi />

@@ -1,19 +1,13 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { startHref } from "@/components/bench/eng/service";
 import lower from "@/components/bench/eng/lower.module.css";
-import { Index, Queries } from "@/components/bench/seo/Lower";
-import seoLower from "@/components/bench/seo/lower.module.css";
 import { RouteHero } from "@/components/heroes/RouteHero";
 import { SERVICE_HERO } from "@/components/heroes/registry";
-import { CloseLight, Page } from "@/components/kit/Kit";
-import pm from "@/components/premium/premium.module.css";
-import { JsonLd } from "@/components/seo/JsonLd";
-import { Button } from "@/components/ui/Button";
-import { WORK_KIND, workForService, workName } from "@/content/work";
+import { Page } from "@/components/kit/Kit";
+import { ServicePage } from "@/components/optic/ServicePage";
+import { startHref } from "@/components/optic/service";
 import { ACCENT_TONE, DISCIPLINE_ACCENT, DISCIPLINE_NAME } from "@/seo/accents";
-import { breadcrumbLd, faqLd, serviceLd } from "@/seo/jsonld";
-import { answersForService, combosFor, industryBySlug, resolveRelated, serviceBySlug } from "@/seo/registry";
+import { serviceBySlug } from "@/seo/registry";
 import env from "../../material/environments.module.css";
 import { Content } from "./Content";
 import s from "./contentpage.module.css";
@@ -33,6 +27,12 @@ import s from "./contentpage.module.css";
  */
 
 const SLUG = "content-marketing";
+
+/** Two ways to think it over, kept from the page this replaces. */
+const PLAN = [
+  { label: "Project Architect", href: "/architect" },
+  { label: "Ask a question", href: "/intelligence" },
+];
 
 /** One title, as a whole category publishes it. The last could only come from one of them. */
 const SHELF: [string, string][] = [
@@ -109,36 +109,32 @@ export function ContentPage() {
     { name: p.name, path },
   ];
   const start = startHref(SLUG);
-  const industries = combosFor({ service: SLUG }).map((c) => ({ label: industryBySlug(c.industry)!.name, href: `/services/${c.service}/${c.industry}` }));
-  const related = resolveRelated(p.related, path).map((e) => ({ label: e.title, href: e.path }));
-  const seen = new Set(related.map((r) => r.href));
-  const answers = answersForService(SLUG)
-    .map((a) => ({ label: a.question, href: `/answers/${a.slug}` }))
-    .filter((a) => !seen.has(a.href));
-  const work = workForService(SLUG).map((w) => ({ label: `${workName(w)} (${WORK_KIND[w.kind].label.toLowerCase()})`, href: `/work/${w.slug}` }));
 
   return (
-    <>
-      <JsonLd data={serviceLd({ name: p.name, description: p.metaDescription, path, serviceType: p.name })} />
-      <JsonLd data={breadcrumbLd([{ name: "Home", path: "/" }, ...trail])} />
-      <JsonLd data={faqLd(p.faqs)} />
-      <RouteHero
-        id={SERVICE_HERO[SLUG]!}
-        data={{
-          crumbs: trail,
-          eyebrow: `${p.hero.eyebrow} · ${DISCIPLINE_NAME[p.discipline]}`,
-          title: [p.hero.title[0], p.hero.title[1]],
-          lead: p.hero.lead,
-          primary: { label: "Start a project", href: start },
-          secondary: { label: "What’s included", href: "#included" },
-          facts: [
-            { label: "Engagement", value: p.engagement.model },
-            { label: "Timeframe", value: p.engagement.duration },
-          ],
-          tone: ACCENT_TONE[DISCIPLINE_ACCENT[p.discipline]],
-          name: p.name,
-        }}
-      />
+    <ServicePage
+      slug={SLUG}
+      reading={PLAN}
+      close={{ title: "What do your buyers keep asking?", lead: "Send us the question your sales team answers most often. We reply with who we would interview and what we would ask them." }}
+      opening={
+        <RouteHero
+            id={SERVICE_HERO[SLUG]!}
+            data={{
+              crumbs: trail,
+              eyebrow: `${p.hero.eyebrow} · ${DISCIPLINE_NAME[p.discipline]}`,
+              title: [p.hero.title[0], p.hero.title[1]],
+              lead: p.hero.lead,
+              primary: { label: "Start a project", href: start },
+              secondary: { label: "What’s included", href: "#included" },
+              facts: [
+                { label: "Engagement", value: p.engagement.model },
+                { label: "Timeframe", value: p.engagement.duration },
+              ],
+              tone: ACCENT_TONE[DISCIPLINE_ACCENT[p.discipline]],
+              name: p.name,
+            }}
+          />
+      }
+    >
       <Page>
         <Content />
 
@@ -269,49 +265,7 @@ export function ContentPage() {
             </dl>
           </div>
         </section>
-
-        <section className={seoLower.faq} id="faq" aria-labelledby="faq-title">
-          <div className={`${seoLower.wrap} ${seoLower.faqGrid}`}>
-            <h2 id="faq-title" className={seoLower.faqTitle}>
-              Questions
-            </h2>
-            <Queries faqs={p.faqs} ask={start} />
-          </div>
-        </section>
-
-        <Index
-          id="related"
-          title="Keep reading"
-          groups={[
-            { label: "By industry", links: industries },
-            { label: "Our work", links: work },
-            { label: "Related", links: [...related, { label: "All services", href: "/services" }] },
-            { label: "Answers", links: [...answers, { label: "All answers", href: "/answers" }] },
-            {
-              label: "Plan it",
-              links: [
-                { label: "Project Architect", href: "/architect" },
-                { label: "Ask a question", href: "/intelligence" },
-              ],
-            },
-          ]}
-        />
-
-        <section className={lower.close} aria-labelledby="close-title" data-page-close="" data-light="matte">
-          <CloseLight />
-          <div className={`${lower.wrap} ${lower.closeGrid}`}>
-            <div>
-              <h2 id="close-title" className={`${lower.title} ${pm.ink}`}>
-                What do your buyers keep asking?
-              </h2>
-              <p className={lower.closeLead}>Send us the question your sales team answers most often. We reply with who we would interview and what we would ask them.</p>
-            </div>
-            <Button href={start} size="lg" arrow>
-              Start a project
-            </Button>
-          </div>
-        </section>
       </Page>
-    </>
+    </ServicePage>
   );
 }

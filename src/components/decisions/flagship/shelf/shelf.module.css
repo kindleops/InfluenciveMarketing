@@ -62,7 +62,7 @@
 .h2 em {
   display: block;
   font-style: normal;
-  color: #c2bfe2;
+  color: inherit;
 }
 .lead {
   margin: 0;

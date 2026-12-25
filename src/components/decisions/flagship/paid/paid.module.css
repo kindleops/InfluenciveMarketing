@@ -58,7 +58,7 @@
 }
 .h2 em {
   font-style: normal;
-  color: color-mix(in oklab, var(--env-em) 62%, #fff);
+  color: inherit;
 }
 .lead {
   margin: 24px 0 0;

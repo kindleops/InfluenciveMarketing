@@ -72,7 +72,7 @@ export const acquisitionAnatomy: Research = {
     { type: "list", items: [
       "Conversion tracking on every meaningful action, deduplicated and checked against the CRM, not only the pixel.",
       "Offline conversion import: send qualified leads and closed revenue back to Google and Meta so bidding optimizes toward customers rather than form fills. Both platforms document ways to do this.",
-      "CRM stages that are defined in writing — lead, qualified, opportunity, customer — so the same word means the same thing in marketing and sales.",
+      "CRM stages (lead, qualified, opportunity, customer) defined in writing, so the same word means the same thing in marketing and sales.",
       "A weekly scorecard of spend, qualified leads, customers and fully loaded cost per customer, by layer, from the CRM.",
       "Incrementality tests: holdouts, geographic splits or platform lift tests that ask what would have happened without the spend.",
     ] },

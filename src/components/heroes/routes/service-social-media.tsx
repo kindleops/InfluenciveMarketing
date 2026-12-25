@@ -126,7 +126,7 @@ export default function Hero({ data }: { data: HeroData }) {
 
   return (
     <section ref={root} aria-labelledby="page-title" className={s.hero} style={HERO_SERIFS} data-live={inView && !reduced ? "" : undefined}>
-      <Backdrop lightTop="46%" />
+      <Backdrop />
       <div className={s.wrap}>
         <HeroCrumbs crumbs={data.crumbs} />
 

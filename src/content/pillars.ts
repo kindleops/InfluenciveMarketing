@@ -3,7 +3,7 @@
  *
  *   BUILD     — structural. Software that holds the work together.
  *   AUTOMATE  — kinetic. Agents and workflows that do the work.
- *   GROW      — compounding. Demand that finds the system and stays.
+ *   GROW      — compounding. Customers come in, and come back.
  *
  * The homepage, the /build /automate /grow pages, the services hub and the
  * intake all read from here, so a pillar means the same thing everywhere.
@@ -96,7 +96,7 @@ export const PILLARS: Pillar[] = [
     id: "grow",
     name: "Grow",
     step: 2,
-    promise: "Demand that finds the system, and stays.",
+    promise: "Marketing that finds customers and brings them back.",
     plain:
       "Search, paid media, conversion and lifecycle work that brings the right people in and keeps the ones you have. Measured in your own analytics, connected to the systems you built.",
     character: "Compounding, open, measured. Curves that keep rising.",
@@ -168,7 +168,7 @@ export const PILLAR_PAGES: Record<PillarId, PillarPageCopy> = {
       body: [
         "Most companies don’t have a software problem they can name. They have a portal customers can’t use, an internal tool that is really a spreadsheet, a site nobody wants to touch, and an export someone runs by hand every Monday. Build is where we fix the ground those things sit on.",
         "We work in TypeScript, React and Next.js, with typed APIs and data models your team can read. Accessibility is checked in continuous integration, performance has a budget, and every release can be rolled back. None of that is visible on launch day. All of it decides whether the software is still easy to change a year later.",
-        "Build comes first in the ascent because an agent is only as reliable as the systems it calls, and a campaign is only as good as the page and the data it lands on. Sometimes the right first project is here even when the goal is automation.",
+        "Build comes first because an agent is only as reliable as the systems it calls, and a campaign is only as good as the page and the data it lands on. Sometimes the right first project is here even when the goal is automation.",
       ],
     },
     capabilityNotes: {

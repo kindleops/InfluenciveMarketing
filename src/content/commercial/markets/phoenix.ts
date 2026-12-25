@@ -24,7 +24,7 @@ export const phoenix: LocationPage = {
     eyebrow: "Phoenix · Arizona",
     title: ["Phoenix marketing", "for a metro still being built"],
     lead:
-      "Greater Phoenix keeps growing outward, and the businesses that serve it — builders, brokers, contractors, clinics, law firms — compete for buyers who are often new to the Valley. We build the search, paid media and websites that turn that growth into booked work.",
+      "Greater Phoenix keeps growing outward, and the builders, brokers, contractors, clinics and law firms that serve it compete for buyers who are often new to the Valley. We build the search, paid media and websites that turn that growth into booked work.",
   },
   market: {
     heading: "Growth, heat and newcomers.",
@@ -59,7 +59,7 @@ export const phoenix: LocationPage = {
   sectors: [
     {
       industry: "home-services",
-      note: "HVAC, roofing, pools and solar — categories where climate sets the calendar and a single job can justify real acquisition cost.",
+      note: "In HVAC, roofing, pools and solar, climate sets the calendar and a single job can justify real acquisition cost.",
     },
     {
       industry: "real-estate",
@@ -106,8 +106,8 @@ export const phoenix: LocationPage = {
   howWeWork: {
     heading: "Arizona time, without the confusion.",
     body: [
-      "Because Arizona doesn’t observe daylight saving time, your clock matches Pacific time in summer and Mountain time in winter. We set working hours and the weekly working session against Arizona time directly, so nothing drifts twice a year, and the written weekly update arrives early Monday — calls, booked jobs and cost per job by part of the Valley — in time to plan the week’s crews.",
-      "Service businesses need speed more than meetings. Through the summer cooling peak and snowbird season we watch call tracking and lead flow daily and flag problems — a campaign spending into a slow day, a spike in missed calls — in writing the same day. Owners and operations managers approve new offers and pricing; bids, budgets and ad copy within agreed limits we adjust ourselves. We work with whoever answers the phone and books the jobs, because intake decides much of the result. Monthly reviews plan the next season’s budget, and quarterly reviews look at which services and suburbs deserve more.",
+      "Because Arizona doesn’t observe daylight saving time, your clock matches Pacific time in summer and Mountain time in winter. We set working hours and the weekly working session against Arizona time directly, so nothing drifts twice a year. The written weekly update arrives early Monday with calls, booked jobs and cost per job by part of the Valley, in time to plan the week’s crews.",
+      "Service businesses need speed more than meetings. Through the summer cooling peak and snowbird season we watch call tracking and lead flow daily. When we see a problem, like a campaign spending into a slow day or a spike in missed calls, we flag it in writing the same day. Owners and operations managers approve new offers and pricing; bids, budgets and ad copy within agreed limits we adjust ourselves. We work with whoever answers the phone and books the jobs, because intake decides much of the result. Monthly reviews plan the next season’s budget, and quarterly reviews look at which services and suburbs deserve more.",
     ],
   },
   services: ["paid-media", "local-seo", "web-design", "cro"],

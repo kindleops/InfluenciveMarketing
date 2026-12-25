@@ -52,7 +52,7 @@ export function FitCheck({
         ? { k: "strong", title: "This is the work we do best.", text: "You match most of what makes an engagement like this succeed. The next step takes about three minutes." }
         : share >= 0.34
           ? { k: "maybe", title: "Worth a conversation.", text: "Some of the conditions are there. We’ll tell you plainly what would need to change first." }
-          : { k: "weak", title: "Probably not yet.", text: "The conditions that make this pay off aren’t in place. Start with the reading below — and come back when they are." };
+          : { k: "weak", title: "Probably not yet.", text: "The conditions that make this pay off aren’t in place. Start with the reading below and come back when they are." };
 
   return (
     <div className={s.fit}>

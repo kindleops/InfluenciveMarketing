@@ -286,7 +286,7 @@ export default function Hero({ data }: { data: HeroData }) {
 
   return (
     <section ref={root} aria-labelledby="page-title" className={s.hero}>
-      <Backdrop lightTop="70%" />
+      <Backdrop />
       <div className={s.wrap}>
         <HeroCrumbs crumbs={data.crumbs} className={s.crumbs} />
         <h1 id="page-title" className={s.title}>

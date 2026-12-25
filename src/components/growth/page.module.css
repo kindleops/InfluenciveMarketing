@@ -3,7 +3,7 @@
    runs in, and who the work is not for. On the dark ground; values from
    docs/creative/VISUAL-SYSTEM.md. */
 .wrap {
-  max-width: 1200px;
+  max-width: calc(var(--container) + 2 * var(--gutter));
   margin: 0 auto;
   padding: 0 var(--k-gutter);
 }
@@ -32,7 +32,6 @@
 /* ---- the instrument ---------------------------------------------------- */
 .toolSection {
   padding: clamp(64px, 8vw, 112px) 0;
-  border-top: 1px solid var(--k-line);
 }
 .toolSection[data-light] {
   --lx: 70%;
@@ -44,7 +43,7 @@
   grid-template-columns: minmax(0, 340px) minmax(0, 1fr);
   gap: 56px;
   align-items: start;
-  max-width: 1200px;
+  max-width: calc(var(--container) + 2 * var(--gutter));
   margin: 0 auto;
   padding: 0 var(--k-gutter);
 }
@@ -57,7 +56,6 @@
 /* ---- what the work covers --------------------------------------------- */
 .scope {
   padding: clamp(64px, 8vw, 112px) 0 clamp(8px, 1.5vw, 20px);
-  border-top: 1px solid var(--k-line);
 }
 .scopeHead {
   display: grid;
