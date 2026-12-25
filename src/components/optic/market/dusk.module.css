@@ -5,8 +5,7 @@
  */
 section.close {
   --land: clamp(15rem, 20vw, 27rem);
-  /* Where the photograph's horizon is, and how high the photograph stands. */
-  --skyline: 0.207;
+  /* How high the photograph stands. Where its horizon is: .dusk. */
   --photo: 56.25vw;
   padding-block: clamp(5.5rem, 3rem + 6vw, 8.5rem) calc(var(--land) + clamp(3rem, 5vw, 5.5rem));
 }
@@ -15,6 +14,9 @@ section.close > :first-child {
   bottom: var(--land);
 }
 .dusk {
+  /* The photograph's horizon; another city gives its own (--wide-sky, --tall-sky). */
+  --skyline: var(--wide-sky, 0.207);
+  --h: calc(var(--skyline) * 100%);
   position: absolute;
   inset: 0;
   z-index: -1;
@@ -46,18 +48,20 @@ section.close > :first-child {
   max-width: none;
   height: var(--photo);
   /* It comes in with its own last light: above that its sky is darker than the page's. */
-  mask-image: linear-gradient(transparent 15.6%, rgb(0 0 0 / 0.07) 16.9%, rgb(0 0 0 / 0.26) 18%, rgb(0 0 0 / 0.62) 19.2%, rgb(0 0 0 / 0.9) 20.1%, #000 20.7%);
+  mask-image: linear-gradient(transparent calc(var(--h) - 5.1%), rgb(0 0 0 / 0.07) calc(var(--h) - 3.8%), rgb(0 0 0 / 0.26) calc(var(--h) - 2.7%), rgb(0 0 0 / 0.62) calc(var(--h) - 1.5%), rgb(0 0 0 / 0.9) calc(var(--h) - 0.6%), #000 var(--h));
 }
 @media (max-aspect-ratio: 1/1) {
   section.close {
     --land: clamp(15rem, 38vw, 26rem);
-    --skyline: 0.428;
     --photo: 181.8182vw;
+  }
+  .dusk {
+    --skyline: var(--tall-sky, 0.428);
   }
   .dusk img {
     right: auto;
     left: -12.5vw;
     width: 125vw;
-    mask-image: linear-gradient(transparent 37.4%, rgb(0 0 0 / 0.07) 38.8%, rgb(0 0 0 / 0.26) 40%, rgb(0 0 0 / 0.62) 41.3%, rgb(0 0 0 / 0.9) 42.2%, #000 42.8%);
+    mask-image: linear-gradient(transparent calc(var(--h) - 5.4%), rgb(0 0 0 / 0.07) calc(var(--h) - 4%), rgb(0 0 0 / 0.26) calc(var(--h) - 2.8%), rgb(0 0 0 / 0.62) calc(var(--h) - 1.5%), rgb(0 0 0 / 0.9) calc(var(--h) - 0.6%), #000 var(--h));
   }
 }

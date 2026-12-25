@@ -4,8 +4,8 @@ export const DIR = "/optic/austin";
 export const TALL = "(max-aspect-ratio: 1/1)";
 
 /** One of the photographs, in the composition the screen takes; or a town's shade, which is cut to where its lights are. */
-export function Shot({ name, shade, eager, lazy, className, style }: { name: string; shade?: boolean; eager?: boolean; lazy?: boolean; className?: string; style?: CSSProperties }) {
-  const at = (kind: string, ext: string) => `${DIR}/${shade ? `${kind}-${name}` : `${name}-${kind}`}.${ext}`;
+export function Shot({ name, dir = DIR, alt = "", shade, eager, lazy, className, style }: { name: string; dir?: string; alt?: string; shade?: boolean; eager?: boolean; lazy?: boolean; className?: string; style?: CSSProperties }) {
+  const at = (kind: string, ext: string) => `${dir}/${shade ? `${kind}-${name}` : `${name}-${kind}`}.${ext}`;
   const [tall, wide] = shade ? [{}, {}] : [{ width: 1100, height: 1600 }, { width: 2400, height: 1350 }];
   return (
     <picture>
@@ -15,7 +15,7 @@ export function Shot({ name, shade, eager, lazy, className, style }: { name: str
       {/* A plain img: the shades lie on the picture point for point, and a resized one would not line up. */}
       <img
         src={at("wide", "webp")}
-        alt=""
+        alt={alt}
         className={className}
         style={style}
         decoding={eager ? "auto" : "async"}

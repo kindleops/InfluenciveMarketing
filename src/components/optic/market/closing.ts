@@ -1,0 +1,20 @@
+/* The last word of each city's page: a question the page itself has raised, and what the answer decides. */
+export const CLOSING: Record<string, { title: string; lead: string }> = {
+  "new-york": { title: "What is a closed deal worth to you?", lead: "Start with that number. It decides which clicks are worth buying in New York." },
+  boston: { title: "Who has to read it before they decide?", lead: "The scientist, the clinician, the committee. Tell us who they are and what they check." },
+  philadelphia: { title: "Who has to approve the work?", lead: "The hospital, the lawyers or both. We plan around their review from the first draft." },
+  "washington-dc": { title: "Which agency should know your name?", lead: "Or which members, or which firm. Tell us who has to find you and what they need to see." },
+  chicago: { title: "Which corridor comes first?", lead: "The North Shore, the western suburbs or Northwest Indiana. Tell us where your best customers are now." },
+  minneapolis: { title: "Whose vendor list should you be on?", lead: "Tell us which headquarters you sell to and what their review asks for." },
+  dallas: { title: "Which side of the Metroplex is yours?", lead: "Dallas, Fort Worth or a few of the cities between them. Choosing comes before spending." },
+  houston: { title: "Which language do your buyers use?", lead: "English, Spanish or both. Tell us, and how far your offer travels." },
+  miami: { title: "Where are your buyers flying in from?", lead: "Bogotá, New York or Broward County. Tell us who is paying today and who should be." },
+  atlanta: { title: "Inside the Perimeter or outside it?", lead: "Tell us where your best customers live and work. The plan starts from there." },
+  charlotte: { title: "Which side of the state line?", lead: "Tell us where your customers are, and who has to review the work before it runs." },
+  "los-angeles": { title: "Which part of Los\u00a0Angeles is yours?", lead: "Tell us the neighborhoods you serve and the ads that have stopped working." },
+  "san-francisco": { title: "What do your buyers read first?", lead: "The docs, the pricing page, the security review. Tell us where the good ones drop out." },
+  "san-diego": { title: "Lab, program office or front desk?", lead: "Tell us who you sell to and who has to sign off on what you say." },
+  seattle: { title: "What would you test first?", lead: "Bring the question your team keeps arguing about. We would start with how to measure it." },
+  phoenix: { title: "Which part of the Valley do you serve?", lead: "East, west or the edges still being built. Tell us how far you drive for a good job." },
+  denver: { title: "How far past the Front Range?", lead: "Across the metro or across the country. Tell us where your next customers are." },
+};

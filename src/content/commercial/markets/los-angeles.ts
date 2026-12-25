@@ -78,7 +78,7 @@ export const losAngeles: LocationPage = {
     {
       title: "Advertised prices must include mandatory fees",
       detail:
-        "Since mid-2024 California has banned drip pricing: a displayed price has to include every mandatory charge, with narrow exceptions such as government taxes and shipping. Ads, product pages and checkout for DTC brands, event venues and hotels need to show the same all-in number. Restaurants and bars may add a mandatory fee if it is clearly displayed wherever prices are shown.",
+        "Since mid-2024 California has banned drip pricing: a displayed price has to include every mandatory charge, with narrow exceptions such as government taxes and shipping. Restaurants and bars may add a mandatory fee if it is clearly displayed wherever prices are shown. Ads, product pages and checkout for DTC brands, event venues and hotels need to show the same all-in number.",
     },
     {
       title: "Subscriptions and memberships",

@@ -1,8 +1,0 @@
-.mapWrap {
-  max-width: 1320px;
-  margin-bottom: clamp(3rem, 2rem + 3vw, 5rem);
-}
-.regions {
-  display: grid;
-  gap: clamp(3rem, 2rem + 3vw, 5rem);
-}

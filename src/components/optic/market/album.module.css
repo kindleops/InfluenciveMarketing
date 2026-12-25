@@ -1,0 +1,195 @@
+/*
+ * The markets as pictures (Album.tsx). Wide: one city at dusk holds the whole
+ * screen while the names pass over its dark side. Tall: the picture holds the
+ * upper part of the screen and the names run under it.
+ */
+.album {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+.scene {
+  position: sticky;
+  top: 0;
+  overflow: hidden;
+  background: #08080b;
+}
+.shot {
+  position: absolute;
+  max-width: none;
+  opacity: 0;
+  transition: opacity 620ms var(--e-fade);
+}
+.shot[data-there] {
+  opacity: 1;
+}
+.shot img {
+  display: block;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+}
+.caption {
+  position: absolute;
+  margin: 0;
+  color: rgb(246 244 255 / 0.84);
+  font-size: var(--t-small);
+  line-height: 1.5;
+}
+.caption span {
+  display: block;
+}
+.list h3 {
+  margin: 0;
+  color: var(--ink-2);
+  font-size: var(--t-small);
+  font-weight: 450;
+}
+.list ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.list a {
+  display: inline-block;
+  color: rgb(246 244 255 / 0.66);
+  font-weight: 490;
+  letter-spacing: -0.038em;
+  transition: color var(--m-interface) var(--e-fade);
+}
+.list li[data-on] a,
+.list a:is(:hover, :focus-visible) {
+  color: #fff;
+}
+/* The facts of a city are in its caption; for a screen reader, beside its name. */
+.list li {
+  position: relative;
+}
+.list li p {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ---- Wide ------------------------------------------------------------------- */
+@media (min-aspect-ratio: 1001/1000) {
+  .scene,
+  .list {
+    grid-area: 1 / 1;
+  }
+  .scene {
+    --photo: max(100svh, 56.25vw);
+    height: 100svh;
+  }
+  .scene::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(transparent 82%, #08080b),
+      linear-gradient(90deg, rgb(8 8 13 / 0.7), rgb(8 8 13 / 0) 54%);
+  }
+  .shot {
+    top: calc((100svh - var(--photo)) * 0.3);
+    left: calc((100vw - var(--photo) * 1.77778) * 0.35);
+    width: calc(var(--photo) * 1.77778);
+    height: var(--photo);
+  }
+  /* In the last of the sky, over the city. */
+  .caption {
+    top: calc(var(--header-h) + 2.25rem);
+    right: max(var(--edge), (100vw - var(--wide)) / 2);
+    z-index: 1;
+    text-align: right;
+  }
+  .list {
+    z-index: 1;
+    display: grid;
+    gap: clamp(2rem, 1.4rem + 1.6vw, 3.25rem);
+    padding-block: clamp(6rem, 16svh, 10rem) clamp(5rem, 12svh, 8rem);
+    pointer-events: none;
+  }
+  .list :is(a, h3) {
+    pointer-events: auto;
+  }
+  .list h3 {
+    margin-bottom: 0.5rem;
+  }
+  .list a {
+    padding-block: 0.05em;
+    font-size: clamp(2rem, 1rem + 2.9vw, 4rem);
+    line-height: 1.12;
+  }
+}
+
+/* ---- Tall ------------------------------------------------------------------- */
+@media (max-aspect-ratio: 1/1) {
+  .scene {
+    --photo: 181.8182vw;
+    z-index: 1;
+    height: 52svh;
+    /* The picture goes on with the page once the last name has been read, instead of standing over nothing. */
+    margin-bottom: calc(11svh + 3rem);
+  }
+  .scene::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 0;
+    height: 46%;
+    background: linear-gradient(transparent, rgb(8 8 11 / 0.3) 35%, rgb(8 8 11 / 0.8) 72%, #08080b);
+  }
+  /* The horizon a third of the way down, whatever the picture. */
+  .shot {
+    top: calc(52svh * 0.3 - var(--tall-sky) * var(--photo));
+    left: -12.5vw;
+    width: 125vw;
+    height: var(--photo);
+  }
+  .caption {
+    right: var(--edge);
+    bottom: 0.9rem;
+    left: var(--edge);
+    z-index: 1;
+  }
+  .list {
+    display: grid;
+    gap: 1.75rem;
+    margin-top: calc(-11svh - 3rem);
+    padding-block: 1.75rem 3.5rem;
+  }
+  .list a {
+    display: block;
+    padding-block: 0.32rem;
+    font-size: clamp(1.75rem, 7.6vw, 3.25rem);
+    line-height: 1.2;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .shot,
+  .list a {
+    transition: none;
+  }
+}
+/* Without script the picture stands still and every city keeps its facts beside it. */
+@media (scripting: none) {
+  .caption {
+    display: none;
+  }
+  .list a {
+    color: #fff;
+  }
+  .list li p {
+    position: static;
+    width: auto;
+    height: auto;
+    max-width: 34rem;
+    margin: 0 0 0.9rem;
+    clip-path: none;
+    color: rgb(246 244 255 / 0.8);
+    font-size: var(--t-small);
+    white-space: normal;
+  }
+}

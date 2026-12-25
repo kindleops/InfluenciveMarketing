@@ -1,0 +1,340 @@
+/*
+ * A city's first screen (Arrival.tsx). The picture keeps its own proportions
+ * and is laid out in percent, so a name stays on its town at every size.
+ * Wide: the picture fills the screen and the words begin under its horizon.
+ * Tall: the words come first and the picture hangs from its horizon, as far
+ * down as the words need; its upper part is the page's own black.
+ */
+.arrival {
+  --night: 8 8 13;
+  --leader: rgb(246 244 255 / 0.44);
+  --skyline: var(--wide-sky, 0.33);
+  padding-block: 0;
+  overflow: clip;
+}
+.air {
+  z-index: -1;
+  overflow: hidden;
+}
+.air[data-empty] {
+  background: linear-gradient(180deg in oklab, #08080b 4%, rgb(var(--sky-0)) 60%, rgb(var(--sky-1)) 88%, rgb(var(--sky-2)));
+  opacity: 0.8;
+}
+.frame {
+  position: absolute;
+}
+.frame img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+}
+
+/* A city's name stays on one line. */
+.whole {
+  white-space: nowrap;
+}
+
+/* ---- The names on it ------------------------------------------------------- */
+.names {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: rgb(246 244 255 / 0.94);
+  font-size: var(--t-fine);
+  line-height: 1.2;
+  white-space: nowrap;
+}
+.names li {
+  isolation: isolate;
+  --at: calc(var(--first) - var(--row) * var(--step));
+  position: absolute;
+  top: var(--at);
+  left: var(--x);
+  height: calc(var(--y) - var(--at));
+}
+/* The leader: it comes down out of the sky and ends in the town's lights. */
+.names li::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 1px;
+  background: linear-gradient(var(--leader) 70%, rgb(246 244 255 / 0.85));
+  transform-origin: 50% 0;
+}
+.names span {
+  position: absolute;
+  top: -0.12em;
+  left: 0.5rem;
+}
+.names [data-set="back"] span {
+  right: 0.5rem;
+  left: auto;
+}
+/* A town close by, and the road: named beside the lights, on the dusk that gathers there. */
+.names li:is([data-set="left"], [data-set="right"], [data-set="above"], [data-set="below"]) {
+  top: var(--y);
+  height: 0;
+}
+.names li:is([data-set="left"], [data-set="right"])::before {
+  inset: 0 auto auto 0;
+  width: 1.25rem;
+  height: 1px;
+  background: rgb(246 244 255 / 0.85);
+  transform-origin: 0 50%;
+}
+.names [data-set="left"]::before {
+  translate: -100% 0;
+}
+.names li:is([data-set="left"], [data-set="right"], [data-set="above"], [data-set="below"]) span::before {
+  content: "";
+  position: absolute;
+  inset: -0.75rem -1.1rem;
+  z-index: -1;
+  background: radial-gradient(closest-side, rgb(10 10 20 / 0.86) 45%, rgb(10 10 20 / 0));
+}
+.names [data-set="right"] span {
+  left: 1.6rem;
+  translate: 0 -50%;
+}
+.names [data-set="left"] span {
+  right: 1.6rem;
+  left: auto;
+  translate: 0 -50%;
+}
+.names .road {
+  color: #ffcfb0;
+  font-size: 0.875rem;
+  font-weight: 560;
+}
+.names li.road::before {
+  display: none;
+}
+/* The roads run away to the upper left or come down to the lower right, so their name stands above on the right, below on the left. */
+.names .road[data-set="right"] span {
+  left: 0.7rem;
+  translate: 0 -105%;
+}
+.names .road[data-set="left"] span {
+  right: 0.7rem;
+  translate: 0 5%;
+}
+.names .road:is([data-set="above"], [data-set="below"]) span {
+  left: 0;
+  translate: -50% 0.85rem;
+}
+.names .road[data-set="above"] span {
+  translate: -50% calc(-100% - 0.85rem);
+}
+
+/* The leaders come down once, one town after another. */
+@media (prefers-reduced-motion: no-preference) {
+  .names li:not(.road)::before {
+    animation: down 900ms calc(260ms + 80ms * var(--i, 0)) var(--e-settle) both;
+  }
+  @keyframes down {
+    from {
+      transform: scale(0);
+    }
+  }
+}
+
+/* ---- Wide: the whole screen -------------------------------------------------- */
+@media (min-aspect-ratio: 1001/1000) {
+  .arrival {
+    --photo: max(100svh, 56.25vw);
+    --top: calc((100svh - var(--photo)) * 0.3);
+    /* The dark part of the picture, on this page's left edge. */
+    --box: calc(var(--reach, 46vw) - max(var(--edge), (100vw - var(--wide)) / 2));
+    min-height: 100svh;
+    display: flex;
+    flex-direction: column;
+  }
+  .air {
+    position: absolute;
+    inset: 0;
+  }
+  /* Dusk gathers under the words. */
+  .air::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, rgb(var(--night) / 0.74), rgb(var(--night) / 0) 56%);
+    mask-image: linear-gradient(transparent 24%, #000 48%);
+  }
+  .frame {
+    --first: calc(var(--skyline) * 100% - 8%);
+    --step: 1.3rem;
+    top: var(--top);
+    /* What a squarer screen cuts off, it cuts mostly on the far side: the dark on the near side is the words'. */
+    left: calc((100vw - var(--photo) * 1.77778) * 0.35);
+    height: var(--photo);
+    aspect-ratio: 16 / 9;
+  }
+  .names[data-kind="tall"] {
+    display: none;
+  }
+  .words {
+    padding-top: calc(var(--top) + var(--skyline) * var(--photo) + clamp(1.25rem, 4svh, 3rem));
+  }
+  .words nav {
+    position: absolute;
+    top: calc(var(--header-h) + 0.75rem);
+  }
+  .words h1 {
+    /* A little more than the type is set for: the face that stands in until the font is there runs wider, and must not break a line more. */
+    max-width: calc(var(--box) * 1.07);
+    font-size: min(var(--box) / 8.65, 8.6svh);
+  }
+  .words h1[data-long] {
+    font-size: min(var(--box) / 9.75, 7.4svh);
+  }
+  p.lead {
+    max-width: min(23em, var(--box));
+    margin-top: clamp(1rem, 2.6svh, 1.75rem);
+  }
+  div.actions {
+    padding-block: clamp(1.25rem, 3.4svh, 2.25rem) clamp(2rem, 6svh, 4rem);
+  }
+}
+@media (min-aspect-ratio: 1001/1000) and (max-aspect-ratio: 172/100) {
+  .names li[data-far] {
+    display: none;
+  }
+}
+/* A squarer screen shows less of the dark: the names nearest the words leave. */
+@media (min-aspect-ratio: 1001/1000) and (max-aspect-ratio: 31/20) {
+  .arrival {
+    --box: 45vw;
+  }
+  .frame {
+    right: 0;
+    left: auto;
+  }
+  .air::after {
+    background: linear-gradient(90deg, rgb(var(--night) / 0.86) 20%, rgb(var(--night) / 0) 70%);
+  }
+  .names li[data-near] {
+    display: none;
+  }
+}
+/* A low screen has no sky left for names, and the words need all of it. */
+@media (min-aspect-ratio: 1001/1000) and (max-height: 40em) {
+  .names li:not(.road) {
+    display: none;
+  }
+}
+@media (min-aspect-ratio: 1001/1000) and (max-height: 31em) {
+  .words {
+    padding-top: calc(var(--header-h) + 3.25rem);
+  }
+  .words nav {
+    top: calc(var(--header-h) + 0.1rem);
+  }
+  .words h1,
+  .words h1[data-long] {
+    max-width: 52vw;
+    font-size: 1.75rem;
+  }
+  p.lead {
+    max-width: 50vw;
+    font-size: var(--t-body);
+  }
+}
+
+/* ---- Tall: the words, then the city ------------------------------------------ */
+@media (max-aspect-ratio: 1/1) {
+  .arrival {
+    --skyline: var(--tall-sky, 0.435);
+    --across: clamp(104vw, 65svh, 146vw);
+    display: grid;
+    grid-template-rows: auto minmax(min(17rem, 41svh), 1fr);
+    min-height: 100svh;
+  }
+  .words {
+    grid-area: 1 / 1;
+    padding-top: calc(var(--header-h) + 0.25rem);
+  }
+  .words h1 {
+    margin-top: 0.1em;
+    /* As in the wide layout: room for the wider stand-in face, so that no line breaks when the font comes in. */
+    margin-right: calc(var(--edge) * -0.5);
+    font-size: min(var(--t-display), 9.7vw);
+  }
+  .words h1[data-long] {
+    font-size: min(var(--t-headline), 8.75vw);
+    line-height: 1.02;
+  }
+  p.lead {
+    max-width: 26em;
+    margin-right: calc(var(--edge) * -0.5);
+    margin-top: 0.85rem;
+    color: rgb(246 244 255 / 0.86);
+  }
+  /* The picture hangs from its horizon and reaches up behind the words. */
+  .air {
+    grid-area: 2 / 1;
+    position: relative;
+    overflow: visible;
+    container-type: size;
+  }
+  .air::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 0;
+    height: 9rem;
+    background: linear-gradient(transparent, rgb(var(--night) / 0.75));
+  }
+  div.actions {
+    grid-area: 2 / 1;
+    align-self: end;
+    padding-bottom: 1.75rem;
+  }
+  .frame {
+    /* As wide as set, and never too short to reach the foot of the screen. */
+    --photo: max(var(--across) * 1.45455, (100cqh + 2px - 4.1rem) / (1.06 - var(--skyline)));
+    --wide-as: calc(var(--photo) / 1.45455);
+    /* The part of the sky the names stand in. */
+    --over: calc(0.06 * var(--photo) + 4.1rem);
+    --first: calc(var(--skyline) * 100% - 6% - 1rem);
+    --step: 1.25rem;
+    top: calc(var(--over) - var(--skyline) * var(--photo));
+    right: calc((100vw - var(--wide-as)) * 0.5);
+    width: var(--wide-as);
+    height: var(--photo);
+  }
+  .names[data-kind="wide"] {
+    display: none;
+  }
+}
+@media (max-width: 43.6875em) {
+  /* On a phone the button is the one thing on the picture. */
+  .actions > :last-child {
+    display: none;
+  }
+}
+
+/* The same city at the close: its line is set no larger than the page's title. */
+@media (min-aspect-ratio: 1001/1000) {
+  section.close h2 {
+    font-size: min(4.35vw, 4.3rem);
+  }
+}
+@media (max-aspect-ratio: 1/1) {
+  section.close h2 {
+    font-size: min(var(--t-headline), 8.75vw);
+    line-height: 1.02;
+  }
+}
+@media (forced-colors: active) {
+  .arrival {
+    forced-color-adjust: none;
+  }
+}
+p.maps {
+  max-width: 46rem;
+  margin-top: clamp(2.5rem, 4vw, 3.5rem);
+}

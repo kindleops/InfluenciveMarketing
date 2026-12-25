@@ -7,6 +7,7 @@ import { Close, Crumbs, Onward, Optic, Questions, Room } from "../Optic";
 import o from "../optic.module.css";
 import d from "./dusk.module.css";
 import s from "./flight.module.css";
+import { MAPS } from "./credits";
 import { Flight } from "./Flight";
 import { Rules, Work } from "./Market";
 import { SPOTS } from "./places";
@@ -24,10 +25,6 @@ const TRAIL = [
 /* Counted from the Census Bureau's 2025 list of places, which the picture is drawn from. */
 const LEGEND = "Each light is one of the 31,540 places the Census Bureau lists in the lower 48 states and D.C., brighter the more land it covers.";
 const SOURCE = "Drawn from public data: U.S. Census roads and water, elevation surveys and aerial photography.";
-
-/* The credits the makers of the data ask for. */
-const MAPS =
-  "The maps: roads, water and places from the U.S. Census Bureau, 2025. Elevation and aerial imagery courtesy of the U.S. Geological Survey. Sea floor from NOAA, ETOPO1. Terrain in Mexico from INEGI, Continental relief, 2016. Terrain in Canada contains information licensed under the Open Government Licence – Canada.";
 
 export function AustinPage() {
   const [game, software, local] = sentences(p.market.body[2]);

@@ -1,0 +1,271 @@
+/*
+ * A city's market (Essay.tsx): the text on the paper, and the day sheet
+ * beside it, whose level ground is exactly the page's ground. It thins out
+ * towards the words and at its top and foot, and runs off the page's edge.
+ */
+.market {
+  --rust: #a8451f;
+  --pool: #3f489f;
+  /* What a name stands on: the paper itself, pressed through the print. */
+  --paper: 0 0 3px var(--ground), 0 0 3px var(--ground), 0 0 5px var(--ground), 0 0 8px var(--ground);
+}
+.columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+/* ---- The words --------------------------------------------------------------- */
+.essay h2 {
+  max-width: 11em;
+  margin-bottom: clamp(1.5rem, 1.2rem + 1.4vw, 2.5rem);
+}
+/* What we do in this market, in the voice of the page. */
+.essay p.first {
+  max-width: 24em;
+  margin-bottom: clamp(1.75rem, 1.4rem + 1.2vw, 2.75rem);
+  color: var(--ink);
+  font-family: inherit;
+  font-size: var(--t-lede);
+  line-height: 1.46;
+  letter-spacing: -0.013em;
+}
+/* The library's reading setting, as in day.module.css. */
+.essay p {
+  max-width: 27.5em;
+  margin: 0;
+  color: #36383e;
+  font-family: var(--font-text);
+  font-size: clamp(1.1875rem, 1.02rem + 0.42vw, 1.3125rem);
+  font-optical-sizing: auto;
+  line-height: 1.62;
+  hanging-punctuation: first;
+  text-wrap: pretty;
+}
+.essay p:not(.first) + p {
+  margin-top: 1.05em;
+}
+.notes section {
+  margin-top: clamp(1.6rem, 1.3rem + 1.2vw, 2.5rem);
+}
+.notes h3 {
+  margin-bottom: 0.4rem;
+}
+.notes p {
+  max-width: 30em;
+}
+
+/* ---- The sheet ---------------------------------------------------------------- */
+.sheet {
+  position: relative;
+  aspect-ratio: 4 / 5;
+}
+.sheet img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+}
+.places {
+  position: absolute;
+  inset: 0;
+  color: rgb(17 17 24 / 0.68);
+  font-size: var(--t-fine);
+  line-height: 1.2;
+  white-space: nowrap;
+  text-shadow: var(--paper);
+  pointer-events: none;
+}
+.places > span {
+  position: absolute;
+}
+.places > span > span {
+  position: absolute;
+  transition: color var(--m-interface) var(--e-fade);
+}
+.town::before,
+.city::before {
+  content: "";
+  position: absolute;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: currentColor;
+  box-shadow: 0 0 0 1.5px var(--ground);
+  translate: -50% -50%;
+}
+/* The ones the text names are in full ink. */
+.town[data-named] {
+  color: var(--ink);
+  font-weight: 530;
+}
+.city {
+  color: var(--ink);
+  font-size: var(--t-sub);
+  font-weight: 560;
+  letter-spacing: -0.017em;
+}
+.city::before {
+  width: 11px;
+  height: 11px;
+  border: 1.5px solid var(--ink);
+  background: var(--ground);
+  box-shadow: none;
+}
+.road {
+  color: var(--rust);
+  font-weight: 560;
+}
+.water {
+  color: var(--pool);
+  font-weight: 500;
+}
+/* Being read: a ring closes on the place. */
+.town::after,
+.city::after {
+  content: "";
+  position: absolute;
+  width: 21px;
+  height: 21px;
+  border: 1.5px solid var(--rust);
+  border-radius: 50%;
+  opacity: 0;
+  translate: -50% -50%;
+  scale: 2.2;
+  transition:
+    opacity var(--m-interface) var(--e-fade),
+    scale var(--m-transform) var(--e-settle);
+}
+
+/* Where a name stands to its dot. One rule set, read from the sheet in use. */
+@media (max-width: 62.4375em) {
+  .places > span:not([data-tall]) {
+    display: none;
+  }
+  .places [data-tall="right"] > span {
+    left: 0.65rem;
+    translate: 0 -50%;
+  }
+  .places [data-tall="left"] > span {
+    right: 0.65rem;
+    translate: 0 -50%;
+  }
+  .places [data-tall="above"] > span {
+    bottom: 0.55rem;
+    translate: -50% 0;
+  }
+  .places [data-tall="below"] > span {
+    top: 0.55rem;
+    translate: -50% 0;
+  }
+  .places [data-tall="on"] > span {
+    translate: -50% -50%;
+  }
+}
+@media (min-width: 62.5em) {
+  .places > span:not([data-wide]) {
+    display: none;
+  }
+  .places [data-wide="right"] > span {
+    left: 0.9rem;
+    translate: 0 -50%;
+  }
+  .places [data-wide="left"] > span {
+    right: 0.9rem;
+    translate: 0 -50%;
+  }
+  .places [data-wide="above"] > span {
+    bottom: 0.55rem;
+    translate: -50% 0;
+  }
+  .places [data-wide="below"] > span {
+    top: 0.55rem;
+    translate: -50% 0;
+  }
+  .places [data-wide="on"] > span {
+    translate: -50% -50%;
+  }
+}
+.city:is([data-wide], [data-tall]) > span {
+  margin-inline: 0.2rem;
+}
+
+/* ---- A phone and a tablet: the essay, the land, the notes ------------------------ */
+@media (max-width: 62.4375em) {
+  .side {
+    order: 1;
+    margin: 2.25rem calc(-1 * var(--edge)) 0;
+  }
+  .notes {
+    order: 2;
+    margin-top: 1.25rem;
+  }
+  .sheet picture {
+    display: block;
+    height: 100%;
+    mask-image: linear-gradient(transparent, #000 11%, #000 89%, transparent);
+  }
+}
+@media (min-width: 43.75em) and (max-width: 62.4375em) {
+  .notes {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: calc(2 * var(--gap));
+  }
+  .notes h2 {
+    grid-column: 1 / -1;
+  }
+}
+
+/* ---- Wide: the sheet holds beside the words ---------------------------------------- */
+@media (min-width: 62.5em) {
+  .market {
+    --w: min(54vw, 86svh);
+  }
+  .columns {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--gap);
+  }
+  .essay,
+  .notes {
+    grid-column: 1 / 6;
+  }
+  .notes {
+    margin-top: clamp(4rem, 3rem + 3vw, 7rem);
+  }
+  .side {
+    position: absolute;
+    inset: 0 0 0 auto;
+    z-index: -1;
+    width: var(--w);
+  }
+  .sheet {
+    position: sticky;
+    /* Taller than the screen, it is held by its middle. */
+    top: calc((100svh - var(--w) * 1.25) / 2);
+  }
+  .sheet picture {
+    position: absolute;
+    inset: 0;
+    mask-image: linear-gradient(90deg, transparent, rgb(0 0 0 / 0.16) 7%, rgb(0 0 0 / 0.6) 16%, #000 27%), linear-gradient(transparent 1%, #000 12%, #000 88%, transparent 99%);
+    mask-composite: intersect;
+  }
+  .places > [data-on]::after {
+    opacity: 1;
+    scale: 1;
+  }
+  .town[data-on] {
+    color: var(--ink);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .town::after,
+  .city::after {
+    transition: none;
+  }
+}
+@media (forced-colors: active) {
+  .sheet picture {
+    opacity: 0.4;
+  }
+}
