@@ -1,28 +1,29 @@
 /*
- * The chapters (Chapters.tsx): one reading column, and each chapter's
- * picture beside it on the bare ground. The pictures themselves are in
- * visuals.module.css; here they are given their size and, since no field
- * stands behind them any more, their body.
+ * The chapters (Chapters.tsx): a title, three chapters set in three ways,
+ * and what gets measured. The drawings are in drawings.module.css; here they
+ * are given their place, and how far they may run past the text.
  */
 .title {
   max-width: 17em;
 }
 .chapters {
   display: grid;
-  gap: clamp(4rem, 2.4rem + 4.8vw, 7.25rem);
-  margin: clamp(2.75rem, 2rem + 2.6vw, 4.75rem) 0 0;
+  gap: clamp(3.5rem, 2.6rem + 3.9vw, 6.5rem);
+  margin: clamp(2.5rem, 1.9rem + 2.4vw, 4.25rem) 0 0;
   padding: 0;
   list-style: none;
 }
 .chapter {
   display: grid;
-  gap: clamp(2rem, 1.5rem + 2vw, 3rem);
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(1.5rem, 1.1rem + 2vw, 2.75rem);
+  min-width: 0;
 }
 .text h3 {
   max-width: 15em;
 }
 .text p {
-  margin-top: 1.125rem;
+  margin-top: 1rem;
 }
 .text p + p {
   margin-top: 0.875rem;
@@ -31,73 +32,69 @@
   color: var(--ink);
   font-weight: 560;
 }
-.visual {
+
+/* What a drawing may use of the page beside the text: up to its edge. */
+.drawing {
+  --side: max(var(--gutter), (100vw - var(--container)) / 2);
+  --before: var(--side);
+  --after: var(--side);
   position: relative;
-  display: grid;
   min-width: 0;
-  place-items: center;
+  container: drawing / inline-size;
 }
-@media (min-width: 1080px) {
+@media (min-width: 45em) {
+  .drawing {
+    --before: 0px;
+  }
+  .chapter[data-place="left"] .drawing {
+    --before: var(--side);
+    --after: 0px;
+  }
+}
+@media (min-width: 67.5em) {
   .chapter {
-    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-    column-gap: clamp(3rem, 6vw, 6.5rem);
-    align-items: center;
+    grid-template-columns: minmax(0, 25rem) minmax(0, 1fr);
+    column-gap: clamp(3.5rem, 6vw, 7rem);
+    align-items: start;
   }
-  .visual {
-    justify-items: end;
+  .chapter[data-place="left"] {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 25rem);
   }
-  /* What floats over a window's right side stops at the page's edge too. */
-  .visual > :is([data-type="query"], [data-type="thread"], [data-type="journey"], [data-type="rulebook"]) {
-    max-width: calc(100% - 42px);
-    margin-right: 42px;
+  .chapter[data-place="left"] .text {
+    grid-area: 1 / 2;
   }
-  .visual > [data-type="map"] {
-    max-width: calc(100% - 18px);
-    margin-right: 18px;
+  .chapter[data-place="left"] .drawing {
+    grid-area: 1 / 1;
   }
-}
-/* The software is drawn larger wherever its column has room for it. */
-@media (min-width: 1240px) {
-  .visual > [data-type] {
-    zoom: 1.15;
+  .chapter[data-place="whole"] {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 2.75rem;
   }
-}
-@media (min-width: 900px) and (max-width: 1079px), (min-width: 1400px) {
-  .visual > [data-type] {
-    zoom: 1.3;
+  .chapter[data-place="whole"] .text {
+    display: grid;
+    grid-template-columns: minmax(0, 25rem) minmax(0, 1fr);
+    column-gap: clamp(3.5rem, 6vw, 7rem);
+  }
+  .chapter[data-place="whole"] .text > div {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 27rem);
+    column-gap: clamp(2rem, 4vw, 4rem);
+  }
+  .chapter[data-place="whole"] .text p {
+    margin-top: 0.3rem;
   }
 }
 
-/* ---- The pictures' body -------------------------------------------------- */
-/* A deep slab, lit from the upper left. Its shadow is black, and lighter by day. */
-.visual {
-  --float-smoke: 0.9;
-  --deep: 0.55;
-}
-[data-ground="porcelain"] .visual {
-  --deep: 0.3;
-}
-.visual [data-lg] {
-  --lg-tint: transparent;
-  background: linear-gradient(160deg, #23243a, #15161f 42%, #0f1016);
-  box-shadow:
-    inset 0 1px 0 rgb(255 255 255 / 0.12),
-    0 0 0 0.5px rgb(0 0 0 / 0.6),
-    0 1px 2px rgb(0 0 0 / 0.24),
-    0 16px 30px -16px rgb(0 0 0 / var(--deep)),
-    0 44px 70px -40px rgb(0 0 0 / var(--deep)) !important;
-}
-.visual [data-pane="0"] {
-  background: #191a28;
+.stated {
+  margin-top: clamp(2rem, 1.7rem + 1.2vw, 3rem);
 }
 
 /* ---- What gets measured -------------------------------------------------- */
 .measures {
   display: grid;
-  gap: 1.5rem;
-  margin-top: clamp(4rem, 2.4rem + 4.8vw, 7.25rem);
-  padding-top: 1.75rem;
-  border-top: 1px solid var(--line);
+  gap: 1.25rem;
+  margin-top: clamp(2.75rem, 2.1rem + 2.8vw, 4.75rem);
 }
 .measures ul {
   display: grid;
@@ -106,20 +103,24 @@
   list-style: none;
 }
 .measures li {
-  padding-block: 0.8rem;
+  padding-block: clamp(0.6rem, 0.5rem + 0.3vw, 0.75rem);
   border-top: 1px solid var(--line);
   font-size: var(--t-sub);
   font-weight: 450;
   line-height: 1.35;
   letter-spacing: -0.016em;
+  text-wrap: pretty;
 }
 .measures li:first-child {
   padding-top: 0;
   border-top: 0;
 }
-@media (min-width: 1080px) {
+@media (min-width: 67.5em) {
   .measures {
-    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-    column-gap: clamp(3rem, 6vw, 6.5rem);
+    grid-template-columns: minmax(0, 25rem) minmax(0, 1fr);
+    column-gap: clamp(3.5rem, 6vw, 7rem);
+  }
+  .measures ul {
+    padding-top: 0.45rem;
   }
 }

@@ -1,0 +1,1774 @@
+/*
+ * The drawings (Drawings.tsx): printed matter in ink. Words of the house are
+ * set in Inter; words somebody wrote, a page, a proof, a conversation, in
+ * the reading face. Indigo is the one color; red ink strikes and refuses;
+ * peach is where a person decides.
+ *
+ * A drawing knows its own width (container "drawing", chapters.module.css):
+ * under 34em a hand's, over 62em the whole page's. Only the marks of the
+ * hand wait for data-in; the words are always there.
+ */
+.journey,
+.compare,
+.rulebook,
+.annotate,
+.route,
+.map,
+.thread,
+.query,
+.ledger,
+.layers {
+  --pen: #3a3fae;
+  --red: #b3242f;
+  --hand: #9c4420;
+  --faint: rgb(17 17 34 / 0.2);
+  color: var(--ink);
+}
+:root [data-ground="void"] :is(.journey, .route, .thread, .query, .layers) {
+  --pen: #b3b2ff;
+  --red: #ff938c;
+  --hand: #ffbd9b;
+  --faint: rgb(240 240 255 / 0.26);
+}
+:is(.journey, .compare, .rulebook, .annotate, .route, .map, .thread, .query, .ledger, .layers) :is(p, ol, ul) {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Paper, day and night. It is lit from the upper left and lies on the page. */
+.sheet,
+.annotate,
+.map {
+  --ink: #14141c;
+  --ink-2: rgb(20 20 30 / 0.7);
+  --ink-3: rgb(20 20 30 / 0.62);
+  --line: rgb(20 20 50 / 0.13);
+}
+.sheet,
+.annotate::before {
+  background: linear-gradient(150deg, #ffffff, #fbfbfe 60%, #f6f6fb);
+  box-shadow:
+    0 0 0 0.5px rgb(24 24 70 / 0.07),
+    0 1px 2px rgb(24 24 70 / 0.08),
+    0 18px 30px -18px rgb(24 24 70 / 0.16),
+    0 50px 80px -44px rgb(24 24 70 / 0.26);
+}
+.sheet {
+  --pad: clamp(1.75rem, 5cqw, 3.5rem);
+  position: relative;
+  margin-inline: calc(-1 * var(--before)) calc(-1 * var(--after));
+  padding: clamp(1.75rem, 4cqw, 3rem) var(--after) clamp(2rem, 4.6cqw, 3.25rem) max(var(--before), var(--pad));
+}
+[data-place="left"] .sheet {
+  padding-right: var(--pad);
+}
+
+@container drawing (max-width: 43.99em) {
+  [data-place] .sheet {
+    padding-inline: max(var(--before), 1.25rem) max(var(--after), 1.25rem);
+  }
+}
+
+/* ---- The words every drawing shares --------------------------------------- */
+/* What the piece is: its running title. */
+:root .of {
+  color: var(--ink-2);
+  font-size: 0.9375rem;
+  font-weight: 450;
+  line-height: 1.4;
+  text-align: left;
+}
+/* Its last line. */
+:root .foot {
+  color: var(--ink-2);
+  font-size: 0.9375rem;
+  line-height: 1.45;
+  text-wrap: pretty;
+}
+.remark {
+  color: var(--ink-2);
+  font-size: 1rem;
+  line-height: 1.45;
+  letter-spacing: -0.006em;
+  text-wrap: pretty;
+}
+.word {
+  color: var(--ink-2);
+  font-size: 0.9375rem;
+  font-weight: 450;
+  line-height: 1.45;
+  letter-spacing: -0.006em;
+}
+
+/* The red pencil. It runs on from line to line. */
+.struck {
+  text-decoration: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 12' preserveAspectRatio='none'%3E%3Cpath d='M1 7.4C50 4.6 110 7.8 190 6.2S350 4.2 430 6.8 540 5 599 5.6' fill='none' stroke='%23c4323c' stroke-width='1.9' stroke-linecap='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") no-repeat 0 58% / 100% 0.5em;
+}
+.set {
+  text-decoration: none;
+}
+
+/* ---- journey -------------------------------------------------------------- */
+.journey ol {
+  position: relative;
+  margin-top: 1.5rem;
+}
+.journey ol::before,
+.journey ol::after {
+  content: "";
+  position: absolute;
+  top: 0.4rem;
+  bottom: 0;
+  left: 0;
+  width: 3px;
+  background: var(--faint);
+}
+.journey ol::after {
+  background: var(--pen);
+  transform-origin: 50% 0;
+}
+.journey li {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  column-gap: 1.5rem;
+  align-items: baseline;
+  padding: 0 0 1.35rem 2.5rem;
+}
+/* The stop: a short stroke across to its name. */
+.journey li::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  top: 0.82rem;
+  left: 0;
+  width: 1.375rem;
+  height: 3px;
+  background: var(--pen);
+}
+.journey li:first-child::before {
+  top: 0.4rem;
+}
+.journey li:last-child {
+  padding-bottom: 0;
+}
+.journey li .stop {
+  font-size: 1.5625rem;
+  font-weight: 510;
+  line-height: 1.2;
+  letter-spacing: -0.024em;
+}
+.journey li:first-child .stop {
+  margin-top: -0.42rem;
+}
+.journey li .remark {
+  grid-area: 2 / 1;
+  margin-top: 0.15rem;
+}
+.journey li .word {
+  grid-area: 1 / 2;
+}
+.journey li:last-child .stop {
+  font-size: clamp(2rem, 4.6cqw, 2.75rem);
+  font-weight: 500;
+  line-height: 1.08;
+  letter-spacing: -0.038em;
+}
+/* The terminus closes the line. */
+.journey li:last-child::before {
+  top: auto;
+  bottom: 0;
+}
+.journey li:last-child .word {
+  color: var(--pen);
+  font-weight: 560;
+}
+:root .journey .foot {
+  margin-top: 1.25rem;
+  padding-left: 2.5rem;
+}
+@container drawing (min-width: 62em) {
+  .journey li {
+    grid-template-columns: minmax(0, 4.4fr) minmax(0, 6fr) minmax(0, 2fr);
+    padding-bottom: 1.6rem;
+  }
+  .journey li .stop {
+    font-size: 1.9375rem;
+    letter-spacing: -0.03em;
+  }
+  .journey li::before {
+    top: 1.1rem;
+  }
+  .journey li .remark {
+    grid-area: 1 / 2;
+    margin-top: 0;
+    font-size: 1.125rem;
+  }
+  .journey li .word {
+    grid-area: 1 / 3;
+    text-align: right;
+  }
+}
+@container drawing (max-width: 33.99em) {
+  .journey li {
+    padding-left: 1.875rem;
+    padding-bottom: 1.1rem;
+    column-gap: 1rem;
+  }
+  .journey li::before {
+    width: 1.125rem;
+  }
+  .journey li .stop {
+    font-size: 1.25rem;
+  }
+  .journey li:last-child .stop {
+    font-size: 1.75rem;
+  }
+  .journey li .remark {
+    grid-column: 1 / -1;
+  }
+  :root .journey .foot {
+    padding-left: 1.875rem;
+  }
+}
+
+/* ---- compare -------------------------------------------------------------- */
+.compare {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+.version {
+  color: var(--ink-2);
+  font-size: 0.9375rem;
+  line-height: 1.45;
+}
+.oldTitle,
+.oldText,
+.nowTitle,
+.nowText {
+  font-family: var(--font-text);
+  font-optical-sizing: auto;
+  text-wrap: pretty;
+}
+.old {
+  max-width: 30em;
+  margin-top: 1.75rem;
+  color: var(--ink-3);
+}
+.oldTitle,
+.oldText {
+  font-size: 1.125rem;
+  line-height: 1.5;
+}
+.oldTitle {
+  font-weight: 560;
+}
+.oldTitle,
+.compare .version + .oldText {
+  margin-top: 0.25rem;
+}
+.now {
+  margin-top: 2rem;
+}
+.nowTitle {
+  margin-top: 0.55rem;
+  font-size: clamp(1.625rem, 4.4cqw, 2.375rem);
+  font-weight: 520;
+  line-height: 1.14;
+  letter-spacing: -0.018em;
+}
+.nowText {
+  margin-top: 0.6rem;
+  font-size: clamp(1.375rem, 3.5cqw, 1.875rem);
+  line-height: 1.34;
+  letter-spacing: -0.008em;
+}
+.editor {
+  max-width: 34em;
+  margin-top: 1.75rem !important;
+  color: var(--hand);
+  font-size: 1rem;
+  font-weight: 480;
+  line-height: 1.45;
+  text-wrap: pretty;
+}
+@container drawing (min-width: 62em) {
+  .compare {
+    grid-template-columns: minmax(0, 25rem) minmax(0, 1fr);
+    grid-template-rows: auto auto 1fr;
+    column-gap: clamp(3.5rem, 6vw, 7rem);
+  }
+  .compare .of {
+    grid-column: 1 / -1;
+  }
+  .old,
+  .now {
+    margin-top: 2.5rem;
+  }
+  .now {
+    grid-area: 2 / 2 / 4 / 3;
+  }
+  .nowTitle {
+    font-size: 2.75rem;
+  }
+  .nowText {
+    max-width: 23em;
+    font-size: 2.125rem;
+    line-height: 1.28;
+  }
+  .editor {
+    align-self: end;
+    padding-top: 1.75rem;
+  }
+}
+
+/* ---- rulebook ------------------------------------------------------------- */
+.rulebook ul {
+  margin-top: 1rem;
+}
+.rulebook li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0.2rem 2rem;
+  align-items: baseline;
+  padding-block: 1.15rem;
+}
+.rulebook li + li {
+  border-top: 1px solid var(--line);
+}
+.claim {
+  font-size: 1.4375rem;
+  font-weight: 510;
+  line-height: 1.24;
+  letter-spacing: -0.024em;
+  text-wrap: balance;
+}
+.rulebook .remark {
+  grid-area: 2 / 1;
+}
+.verdict {
+  grid-area: 1 / 2;
+  color: var(--ink);
+  font-size: 1.125rem;
+  font-weight: 560;
+  line-height: 1.3;
+  letter-spacing: -0.016em;
+}
+[data-verdict="fixed"] .verdict {
+  color: var(--pen);
+}
+[data-verdict="held"] .verdict {
+  color: var(--hand);
+}
+[data-verdict="not-allowed"] .verdict {
+  color: var(--red);
+}
+[data-verdict="not-allowed"] .claim {
+  color: var(--ink-2);
+}
+:root .rulebook .foot {
+  margin-top: 0.75rem;
+  padding-top: 1.15rem;
+  border-top: 2px solid var(--ink);
+}
+@container drawing (min-width: 62em) {
+  .rulebook li {
+    grid-template-columns: minmax(0, 6fr) minmax(0, 5fr) minmax(0, 1.8fr);
+    padding-block: 1.35rem;
+  }
+  .claim {
+    font-size: 1.75rem;
+  }
+  .rulebook .remark {
+    grid-area: 1 / 2;
+    font-size: 1.0625rem;
+  }
+  .verdict {
+    grid-area: 1 / 3;
+    font-size: 1.25rem;
+    text-align: right;
+  }
+}
+@container drawing (max-width: 33.99em) {
+  .rulebook li {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 0.1rem;
+    padding-block: 0.8rem;
+  }
+  .claim {
+    font-size: 1.25rem;
+  }
+  .verdict {
+    grid-area: 3 / 1;
+    font-size: 1.0625rem;
+  }
+}
+
+/* ---- annotate ------------------------------------------------------------- */
+.annotate {
+  --margin: 15rem;
+  --gap: 2.25rem;
+  --in: clamp(1.75rem, 6cqw, 3.5rem);
+  position: relative;
+  isolation: isolate;
+  padding: clamp(1.75rem, 4.5cqw, 2.75rem) 0 clamp(1.5rem, 3cqw, 2rem);
+}
+/* The page. Its lower edge is where the drawing cuts it. */
+.annotate::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0 calc(var(--margin) + var(--gap)) 0 calc(-1 * var(--before));
+  clip-path: inset(-60px -60px 0 -60px);
+}
+:root .running {
+  display: flex;
+  justify-content: space-between;
+  gap: 0 1.5rem;
+  flex-wrap: wrap;
+  margin: 0 calc(var(--margin) + var(--gap) + var(--in)) 1.75rem var(--in);
+  color: var(--ink-3);
+  font-size: 0.9375rem;
+  line-height: 1.4;
+}
+.passage {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) var(--margin);
+}
+.passage + .passage {
+  margin-top: 1.15rem;
+}
+:root :is(.docTitle, .docText) {
+  overflow-x: clip;
+  padding: 0 calc(var(--in) + var(--gap)) 0.25rem var(--in);
+  font-family: var(--font-text);
+  text-wrap: pretty;
+}
+.docTitle {
+  font-size: clamp(1.625rem, 4cqw, 2.125rem);
+  font-weight: 540;
+  line-height: 1.15;
+  letter-spacing: -0.016em;
+}
+.docText {
+  font-size: clamp(1.1875rem, 2.6cqw, 1.375rem);
+  line-height: 1.5;
+}
+/* The highlighter, and the hairline that takes the mark to its note. */
+.marked {
+  position: relative;
+  color: inherit;
+  background: linear-gradient(176deg, rgb(255 205 164 / 0.92), rgb(255 190 150 / 0.78)) no-repeat 0 54% / 100% 1.12em;
+}
+.lead {
+  position: absolute;
+  width: 100vw;
+  height: 1.42em;
+  border-bottom: 1px solid color-mix(in oklab, var(--hand) 62%, transparent);
+  transform-origin: 0 50%;
+  pointer-events: none;
+}
+.margin {
+  align-self: stretch;
+  display: grid;
+  gap: 0.9rem;
+  align-content: start;
+  padding-left: 1rem;
+  border-left: 1px solid color-mix(in oklab, var(--hand) 62%, transparent);
+}
+:root [data-ground="void"] .margin {
+  --ink: #f4f4f7;
+  --hand: #ffbd9b;
+  color: var(--ink);
+}
+.note {
+  font-size: 1rem;
+  line-height: 1.42;
+  letter-spacing: -0.006em;
+  text-wrap: pretty;
+}
+.note b {
+  display: block;
+  color: var(--hand);
+  font-weight: 560;
+}
+@container drawing (min-width: 62em) {
+  .annotate {
+    --margin: 24rem;
+    --gap: 3.5rem;
+    --in: 4.5rem;
+  }
+  .docTitle {
+    font-size: 2.5rem;
+  }
+  .docText {
+    font-size: 1.5rem;
+    line-height: 1.46;
+  }
+  .note {
+    font-size: 1.125rem;
+  }
+  .margin {
+    padding-left: 1.5rem;
+  }
+}
+@container drawing (max-width: 43.99em) {
+  .annotate {
+    --margin: 0rem;
+    --gap: 0rem;
+    --in: clamp(0rem, (100cqw - 34rem) * 99, 2.5rem);
+  }
+  .annotate::before {
+    right: calc(-1 * var(--after));
+  }
+  .passage {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .lead {
+    display: none;
+  }
+  .margin {
+    margin: 0.75rem var(--in) 0.35rem;
+    border-left-width: 2px;
+  }
+  :root [data-ground="void"] .margin {
+    --ink: #14141c;
+    --hand: #9c4420;
+  }
+}
+
+/* ---- route ---------------------------------------------------------------- */
+/*
+ * Every name stands on its line. The lines are one drawing stretched over
+ * the block (the bends: BEND in Drawings.tsx); a name's height on it is --y.
+ */
+.lines {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 38fr) minmax(0, 24fr) minmax(0, 9fr) minmax(0, 29fr);
+  margin-top: 1.75rem;
+}
+.lines > svg {
+  position: absolute;
+  z-index: 0;
+  top: 1.75rem;
+  left: 0;
+  width: 100%;
+  height: 26rem;
+  overflow: visible;
+}
+.lines path {
+  fill: none;
+  stroke: var(--pen);
+  stroke-width: 2;
+  vector-effect: non-scaling-stroke;
+}
+.lines path[data-tone="good"] {
+  stroke: var(--ink);
+}
+.lines path[data-tone="stop"] {
+  stroke: var(--red);
+}
+.lines path[data-tone="hold"] {
+  stroke: var(--hand);
+}
+.lines path[data-tone="info"] {
+  stroke: var(--ink-3);
+}
+:root .head {
+  height: 1.75rem;
+  color: var(--ink-2);
+  font-size: 0.9375rem;
+  line-height: 1.4;
+}
+.lines ul {
+  position: relative;
+  height: 26rem;
+}
+.lines li {
+  position: absolute;
+  top: var(--y);
+  left: 0;
+  width: 100%;
+}
+.from li {
+  width: 63%;
+}
+.name {
+  position: absolute;
+  bottom: 0.4rem;
+  left: 0;
+  width: 100%;
+  font-size: 1.25rem;
+  font-weight: 510;
+  line-height: 1.16;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+.through {
+  position: relative;
+  height: 27.75rem;
+  text-align: center;
+}
+:root .through .head {
+  text-align: center;
+}
+.hub {
+  position: absolute;
+  bottom: calc(50% - 0.875rem + 0.5rem);
+  width: 100%;
+  font-size: 1.625rem;
+  font-weight: 520;
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+.hubLine {
+  position: absolute;
+  top: calc(50% + 0.875rem + 0.6rem);
+  width: 100%;
+  color: var(--ink-2);
+  font-size: 0.9375rem;
+  line-height: 1.4;
+  text-wrap: balance;
+}
+.to {
+  grid-column: 4;
+}
+.to :is(.name, .fate) {
+  padding-left: 0.875rem;
+}
+/* A line that is not let through ends here. */
+.to li:is([data-tone="stop"], [data-tone="hold"])::before {
+  content: "";
+  position: absolute;
+  top: -0.8rem;
+  left: 0;
+  width: 4px;
+  height: 1.6rem;
+  background: var(--red);
+}
+.to li[data-tone="hold"]::before {
+  background: var(--hand);
+}
+.fate {
+  position: absolute;
+  top: 0.45rem;
+  width: 100%;
+  color: var(--ink-2);
+  font-size: 0.9375rem;
+  line-height: 1.4;
+  text-wrap: pretty;
+}
+.fate b {
+  display: block;
+  color: var(--ink);
+  font-weight: 560;
+}
+[data-tone="stop"] .fate b {
+  color: var(--red);
+}
+[data-tone="hold"] .fate b {
+  color: var(--hand);
+}
+@container drawing (min-width: 62em) {
+  .name {
+    font-size: 1.625rem;
+    letter-spacing: -0.026em;
+  }
+  .hub {
+    font-size: clamp(2.25rem, 3.4cqw, 3rem);
+    letter-spacing: -0.038em;
+  }
+  .hubLine,
+  .fate {
+    font-size: 1.0625rem;
+  }
+  .fate b {
+    display: inline;
+  }
+  .fate b::after {
+    content: ".";
+  }
+}
+/* In a hand the line runs down the page: every name joins it, it passes the word, and parts again. */
+@container drawing (max-width: 43.99em) {
+  .lines {
+    --in: 2.25rem;
+    grid-template-columns: minmax(0, 1fr);
+    margin-top: 1.25rem;
+  }
+  .lines > svg {
+    display: none;
+  }
+  .lines ul,
+  .through {
+    height: auto;
+  }
+  .lines :is(li, .name, .fate, .hub, .hubLine) {
+    position: relative;
+    inset: auto;
+    width: auto;
+  }
+  :root .lines .head {
+    height: auto;
+    text-align: left;
+  }
+  .from .head {
+    padding-bottom: 0.35rem;
+  }
+  .from li {
+    padding: 0.4rem 0 0.4rem var(--in);
+  }
+  .from li::before {
+    content: "";
+    position: absolute;
+    top: 1.05rem;
+    bottom: 0;
+    left: 0;
+    width: 1.625rem;
+    border: solid var(--pen);
+    border-width: 2px 0 0 2px;
+    border-top-left-radius: 1.125rem;
+  }
+  .from li + li {
+    border-left: 2px solid var(--pen);
+    padding-left: calc(var(--in) - 2px);
+  }
+  .from li + li::before {
+    left: -2px;
+  }
+  .through {
+    padding: 0.85rem 0 1.15rem calc(var(--in) - 2px);
+    border-left: 2px solid var(--pen);
+    text-align: left;
+  }
+  .hub {
+    margin-top: 0.1rem !important;
+    font-size: 2rem;
+    line-height: 1.06;
+  }
+  .hubLine {
+    margin-top: 0.35rem !important;
+    text-wrap: pretty;
+  }
+  .to {
+    grid-column: 1;
+  }
+  :root .to .head {
+    padding-left: calc(var(--in) - 2px);
+    border-left: 2px solid var(--pen);
+  }
+  .to li {
+    --own: var(--ink);
+    padding: 0.55rem 0 0.4rem calc(var(--in) - 2px);
+    border-left: 2px solid var(--pen);
+  }
+  .to li:last-child {
+    border-color: transparent;
+  }
+  .to li[data-tone="stop"] {
+    --own: var(--red);
+  }
+  .to li[data-tone="hold"] {
+    --own: var(--hand);
+  }
+  .to li[data-tone="info"] {
+    --own: var(--ink-3);
+  }
+  .to li::before,
+  .to li:is([data-tone="stop"], [data-tone="hold"])::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -2px;
+    width: 1.5rem;
+    height: 1.25rem;
+    background: none;
+    border: solid var(--own);
+    border-width: 0 0 2px 2px;
+    border-bottom-left-radius: 1.125rem;
+  }
+  .to li:is([data-tone="stop"], [data-tone="hold"]) .name::before {
+    content: "";
+    position: absolute;
+    top: -0.05rem;
+    left: -0.875rem;
+    width: 3px;
+    height: 1.35rem;
+    background: var(--own);
+  }
+  .to :is(.name, .fate) {
+    padding-left: 0;
+  }
+  .fate {
+    margin-top: 0.1rem !important;
+  }
+  .fate b {
+    display: inline;
+  }
+  .fate b::after {
+    content: ".";
+  }
+}
+
+/* ---- map ------------------------------------------------------------------ */
+.map {
+  --paper: #f7f7fb;
+}
+.plan {
+  position: relative;
+  overflow: hidden;
+  margin-inline: calc(-1 * var(--before)) calc(-1 * var(--after));
+  background: var(--paper);
+  box-shadow:
+    0 0 0 0.5px rgb(24 24 70 / 0.1),
+    0 18px 30px -18px rgb(24 24 70 / 0.16),
+    0 50px 80px -44px rgb(24 24 70 / 0.26);
+}
+.town {
+  position: relative;
+  aspect-ratio: 100 / 66;
+}
+.ground {
+  position: absolute;
+  inset: 0;
+}
+.town svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.town path {
+  fill: none;
+}
+.town .block {
+  fill: #e9e8f0;
+}
+.town .houses {
+  fill: #d6d5e1;
+}
+.town .park {
+  fill: #dce5da;
+  stroke: #dce5da;
+  stroke-width: 6;
+  stroke-linejoin: round;
+}
+.town .bank {
+  stroke: var(--paper);
+}
+.town .water {
+  stroke: #cfd6ef;
+}
+.town .kerb {
+  stroke: #dddce6;
+  stroke-width: 19;
+}
+.town .road {
+  stroke: #fff;
+  stroke-width: 15;
+}
+.town .rail {
+  stroke: #a9a8b8;
+  stroke-width: 1.6;
+}
+.town .sleepers {
+  stroke: #a9a8b8;
+  stroke-width: 6;
+  stroke-dasharray: 1.4 9;
+}
+.reach {
+  fill: rgb(58 63 174 / 0.075);
+  stroke: var(--pen);
+  stroke-width: 2.5;
+  vector-effect: non-scaling-stroke;
+  transform-box: fill-box;
+  transform-origin: 50% 50%;
+}
+/* Names, the way a map sets them: under their dot, with the paper left clear around the letters. */
+.seat,
+.printed span,
+.places li {
+  position: absolute;
+  top: var(--y);
+  left: var(--x);
+  translate: -50% -4px;
+  width: max-content;
+  max-width: 11.5rem;
+  text-align: center;
+  text-wrap: balance;
+  text-shadow:
+    0 0 1px var(--halo),
+    0 0 2px var(--halo),
+    0 0 3px var(--halo),
+    0 0 4px var(--halo),
+    0 0 5px var(--halo),
+    0 0 6px var(--halo),
+    0 0 8px var(--halo),
+    0 0 14px var(--halo);
+  --halo: #f4f4f9;
+}
+.seat::before,
+.printed span::before,
+.places li::before {
+  content: "";
+  display: block;
+  width: 8px;
+  height: 8px;
+  margin: 0 auto 0.3rem;
+  border-radius: 50%;
+  background: var(--ink);
+  box-shadow: 0 0 0 2.5px var(--halo);
+}
+:root .seat {
+  z-index: 1;
+  translate: -50% -7px;
+  color: var(--pen);
+  font-size: 1.375rem;
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.024em;
+}
+.seat::before {
+  width: 14px;
+  height: 14px;
+  background: var(--pen);
+}
+.place {
+  font-size: 1.0625rem;
+  font-weight: 560;
+  line-height: 1.2;
+  letter-spacing: -0.012em;
+}
+.placeLine {
+  margin-top: 0.1rem !important;
+  color: rgb(20 20 30 / 0.78);
+  font-size: 0.875rem;
+  line-height: 1.32;
+}
+.places [data-outside] :is(.place, .placeLine) {
+  color: #64636f;
+}
+.places [data-outside]::before {
+  background: #8a8996;
+}
+.printed {
+  display: none;
+}
+:root .area {
+  margin-top: 1rem;
+  color: var(--ink-2);
+  font-size: 0.9375rem;
+  line-height: 1.45;
+}
+:root [data-ground="void"] .area {
+  color: rgb(240 240 248 / 0.7);
+}
+/* Across the whole screen the plan simply shows more of the town. */
+@media (min-width: 67.5em) {
+  [data-place="whole"] .plan {
+    margin-inline: calc(-1 * var(--side));
+    display: grid;
+    justify-content: center;
+    height: clamp(33rem, 39vw, 44rem);
+  }
+  [data-place="whole"] .town {
+    height: clamp(33rem, 39vw, 44rem);
+  }
+  [data-place="whole"] .place {
+    font-size: 1.1875rem;
+  }
+  [data-place="whole"] .placeLine {
+    font-size: 0.9375rem;
+  }
+}
+@container drawing (max-width: 43.99em) {
+  .plan {
+    display: flow-root;
+    background: transparent;
+    box-shadow: none;
+    overflow: visible;
+  }
+  .town {
+    aspect-ratio: auto;
+  }
+  .ground {
+    position: relative;
+    inset: auto;
+    aspect-ratio: 100 / 66;
+    overflow: hidden;
+    background: var(--paper);
+  }
+  .printed {
+    display: block;
+  }
+  .printed span {
+    max-width: 6.5rem;
+    font-size: 0.8125rem;
+    font-weight: 560;
+    line-height: 1.12;
+  }
+  .printed span::before {
+    width: 6px;
+    height: 6px;
+    margin-bottom: 0.15rem;
+  }
+  .printed [data-outside] {
+    color: #64636f;
+  }
+  .printed [data-outside]::before {
+    background: #8a8996;
+  }
+  :root .seat {
+    font-size: 0.9375rem;
+    line-height: 1.08;
+    max-width: 6.5rem;
+  }
+  .places {
+    display: grid;
+    gap: 0.85rem;
+    padding: 1.25rem var(--side) 0 !important;
+  }
+  .places li {
+    position: relative;
+    inset: auto;
+    translate: none;
+    width: auto;
+    max-width: none;
+    text-align: left;
+    text-shadow: none;
+  }
+  .places li::before {
+    display: none;
+  }
+  .placeLine {
+    font-size: 1rem;
+    color: var(--ink-2);
+  }
+  :root [data-ground="void"] .places {
+    --ink-2: rgb(240 240 248 / 0.7);
+    color: #f4f4f7;
+  }
+  :root [data-ground="void"] .places [data-outside] :is(.place, .placeLine) {
+    color: rgb(240 240 248 / 0.62);
+  }
+}
+
+/* ---- thread --------------------------------------------------------------- */
+.thread ol {
+  display: grid;
+  gap: 1.5rem;
+  margin-top: 1.5rem;
+}
+.thread li {
+  display: grid;
+  grid-template-columns: 6.25rem minmax(0, 1fr);
+  column-gap: 1.25rem;
+  align-items: baseline;
+}
+.thread li > * {
+  grid-column: 2;
+}
+.thread .when {
+  grid-area: 1 / 1;
+  color: var(--ink-3);
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.4;
+}
+.who {
+  grid-row: 1;
+  font-size: 0.9375rem;
+  font-weight: 620;
+  line-height: 1.4;
+  letter-spacing: -0.008em;
+}
+.line {
+  font-family: var(--font-text);
+  font-size: clamp(1.375rem, 3.1cqw, 1.625rem);
+  line-height: 1.32;
+  letter-spacing: -0.008em;
+  text-wrap: pretty;
+}
+.thread .word {
+  margin-top: 0.2rem;
+  font-weight: 520;
+}
+.thread [data-tone="good"] .word {
+  color: var(--pen);
+}
+.thread [data-tone="hold"] .word {
+  color: var(--hand);
+}
+.thread [data-tone="stop"] .word {
+  color: var(--red);
+}
+@container drawing (min-width: 62em) {
+  .thread ol {
+    gap: 1.75rem;
+  }
+  .thread li {
+    grid-template-columns: 7rem 13rem minmax(0, 1fr) 10rem;
+    column-gap: 2rem;
+  }
+  .thread li > * {
+    grid-column: auto;
+    grid-row: 1;
+  }
+  .thread .when {
+    grid-column: 1;
+  }
+  .thread .who {
+    grid-column: 2;
+    font-size: 1.0625rem;
+  }
+  .thread .line {
+    grid-column: 3;
+    max-width: 27em;
+    font-size: 1.75rem;
+    line-height: 1.26;
+  }
+  .thread .word {
+    grid-column: 4;
+    font-size: 1.0625rem;
+    text-align: right;
+  }
+}
+@container drawing (max-width: 33.99em) {
+  .thread ol {
+    gap: 1.25rem;
+  }
+  .thread li {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  .thread li > * {
+    grid-column: 1 / -1;
+  }
+  .thread .who {
+    grid-column: 1;
+  }
+  .thread .when {
+    grid-column: 2;
+  }
+}
+
+/* ---- query ---------------------------------------------------------------- */
+.ask {
+  padding-bottom: 0.9rem !important;
+  border-bottom: 2px solid var(--ink);
+  font-size: clamp(1.875rem, 6cqw, 3rem);
+  font-weight: 460;
+  line-height: 1.1;
+  letter-spacing: -0.038em;
+}
+/* The cursor rests where the typing ended. */
+.cursor {
+  display: inline-block;
+  width: 3px;
+  height: 0.98em;
+  margin: 0 -3px 0 0.08em;
+  vertical-align: -0.14em;
+  background: var(--pen);
+}
+.answer {
+  max-width: 24em;
+  margin-top: 1.5rem !important;
+  font-size: 1.5rem;
+  line-height: 1.36;
+  letter-spacing: -0.02em;
+  text-wrap: pretty;
+}
+.query ol {
+  display: grid;
+  gap: 1.6rem;
+  margin-top: 1.75rem;
+}
+.found {
+  font-size: 1.25rem;
+  font-weight: 500;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+.query li:not([data-own]) :is(.found, .remark, .source) {
+  color: var(--ink-3);
+}
+.query li[data-own] .found {
+  font-size: 1.75rem;
+  line-height: 1.14;
+  letter-spacing: -0.03em;
+}
+.query li .remark {
+  max-width: 36em;
+  margin-top: 0.3rem;
+}
+.query li[data-own] .remark {
+  margin-top: 0.45rem;
+  color: var(--ink);
+  font-size: 1.125rem;
+}
+.source {
+  margin-top: 0.25rem !important;
+  color: var(--ink-2);
+  font-size: 0.9375rem;
+  line-height: 1.4;
+}
+.query li[data-own] .source {
+  color: var(--pen);
+  font-weight: 520;
+}
+@container drawing (min-width: 62em) {
+  .ask {
+    padding-bottom: 1.35rem !important;
+    font-size: clamp(3.5rem, 5.8cqw, 5.25rem);
+    font-weight: 450;
+    letter-spacing: -0.05em;
+  }
+  [data-long] .ask {
+    font-size: clamp(2.75rem, 4.5cqw, 4.125rem);
+    letter-spacing: -0.045em;
+  }
+  .query ol {
+    margin-top: 2.25rem;
+  }
+  .query li {
+    display: grid;
+    grid-template-columns: minmax(0, 25rem) minmax(0, 1fr);
+    column-gap: clamp(3.5rem, 6vw, 7rem);
+    align-items: baseline;
+  }
+  .query .source {
+    grid-area: 1 / 1;
+    margin: 0 !important;
+    font-size: 1.0625rem;
+  }
+  .query .found,
+  .query li .remark {
+    grid-column: 2;
+  }
+  .query li[data-own] .found {
+    font-size: 2.25rem;
+  }
+}
+
+/* ---- ledger --------------------------------------------------------------- */
+.ledger table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+:root .ledger caption {
+  padding-bottom: 1.25rem;
+}
+.ledger tr {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) minmax(0, 1fr) 1.75rem;
+  column-gap: 1.25rem;
+  align-items: baseline;
+  border-bottom: 1px solid var(--line);
+}
+.ledger :is(th, td) {
+  padding: 0;
+  text-align: left;
+  font-weight: 400;
+}
+.ledger thead tr {
+  border-bottom: 1.5px solid var(--ink);
+}
+.ledger thead th {
+  padding-bottom: 0.6rem;
+  color: var(--ink-2);
+  font-size: 0.9375rem;
+  line-height: 1.35;
+  align-self: end;
+}
+.ledger tbody :is(th, td) {
+  padding-block: 0.8rem;
+  font-size: 1.125rem;
+  font-variant-numeric: tabular-nums lining-nums;
+  line-height: 1.3;
+  letter-spacing: -0.014em;
+}
+.ledger tbody th {
+  font-weight: 510;
+}
+[data-sums] :is(th, td):is(:nth-child(2), :nth-child(3)) {
+  text-align: right;
+}
+[data-sums] tbody td:is(:nth-child(2), :nth-child(3)) {
+  font-size: 1.25rem;
+}
+.ledger tbody td:last-child {
+  text-align: right;
+}
+.tick {
+  display: inline-block;
+  width: 1.375rem;
+  height: 1.125rem;
+  vertical-align: -0.12em;
+  overflow: visible;
+}
+.tick path {
+  fill: none;
+  stroke: var(--pen);
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1;
+}
+.ledger [data-flag] :is(th, td) {
+  color: var(--red);
+}
+.ledger tbody [data-flag] td:last-child {
+  grid-column: 1 / -1;
+  padding: 0 0 0.85rem;
+  margin-top: -0.55rem;
+  font-size: 1rem;
+  line-height: 1.4;
+  text-align: left;
+}
+:root .result {
+  width: fit-content;
+  margin: 1.35rem 0 0 auto;
+  padding-bottom: 0.7rem;
+  border-bottom: 5px double var(--ink);
+  font-size: 1.375rem;
+  font-weight: 520;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.25;
+  letter-spacing: -0.024em;
+}
+@container drawing (min-width: 62em) {
+  .ledger tr {
+    grid-template-columns: minmax(0, 4.4fr) minmax(0, 2.4fr) minmax(0, 2.4fr) minmax(0, 3.6fr);
+    column-gap: 2.5rem;
+  }
+  .ledger tbody :is(th, td) {
+    padding-block: 0.95rem;
+    font-size: 1.3125rem;
+  }
+  [data-sums] tbody td:is(:nth-child(2), :nth-child(3)) {
+    font-size: 1.4375rem;
+  }
+  .ledger tbody td:last-child,
+  .ledger tbody [data-flag] td:last-child {
+    grid-column: auto;
+    margin: 0;
+    padding: 0.95rem 0 0.95rem 1rem;
+    text-align: left;
+  }
+  .ledger tbody [data-flag] td:last-child {
+    font-size: 1.0625rem;
+  }
+  .tick {
+    width: 1.5rem;
+  }
+  :root .result {
+    margin-left: 0;
+    font-size: 1.75rem;
+  }
+}
+@container drawing (max-width: 33.99em) {
+  .ledger tr {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 1.5rem;
+    column-gap: 0.75rem;
+  }
+  .ledger tr > :first-child {
+    grid-column: 1 / -1;
+    padding-bottom: 0;
+  }
+  .ledger thead th {
+    font-size: 0.875rem;
+  }
+  .ledger tbody :is(th, td) {
+    padding-block: 0.65rem;
+    font-size: 1.0625rem;
+  }
+  .ledger tbody td {
+    padding-top: 0.1rem;
+    color: var(--ink-2);
+  }
+  [data-sums] :is(th, td):is(:nth-child(2), :nth-child(3)) {
+    text-align: left;
+  }
+  .ledger tbody [data-flag] td:last-child {
+    margin: 0;
+  }
+  :root .result {
+    margin-left: 0;
+    font-size: 1.25rem;
+  }
+}
+
+/* The fine red rules of an account book, before each column of figures. */
+@container drawing (min-width: 34em) {
+  .ledger tr {
+    position: relative;
+  }
+  .ledger tr > :is(:nth-child(2), :nth-child(3))::before {
+    content: "";
+    position: absolute;
+    display: block;
+    top: 0;
+    bottom: -1px;
+    width: 4px;
+    margin-left: -0.75rem;
+    border-inline: 1px solid rgb(190 50 64 / 0.26);
+  }
+}
+
+/* A remark that runs over them is written on clear paper. */
+@container drawing (min-width: 34em) and (max-width: 61.99em) {
+  .ledger tbody [data-flag] td:last-child {
+    z-index: 1;
+    justify-self: start;
+    margin-top: -0.6rem;
+    margin-bottom: 0.65rem;
+    padding: 0 0.5rem 0.1rem 0;
+    background: #fdfdfe;
+    position: relative;
+  }
+}
+
+/* ---- layers --------------------------------------------------------------- */
+.layers {
+  /* The glass by day: clear, lavender where it is thick, dark in its walls. */
+  --g-shadow: rgb(38 40 120 / 0.34);
+  --g-under: rgb(120 126 226 / 0.2);
+  --g-back: rgb(70 76 190 / 0.34);
+  --g-inner: rgb(255 255 255 / 0.85);
+  --g-lit: rgb(255 255 255 / 0.72);
+  --g-body: rgb(206 208 252 / 0.42);
+  --g-deep: rgb(150 156 240 / 0.44);
+  --g-warm: rgb(255 196 160 / 0.62);
+  --g-bend: rgb(76 82 200 / 0.26);
+  --g-glare: #fff;
+  --g-w0: #8a90ea;
+  --g-w1: #5a60cc;
+  --g-w2: #343a9c;
+  --g-w3: #c9ccff;
+  --g-w4: #f1a98c;
+  --g-foot: rgb(24 26 92 / 0.6);
+  --g-core: rgb(214 216 255 / 0.55);
+  --g-rim: rgb(255 255 255 / 0.95);
+  --g-lip: #fff;
+}
+:root [data-ground="void"] .layers {
+  --g-shadow: rgb(0 0 0 / 0.75);
+  --g-under: rgb(60 66 176 / 0.26);
+  --g-back: rgb(120 128 240 / 0.3);
+  --g-inner: rgb(190 194 255 / 0.5);
+  --g-lit: rgb(196 200 255 / 0.34);
+  --g-body: rgb(92 100 216 / 0.24);
+  --g-deep: rgb(44 48 140 / 0.42);
+  --g-warm: rgb(244 176 148 / 0.4);
+  --g-bend: rgb(20 22 70 / 0.5);
+  --g-glare: #d9dbff;
+  --g-w0: #6a72e0;
+  --g-w1: #3a41ac;
+  --g-w2: #1a1d5c;
+  --g-w3: #aab0ff;
+  --g-w4: #e79a7c;
+  --g-foot: rgb(130 138 255 / 0.5);
+  --g-core: rgb(160 166 255 / 0.5);
+  --g-rim: rgb(196 200 255 / 0.62);
+  --g-lip: rgb(232 233 255 / 0.95);
+}
+.layers ol {
+  --row: 5.9rem;
+  display: grid;
+  grid-auto-rows: minmax(var(--row), auto);
+  padding-block: 3.25rem 3.25rem;
+}
+.layers li {
+  position: relative;
+  display: grid;
+  grid-template-columns: var(--plate) minmax(0, 1fr);
+  column-gap: 2rem;
+  align-items: center;
+}
+.plate {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: var(--plate);
+  overflow: visible;
+  translate: 0 -50%;
+}
+.layer {
+  position: relative;
+  grid-column: 2;
+}
+.layerName {
+  font-size: 1.4375rem;
+  font-weight: 520;
+  line-height: 1.22;
+  letter-spacing: -0.026em;
+}
+.layerName .word {
+  margin-left: 0.25em;
+  white-space: nowrap;
+}
+.layers .remark {
+  margin-top: 0.1rem;
+}
+/* The title heads the names, not the glass. */
+.layers > .of {
+  position: absolute;
+  left: calc(var(--plate) + 2rem);
+}
+.layers {
+  --plate: min(27rem, 54cqw);
+  position: relative;
+}
+[data-place="right"] .layers > .of {
+  left: 0;
+}
+[data-place="right"] .layers li {
+  grid-template-columns: minmax(0, 1fr) var(--plate);
+}
+[data-place="right"] .layer {
+  grid-column: 1;
+}
+[data-place="right"] .plate {
+  left: auto;
+  right: calc(-0.6 * var(--gutter));
+}
+@container drawing (min-width: 62em) {
+  .layers {
+    --plate: 35rem;
+  }
+  .layers > .of {
+    left: calc(var(--plate) + 3.5rem);
+  }
+  .layers ol {
+    --row: 5.375rem;
+    padding-block: 2.75rem 3.75rem;
+  }
+  .layers li {
+    column-gap: 3.5rem;
+  }
+  .layerName {
+    font-size: 1.75rem;
+  }
+  .layers .remark {
+    font-size: 1.125rem;
+  }
+}
+@container drawing (max-width: 43.99em) {
+  .layers,
+  [data-place] .layers {
+    --plate: 15rem;
+  }
+  .layers > .of,
+  [data-place] .layers > .of {
+    position: static;
+  }
+  .layers ol,
+  [data-place] .layers ol {
+    --row: 6.4rem;
+    padding-block: 1.25rem 1.75rem;
+  }
+  .layers li,
+  [data-place] .layers li {
+    grid-template-columns: calc(var(--plate) - 7.75rem) minmax(0, 1fr);
+    column-gap: 0.75rem;
+  }
+  .plate,
+  [data-place] .plate {
+    right: auto;
+    left: -7.75rem;
+  }
+  .layer,
+  [data-place] .layer {
+    grid-column: 2;
+  }
+  .layerName {
+    font-size: 1.1875rem;
+    line-height: 1.2;
+  }
+  .layers .remark {
+    font-size: 0.9375rem;
+    line-height: 1.4;
+  }
+}
+
+/* ---- The hand ------------------------------------------------------------- */
+/* Before its turn a mark is not there yet; then it is made once and stays. */
+[data-arm] .struck {
+  background-size: 0% 0.5em;
+}
+[data-in] .struck {
+  animation: strike 900ms cubic-bezier(0.45, 0, 0.3, 1) 250ms backwards;
+}
+[data-in] .rulebook .struck {
+  animation-duration: 520ms;
+  animation-delay: calc(100ms + var(--i) * 220ms);
+}
+@keyframes strike {
+  from {
+    background-size: 0% 0.5em;
+  }
+}
+/* A verdict is given clause by clause: gray until its turn. */
+[data-arm] .verdict {
+  color: var(--ink-3);
+}
+[data-in] .verdict {
+  animation: spoken 200ms linear calc(250ms + var(--i) * 220ms) backwards;
+}
+[data-arm] .marked {
+  background-size: 0% 1.12em;
+}
+[data-in] .marked {
+  animation: highlight 480ms cubic-bezier(0.45, 0, 0.3, 1) calc(var(--i) * 270ms - 150ms) backwards;
+}
+@keyframes highlight {
+  from {
+    background-size: 0% 1.12em;
+  }
+}
+[data-arm] .lead {
+  scale: 0 1;
+}
+[data-in] .lead {
+  animation: across 520ms cubic-bezier(0.5, 0, 0.6, 1) calc(var(--i) * 270ms + 200ms) backwards;
+}
+@keyframes across {
+  from {
+    scale: 0 1;
+  }
+}
+[data-arm] .journey ol::after {
+  scale: 1 0;
+}
+[data-in] .journey ol::after {
+  animation: travel 1500ms cubic-bezier(0.5, 0, 0.35, 1) backwards;
+}
+@keyframes travel {
+  from {
+    scale: 1 0;
+  }
+}
+[data-arm] .journey li::before {
+  background: var(--faint);
+}
+[data-in] .journey li::before {
+  animation: reached 200ms linear calc(var(--i) * 1300ms / var(--n) + 200ms) backwards;
+}
+@keyframes reached {
+  from {
+    background: var(--faint);
+  }
+}
+[data-arm] .lines > svg {
+  clip-path: inset(-0.5rem 100% -0.5rem 0);
+}
+[data-in] .lines > svg {
+  animation: drawn 1500ms cubic-bezier(0.5, 0, 0.3, 1) backwards;
+}
+@keyframes drawn {
+  from {
+    clip-path: inset(-0.5rem 100% -0.5rem 0);
+  }
+  to {
+    clip-path: inset(-0.5rem 0 -0.5rem 0);
+  }
+}
+[data-arm] .to li::before {
+  scale: 1 0;
+}
+[data-in] .to li::before {
+  animation: travel 180ms ease-out calc(1050ms + var(--i) * 90ms) backwards;
+}
+@container drawing (max-width: 43.99em) {
+  [data-arm] .from li::before {
+    scale: 0 1;
+    transform-origin: 0 50%;
+  }
+  [data-in] .from li::before {
+    transform-origin: 0 50%;
+    animation: across 300ms ease-out calc(150ms + var(--i) * 170ms) backwards;
+  }
+}
+[data-arm] .reach {
+  scale: 0;
+}
+[data-in] .reach {
+  animation: opens 1300ms cubic-bezier(0.3, 0, 0.15, 1) 150ms backwards;
+}
+@keyframes opens {
+  from {
+    scale: 0;
+  }
+}
+[data-arm] .tick path {
+  stroke-dashoffset: 1;
+}
+[data-in] .tick path {
+  animation: ticked 240ms ease-out calc(200ms + var(--i) * 190ms) backwards;
+}
+@keyframes ticked {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+[data-arm] .cursor {
+  background: transparent;
+}
+[data-arm] .typed {
+  background: linear-gradient(var(--ink), var(--ink)) no-repeat 0 0 / 0% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+[data-in] .typed {
+  background: linear-gradient(var(--ink), var(--ink)) no-repeat 0 0 / 100% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  animation: typed 1200ms steps(24) backwards;
+}
+@keyframes typed {
+  from {
+    background-size: 0% 100%;
+    color: transparent;
+  }
+  99% {
+    color: transparent;
+  }
+}
+[data-in] .cursor {
+  animation: rests 1200ms step-end backwards;
+}
+@keyframes rests {
+  from {
+    background: transparent;
+  }
+}
+/* A line of the play, or an answer, is read out in its turn. */
+[data-arm] .thread .line {
+  color: var(--ink-3);
+}
+[data-in] .thread .line {
+  animation: spoken 260ms linear calc(150ms + var(--i) * 330ms) backwards;
+}
+@keyframes spoken {
+  from {
+    color: var(--ink-3);
+  }
+}
+[data-arm] .light {
+  opacity: 0.12;
+}
+[data-in] .light {
+  animation: lit 520ms ease-out calc(100ms + var(--i) * 150ms) backwards;
+}
+@keyframes lit {
+  from {
+    opacity: 0.12;
+  }
+}

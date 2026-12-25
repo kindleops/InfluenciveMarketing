@@ -5,7 +5,7 @@ import { useEffect, useRef, useState, type ElementType, type ReactNode } from "r
 /*
  * Plays a chapter's entrance once. The server renders the finished frame;
  * after hydration, an element still below the fold is armed (data-arm: CSS
- * dims it, never hides it), and once about `amount` of it is on screen (or
+ * takes its strokes away, never its words), and once about `amount` of it is on screen (or
  * it has been scrolled past) it is marked data-in and CSS plays the
  * entrance. With reduced motion, or without script, nothing is set and the
  * finished frame simply shows. An element already on screen at hydration
