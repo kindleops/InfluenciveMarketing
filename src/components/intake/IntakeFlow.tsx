@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties, type FormEvent, type KeyboardEvent } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState, type FormEvent, type KeyboardEvent, type ReactNode } from "react";
 import { useSearchParams } from "next/navigation";
 import { brand } from "@/config/brand";
 import { FLOWS } from "@/content/flows";
@@ -27,13 +27,19 @@ import {
   type Details,
 } from "@/content/intake";
 import { Button } from "@/components/ui/Button";
+import { Choice, Field } from "@/components/optic/controls";
+import { Plus } from "@/components/optic/Plus";
 import { getLenis } from "@/components/system/SmoothScroll";
+import { BriefSheet } from "./BriefSheet";
+import c from "@/components/optic/controls.module.css";
+import o from "@/components/optic/optic.module.css";
 import styles from "./IntakeFlow.module.css";
 
 /**
- * Project intake — a consultation, not a contact form.
- * One question at a time, keyboard-first, draft saved locally, and every
- * answer summarised in the rail so the visitor always knows where they are.
+ * Project intake. One question at a time, keyboard-first, draft saved
+ * locally, and every answer is written on the brief beside it (BriefSheet),
+ * so the visitor sees what we will read. The brief is also the way back to
+ * an earlier question, and at the end it is read once more and sent.
  *
  * Six answers are required. Everything deeper (stack, challenges, outcomes)
  * sits behind "Add detail" on one optional step, so a quick visitor is never
@@ -45,7 +51,7 @@ import styles from "./IntakeFlow.module.css";
 
 export type IntakeService = { slug: string; name: string; need: string; pillar: PillarId | null };
 
-type Answers = {
+export type Answers = {
   building: string;
   needs: string[];
   size: string;
@@ -95,7 +101,7 @@ const FROM_LABELS: Record<string, string> = {
   grow: "Grow",
 };
 
-type StepId = "building" | "needs" | "size" | "scope" | "timeline" | "detail" | "contact" | "review";
+export type StepId = "building" | "needs" | "size" | "scope" | "timeline" | "detail" | "contact" | "review";
 
 const STEPS: { id: StepId; label: string; question: string; hint?: string }[] = [
   { id: "building", label: "Objective", question: "What are you building, or trying to change?", hint: "In a sentence or two: the company, and what you want to be different." },
@@ -103,7 +109,7 @@ const STEPS: { id: StepId; label: string; question: string; hint?: string }[] = 
   { id: "size", label: "Size", question: "How large is the company?" },
   { id: "scope", label: "Scope", question: "What is the approximate scope?", hint: "A range is fine. It helps us propose the right shape of engagement." },
   { id: "timeline", label: "Timeline", question: "When would you like to start?" },
-  { id: "detail", label: "Detail", question: "Add detail, if you like.", hint: "All optional. Open only what's useful, or skip straight on." },
+  { id: "detail", label: "Detail", question: "Add detail, if you like", hint: "All optional. Open only what's useful, or skip straight on." },
   { id: "contact", label: "Contact", question: "Where should we reply?" },
   { id: "review", label: "Review", question: "Ready when you are." },
 ];
@@ -288,7 +294,7 @@ function readAttribution(params: URLSearchParams): Attribution {
 
 const NO_SERVICES: IntakeService[] = [];
 
-export function IntakeFlow({ services = NO_SERVICES }: { services?: IntakeService[] }) {
+export function IntakeFlow({ services = NO_SERVICES, head }: { services?: IntakeService[]; head: ReactNode }) {
   const params = useSearchParams();
   const [a, setA] = useState<Answers>(EMPTY);
   const [step, setStep] = useState(0);
@@ -308,12 +314,16 @@ export function IntakeFlow({ services = NO_SERVICES }: { services?: IntakeServic
   const resultRef = useRef<HTMLHeadingElement>(null);
   const mounted = useRef(false);
   const startedAt = useRef(0);
+  const restored = useRef<string | null>(null);
 
   // Restore the draft, then apply what the visitor arrived with: query
   // context, a Project Architect blueprint, attribution. Pre-fills are
   // additive and never overwrite an answer already given.
   useEffect(() => {
     if (!startedAt.current) startedAt.current = performance.now();
+    // Once per address: a page that is refreshed around the form must not take the answers away.
+    if (restored.current === params.toString()) return;
+    restored.current = params.toString();
     let draft = readDraft();
     const ctx = sanitizeCarryIn(
       { need: params.get("need"), pillar: params.get("pillar"), service: params.get("service"), flow: params.get("flow"), from: params.get("from") },
@@ -372,11 +382,13 @@ export function IntakeFlow({ services = NO_SERVICES }: { services?: IntakeServic
       return;
     }
     headingRef.current?.focus({ preventScroll: true });
-    // Keep the question in view: if the panel's top has scrolled under the
-    // header, bring it back.
+    // Keep the question in view: at a desk the whole form begins at the top
+    // of the page; on a phone the question stops under the header,
+    // and the review begins with the brief itself.
     const top = formRef.current?.getBoundingClientRect().top ?? 0;
-    if (top < 96) {
-      const y = window.scrollY + top - 110;
+    const desk = step === STEPS.length - 1 || window.matchMedia("(min-width: 62em)").matches;
+    if (desk ? window.scrollY > 0 : top < 96) {
+      const y = desk ? 0 : window.scrollY + top - 88;
       const lenis = getLenis();
       if (lenis) lenis.scrollTo(y, { duration: 0.9 });
       else window.scrollTo({ top: y, behavior: "smooth" });
@@ -426,7 +438,7 @@ export function IntakeFlow({ services = NO_SERVICES }: { services?: IntakeServic
     const lines: string[] = [];
     if (carry.flow) lines.push(`Automation example — ${FLOWS.find((f) => f.id === carry.flow)?.title ?? carry.flow}`);
     const svc = carry.service ? services.find((s) => s.slug === carry.service) : undefined;
-    if (svc) lines.push(`Service — ${svc.name}`);
+    if (svc) lines.push(`Service: ${svc.name}`);
     if (carry.pillar) lines.push(`${pillarName(carry.pillar)} pillar`);
     if (carry.from && FROM_LABELS[carry.from] && !((carry.from === "architect" || carry.from === "consultant") && blueprint)) lines.push(FROM_LABELS[carry.from]);
     if (!lines.length && carry.need) lines.push(labelOf(needs, carry.need));
@@ -547,10 +559,9 @@ export function IntakeFlow({ services = NO_SERVICES }: { services?: IntakeServic
     else if (current.id === "timeline" && timelines[idx]) set("timeline", timelines[idx].id);
   };
 
-  const progress = step / (STEPS.length - 1);
   const mailto = useMemo(() => {
     const body = briefText(a, carryLines, blueprint).slice(0, 1800);
-    return `mailto:${brand.email}?subject=${encodeURIComponent(`Project inquiry — ${a.company || "new project"}`)}&body=${encodeURIComponent(body)}`;
+    return `mailto:${brand.email}?subject=${encodeURIComponent(`Project inquiry: ${a.company || "new project"}`)}&body=${encodeURIComponent(body)}`;
   }, [a, blueprint, carryLines]);
 
   const copyBrief = async () => {
@@ -561,54 +572,67 @@ export function IntakeFlow({ services = NO_SERVICES }: { services?: IntakeServic
     } catch {}
   };
 
+  const sent = outcome.kind === "delivered";
+  const over = sent || outcome.kind === "unsent";
+  const sheet = (
+    <BriefSheet
+      answers={a}
+      now={over ? null : current.id}
+      furthest={furthest}
+      steps={STEPS}
+      startedFrom={carryLines}
+      blueprint={blueprint}
+      locked={sent}
+      onGo={(i) => {
+        if (outcome.kind === "unsent") setOutcome({ kind: "idle" });
+        go(i);
+      }}
+      onRemoveBlueprint={removeBlueprint}
+    />
+  );
+
   /* ---- Result screens --------------------------------------------------- */
 
   if (outcome.kind === "delivered") {
     // An approved booking page, when one is configured; otherwise we reply with times (the manual path).
     const booking = /^https:\/\//.test(process.env.NEXT_PUBLIC_BOOKING_URL ?? "") ? process.env.NEXT_PUBLIC_BOOKING_URL! : null;
     return (
-      <div className={`glass ${styles.done}`} data-level="3" role="status">
-        <span className={styles.doneMark} aria-hidden="true">
-          <svg width="22" height="22" viewBox="0 0 10 10" fill="none">
-            <path d="M2 5.2 4.1 7.3 8 2.8" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round" />
-          </svg>
-        </span>
-        <h2 ref={resultRef} tabIndex={-1} className={styles.doneTitle}>
-          Thank you, {a.name.split(" ")[0]}.
-        </h2>
-        <p className={styles.doneLead}>
-          {outcome.delivered ? "Your brief was delivered." : "Your brief is saved in our system and waiting for review."} Here is what happens next.
-        </p>
-        <ol className={styles.nextSteps} role="list">
-          <li>
-            <span>01</span>We review your answers{blueprint ? ", your blueprint" : ""} and any links you shared.
-          </li>
-          <li>
-            <span>02</span>
-            {booking ? (
-              <>
-                Pick a time for a first conversation now, or we reply to <b>{a.email}</b> with times.
-              </>
-            ) : (
-              <>
-                We reply to <b>{a.email}</b> to arrange a first conversation.
-              </>
+      <div className={styles.shell} data-stage="done">
+        {head}
+        <div className={styles.done} role="status">
+          <h2 ref={resultRef} tabIndex={-1} className={`${o.headline} ${styles.question}`}>
+            Thank you, {a.name.split(" ")[0]}.
+          </h2>
+          <p className={`${o.lede} ${styles.doneLead}`}>
+            {outcome.delivered ? "Your brief was delivered." : "Your brief is saved in our system and waiting for review."} Here is what happens next.
+          </p>
+          <ol className={styles.nextSteps} role="list">
+            <li>We review your answers{blueprint ? ", your blueprint" : ""} and any links you shared.</li>
+            <li>
+              {booking ? (
+                <>
+                  Pick a time for a first conversation now, or we reply to <b>{a.email}</b> with times.
+                </>
+              ) : (
+                <>
+                  We reply to <b>{a.email}</b> to arrange a first conversation.
+                </>
+              )}
+            </li>
+            <li>If there is a fit, we propose a focused diagnostic to scope the work.</li>
+          </ol>
+          <div className={styles.actions}>
+            {booking && (
+              <Button href={booking} size="lg" arrow>
+                Book a first conversation
+              </Button>
             )}
-          </li>
-          <li>
-            <span>03</span>If there is a fit, we propose a focused diagnostic to scope the work.
-          </li>
-        </ol>
-        <div className={styles.doneActions}>
-          {booking && (
-            <Button href={booking} arrow>
-              Book a first conversation
+            <Button href="/work" size="lg" variant={booking ? "secondary" : "primary"} arrow>
+              Explore our work meanwhile
             </Button>
-          )}
-          <Button href="/work" variant="secondary" arrow>
-            Explore our work meanwhile
-          </Button>
+          </div>
         </div>
+        {sheet}
       </div>
     );
   }
@@ -621,41 +645,42 @@ export function IntakeFlow({ services = NO_SERVICES }: { services?: IntakeServic
           ? "Our inquiry inbox isn't connected right now, so this form couldn't send. Nothing reached us."
           : "We couldn't confirm that your brief was delivered, so please don't assume it arrived.";
     return (
-      <div className={`glass ${styles.done}`} data-level="3" role="status" data-state="unsent">
-        <span className={`${styles.doneMark} ${styles.warnMark}`} aria-hidden="true">
-          !
-        </span>
-        <h2 ref={resultRef} tabIndex={-1} className={styles.doneTitle}>
-          Your brief wasn’t sent.
-        </h2>
-        <p className={styles.doneLead}>{why}</p>
-        {brand.email ? (
-          <p className={styles.doneLead}>
-            Please email us at{" "}
-            <a href={`mailto:${brand.email}`} className={styles.mailLink}>
-              {brand.email}
-            </a>
-            . Your answers are saved in this browser, and the button below opens an email with them filled in.
-          </p>
-        ) : (
-          <p className={styles.doneLead}>Your answers are saved in this browser. Copy your brief and try again later.</p>
-        )}
-        <div className={styles.doneActions}>
-          {brand.email && (
-            <Button href={mailto} arrow>
-              Email your brief
-            </Button>
+      <div className={styles.shell} data-stage="done">
+        {head}
+        <div className={styles.done} role="status" data-state="unsent">
+          <h2 ref={resultRef} tabIndex={-1} className={`${o.headline} ${styles.question}`}>
+            Your brief wasn’t sent.
+          </h2>
+          <p className={`${o.lede} ${styles.doneLead}`}>{why}</p>
+          {brand.email ? (
+            <p className={`${o.body} ${styles.doneMore}`}>
+              Please email us at{" "}
+              <a href={`mailto:${brand.email}`} className={o.link}>
+                {brand.email}
+              </a>
+              . Your answers are saved in this browser, and the button below opens an email with them filled in.
+            </p>
+          ) : (
+            <p className={`${o.body} ${styles.doneMore}`}>Your answers are saved in this browser. Copy your brief and try again later.</p>
           )}
-          <Button variant="secondary" onClick={copyBrief}>
-            {copied ? "Copied" : "Copy brief"}
-          </Button>
-          <button type="button" className={styles.back} onClick={() => setOutcome({ kind: "idle" })}>
-            ← Back to your answers
-          </button>
+          <div className={styles.actions}>
+            {brand.email && (
+              <Button href={mailto} size="lg" arrow>
+                Email your brief
+              </Button>
+            )}
+            <Button size="lg" variant={brand.email ? "secondary" : "primary"} onClick={copyBrief}>
+              {copied ? "Copied" : "Copy brief"}
+            </Button>
+            <button type="button" className={styles.text} onClick={() => setOutcome({ kind: "idle" })}>
+              Back to your answers
+            </button>
+          </div>
+          <p className="sr-only" aria-live="polite">
+            {copied ? "Brief copied to the clipboard." : ""}
+          </p>
         </div>
-        <p className="sr-only" aria-live="polite">
-          {copied ? "Brief copied to the clipboard." : ""}
-        </p>
+        {sheet}
       </div>
     );
   }
@@ -668,128 +693,54 @@ export function IntakeFlow({ services = NO_SERVICES }: { services?: IntakeServic
   const showNote = !noteHidden && carryLines.length > 0;
 
   return (
-    <div className={styles.wrap}>
-      {(showNote || blueprint) && (
-        <div className={styles.carry}>
-          {showNote && (
-            <div className={styles.note} role="note" aria-label="Where you started">
-              <span className={styles.noteDot} aria-hidden="true" />
-              <p>
-                <span className={styles.noteLabel}>Starting from:</span> <b>{carryLines.join(" · ")}</b>
-                {preselected.length > 0 && (
-                  <span className={styles.noteSub}>
-                    {" "}
-                    {carryLines.length === 1 && carryLines[0] === preselected.join(", ") ? "Pre-selected" : `${preselected.join(", ")} ${preselected.length > 1 ? "are" : "is"} pre-selected`} under Needs; change it any time.
-                  </span>
-                )}
-              </p>
-              <button type="button" className={styles.noteClose} onClick={() => setNoteHidden(true)} aria-label="Hide this note">
-                <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true">
-                  <path d="M2 2l8 8M10 2l-8 8" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" />
-                </svg>
-              </button>
-            </div>
-          )}
-          {blueprint && (
-            <section className={styles.blueprint} aria-labelledby="intake-bp-title">
-              <div className={styles.bpHead}>
-                <p id="intake-bp-title" className={styles.bpTitle}>
-                  <span className={styles.bpTag}>Attached</span> {blueprint.origin === "consultant" ? "Summary from the solutions consultant" : "Project Architect blueprint"}
-                </p>
-                <button type="button" className={styles.bpRemove} onClick={removeBlueprint}>
-                  Remove
-                </button>
-              </div>
-              <p className={styles.bpPillars}>
-                {blueprint.pillars.map(pillarName).join(" + ")}
-                {blueprint.teams.length > 0 && <span> · {blueprint.teams.join(", ")}</span>}
-              </p>
-              <ul className={styles.bpList} role="list">
-                {blueprint.components.slice(0, 4).map((c) => (
-                  <li key={c}>{c}</li>
-                ))}
-                {blueprint.components.length > 4 && <li className={styles.bpMore}>+{blueprint.components.length - 4} more</li>}
-              </ul>
-              <p className={styles.bpFoot}>
-                {blueprint.origin === "consultant"
-                  ? "Sent with your inquiry. A summary of what you told the consultant: a starting point for the first call, not a quote or a commitment."
-                  : blueprint.source === "ai"
-                  ? "Sent with your inquiry. Drafted by the AI-assisted planner from your description and edited by you: preliminary, unverified, a starting point for the first call."
-                  : "Sent with your inquiry. Rules-based, from your answers: a starting point for the first call."}
-              </p>
-            </section>
-          )}
-        </div>
-      )}
+    <div className={styles.shell} data-stage={current.id === "review" ? "review" : "ask"}>
+      {head}
 
-      <div className={styles.shell} style={{ "--progress": progress } as CSSProperties}>
-        {/* Rail: where you are, and what you've said. */}
-        <nav className={styles.rail} aria-label="Intake progress">
-          <div className={styles.bar} aria-hidden="true">
-            <span />
-          </div>
-          <ol role="list">
-            {STEPS.map((s, i) => {
-              const sum = summary(s.id, a);
-              const reachable = i <= furthest;
-              return (
-                <li key={s.id} data-state={i === step ? "current" : i < step ? "done" : "todo"}>
-                  <button type="button" disabled={!reachable} onClick={() => go(i)} aria-current={i === step ? "step" : undefined}>
-                    <span className={styles.railIdx}>{String(i + 1).padStart(2, "0")}</span>
-                    <span className={styles.railLabel}>
-                      {s.label}
-                      {s.id === "detail" && <i> · optional</i>}
-                    </span>
-                    {sum && i !== step && <span className={styles.railSum}>{sum}</span>}
-                  </button>
-                </li>
-              );
-            })}
-          </ol>
-        </nav>
-
-        <form ref={formRef} className={`glass ${styles.panel}`} data-level="3" data-pointer-light="" onSubmit={submit} onKeyDown={onKeyDown} noValidate aria-labelledby="intake-question">
-          <div className={styles.mobileProgress}>
-            <span>
-              <span className="sr-only">Step </span>
-              {String(step + 1).padStart(2, "0")} <span aria-hidden="true">/</span>
-              <span className="sr-only"> of </span> {String(STEPS.length).padStart(2, "0")}
-            </span>
-            <i aria-hidden="true">
-              <b />
-            </i>
-          </div>
-
-          {/* Honeypot — invisible to people, tempting to bots. */}
-          <div className={styles.hp} aria-hidden="true">
-            <label>
-              Leave empty
-              <input tabIndex={-1} autoComplete="off" value={honey} onChange={(e) => setHoney(e.target.value)} />
-            </label>
-          </div>
-
-          <fieldset className={styles.step} key={current.id}>
-            <legend className="sr-only">{current.question}</legend>
-            <p className={styles.stepIdx} aria-hidden="true">
-              {String(step + 1).padStart(2, "0")} — {current.label}
-              {current.id === "detail" && " · optional"}
+      <form ref={formRef} className={styles.form} onSubmit={submit} onKeyDown={onKeyDown} noValidate aria-labelledby="intake-question">
+        {showNote && (
+          <div className={styles.note} role="note" aria-label="Where you started">
+            <p>
+              Starting from: <b>{carryLines.join(" · ")}</b>
+              {preselected.length > 0 && (
+                <span>
+                  . {carryLines.length === 1 && carryLines[0] === preselected.join(", ") ? "Pre-selected" : `${preselected.join(", ")} ${preselected.length > 1 ? "are" : "is"} pre-selected`} under Needs; change it any time.
+                </span>
+              )}
             </p>
-            <h2 id="intake-question" ref={headingRef} tabIndex={-1} className={styles.question}>
-              {current.question}
-            </h2>
-            {current.hint && (
-              <p id="intake-hint" className={styles.hint}>
-                {current.hint}
-              </p>
-            )}
+            <button type="button" onClick={() => setNoteHidden(true)} aria-label="Hide this note">
+              <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true">
+                <path d="M2 2l8 8M10 2l-8 8" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" />
+              </svg>
+            </button>
+          </div>
+        )}
 
-            <div className={styles.field}>
-              {current.id === "building" && (
+        {/* Honeypot: invisible to people, tempting to bots. */}
+        <div className={styles.hp} aria-hidden="true">
+          <label>
+            Leave empty
+            <input tabIndex={-1} autoComplete="off" value={honey} onChange={(e) => setHoney(e.target.value)} />
+          </label>
+        </div>
+
+        <fieldset className={styles.step} key={current.id}>
+          <legend className="sr-only">{current.question}</legend>
+          <h2 id="intake-question" ref={headingRef} tabIndex={-1} className={`${o.headline} ${styles.question}`}>
+            {current.question}
+          </h2>
+          {current.hint && (
+            <p id="intake-hint" className={`${o.lede} ${styles.hint}`}>
+              {current.hint}
+            </p>
+          )}
+
+          <div className={styles.answer}>
+            {current.id === "building" && (
+              <div className={c.field} data-large="" data-bad={stepError ? "" : undefined}>
                 <textarea
-                  className={styles.textarea}
-                  rows={3}
+                  rows={2}
                   maxLength={600}
-                  placeholder="e.g. A B2B platform for logistics teams. We want onboarding to stop taking two weeks of email."
+                  placeholder="A platform for logistics teams. We want onboarding to stop taking two weeks of email."
                   value={a.building}
                   onChange={(e) => set("building", e.target.value)}
                   onKeyDown={(e) => {
@@ -802,162 +753,148 @@ export function IntakeFlow({ services = NO_SERVICES }: { services?: IntakeServic
                   aria-invalid={Boolean(stepError)}
                   aria-describedby={describedBy}
                 />
-              )}
+              </div>
+            )}
 
-              {current.id === "needs" && (
-                <div className={styles.needGroups} role="group" aria-label={current.question} aria-describedby={describedBy}>
-                  {NEED_GROUPS.map((g) => (
-                    <div key={g.pillar} className={styles.needGroup} role="group" aria-labelledby={`need-group-${g.pillar}`}>
-                      <p id={`need-group-${g.pillar}`} className={styles.groupLabel}>
-                        <b>{pillarName(g.pillar)}</b>
-                        <span>{g.line}</span>
-                      </p>
-                      <div className={styles.options} data-cols="1">
-                        {needs
-                          .filter((n) => n.pillar === g.pillar)
-                          .map((n) => (
-                            <NeedOption key={n.id} id={n.id} label={n.label} on={a.needs.includes(n.id)} letter={LETTERS[NEED_ORDER.findIndex((x) => x.id === n.id)]} onToggle={() => set("needs", toggle(a.needs, n.id))} />
-                          ))}
-                      </div>
+            {current.id === "needs" && (
+              <div className={`${c.choices} ${styles.needs}`} role="group" aria-label={current.question} aria-describedby={describedBy}>
+                {NEED_GROUPS.map((g) => (
+                  <div key={g.pillar} className={styles.needGroup} role="group" aria-labelledby={`need-group-${g.pillar}`}>
+                    <p id={`need-group-${g.pillar}`}>{g.line}</p>
+                    <div>
+                      {needs
+                        .filter((n) => n.pillar === g.pillar)
+                        .map((n) => (
+                          <Choice key={n.id} type="checkbox" checked={a.needs.includes(n.id)} onChange={() => set("needs", toggle(a.needs, n.id))}>
+                            {n.label}
+                          </Choice>
+                        ))}
                     </div>
-                  ))}
-                  <div className={styles.options} data-cols="1">
+                  </div>
+                ))}
+                <div className={styles.needGroup}>
+                  <p aria-hidden="true">Hard to say</p>
+                  <div>
                     {needs
                       .filter((n) => n.pillar === null)
                       .map((n) => (
-                        <NeedOption key={n.id} id={n.id} label={n.label} on={a.needs.includes(n.id)} letter={LETTERS[NEED_ORDER.findIndex((x) => x.id === n.id)]} onToggle={() => set("needs", toggle(a.needs, n.id))} />
+                        <Choice key={n.id} type="checkbox" checked={a.needs.includes(n.id)} onChange={() => set("needs", toggle(a.needs, n.id))}>
+                          {n.label}
+                        </Choice>
                       ))}
                   </div>
                 </div>
-              )}
+              </div>
+            )}
 
-              {(current.id === "size" || current.id === "scope" || current.id === "timeline") && (
-                <div className={styles.options} data-cols={current.id === "timeline" ? "1" : "2"} role="radiogroup" aria-label={current.question} aria-describedby={describedBy}>
-                  {(current.id === "size" ? companySizes : current.id === "scope" ? scopes : timelines).map((o, i) => {
-                    const key = current.id as "size" | "scope" | "timeline";
-                    const on = a[key] === o.id;
-                    return (
-                      <label key={o.id} className={styles.option} data-on={on || undefined}>
-                        <input type="radio" name={key} checked={on} onChange={() => set(key, o.id)} />
-                        <span className={styles.key} aria-hidden="true">
-                          {LETTERS[i]}
-                        </span>
-                        <span className={styles.optLabel}>
-                          {o.label}
-                          {"hint" in o && <small>{o.hint}</small>}
-                        </span>
-                        <span className={styles.radio} aria-hidden="true" />
-                      </label>
-                    );
-                  })}
-                </div>
-              )}
+            {(current.id === "size" || current.id === "scope" || current.id === "timeline") && (
+              <div className={`${c.choices} ${styles.one}`} role="radiogroup" aria-label={current.question} aria-describedby={describedBy}>
+                {(current.id === "size" ? companySizes : current.id === "scope" ? scopes : timelines).map((x) => {
+                  const key = current.id as "size" | "scope" | "timeline";
+                  return (
+                    <Choice key={x.id} name={key} checked={a[key] === x.id} onChange={() => set(key, x.id)} note={"hint" in x ? x.hint : undefined}>
+                      {x.label}
+                    </Choice>
+                  );
+                })}
+              </div>
+            )}
 
-              {current.id === "detail" && (
-                <div className={styles.details}>
-                  {DETAIL_SECTIONS.map((s) => {
-                    const isOpen = open.has(s.id);
-                    const panelId = `detail-${s.id}`;
-                    const d = a.details;
-                    const filled =
-                      s.id === "stack"
-                        ? [...d.stack.map((x) => labelOf(stackOptions, x)), ...(d.stackOther ? [d.stackOther] : [])].join(", ")
-                        : d[s.id];
-                    return (
-                      <div key={s.id} className={styles.detail} data-open={isOpen || undefined}>
-                        <button
-                          type="button"
-                          className={styles.detailToggle}
-                          aria-expanded={isOpen}
-                          aria-controls={panelId}
-                          onClick={() =>
-                            setOpen((prev) => {
-                              const n = new Set(prev);
-                              if (n.has(s.id)) n.delete(s.id);
-                              else n.add(s.id);
-                              return n;
-                            })
-                          }
-                        >
-                          <span className={styles.detailPlus} aria-hidden="true" />
-                          <span className={styles.detailLabel}>
-                            {s.label}
-                            <small>{filled && !isOpen ? filled : s.hint}</small>
-                          </span>
-                          <span className={styles.detailAction} aria-hidden="true">
-                            {isOpen ? "Close" : filled ? "Edit" : "Add"}
-                          </span>
-                        </button>
-                        <div id={panelId} className={styles.detailBody} hidden={!isOpen}>
-                          {s.id === "stack" ? (
-                            <>
-                              <div className={styles.chips} role="group" aria-label="Systems you use today">
-                                {stackOptions.map((o) => {
-                                  const on = d.stack.includes(o.id);
-                                  return (
-                                    <label key={o.id} className={styles.chip} data-on={on || undefined}>
-                                      <input type="checkbox" checked={on} onChange={() => setDetail("stack", toggle(d.stack, o.id))} />
-                                      {o.label}
-                                    </label>
-                                  );
-                                })}
-                              </div>
-                              <label className={styles.input}>
-                                <span>
-                                  Other systems <i>— optional</i>
-                                </span>
+            {current.id === "detail" && (
+              <div className={styles.details}>
+                {DETAIL_SECTIONS.map((s) => {
+                  const isOpen = open.has(s.id);
+                  const panelId = `detail-${s.id}`;
+                  const d = a.details;
+                  const filled = s.id === "stack" ? [...d.stack.map((x) => labelOf(stackOptions, x)), ...(d.stackOther ? [d.stackOther] : [])].join(", ") : d[s.id];
+                  return (
+                    <div key={s.id} className={styles.detail} data-open={isOpen || undefined}>
+                      <button
+                        type="button"
+                        className={styles.detailToggle}
+                        aria-expanded={isOpen}
+                        aria-controls={panelId}
+                        onClick={() =>
+                          setOpen((prev) => {
+                            const n = new Set(prev);
+                            if (n.has(s.id)) n.delete(s.id);
+                            else n.add(s.id);
+                            return n;
+                          })
+                        }
+                      >
+                        <span>
+                          {s.label}
+                          <small>{filled && !isOpen ? filled : s.hint}</small>
+                        </span>
+                        <Plus />
+                      </button>
+                      <div id={panelId} className={styles.detailBody} hidden={!isOpen}>
+                        {s.id === "stack" ? (
+                          <>
+                            <div className={`${c.choices} ${styles.stack}`} role="group" aria-label="Systems you use today">
+                              {stackOptions.map((x) => (
+                                <Choice key={x.id} type="checkbox" checked={d.stack.includes(x.id)} onChange={() => setDetail("stack", toggle(d.stack, x.id))}>
+                                  {x.label}
+                                </Choice>
+                              ))}
+                            </div>
+                            <Field label="Other systems, optional">
+                              {(id) => (
                                 <input
+                                  id={id}
                                   type="text"
                                   maxLength={DETAIL_LIMITS.stackOther}
-                                  placeholder="e.g. an in-house ERP, Monday.com, a Postgres database"
+                                  placeholder="An in-house ERP, Monday.com, a Postgres database"
                                   value={d.stackOther}
                                   onChange={(e) => setDetail("stackOther", e.target.value)}
                                 />
-                              </label>
-                            </>
-                          ) : (
+                              )}
+                            </Field>
+                          </>
+                        ) : (
+                          <div className={c.field}>
                             <textarea
-                              className={`${styles.textarea} ${styles.textareaSm}`}
-                              rows={3}
+                              rows={2}
                               maxLength={DETAIL_LIMITS[s.id]}
                               aria-label={s.label}
                               placeholder={
                                 s.id === "challenges"
-                                  ? "e.g. Every new customer means re-typing the same details into three systems."
+                                  ? "Every new customer means re-typing the same details into three systems."
                                   : s.id === "outcomes"
-                                    ? "e.g. Requests answered the same day, and a weekly report nobody has to assemble."
+                                    ? "Requests answered the same day, and a weekly report nobody has to assemble."
                                     : "Constraints, links, what's been tried, anything we should read first."
                               }
                               value={d[s.id]}
                               onChange={(e) => setDetail(s.id, e.target.value)}
                             />
-                          )}
-                        </div>
+                          </div>
+                        )}
                       </div>
-                    );
-                  })}
-                </div>
-              )}
+                    </div>
+                  );
+                })}
+              </div>
+            )}
 
-              {current.id === "contact" && (
-                <div className={styles.contact}>
-                  {(
-                    [
-                      ["name", "Name", "text", "name", true],
-                      ["email", "Work email", "email", "email", true],
-                      ["company", "Company", "text", "organization", true],
-                      ["role", "Role", "text", "organization-title", false],
-                      ["website", "Website", "url", "url", false],
-                    ] as const
-                  ).map(([k, label, type, ac, req]) => {
-                    const err = req ? errors.fields?.[k as ContactKey] : undefined;
-                    return (
-                      <div key={k} className={styles.input}>
+            {current.id === "contact" && (
+              <div className={styles.contact}>
+                {(
+                  [
+                    ["name", "Name", "text", "name", true],
+                    ["email", "Work email", "email", "email", true],
+                    ["company", "Company", "text", "organization", true],
+                    ["role", "Role", "text", "organization-title", false],
+                    ["website", "Website", "url", "url", false],
+                  ] as const
+                ).map(([k, label, type, ac, req]) => {
+                  const err = req ? errors.fields?.[k as ContactKey] : undefined;
+                  return (
+                    <div key={k}>
+                      <div className={c.field} data-bad={err ? "" : undefined}>
                         <label htmlFor={`intake-${k}`}>
-                          <span>
-                            {label}
-                            {!req && <i> — optional</i>}
-                          </span>
+                          {label}
+                          {!req && ", optional"}
                         </label>
                         <input
                           id={`intake-${k}`}
@@ -971,126 +908,103 @@ export function IntakeFlow({ services = NO_SERVICES }: { services?: IntakeServic
                           aria-invalid={Boolean(err) || undefined}
                           aria-describedby={err ? `intake-${k}-error` : undefined}
                         />
-                        {err && (
-                          <span id={`intake-${k}-error`} className={styles.fieldError}>
-                            {err}
-                          </span>
-                        )}
                       </div>
-                    );
-                  })}
-                </div>
-              )}
-
-              {current.id === "review" && (
-                <dl className={styles.review}>
-                  {STEPS.slice(0, -1).map((s, i) => {
-                    const val = s.id === "contact" ? `${a.name} · ${a.email} · ${a.company}` : summary(s.id, a) || (s.id === "detail" ? "None added" : "—");
-                    return (
-                      <div key={s.id}>
-                        <dt>{s.label}</dt>
-                        <dd>{val}</dd>
-                        <button type="button" onClick={() => go(i)} aria-label={`Edit ${s.label.toLowerCase()}`}>
-                          Edit
-                        </button>
-                      </div>
-                    );
-                  })}
-                  {carryLines.length > 0 && (
-                    <div>
-                      <dt>Started from</dt>
-                      <dd>{carryLines.join(" · ")}</dd>
-                      <span />
+                      {err && (
+                        <span id={`intake-${k}-error`} className={styles.fieldError}>
+                          {err}
+                        </span>
+                      )}
                     </div>
-                  )}
-                  {blueprint && (
-                    <div>
-                      <dt>Blueprint</dt>
-                      <dd>
-                        Attached · {blueprint.pillars.map(pillarName).join(" + ")} · {blueprint.components.length} components
-                      </dd>
-                      <button type="button" onClick={removeBlueprint}>
-                        Remove
-                      </button>
-                    </div>
-                  )}
-                </dl>
-              )}
-              {current.id === "review" && (
-                <div className={styles.consent}>
-                  <p>
-                    Sending this brief lets us reply to you about it. We use your details only for that, and nothing is shared. See the <a href="/privacy">privacy notice</a>.
-                  </p>
-                  <label>
-                    <input type="checkbox" checked={updates} onChange={(e) => setUpdates(e.target.checked)} />
-                    <span>Also send me occasional updates. Optional; you can stop them at any time.</span>
-                  </label>
+                  );
+                })}
+              </div>
+            )}
+
+            {current.id === "review" && (
+              <div className={styles.consent}>
+                <p className={o.lede}>
+                  Sending this brief lets us reply to you about it. We use your details only for that, and nothing is shared. See the{" "}
+                  <a href="/privacy" className={o.link}>
+                    privacy notice
+                  </a>
+                  .
+                </p>
+                <div className={c.choices}>
+                  <Choice type="checkbox" checked={updates} onChange={(e) => setUpdates(e.target.checked)} note="Optional; you can stop them at any time.">
+                    Also send me occasional updates.
+                  </Choice>
                 </div>
-              )}
-            </div>
-
-            <p id="intake-error" className={styles.error} role="alert" aria-live="assertive">
-              {stepError}
-            </p>
-            {outcome.kind === "failed" && (
-              <p className={styles.error} role="alert">
-                {outcome.reason === "network"
-                  ? "We couldn't reach the server, so nothing was sent. Check your connection and try again"
-                  : outcome.reason === "delivery_failed"
-                    ? "We couldn't deliver your brief, so nothing reached us. Please try again"
-                    : "Something went wrong and your brief wasn't sent. Please try again"}
-                {brand.email ? (
-                  <>
-                    , or email us at <a href={mailto}>{brand.email}</a>.
-                  </>
-                ) : (
-                  "."
-                )}
-              </p>
+              </div>
             )}
-          </fieldset>
-
-          <div className={styles.actions}>
-            {step > 0 ? (
-              <button type="button" className={styles.back} onClick={back}>
-                ← Back
-              </button>
-            ) : (
-              <span />
-            )}
-            <div className={styles.actionsRight}>
-              <span className={styles.enterHint} aria-hidden="true">
-                Press <kbd>Enter ↵</kbd>
-              </span>
-              {current.id === "review" ? (
-                // Distinct keys: if React reused the Continue button's element and
-                // flipped its type to "submit" mid-click, the click that opens
-                // the review would also send the brief.
-                <Button key="send" type="submit" size="lg" arrow magnetic disabled={outcome.kind === "sending"}>
-                  {outcome.kind === "sending" ? "Sending…" : outcome.kind === "failed" ? "Try again" : "Send brief"}
-                </Button>
-              ) : (
-                <Button key="next" type="button" size="lg" arrow onClick={next}>
-                  {current.id === "detail" && !detailSummary(a.details) ? "Skip" : "Continue"}
-                </Button>
-              )}
-            </div>
           </div>
-        </form>
-      </div>
+
+          <p id="intake-error" className={styles.error} role="alert" aria-live="assertive">
+            {stepError}
+          </p>
+          {outcome.kind === "failed" && (
+            <p className={styles.error} role="alert">
+              {outcome.reason === "network"
+                ? "We couldn't reach the server, so nothing was sent. Check your connection and try again"
+                : outcome.reason === "delivery_failed"
+                  ? "We couldn't deliver your brief, so nothing reached us. Please try again"
+                  : "Something went wrong and your brief wasn't sent. Please try again"}
+              {brand.email ? (
+                <>
+                  , or email us at{" "}
+                  <a href={mailto} className={o.link}>
+                    {brand.email}
+                  </a>
+                  .
+                </>
+              ) : (
+                "."
+              )}
+            </p>
+          )}
+        </fieldset>
+
+        <div className={styles.actions}>
+          {current.id === "review" ? (
+            // Distinct keys: if React reused the Continue button's element and
+            // flipped its type to "submit" mid-click, the click that opens
+            // the review would also send the brief.
+            <Button key="send" type="submit" size="lg" arrow disabled={outcome.kind === "sending"}>
+              {outcome.kind === "sending" ? "Sending…" : outcome.kind === "failed" ? "Try again" : "Send brief"}
+            </Button>
+          ) : (
+            <Button key="next" type="button" size="lg" arrow onClick={next}>
+              {current.id === "detail" && !detailSummary(a.details) ? "Skip" : "Continue"}
+            </Button>
+          )}
+          {step > 0 && (
+            <button type="button" className={styles.text} onClick={back}>
+              Back
+            </button>
+          )}
+          <p className={styles.count}>
+            <span className="sr-only">Question </span>
+            {step + 1} of {STEPS.length}
+          </p>
+        </div>
+      </form>
+
+      {sheet}
     </div>
   );
 }
 
-function NeedOption({ id, label, on, letter, onToggle }: { id: string; label: string; on: boolean; letter: string; onToggle: () => void }) {
+/** The first question and the empty sheet, as the server sends them: what stands there until the form is awake. */
+export function IntakeWaiting({ head }: { head: ReactNode }) {
   return (
-    <label className={styles.option} data-on={on || undefined} data-need={id}>
-      <input type="checkbox" checked={on} onChange={onToggle} />
-      <span className={styles.key} aria-hidden="true">
-        {letter}
-      </span>
-      <span className={styles.optLabel}>{label}</span>
-      <span className={styles.check} aria-hidden="true" />
-    </label>
+    <div className={styles.shell} data-stage="ask">
+      {head}
+      <div className={styles.form}>
+        <div className={styles.step}>
+          <h2 className={`${o.headline} ${styles.question}`}>{STEPS[0].question}</h2>
+          <p className={`${o.lede} ${styles.hint}`}>{STEPS[0].hint}</p>
+        </div>
+      </div>
+      <BriefSheet answers={EMPTY} now="building" furthest={0} steps={STEPS} startedFrom={[]} blueprint={null} locked />
+    </div>
   );
 }

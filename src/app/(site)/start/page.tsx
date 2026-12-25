@@ -3,7 +3,9 @@ import { pageMetadata } from "@/seo/site";
 import Link from "next/link";
 import { Suspense } from "react";
 import { brand } from "@/config/brand";
-import { IntakeFlow, type IntakeService } from "@/components/intake/IntakeFlow";
+import { IntakeFlow, IntakeWaiting, type IntakeService } from "@/components/intake/IntakeFlow";
+import { Optic, Room } from "@/components/optic/Optic";
+import o from "@/components/optic/optic.module.css";
 import { needs } from "@/content/intake";
 import { PILLARS } from "@/content/pillars";
 import { DISCIPLINE_NEED } from "@/seo/accents";
@@ -25,35 +27,37 @@ const SERVICES: IntakeService[] = published.services.map((s) => {
 });
 
 export default function StartPage() {
+  const head = (
+    <header className={styles.head}>
+      <h1 id="start-title">Start a project</h1>
+      <p>
+        About three minutes. One step is optional.{" "}
+        {brand.email && (
+          <>
+            Prefer email? Write to{" "}
+            <a href={`mailto:${brand.email}`} className={o.link}>
+              {brand.email}
+            </a>
+            .{" "}
+          </>
+        )}
+        Not sure what to ask for? Try the{" "}
+        <Link href="/architect" className={o.link}>
+          Project Architect
+        </Link>
+        .
+      </p>
+    </header>
+  );
   return (
-    <section className={styles.page} aria-labelledby="start-title" data-page-close="">
-      <div className="container">
-        <header className={styles.head}>
-          <h1 id="start-title" className={`t-display-2 t-statement ${styles.title}`}>
-            Let’s build what <em>does the work.</em>
-          </h1>
-          <p className={styles.lead}>
-            About three minutes. One step is optional.{" "}
-            {brand.email && (
-              <>
-                Prefer email? Write to{" "}
-                <a href={`mailto:${brand.email}`} className={styles.mail}>
-                  {brand.email}
-                </a>
-                .{" "}
-              </>
-            )}
-            Not sure what to ask for? Try the{" "}
-            <Link href="/architect" className={styles.mail}>
-              Project Architect
-            </Link>
-            .
-          </p>
-        </header>
-        <Suspense fallback={<div className={styles.fallback} />}>
-          <IntakeFlow services={SERVICES} />
-        </Suspense>
-      </div>
-    </section>
+    <Optic>
+      <Room bleed ground="porcelain" className={styles.page} aria-labelledby="start-title" data-page-close="" data-daylight="">
+        <div className={o.wrap}>
+          <Suspense fallback={<IntakeWaiting head={head} />}>
+            <IntakeFlow services={SERVICES} head={head} />
+          </Suspense>
+        </div>
+      </Room>
+    </Optic>
   );
 }

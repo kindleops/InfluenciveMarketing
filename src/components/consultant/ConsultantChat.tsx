@@ -6,12 +6,16 @@ import { useCallback, useEffect, useId, useRef, useState, type FormEvent, type K
 import { brand } from "@/config/brand";
 import { BLUEPRINT_KEY, type BlueprintHandoff } from "@/content/intake";
 import type { PillarId } from "@/content/pillars";
+import { Arrow, Button } from "@/components/ui/Button";
+import { getLenis } from "@/components/system/SmoothScroll";
+import c from "@/components/optic/controls.module.css";
 import s from "./consultant.module.css";
 
 /*
  * The solutions consultant conversation. The transcript lives only in this
  * tab (sessionStorage); each request carries the conversation so far
- * (bounded by the server's limits) and the server keeps nothing. Continuing to the project brief carries a summary
+ * (bounded by the server's limits) and the server keeps nothing. It is set as
+ * type: two voices in one column, no bubbles. Continuing to the project brief carries a summary
  * (never the transcript) into the normal intake, where the visitor reviews
  * everything before it is sent. Nothing here books, sends or quotes.
  */
@@ -61,7 +65,9 @@ export function ConsultantChat({ variant, initialPrompt, onClose }: { variant: "
   const list = useRef<HTMLOListElement>(null);
   const body = useRef<HTMLDivElement>(null);
   const input = useRef<HTMLTextAreaElement>(null);
+  const root = useRef<HTMLDivElement>(null);
   const started = useRef(false);
+  const spoke = useRef(false);
   const titleId = useId();
 
   const ask = useCallback(
@@ -104,22 +110,42 @@ export function ConsultantChat({ variant, initialPrompt, onClose }: { variant: "
     void ask(initialPrompt ? [{ role: "visitor", text: initialPrompt }] : []);
   }, [ask, initialPrompt]);
 
-  // Bring the newest turn to the top of the conversation area (not the page):
-  // a long reply plus its recommendations should read from its first line.
+  // Bring what was just said to the top of what can be seen, so the reply
+  // under it reads from its first line. In the drawer the
+  // conversation scrolls; on its own page the page does, and only once the
+  // visitor has written something.
   useEffect(() => {
     const box = body.current;
-    const li = list.current?.lastElementChild as HTMLElement | null | undefined;
+    const said = list.current?.querySelectorAll<HTMLElement>("[data-role='visitor']");
+    const li = said?.[said.length - 1];
     if (!box || !li) return;
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const top = box.scrollTop + li.getBoundingClientRect().top - box.getBoundingClientRect().top - 12;
-    box.scrollTo({ top: Math.max(0, top), behavior: reduce ? "auto" : "smooth" });
-  }, [state.turns.length, busy]);
+    const behavior = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth";
+    if (variant === "page") {
+      if (!spoke.current) return;
+      const top = Math.max(0, window.scrollY + li.getBoundingClientRect().top - 72);
+      const lenis = getLenis();
+      if (lenis) lenis.scrollTo(top, { duration: 0.9 });
+      else window.scrollTo({ top, behavior });
+      return;
+    }
+    const top = box.scrollTop + li.getBoundingClientRect().top - box.getBoundingClientRect().top + 8;
+    box.scrollTo({ top: Math.max(0, top), behavior });
+  }, [state.turns.length, busy, variant]);
+
+  // In the drawer the cursor waits in the field, except where that would
+  // throw up a keyboard over the first words.
+  useEffect(() => {
+    if (variant !== "panel") return;
+    if (window.matchMedia("(hover: hover)").matches) input.current?.focus({ preventScroll: true });
+    else root.current?.closest<HTMLElement>("[role='dialog']")?.focus({ preventScroll: true });
+  }, [variant]);
 
   const send = (text: string) => {
     const t = text.trim().slice(0, 800);
     if (!t || busy) return;
     if (t === "Continue to the project brief") return handoff();
     setDraft("");
+    spoke.current = true;
     const turns: Turn[] = [...state.turns, { role: "visitor", text: t }];
     setState((v) => ({ ...v, turns }));
     void ask(turns);
@@ -137,6 +163,7 @@ export function ConsultantChat({ variant, initialPrompt, onClose }: { variant: "
 
   const restart = () => {
     save(null);
+    spoke.current = false;
     setState({ turns: [], last: null, mode: "rules" });
     void ask([]);
     input.current?.focus();
@@ -173,130 +200,128 @@ export function ConsultantChat({ variant, initialPrompt, onClose }: { variant: "
   const last = state.last;
   const visitorTurns = state.turns.filter((t) => t.role === "visitor").length;
 
-  // The summary card already carries the hand-off button; don't repeat it as a chip.
+  // The brief so far already carries the way to the project brief; it is not offered twice.
   const chips = (last?.suggestions ?? []).filter((x) => !(last?.ready && last.summary && x === "Continue to the project brief"));
+  const leave = variant === "panel" ? onClose : undefined;
 
   return (
-    <div className={s.chat} data-variant={variant} aria-labelledby={titleId} role={variant === "panel" ? undefined : "region"}>
+    <div ref={root} className={s.chat} data-variant={variant} data-spoken={visitorTurns > 0 || undefined} aria-labelledby={titleId} role={variant === "panel" ? undefined : "region"}>
       <header className={s.head}>
-        <span className={s.orb} aria-hidden="true" />
-        <div className={s.headText}>
+        <div>
           <h2 id={titleId}>{brand.name} Intelligence</h2>
-          <p>Solutions consultant · {state.mode === "ai" ? "AI-assisted" : state.mode === "test" ? "test provider" : "guided"}</p>
+          <p>Automated solutions consultant, {state.mode === "ai" ? "AI-assisted" : state.mode === "test" ? "test provider" : "guided answers"}</p>
         </div>
-        {visitorTurns > 0 && (
-          <button type="button" className={s.ghost} onClick={restart}>
-            Start over
-          </button>
-        )}
         {onClose && (
           <button type="button" className={s.close} onClick={onClose} aria-label="Close the consultant">
-            <svg viewBox="0 0 16 16" aria-hidden="true">
-              <path d="M4 4l8 8M12 4l-8 8" />
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+              <path d="m1.5 1.5 11 11m0-11-11 11" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
             </svg>
           </button>
         )}
       </header>
 
       <div className={s.body} ref={body}>
-      <ol className={s.thread} ref={list} aria-live="polite" aria-relevant="additions" aria-label="Conversation">
-        {state.turns.map((t, i) => (
-          <li key={i} className={s.turn} data-role={t.role}>
-            <span className={s.who}>{t.role === "visitor" ? "You" : "Consultant"}</span>
-            <p>{t.text}</p>
-          </li>
-        ))}
-        {busy && (
-          <li className={s.turn} data-role="consultant" aria-label="The consultant is replying">
-            <span className={s.who}>Consultant</span>
-            <span className={s.typing} aria-hidden="true">
-              <i />
-              <i />
-              <i />
-            </span>
-          </li>
-        )}
-      </ol>
-
-      {last && last.recommendations.length > 0 && !busy && (
-        <section className={s.recs} aria-label="Recommended starting points">
-          {last.recommendations.map((r) => (
-            <article key={r.slug} className={s.rec}>
-              <h3>
-                <Link href={r.href} onClick={variant === "panel" ? onClose : undefined}>
-                  {r.name}
-                </Link>
-              </h3>
-              <p>{r.reason}</p>
-              <div className={s.recFoot}>
-                <span>{r.engagement}</span>
-                {r.demo && (
-                  <Link href={r.demo.href} onClick={variant === "panel" ? onClose : undefined}>
-                    See it work →
-                  </Link>
-                )}
-              </div>
-            </article>
+        <p className={s.terms}>Answers come from our published services. No prices or commitments are made here. Your messages go to our server, and to an AI provider when AI replies are on, to write each answer.</p>
+        <ol className={s.thread} ref={list} role="list" aria-live="polite" aria-relevant="additions" aria-label="Conversation">
+          {state.turns.map((t, i) => (
+            <li key={i} className={s.turn} data-role={t.role}>
+              <span className="sr-only">{t.role === "visitor" ? "You" : "Consultant"}</span>
+              <p>{t.text}</p>
+            </li>
           ))}
-        </section>
-      )}
+          {busy && (
+            <li className={s.turn} data-role="consultant" aria-label="The consultant is replying">
+              <span className={s.writing} aria-hidden="true" />
+            </li>
+          )}
+        </ol>
 
-      {last?.ready && last.summary && !busy && (
-        <section className={s.summary} aria-label="Your brief so far">
-          <h3>Your brief so far</h3>
-          <pre>{last.summary}</pre>
-          <div className={s.actions}>
-            <button type="button" className={s.primary} onClick={handoff}>
-              Continue to the project brief
-            </button>
-            <Link href="/architect" className={s.secondary} onClick={variant === "panel" ? onClose : undefined}>
-              Plan it with the Project Architect
-            </Link>
+        {last && last.recommendations.length > 0 && !busy && (
+          <section className={s.recs} aria-label="Recommended starting points">
+            {last.recommendations.map((r) => (
+              <article key={r.slug} className={s.rec}>
+                <h3>
+                  <Link href={r.href} onClick={leave}>
+                    {r.name}
+                  </Link>
+                </h3>
+                <p>{r.reason}</p>
+                <p className={s.recFoot}>
+                  {r.engagement}
+                  {r.demo && (
+                    <Link href={r.demo.href} onClick={leave}>
+                      See it work
+                    </Link>
+                  )}
+                </p>
+              </article>
+            ))}
+          </section>
+        )}
+
+        {last?.ready && last.summary && !busy && (
+          <section className={s.summary} aria-label="Your brief so far">
+            <h3>Your brief so far</h3>
+            <pre>{last.summary}</pre>
+            <div className={s.actions}>
+              <Button onClick={handoff} arrow>
+                Continue to the project brief
+              </Button>
+              <Link href="/architect" onClick={leave}>
+                Plan it with the Project Architect
+              </Link>
+            </div>
+            <p>The summary carries into the brief; you review and edit everything before it is sent. A person replies.</p>
+          </section>
+        )}
+
+        {chips.length > 0 && !busy && (
+          <div className={s.replies} role="group" aria-label="Suggested replies">
+            {chips.map((x) => (
+              <button key={x} type="button" onClick={() => send(x)}>
+                {x}
+              </button>
+            ))}
           </div>
-          <p className={s.fine}>The summary carries into the brief; you review and edit everything before it is sent. A person replies.</p>
-        </section>
-      )}
+        )}
       </div>
 
-      {error && (
-        <p className={s.error} role="alert">
-          {error}
-        </p>
-      )}
-
-      {chips.length > 0 && !busy && (
-        <div className={s.chips} role="group" aria-label="Suggested replies">
-          {chips.map((x) => (
-            <button key={x} type="button" onClick={() => send(x)}>
-              {x}
+      <div className={s.foot}>
+        {error && (
+          <p className={s.error} role="alert">
+            {error}
+          </p>
+        )}
+        <form className={s.form} onSubmit={onSubmit}>
+          <div className={`${c.field} ${s.field}`}>
+            <label className="sr-only" htmlFor={`${titleId}-input`}>
+              Your message
+            </label>
+            <textarea
+              id={`${titleId}-input`}
+              ref={input}
+              rows={1}
+              maxLength={800}
+              value={draft}
+              onChange={(e) => setDraft(e.target.value)}
+              onKeyDown={onKey}
+              placeholder={visitorTurns > 0 ? "Write a reply" : "What would you like to change?"}
+            />
+          </div>
+          <input className={s.hp} tabIndex={-1} autoComplete="off" aria-hidden="true" name="website_url" value={hp} onChange={(e) => setHp(e.target.value)} />
+          <button type="submit" className={s.send} disabled={busy || !draft.trim()} aria-label="Send">
+            <Arrow />
+          </button>
+        </form>
+        <div className={s.base}>
+          <p>No brief is sent until you submit it.</p>
+          {visitorTurns > 0 && (
+            <button type="button" className={s.again} onClick={restart}>
+              Start over
             </button>
-          ))}
+          )}
         </div>
-      )}
-
-      <form className={s.form} onSubmit={onSubmit}>
-        <label className={s.sr} htmlFor={`${titleId}-input`}>
-          Your message
-        </label>
-        <textarea
-          id={`${titleId}-input`}
-          ref={input}
-          rows={2}
-          maxLength={800}
-          value={draft}
-          onChange={(e) => setDraft(e.target.value)}
-          onKeyDown={onKey}
-          placeholder="Describe your business and what you'd like to change…"
-          autoFocus={variant === "panel"}
-        />
-        <input className={s.hp} tabIndex={-1} autoComplete="off" aria-hidden="true" name="website_url" value={hp} onChange={(e) => setHp(e.target.value)} />
-        <button type="submit" className={s.send} disabled={busy || !draft.trim()} aria-label="Send">
-          <svg viewBox="0 0 16 16" aria-hidden="true">
-            <path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" />
-          </svg>
-        </button>
-      </form>
-      <p className={s.disclaimer}>Answers come from our published services. No prices or commitments are made here. Your messages go to our server, and to an AI provider when AI replies are on, to write each answer. No brief is sent until you submit it.</p>
+      </div>
     </div>
   );
 }

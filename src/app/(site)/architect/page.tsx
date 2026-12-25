@@ -1,8 +1,11 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { ProjectArchitect } from "@/components/architect/ProjectArchitect";
 import { AiArchitect } from "@/components/architect/AiArchitect";
-import { Chapter, Checks, PillLinks } from "@/components/landing/Landing";
-import { ArchitectHero } from "@/components/landing/heroes/ArchitectHero";
+import { Close, Optic, Room, Scope } from "@/components/optic/Optic";
+import { Opening } from "@/components/optic/Opening";
+import o from "@/components/optic/optic.module.css";
+import t from "@/components/optic/tools/tools.module.css";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { breadcrumbLd, organization } from "@/seo/jsonld";
 import { abs, pageMetadata } from "@/seo/site";
@@ -12,6 +15,16 @@ const description =
   "Answer five short questions and a rules-based planner, not an AI, drafts a blueprint: components, phases, guardrails and the questions we'd ask first.";
 
 export const metadata: Metadata = pageMetadata({ title, description, path: "/architect" });
+
+const ALT = "A blueprint on indigo paper, unrolled and held down by a steel ruler and a brass weight: the plan of a software system in fine white lines, with one part circled in peach pencil";
+
+const RULES = [
+  { title: "What comes first", text: "Each objective and team adds weight to Build, Automate or Grow. The leading pillar is recommended, plus any that scores at least half as much." },
+  { title: "Components", text: "Components come from fixed rules: connecting systems proposes a typed API, repetitive intake proposes an agent with a review step, a portal objective proposes a client portal." },
+  { title: "Guardrails", text: "Constraints add guardrails: sensitive data brings a data handling review, redaction and access logs; required approvals add a human approval step." },
+  { title: "Phases", text: "Phases always follow how we work: Map, Prototype, Evaluate, Launch, Operate." },
+  { title: "What it leaves out", text: "It never shows a price, a delivery date or a predicted result. Those need a conversation, not a form." },
+];
 
 /**
  * The Project Architect. Two planners, each labelled for what it is:
@@ -25,7 +38,7 @@ export const metadata: Metadata = pageMetadata({ title, description, path: "/arc
  */
 export default function ArchitectPage() {
   return (
-    <>
+    <Optic>
       <JsonLd data={breadcrumbLd([{ name: "Home", path: "/" }, { name: "Project Architect", path: "/architect" }])} />
       <JsonLd
         data={{
@@ -40,51 +53,68 @@ export default function ArchitectPage() {
           provider: organization,
         }}
       />
-      <ArchitectHero
-        crumbs={[{ name: "Project Architect", path: "/architect" }]}
-        title={["Plan the project", "before the first call"]}
-        lead="Answer five questions and a rules-based planner, which is not an AI, drafts the blueprint we would discuss on a first call: what to build first, the components and phases we would propose, the guardrails, and the questions we would ask."
-        primary={{ label: "Start planning", href: "#planner" }}
-        secondary={{ label: "Skip to the intake", href: "/start" }}
+      <Opening
+        still="architect-cyanotype"
+        alt={ALT}
+        title="Plan the project before the first call"
+        measure={11}
+        lead="Answer five questions, and fixed rules draft the blueprint we would discuss on a first call."
+        trail={[
+          { name: "Home", path: "/" },
+          { name: "Project Architect", path: "/architect" },
+        ]}
+        href="#planner"
+        action="Start planning"
+        aside={{ label: "Skip to the intake", href: "/start" }}
       />
 
-      <Chapter
-        id="planner"
-        flush
-        title="Five questions, then a blueprint"
-        lead="Nothing leaves this browser unless you send it."
-      >
-        <ProjectArchitect />
-      </Chapter>
+      <Room id="planner" ground="porcelain" className={t.planner} aria-labelledby="planner-title">
+        <div className={o.wrap}>
+          <header className={t.tool}>
+            <h2 id="planner-title" className={o.title}>
+              Five questions, then a blueprint
+            </h2>
+            <p className={o.body}>It says what to build first, the components and phases we would propose, the guardrails, and the questions we would ask. Nothing leaves this browser unless you send it.</p>
+          </header>
+          <ProjectArchitect />
+        </div>
+      </Room>
 
-      <Chapter
-        id="describe"
-        title="Or describe it in your own words"
-        lead="Where it’s switched on, an AI model drafts a preliminary architecture from your description: systems, agents, workflows, data and the people who approve. Every statement is labeled as provided, assumption, recommendation or unknown. No prices, no promises; you can edit it before sending."
-      >
-        <AiArchitect />
-      </Chapter>
+      <Room id="describe" ground="void" aria-labelledby="describe-title">
+        <div className={o.wrap}>
+          <header className={t.describe}>
+            <h2 id="describe-title" className={o.headline}>
+              Or describe it in your own words
+            </h2>
+            <p className={o.lede}>
+              An AI model can draft a first architecture from your description: systems, agents, workflows, data and the people who approve. Every statement is labeled as provided, assumption, recommendation or unknown, and you can edit all of it before sending.
+            </p>
+          </header>
+          <AiArchitect />
+        </div>
+      </Room>
 
-      <Chapter id="how" title="How the rules decide" light tone="violet">
-        <Checks
-          items={[
-            "Each objective and team adds weight to Build, Automate or Grow. The leading pillar is recommended, plus any that scores at least half as much.",
-            "Components come from fixed rules: connecting systems proposes a typed API, repetitive intake proposes an agent with a review step, a portal objective proposes a client portal.",
-            "Constraints add guardrails: sensitive data brings a data handling review, redaction and access logs; required approvals add a human approval step.",
-            "Phases always follow how we work: Map, Prototype, Evaluate, Launch, Operate.",
-            "It never shows a price, a delivery date or a predicted result. Those need a conversation, not a form.",
-          ]}
-        />
-        <PillLinks
-          label="Where to go next"
-          items={[
-            { label: "Start a project", href: "/start" },
-            { label: "Automation examples", href: "/automations" },
-            { label: "AI automation", href: "/services/ai-automation" },
-            { label: "Web app development", href: "/services/web-app-development" },
-          ]}
-        />
-      </Chapter>
-    </>
+      <Room id="how" ground="porcelain" aria-labelledby="scope-title">
+        <Scope title="How the rules decide" areas={RULES} set="table">
+          <p className={o.body}>
+            See the{" "}
+            <Link href="/automations" className={o.link}>
+              automation examples
+            </Link>
+            , or read about{" "}
+            <Link href="/services/ai-automation" className={o.link}>
+              AI automation
+            </Link>{" "}
+            and{" "}
+            <Link href="/services/web-app-development" className={o.link}>
+              web app development
+            </Link>
+            .
+          </p>
+        </Scope>
+      </Room>
+
+      <Close title="Bring the drawing to a first call" lead="Send the blueprint with your inquiry, or start with a few lines of your own." href="/start" sun={30} />
+    </Optic>
   );
 }

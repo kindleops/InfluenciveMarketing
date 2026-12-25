@@ -1,0 +1,245 @@
+/*
+ * Blueprint paper: the indigo of the photograph at the top of the page, a
+ * faint drafting grid, white lines and white lettering. Both planners draw
+ * their result on it, and so does the architecture canvas.
+ */
+.paper {
+  --blue: #29327f;
+  --ink: #fff;
+  --ink-2: rgb(255 255 255 / 0.86);
+  --ink-3: rgb(255 255 255 / 0.76);
+  --line: rgb(255 255 255 / 0.3);
+  --wall: rgb(255 255 255 / 0.92);
+  --pencil: #ffc29f;
+  --focus: #fff;
+  --text-primary: #fff;
+  --text-secondary: rgb(255 255 255 / 0.86);
+  --text-muted: rgb(255 255 255 / 0.76);
+  /* The buttons are the dark ground's again: porcelain and optical glass. */
+  --btn-face: initial;
+  --btn-ink: initial;
+  --btn-rim: initial;
+  --btn-foot: initial;
+  --btn-cast: initial;
+  --btn-lamp: initial;
+  --btn-well: initial;
+  --btn-well-ink: initial;
+  --btn-glass: initial;
+  --btn-glass-ink: initial;
+  --btn-glass-lamp: initial;
+  --btn-lip: initial;
+  position: relative;
+  color: var(--ink);
+  background:
+    linear-gradient(rgb(255 255 255 / 0.045) 1px, transparent 1px) 0 0 / 100% 28px,
+    linear-gradient(90deg, rgb(255 255 255 / 0.045) 1px, transparent 1px) 0 0 / 28px 100%,
+    var(--blue);
+}
+/* A whole sheet, from one edge of the screen to the other. */
+.sheet {
+  margin-inline: calc(50% - 50vw);
+  padding: var(--room-tight, 5rem) max(var(--edge, 1.25rem), calc(50vw - var(--wide, 1480px) / 2)) var(--room-tight, 5rem);
+  outline: none;
+}
+.head {
+  display: grid;
+  gap: 1.1rem;
+  align-content: start;
+}
+.head > * {
+  max-width: 34rem;
+}
+.title {
+  outline: none;
+}
+.title:focus-visible {
+  outline: none;
+}
+.part {
+  margin-top: clamp(3.5rem, 2.4rem + 4vw, 6rem);
+}
+.part > h4,
+.half h4 {
+  margin: 0 0 1.25rem;
+  font-size: var(--t-title, 1.75rem);
+  font-weight: 510;
+  letter-spacing: -0.028em;
+  line-height: 1.12;
+}
+.halves {
+  display: grid;
+  gap: 3rem clamp(2.5rem, 6vw, 6.5rem);
+}
+@media (min-width: 53.75em) {
+  .halves {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+.half {
+  min-width: 0;
+}
+.rows {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.rows > li {
+  padding-block: 0.95rem;
+  border-top: 1px solid var(--line);
+  color: var(--ink);
+  font-size: var(--t-body, 1.0625rem);
+  letter-spacing: -0.008em;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.rows a {
+  display: block;
+  margin-block: -0.95rem;
+  padding-block: 0.95rem;
+}
+.rows a b {
+  font-weight: 540;
+  text-decoration: underline;
+  text-decoration-color: rgb(255 255 255 / 0.4);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.28em;
+}
+.rows a:hover b {
+  text-decoration-color: #fff;
+}
+.rows a span {
+  display: block;
+  color: var(--ink-2);
+}
+.quiet {
+  margin: 0;
+  color: var(--ink-3);
+  font-size: var(--t-small, 0.9375rem);
+  line-height: 1.5;
+}
+.rows + .quiet {
+  margin-top: 0.9rem;
+}
+
+/* The phases as a measured line: the way a drawing gives a length. */
+.measure {
+  display: grid;
+  gap: 1.75rem 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.measure li {
+  position: relative;
+  padding: 0 0 0 1.75rem;
+}
+.measure li::before {
+  content: "";
+  position: absolute;
+  inset: 0.5rem auto -2.25rem 5px;
+  border-left: 1.5px solid var(--wall);
+}
+.measure li:last-child::before {
+  bottom: 0;
+}
+.measure li::after {
+  content: "";
+  position: absolute;
+  top: 0.55rem;
+  left: 0;
+  width: 13px;
+  border-top: 1.5px solid var(--wall);
+  rotate: -45deg;
+}
+.measure b {
+  display: block;
+  font-size: var(--t-sub, 1.25rem);
+  font-weight: 530;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+.measure p {
+  margin: 0.4rem 0 0;
+  color: var(--ink-2);
+  font-size: var(--t-body, 1.0625rem);
+  line-height: 1.5;
+}
+@media (min-width: 62em) {
+  .measure {
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+  .measure li {
+    padding: 1.6rem 1.75rem 0 0;
+  }
+  .measure li::before,
+  .measure li:last-child::before {
+    inset: 6px 0 auto;
+    border-left: 0;
+    border-top: 1.5px solid var(--wall);
+  }
+  .measure li::after {
+    top: 6px;
+    left: -7px;
+    width: 14px;
+  }
+  .measure li:last-child {
+    background: linear-gradient(-45deg, transparent calc(50% - 0.75px), var(--wall) 0 calc(50% + 0.75px), transparent 0) 100% 1px / 11px 11px no-repeat;
+  }
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.9rem 1.75rem;
+  margin-top: clamp(3rem, 2.4rem + 3vw, 5rem);
+}
+@media (max-width: 31.1875em) {
+  .toolbar > :is(a, button):first-child {
+    width: 100%;
+    height: auto;
+    justify-content: space-between;
+    padding-block: 0.6rem;
+    white-space: normal;
+    text-align: left;
+  }
+}
+.toolbar + * {
+  margin-top: 1.5rem;
+}
+.text {
+  min-width: 44px;
+  min-height: 44px;
+  color: inherit;
+  font-size: var(--t-body, 1.0625rem);
+  text-decoration: underline;
+  text-decoration-color: color-mix(in oklab, currentColor 38%, transparent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.28em;
+}
+.text:hover {
+  text-decoration-color: currentColor;
+}
+
+/* ---- Statements, each with where it comes from ---------------------------- */
+.source {
+  color: var(--ink-3);
+  font-size: var(--t-small, 0.9375rem);
+}
+.source[data-label="assumption"],
+.source[data-label="unknown"] {
+  color: var(--pencil);
+}
+.statement.statement {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0.2rem 1.5rem;
+  align-items: baseline;
+}
+@media (max-width: 39.9375em) {
+  .statement.statement {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

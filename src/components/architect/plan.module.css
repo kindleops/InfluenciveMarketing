@@ -1,0 +1,249 @@
+/* The plan itself. Walls are drawn twice, doors swing, pipes come in from above. */
+.plan {
+  --w: 1.5px;
+}
+.pipes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0;
+  margin: 0;
+  padding: 0 clamp(0.75rem, 3vw, 3rem);
+  list-style: none;
+}
+.pipes li {
+  position: relative;
+  flex: 1 1 0;
+  min-width: 6.5rem;
+  max-width: 15rem;
+  padding: 0 0.75rem 3.1rem 0;
+  font-size: var(--t-body, 1.0625rem);
+  font-weight: 500;
+  letter-spacing: -0.012em;
+  line-height: 1.25;
+}
+.pipes li::before {
+  content: "";
+  position: absolute;
+  left: 6px;
+  bottom: -9px;
+  height: 2.7rem;
+  border-left: var(--w) solid var(--wall);
+}
+.pipes li::after {
+  content: "";
+  position: absolute;
+  left: 2px;
+  bottom: -9px;
+  width: 9px;
+  height: 9px;
+  border-right: var(--w) solid var(--wall);
+  border-bottom: var(--w) solid var(--wall);
+  rotate: 45deg;
+}
+.pipes[data-foot] li {
+  padding: 3.1rem 0.75rem 0 0;
+}
+.pipes[data-foot] li::before {
+  bottom: auto;
+  top: -9px;
+}
+.pipes[data-foot] li::after {
+  bottom: auto;
+  top: -9px;
+  rotate: 225deg;
+}
+
+/* ---- Walls and rooms ------------------------------------------------------ */
+.walls {
+  display: grid;
+  margin: 0;
+  padding: 4px;
+  list-style: none;
+  border: var(--w) solid var(--wall);
+  outline: var(--w) solid var(--wall);
+  outline-offset: 5px;
+}
+.room {
+  position: relative;
+  padding: clamp(1.35rem, 2vw, 2rem) clamp(1.25rem, 2vw, 2rem) clamp(3.25rem, 4.5vw, 4.5rem);
+  border: 0 solid var(--wall);
+}
+.name {
+  margin: 0;
+  max-width: 17ch;
+  font-size: var(--t-title, 1.75rem);
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  line-height: 1.12;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+.detail {
+  margin: 0.8rem 0 0;
+  max-width: 32em;
+  color: var(--ink-2);
+  font-size: var(--t-body, 1.0625rem);
+  line-height: 1.55;
+}
+/* On a phone the rooms lie one behind the other. */
+.room:not(:last-child) {
+  border-bottom-width: var(--w);
+}
+/* The door: a gap in the wall, its leaf, and the arc it swings. */
+.room[data-door]::before,
+.room[data-door]::after {
+  content: "";
+  position: absolute;
+  z-index: 1;
+}
+.room[data-door]::before {
+  right: 2.5rem;
+  bottom: calc(-1 * var(--w));
+  width: 34px;
+  height: var(--w);
+  background: var(--blue);
+}
+.room[data-door]::after {
+  right: 2.5rem;
+  bottom: 0;
+  width: 34px;
+  height: 34px;
+  border: solid var(--wall);
+  border-width: var(--w) 0 0 var(--w);
+  border-radius: 0;
+  border-top-color: transparent;
+  background: radial-gradient(circle at 0 100%, transparent 32.4px, rgb(255 255 255 / 0.6) 33px 33.8px, transparent 34.4px);
+}
+@media (min-width: 53.75em) {
+  .plan:not([data-sketch]) .walls {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+  }
+  .plan:not([data-sketch]) .room {
+    min-height: 15.5rem;
+  }
+}
+.plan[data-sketch] .walls {
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+}
+.plan[data-sketch] .room,
+.plan:not([data-sketch]) .room {
+  grid-column: auto / span 12;
+}
+@media (min-width: 53.75em) {
+  .plan .room.room[data-span="7"] {
+    grid-column: auto / span 7;
+  }
+  .plan .room.room[data-span="6"] {
+    grid-column: auto / span 6;
+  }
+  .plan .room.room[data-span="5"] {
+    grid-column: auto / span 5;
+  }
+  .plan .room.room[data-span="4"] {
+    grid-column: auto / span 4;
+  }
+  /* The lowest rooms stand on the outer wall. */
+  .plan .room[data-floor] {
+    border-bottom-width: 0;
+  }
+  .plan .room[data-door="side"] {
+    border-right-width: var(--w);
+  }
+  .plan .room[data-door="side"]::before {
+    right: calc(-1 * var(--w));
+    bottom: 1.5rem;
+    width: var(--w);
+    height: 34px;
+  }
+  .plan .room[data-door="side"]::after {
+    right: 0;
+    bottom: 1.5rem;
+    border-width: 0 0 var(--w);
+    border-color: var(--wall);
+    background: radial-gradient(circle at 100% 100%, transparent 32.4px, rgb(255 255 255 / 0.6) 33px 33.8px, transparent 34.4px);
+  }
+}
+
+/* ---- Peach pencil --------------------------------------------------------- */
+.signed {
+  position: relative;
+  color: var(--pencil);
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+.detail:has(.signed) .signed {
+  display: block;
+  width: fit-content;
+  margin: 1rem 0 0.4rem -0.95rem;
+  padding: 0.7rem 1.2rem 0.75rem 0.95rem;
+}
+.signed svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.signed path {
+  fill: none;
+  stroke: var(--pencil);
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+.key {
+  margin-top: 1.75rem;
+}
+.key.key {
+  color: var(--pencil);
+}
+.pipes[data-foot] + .key {
+  margin-top: 1.5rem;
+}
+
+/* ---- The sketch beside the questions -------------------------------------- */
+.plan[data-sketch] {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  align-content: center;
+}
+.plan[data-sketch] .walls {
+  min-height: 22rem;
+}
+.plan[data-sketch] .room {
+  padding: 1.1rem 1.1rem 3.1rem;
+}
+.plan[data-sketch] .room[data-door="side"]::before,
+.plan[data-sketch] .room[data-door="side"]::after {
+  bottom: 0.6rem;
+}
+.plan[data-sketch] .name {
+  font-size: 1.1875rem;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+.plan[data-sketch] .pipes {
+  padding-inline: 1.5rem;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .plan[data-sketch] .room,
+  .plan[data-sketch] .pipes li {
+    animation: draw 900ms var(--e-camera, ease) both;
+  }
+  .signed svg {
+    animation: draw 1.2s 500ms var(--e-camera, ease) both;
+  }
+}
+@keyframes draw {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(-12px);
+  }
+}
+@media (forced-colors: active) {
+  .walls,
+  .room {
+    border-color: CanvasText;
+  }
+}

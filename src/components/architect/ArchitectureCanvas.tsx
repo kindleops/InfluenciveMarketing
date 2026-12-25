@@ -24,16 +24,6 @@ const LAYERS: { kinds: NodeKind[]; label: string }[] = [
   { kinds: ["datastore"], label: "Data" },
 ];
 
-const GLYPH: Record<NodeKind, string> = {
-  human: "M-5 3a5 5 0 0 1 10 0M0-6.5a3 3 0 1 0 0.01 0",
-  interface: "M-6-4.5h12v9h-12zM-6-1.5h12",
-  workflow: "M-6-3h4v6h-4zM2-3h4v6h-4zM-2 0h4",
-  agent: "M0-6l5.2 3v6L0 6l-5.2-3v-6z",
-  system: "M-6-5h12v4h-12zM-6 1h12v4h-12z",
-  integration: "M-6 0h3M3 0h3M-3-3h6v6h-6z",
-  datastore: "M-5.5-3.5a5.5 2 0 1 0 11 0a5.5 2 0 1 0-11 0v7a5.5 2 0 0 0 11 0v-7",
-};
-
 type Placed = BlueprintNode & { x: number; y: number; layer: number; row: number };
 
 function layout(nodes: BlueprintNode[], vertical: boolean) {
@@ -180,7 +170,7 @@ export function ArchitectureCanvas({ nodes, edges, caption }: { nodes: Blueprint
             </defs>
             {L.heads.map((h) => (
               <text key={h.label} x={h.x} y={h.y} className={s.layerHead} aria-hidden="true">
-                {h.label.toUpperCase()}
+                {h.label}
               </text>
             ))}
             <g aria-hidden="true">
@@ -221,17 +211,13 @@ export function ArchitectureCanvas({ nodes, edges, caption }: { nodes: Blueprint
                   onKeyDown={(e) => onKey(e, n)}
                   onFocus={() => setFocusId(n.id)}
                 >
-                  <rect width={L.NW} height={L.NH} rx="10" className={s.box} />
-                  <g transform="translate(22 29)" className={s.glyph} aria-hidden="true">
-                    <circle r="13" className={s.glyphBg} />
-                    <path d={GLYPH[n.kind]} />
-                  </g>
-                  <text x="44" y="25" className={s.name}>
-                    {n.name.length > (vertical ? 28 : 22) ? `${n.name.slice(0, vertical ? 27 : 21)}…` : n.name}
+                  <rect width={L.NW} height={L.NH} className={s.box} />
+                  <text x="14" y="25" className={s.name}>
+                    {n.name.length > (vertical ? 27 : 25) ? `${n.name.slice(0, vertical ? 26 : 24)}…` : n.name}
                   </text>
-                  <text x="44" y="43" className={s.kind}>
+                  <text x="14" y="44" className={s.kind}>
                     {NODE_KIND_TEXT[n.kind]}
-                    {n.label === "assumption" || n.label === "unknown" ? ` · ${LABEL_TEXT[n.label]}` : ""}
+                    {n.label === "assumption" || n.label === "unknown" ? `, ${LABEL_TEXT[n.label].toLowerCase()}` : ""}
                   </text>
                 </g>
               );

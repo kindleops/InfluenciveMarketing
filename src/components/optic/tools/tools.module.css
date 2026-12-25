@@ -1,0 +1,85 @@
+/* The pages of the two tools: how the rooms around them are composed. */
+.planner.planner {
+  padding-block: var(--room-tight) var(--room);
+}
+/* The finished blueprint is a sheet of its own, down to the edge of the room. */
+.planner.planner:has(article) {
+  padding-bottom: 0;
+}
+.tool {
+  display: grid;
+  gap: 0.6rem 3rem;
+  margin-bottom: clamp(2.5rem, 2rem + 3vw, 4.5rem);
+}
+.describe {
+  display: grid;
+  gap: 1.5rem 3rem;
+  margin-bottom: clamp(2.5rem, 2rem + 3vw, 5rem);
+}
+.describe p {
+  max-width: 30em;
+}
+@media (min-width: 62em) {
+  .tool {
+    grid-template-columns: minmax(0, 6fr) minmax(0, 6fr);
+    column-gap: clamp(3.5rem, 6vw, 7rem);
+    align-items: baseline;
+  }
+  .describe {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    align-items: end;
+  }
+}
+
+/* ---- The consultant's page: the title stays, the conversation goes on ----- */
+.talk.talk {
+  padding-block: calc(var(--header-h) + 0.75rem) 0;
+}
+.talkHead p {
+  margin-top: 1.25rem;
+}
+.talkHead .talkMore {
+  margin-top: 1rem;
+}
+.talkBody {
+  scroll-margin-top: calc(var(--header-h) + 1rem);
+}
+@media (max-width: 61.9375em) {
+  .talkBody {
+    margin-top: 2.75rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--line);
+  }
+  .talkMore {
+    display: none;
+  }
+}
+@media (min-width: 62em) {
+  .talk.talk {
+    padding-top: calc(var(--header-h) + clamp(1rem, 3.5vh, 2.5rem));
+  }
+  .talkGrid {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    column-gap: clamp(3.5rem, 8vw, 9rem);
+  }
+  .talkHead {
+    position: sticky;
+    top: calc(var(--header-h) + clamp(1rem, 3.5vh, 2.5rem));
+    align-self: start;
+  }
+  .talkHead h1 {
+    /* Wide enough that the waiting font breaks into the same three lines. */
+    margin-top: clamp(1.5rem, 6vh, 4rem);
+    margin-right: clamp(-4rem, -4vw, -2rem);
+    max-width: none;
+  }
+  .talkBody {
+    display: grid;
+    min-height: calc(100svh - var(--header-h) - clamp(1rem, 3.5vh, 2.5rem));
+  }
+}
+/* The page's question stays its largest line. */
+.quietClose h2 {
+  font-size: var(--t-headline);
+}

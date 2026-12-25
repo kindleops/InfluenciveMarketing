@@ -17,12 +17,18 @@ import {
 import { BLUEPRINT_KEY, stackOptions } from "@/content/intake";
 import { getLenis } from "@/components/system/SmoothScroll";
 import { Button } from "@/components/ui/Button";
+import { Choice, Field } from "@/components/optic/controls";
+import { BlueprintPlan } from "./BlueprintPlan";
+import c from "@/components/optic/controls.module.css";
+import o from "@/components/optic/optic.module.css";
+import d from "./drawing.module.css";
 import s from "./ProjectArchitect.module.css";
 
 /**
  * The Project Architect: five short questions, then a blueprint produced by
- * the rules in content/architect.ts. No model and no network call — the
- * same answers always give the same blueprint, and the page says so.
+ * the rules in content/architect.ts. No model and no network call: the
+ * same answers always give the same blueprint, and the page says so. It is
+ * drawn beside the questions as they are answered (BlueprintPlan).
  */
 
 type StepId = "objective" | "teams" | "systems" | "constraints" | "timing";
@@ -57,18 +63,18 @@ export function ProjectArchitect() {
     try {
       const raw = sessionStorage.getItem(DRAFT_KEY);
       if (!raw) return;
-      const d = JSON.parse(raw) as { a?: Partial<ArchitectAnswers>; done?: boolean };
+      const kept = JSON.parse(raw) as { a?: Partial<ArchitectAnswers>; done?: boolean };
       const keep = (v: unknown, allow: readonly string[]) => (Array.isArray(v) ? v.filter((x): x is string => typeof x === "string" && allow.includes(x)) : []);
       const restored: ArchitectAnswers = {
-        objectives: keep(d.a?.objectives, objectives.map((o) => o.id)).slice(0, MAX_OBJECTIVES),
-        note: typeof d.a?.note === "string" ? d.a.note.slice(0, 300) : "",
-        teams: keep(d.a?.teams, teams.map((t) => t.id)),
-        systems: keep(d.a?.systems, stackOptions.map((o) => o.id)),
-        constraints: keep(d.a?.constraints, constraints.map((c) => c.id)),
-        timing: timing.some((t) => t.id === d.a?.timing) ? (d.a!.timing as string) : "",
+        objectives: keep(kept.a?.objectives, objectives.map((o) => o.id)).slice(0, MAX_OBJECTIVES),
+        note: typeof kept.a?.note === "string" ? kept.a.note.slice(0, 300) : "",
+        teams: keep(kept.a?.teams, teams.map((t) => t.id)),
+        systems: keep(kept.a?.systems, stackOptions.map((o) => o.id)),
+        constraints: keep(kept.a?.constraints, constraints.map((c) => c.id)),
+        timing: timing.some((t) => t.id === kept.a?.timing) ? (kept.a!.timing as string) : "",
       };
       setA(restored);
-      if (d.done && restored.objectives.length) setDone(true);
+      if (kept.done && restored.objectives.length) setDone(true);
     } catch {}
   }, []);
 
@@ -95,6 +101,7 @@ export function ProjectArchitect() {
   }, [step, done]);
 
   const blueprint = useMemo(() => (done ? buildBlueprint(a) : null), [a, done]);
+  const sketch = useMemo(() => (a.objectives.length ? buildBlueprint(a) : null), [a]);
   const current = STEPS[step];
   const toggle = (list: string[], id: string) => (list.includes(id) ? list.filter((x) => x !== id) : [...list, id]);
   const update = (patch: Partial<ArchitectAnswers>) => {
@@ -162,103 +169,73 @@ export function ProjectArchitect() {
     router.push("/start?from=architect");
   };
 
+  const systems = stackOptions.filter((x) => a.systems.includes(x.id)).map((x) => x.label);
+  const names = teams.filter((x) => a.teams.includes(x.id)).map((x) => x.label);
+
   /* ---- Blueprint ------------------------------------------------------- */
 
   if (blueprint) {
     return (
-      <div ref={rootRef} className={s.window}>
-        <div className={s.chrome}>
-          <p className={s.crumbs}>
-            <b>Project Architect</b>
-            <i aria-hidden="true">/</i>
-            <span>Blueprint</span>
-          </p>
-          <p className={s.badge}>
-            <i aria-hidden="true" />
-            Rules-based · not an AI
-          </p>
-        </div>
-
-        <article className={s.result} aria-labelledby="architect-result-title">
-          <header className={s.resultHead}>
-            <h3 id="architect-result-title" ref={resultRef} tabIndex={-1} className={s.resultTitle}>
+      <div ref={rootRef} className={`${d.paper} ${d.sheet}`}>
+        <article aria-labelledby="architect-result-title">
+          <div className={s.top}>
+          <header className={d.head}>
+            <h3 id="architect-result-title" ref={resultRef} tabIndex={-1} className={`${o.headline} ${d.title}`}>
               Your project blueprint
             </h3>
-            <p className={s.resultLead}>
+            <p className={o.lede}>
               Produced by fixed rules from your answers. It isn’t a quote, a schedule or a promise of results: it’s what we’d put on the table for a first call.
             </p>
           </header>
 
-          <section className={s.block} aria-labelledby="bp-pillars">
-            <h4 id="bp-pillars" className={s.blockLabel}>
+          <section className={s.pillars} aria-labelledby="bp-pillars">
+            <h4 id="bp-pillars" className="sr-only">
               Recommended {blueprint.pillars.length > 1 ? "pillars" : "pillar"}
             </h4>
-            <ul className={s.pillars} role="list">
+            <ul role="list">
               {blueprint.pillars.map((p) => (
-                <li key={p.id} className={s.pillar} data-pillar={p.id}>
-                  <p className={s.pillarName}>{p.name}</p>
-                  <p className={s.pillarPromise}>{p.promise}</p>
-                  <p className={s.pillarWhy}>{p.why}</p>
+                <li key={p.id}>
+                  <p className={o.title}>{p.name}</p>
+                  <p className={o.body}>
+                    {p.promise} {p.why}
+                  </p>
                 </li>
               ))}
             </ul>
           </section>
+          </div>
 
-          <section className={s.block} aria-labelledby="bp-components">
-            <h4 id="bp-components" className={s.blockLabel}>
+          <section className={s.drawing} aria-labelledby="bp-components">
+            <h4 id="bp-components" className="sr-only">
               Proposed components
             </h4>
-            <ol className={s.components} role="list">
-              {blueprint.components.map((c, i) => (
-                <li key={c.id}>
-                  <span className={s.idx} aria-hidden="true">
-                    {String(i + 1).padStart(2, "0")}
-                  </span>
-                  <div>
-                    <p className={s.compName}>{c.name}</p>
-                    <p className={s.compDetail}>{c.detail}</p>
-                  </div>
-                  <span className={s.tag} data-pillar={c.pillar}>
-                    {c.pillar}
-                  </span>
-                </li>
-              ))}
-            </ol>
+            <BlueprintPlan blueprint={blueprint} systems={systems} teams={names} />
           </section>
 
-          <section className={s.block} aria-labelledby="bp-phases">
-            <h4 id="bp-phases" className={s.blockLabel}>
-              Phases
-            </h4>
-            <ol className={s.phases} role="list">
-              {blueprint.phases.map((p, i) => (
+          <section className={d.part} aria-labelledby="bp-phases">
+            <h4 id="bp-phases">Phases</h4>
+            <ol className={d.measure} role="list">
+              {blueprint.phases.map((p) => (
                 <li key={p.name}>
-                  <span className={s.phaseIdx} aria-hidden="true">
-                    {String(i + 1).padStart(2, "0")}
-                  </span>
-                  <p className={s.phaseName}>{p.name}</p>
-                  <p className={s.phaseFocus}>{p.focus}</p>
+                  <b>{p.name}</b>
+                  <p>{p.focus}</p>
                 </li>
               ))}
             </ol>
           </section>
 
-          <div className={s.split}>
-            <section className={s.block} aria-labelledby="bp-guardrails">
-              <h4 id="bp-guardrails" className={s.blockLabel}>
-                Guardrails
-              </h4>
-              <ul className={s.list} role="list">
+          <div className={`${d.part} ${d.halves}`}>
+            <section className={d.half} aria-labelledby="bp-guardrails">
+              <h4 id="bp-guardrails">Guardrails</h4>
+              <ul className={d.rows} role="list">
                 {blueprint.guardrails.map((g) => (
                   <li key={g}>{g}</li>
                 ))}
               </ul>
             </section>
-            <section className={s.block} aria-labelledby="bp-questions">
-              <h4 id="bp-questions" className={s.blockLabel}>
-                Questions we’d ask on a call
-              </h4>
-              <ul className={s.list} data-kind="questions" role="list">
+            <section className={d.half} aria-labelledby="bp-questions">
+              <h4 id="bp-questions">Questions we’d ask on a call</h4>
+              <ul className={d.rows} role="list">
                 {blueprint.questions.map((q) => (
                   <li key={q}>{q}</li>
                 ))}
@@ -267,13 +244,11 @@ export function ProjectArchitect() {
           </div>
 
           {(blueprint.flows.length > 0 || blueprint.services.length > 0) && (
-            <div className={s.split}>
+            <div className={`${d.part} ${d.halves}`}>
               {blueprint.flows.length > 0 && (
-                <section className={s.block} aria-labelledby="bp-flows">
-                  <h4 id="bp-flows" className={s.blockLabel}>
-                    Related automation examples
-                  </h4>
-                  <ul className={s.links} role="list">
+                <section className={d.half} aria-labelledby="bp-flows">
+                  <h4 id="bp-flows">Related automation examples</h4>
+                  <ul className={d.rows} role="list">
                     {blueprint.flows.map((f) => (
                       <li key={f.id}>
                         <Link href={`/automations#flow-${f.id}`}>
@@ -283,15 +258,13 @@ export function ProjectArchitect() {
                       </li>
                     ))}
                   </ul>
-                  <p className={s.footnote}>Examples of the kind we build, not client records.</p>
+                  <p className={d.quiet}>Examples of the kind we build, not client records.</p>
                 </section>
               )}
               {blueprint.services.length > 0 && (
-                <section className={s.block} aria-labelledby="bp-services">
-                  <h4 id="bp-services" className={s.blockLabel}>
-                    Related services
-                  </h4>
-                  <ul className={s.links} role="list">
+                <section className={d.half} aria-labelledby="bp-services">
+                  <h4 id="bp-services">Related services</h4>
+                  <ul className={d.rows} role="list">
                     {blueprint.services.map((x) => (
                       <li key={x.href}>
                         <Link href={x.href}>
@@ -306,25 +279,25 @@ export function ProjectArchitect() {
           )}
         </article>
 
-        <div className={s.toolbar}>
-          <Button onClick={send} arrow className={s.sendBtn}>
+        <div className={d.toolbar}>
+          <Button size="lg" onClick={send} arrow className={s.sendBtn}>
             Send this blueprint with your inquiry
           </Button>
-          <Button variant="secondary" onClick={copyText}>
+          <Button size="lg" variant="secondary" onClick={copyText}>
             {copy === "copied" ? "Copied" : "Copy as text"}
           </Button>
-          <button type="button" className={s.textBtn} onClick={edit}>
+          <button type="button" className={d.text} onClick={edit}>
             Change answers
           </button>
-          <button type="button" className={s.textBtn} onClick={restart}>
+          <button type="button" className={d.text} onClick={restart}>
             Start over
           </button>
         </div>
-        <p className={s.status} aria-live="polite">
+        <p className="sr-only" aria-live="polite">
           {copy === "copied" ? "Blueprint copied to the clipboard." : ""}
         </p>
         {sendError && (
-          <p className={s.error} role="alert">
+          <p className={s.warn} role="alert">
             Your browser blocked storage for this site, so the blueprint can’t be attached automatically. Copy it as text and paste it into the intake’s notes.
           </p>
         )}
@@ -343,156 +316,102 @@ export function ProjectArchitect() {
   const describedBy = ["architect-hint", error ? "architect-error" : null].filter(Boolean).join(" ");
 
   return (
-    <div ref={rootRef} className={s.window}>
-      <div className={s.chrome}>
-        <p className={s.crumbs}>
-          <b>Project Architect</b>
-          <i aria-hidden="true">/</i>
-          <span>
-            Step {step + 1} of {STEPS.length}
-          </span>
-        </p>
-        <p className={s.badge}>
-          <i aria-hidden="true" />
-          Rules-based · not an AI
-        </p>
-      </div>
+    <div ref={rootRef} className={s.tool}>
+      <form className={s.ask} onSubmit={next} noValidate>
+        <fieldset className={s.step} key={current.id} aria-describedby={describedBy}>
+          <legend className="sr-only">{current.question}</legend>
+          <h3 ref={headingRef} tabIndex={-1} className={`${o.headline} ${s.question}`}>
+            {current.question}
+          </h3>
+          <p id="architect-hint" className={`${o.lede} ${s.hint}`}>
+            {current.hint}
+          </p>
 
-      <div className={s.body}>
-        <nav className={s.side} aria-label="Planner steps">
-          <ol role="list">
-            {STEPS.map((x, i) => (
-              <li key={x.id}>
-                <button type="button" onClick={() => (i <= step || a.objectives.length ? go(i) : undefined)} disabled={i > step && !a.objectives.length} aria-current={i === step ? "step" : undefined} data-state={i === step ? "current" : i < step ? "done" : "todo"}>
-                  <span>{String(i + 1).padStart(2, "0")}</span>
+          {current.id === "objective" && (
+            <>
+              <div className={c.choices}>
+                {objectives.map((x) => {
+                  const on = a.objectives.includes(x.id);
+                  return (
+                    <Choice key={x.id} type="checkbox" checked={on} disabled={!on && a.objectives.length >= MAX_OBJECTIVES} onChange={() => update({ objectives: toggle(a.objectives, x.id) })}>
+                      {x.label}
+                    </Choice>
+                  );
+                })}
+              </div>
+              <div className={s.words}>
+                <Field label="In your words, optional">
+                  {(id) => <input id={id} type="text" maxLength={300} value={a.note} onChange={(e) => update({ note: e.target.value })} placeholder="New client onboarding takes two weeks of email." />}
+                </Field>
+              </div>
+            </>
+          )}
+
+          {current.id === "teams" && (
+            <div className={`${c.choices} ${s.two}`}>
+              {teams.map((t) => (
+                <Choice key={t.id} type="checkbox" checked={a.teams.includes(t.id)} onChange={() => update({ teams: toggle(a.teams, t.id) })}>
+                  {t.label}
+                </Choice>
+              ))}
+            </div>
+          )}
+
+          {current.id === "systems" && (
+            <div className={`${c.choices} ${s.many}`}>
+              {stackOptions.map((x) => (
+                <Choice key={x.id} type="checkbox" checked={a.systems.includes(x.id)} onChange={() => update({ systems: toggle(a.systems, x.id) })}>
                   {x.label}
-                </button>
-              </li>
-            ))}
-          </ol>
-          <p className={s.sideNote}>No AI, no account. Your answers stay in this browser until you choose to send them.</p>
-        </nav>
+                </Choice>
+              ))}
+            </div>
+          )}
 
-        <form className={s.main} onSubmit={next} noValidate>
-          <div className={s.progress} aria-hidden="true">
-            <span style={{ transform: `scaleX(${(step + 1) / STEPS.length})` }} />
-          </div>
-          <fieldset className={s.step} key={current.id} aria-describedby={describedBy}>
-            <legend className="sr-only">{current.question}</legend>
-            <p className={s.stepIdx} aria-hidden="true">
-              {String(step + 1).padStart(2, "0")} — {current.label}
-              {current.optional && " · optional"}
-            </p>
-            <h3 ref={headingRef} tabIndex={-1} className={s.question}>
-              {current.question}
-            </h3>
-            <p id="architect-hint" className={s.hint}>
-              {current.hint}
-            </p>
+          {current.id === "constraints" && (
+            <div className={c.choices}>
+              {constraints.map((x) => (
+                <Choice key={x.id} type="checkbox" checked={a.constraints.includes(x.id)} onChange={() => update({ constraints: toggle(a.constraints, x.id) })} note={x.hint}>
+                  {x.label}
+                </Choice>
+              ))}
+            </div>
+          )}
 
-            {current.id === "objective" && (
-              <>
-                <div className={s.cards}>
-                  {objectives.map((o) => {
-                    const on = a.objectives.includes(o.id);
-                    const full = !on && a.objectives.length >= MAX_OBJECTIVES;
-                    return (
-                      <label key={o.id} className={s.card} data-on={on || undefined} data-disabled={full || undefined}>
-                        <input type="checkbox" checked={on} disabled={full} onChange={() => update({ objectives: toggle(a.objectives, o.id) })} />
-                        <span className={s.box} aria-hidden="true" />
-                        <span>{o.label}</span>
-                      </label>
-                    );
-                  })}
-                </div>
-                <label className={s.text}>
-                  <span>
-                    In your words <i>— optional</i>
-                  </span>
-                  <input type="text" maxLength={300} value={a.note} onChange={(e) => update({ note: e.target.value })} placeholder="e.g. New client onboarding takes two weeks of email." />
-                </label>
-              </>
-            )}
+          {current.id === "timing" && (
+            <div className={c.choices} role="radiogroup" aria-label={current.question}>
+              {timing.map((t) => (
+                <Choice key={t.id} name="architect-timing" checked={a.timing === t.id} onChange={() => update({ timing: t.id })}>
+                  {t.label}
+                </Choice>
+              ))}
+            </div>
+          )}
 
-            {current.id === "teams" && (
-              <div className={s.chips}>
-                {teams.map((t) => {
-                  const on = a.teams.includes(t.id);
-                  return (
-                    <label key={t.id} className={s.chip} data-on={on || undefined}>
-                      <input type="checkbox" checked={on} onChange={() => update({ teams: toggle(a.teams, t.id) })} />
-                      {t.label}
-                    </label>
-                  );
-                })}
-              </div>
-            )}
+          <p id="architect-error" className={s.error} role="alert">
+            {error}
+          </p>
+        </fieldset>
 
-            {current.id === "systems" && (
-              <div className={s.chips}>
-                {stackOptions.map((o) => {
-                  const on = a.systems.includes(o.id);
-                  return (
-                    <label key={o.id} className={s.chip} data-on={on || undefined}>
-                      <input type="checkbox" checked={on} onChange={() => update({ systems: toggle(a.systems, o.id) })} />
-                      {o.label}
-                    </label>
-                  );
-                })}
-              </div>
-            )}
+        <div className={s.actions}>
+          <Button type="submit" size="lg" arrow>
+            {step === STEPS.length - 1 ? "Build my blueprint" : current.optional && isEmpty(current.id, a) ? "Skip" : "Continue"}
+          </Button>
+          {step > 0 && (
+            <button type="button" className={d.text} onClick={() => go(step - 1)}>
+              Back
+            </button>
+          )}
+          <p className={s.count}>
+            <span className="sr-only">Question </span>
+            {step + 1} of {STEPS.length}
+          </p>
+        </div>
+        <p className={s.promise}>A rules-based planner — not an AI. Your answers stay in this browser until you choose to send them.</p>
+      </form>
 
-            {current.id === "constraints" && (
-              <div className={s.cards}>
-                {constraints.map((c) => {
-                  const on = a.constraints.includes(c.id);
-                  return (
-                    <label key={c.id} className={s.card} data-on={on || undefined}>
-                      <input type="checkbox" checked={on} onChange={() => update({ constraints: toggle(a.constraints, c.id) })} />
-                      <span className={s.box} aria-hidden="true" />
-                      <span>
-                        {c.label}
-                        <small>{c.hint}</small>
-                      </span>
-                    </label>
-                  );
-                })}
-              </div>
-            )}
-
-            {current.id === "timing" && (
-              <div className={s.cards} role="radiogroup" aria-label={current.question}>
-                {timing.map((t) => {
-                  const on = a.timing === t.id;
-                  return (
-                    <label key={t.id} className={s.card} data-on={on || undefined}>
-                      <input type="radio" name="architect-timing" checked={on} onChange={() => update({ timing: t.id })} />
-                      <span className={s.box} data-round="" aria-hidden="true" />
-                      <span>{t.label}</span>
-                    </label>
-                  );
-                })}
-              </div>
-            )}
-
-            <p id="architect-error" className={s.error} role="alert">
-              {error}
-            </p>
-          </fieldset>
-
-          <div className={s.actions}>
-            {step > 0 ? (
-              <button type="button" className={s.textBtn} onClick={() => go(step - 1)}>
-                ← Back
-              </button>
-            ) : (
-              <span />
-            )}
-            <Button type="submit" arrow>
-              {step === STEPS.length - 1 ? "Build my blueprint" : current.optional && isEmpty(current.id, a) ? "Skip" : "Continue"}
-            </Button>
-          </div>
-        </form>
+      {/* The plan grows while the questions are answered. */}
+      <div className={`${d.paper} ${s.sketch}`} aria-hidden="true">
+        <BlueprintPlan sketch blueprint={sketch} systems={systems} teams={names} />
       </div>
     </div>
   );
