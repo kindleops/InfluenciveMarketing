@@ -123,6 +123,12 @@
 .prose a:hover {
   text-decoration-color: currentColor;
 }
+/* A link that is its own line: a thumb's height, in the same place. */
+.prose .alone {
+  display: inline-block;
+  padding-block: 13px;
+  margin-block: -13px;
+}
 .prose > h2 {
   max-width: 13em;
   margin-bottom: 0.32em;

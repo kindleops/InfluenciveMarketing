@@ -1046,6 +1046,10 @@
   border-top: 1px solid #eceef1;
   font-variant-numeric: tabular-nums;
 }
+/* The column's color fills it to the next one, whatever side its words stand on. */
+.qbTable .r {
+  justify-self: stretch;
+}
 .qbRow > span.r {
   justify-content: flex-end;
 }

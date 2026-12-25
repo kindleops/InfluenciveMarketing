@@ -157,6 +157,13 @@
   }
 }
 
+/* Between these widths a sentence takes two lines. */
+@media (min-width: 760px) and (max-width: 960px) {
+  .panel .jobs {
+    padding-bottom: 4.5rem;
+  }
+}
+
 .workspace {
   display: grid;
   min-width: 0;

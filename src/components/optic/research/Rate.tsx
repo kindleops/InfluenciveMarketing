@@ -40,6 +40,8 @@ export function Field({ k, id, named, take, describedBy, className }: { k: Key; 
       /* As wide as what is in it, and never narrower than one digit: an emptied field can still be seen and pressed. */
       style={{ "--n": Math.max(ems(raw[k]), 0.587).toFixed(3) } as CSSProperties}
       onFocus={take}
+      /* A press takes the whole figure, so the next key replaces it. */
+      onClick={(e) => e.currentTarget.select()}
       onChange={(e) => type(k, e.target.value)}
       onBlur={() => commit(k)}
       onKeyDown={onKeyDown}

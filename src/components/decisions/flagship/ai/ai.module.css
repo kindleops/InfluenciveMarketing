@@ -876,6 +876,7 @@
   background: none;
   border-radius: 10px;
   font-size: 0.875rem;
+  text-align: left;
   cursor: pointer;
 }
 .system:hover {
@@ -883,6 +884,7 @@
 }
 .dot {
   position: relative;
+  flex: none;
   width: 26px;
   height: 16px;
   border-radius: 999px;
@@ -1535,11 +1537,15 @@
     display: flex;
     width: 100%;
   }
+  /* Each part as wide as its words, with the same air round all three; where that cannot fit, a name takes two lines. */
   .radios button {
-    flex: 1;
+    flex: 1 1 auto;
     min-height: 44px;
-    padding: 0 6px;
+    padding: 2px 6px;
     font-size: 0.8125rem;
+    line-height: 1.2;
+    white-space: normal;
+    text-wrap: balance;
   }
   .systems {
     display: grid;

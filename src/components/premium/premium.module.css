@@ -104,12 +104,13 @@
     0 30px 80px -30px rgb(0 0 0 / 0.7);
 }
 .frame::before {
-  /* light spilling above and around the frame */
+  /* Light spilling above and around the frame. It reaches over the buttons above it, so a press goes through it. */
   content: "";
   position: absolute;
   z-index: -1;
   inset: -90px -10% 20%;
   border-radius: 50%;
+  pointer-events: none;
   background:
     radial-gradient(46% 38% at 50% 30%, rgb(var(--pm-a-2, 110 140 255) / 0.8), transparent 70%),
     radial-gradient(30% 34% at 18% 44%, rgb(var(--pm-c, 127 224 255) / 0.38), transparent 70%),

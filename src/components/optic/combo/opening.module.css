@@ -415,6 +415,15 @@ a.note:active {
     font-size: 20.5px;
   }
 }
+/* A phone on its side: the whole headline, and the start of what follows it. */
+@media (min-width: 700px) and (max-width: 1099px) and (max-height: 500px) {
+  .place.place {
+    --head: 3.4rem;
+  }
+  .words {
+    padding-top: 5.5rem;
+  }
+}
 @media (max-width: 699px) {
   .place.place {
     --head: min(2.625rem, (100vw - 2 * var(--edge)) / 7.9);

@@ -555,7 +555,10 @@
 
 /* ---- The phone: a pile in the hand, then the portal cut to its width ------ */
 @media (max-width: 699px) {
+  /* Above the shadow of the screens it follows. */
   .invite {
+    position: relative;
+    z-index: 1;
     display: block;
     margin: 1.75rem var(--edge) 0;
   }

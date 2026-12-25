@@ -10,6 +10,7 @@ import type { Screen } from "@/content/flow-screens";
 import { SlackMark } from "@/components/flows/SlackMark";
 import { BrandLogo } from "@/components/ui/BrandLogo";
 import { LOGOS } from "@/content/logos";
+import { prefersReducedMotion } from "@/lib/motion";
 
 /*
  * Where agents and automations earn their keep, team by team. Each job
@@ -325,6 +326,15 @@ export function TeamAgents({ children }: { children: ReactNode }) {
   const tabs = useRef<(HTMLButtonElement | null)[]>([]);
   const tablist = useRef<HTMLDivElement>(null);
   useScrollEdges(tablist);
+  /* On a phone the names run off the side: the chosen one stands in the middle, clear of the fade. */
+  const placed = useRef(false);
+  useEffect(() => {
+    const rail = tablist.current!;
+    const a = rail.getBoundingClientRect();
+    const b = tabs.current[active]!.getBoundingClientRect();
+    rail.scrollTo({ left: rail.scrollLeft + b.left - a.left - (a.width - b.width) / 2, behavior: placed.current && !prefersReducedMotion() ? "smooth" : "instant" });
+    placed.current = true;
+  }, [active]);
   const surface = useRef<HTMLDivElement>(null);
   const space = useRef<HTMLDivElement>(null);
   const team = TEAMS[active];

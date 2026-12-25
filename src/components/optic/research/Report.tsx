@@ -177,7 +177,9 @@ function Block({ b }: { b: ArticleBlock }) {
       if (b.figure.kind === "calculator")
         return (
           <p>
-            <a href="#chain">{curly(b.title)}</a>
+            <a href="#chain" className={s.alone}>
+              {curly(b.title)}
+            </a>
           </p>
         );
       return null;

@@ -90,7 +90,18 @@ export function CloseRate({ figure: { title, caption, figure }, children }: Prop
       <div className={`${o.wrap} ${s.spread}`}>
         <div className={s.words}>{children}</div>
         <figure className={s.figure} aria-labelledby={`${id}-t`} style={{ "--at": at.toFixed(4), "--high": high.toFixed(4), "--n": ems(amount).toFixed(3), "--half": `${(50 / across(full)).toFixed(3)}%` } as CSSProperties}>
-          <div ref={area} className={s.area} onPointerDown={down} onPointerMove={move} onPointerUp={up} onPointerCancel={() => (held.current = null)}>
+          {/* A finger's press on the number ends as a mouse press, which would take the focus away again. */}
+          <div
+            ref={area}
+            className={s.area}
+            onPointerDown={down}
+            onPointerMove={move}
+            onPointerUp={up}
+            onPointerCancel={() => (held.current = null)}
+            onMouseDown={(e) => {
+              if ((e.target as HTMLElement).closest("[data-grip]")) e.preventDefault();
+            }}
+          >
             <svg className={s.slots} viewBox={`0 0 ${across(full)} 100`} preserveAspectRatio="none" aria-hidden="true">
               <defs>
                 <linearGradient id={`${id}-s`} gradientUnits="userSpaceOnUse" x1="0" y1="100" x2="0" y2="0">

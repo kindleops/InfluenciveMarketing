@@ -122,7 +122,8 @@ export function Counts({ children }: { children: ReactNode }) {
             setOpen(!open);
           }}
         >
-          <span>
+          <span className={s.change}>Change who counts</span>
+          <span className={s.now}>
             {inShort(rule).map((x, i) => (
               <Fragment key={x.text}>
                 {i > 0 && ", "}

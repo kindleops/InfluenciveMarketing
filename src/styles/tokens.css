@@ -104,7 +104,8 @@
   --space-10: 8rem;
   --space-11: 11rem;
 
-  --gutter: clamp(1.25rem, 0.6rem + 2.8vw, 3.5rem);
+  /* A phone on its side has its camera in the margin: the margin is never narrower than that. */
+  --gutter: max(clamp(1.25rem, 0.6rem + 2.8vw, 3.5rem), env(safe-area-inset-left), env(safe-area-inset-right));
   --container: 1480px;
   --container-narrow: 1080px;
   --section-y: clamp(5.5rem, 3rem + 7vw, 10.5rem);
