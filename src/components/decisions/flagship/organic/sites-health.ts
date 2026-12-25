@@ -10,7 +10,7 @@ export const dental: OrganicSite = {
   host: "corvessadental.example",
   outcome: "a booked consult",
   intro:
-    "An example practice's site, followed through the work: how a crawler reads it, how its pages are matched to what patients search, how the implant page is reviewed by the dentist who places them, and how a booked consult is traced back to the search that started it.",
+    "An example practice’s site, followed through the work: how a crawler reads it, how its pages are matched to what patients search, how the implant page is reviewed by the dentist who places them, and how a booked consult is traced back to the search that started it.",
   pages: {
     home: { path: "/", title: "Corvessa Dental: general and implant dentistry in Madison" },
     p1: { path: "/implants", title: "Dental implants in Madison: visits, healing and fees" },
@@ -38,7 +38,7 @@ export const dental: OrganicSite = {
   },
   issues: {
     dup: "A share link with a parameter, canonical to the implant page, so only one version is indexed.",
-    redirect: "The implant page's address on the old site, still linked from a blog post.",
+    redirect: "The implant page’s address on the old site, still linked from a blog post.",
     gone: "An expired offer, deleted from the site but still linked from the blog.",
     blocked: "Site search results, kept out of the crawl on purpose.",
     orphan: "The full-arch page: listed in the sitemap, but no page links to it.",
@@ -129,7 +129,7 @@ export const dental: OrganicSite = {
       { kind: "p", runs: ["Usually three to six months before the final crown. ", { ins: "Smoking and some health conditions slow healing; the consult covers both." }] },
     ],
     comments: [
-      { at: 2, text: "We're general dentists. The board reserves “specialist” for the recognized specialties. Say who places them." },
+      { at: 2, text: "We’re general dentists. The board reserves “specialist” for the recognized specialties. Say who places them." },
       { at: 7, text: "Patients ask about smoking at every consult. Mention it plainly." },
     ],
     checks: [
@@ -144,7 +144,7 @@ export const dental: OrganicSite = {
     conversion: "Consult booked",
     via: "book",
     counted: "That a consult was booked, and the page that started the visit.",
-    kept: "Names, contact details and the reason for the visit stay in the practice's own systems.",
+    kept: "Names, contact details and the reason for the visit stay in the practice’s own systems.",
     paths: [
       { cluster: 2, landing: "p1", count: 9 },
       { cluster: 0, landing: "c12", count: 4 },
@@ -157,7 +157,7 @@ export const healthcare: OrganicSite = {
   host: "ashcombehealth.example",
   outcome: "an appointment request",
   intro:
-    "An example health group's site, followed through the work: how a crawler reads it, how its pages are matched to what patients search, how a page that tells patients where to go is reviewed by the medical director, and how a request is counted without collecting health information.",
+    "An example health group’s site, followed through the work: how a crawler reads it, how its pages are matched to what patients search, how a page that tells patients where to go is reviewed by the medical director, and how a request is counted without collecting health information.",
   pages: {
     home: { path: "/", title: "Ashcombe Health: urgent care, primary care and orthopedics in Columbus" },
     p1: { path: "/urgent-care", title: "Urgent care in Columbus: four clinics, hours and what we treat" },
@@ -184,8 +184,8 @@ export const healthcare: OrganicSite = {
     orphan: { path: "/urgent-care/sports-physicals", title: "Sports physicals at urgent care" },
   },
   issues: {
-    dup: "The Business Profile's tagged link, canonical to the urgent care page.",
-    redirect: "The walk-in clinic's old address, still linked from a blog post.",
+    dup: "The Business Profile’s tagged link, canonical to the urgent care page.",
+    redirect: "The walk-in clinic’s old address, still linked from a blog post.",
     gone: "A past flu clinic, deleted but still linked from the blog.",
     blocked: "The patient portal, kept out of the crawl on purpose.",
     orphan: "The sports physicals page: in the sitemap, but nothing links to it.",
@@ -230,7 +230,7 @@ export const healthcare: OrganicSite = {
       cluster: 2,
       page: "p1",
       title: "Urgent care in Columbus: four clinics, hours and what we treat",
-      snippet: "Walk in or save a spot online at four Columbus clinics. What urgent care treats, when to go to the emergency room instead, and today's hours.",
+      snippet: "Walk in or save a spot online at four Columbus clinics. What urgent care treats, when to go to the emergency room instead, and today’s hours.",
     },
     {
       cluster: 0,
@@ -255,7 +255,7 @@ export const healthcare: OrganicSite = {
         kind: "p",
         runs: [
           {
-            del: "Not sure? Come to urgent care first and we'll sort it out.",
+            del: "Not sure? Come to urgent care first and we’ll sort it out.",
             ins: "Call 911 or go to the emergency room for chest pain, trouble breathing, signs of a stroke or heavy bleeding.",
           },
         ],
@@ -318,15 +318,15 @@ export const multiLocation: OrganicSite = {
     dup: { path: "/locations?state=tn", title: "Locations, filtered to Tennessee" },
     redirect: { path: "/find-a-vet", title: "The old locator address" },
     gone: { path: "/locations/tn/cool-springs", title: "A hospital that has closed" },
-    blocked: { path: "/locator/api/", title: "The locator's data endpoint" },
+    blocked: { path: "/locator/api/", title: "The locator’s data endpoint" },
     orphan: { path: "/locations/tn/nashville/midtown", title: "Kelderwick Veterinary, Midtown Nashville" },
   },
   issues: {
     dup: "A filtered view of the locator, canonical to the locations index.",
-    redirect: "The locator's old address, still linked from a blog post.",
-    gone: "A closed hospital's page, deleted but still linked from the blog.",
-    blocked: "The locator's data endpoint, kept out of the crawl on purpose.",
-    orphan: "A hospital page reached only through the locator's script: in the sitemap, but no plain link leads to it.",
+    redirect: "The locator’s old address, still linked from a blog post.",
+    gone: "A closed hospital’s page, deleted but still linked from the blog.",
+    blocked: "The locator’s data endpoint, kept out of the crawl on purpose.",
+    orphan: "A hospital page reached only through the locator’s script: in the sitemap, but no plain link leads to it.",
     tag: "A thin tag archive, kept out of the index with noindex.",
   },
   clusters: [
@@ -357,7 +357,7 @@ export const multiLocation: OrganicSite = {
       },
       { d: 0, code: "}" },
     ],
-    note: "Every hospital's markup is filled from the same location database as its page, so names, hours and phone numbers never disagree. It promises no feature in results.",
+    note: "Every hospital’s markup is filled from the same location database as its page, so names, hours and phone numbers never disagree. It promises no feature in results.",
   },
   vitals: {
     template: "Location page template",
@@ -409,7 +409,7 @@ export const multiLocation: OrganicSite = {
     ],
     comments: [
       { at: 2, text: "Never play it down. List the common ones plainly." },
-      { at: 7, text: "Owners read this at night. Tell them where to go when we're closed." },
+      { at: 7, text: "Owners read this at night. Tell them where to go when we’re closed." },
     ],
     checks: [
       { label: "Nothing played down", detail: "Toxic foods listed plainly" },

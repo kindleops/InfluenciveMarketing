@@ -11,7 +11,7 @@
   --i-line: rgb(52 46 104 / 0.18);
   --i-warm: #f3a273;
   --i-act: #3b3a86;
-  --side: max(var(--k-gutter, 24px), calc((100% - 1320px) / 2));
+  --side: max(var(--k-gutter, 24px), calc((100% - var(--k-wide, 1320px)) / 2));
   position: relative;
   background: #f1f0f5;
   color: var(--i-ink);

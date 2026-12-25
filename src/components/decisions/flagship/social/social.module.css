@@ -15,9 +15,10 @@
   background: #0b0b0f;
   font-variant-numeric: tabular-nums;
 }
+/* The page's own edge and width, where it names them. */
 .wrap {
   position: relative;
-  width: min(1320px, 100% - clamp(40px, 7vw, 120px));
+  width: min(var(--k-wide, 1320px), 100% - 2 * var(--edge, clamp(20px, 3.5vw, 60px)));
   margin-inline: auto;
 }
 .root :where(fieldset) {
@@ -256,7 +257,7 @@
   display: grid;
   grid-template-columns: minmax(0, 6.6fr) minmax(0, 3.7fr) minmax(0, 3.9fr);
   gap: 16px clamp(24px, 3vw, 52px);
-  width: min(1480px, 100% - clamp(40px, 5vw, 96px));
+  width: min(1480px, 100% - 2 * var(--edge, clamp(20px, 2.5vw, 48px)));
   margin-inline: auto;
 }
 .benchTop {

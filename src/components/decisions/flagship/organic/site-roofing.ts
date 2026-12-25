@@ -118,7 +118,7 @@ export const roofing: OrganicSite = {
       { kind: "p", runs: ["Denver asks for a permit for a roof replacement. ", { ins: "We apply for it, and the city inspects the work." }] },
     ],
     comments: [
-      { at: 2, text: "Take this out. Colorado doesn't let a roofer waive or pay the deductible." },
+      { at: 2, text: "Take this out. Colorado doesn’t let a roofer waive or pay the deductible." },
       { at: 5, text: "We only see the decking once the old roof is off. Say so before the quote, not after." },
     ],
     checks: [

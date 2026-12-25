@@ -24,7 +24,6 @@
 
 .wrap {
   position: relative;
-  border-top: 1px solid rgb(244 245 247 / 0.08);
 }
 
 .stage {
@@ -35,6 +34,7 @@
   --ay: 60%;
   --ease: cubic-bezier(0.65, 0, 0.25, 1);
   --sky: var(--env-0, 26 28 60);
+  --from: var(--ground, var(--env-page, #0b0b0f));
   --shade: var(--env-shade, 8 8 28);
   --ink: #17182b;
   --ink-2: #363850;
@@ -52,7 +52,8 @@
   height: clamp(880px, 100svh, 980px);
   overflow: hidden;
   color: var(--env-ink, #f4f4f6);
-  background: rgb(var(--sky));
+  /* Night falls out of the ground above: the sky begins in the page's own dark. */
+  background: linear-gradient(180deg, var(--from) 0, rgb(var(--sky)) 240px);
   font-variant-numeric: tabular-nums;
 }
 
@@ -69,7 +70,7 @@
   inset: 0;
   background:
     radial-gradient(42% 120px at 8% 400px, rgb(var(--env-4, 252 218 182) / 0.5), rgb(var(--env-3, 244 176 148) / 0.16) 55%, rgb(var(--env-3, 244 176 148) / 0) 100%),
-    linear-gradient(180deg, rgb(var(--sky)) 0, rgb(var(--sky)) 300px, color-mix(in srgb, rgb(var(--sky)) 55%, rgb(var(--env-1, 62 76 176))) 380px, rgb(var(--env-1, 62 76 176)) 470px, rgb(var(--env-2, 150 158 236)) 600px, rgb(var(--env-5, 222 212 252)) 760px);
+    linear-gradient(180deg, var(--from) 0, rgb(var(--sky)) 240px, rgb(var(--sky)) 300px, color-mix(in srgb, rgb(var(--sky)) 55%, rgb(var(--env-1, 62 76 176))) 380px, rgb(var(--env-1, 62 76 176)) 470px, rgb(var(--env-2, 150 158 236)) 600px, rgb(var(--env-5, 222 212 252)) 760px);
 }
 .plane {
   position: absolute;
@@ -99,7 +100,8 @@
     /* The city emerges from the indigo over a long distance, with no edge to read as a stripe. */
     linear-gradient(
       180deg,
-      rgb(var(--sky)) 0,
+      var(--from) 0,
+      rgb(var(--sky)) 240px,
       rgb(var(--sky)) 252px,
       rgb(var(--sky) / 0.9) 286px,
       rgb(var(--sky) / 0.72) 322px,
@@ -723,13 +725,11 @@
   right: 0;
   top: calc(var(--header-h, 72px) + clamp(20px, 3vh, 40px));
   display: grid;
-  grid-template-columns: minmax(0, 1.45fr) minmax(0, 0.75fr);
-  grid-template-areas:
-    "kicker side"
-    "title side";
+  /* The paragraph stands over the inspector, at its width. */
+  grid-template-columns: minmax(0, 1fr) 364px;
   align-items: end;
   gap: 0 clamp(32px, 5vw, 80px);
-  max-width: 1200px;
+  max-width: calc(var(--k-wide, 1152px) + 2 * var(--k-gutter, 24px));
   margin: 0 auto;
   padding: 0 var(--k-gutter, 24px);
   pointer-events: none;
@@ -737,27 +737,7 @@
 .head > * {
   pointer-events: auto;
 }
-.kicker {
-  grid-area: kicker;
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  margin-bottom: 18px;
-  font-family: var(--font-mono);
-  font-size: 11px;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: #bdbbdf;
-}
-.kicker::before {
-  content: "";
-  width: 22px;
-  height: 1px;
-  background: currentColor;
-  opacity: 0.6;
-}
 .title {
-  grid-area: title;
   max-width: 24ch;
   font-size: clamp(2.125rem, 1.3rem + 2.2vw, 3.25rem);
   font-weight: 560;
@@ -771,9 +751,6 @@
   font-style: normal;
   color: var(--env-em, #a7a6c4);
 }
-.side {
-  grid-area: side;
-}
 .intro {
   max-width: 44ch;
   font-size: 0.9375rem;
@@ -782,22 +759,11 @@
   text-wrap: pretty;
 }
 .honest {
-  display: flex;
-  align-items: center;
-  gap: 9px;
-  margin-top: 14px;
-  font-family: var(--font-mono);
-  font-size: 11px;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  margin-top: 12px;
+  font-size: 0.8125rem;
+  line-height: 1.4;
+  text-wrap: balance;
   color: #cac8e4;
-}
-.honestDot {
-  flex: none;
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  border: 1.5px solid currentColor;
 }
 
 /* ---- Glass ----------------------------------------------------------------
@@ -861,7 +827,7 @@
   box-shadow: inset 1px 0 0 rgb(255 238 224 / 0.5);
 }
 .console {
-  left: max(var(--k-gutter, 24px), calc((100% - 1200px) / 2 + var(--k-gutter, 24px)));
+  left: max(var(--k-gutter, 24px), calc((100% - var(--k-wide, 1152px)) / 2));
   top: 284px;
   width: 316px;
 }
@@ -873,7 +839,7 @@
 /* The inspector fits what the step shows (Atlas sets its height from the
    panel's, so the glass eases between steps rather than jumps). */
 .inspector {
-  right: max(var(--k-gutter, 24px), calc((100% - 1200px) / 2 + var(--k-gutter, 24px)));
+  right: max(var(--k-gutter, 24px), calc((100% - var(--k-wide, 1152px)) / 2));
   top: 284px;
   width: 364px;
   max-height: calc(100% - 382px);
@@ -1952,7 +1918,6 @@ legend.legend + * {
     top: 0;
     width: 100%;
     grid-template-columns: minmax(0, 1fr);
-    grid-template-areas: "kicker" "title" "side";
     gap: 0;
     margin-bottom: 20px;
   }

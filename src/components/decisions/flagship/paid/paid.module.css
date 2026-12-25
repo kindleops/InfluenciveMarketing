@@ -22,8 +22,8 @@
   --t-3: #93a2f8;
   --t-4: #f7e2c4;
   --settle: cubic-bezier(0.16, 1, 0.3, 1);
-  --side: max(var(--k-gutter, 24px), calc((100% - 1320px) / 2));
-  --bleed: max(var(--k-gutter, 24px), calc((100vw - 1320px) / 2));
+  --side: max(var(--k-gutter, 24px), calc((100% - var(--k-wide, 1320px)) / 2));
+  --bleed: max(var(--k-gutter, 24px), calc((100vw - var(--k-wide, 1320px)) / 2));
   position: relative;
   background: #0b0b0f;
   color: var(--a-ink);

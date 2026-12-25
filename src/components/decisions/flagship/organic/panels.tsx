@@ -95,7 +95,7 @@ export function IntentPanel({ site, st, act }: P) {
         options={site.clusters.map((g, i) => ({
           key: i,
           label: g.label,
-          sub: <span className={s.mono}>{g.intent}</span>,
+          sub: g.intent,
           aside: <span className={s.count} data-q={i}>{MEMBERS[i].length}</span>,
         }))}
       />
@@ -339,7 +339,7 @@ export function ResultPanel({ site, st, act }: P) {
         label="Search"
         value={st.query}
         onChange={(k) => act.set({ query: k })}
-        options={site.serp.map((x, i) => ({ key: i, label: site.clusters[x.cluster].queries[0], sub: <span className={s.mono}>{site.clusters[x.cluster].intent}</span> }))}
+        options={site.serp.map((x, i) => ({ key: i, label: site.clusters[x.cluster].queries[0], sub: site.clusters[x.cluster].intent }))}
       />
       <dl className={s.built}>
         <div>

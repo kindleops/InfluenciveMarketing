@@ -13,7 +13,7 @@
   --p-ads: #ffb284;
   --p-site: #b3adff;
   --p-books: #ffffff;
-  --side: max(var(--k-gutter, 24px), calc((100% - 1320px) / 2));
+  --side: max(var(--k-gutter, 24px), calc((100% - var(--k-wide, 1320px)) / 2));
   position: relative;
   background: #0b0b0f;
   color: var(--p-ink);

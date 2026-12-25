@@ -12,7 +12,7 @@
   --a-line: rgb(214 208 250 / 0.18);
   --a-warm: #ffd0ac;
   --a-cool: #b4b4ff;
-  --side: max(var(--k-gutter, 24px), calc((100% - 1320px) / 2));
+  --side: max(var(--k-gutter, 24px), calc((100% - var(--k-wide, 1320px)) / 2));
   --settle: cubic-bezier(0.16, 1, 0.3, 1);
   position: relative;
   background: #0b0b0f;
