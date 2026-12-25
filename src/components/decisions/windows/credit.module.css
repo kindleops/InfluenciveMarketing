@@ -28,7 +28,7 @@
   display: inline-flex;
   padding: 3px;
   border-radius: 8px;
-  background: #ebeae6;
+  background: #eaeaeb;
   flex: none;
 }
 .opt {
@@ -131,7 +131,7 @@
 .step {
   padding: 2px 7px;
   border-radius: 5px;
-  background: #f1f0ec;
+  background: #f0f0f1;
   font-size: 0.75rem;
   white-space: nowrap;
 }

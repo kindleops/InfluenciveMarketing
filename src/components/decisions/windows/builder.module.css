@@ -71,7 +71,7 @@
   padding: 6px 7px;
   border-radius: 6px;
   border: 1px solid var(--line-2);
-  background: #fafaf8;
+  background: #fafafb;
   line-height: 1.3;
 }
 .dragged {
@@ -88,7 +88,7 @@
   min-height: 0;
   padding: 0;
   border-radius: 10px;
-  background: #e9e8e4;
+  background: #e8e8e9;
   overflow: hidden;
 }
 .page {
@@ -118,7 +118,7 @@
   align-items: center;
   gap: 14px;
   padding: 10px 14px;
-  border-bottom: 1px solid #eeeeeb;
+  border-bottom: 1px solid #eeeeef;
 }
 .pNav b {
   font-weight: 700;
@@ -222,7 +222,7 @@
   gap: 1px;
   padding: 8px;
   border-radius: 7px;
-  border: 1px solid #e8e8e5;
+  border: 1px solid #e8e8e9;
   background: #fff;
   font-size: 0.75rem;
 }

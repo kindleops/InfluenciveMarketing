@@ -232,7 +232,7 @@ table.table tr[data-off] td {
   position: relative;
   aspect-ratio: 1.6;
   overflow: hidden;
-  background: #e9e4da;
+  background: #e4e4e8;
 }
 .fArt > * {
   position: absolute;
@@ -249,7 +249,7 @@ table.table tr[data-off] td {
   justify-content: space-between;
   gap: 8px;
   padding: 8px 10px;
-  background: #f6f6f4;
+  background: #f6f6f7;
   font-size: 0.75rem;
 }
 .fFoot span:first-child {

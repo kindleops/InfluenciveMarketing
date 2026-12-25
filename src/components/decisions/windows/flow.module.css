@@ -11,8 +11,8 @@
   flex-direction: column;
   padding: 12px;
   border-radius: 10px;
-  background-color: #f7f7f5;
-  background-image: radial-gradient(circle, #d9d8d3 1px, transparent 1.2px);
+  background-color: #f7f7f8;
+  background-image: radial-gradient(circle, #d8d8da 1px, transparent 1.2px);
   background-size: 14px 14px;
   border: 1px solid var(--line);
   min-height: 0;

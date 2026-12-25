@@ -3,7 +3,7 @@
   --ink: #1f2124;
   --soft: #4f545c;
   --link: #1a3fb0;
-  --line: #e6e6e3;
+  --line: #e6e6e7;
   /* In rem: a row keeps its three lines whole in larger text too. */
   --rowh: 4.75rem;
   position: absolute;
@@ -31,7 +31,7 @@
   height: 38px;
   padding: 0 16px;
   border-radius: 999px;
-  border: 1px solid #dcdcd8;
+  border: 1px solid #dcdbdd;
   box-shadow: 0 1px 3px rgb(23 25 29 / 0.08);
   color: #555a62;
 }
@@ -227,8 +227,8 @@
   align-self: start;
   padding: 14px 16px;
   border-radius: 12px;
-  background: #fbfaf8;
-  border: 1px solid #e3e2dd;
+  background: #fafafb;
+  border: 1px solid #e2e2e4;
   box-shadow: 0 18px 40px -22px rgb(23 25 29 / 0.45), 0 1px 2px rgb(23 25 29 / 0.06);
 }
 .trLabel {
@@ -281,7 +281,7 @@
   gap: 2px 8px;
   padding: 7px 0 0;
   margin-top: 7px;
-  border-top: 1px solid #ecebe7;
+  border-top: 1px solid #ebebec;
 }
 .trFacts dt {
   font-size: 0.75rem;

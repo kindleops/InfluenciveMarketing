@@ -29,7 +29,7 @@
   display: flex;
   padding: 2px;
   border-radius: 7px;
-  background: #f1f1ee;
+  background: #f1f1f2;
   font-size: 0.75rem;
 }
 .views span {
@@ -105,7 +105,7 @@
   grid-column: var(--c);
 }
 .lane {
-  background: #fafaf8;
+  background: #fafafb;
   border-radius: 4px;
 }
 .hline {
