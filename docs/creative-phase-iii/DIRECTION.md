@@ -1,10 +1,10 @@
 # Creative direction, Phase III
 
-What the refined public pages look like, how they move, how they speak, and why. The code lives in `src/components/optic`; `optic.module.css` holds every token named here. `AUDIT.md` beside this file holds the evidence.
+What the public pages look like, how they move, how they speak, and why. The code lives in `src/components/optic`; `optic.module.css` holds every token named here. Beside this file, `AUDIT.md` holds the evidence and `ROLLOUT.md` says what each family of pages got.
 
 ## The problem in one line
 
-The site has remarkable working instruments and buries each one in the same generic page. The direction is to take the generic page away.
+The site had remarkable working instruments and buried each one in the same generic page. The direction is to take the generic page away.
 
 ## Six ideas
 
@@ -44,7 +44,7 @@ Inter for everything. A serif (Newsreader or Instrument Serif) only where a real
 - A section has 88 to 176 px above and below it. Space inside a group is always smaller than space around it.
 - The headline changes place from section to section: left, right, low beside the picture, or inside the instrument. Two neighbors never open the same way.
 - Every screen is composed at 1440 x 900, 820 x 1180 and 390 x 844. A phone gets its own order and its own picture, not a stack.
-- A commercial page is six to ten screens on a desktop. On a phone, twelve at the most.
+- A commercial page is six to ten screens on a desktop, and about twelve on a phone.
 
 ## Ground and light
 
@@ -75,6 +75,7 @@ A page opens on one object: the thing its headline is about, taken literally. A 
 - **One long highlight, one material nobody could mistake, one peach detail.** Peach marks what a person decides.
 - **Words in a picture are the page's own**: its invented business, its amounts. They agree with the instrument further down.
 - Nothing floats, nothing glows by itself, and no picture is an icon made solid. A picture that does not reach the others is left out.
+- **The words never touch the object.** `shift` and `drop` in `optic/stills.ts` move one picture to the right or down on a wide screen; `measure` on the opening breaks its title. A tablet and a phone on their side set the tall frame beside the words.
 - Files are `public/optic/still/<id>-wide` (2000 x 1200) and `<id>-tall` (1000 x 1200, with a camera of its own), 30 to 75 KB. `optic/stills.ts` says what each one shows and which studio it was shot in. A page asks `photograph(id)` for it and hands it to `Opening`.
 - **Places are not in the series.** A market page shows its own city from the air at dusk, drawn from public survey data (`optic/market`).
 
@@ -107,6 +108,9 @@ In `src/components/optic`, so that a repair is made once:
 - `Questions`, `Fold` and `Plus`: one way to open a line of text.
 - `Onward`: the links that keep a page connected. `Close`: the last screen, under a sky, with room for the page's own object.
 - `film.tsx`: see Motion.
+- `IndustryPage`, `Way`, `Market`, `Work`, `Plan`, `Worth` and `Asks` (in `optic/industry`): the rooms of an industry page. A page gives them their order, their setting and their headings.
+- `ReadingPage`, `Masthead`, `Prose`, `Plate` and `Next` (in `components/reading`): everything that is read at length.
+- `FlowRoute` (in `components/flows`): an automation as a line with stations, one window at a time at life size.
 
 A new page takes these for its quiet parts and builds its own instrument. It never copies another page's instrument.
 
@@ -129,7 +133,21 @@ Each discipline has its own treatment, so no two look alike:
 | Work | The product itself, close enough to read |
 | Growth systems | One lead, followed from its first word to a booked hour |
 | Places | The real city at night, drawn from public survey data |
-| Research | A magazine feature: type, one figure at a time, a wide margin |
+| Research and reading | A magazine feature: type, one figure at a time, a wide margin |
+| Front end | One screen of a product taken apart by hand: its width, its tokens, its checks |
+| Web apps | One record changed on four screens at once |
+| Search | A card pulled from a drawer; a search console that runs from the first crawl to a booking |
+| Local search | A model town at night with one window lit; a map read street by street |
+| Paid media | A lit poster in a wet street; a season of spending, the last weeks of it yours |
+| Conversion | A crowd before a low step; a test that needs its full number of people |
+| Analytics | A prism over a ledger; three systems that disagree about one month |
+| Email | A pile of unopened envelopes and one letter; a reader's year of your mail |
+| Social | A contact sheet from one day of shooting, and the month it fills |
+| Content | A manuscript under an editor's pencil |
+| Marketing automation | A cabinet of pigeonholes; last month replayed under new rules |
+| An industry | An object from the trade, then the trade's own instrument |
+| A decision | One object taken literally, then the arithmetic on real paper |
+| An idea inside a page | Printed matter: a slip, a chart, a timetable, a set of cards, drawn at reading size (`components/decisions/chapters`) |
 
 ## Words
 
