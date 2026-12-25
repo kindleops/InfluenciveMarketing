@@ -703,6 +703,7 @@
 }
 .flowFrom,
 .flowTo {
+  position: relative;
   display: inline-flex;
   align-items: center;
   gap: 6px;
@@ -710,14 +711,24 @@
   padding: 0 7px;
   border-radius: 5px;
 }
+/* Small to look at, 44px to touch. */
+.flowFrom::after,
+.flowTo::after {
+  content: "";
+  position: absolute;
+  inset: -13px -4px;
+}
 .flowFrom {
   display: block;
   min-width: 0;
-  overflow: hidden;
   line-height: 18px;
+  color: var(--ink-2);
+}
+.flowWord {
+  display: block;
+  overflow: hidden;
   white-space: nowrap;
   text-overflow: ellipsis;
-  color: var(--ink-2);
 }
 .flowTo {
   flex: none;
@@ -891,6 +902,12 @@
 [data-flip] .cNote {
   left: auto;
   right: -26px;
+}
+/* The window stands at the page's edge here: nothing hangs out into the margin. */
+@media (min-width: 641px) and (max-width: 1079px) {
+  .cNote {
+    left: 22px;
+  }
 }
 
 /* ---- rulebook ------------------------------------------------------------- */
@@ -1902,9 +1919,10 @@
   vertical-align: -3px;
   color: rgb(var(--good));
 }
+/* One color: a run of color would start again in every cell. */
 .lRow[data-flag] th,
 .lRow[data-flag] td {
-  background: linear-gradient(90deg, rgb(var(--hold) / 0.12), rgb(var(--hold) / 0.05));
+  background: rgb(var(--hold) / 0.09);
 }
 .lRow[data-flag] th::before {
   content: "";
@@ -1930,12 +1948,20 @@
   color: var(--hold-ink);
   white-space: normal;
 }
+/* Held at the window's lower edge by its top: a second line grows away from the table. */
 .lSum {
   right: 28px;
-  bottom: -34px;
+  top: calc(100% - 6px);
+  bottom: auto;
   gap: 12px;
   padding: 11px 16px 11px 14px;
   max-width: 340px;
+}
+/* The next chapter's words follow right below: room for what hangs there. */
+@media (min-width: 641px) and (max-width: 1079px) {
+  .stack[data-type="ledger"] {
+    margin-bottom: 28px;
+  }
 }
 .bar {
   display: inline-flex;

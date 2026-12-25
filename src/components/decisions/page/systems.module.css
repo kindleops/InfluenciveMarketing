@@ -42,6 +42,15 @@
   font-size: var(--t-body);
   letter-spacing: -0.006em;
 }
+/* Under a thumb, the links in a sentence keep apart from the ones a line above and below. */
+@media (pointer: coarse), (max-width: 640px) {
+  .system .linked {
+    line-height: 2.1;
+  }
+  .linked a {
+    padding-block: 0.35rem;
+  }
+}
 @media (min-width: 1000px) {
   .group {
     grid-template-columns: minmax(0, 3fr) minmax(0, 9fr);

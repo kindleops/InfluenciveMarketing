@@ -105,7 +105,7 @@ export default async function ComparePage({ params }: Props) {
         {model && (
           <Block id="model" ground="porcelain" title="What can you afford to pay for a click?" lead="Work backwards from what a customer is worth. Your numbers stay in your browser.">
             <PaidModel />
-            <p className={`${o.body} ${lower.after}`}>
+            <p className={`${o.actions} ${lower.after}`}>
               <Link href="/research/paid-search-economics-high-ticket-services" className={o.link}>
                 Read the report behind the model
               </Link>

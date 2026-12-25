@@ -43,7 +43,7 @@ export function Systems() {
                     <span className="sr-only">Parts, in build order: </span>
                     {x.parts.map((p) => p.name).join(", ")}
                   </p>
-                  <p>
+                  <p className={s.linked}>
                     Built from{" "}
                     {x.services
                       .map((slug) => serviceBySlug(slug))
@@ -58,7 +58,7 @@ export function Systems() {
                       ))}
                   </p>
                   {next && (
-                    <p>
+                    <p className={s.linked}>
                       Afterwards:{" "}
                       <Link href={`/managed-services#${next.slug}`} className={o.link}>
                         {us(next.name)}

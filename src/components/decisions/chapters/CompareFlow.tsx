@@ -24,7 +24,7 @@ export function CompareFlow({ from, to }: { from: string; to: string }) {
   return (
     <span ref={ref} className={s.flow} role="group" aria-label="Show one version">
       <button type="button" className={s.flowFrom} aria-pressed={view === "before"} onClick={() => pick("before")}>
-        {from}
+        <span className={s.flowWord}>{from}</span>
       </button>
       <span className={s.srOnly}> → </span>
       <Icon name="chevronRight" size={12} className={s.crumbSep} />
