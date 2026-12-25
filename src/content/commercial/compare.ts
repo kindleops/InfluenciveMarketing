@@ -9,7 +9,7 @@ export const comparePages: ComparePage[] = [
       "How SEO and pay-per-click compare on speed, cost, control and durability — and how to decide which to fund first, or how to run both without wasting budget.",
     primaryQuery: "seo vs ppc",
     secondaryQueries: ["seo or ppc", "seo vs paid search", "organic vs paid search", "should i invest in seo or ppc"],
-    updated: "2026-09-29",
+    updated: "2026-12-24",
     hero: {
       eyebrow: "Compare",
       title: ["SEO vs. PPC.", "Speed or compounding."],
@@ -25,42 +25,42 @@ export const comparePages: ComparePage[] = [
       {
         name: "PPC",
         summary:
-          "Paying for placement in search results, usually per click. Fast, precise and fully controllable — and it stops the moment you stop paying.",
+          "Paying for placement in search results, usually per click. Fast, measurable and easy to adjust, and it stops the moment you stop paying.",
       },
     ],
     criteria: [
       { criterion: "Time to first results", a: "Months for new content; weeks for technical fixes on an established site", b: "Days, once campaigns and tracking are set up" },
       { criterion: "Cost structure", a: "Mostly fixed: people, content and development", b: "Mostly variable: you pay for every click, plus management" },
       { criterion: "What happens when you stop", a: "Traffic declines slowly; pages keep ranking for a while", b: "Traffic stops immediately" },
-      { criterion: "Control over message and landing page", a: "Partial — search engines choose which page and snippet to show", b: "Full — you choose the query, the ad and the page" },
+      { criterion: "Control over message and landing page", a: "Partial — search engines choose which page and snippet to show", b: "High: you set keywords, ads and pages, and the platform decides which searches match" },
       { criterion: "Best at", a: "Research-stage and informational queries; building authority", b: "High-intent, commercial queries; testing offers quickly" },
       { criterion: "Measurement", a: "Slower feedback; best read by section and over quarters", b: "Fast, granular feedback on queries, ads and conversion" },
-      { criterion: "Competitive exposure", a: "Rivals can’t buy their way past a strong page, but a better page can overtake it", b: "Rivals with deeper budgets can outbid you on the queries that matter most" },
+      { criterion: "Competitive exposure", a: "Rivals can’t pay to outrank a strong page, but their ads can sit above it and a better page can overtake it", b: "Rivals with deeper budgets can outbid you on the queries that matter most" },
       { criterion: "What you own at the end", a: "Pages, authority and content that keep working", b: "Data about which queries and messages convert — valuable, but not an asset that keeps producing traffic" },
     ],
     chooseA: [
       "Your buyers research before they buy, and search volume in your category is meaningful",
       "You can invest for two quarters or more before judging the return",
       "Paid clicks in your market are expensive enough to erode margin",
-      "You have expertise to publish that competitors don't",
+      "You have expertise to publish that competitors don’t",
       "The same questions come up in every sales conversation — that is content waiting to be written",
     ],
     chooseB: [
       "You need leads or sales this quarter",
-      "You're testing a new offer, market or price and need fast signal",
+      "You’re testing a new offer, market or price and need fast signal",
       "Search volume is small but highly commercial",
-      "Your site doesn't yet have the authority to rank for competitive terms",
+      "Your site doesn’t yet have the authority to rank for competitive terms",
     ],
     verdict:
-      "For most companies the answer is both, sequenced. Paid search funds learning quickly — which queries convert, which messages land — and that learning should shape what organic content gets built. As organic pages start to rank for terms you're paying for, budget can move to queries organic can't win yet. The mistake is treating them as separate programs with separate teams and separate reports.",
+      "For most companies the answer is both, sequenced. Paid search funds learning quickly — which queries convert, which messages land — and that learning should shape what organic content gets built. As organic pages start to rank for terms you’re paying for, budget can move to queries organic can’t win yet. The mistake is treating them as separate programs with separate teams and separate reports.",
     faqs: [
       {
         q: "Is SEO cheaper than PPC?",
-        a: "Per visit, usually yes once it's working, because you aren't paying for each click. But SEO has real costs — content, development and time — and they come before the traffic does. Over a short horizon PPC is often cheaper per result; over a long one SEO usually is.",
+        a: "Per visit, usually yes once it’s working, because you aren’t paying for each click. But SEO has real costs — content, development and time — and they come before the traffic does. Over a short horizon PPC is often cheaper per result; over a long one SEO usually is.",
       },
       {
         q: "Does running PPC help SEO rankings?",
-        a: "Not directly. Search engines don't rank pages higher because you advertise. Indirectly, paid search data can tell you which queries and pages convert, which makes your SEO investment smarter.",
+        a: "Not directly. Search engines don’t rank pages higher because you advertise. Indirectly, paid search data can tell you which queries and pages convert, which makes your SEO investment smarter.",
       },
       {
         q: "Should we stop bidding on our brand name if we rank first organically?",
@@ -68,7 +68,7 @@ export const comparePages: ComparePage[] = [
       },
       {
         q: "How much should we spend on each?",
-        a: "There isn't a universal ratio. Start from what you need this quarter versus next year, how competitive paid clicks are in your market, and what your site can realistically rank for today.",
+        a: "There isn’t a universal ratio. Start from what you need this quarter versus next year, how competitive paid clicks are in your market, and what your site can realistically rank for today.",
       },
     ],
     related: {
@@ -94,7 +94,7 @@ export const comparePages: ComparePage[] = [
       eyebrow: "Compare",
       title: ["Agency vs. in-house.", "Range or continuity."],
       lead:
-        "An agency gives you a bench of specialists you couldn't justify hiring one by one. An in-house team gives you people who live inside your business every day. Neither is the grown-up choice. The right answer depends on how steady your marketing work is, how specialized it needs to be, and who inside will own it.",
+        "An agency gives you a bench of specialists you couldn’t justify hiring one by one. An in-house team gives you people who live inside your business every day. Neither is the grown-up choice. The right answer depends on how steady your marketing work is, how specialized it needs to be, and who inside will own it.",
     },
     options: [
       {
@@ -110,7 +110,7 @@ export const comparePages: ComparePage[] = [
     ],
     criteria: [
       { criterion: "Time to productive work", a: "Weeks — the team already exists; onboarding is about your context, not recruiting", b: "Months per role once recruiting, notice periods and ramp-up are stacked together" },
-      { criterion: "Breadth of skills", a: "Several disciplines available without a full-time hire for each", b: "Limited to who you've hired; gaps get covered by generalists or not at all" },
+      { criterion: "Breadth of skills", a: "Several disciplines available without a full-time hire for each", b: "Limited to who you’ve hired; gaps get covered by generalists or not at all" },
       { criterion: "Depth of business context", a: "Built through onboarding, access and regular contact — always partial", b: "Accumulates daily: product, customers, sales conversations, internal history" },
       { criterion: "Cost structure", a: "Fees tied to scope, adjustable by contract as needs change", b: "Salaries, benefits, tools and management time — largely fixed and slow to change" },
       { criterion: "Speed on small requests", a: "Depends on process; minor changes often wait in a queue", b: "Fast — someone can fix a typo or swap an image the same afternoon" },
@@ -122,7 +122,7 @@ export const comparePages: ComparePage[] = [
       "You need several disciplines — brand, web, paid, analytics — but not enough steady volume to employ a specialist in each",
       "You need to start in weeks, not after a hiring cycle",
       "The work is lumpy: a relaunch, a migration or a launch, followed by a quieter stretch",
-      "You don't yet have a senior marketer who can hire and manage specialists well",
+      "You don’t yet have a senior marketer who can hire and manage specialists well",
       "You want an outside view on positioning, channel mix or measurement",
     ],
     chooseB: [
@@ -133,7 +133,7 @@ export const comparePages: ComparePage[] = [
       "You want the institutional knowledge to stay inside the company over the long term",
     ],
     verdict:
-      "If marketing is a daily operating function with steady volume, and you can hire and manage senior people, in-house is usually the better long-term answer — context compounds, and nobody outside can own your customers for you. An agency earns its place where the in-house model is weakest: breadth you can't justify hiring for, specialist depth for a defined period, and speed when you can't wait on recruiting. Most mature teams end up hybrid — a small in-house core that owns goals, data and the brand, with outside specialists for work that's episodic or deeply technical. The failure mode on either side is the same: nobody inside owns the outcome. If you work with us, someone on your team should still own the targets, the numbers and the final calls.",
+      "If marketing is a daily operating function with steady volume, and you can hire and manage senior people, in-house is usually the better long-term answer — context compounds, and nobody outside can own your customers for you. An agency earns its place where the in-house model is weakest: breadth you can’t justify hiring for, specialist depth for a defined period, and speed when you can’t wait on recruiting. Most mature teams end up hybrid — a small in-house core that owns goals, data and the brand, with outside specialists for work that’s episodic or deeply technical. The failure mode on either side is the same: nobody inside owns the outcome. If you work with us, someone on your team should still own the targets, the numbers and the final calls.",
     faqs: [
       {
         q: "Is an agency cheaper than hiring an in-house team?",
@@ -141,7 +141,7 @@ export const comparePages: ComparePage[] = [
       },
       {
         q: "Can an agency and an in-house team work well together?",
-        a: "Yes, and it's often the strongest setup. It works when ownership is explicit: who sets priorities, who approves work, who owns which channel and which report. It breaks when the agency and the team compete for credit or duplicate each other's work.",
+        a: "Yes, and it’s often the strongest setup. It works when ownership is explicit: who sets priorities, who approves work, who owns which channel and which report. It breaks when the agency and the team compete for credit or duplicate each other’s work.",
       },
       {
         q: "What should always stay in-house?",
@@ -149,11 +149,11 @@ export const comparePages: ComparePage[] = [
       },
       {
         q: "How do we avoid losing everything if an agency relationship ends?",
-        a: "Make handover part of the work from the start. Keep accounts in your name, ask for documentation of campaigns, tracking and processes as they're built, and store files in your own systems. A good partner should make leaving easy, even if they'd rather you stayed.",
+        a: "Make handover part of the work from the start. Keep accounts in your name, ask for documentation of campaigns, tracking and processes as they’re built, and store files in your own systems. A good partner should make leaving easy, even if they’d rather you stayed.",
       },
       {
         q: "When does it make sense to bring agency work in-house?",
-        a: "When the volume in one discipline has become steady and predictable, and you can describe the role precisely from what the agency has been doing. That's a healthy transition, not a failure. Plan a transition period where the new hire works alongside the outgoing team.",
+        a: "When the volume in one discipline has become steady and predictable, and you can describe the role precisely from what the agency has been doing. That’s a healthy transition, not a failure. Plan a transition period where the new hire works alongside the outgoing team.",
       },
     ],
     related: {
@@ -182,7 +182,7 @@ export const comparePages: ComparePage[] = [
       eyebrow: "Compare",
       title: ["Agency vs. freelancers.", "Who does the coordinating?"],
       lead:
-        "A good freelancer can match an agency specialist skill for skill. The real difference is who joins the pieces together, checks the work, and covers when someone becomes unavailable. That job doesn't disappear when you hire freelancers — it moves to you.",
+        "A good freelancer can match an agency specialist skill for skill. The real difference is who joins the pieces together, checks the work, and covers when someone becomes unavailable. That job doesn’t disappear when you hire freelancers — it moves to you.",
     },
     options: [
       {
@@ -203,7 +203,7 @@ export const comparePages: ComparePage[] = [
       { criterion: "Continuity and cover", a: "Someone else picks up when a person is sick, busy or leaves", b: "Single point of failure; availability shifts with their other clients" },
       { criterion: "Flexibility", a: "Contract terms and minimum scopes apply", b: "Easy to start, stop or swap for a single task" },
       { criterion: "Accountability", a: "One party answers for the whole result", b: "Each person answers for their piece; the gaps between pieces are yours" },
-      { criterion: "Choice of who does the work", a: "You get the agency's team, which may change over time", b: "You pick the exact person and work with them directly" },
+      { criterion: "Choice of who does the work", a: "You get the agency’s team, which may change over time", b: "You pick the exact person and work with them directly" },
     ],
     chooseA: [
       "The work spans disciplines that have to fit together — brand, content, development and analytics on one site",
@@ -214,16 +214,16 @@ export const comparePages: ComparePage[] = [
     chooseB: [
       "The task is well defined and sits in one discipline — a set of illustrations, a landing page build, an email template",
       "You have an experienced marketer in-house who can write briefs, review work and integrate it",
-      "Budget is tight and you'd rather spend it on output than on overhead",
-      "You've found a specific person whose work you trust and you want them, not a team",
+      "Budget is tight and you’d rather spend it on output than on overhead",
+      "You’ve found a specific person whose work you trust and you want them, not a team",
       "The need is occasional enough that a standing agency relationship would sit idle",
     ],
     verdict:
-      "If you have someone who can brief, judge and integrate the work, and the job sits mostly in one discipline, freelancers are often the better choice — you get skilled output with less overhead, and you choose exactly who does it. The case for an agency grows with the number of moving parts: when brand, web, content and data all have to fit together, when the schedule can't slip, or when nobody inside has time to be the project manager. A sensible middle path is freelancers for well-scoped production work and an agency or senior lead for the system that ties it together. Before comparing rates, be honest about the coordination cost. It's real work, and when it lands on a founder or a busy marketing lead it's rarely free.",
+      "If you have someone who can brief, judge and integrate the work, and the job sits mostly in one discipline, freelancers are often the better choice — you get skilled output with less overhead, and you choose exactly who does it. The case for an agency grows with the number of moving parts: when brand, web, content and data all have to fit together, when the schedule can’t slip, or when nobody inside has time to be the project manager. A sensible middle path is freelancers for well-scoped production work and an agency or senior lead for the system that ties it together. Before comparing rates, be honest about the coordination cost. It’s real work, and when it lands on a founder or a busy marketing lead it’s rarely free.",
     faqs: [
       {
         q: "Are freelancers cheaper than an agency?",
-        a: "Their rates usually are. The total cost also includes your time spent briefing and coordinating, rework when pieces don't fit, and delays when someone isn't available. For single-discipline, well-scoped tasks, freelancers usually come out ahead; for multi-part projects the gap narrows or reverses.",
+        a: "Their rates usually are. The total cost also includes your time spent briefing and coordinating, rework when pieces don’t fit, and delays when someone isn’t available. For single-discipline, well-scoped tasks, freelancers usually come out ahead; for multi-part projects the gap narrows or reverses.",
       },
       {
         q: "How do we manage a group of freelancers well?",
@@ -231,15 +231,15 @@ export const comparePages: ComparePage[] = [
       },
       {
         q: "Can an agency work alongside our existing freelancers?",
-        a: "Yes. It works best when roles are explicit — who owns the plan, who reviews what, who has final approval. We're comfortable slotting into a team that already includes freelancers you rely on, rather than replacing them.",
+        a: "Yes. It works best when roles are explicit — who owns the plan, who reviews what, who has final approval. We’re comfortable slotting into a team that already includes freelancers you rely on, rather than replacing them.",
       },
       {
-        q: "What's the biggest risk of relying on one freelancer?",
-        a: "Continuity. When knowledge of how your site, tracking or campaigns work lives in one person's head, their availability becomes your risk. Ask for documentation as the work is done and keep ownership of every account.",
+        q: "What’s the biggest risk of relying on one freelancer?",
+        a: "Continuity. When knowledge of how your site, tracking or campaigns work lives in one person’s head, their availability becomes your risk. Ask for documentation as the work is done and keep ownership of every account.",
       },
       {
         q: "Will the people who pitch an agency engagement actually do the work?",
-        a: "Not always, so ask directly who will be on the work day to day and how much of their time you'll get. Ask whether any part is subcontracted. You're entitled to meet the people doing the work before you sign.",
+        a: "Not always, so ask directly who will be on the work day to day and how much of their time you’ll get. Ask whether any part is subcontracted. You’re entitled to meet the people doing the work before you sign.",
       },
     ],
     related: {
@@ -283,19 +283,19 @@ export const comparePages: ComparePage[] = [
       },
     ],
     criteria: [
-      { criterion: "Depth in a single discipline", a: "Varies by discipline — ask who actually does each piece", b: "Usually deep; it's the whole business" },
+      { criterion: "Depth in a single discipline", a: "Varies by discipline — ask who actually does each piece", b: "Usually deep; it’s the whole business" },
       { criterion: "Integration across channels", a: "Built in: one plan, one data set, one team talking to itself", b: "Your job, across several agencies with separate plans and reports" },
       { criterion: "Accountability", a: "One party for the whole result, with nowhere to point the finger", b: "Clear inside the channel; blurry for anything that crosses channels" },
       { criterion: "Reporting and attribution", a: "One consistent view, provided measurement is set up properly", b: "Each specialist reports its own channel, often claiming the same conversions" },
-      { criterion: "Switching cost", a: "High — replacing the partner means replacing everything at once", b: "Low — you can swap one channel's agency without touching the others" },
+      { criterion: "Switching cost", a: "High — replacing the partner means replacing everything at once", b: "Low — you can swap one channel’s agency without touching the others" },
       { criterion: "Management overhead for you", a: "One relationship, one meeting cadence, one invoice", b: "Several relationships, briefs and invoices to coordinate" },
       { criterion: "Built-in bias to watch for", a: "Recommending more of whatever services they sell most", b: "Seeing every problem as a problem in their channel" },
     ],
     chooseA: [
       "Your problem crosses disciplines: positioning, site, content and paid all need to change together",
-      "You don't have a senior marketer with time to coordinate several vendors",
+      "You don’t have a senior marketer with time to coordinate several vendors",
       "Separate agency reports are double-counting conversions and muddying budget decisions",
-      "You're launching something new and need brand, web and growth moving on one plan",
+      "You’re launching something new and need brand, web and growth moving on one plan",
     ],
     chooseB: [
       "One channel carries most of your growth and needs the deepest expertise you can find",
@@ -305,27 +305,27 @@ export const comparePages: ComparePage[] = [
       "You want the option to replace one vendor without disrupting everything else",
     ],
     verdict:
-      "If you have a strong in-house marketing lead and one or two channels carry the business, specialists usually win — you get the deepest people in the lanes that matter, and your lead does the integrating. Full-service makes more sense when the problem is the connections rather than any single channel: the site doesn't convert what paid sends it, the brand says one thing and the ads another, nobody can agree on what drove a sale. Whichever route you take, test depth discipline by discipline instead of trusting the list of services on a website. We work across several disciplines, and we'd still rather tell you a specialist is the better fit for a narrow problem than stretch into work that isn't ours.",
+      "If you have a strong in-house marketing lead and one or two channels carry the business, specialists usually win — you get the deepest people in the lanes that matter, and your lead does the integrating. Full-service makes more sense when the problem is the connections rather than any single channel: the site doesn’t convert what paid sends it, the brand says one thing and the ads another, nobody can agree on what drove a sale. Whichever route you take, test depth discipline by discipline instead of trusting the list of services on a website. We work across several disciplines, and we’d still rather tell you a specialist is the better fit for a narrow problem than stretch into work that isn’t ours.",
     faqs: [
       {
         q: "Can a full-service agency really be good at everything?",
-        a: "Rarely equally. Ask to meet the person who leads each discipline you'd use, look at recent work in each one, and ask which parts are subcontracted. The honest ones will tell you where they're strongest.",
+        a: "Rarely equally. Ask to meet the person who leads each discipline you’d use, look at recent work in each one, and ask which parts are subcontracted. The honest ones will tell you where they’re strongest.",
       },
       {
         q: "How do we stop several specialist agencies from double-counting results?",
-        a: "Own the measurement yourself. Keep one analytics setup that you control, agree attribution rules with every vendor up front, and judge channels against total business outcomes rather than each platform's own reporting. Platform-reported conversions from different channels will almost always add up to more than your actual sales.",
+        a: "Own the measurement yourself. Keep one analytics setup that you control, agree attribution rules with every vendor up front, and judge channels against total business outcomes rather than each platform’s own reporting. Platform-reported conversions from different channels will almost always add up to more than your actual sales.",
       },
       {
         q: "Is it risky to put everything with one agency?",
-        a: "There's concentration risk: if the relationship sours, everything moves at once. Reduce it by keeping every account, domain, data source and design file in your name, and by agreeing exit and handover terms before you start.",
+        a: "There’s concentration risk: if the relationship sours, everything moves at once. Reduce it by keeping every account, domain, data source and design file in your name, and by agreeing exit and handover terms before you start.",
       },
       {
         q: "Can we mix the two models?",
-        a: "Yes, and many companies do — a broad partner for the core program plus a specialist for one demanding channel. Decide in writing who owns the overall plan and the reporting, or you'll recreate the coordination problem you were trying to avoid.",
+        a: "Yes, and many companies do — a broad partner for the core program plus a specialist for one demanding channel. Decide in writing who owns the overall plan and the reporting, or you’ll recreate the coordination problem you were trying to avoid.",
       },
       {
         q: "Do full-service agencies subcontract work?",
-        a: "Some do, particularly for development, video or niche channels. That isn't wrong in itself, but you should know who is doing the work, how quality is reviewed, and who is accountable when something goes wrong.",
+        a: "Some do, particularly for development, video or niche channels. That isn’t wrong in itself, but you should know who is doing the work, how quality is reviewed, and who is accountable when something goes wrong.",
       },
     ],
     related: {
@@ -354,13 +354,13 @@ export const comparePages: ComparePage[] = [
       eyebrow: "Compare",
       title: ["Retainer vs. project.", "Ongoing or finished."],
       lead:
-        "Some work has an end: a new site, a rebrand, a migration. Some work only improves if it keeps going: search, paid media, conversion testing. The engagement model should match the shape of the work — not an agency's preference for predictable revenue, and not a buyer's reflex to avoid commitment.",
+        "Some work has an end: a new site, a rebrand, a migration. Some work only improves if it keeps going: search, paid media, conversion testing. The engagement model should match the shape of the work — not an agency’s preference for predictable revenue, and not a buyer’s reflex to avoid commitment.",
     },
     options: [
       {
         name: "Retainer",
         summary:
-          "An ongoing arrangement: a recurring fee for a team's capacity, a scope of work, or both. Suited to work that compounds, where what you learn this month shapes what you do next month.",
+          "An ongoing arrangement: a recurring fee for a team’s capacity, a scope of work, or both. Suited to work that compounds, where what you learn this month shapes what you do next month.",
       },
       {
         name: "Project-based",
@@ -375,7 +375,7 @@ export const comparePages: ComparePage[] = [
       { criterion: "Fit for compounding work", a: "Strong: continuity lets testing and optimization build on themselves", b: "Weak: the work stops at handoff, and so does the learning" },
       { criterion: "Fit for work with a finish line", a: "Can drift; without milestones a retainer quietly becomes maintenance", b: "Strong: clear deliverables and a date to hold everyone to" },
       { criterion: "Commitment", a: "Ongoing, usually with a notice period", b: "Ends at delivery; continuing is a fresh decision" },
-      { criterion: "Risk of paying for idle time", a: "Real when priorities are unclear or approvals are slow", b: "Low — you pay for what's delivered" },
+      { criterion: "Risk of paying for idle time", a: "Real when priorities are unclear or approvals are slow", b: "Low — you pay for what’s delivered" },
     ],
     chooseA: [
       "The work compounds: SEO, paid media, conversion testing, lifecycle email, analytics upkeep",
@@ -386,12 +386,12 @@ export const comparePages: ComparePage[] = [
     chooseB: [
       "The work has a clear end state: a website, a rebrand, a migration, an audit",
       "You need a firm budget approved before anything starts",
-      "It's your first engagement with an agency and you want to see how they work before committing",
+      "It’s your first engagement with an agency and you want to see how they work before committing",
       "An in-house team will run things after handover",
       "You need a short burst of specialist capacity rather than a standing team",
     ],
     verdict:
-      "Match the model to the work. A project is the better choice for anything with a finish line, and usually for a first engagement — a defined scope is the fairest way to find out whether you work well together. A retainer earns its cost on work that improves with repetition, where stopping and restarting throws away what was learned. The mistake runs both ways: a retainer bought for what is really a project turns into paying for availability, and a project bought for what is really ongoing work ends with a launch and then nothing. Many relationships should use both — a project to build, then a smaller retainer to run and improve what was built, with a review point agreed in advance to decide whether it's still worth paying for.",
+      "Match the model to the work. A project is the better choice for anything with a finish line, and usually for a first engagement — a defined scope is the fairest way to find out whether you work well together. A retainer earns its cost on work that improves with repetition, where stopping and restarting throws away what was learned. The mistake runs both ways: a retainer bought for what is really a project turns into paying for availability, and a project bought for what is really ongoing work ends with a launch and then nothing. Many relationships should use both — a project to build, then a smaller retainer to run and improve what was built, with a review point agreed in advance to decide whether it’s still worth paying for.",
     faqs: [
       {
         q: "Is a retainer more expensive than a project?",
@@ -399,23 +399,23 @@ export const comparePages: ComparePage[] = [
       },
       {
         q: "What should a retainer agreement spell out?",
-        a: "The goals it serves, the capacity or scope included, the planning and reporting cadence, what's explicitly out of scope, the notice period, and when you'll formally review whether it's working. Vague retainers are where most disappointment starts.",
+        a: "The goals it serves, the capacity or scope included, the planning and reporting cadence, what’s explicitly out of scope, the notice period, and when you’ll formally review whether it’s working. Vague retainers are where most disappointment starts.",
       },
       {
-        q: "How do we avoid paying for retainer time we don't use?",
-        a: "Keep a prioritized backlog so there's always valuable work ready, plan together at the start of each cycle, and ask for a clear record of what was done. If capacity keeps going unused, reduce it at the next review rather than letting it sit.",
+        q: "How do we avoid paying for retainer time we don’t use?",
+        a: "Keep a prioritized backlog so there’s always valuable work ready, plan together at the start of each cycle, and ask for a clear record of what was done. If capacity keeps going unused, reduce it at the next review rather than letting it sit.",
       },
       {
-        q: "What happens when a project's scope changes midway?",
-        a: "It should go through a change request: what's being added or removed, what it does to cost and timeline, and a decision before work continues. Changes are normal; surprises at invoice time shouldn't be. Flag new requirements as early as you can.",
+        q: "What happens when a project’s scope changes midway?",
+        a: "It should go through a change request: what’s being added or removed, what it does to cost and timeline, and a decision before work continues. Changes are normal; surprises at invoice time shouldn’t be. Flag new requirements as early as you can.",
       },
       {
         q: "Can we start with a project and move to a retainer?",
-        a: "Yes, and it's a common and healthy path. The project gives both sides a real test of how you work together, and the retainer continues only if there's ongoing work that benefits from continuity.",
+        a: "Yes, and it’s a common and healthy path. The project gives both sides a real test of how you work together, and the retainer continues only if there’s ongoing work that benefits from continuity.",
       },
       {
         q: "How long should a retainer run before we judge it?",
-        a: "That depends on the work. Paid media and conversion testing produce readable signal within weeks; SEO usually needs a couple of quarters. Agree the review point and what good looks like before the retainer starts, not when you're frustrated.",
+        a: "That depends on the work. Paid media and conversion testing produce readable signal within weeks; SEO usually needs a couple of quarters. Agree on the review point and what good looks like before the retainer starts, not when you’re frustrated.",
       },
     ],
     related: {
@@ -461,27 +461,27 @@ export const comparePages: ComparePage[] = [
     criteria: [
       { criterion: "Primary job", a: "Leadership: strategy, priorities, budget, hiring and reporting to the CEO and board", b: "Delivery: producing and running the work, with strategy for the areas in scope" },
       { criterion: "Authority inside the company", a: "Sits with the leadership team; can make and defend trade-offs internally", b: "Advises from outside; needs someone inside to champion decisions" },
-      { criterion: "Execution capacity", a: "One senior person's part-time hours", b: "A team — designers, developers, strategists, analysts" },
+      { criterion: "Execution capacity", a: "One senior person’s part-time hours", b: "A team — designers, developers, strategists, analysts" },
       { criterion: "Managing your people", a: "Can hire, manage and develop your in-house team and vendors", b: "Manages its own people, not yours" },
       { criterion: "Craft depth", a: "Broad judgment across channels; rarely the hands-on specialist", b: "Deep in the disciplines the agency practices" },
       { criterion: "Best stage", a: "Building the function: the first plan, first hires and operating rhythm", b: "Delivering and improving specific programs once direction is set" },
       { criterion: "Typical failure mode", a: "A good plan with nobody to carry it out", b: "Busy execution without a clear strategy above it" },
     ],
     chooseA: [
-      "Nobody in the company owns marketing at a senior level, and a full-time CMO hire isn't justified yet",
+      "Nobody in the company owns marketing at a senior level, and a full-time CMO hire isn’t justified yet",
       "The core problem is direction: positioning, priorities, budget allocation, which channels to bet on",
       "You need to design and hire a marketing team and want someone who has done it before to lead that",
       "Leadership or the board needs a marketing owner who reports on results and is held to them",
       "You already have execution capacity — staff or vendors — that needs a manager",
     ],
     chooseB: [
-      "Strategy is broadly clear and what's missing is people to deliver it",
+      "Strategy is broadly clear and what’s missing is people to deliver it",
       "You need several disciplines shipping at once: a site, campaigns, content, tracking",
       "You already have a marketing lead who can direct outside work",
       "The need is a defined program or project, not building a function from scratch",
     ],
     verdict:
-      "If nobody in your company owns marketing at a senior level, a fractional CMO is often the better first move. An agency can't set your company's priorities, manage your staff or defend a budget in your leadership meetings, and without that owner even strong execution drifts. If you already have direction and a capable lead, an agency adds the capacity and craft that one part-time executive can't. Many growing companies need both: a fractional leader who owns the plan and holds vendors to it, and an agency or specialists who do the work. Be skeptical of either one claiming to fully replace the other. We'll bring strategy to the areas we run, but we won't pretend to be your CMO.",
+      "If nobody in your company owns marketing at a senior level, a fractional CMO is often the better first move. An agency can’t set your company’s priorities, manage your staff or defend a budget in your leadership meetings, and without that owner even strong execution drifts. If you already have direction and a capable lead, an agency adds the capacity and craft that one part-time executive can’t. Many growing companies need both: a fractional leader who owns the plan and holds vendors to it, and an agency or specialists who do the work. Be skeptical of either one claiming to fully replace the other. We’ll bring strategy to the areas we run, but we won’t pretend to be your CMO.",
     faqs: [
       {
         q: "What does a fractional CMO actually do?",
@@ -489,7 +489,7 @@ export const comparePages: ComparePage[] = [
       },
       {
         q: "Can an agency act as our fractional CMO?",
-        a: "Some agencies offer strategic leadership, and it can be useful. The test is authority: can that person manage your staff, own the budget, sit in leadership meetings and recommend cutting the agency's own scope? If not, it's strategic advice, not a CMO.",
+        a: "Some agencies offer strategic leadership, and it can be useful. The test is authority: can that person manage your staff, own the budget, sit in leadership meetings and recommend cutting the agency’s own scope? If not, it’s strategic advice, not a CMO.",
       },
       {
         q: "How do a fractional CMO and an agency work together?",
@@ -497,11 +497,11 @@ export const comparePages: ComparePage[] = [
       },
       {
         q: "When should we replace a fractional CMO with a full-time hire?",
-        a: "When marketing needs daily leadership — a larger team to manage, constant cross-functional decisions, or a pace the part-time arrangement can't keep. A good fractional CMO will often help define that role and hire for it.",
+        a: "When marketing needs daily leadership — a larger team to manage, constant cross-functional decisions, or a pace the part-time arrangement can’t keep. A good fractional CMO will often help define that role and hire for it.",
       },
       {
         q: "Is a fractional CMO cheaper than an agency?",
-        a: "They buy different things, so the comparison is rarely like for like. A fractional CMO buys senior leadership time; an agency buys a team's output. Compare each against what you'd otherwise have to pay to get the same outcome — a full-time executive, or several hires.",
+        a: "They buy different things, so the comparison is rarely like for like. A fractional CMO buys senior leadership time; an agency buys a team’s output. Compare each against what you’d otherwise have to pay to get the same outcome — a full-time executive, or several hires.",
       },
     ],
     related: {

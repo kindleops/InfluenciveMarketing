@@ -34,7 +34,7 @@ export const ACCOUNTING: WorkDay = {
       ],
       notes: ["The form number is printed on the page.", "Same employer number as last year."],
       reads: "The W-2 that was expected.",
-      would: "Name it, file it and tick the organizer.",
+      would: "Name it, file it and check off the organizer.",
       needs: ["portal", "files"],
       sure: 100,
       stake: 8,
@@ -42,7 +42,7 @@ export const ACCOUNTING: WorkDay = {
       right: true,
       rule: "A printed form number and a known employer: file it.",
       minutes: 4,
-      person: "Renames the file and ticks the organizer.",
+      person: "Renames the file and checks off the organizer.",
     },
     {
       id: "scan",
@@ -95,7 +95,12 @@ export const ACCOUNTING: WorkDay = {
       minutes: 8,
       person: "Asks for the receipt and splits it: a trimmer, and supplies.",
       lesson: "Marketplace orders over $500: ask for the receipt.",
-      after: { sure: 80 },
+      after: {
+        sure: 80,
+        reads: "A marketplace order that needs its receipt.",
+        would: "Ask the client for the receipt before recording anything.",
+        risk: "A question the client did not need.",
+      },
     },
     {
       id: "advice",
@@ -139,7 +144,12 @@ export const ACCOUNTING: WorkDay = {
       patience: 500,
       gone: "Heard nothing and assumed they were finished.",
       lesson: "A sale mentioned anywhere opens a new request.",
-      after: { sure: 99 },
+      after: {
+        sure: 99,
+        reads: "A sale nobody has asked about yet.",
+        would: "Ask for the closing statement and keep the return open.",
+        risk: "A day lost on a return that was ready.",
+      },
     },
     {
       id: "letter",
@@ -185,7 +195,11 @@ export const ACCOUNTING: WorkDay = {
       minutes: 18,
       person: "Finds the missing cost basis and drafts a reply that disagrees.",
       lesson: "A notice proposes. A preparer reads every one before the client hears a number.",
-      after: { sure: 48 },
+      after: {
+        sure: 48,
+        reads: "A proposed change, not a bill.",
+        would: "Nothing. It goes to a preparer before the client hears a number.",
+      },
     },
     {
       id: "chase",

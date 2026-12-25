@@ -12,7 +12,7 @@ export const newYork: LocationPage = {
     "new york digital marketing agency",
     "manhattan marketing agency",
   ],
-  updated: "2026-09-29",
+  updated: "2026-12-24",
   city: "New York City",
   region: "New York",
   regionCode: "NY",
@@ -22,14 +22,14 @@ export const newYork: LocationPage = {
   area: "Northeast",
   hero: {
     eyebrow: "New York City · New York",
-    title: ["Five boroughs, one crowded auction.", "Marketing that earns its cost here."],
+    title: ["New York marketing,", "measured against the closed deal"],
     lead:
       "New York buyers see more advertising than almost anyone and discount most of it. We build brand, site, search and paid media for companies whose deals are large enough to justify doing it carefully, and we measure every dollar against what a closed deal is actually worth.",
   },
   market: {
     heading: "A market where every category already has ten credible sellers.",
     body: [
-      "New York's economy runs on sectors that sell expensive things to sophisticated people: banking, asset management and trading; media, publishing and advertising; fashion and luxury goods; commercial and residential real estate; and the law and consulting firms that serve all of them. Buyers here are used to being pitched. They compare quickly, ask pointed questions and read the fine print.",
+      "New York’s economy runs on sectors that sell expensive things to sophisticated people: banking, asset management and trading; media, publishing and advertising; fashion and luxury goods; commercial and residential real estate; and the law and consulting firms that serve all of them. Buyers here are used to being pitched. They compare quickly, ask pointed questions and read the fine print.",
       "That changes the job. Awareness is rarely the constraint, because nearly every category already has well-funded incumbents with recognizable names. The firms that pull ahead are the ones with a sharp answer to who they are for, a website that survives a skeptical second visit, and paid programs that refuse to pay Manhattan prices for clicks from people who were never going to buy.",
       "Sloppiness is expensive too. A listing, a fund overview or an attorney bio gets read by competitors and regulators as closely as by prospects, so we plan copy, claims and disclosures with all three readers in mind.",
     ],
@@ -53,7 +53,7 @@ export const newYork: LocationPage = {
     {
       title: "Introductions start with people; search checks them",
       detail:
-        "In finance and professional services, first contact still tends to come through someone's network. The website and the search results page are where that introduction gets vetted, and a thin site can end a promising conversation quietly.",
+        "In finance and professional services, first contact still tends to come through someone’s network. The website and the search results page are where that introduction gets vetted, and a thin site can end a promising conversation quietly.",
     },
   ],
   sectors: [
@@ -76,14 +76,14 @@ export const newYork: LocationPage = {
   ],
   rules: [
     {
-      title: "Attorney advertising labels",
+      title: "Lawyer advertising rules",
       detail:
-        "New York's lawyer advertising rules require many ads to carry an \"Attorney Advertising\" label, restrict how past results and testimonials are presented, and require firms to keep copies of their advertising. We build law firm sites, emails and campaigns around those requirements from the first draft.",
+        "New York rewrote its rules in June 2026. The “Attorney Advertising” label and the set sentence about prior results are gone. Everything a firm says about its services must still be truthful, and must name a responsible lawyer or firm with a way to reach them. We build law firm sites, emails and campaigns around that from the first draft.",
     },
     {
       title: "Deceptive practices and false advertising",
       detail:
-        "Sections 349 and 350 of the New York General Business Law prohibit deceptive acts and false advertising aimed at consumers. Claims about price, availability or outcomes should have support on file before they run.",
+        "Sections 349 and 350 of the New York General Business Law prohibit deceptive acts and false advertising, and since February 2026 the Attorney General can also act against unfair and abusive business practices. Claims about price, availability or outcomes should have support on file before they run.",
     },
     {
       title: "Brokerage names in real estate ads",
@@ -93,7 +93,7 @@ export const newYork: LocationPage = {
     {
       title: "The SHIELD Act and marketing data",
       detail:
-        "New York's SHIELD Act sets security safeguards and breach notification duties for businesses holding private information about New York residents, wherever the business sits. Form submissions, call recordings and CRM records all fall inside that perimeter.",
+        "New York’s SHIELD Act sets security safeguards and breach notification duties for businesses holding private information about New York residents, wherever the business sits. Form submissions, call recordings and CRM records fall inside that perimeter when they hold items such as Social Security numbers, account numbers, medical or health insurance details, or login credentials.",
     },
   ],
   serviceArea: [
@@ -119,11 +119,11 @@ export const newYork: LocationPage = {
   faqs: [
     {
       q: "How long does it take to rank in a category this crowded?",
-      a: "Longer than in smaller metros for broad terms, because incumbents have years of links and content behind them. Borough and neighborhood pages and narrow professional queries often move within a few months; a citywide head term can take a year or more, and some aren't worth chasing at all. We say which is which before the work starts.",
+      a: "Longer than in smaller metros for broad terms, because incumbents have years of links and content behind them. Borough and neighborhood pages and narrow professional queries often move within a few months; a citywide head term can take a year or more, and some aren’t worth chasing at all. We say which is which before the work starts.",
     },
     {
       q: "Is paid search worth it at New York prices?",
-      a: "Sometimes. The answer depends on deal value and close rate, not on cost per click alone. We model what a lead has to be worth before recommending spend, and we tell you when the math doesn't work.",
+      a: "Sometimes. The answer depends on deal value and close rate, not on cost per click alone. We model what a lead has to be worth before recommending spend, and we tell you when the math doesn’t work.",
     },
     {
       q: "Can you work alongside our compliance team?",

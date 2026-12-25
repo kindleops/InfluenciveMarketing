@@ -3,11 +3,11 @@
 import { useCallback, useRef, useState, type ReactNode } from "react";
 import o from "../optic.module.css";
 import s from "./findings.module.css";
-import i from "./intake.module.css";
 import { Form, type Shown } from "./Form";
 import { Intake } from "./Intake";
 import { Statement, type Leaf } from "./Statement";
 import { FIRST, type Inquiry } from "./inquiry";
+import { whole } from "./whole";
 
 /*
  * What changes: three findings, each beside the real thing it is about. The
@@ -19,7 +19,8 @@ export type Finding = { kicker: string; title: string; body: string[] };
 type Props = {
   title: string;
   findings: [Finding, Finding, Finding];
-  measures: { what: string; tells: string }[];
+  /** `pause` sets a comma after a measure that has one inside it. */
+  measures: { what: string; tells: string; pause?: boolean }[];
   matters: { en: string[]; es: string[] };
   words: { form: FormWords; intake: IntakeWords; statement: StatementWords };
   leaves: Leaf[];
@@ -29,8 +30,17 @@ type Place = { label: string; line?: string };
 export type IntakeWords = { of: string; labels: [string, string, string]; doors: string[]; against: string; before: string; queue: Place; mailbox: Place; details: Place };
 export type StatementWords = { of: string; line: { en: string; es: string }; results: string; notes: { who: string; text: string }[] };
 
-/** A citation such as 10-457 stays on one line. */
-const whole = (p: string) => p.split(/(\d+-\d+)/).map((x, k) => (k % 2 ? <span key={k} className={s.whole}>{x}</span> : x));
+/** A line never ends on an article, and where there is room it turns before "that". */
+const bound = (t: string) => {
+  const [lead, rest] = t.replace(/\b(an?|the) /gi, "$1\u00a0").split(/ (?=that )/);
+  return rest ? (
+    <>
+      {lead} <span className={s.turn}>{rest}</span>
+    </>
+  ) : (
+    lead
+  );
+};
 
 /** The finding in words. Its kicker belongs to the heading, for anyone who hears the page. */
 function Said({ f, size, children }: { f: Finding; size: string; children?: ReactNode }) {
@@ -38,7 +48,7 @@ function Said({ f, size, children }: { f: Finding; size: string; children?: Reac
     <div className={s.said}>
       <h3 className={size}>
         <span className="sr-only">{f.kicker}: </span>
-        {f.title}
+        {bound(f.title)}
       </h3>
       <div className={s.why}>
         {f.body.map((p) => (
@@ -69,10 +79,11 @@ export function Findings({ title, findings, measures, matters, words, leaves }: 
 
   return (
     <div id="angle" className={s.angle}>
-      <h2 className={`${o.headline} ${s.what}`}>{title}</h2>
+      {/* Each finding opens under its own heading; this one names the three together for anyone who hears the page. */}
+      <h2 className="sr-only">{title}</h2>
       <ol role="list" className={s.list}>
         <li data-visual="compare" className={s.one}>
-          <Said f={first} size={o.title}>
+          <Said f={first} size={o.headline}>
             <div role="group" aria-labelledby="form-of" className={s.choices}>
               <span id="form-of" className="sr-only">
                 {words.form.of}
@@ -89,10 +100,6 @@ export function Findings({ title, findings, measures, matters, words, leaves }: 
         </li>
         <li data-visual="route" data-ground="porcelain" className={`${o.room} ${s.two}`} id="intake">
           <Said f={second} size={o.headline} />
-          <picture className={i.day}>
-            <source srcSet="/optic/law-firms/day.avif" type="image/avif" />
-            <img src="/optic/law-firms/day.webp" alt="" width={1600} height={1100} loading="lazy" decoding="async" />
-          </picture>
           <Intake inquiry={inquiry} matters={matters} words={words.intake} />
         </li>
         <li data-visual="annotate" className={s.three}>
@@ -106,7 +113,7 @@ export function Findings({ title, findings, measures, matters, words, leaves }: 
                   <dt>{n.who}</dt>
                   <dd>
                     {k === 2 ? <span>{words.statement.results}. </span> : null}
-                    <span>{n.text}</span>
+                    <span>{whole(n.text)}</span>
                   </dd>
                 </div>
               ))}
@@ -117,14 +124,14 @@ export function Findings({ title, findings, measures, matters, words, leaves }: 
       </ol>
       <div className={s.measures}>
         <h3 className={o.title}>What we measure</h3>
-        <div>
+        <ul role="list">
           {measures.map((m) => (
-            <p key={m.what} className={o.lede}>
-              <span>{m.what}</span>
-              {m.tells}
-            </p>
+            <li key={m.what}>
+              <span>{whole(m.what)}</span>
+              {m.pause ? "," : null} <span className={s.tells}>{m.tells}</span>
+            </li>
           ))}
-        </div>
+        </ul>
       </div>
     </div>
   );

@@ -27,7 +27,7 @@ export function CustomAiPage() {
   return (
     <Shell
       slug="custom-ai-development"
-      h1={["Models built on your data.", "Tested before launch."]}
+      h1="Models built on your data and tested before launch"
       lead="Assistants and search that answer from your own documents, respect who may read what, and are scored on your own questions before anyone depends on them."
       aside={{ label: "Try the access rules", href: "#access" }}
       demo={<CustomAiDemo />}

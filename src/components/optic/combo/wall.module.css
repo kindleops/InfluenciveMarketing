@@ -1,70 +1,198 @@
-/* The wall keeps its own light and its own instrument; only its opening words are set here. */
-.root {
+/* The wall keeps its own light and its own instrument; its heading is set here, and what its controls do under a finger. */
+.root.root {
   --side: max(var(--edge), calc((100vw - var(--wide)) / 2)) !important;
   padding-top: clamp(4rem, 2.6rem + 3.4vw, 5.75rem);
 }
-.intro {
-  display: grid;
-  gap: 1.25rem var(--gap);
-  padding-inline: var(--side);
+.root h2 {
+  margin-inline: var(--side);
 }
-.intro h2 {
-  max-width: 21ch;
+/* It turns at its comma. */
+@media (min-width: 43.75em) {
+  .root h2 span {
+    display: block;
+  }
 }
-.intro p:last-child {
-  color: rgb(244 245 247 / 0.86);
+/* A page's name hangs from its own page, so that it cannot be read as the title of the one below. */
+.root [data-view]:not([data-lens="weight"]) [data-kind] > span:last-child:not(:first-child) {
+  top: 100%;
 }
-.intro > p:first-of-type {
-  max-width: 46ch;
+.root [data-view]:not([data-lens="weight"]) [data-kind] > span:last-child > :is(b, i),
+.root [data-view]:not([data-lens="weight"]) [data-kind="entry"] > span:last-child::before {
+  border-radius: 0 0 calc(5px / var(--k)) calc(5px / var(--k));
+}
+/* These five pages carry a client's own question as their title. The name under them is the matter, short enough to be read whole. */
+.root [data-sheet="work-permits"] {
+  --matter: "Work permits";
+}
+.root [data-sheet="family"] {
+  --matter: "Family";
+}
+.root [data-sheet="citizenship"] {
+  --matter: "Citizenship";
+}
+.root [data-sheet="asylum"] {
+  --matter: "Asylum";
+}
+.root [data-sheet="employers"] {
+  --matter: "Employers";
+}
+.root [data-kind="entry"] > span:last-child > b {
+  display: none;
+}
+.root [data-kind="entry"] > span:last-child::before {
+  content: var(--matter);
+  margin-left: -4px;
+  padding: calc(2px / var(--k)) calc(6px / var(--k));
+  font-weight: 460;
+  background: rgb(22 18 54 / 0.66);
+  border-radius: calc(4px / var(--k));
+}
+/* In the weight view a bar lies between a page and its name: where the rows are close, the name has a slimmer slip. */
+@media (max-width: 89.9375em) {
+  .root [data-lens="weight"] [data-kind] > span:last-child:not(:first-child) {
+    top: calc(100% + 5.5px / var(--k));
+  }
+  .root [data-lens="weight"] [data-kind] > span:last-child > :is(b, i),
+  .root [data-lens="weight"] [data-kind="entry"] > span:last-child::before {
+    padding-block: calc(1px / var(--k));
+  }
+}
+/*
+ * What the wall says for itself has the width up to its controls, and breaks into
+ * even lines where it needs two. The way back stands under it on the same edge.
+ */
+@media (min-width: 68.8125em) {
+  .root [data-view] :has(> [data-testid="said"]) {
+    padding-right: 0;
+  }
+}
+.root [data-testid="said"] {
   text-wrap: balance;
-  color: rgb(244 245 247 / 0.92);
 }
-/* On a phone the instrument says it for itself, a line further down. */
-@media (max-width: 699px) {
+.root [data-testid="said"] + span {
+  display: block;
+  text-wrap: balance;
+}
+.root [data-testid="said"] ~ button {
+  display: block;
+  margin: 0.25rem 0 0;
+}
+/* No request ends on a single word. (Evened out, one of them would part its date.) */
+.root [data-testid="requests"] button {
+  text-wrap: pretty;
+}
+/* The five requests begin level: who asks and the day on one line, or, where that is too narrow, on two in every card. */
+@media (min-width: 68.8125em) and (max-width: 85.3125em) {
+  .root [data-testid="requests"] button {
+    padding-inline: 14px;
+  }
+  .root [data-testid="requests"] button > :first-child {
+    gap: 8px;
+  }
+}
+@media (min-width: 68.8125em) and (max-width: 79.9375em) {
+  .root [data-testid="requests"] button > :first-child {
+    flex-direction: column;
+    gap: 0;
+  }
+}
+/* On a small laptop the requests follow the wall as closely as they do on a larger one. */
+@media (min-width: 68.8125em) and (max-width: 89.9375em) {
+  .root [data-view="wall"] [data-testid="wall"] {
+    height: calc(var(--head) + var(--k) * 3520px + 102px);
+  }
+}
+/* Under the wall and the requests: what all of it is. */
+.stated {
+  margin: 1.5rem var(--side) 0 !important;
+  color: rgb(244 245 247 / 0.86) !important;
+}
+@media (max-width: 43.6875em) {
   .root.root {
     padding-block: 3.25rem 1.75rem;
   }
-  .intro {
-    gap: 0.75rem;
+  /*
+   * What to do next stands clear of the names above it. A tap on a request brings
+   * the wall up under the site's header, and the lines above it go behind it whole;
+   * the tabs rest meanwhile, and so does the mark under the chosen one.
+   */
+  .root [data-testid="wall"] {
+    margin-bottom: 1.25rem;
+    scroll-margin-top: -4px;
   }
-  .intro > p:first-of-type {
-    display: none;
+  .root.root [role="group"][aria-label="Look at"] {
+    margin-bottom: 10px;
   }
-}
-@media (min-width: 1000px) {
-  .intro {
-    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-    align-items: end;
-  }
-  .intro h2 {
-    grid-row: 1 / span 2;
-  }
-  .intro p:last-child {
-    align-self: end;
+  .root.root [role="group"][inert] > button::after {
+    opacity: 0;
   }
 }
-/* The quiet lower page: the questions, then every link the page owes. */
+
+/* The wall is drawn small, and a ring of two pixels on it would be drawn small as well. This one keeps its size. */
+.root.root [data-sheet] > button:focus-visible {
+  border-radius: 10px;
+  outline: calc(3px / var(--k)) solid #ffd2b4;
+  outline-offset: calc(2px / var(--k));
+}
+
+/* ---- Pressed ------------------------------------------------------------------ */
+/* A finger has no hover: whatever it is on answers at once, and the way in answers most. */
+.root button {
+  -webkit-tap-highlight-color: transparent;
+}
+.root button:active {
+  opacity: 0.66;
+}
+.root [data-testid="requests"] button:active {
+  translate: 0 1px;
+  opacity: 1;
+  filter: brightness(0.9) saturate(1.25);
+}
+.root [role="group"] > button[aria-pressed]:active {
+  color: #ffd2b4;
+  opacity: 1;
+}
+/* A page gives under the finger, and is rimmed in the color of the request that will change it. */
+.root [data-sheet] > button:active {
+  opacity: 1;
+}
+.root.root [data-view] [data-sheet]:has(> button:active) > :first-child {
+  --rim: 3px;
+  translate: 0.75% 0.75%;
+  scale: 0.985;
+  transition-duration: 120ms;
+}
+.root [data-sheet]:has(> button:active) > :first-child::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  border-radius: 10px;
+  box-shadow: inset 0 0 0 calc(var(--rim) / var(--k)) #ffd2b4;
+}
+/* The large page is drawn at twice its size. */
+@media (min-width: 43.75em) {
+  .root.root [data-view] [data-sheet="home"]:has(> button:active) > :first-child {
+    --rim: 1.45px;
+    translate: 1.55% 1.55%;
+  }
+}
+
+/* ---- The quiet lower page: the questions, then every link the page owes ----------- */
 .quiet.quiet {
   padding-block: clamp(3.25rem, 2.2rem + 4vw, 6rem);
 }
 .onward {
   margin-top: clamp(2.75rem, 1.8rem + 3.4vw, 4.75rem);
 }
-@media (max-width: 699px) {
-  .onward h2 {
-    margin-bottom: 1rem !important;
-  }
+@media (max-width: 43.6875em) {
   .onward a {
     min-width: 44px;
   }
-  .last > section {
-    min-height: 35rem;
-    padding-bottom: 10rem;
-  }
 }
-@media (min-width: 1000px) {
+@media (min-width: 62.5em) {
   /* On the questions' own columns. */
-  .onward > div > div {
+  .onward div:has(> nav) {
     grid-template-columns: repeat(12, minmax(0, 1fr));
   }
   .onward nav {

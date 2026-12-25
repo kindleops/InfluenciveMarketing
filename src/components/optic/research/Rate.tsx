@@ -1,6 +1,6 @@
 "use client";
 
-import { useId, useRef, type CSSProperties, type KeyboardEvent, type PointerEvent } from "react";
+import { useId, useLayoutEffect, useRef, type CSSProperties, type KeyboardEvent, type PointerEvent } from "react";
 import { FIELDS, clamp, ems, fmt, snap, usd, type Key } from "./model";
 import { useNumbers } from "./Numbers";
 
@@ -10,11 +10,10 @@ import { useNumbers } from "./Numbers";
  * carry no look of their own; whoever uses them dresses them.
  */
 
-/** The number itself. Up and down move one step, Shift or Page moves ten. */
-export function Field({ k, id, text, take, describedBy, className }: { k: Key; id?: string; text?: string; take?: () => void; describedBy?: string; className?: string }) {
+/** The number itself. Up and down move one step, Shift or Page moves ten. `named`: the page has a label for it already. */
+export function Field({ k, id, named, take, describedBy, className }: { k: Key; id?: string; named?: boolean; take?: () => void; describedBy?: string; className?: string }) {
   const { v, raw, type, commit, slide } = useNumbers();
   const f = FIELDS[k];
-  const shown = text ?? raw[k];
   const onKeyDown = (e: KeyboardEvent<HTMLInputElement>) => {
     if (e.key === "Enter") return commit(k);
     const by = { ArrowUp: 1, ArrowDown: -1, PageUp: 10, PageDown: -10 }[e.key];
@@ -30,17 +29,19 @@ export function Field({ k, id, text, take, describedBy, className }: { k: Key; i
       role="spinbutton"
       inputMode="decimal"
       autoComplete="off"
-      aria-label={id ? undefined : `${f.label}. ${f.hint}`}
+      aria-label={named ? undefined : `${f.label}. ${f.hint}`}
       aria-describedby={describedBy}
       aria-valuenow={v[k]}
       aria-valuemin={f.min}
       aria-valuemax={f.money ? undefined : f.max}
       aria-valuetext={f.money ? usd(v[k]) : `${fmt(v[k])} ${f.after}`}
       maxLength={f.money ? 9 : 5}
-      value={shown}
+      value={raw[k]}
       /* As wide as what is in it, and never narrower than one digit: an emptied field can still be seen and pressed. */
-      style={{ "--n": Math.max(ems(shown), 0.587).toFixed(3) } as CSSProperties}
+      style={{ "--n": Math.max(ems(raw[k]), 0.587).toFixed(3) } as CSSProperties}
       onFocus={take}
+      /* A press takes the whole figure, so the next key replaces it. */
+      onClick={(e) => e.currentTarget.select()}
       onChange={(e) => type(k, e.target.value)}
       onBlur={() => commit(k)}
       onKeyDown={onKeyDown}
@@ -62,12 +63,30 @@ function valueAt(k: Key, p: number, full = 100) {
   return clamp(k, Math.min(f.max, Math.round(n / step) * step));
 }
 
-/** A hundred, drawn as a line; its dark part is the share that carries on. Press or drag anywhere along it. */
-export function Track({ k, at, full, take, className, children }: { k: Key; at?: number; full?: number; take?: () => void; className?: string; children?: React.ReactNode }) {
+/** A hundred, drawn as a line; its dark part is the share that carries on. Press or drag anywhere along it. `hold`: told when a hand takes it, and when it lets go. */
+export function Track({ k, at, full, take, hold, className, children }: { k: Key; at?: number; full?: number; take?: () => void; hold?: (held: boolean) => void; className?: string; children?: React.ReactNode }) {
   const { shown, slide } = useNumbers();
   const el = useRef<HTMLSpanElement>(null);
+  /*
+   * The line as it lay when it was pressed. A figure that gains a digit sets
+   * the page around it anew; the line, with its words, stays under the hand
+   * and goes to its new place when it is let go.
+   */
+  const line = useRef<DOMRect>(null);
+  useLayoutEffect(() => {
+    const box = el.current?.parentElement;
+    if (!line.current || !box) return;
+    const off = line.current.left - el.current!.getBoundingClientRect().left;
+    if (Math.abs(off) > 0.5) box.style.translate = `${(parseFloat(box.style.translate) || 0) + off}px`;
+  });
+  const release = () => {
+    if (!line.current) return;
+    line.current = null;
+    el.current!.parentElement!.style.translate = "";
+    hold?.(false);
+  };
   const move = (x: number) => {
-    const r = el.current!.getBoundingClientRect();
+    const r = line.current!;
     slide(k, valueAt(k, Math.min(1, Math.max(0, (x - r.left) / r.width)), full), true);
   };
   return (
@@ -79,25 +98,34 @@ export function Track({ k, at, full, take, className, children }: { k: Key; at?:
       onPointerDown={(e: PointerEvent<HTMLSpanElement>) => {
         if (e.button) return;
         e.currentTarget.setPointerCapture(e.pointerId);
+        line.current = e.currentTarget.getBoundingClientRect();
         take?.();
+        hold?.(true);
         move(e.clientX);
       }}
       onPointerMove={(e: PointerEvent<HTMLSpanElement>) => {
-        if (e.currentTarget.hasPointerCapture(e.pointerId)) move(e.clientX);
+        if (line.current && e.currentTarget.hasPointerCapture(e.pointerId)) move(e.clientX);
       }}
+      onLostPointerCapture={release}
     >
       {children ?? <i />}
     </span>
   );
 }
 
-/** A rate as a sentence: the number, then what it is a number of. */
-export function Sentence({ k, text, take, className }: { k: Key; text?: string; take?: () => void; className?: string }) {
-  const id = useId();
+/**
+ * A rate as a sentence: the number, then what it is a number of. A number
+ * still on its way (`count`) is drawn over the one it is on its way to, so
+ * the field already has its final width and nothing beside it moves.
+ */
+export function Sentence({ k, id, count, take, className, numClass }: { k: Key; id?: string; count?: number; take?: () => void; className?: string; numClass?: string }) {
+  const after = useId();
   return (
     <p>
-      <Field k={k} text={text} take={take} describedBy={id} className={className} />
-      <span id={id}> {FIELDS[k].after}</span>
+      <span className={numClass} data-count={count}>
+        <Field k={k} id={id} take={take} describedBy={after} className={className} />
+      </span>
+      <span id={after}> {FIELDS[k].after}</span>
     </p>
   );
 }

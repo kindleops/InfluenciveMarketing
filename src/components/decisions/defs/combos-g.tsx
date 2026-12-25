@@ -95,13 +95,13 @@ export const COMBOS_G: Record<string, Demo> = {
   /* Dog walking gear: a creator's Reel checked before it posts, the creator roster with rights and disclosure, then orders from social. */
   "social-media/ecommerce": {
     tagline: "Posts that sell.",
-    label: "Social media demonstration: a dog gear store's creator Reel checked for claims and disclosure, its creator roster with ad rights, and orders from social by post",
+    label: "Social media demonstration: a dog gear store’s creator Reel checked for claims and disclosure, its creator roster with ad rights, and orders from social by post",
     identity: { mark: "B", name: "Burrowell", line: "Dog walking gear · Asheville, NC", color: "#8a4b24" },
     scenes: [
       {
         key: "planner",
         label: "Planner",
-        caption: "A creator's Reel, checked before it posts",
+        caption: "A creator’s Reel, checked before it posts",
         duration: 5000,
         view: (
           <Planner
@@ -125,7 +125,7 @@ export const COMBOS_G: Record<string, Demo> = {
               {
                 day: "Wed",
                 date: 11,
-                posts: [{ title: "Trainer's walk with a dog that pulls", channel: "Instagram Reel", icon: "play", time: "12:00 PM", status: { text: "Flagged", tone: "warn" }, change: { at: 2600, text: "Approved", tone: "good" }, on: true }],
+                posts: [{ title: "Trainer’s walk with a dog that pulls", channel: "Instagram Reel", icon: "play", time: "12:00 PM", status: { text: "Flagged", tone: "warn" }, change: { at: 2600, text: "Approved", tone: "good" }, on: true }],
               },
               {
                 day: "Thu",
@@ -153,7 +153,7 @@ export const COMBOS_G: Record<string, Demo> = {
               checks: [
                 { k: "Claim: vets trust it", v: "No support", to: "Removed", at: 1500 },
                 { k: "Paid partnership label", v: "On", tone: "good" },
-                { k: "Creator's ad rights", v: "To Jun 30", tone: "good" },
+                { k: "Creator’s ad rights", v: "To Jun 30", tone: "good" },
                 { k: "Sound", v: "Commercial library", tone: "good" },
               ],
               schedule: { at: 3400, done: "Scheduled" },
@@ -189,9 +189,9 @@ export const COMBOS_G: Record<string, Demo> = {
         aside: (
           <Note
             app={{ name: "Meta Ads Manager", icon: "bolt", color: "#8a4b24" }}
-            title="Partnership ad · trainer's Reel"
+            title="Partnership ad · trainer’s Reel"
             lines={[
-              { k: "Creator's permission", v: "Granted in app", tone: "good", at: 3300 },
+              { k: "Creator’s permission", v: "Granted in app", tone: "good", at: 3300 },
             ]}
             action={{ text: "Publish", at: 4000, done: "In review" }}
           />
@@ -221,12 +221,12 @@ export const COMBOS_G: Record<string, Demo> = {
               compare: [58, 57, 60, 59, 61, 60, 62, 61, 63, 62, 64, 63],
               compareLabel: "Same weeks last year",
               xs: ["Jan", "Feb", "Mar"],
-              mark: { i: 5, text: "Trainer's Reel runs as an ad" },
+              mark: { i: 5, text: "Trainer’s Reel runs as an ad" },
             }}
             table={{
               head: ["Post", "Orders", "Revenue"],
               rows: [
-                { label: "Trainer's walk, partnership ad", value: "214", delta: "$9,860" },
+                { label: "Trainer’s walk, partnership ad", value: "214", delta: "$9,860" },
                 { label: "Puppy fitting, TikTok Shop", value: "177", delta: "$6,120" },
                 { label: "Leash length guide, Pinterest", value: "63", delta: "$2,240" },
               ],
@@ -240,13 +240,13 @@ export const COMBOS_G: Record<string, Demo> = {
   /* Water filters: an order read for when the filters run out, a reminder that checks consent, then the reorder on the customer's profile. */
   "marketing-automation/ecommerce": {
     tagline: "The second order.",
-    label: "Marketing automation demonstration: a water filter store's order workflow that works out when filters run out, a reminder flow split by SMS consent, and the reorder on the customer's profile",
+    label: "Marketing automation demonstration: a water filter store’s order workflow that works out when filters run out, a reminder flow split by SMS consent, and the reorder on the customer’s profile",
     identity: { mark: "R", name: "Rillmont", line: "Water filters · Duluth, Minnesota", color: "#1d5d7a" },
     scenes: [
       {
         key: "order",
         label: "Order",
-        caption: "When this customer's filters run out",
+        caption: "When this customer’s filters run out",
         duration: 4800,
         view: (
           <Run
@@ -254,7 +254,7 @@ export const COMBOS_G: Record<string, Demo> = {
             meta="Runs on every BigCommerce order"
             trigger={{ app: <Icon name="cart" size={16} />, label: "Order placed · BigCommerce", title: "Order #48213 · pitcher filter 3-pack", from: "Returning customer, second order", lines: ["Household of four, from the sign-up quiz", "Ships to Duluth, MN"] }}
             steps={[
-              { icon: <Icon name="link" size={14} />, label: "Match the customer", detail: "Same email as last year's order: one profile, not two", at: 800, done: "Matched" },
+              { icon: <Icon name="link" size={14} />, label: "Match the customer", detail: "Same email as last year’s order: one profile, not two", at: 800, done: "Matched" },
               { icon: <Icon name="calendar" size={14} />, label: "Work out when filters run out", detail: "Three filters, about seven weeks each for four people", at: 1400, done: "Due Jun 2" },
               { icon: <Icon name="shield" size={14} />, label: "Check consent by channel", detail: "Email: yes. SMS: keyword opt-in, Mar 3", at: 2000, done: "Checked" },
               { icon: <Icon name="users" size={14} />, label: "Business order?", detail: "No. Offices go to the sales rep in Pipedrive", at: 2600, done: "Skipped" },
@@ -275,9 +275,9 @@ export const COMBOS_G: Record<string, Demo> = {
             name="Filter reminder · by product"
             meta="Live · skips anyone who reordered"
             trigger="Due date set by the n8n workflow"
-            wait="Until 7 days before it's due"
+            wait="Until 7 days before it’s due"
             split={{ label: "SMS consent on file?", at: 1400 }}
-            yes={{ title: "Text with a reorder link", note: "10 AM to 6 PM, customer's time", channel: "SMS" }}
+            yes={{ title: "Text with a reorder link", note: "10 AM to 6 PM, customer’s time", channel: "SMS" }}
             no={{ title: "Email with a reorder link", note: "Same cart, one tap to confirm" }}
             preview={{
               from: "Rillmont",
@@ -334,7 +334,7 @@ export const COMBOS_G: Record<string, Demo> = {
   /* Swimwear: one purchase counted once with consent respected, platform claims reconciled to orders net of returns, then contribution by channel. */
   "marketing-analytics/ecommerce": {
     tagline: "Net of returns.",
-    label: "Marketing analytics demonstration: a swimwear store's purchase event deduplicated with consent respected, ad platform claims reconciled to orders net of returns, and contribution by channel in a dashboard",
+    label: "Marketing analytics demonstration: a swimwear store’s purchase event deduplicated with consent respected, ad platform claims reconciled to orders net of returns, and contribution by channel in a dashboard",
     identity: { mark: "K", name: "Kelpmoor Swim", line: "Swimwear · San Diego", color: "#3b6b4f" },
     scenes: [
       {
@@ -435,7 +435,7 @@ export const COMBOS_G: Record<string, Demo> = {
   /* Bill pay for contractors: payee bank changes designed against fraud, the release pipeline for payment code, then a fraud attempt stopped in the product's own admin. */
   "web-app-development/fintech": {
     tagline: "Money moved safely.",
-    label: "Web app development demonstration: a bill pay app's design doc for payee bank changes, its release pipeline for payment code, and a fraudulent bank change stopped in the app's audit trail",
+    label: "Web app development demonstration: a bill pay app’s design doc for payee bank changes, its release pipeline for payment code, and a fraudulent bank change stopped in the app’s audit trail",
     identity: { mark: "Q", name: "Quarlen", line: "Contractor bill pay · Charlotte", color: "#3c3f8f" },
     scenes: [
       {
@@ -449,8 +449,8 @@ export const COMBOS_G: Record<string, Demo> = {
             share="Share"
             blocks={[
               { kind: "meta", runs: ["Draft 3 · reviewers: security engineer, payments lead, partner bank"] },
-              { kind: "h1", runs: ["Changing a payee's bank details without paying a fraudster"] },
-              { kind: "p", runs: [{ del: "Any admin can edit a payee's account number.", at: 900 }, { ins: "A change to a payee's bank details needs a second approver and a call-back to a number already on file.", at: 1100 }] },
+              { kind: "h1", runs: ["Changing a payee’s bank details without paying a fraudster"] },
+              { kind: "p", runs: [{ del: "Any admin can edit a payee’s account number.", at: 900 }, { ins: "A change to a payee’s bank details needs a second approver and a call-back to a number already on file.", at: 1100 }] },
               { kind: "h2", runs: ["Payments in the meantime"] },
               { kind: "p", runs: ["Scheduled payments to that payee are held, not canceled, until the change is verified. ", { ins: "Every payment request carries an idempotency key, so a retry never pays twice.", at: 2200 }] },
               { kind: "li", runs: [{ hi: "Ledger: append-only entries; balances derived, never edited", at: 2700 }] },
@@ -458,7 +458,7 @@ export const COMBOS_G: Record<string, Demo> = {
             ]}
             comments={[
               { who: "Security engineer", color: "#dfe0f0", role: "Reviewer", text: "Email confirmation is the attack itself. Call back on the number from before the change.", at: 700, resolve: 1800 },
-              { who: "Payments lead", color: "#e6e0d4", role: "Reviewer", text: "Hold, don't cancel. A contractor's draw payment can't just disappear.", at: 1900, resolve: 2900 },
+              { who: "Payments lead", color: "#e6e0d4", role: "Reviewer", text: "Hold, don’t cancel. A contractor’s draw payment can’t just disappear.", at: 1900, resolve: 2900 },
               { who: "Partner bank", color: "#dbe6e0", role: "Reviewer", text: "This matches our program requirements. Attach the test evidence to the release.", at: 3500 },
             ]}
           />
@@ -475,7 +475,7 @@ export const COMBOS_G: Record<string, Demo> = {
             meta="Required for anything under /payments"
             trigger={{ app: <Mark slug="github" size={16} />, label: "Pull request merged", title: "#412 · payee changes need a second approver", from: "payments-api · main", lines: ["Two approvals, one from payments", "Migration adds a column, drops nothing"] }}
             steps={[
-              { icon: <Icon name="check" size={14} />, label: "Ledger rules", detail: "Every transfer's entries sum to zero, 12,000 generated cases", at: 800, done: "Passed" },
+              { icon: <Icon name="check" size={14} />, label: "Ledger rules", detail: "Every transfer’s entries sum to zero, 12,000 generated cases", at: 800, done: "Passed" },
               { icon: <Icon name="lock" size={14} />, label: "Sensitive data scan", detail: "No full account numbers in logs or fixtures", at: 1400, done: "Clean" },
               { icon: <Icon name="layers" size={14} />, label: "Deploy to staging", detail: "Bank sandbox, ACH returns simulated", at: 2000, done: "Deployed" },
               { icon: <Icon name="flag" size={14} />, label: "Release behind a flag", detail: "Three pilot companies first", at: 2600, done: "Released" },
@@ -504,7 +504,7 @@ export const COMBOS_G: Record<string, Demo> = {
               { k: "Payments to payee", v: "Held", to: "Sent to account on file", at: 2600 },
             ]}
             timeline={[
-              { icon: "mail", title: "Email asks to change the supplier's bank", when: "Tue 9:02 AM", body: "From a lookalike domain" },
+              { icon: "mail", title: "Email asks to change the supplier’s bank", when: "Tue 9:02 AM", body: "From a lookalike domain" },
               { icon: "lock", title: "Change entered; payments held", when: "Tue 9:10 AM", tone: "info" },
               { icon: "phone", title: "Call-back: the supplier made no change", when: "Tue 11:24 AM", tone: "bad", tag: "Fraud attempt", at: 1000 },
               { icon: "x", title: "Change rejected by the owner", when: "Tue 11:30 AM", at: 1600 },
@@ -520,7 +520,7 @@ export const COMBOS_G: Record<string, Demo> = {
   /* Small-business 401(k) plans: the content board with compliance on every card, a guide published with its approval and archive, then a CPA partner's referrals. */
   "content-marketing/fintech": {
     tagline: "Clear and cleared.",
-    label: "Content marketing demonstration: a 401(k) provider's content board with compliance review, a state mandate guide published with its disclosure, approval and archive, and plans referred by an accounting firm",
+    label: "Content marketing demonstration: a 401(k) provider’s content board with compliance review, a state mandate guide published with its disclosure, approval and archive, and plans referred by an accounting firm",
     identity: { mark: "B", name: "Brimvale", line: "401(k) plans · Milwaukee", color: "#7a2f45" },
     scenes: [
       {
@@ -556,7 +556,7 @@ export const COMBOS_G: Record<string, Demo> = {
               },
               {
                 name: "Live, archived",
-                cards: [{ title: "Accountant's checklist for a first plan", owner: "Compliance", note: "Archived copy kept" }],
+                cards: [{ title: "Accountant’s checklist for a first plan", owner: "Compliance", note: "Archived copy kept" }],
               },
             ]}
             side={{
@@ -627,7 +627,7 @@ export const COMBOS_G: Record<string, Demo> = {
             ]}
             timeline={[
               { icon: "doc", title: "Read the state mandate guide", when: "Oct 6" },
-              { icon: "mail", title: "Shared it in the firm's client newsletter", when: "Oct 14", tone: "info" },
+              { icon: "mail", title: "Shared it in the firm’s client newsletter", when: "Oct 14", tone: "info" },
               { icon: "calendar", title: "Bakery client, 14 staff, booked a call from the link", when: "Oct 15", tone: "info", at: 1400 },
               { icon: "check", title: "Plan started: bakery client", when: "Nov 20", tone: "good", tag: "Plan started", at: 2600 },
             ]}

@@ -87,7 +87,7 @@ export const COMBOS_E: Record<string, Demo> = {
   /* Warehouse software for third-party logistics: the editorial board fed by sales calls, a guide through expert review, then pipeline in the CRM. */
   "content-marketing/b2b-saas": {
     tagline: "Written with experts.",
-    label: "Content marketing demonstration: a warehouse software company's editorial board, a guide in review with its sales engineer, and pipeline from content in the CRM",
+    label: "Content marketing demonstration: a warehouse software company’s editorial board, a guide in review with its sales engineer, and pipeline from content in the CRM",
     identity: { mark: "T", name: "Trundlewick", line: "Warehouse software for 3PLs", color: "#8f3f17" },
     scenes: [
       {
@@ -143,7 +143,7 @@ export const COMBOS_E: Record<string, Demo> = {
       {
         key: "draft",
         label: "Draft",
-        caption: "The engineer's example, not filler",
+        caption: "The engineer’s example, not filler",
         duration: 5200,
         view: (
           <Doc
@@ -152,7 +152,7 @@ export const COMBOS_E: Record<string, Demo> = {
             blocks={[
               { kind: "meta", runs: ["Draft 2 · for review by the sales engineer and the sales lead"] },
               { kind: "h1", runs: ["How 3PLs bill for storage: per pallet, per bin or per cubic foot"] },
-              { kind: "p", runs: [{ del: "In today's fast-moving logistics world, billing matters more than ever.", at: 1000 }, { ins: "Most 3PLs charge for storage one of three ways, and each one suits a different kind of client.", at: 1200 }] },
+              { kind: "p", runs: [{ del: "In today’s fast-moving logistics world, billing matters more than ever.", at: 1000 }, { ins: "Most 3PLs charge for storage one of three ways, and each one suits a different kind of client.", at: 1200 }] },
               { kind: "h2", runs: ["One client, three invoices"] },
               { kind: "p", runs: ["A furniture brand storing 140 pallets of slow sellers, billed each way. ", { ins: "Per cubic foot charged the most; per pallet hid half the empty rack space.", at: 2200 }] },
               { kind: "li", runs: [{ hi: "Screen: a storage billing rule in Trundlewick", at: 2700 }] },
@@ -160,7 +160,7 @@ export const COMBOS_E: Record<string, Demo> = {
             ]}
             comments={[
               { who: "Sales engineer", color: "#ecdccf", role: "Reviewer", text: "Open with the three methods. Nobody on a call ever asks about the logistics world.", at: 800, resolve: 1900 },
-              { who: "Sales engineer", color: "#ecdccf", role: "Reviewer", text: "Use the furniture client from the Ohio call. It's the example that convinces people.", at: 2000, resolve: 2900 },
+              { who: "Sales engineer", color: "#ecdccf", role: "Reviewer", text: "Use the furniture client from the Ohio call. It’s the example that convinces people.", at: 2000, resolve: 2900 },
               { who: "Sales lead", color: "#dfe3ea", role: "Reviewer", text: "Reps will send this after discovery. The sample invoice is the right next step.", at: 3500 },
             ]}
           />
@@ -208,7 +208,7 @@ export const COMBOS_E: Record<string, Demo> = {
   /* A feature-flag tool for engineering teams: onboarding that branches on the SDK, consent sorted by country, then trials to paid. */
   "email-marketing/b2b-saas": {
     tagline: "Triggered by usage.",
-    label: "Email demonstration: a developer tool's trial onboarding triggered by product events, consent for sign-ups by country, and trials followed to paid workspaces",
+    label: "Email demonstration: a developer tool’s trial onboarding triggered by product events, consent for sign-ups by country, and trials followed to paid workspaces",
     identity: { mark: "L", name: "Lanyx", line: "Feature flags · lanyx.example", color: "#0f6b5e" },
     scenes: [
       {
@@ -239,7 +239,7 @@ export const COMBOS_E: Record<string, Demo> = {
       {
         key: "consent",
         label: "Consent",
-        caption: "Marketing only where it's allowed",
+        caption: "Marketing only where it’s allowed",
         duration: 5000,
         view: (
           <Sheet
@@ -249,13 +249,13 @@ export const COMBOS_E: Record<string, Demo> = {
             wide={[1]}
             rows={[
               ["Payments startup, 12 engineers", "United States", "Opt-out link", "Onboarding, news"],
-              ["Retail platform, 40 engineers", "Germany", { v: "Box pre-ticked", to: "Unticked, not given", at: 1300, tone: "warn", cue: true }, { v: "Onboarding, news", to: "Onboarding only", at: 1600 }],
-              ["Game studio, 8 engineers", "France", { v: "Ticked by user", tone: "good" }, "Onboarding, news"],
+              ["Retail platform, 40 engineers", "Germany", { v: "Box pre-checked", to: "Unchecked, not given", at: 1300, tone: "warn", cue: true }, { v: "Onboarding, news", to: "Onboarding only", at: 1600 }],
+              ["Game studio, 8 engineers", "France", { v: "Checked by user", tone: "good" }, "Onboarding, news"],
               ["Freight software, 25 engineers", "Canada", { v: "Not asked", to: "Express consent asked", at: 2400 }, { v: "Onboarding, news", to: "Onboarding only", at: 2600 }],
             ]}
             formulas={[
               { cell: "C3", text: "=IF(EU_OR_UK(B3), CONSENT_BOX(A3), \"opt-out\")", at: 0 },
-              { cell: "C3", text: "Unticked, not given", at: 1300 },
+              { cell: "C3", text: "Unchecked, not given", at: 1300 },
               { cell: "D5", text: "Onboarding only until consent", at: 2600 },
             ]}
             tabs={["This week", "Consent log", "Suppressed"]}
@@ -316,7 +316,7 @@ export const COMBOS_E: Record<string, Demo> = {
   /* Help desk software: where larger teams leave the sign-up, a card test judged on paid workspaces, then the pricing page after the changes. */
   "cro/b2b-saas": {
     tagline: "Paid, not sign-ups.",
-    label: "Conversion demonstration: a help desk company's pricing-to-paid funnel by team size, a trial test judged on paid workspaces, and the results with security reviews",
+    label: "Conversion demonstration: a help desk company’s pricing-to-paid funnel by team size, a trial test judged on paid workspaces, and the results with security reviews",
     identity: { mark: "Q", name: "Quelby", line: "Help desk software", color: "#9d1f4f" },
     scenes: [
       {
@@ -338,7 +338,7 @@ export const COMBOS_E: Record<string, Demo> = {
               { label: "Connected an inbox", a: 10, b: 3 },
               { label: "Paid within 30 days", a: 4, b: 1 },
             ]}
-            leak={{ step: 2, text: "Larger teams stop at the card field. Their next step is a security review, and the form can't start one.", at: 1600 }}
+            leak={{ step: 2, text: "Larger teams stop at the card field. Their next step is a security review, and the form can’t start one.", at: 1600 }}
           />
         ),
       },
@@ -402,7 +402,7 @@ export const COMBOS_E: Record<string, Demo> = {
   /* Fleet maintenance software: a score with fit and usage apart, routing that checks the account first, then the handoff a rep accepts. */
   "marketing-automation/b2b-saas": {
     tagline: "Handoffs with context.",
-    label: "Marketing automation demonstration: a fleet software company's lead score, the routing run that hands a trial to sales, and the accepted handoff in the CRM",
+    label: "Marketing automation demonstration: a fleet software company’s lead score, the routing run that hands a trial to sales, and the accepted handoff in the CRM",
     identity: { mark: "K", name: "Kerfield", line: "Fleet maintenance software", color: "#7a4e0e" },
     scenes: [
       {
@@ -500,7 +500,7 @@ export const COMBOS_E: Record<string, Demo> = {
   /* A credit-builder card with savings: rates and the partner bank placed in the builder, an accessibility audit of the application, then launch with no personal data in analytics. */
   "web-design/fintech": {
     tagline: "Disclosures by design.",
-    label: "Web design demonstration: a fintech's card page built with its rates, terms and partner bank, an accessibility audit of the application and a launch checked in analytics",
+    label: "Web design demonstration: a fintech’s card page built with its rates, terms and partner bank, an accessibility audit of the application and a launch checked in analytics",
     identity: { mark: "R", name: "Renwyck", line: "Card and savings app", color: "#2b4c7e" },
     scenes: [
       {

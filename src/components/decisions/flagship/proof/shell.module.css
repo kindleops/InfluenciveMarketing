@@ -16,9 +16,6 @@
     linear-gradient(180deg, #0d0d18, #15163a 46%, #191839 74%, #0b0b0f);
 }
 
-.hero .tone {
-  color: #b9b7d6;
-}
 .hero .lead {
   color: rgb(240 239 250 / 0.88);
 }

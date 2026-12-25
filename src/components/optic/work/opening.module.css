@@ -18,12 +18,19 @@
   width: fit-content;
   pointer-events: auto;
 }
+/* Above the title, whose tall letters would otherwise catch the clicks meant for it. */
+.copy > nav {
+  position: relative;
+  z-index: 1;
+}
 .copy h1 {
   margin: 0.05em 0 0 -0.035em;
 }
 .copy h1 + p {
-  max-width: 27ch;
-  margin-top: clamp(1.25rem, 0.9rem + 1.2vw, 2.1rem);
+  /* In ems: a ch is wider in the stand-in font, and the lines must break alike in both. */
+  max-width: 17em;
+  /* From the foot of the title's g, which hangs far below its line. */
+  margin-top: clamp(1.6rem, 1.15rem + 2vw, 3.4rem);
 }
 .copy > div {
   margin-top: clamp(1.4rem, 1.1rem + 1vw, 2rem);
@@ -104,7 +111,7 @@
 .ring polygon {
   fill: none;
   stroke: var(--focus);
-  stroke-width: 5;
+  stroke-width: 2.5;
   stroke-linejoin: round;
   vector-effect: non-scaling-stroke;
 }
@@ -115,14 +122,14 @@
   display: none;
 }
 
-@media (min-width: 860px) and (max-width: 1239px) {
+@media (min-width: 53.75em) and (max-width: 77.4375em) {
   .frame {
     --from: 0.6;
   }
 }
 
 /* A phone gets its own photograph: the title in the dark above, the phone in the hand below. */
-@media (max-width: 859px) {
+@media (max-width: 53.6875em) {
   .hero {
     display: block;
     min-height: 0;
@@ -167,5 +174,12 @@
   }
   .sign {
     transition: none;
+  }
+}
+/* In the reader's own colors the photograph keeps the dark it fades into. */
+@media (min-width: 53.75em) and (forced-colors: active) {
+  .picture {
+    background: #03040a;
+    forced-color-adjust: none;
   }
 }

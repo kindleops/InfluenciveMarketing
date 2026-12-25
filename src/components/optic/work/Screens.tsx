@@ -1,6 +1,7 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState, type CSSProperties, type KeyboardEvent, type PointerEvent } from "react";
+import { useCallback, useEffect, useRef, useState, type CSSProperties, type KeyboardEvent, type PointerEvent, type SyntheticEvent } from "react";
+import { getLenis } from "@/components/system/SmoothScroll";
 import { prefersReducedMotion } from "@/lib/motion";
 import { useMediaQuery } from "@/lib/useMediaQuery";
 import o from "../optic.module.css";
@@ -10,7 +11,8 @@ import type { Picture } from "./shots";
 /*
  * All ten screens, one at a time, as wide as the page. The rail is the order
  * an agreement and its tools follow. The frame never changes size, so moving
- * along the rail moves nothing else. On a phone the screen that has a phone
+ * along the rail moves nothing else, and a new picture dissolves over the
+ * last: what two steps share stands still. On a phone the screen that has a phone
  * capture shows it at life size, and the others show the part that matters,
  * also at life size. Links elsewhere on the page can open a screen by name:
  * #screen-read, #screen-executed and so on.
@@ -22,14 +24,16 @@ export type Step = {
   caption: string;
   shot: Picture;
   mobile?: Picture;
-  /** The top left corner of the part a phone shows at life size, in capture pixels; then the same for a tablet. */
+  /** The top left corner of the part a phone shows at life size, in capture pixels; then the same for a tablet, or its right side. */
   hand: [number, number];
-  lap: [number, number];
+  lap: [number | "right", number];
   /** Keep the bottom of the capture in view rather than its top. */
   foot?: boolean;
+  /** The same for the phone's own capture: what the step is about stands in its lower half. */
+  low?: boolean;
 };
 
-const HAND = "(max-width: 599px)";
+const HAND = "(max-width: 37.4375em)";
 const slug = (t: string) => t.toLowerCase();
 const Arrow = ({ back }: { back?: boolean }) => (
   <svg viewBox="0 0 14 14" aria-hidden="true">
@@ -37,8 +41,36 @@ const Arrow = ({ back }: { back?: boolean }) => (
   </svg>
 );
 
+type Layer = { n: number; id: number };
+const FIRST: { top: Layer; under: Layer | null; here: boolean } = { top: { n: 0, id: 0 }, under: null, here: true };
+
+/** One picture on its own layer. A new one waits unseen until it has arrived. */
+function Shot({ step, hand, first, state, onHere }: { step: Step; hand: boolean; first: boolean; state?: "wait" | "in" | "under"; onHere: () => void }) {
+  const [x, y] = step.lap;
+  const onLoad = (e: SyntheticEvent<HTMLImageElement>) => void e.currentTarget.decode().then(onHere, onHere);
+  return (
+    <div
+      className={s.shot}
+      data-state={state}
+      data-hand={step.mobile ? "whole" : "part"}
+      data-low={step.low ? "" : undefined}
+      data-foot={step.foot ? "" : undefined}
+      data-mid={y >= 400 ? "" : undefined}
+      style={{ "--hx": `${-step.hand[0]}px`, "--hy": `${-step.hand[1]}px`, "--lx": x === "right" ? "100%" : `${-x}px`, "--ly": `${-y}px` } as CSSProperties}
+      aria-hidden={state === "under" || undefined}
+    >
+      <picture>
+        {step.mobile && <source media={HAND} srcSet={step.mobile.src} />}
+        {/* A plain img: the capture is placed by hand, at its own pixels. */}
+        <img src={step.shot.src} alt={(hand && step.mobile ? step.mobile : step.shot).alt} loading={first ? "lazy" : "eager"} decoding="async" draggable={false} onLoad={onLoad} onError={onHere} />
+      </picture>
+    </div>
+  );
+}
+
 export function Screens({ steps }: { steps: Step[] }) {
-  const [at, setAt] = useState(0);
+  const [view, setView] = useState(FIRST);
+  const at = view.top.n;
   const last = steps.length - 1;
   const rail = useRef<HTMLOListElement>(null);
   const root = useRef<HTMLDivElement>(null);
@@ -46,7 +78,15 @@ export function Screens({ steps }: { steps: Step[] }) {
   const seen = useRef(false);
   const hand = useMediaQuery(HAND);
 
-  const go = useCallback((n: number) => setAt(Math.max(0, Math.min(last, n))), [last]);
+  const go = useCallback(
+    (to: number) =>
+      setView((v) => {
+        const n = Math.max(0, Math.min(last, to));
+        return n === v.top.n ? v : { top: { n, id: v.top.id + 1 }, under: v.here ? v.top : v.under, here: false };
+      }),
+    [last],
+  );
+  const arrive = (id: number) => setView((v) => (v.top.id === id && !v.here ? { ...v, here: true } : v));
 
   /* The neighbors are fetched before they are asked for, once the rail is near. */
   const fetchNear = useCallback(
@@ -75,15 +115,22 @@ export function Screens({ steps }: { steps: Step[] }) {
     return () => io.disconnect();
   }, [at, fetchNear]);
 
-  /* A link that names a screen opens it. */
+  /*
+   * A link that names a screen opens it. A click lands where the address
+   * would: the smooth scrolling takes 88px off every jump inside a page, so
+   * this page's own links are sent to the exact place a frame later.
+   */
   useEffect(() => {
     const open = (hash: string) => {
       const n = steps.findIndex((p) => hash === `#screen-${slug(p.station)}`);
-      if (n >= 0) setAt(n);
+      if (n >= 0) go(n);
     };
     const onClick = (e: MouseEvent) => {
-      const a = (e.target as Element | null)?.closest?.('a[href^="#screen-"]');
-      if (a) open(a.getAttribute("href") ?? "");
+      const hash = (e.target as Element | null)?.closest?.('main a[href^="#"]')?.getAttribute("href");
+      const target = hash && document.getElementById(hash.slice(1));
+      if (!target) return;
+      open(hash);
+      requestAnimationFrame(() => getLenis()?.scrollTo(target, { offset: 0 }));
     };
     const raf = requestAnimationFrame(() => open(window.location.hash));
     document.addEventListener("click", onClick);
@@ -91,7 +138,7 @@ export function Screens({ steps }: { steps: Step[] }) {
       cancelAnimationFrame(raf);
       document.removeEventListener("click", onClick);
     };
-  }, [steps]);
+  }, [steps, go]);
 
   /* On a phone the rail is longer than the screen: keep the current name in view, without moving the page. */
   useEffect(() => {
@@ -148,20 +195,10 @@ export function Screens({ steps }: { steps: Step[] }) {
           </button>
         </div>
       </div>
-      <div
-        className={s.frame}
-        data-hand={step.mobile ? "whole" : "part"}
-        data-foot={step.foot ? "" : undefined}
-        style={{ "--hx": `${-step.hand[0]}px`, "--hy": `${-step.hand[1]}px`, "--lx": `${-step.lap[0]}px`, "--ly": `${-step.lap[1]}px` } as CSSProperties}
-        onPointerDown={down}
-        onPointerUp={up}
-        onPointerCancel={() => (from.current = null)}
-      >
-        <picture key={step.station}>
-          {step.mobile && <source media={HAND} srcSet={step.mobile.src} />}
-          {/* A plain img: the capture is placed by hand, at its own pixels. */}
-          <img src={step.shot.src} alt={(hand && step.mobile ? step.mobile : step.shot).alt} loading="lazy" decoding="async" draggable={false} />
-        </picture>
+      <div className={s.frame} onPointerDown={down} onPointerUp={up} onPointerCancel={() => (from.current = null)}>
+        {[view.top, view.under].map(
+          (l, i) => l && <Shot key={l.id} step={steps[l.n]} hand={hand} first={!l.id} state={i ? "under" : !l.id ? undefined : view.here ? "in" : "wait"} onHere={() => arrive(l.id)} />,
+        )}
       </div>
     </div>
   );

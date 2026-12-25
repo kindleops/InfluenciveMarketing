@@ -42,7 +42,6 @@ export default async function PlaybookPage({ params }: Props) {
       {p.faqs && p.faqs.length > 0 && <JsonLd data={faqLd(p.faqs)} />}
       <ArticleTemplate
         trail={[{ name: "Home", path: "/" }, { name: "Playbooks", path: "/playbooks" }]}
-        kicker={[<b key="k">Playbook</b>]}
         title={p.title}
         dek={p.dek}
         meta={[`${minutes} min read`, <time key="t" dateTime={p.updated}>Updated {fmtDate(p.updated)}</time>]}

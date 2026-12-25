@@ -150,7 +150,12 @@ export const STORE: WorkDay = {
       minutes: 11,
       person: "Changes it to water resistant and cuts the line about all-day rain.",
       lesson: "Say water resistant unless the sheet says waterproof.",
-      after: { sure: 99 },
+      after: {
+        sure: 99,
+        reads: "Two claims the supplier sheet does not support.",
+        would: "Write water resistant, cut the line about all-day rain, and publish.",
+        risk: "A page that undersells the jacket.",
+      },
     },
     {
       id: "damage",
@@ -173,7 +178,12 @@ export const STORE: WorkDay = {
       patience: 420,
       gone: "Nobody replied before the shipping cutoff.",
       lesson: "When a date is given, choose the shipping that meets it.",
-      after: { sure: 99 },
+      after: {
+        sure: 99,
+        reads: "Damage in transit, and a trip that starts on Friday.",
+        would: "Send a replacement overnight, so it arrives before they leave.",
+        risk: "Overnight shipping nobody needed.",
+      },
     },
     {
       id: "card",
@@ -219,7 +229,12 @@ export const STORE: WorkDay = {
       minutes: 9,
       person: "Accepts it and offers a fitting call before the next pair.",
       lesson: "Two sizes of one product is a fitting problem. Offer help.",
-      after: { sure: 76 },
+      after: {
+        sure: 76,
+        reads: "A boot that does not fit, for the third time.",
+        would: "Accept the return and offer a fitting call before the next pair.",
+        risk: "The cost of one more return.",
+      },
     },
     {
       id: "angry",

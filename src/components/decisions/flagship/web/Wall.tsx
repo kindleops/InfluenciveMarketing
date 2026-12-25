@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useId, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type MouseEvent, type PointerEvent } from "react";
+import { useCallback, useEffect, useId, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type FocusEvent, type MouseEvent, type PointerEvent } from "react";
 import { BUDGET, CROPS, JOBS, LIMIT, TALL, blocked, changed, compose, draftPage, keeps, moved, open, position, readHead, size, start, step, take, tokensOf, weigh, type State } from "./model";
 import { Page } from "./Page";
 import { glide } from "./glide";
@@ -68,6 +68,8 @@ export function Wall({ site }: { site: Site }) {
   const [tour, setTour] = useState<"wait" | "on" | "held" | "off">("wait");
   const [head, setHead] = useState<{ lines: number } | null>(null);
 
+  /** How far a phone had walked along the wall when it went up to a page, px. */
+  const [walked, setWalked] = useState(0);
   /** The wall's own height, kept while the stage inside it changes size, px. */
   const [keep, setKeep] = useState<number | null>(null);
 
@@ -77,6 +79,7 @@ export function Wall({ site }: { site: Site }) {
   const note = useRef<HTMLDivElement>(null);
   const said = useRef<HTMLParagraphElement>(null);
   const opener = useRef<HTMLElement | null>(null);
+  const leave = useRef<HTMLButtonElement>(null);
   const timer = useRef(0);
   /** What the page may do by itself, as it stands now. */
   const act = useRef<(a: "open" | "choose" | "send" | "back") => void>(() => {});
@@ -169,8 +172,15 @@ export function Wall({ site }: { site: Site }) {
     const id = requestAnimationFrame(aim);
     return () => cancelAnimationFrame(id);
   }, [asPhone, aim, draft?.page]);
+  useEffect(() => {
+    if (view.at === "page") leave.current?.focus({ preventScroll: true });
+  }, [view]);
   /* ---- Requests ------------------------------------------------------------------------- */
   const hush = () => setTour((t) => (t === "off" ? t : "off"));
+  /** A keyboard at work on the wall has it to itself, except on the one control that stops the show. */
+  const onFocus = (e: FocusEvent) => {
+    if (e.target.matches(":focus-visible") && !e.target.hasAttribute("data-pause")) hush();
+  };
   const hold = () => {
     if (view.at === "wall") setKeep(inner.current?.offsetHeight ?? null);
   };
@@ -197,7 +207,8 @@ export function Wall({ site }: { site: Site }) {
     opener.current?.focus({ preventScroll: true });
   };
   const send = () => {
-    if (!job || !draft || blocked(site, job, draft, live)) return;
+    if (!job || !draft || sent || blocked(site, job, draft, live)) return;
+    window.clearTimeout(timer.current);
     setSent(true);
     timer.current = window.setTimeout(() => {
       const list = changed(site, live, draft);
@@ -274,7 +285,7 @@ export function Wall({ site }: { site: Site }) {
   useEffect(() => {
     const el = stage.current;
     if (!el || tour === "off" || tour === "held") return;
-    if (matchMedia("(prefers-reduced-motion: reduce), (max-width: 699px)").matches) return;
+    if (matchMedia("(prefers-reduced-motion: reduce), (max-width: 43.6875em)").matches) return;
     if (tour === "wait") {
       const io = new IntersectionObserver(([e]) => e?.isIntersecting && setTour((t) => (t === "wait" ? "on" : t)), { threshold: 0.6 });
       io.observe(el);
@@ -313,7 +324,7 @@ export function Wall({ site }: { site: Site }) {
   const line = lens === "act" ? { say: "Every page asks for one thing.", then: "One button to a page, where a thumb expects it, and nothing else is dressed like a button." } : lens === "weight" ? { say: `${count(total, "page", "pages")}, and the heaviest is ${size(heavy)}.`, then: `The limit is ${BUDGET} KB. It is checked when a page is sent for review, so a new page cannot make the site slower.` } : log ? log : { say: idle, then: "A page is made of records. Change the record and every page that uses it follows." };
 
   return (
-    <div className={s.wall} data-view={view.at} data-lens={lens} onKeyDown={(e) => e.key === "Escape" && view.at !== "wall" && !sent && (hush(), back())}>
+    <div className={s.wall} data-view={view.at} data-lens={lens} onFocus={onFocus} onKeyDown={(e) => e.key === "Escape" && view.at !== "wall" && !sent && (hush(), back())}>
       <div ref={inner} className={s.inner} data-up={view.at !== "wall" || undefined} style={keep && view.at !== "wall" ? { minHeight: keep } : undefined}>
       <div className={s.top}>
         <div className={s.said}>
@@ -339,7 +350,7 @@ export function Wall({ site }: { site: Site }) {
           </button>
         </div>
         {tour === "on" || tour === "held" ? (
-          <button type="button" className={s.pause} onClick={() => setTour((t) => (t === "on" ? "held" : "on"))}>
+          <button type="button" className={s.pause} data-pause="" onClick={() => setTour((t) => (t === "on" ? "held" : "on"))}>
             {tour === "on" ? "Pause" : "Play"}
           </button>
         ) : null}
@@ -369,6 +380,7 @@ export function Wall({ site }: { site: Site }) {
                         hush();
                         hold();
                         land();
+                        setWalked(stage.current?.scrollLeft ?? 0);
                         setView({ at: "page", id, y: e.detail ? (e.clientY - r.top) / r.height : 0 });
                       }}
                     />
@@ -396,8 +408,8 @@ export function Wall({ site }: { site: Site }) {
           </div>
         </div>
         {view.at === "page" ? (
-          <div className={s.bar}>
-            <button type="button" autoFocus onClick={() => { hush(); back(); }}>
+          <div className={s.bar} style={{ marginLeft: walked }}>
+            <button ref={leave} type="button" onClick={() => { hush(); back(); }}>
               Step back
             </button>
             <span>

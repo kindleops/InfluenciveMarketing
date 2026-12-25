@@ -271,7 +271,7 @@ export function CommandCenter({ crumbs, lead, primary, secondary }: { crumbs: { 
         </div>
 
         <h1 id="page-title" className={c.title}>
-          <span className={c.kicker}>Delivered is the start.</span> <span className={c.big}>Running well is the job.</span>
+          Managed services for everything we build
         </h1>
 
         <div className={c.side}>

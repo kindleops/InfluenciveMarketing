@@ -2,9 +2,14 @@
 .room {
   padding-bottom: 0 !important;
   /* The photographed button lands here with the whole step in view, so the
-     site's own offsets are taken back: the page's, and the 88px its smooth
-     scrolling adds. */
-  scroll-margin-top: calc(-88px - var(--header-h, 4rem) - var(--space-5, 2rem));
+     site's own offset is taken back. */
+  scroll-margin-top: calc(-1 * (var(--header-h, 4rem) + var(--space-5, 1.5rem)));
+}
+/* On a low screen it lands a little further down, so the button is in view with its statement. */
+@media (min-width: 53.75em) and (max-height: 50em) {
+  .room {
+    scroll-margin-top: calc(-4.75rem - var(--header-h, 4rem) - var(--space-5, 1.5rem));
+  }
 }
 .sky {
   bottom: 0;
@@ -178,7 +183,7 @@
   margin-top: clamp(1.25rem, 1rem + 1vw, 2rem);
 }
 
-@media (min-width: 860px) {
+@media (min-width: 53.75em) {
   .stage {
     display: grid;
     grid-template-columns: minmax(0, 1fr) 414px;
@@ -195,7 +200,7 @@
     margin-right: clamp(0px, 4vw, 4.5rem);
   }
 }
-@media (min-width: 860px) and (max-width: 1099px) {
+@media (min-width: 53.75em) and (max-width: 68.6875em) {
   .words h2 {
     font-size: var(--t-headline);
   }
@@ -205,11 +210,15 @@
 }
 /* On a phone the phone is already in the hand, so the page becomes the screen,
    and the evening light stands behind its top edge. */
-@media (max-width: 859px) {
+@media (max-width: 53.6875em) {
+  /* The title clears the site's header when the page opens here. */
+  .room {
+    padding-top: 4.75rem !important;
+  }
   .phone {
     width: auto;
     max-width: 480px;
-    margin: 3.25rem auto 0;
+    margin: 2.25rem auto 0;
     padding: 0;
     border-radius: 28px 28px 0 0;
     background: none;
@@ -226,7 +235,7 @@
     padding-top: 6px;
   }
 }
-@media (max-width: 519px) {
+@media (max-width: 32.4375em) {
   .phone {
     width: 100vw;
     max-width: none;
@@ -234,15 +243,12 @@
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .room {
-    scroll-margin-top: calc(-1 * (var(--header-h, 4rem) + var(--space-5, 2rem)));
-  }
   .apply {
     transition: none;
   }
 }
 /* Where the sheet is as wide as the page, the light ends behind its top edge. */
-@media (max-width: 480px) {
+@media (max-width: 30em) {
   .room .sky {
     bottom: 34rem;
   }

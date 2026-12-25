@@ -417,7 +417,7 @@ function Journey({ ctx }: { ctx: Ctx }) {
 
   if (i === 1)
     return (
-      <Page i={1} date="Mon 8 Feb · 11:04" title="Booked direct, at the total price." lede="The price she sees is the price she pays. Her preferences travel with the reservation, and she ticks the box for email herself.">
+      <Page i={1} date="Mon 8 Feb · 11:04" title="Booked direct, at the total price." lede="The price she sees is the price she pays. Her preferences travel with the reservation, and she checks the box for email herself.">
         <dl className={s.ledger}>
           <div>
             <dt>Reservation</dt>

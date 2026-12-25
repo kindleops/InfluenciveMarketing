@@ -11,8 +11,8 @@ import s from "./IndustriesHero.module.css";
  * each cut as a swatch of the material its own page is drawn in (survey
  * plat, letterhead, dispatch board, release line, commerce cover, engraved
  * plate, redaction line, footnote, call band, appointment book, wall of
- * doors). Each swatch is a real link; hover or focus slides its thesis up
- * in its own ink. The twelfth cell is the key down to the full index.
+ * doors). Each swatch is a real link; hover or focus slides its page's own
+ * headline up in its own ink. The twelfth cell leads down to the full list.
  * Server-rendered, CSS-only motion: swatches are laid down once in order.
  */
 
@@ -128,7 +128,7 @@ export function IndustriesHero({
   indexHref,
 }: {
   crumbs: { name: string; path: string }[];
-  title: [string, string];
+  title: string;
   lead: string;
   swatches: IndustrySwatch[];
   indexHref: string;
@@ -141,12 +141,11 @@ export function IndustriesHero({
       <div className={`container ${s.inner}`}>
         <div className={s.top}>
           <HeroCrumbs crumbs={crumbs} />
-          <p className={s.mark}>Specimen index · {n} industries · one system</p>
         </div>
 
         <div className={s.band}>
           <h1 id="page-title" className={`${s.title} ${pm.ink} ${pm.rise}`}>
-            <span>{title[0]}</span> <span>{title[1]}</span>
+            {title}
           </h1>
           <div className={s.side}>
             <p className={s.lead}>{lead}</p>
@@ -166,9 +165,6 @@ export function IndustriesHero({
                   <span className={s.motif} aria-hidden="true">
                     {MOTIF[w.slug]}
                   </span>
-                  <span className={s.no} aria-hidden="true">
-                    {String(i + 1).padStart(2, "0")}
-                  </span>
                   <span className={s.name}>{w.name}</span>
                   <span className={s.thesis}>{w.thesis}</span>
                 </Link>
@@ -176,11 +172,10 @@ export function IndustriesHero({
             ))}
             <li>
               <a href={indexHref} className={s.key}>
-                <span className={s.keyHead}>Key</span>
                 <span className={s.keyBody}>
-                  <strong>Every page, one line each.</strong>
+                  <strong>What each page covers</strong>
                   <span>
-                    Browse all {n}
+                    All {n} in a list
                     <svg width="12" height="12" viewBox="0 0 14 14" fill="none" aria-hidden="true" focusable="false">
                       <path d="M7 1v11.2M2.2 7.6 7 12.4l4.8-4.8" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" />
                     </svg>

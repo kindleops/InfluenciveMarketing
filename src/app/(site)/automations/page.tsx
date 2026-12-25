@@ -6,16 +6,16 @@ import { Chapter, PillLinks } from "@/components/landing/Landing";
 import { FlowsHero } from "@/components/landing/heroes/FlowsHero";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { FLOWS } from "@/content/flows";
+import { capitalized, inWords } from "@/lib/words";
 import { breadcrumbLd } from "@/seo/jsonld";
 import { pageMetadata } from "@/seo/site";
 
 const description =
   "Example automations across real tools, by department, industry and stack: orders to QuickBooks, leads to HubSpot, AI-drafted replies and proposals.";
 
-const WORDS = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve", "thirteen", "fourteen", "fifteen", "sixteen", "seventeen", "eighteen", "nineteen", "twenty"];
 /** The library's size in words, so the copy stays true as flows are added. */
-const count = WORDS[FLOWS.length] ?? String(FLOWS.length);
-const Count = count[0].toUpperCase() + count.slice(1);
+const count = inWords(FLOWS.length);
+const Count = capitalized(count);
 
 export const metadata: Metadata = pageMetadata({ title: "Automation Examples Across Your Tools", description, path: "/automations" });
 
@@ -38,22 +38,21 @@ export default function AutomationsPage() {
         tools={new Set(FLOWS.flatMap((f) => f.steps.map((x) => x.sys.name)).filter((n) => n !== "Agent")).size}
       />
 
-      <Chapter id="theater" eyebrow="Played end to end" title={["Pick a flow.", "Watch it run."]} flush>
+      <Chapter id="theater" title="Pick a flow and watch it run" flush>
         <FlowTheater flows={FLOWS} label="Example automations" />
       </Chapter>
 
       <Chapter
         id="library"
-        eyebrow="The library"
-        title={[`${Count} flows,`, "step by step."]}
-        lead="Filter by department, industry, objective, tool or the problem you're trying to fix. Each card shows the steps, where a person stays in charge, and a way to start one like it."
+        title={`${Count} flows, step by step`}
+        lead="Filter by department, industry, objective, tool or the problem you’re trying to fix. Each card shows the steps, where a person stays in charge, and a way to start one like it."
         light
         tone="violet"
       >
         <FlowLibrary flows={FLOWS} />
       </Chapter>
 
-      <Chapter id="build" eyebrow="Build yours" title={["Your tools,", "your rules."]} lead="Every flow here is a starting shape. Yours will have its own systems, exceptions and approvals, and we build it to be logged, retried and owned by someone on your team.">
+      <Chapter id="build" title="Have one built for your tools" lead="Every flow here is a starting shape. Yours will have its own systems, exceptions and approvals, and we build it to be logged, retried and owned by someone on your team.">
         <PillLinks
           label="Where to go next"
           items={[

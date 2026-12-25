@@ -343,7 +343,7 @@ export function Experience() {
 function ViewTabs({ value, onChange }: { value: View; onChange: (v: View) => void }) {
   const tabs: { id: View; label: string }[] = [
     { id: "journey", label: "Order journey" },
-    { id: "merch", label: "Merchandiser's view" },
+    { id: "merch", label: "Merchandiser’s view" },
   ];
   const refs = useRef<(HTMLButtonElement | null)[]>([]);
   const onKey = (e: KeyboardEvent, n: number) => {

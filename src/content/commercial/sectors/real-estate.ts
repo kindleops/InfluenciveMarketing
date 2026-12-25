@@ -17,14 +17,14 @@ export const realEstate: IndustryPage = {
   updated: "2026-09-29",
   hero: {
     eyebrow: "Real estate",
-    title: ["Most buyers aren't ready yet.", "Be the name they remember when they are."],
+    title: ["Most buyers aren’t ready yet.", "Be the name they remember when they are."],
     lead:
-      "A home search can run for a year or more before anyone signs. We build real estate marketing for that timeline: owned audiences instead of rented portal leads, follow-up that doesn't give up, and reporting that counts closed transactions.",
+      "A home search can run for a year or more before anyone signs. We build real estate marketing for that timeline: owned audiences instead of rented portal leads, follow-up that doesn’t give up, and reporting that counts closed transactions.",
   },
   context: {
-    heading: "Five businesses share one industry label.",
+    heading: "Five businesses share one industry label",
     body: [
-      "A brokerage recruits agents while building a consumer brand. A team is usually one producing agent's reputation stretched across several people. A developer selling new construction has fixed inventory, a sales center and deadlines tied to financing. A luxury practice sells discretion and reach to a small pool of buyers, many of whom find property privately. A property manager markets to owners and investors, not tenants. Each buys marketing for different reasons and needs a different plan.",
+      "A brokerage recruits agents while building a consumer brand. A team is usually one producing agent’s reputation stretched across several people. A developer selling new construction has fixed inventory, a sales center and deadlines tied to financing. A luxury practice sells discretion and reach to a small pool of buyers, many of whom find property privately. A property manager markets to owners and investors, not tenants. Each buys marketing for different reasons and needs a different plan.",
       "What they share is a long, uneven path to closing. Most people who register or ask about a listing are months from a transaction, and many will work with whichever agent is still in touch when they move. That puts the CRM at the center: sources, saved searches and every conversation in one place, with follow-up that adapts to each person instead of a drip that ends after a few weeks.",
       "Advertising here carries legal weight. The federal Fair Housing Act prohibits ads that indicate a preference or limitation based on race, color, religion, sex, disability, familial status or national origin, and many states and cities protect more classes. Meta requires housing ads to run under a special ad category that removes targeting by age, gender and detailed location, and Google applies similar limits. State license law adds its own requirements, commonly that ads identify the supervising brokerage, and sometimes rules on team names or license numbers. We build campaigns inside those limits from the start.",
     ],
@@ -33,7 +33,7 @@ export const realEstate: IndustryPage = {
     {
       title: "Renting demand from the portals",
       detail:
-        "Portals deliver leads, but the audience and the price stay with the portal. Relying on them alone funds someone else's brand.",
+        "Portals deliver leads, but the audience and the price stay with the portal. Relying on them alone funds someone else’s brand.",
     },
     {
       title: "Follow-up that stops too early",
@@ -78,7 +78,7 @@ export const realEstate: IndustryPage = {
     },
     {
       q: "Should we stop paying for portal leads?",
-      a: "Not automatically. Compare each portal's cost per closing and per dollar of GCI with your owned channels, and keep the ones where the numbers hold.",
+      a: "Not automatically. Compare each portal’s cost per closing and per dollar of GCI with your owned channels, and keep the ones where the numbers hold.",
     },
     {
       q: "Do you work with developers and new construction?",

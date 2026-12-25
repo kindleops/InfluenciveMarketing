@@ -25,15 +25,15 @@ export const engineeringServices: ServicePage[] = [
     updated: "2026-10-21",
     hero: {
       eyebrow: "AI Automation",
-      title: ["Automate the work that eats the week.", "Use a model only where a rule can't do it."],
+      title: ["Automate the work that eats the week.", "Use a model only where a rule can’t do it."],
       lead:
-        "We find the repetitive operational work inside a company, from inboxes and intake forms to invoices, tickets and handoffs between systems, and automate it. Plain rules do the predictable parts. Language models handle the reading, sorting and drafting that rules can't, with a person approving anything that would be costly to get wrong.",
+        "We find the repetitive operational work inside a company, from inboxes and intake forms to invoices, tickets and handoffs between systems, and automate it. Plain rules do the predictable parts. Language models handle the reading, sorting and drafting that rules can’t, with a person approving anything that would be costly to get wrong.",
     },
     problem: {
       heading: "Most AI automation is a demo that never met real data.",
       body: [
         "The usual path starts with a tool, not a problem. Someone wires a chat model to a spreadsheet, it works on the five examples they tried, and it goes live. Then it meets the real inbox: scanned PDFs, forwarded threads, a customer who writes in two languages, an invoice with the total in the wrong box. Nobody measured how often it was right before launch, so nobody can say whether it is getting worse.",
-        "The second failure is using a model where a rule would do. If the logic is 'when a form arrives with this field set, create a record and notify this person', an if-statement is cheaper, faster, and right every time. Language models are probabilistic. They earn their cost on unstructured input, such as reading an email to work out what it is asking for, and they need checking when they do.",
+        "The second failure is using a model where a rule would do. If the logic is “when a form arrives with this field set, create a record and notify this person”, an if-statement is cheaper, faster, and right every time. Language models are probabilistic. They earn their cost on unstructured input, such as reading an email to work out what it is asking for, and they need checking when they do.",
         "Automation that lasts starts with a measured baseline of the work, a set of real examples with known correct answers, and a design that says which steps are rules, which are model calls, and where a person signs off. It logs every run, tracks what each run costs, and sends anything uncertain to a queue a named person works through. That is less exciting than a demo. It is also the version still running next year.",
       ],
     },
@@ -51,7 +51,7 @@ export const engineeringServices: ServicePage[] = [
       {
         title: "Integrations with your systems of record",
         detail:
-          "Connections to the CRM, help desk, accounting, scheduling or ERP tools you already use, through their APIs where they exist and through careful workarounds where they don't, so results land where your team already looks.",
+          "Connections to the CRM, help desk, accounting, scheduling or ERP tools you already use, through their APIs where they exist and through careful workarounds where they don’t, so results land where your team already looks.",
       },
       {
         title: "Rules first, models second",
@@ -66,7 +66,7 @@ export const engineeringServices: ServicePage[] = [
       {
         title: "Evaluation, logging and cost tracking",
         detail:
-          "A test set built from your real examples, run before launch and after every prompt or model change, with a log of each run's inputs, outputs and model spend so quality and cost are visible rather than guessed.",
+          "A test set built from your real examples, run before launch and after every prompt or model change, with a log of each run’s inputs, outputs and model spend so quality and cost are visible rather than guessed.",
       },
     ],
     approach: [
@@ -78,7 +78,7 @@ export const engineeringServices: ServicePage[] = [
       {
         title: "Prove it on real samples",
         detail:
-          "Build an evaluation set of labeled examples, including the awkward ones, and test candidate approaches against it. If accuracy isn't good enough for the stakes, we narrow the scope or recommend a rule-based design instead.",
+          "Build an evaluation set of labeled examples, including the awkward ones, and test candidate approaches against it. If accuracy isn’t good enough for the stakes, we narrow the scope or recommend a rule-based design instead.",
       },
       {
         title: "Build the narrow version",
@@ -109,7 +109,7 @@ export const engineeringServices: ServicePage[] = [
         "Operations, finance or support teams buried in repetitive reading, sorting and data entry",
         "Companies with clear, repeatable processes and enough volume to justify the build",
         "Leaders who want AI used carefully, with review and logs, rather than everywhere",
-        "Small businesses where one or two tasks consume a disproportionate share of someone's week",
+        "Small businesses where one or two tasks consume a disproportionate share of someone’s week",
       ],
       notFor: [
         "Anyone who wants a model to act on customers or money with no human checkpoint",
@@ -129,8 +129,8 @@ export const engineeringServices: ServicePage[] = [
         a: "It depends on how many tasks are in scope, how many systems they touch, how messy the input is and how much review the stakes demand. Running costs depend on volume and on the model used for each step. To estimate value, multiply how often the task happens by the minutes it takes and the loaded cost of that time. For example, if a task happens 400 times a month and takes 6 minutes, that is 40 hours a month to compare against build and running costs.",
       },
       {
-        q: "What's the difference between AI automation and ordinary automation?",
-        a: "Ordinary automation follows fixed rules: when this happens, do that. AI automation adds a model for steps that need reading or judgment, such as understanding what an email is asking for. Most good systems use both. The rules handle everything predictable, and the model handles only the part a rule can't.",
+        q: "What’s the difference between AI automation and ordinary automation?",
+        a: "Ordinary automation follows fixed rules: when this happens, do that. AI automation adds a model for steps that need reading or judgment, such as understanding what an email is asking for. Most good systems use both. The rules handle everything predictable, and the model handles only the part a rule can’t.",
       },
       {
         q: "What happens when the AI gets something wrong?",
@@ -138,11 +138,11 @@ export const engineeringServices: ServicePage[] = [
       },
       {
         q: "Is our data sent to an AI provider?",
-        a: "Only what a given step needs, and only to providers whose data terms you have approved. We review retention and training policies with you, strip or mask fields the model doesn't need, and can use models hosted in your own cloud account where policy requires it.",
+        a: "Only what a given step needs, and only to providers whose data terms you have approved. We review retention and training policies with you, strip or mask fields the model doesn’t need, and can use models hosted in your own cloud account where policy requires it.",
       },
       {
         q: "Do you work with small businesses?",
-        a: "Yes, when there's a clear task with enough volume to pay back. Smaller companies often get the most from a single well-built automation, such as intake or invoice handling, rather than a broad program.",
+        a: "Yes, when there’s a clear task with enough volume to pay back. Smaller companies often get the most from a single well-built automation, such as intake or invoice handling, rather than a broad program.",
       },
     ],
     related: {
@@ -170,7 +170,7 @@ export const engineeringServices: ServicePage[] = [
       "ai agent development cost",
       "custom ai agents for business",
     ],
-    updated: "2026-10-21",
+    updated: "2026-12-24",
     hero: {
       eyebrow: "AI Agents",
       title: ["Agents that finish the task.", "And stop when they should."],
@@ -181,8 +181,8 @@ export const engineeringServices: ServicePage[] = [
       heading: "An agent is only as good as its tools, its tests and its limits.",
       body: [
         "Agent demos are easy to make impressive. Give a capable model a browser and a vague goal, and it will do something that looks clever. Put that into production and the problems arrive quickly. It loops on a failed API call, picks the wrong customer record because two share a name, burns through model spend on a task that should have taken three steps, or confidently reports success on work it never did.",
-        "Most of those failures aren't about the model. They come from tools that return ambiguous results, permissions wider than the task needs, no ceiling on steps or spend, and no evaluation beyond someone trying it a few times. When something goes wrong there is often no trace of which tool was called with what arguments, so nobody can tell whether the fault was in the prompt, the data or the integration.",
-        "A production agent is closer to a carefully designed piece of software than to a prompt. It has a narrow job, tools with clear inputs and outputs, read and write permissions scoped to that job, a hard limit on steps and cost, a human approval step before irreversible actions, and a test suite of realistic tasks that it must pass before every release. Many problems pitched as agents are better solved by a fixed workflow with one model call in it, and we'll tell you when that's the case.",
+        "Most of those failures aren’t about the model. They come from tools that return ambiguous results, permissions wider than the task needs, no ceiling on steps or spend, and no evaluation beyond someone trying it a few times. When something goes wrong there is often no trace of which tool was called with what arguments, so nobody can tell whether the fault was in the prompt, the data or the integration.",
+        "A production agent is closer to a carefully designed piece of software than to a prompt. It has a narrow job, tools with clear inputs and outputs, read and write permissions scoped to that job, a hard limit on steps and cost, a human approval step before irreversible actions, and a test suite of realistic tasks that it must pass before every release. Many problems pitched as agents are better solved by a fixed workflow with one model call in it, and we’ll tell you when that’s the case.",
       ],
     },
     included: [
@@ -226,7 +226,7 @@ export const engineeringServices: ServicePage[] = [
       {
         title: "Build the evaluation set",
         detail:
-          "Collect real cases, including edge cases and adversarial ones, with the expected outcome for each. This set is the definition of 'working' and is agreed before significant build time is spent.",
+          "Collect real cases, including edge cases and adversarial ones, with the expected outcome for each. This set is the definition of “working” and is agreed before significant build time is spent.",
       },
       {
         title: "Build tools and the loop",
@@ -277,12 +277,12 @@ export const engineeringServices: ServicePage[] = [
         a: "Build cost depends on how many tools the agent needs, how hard your systems are to integrate, how much retrieval is involved and how thorough the evaluation must be for the stakes. Running cost depends on how many runs you expect, how many steps each takes and which models you use. A useful estimate is runs per month times average model spend per run, plus hosting and the human time spent on approvals.",
       },
       {
-        q: "What's the difference between an AI agent and a chatbot?",
-        a: "A chatbot answers in conversation. An agent takes actions: it calls tools, reads and writes to systems, and works through several steps toward a goal. Many useful products sit between the two, such as an assistant that answers from your documents and can open a ticket when it can't help.",
+        q: "What’s the difference between an AI agent and a chatbot?",
+        a: "A chatbot answers in conversation. An agent takes actions: it calls tools, reads and writes to systems, and works through several steps toward a goal. Many useful products sit between the two, such as an assistant that answers from your documents and can open a ticket when it can’t help.",
       },
       {
         q: "Which models and frameworks do you use?",
-        a: "We choose per project. The major model providers, including OpenAI and Anthropic, support tool use through their APIs, and open-weight models can be self-hosted when data policy requires it. For orchestration we use plain code, the providers' own agent SDKs or frameworks such as LangGraph, depending on how much control over state and branching the agent needs.",
+        a: "We choose per project. The major model providers, including OpenAI and Anthropic, support tool use through their APIs, and open-weight models can be self-hosted when data policy requires it. For orchestration we use plain code, the providers’ own agent SDKs or frameworks such as LangGraph, depending on how much control over state and branching the agent needs.",
       },
       {
         q: "Can an agent make things up?",
@@ -290,7 +290,7 @@ export const engineeringServices: ServicePage[] = [
       },
       {
         q: "How do you keep an agent from doing something harmful?",
-        a: "By limiting what it can do in the first place. Each tool gets the narrowest permissions the task needs, irreversible actions require approval, runs have step and spend ceilings, and content the agent reads is treated as untrusted so instructions hidden in a document or email can't redirect it.",
+        a: "By limiting what it can do in the first place. Each tool gets the narrowest permissions the task needs, irreversible actions require approval, and runs have step and spend ceilings. Content the agent reads is treated as untrusted. No known defense stops every instruction hidden in a document or an email, so those limits contain what one could do.",
       },
     ],
     related: {
@@ -326,9 +326,9 @@ export const engineeringServices: ServicePage[] = [
     problem: {
       heading: "Workflows fail in the gaps nobody wrote down.",
       body: [
-        "Most companies already have automation. It's just scattered: a few dozen zaps built by whoever needed them, a script on someone's laptop, a scheduled export that a spreadsheet macro picks up. Each one made sense when it was built. Together they form a system nobody designed, with no map, no owner, and failures that surface only when a customer complains or month-end numbers don't reconcile.",
+        "Most companies already have automation. It’s just scattered: a few dozen zaps built by whoever needed them, a script on someone’s laptop, a scheduled export that a spreadsheet macro picks up. Each one made sense when it was built. Together they form a system nobody designed, with no map, no owner, and failures that surface only when a customer complains or month-end numbers don’t reconcile.",
         "The technical faults are predictable. An API times out and the step runs twice, creating duplicate invoices. A webhook is missed and an order never reaches fulfillment. A vendor renames a field and a workflow keeps running while writing blanks. A password rotates and everything stops, but the only alert goes to an inbox of someone who left last spring.",
-        "Durable process automation starts with a written map of the process as it really runs, exceptions included. Each workflow is idempotent, so a retry can't double-charge or double-create. Failures go to an error queue with a named owner rather than disappearing. Credentials live in one managed place. And someone can open a single document and see every automation, what it touches and who to call when it breaks.",
+        "Durable process automation starts with a written map of the process as it really runs, exceptions included. Each workflow is idempotent, so a retry can’t double-charge or double-create. Failures go to an error queue with a named owner rather than disappearing. Credentials live in one managed place. And someone can open a single document and see every automation, what it touches and who to call when it breaks.",
       ],
     },
     included: [
@@ -345,7 +345,7 @@ export const engineeringServices: ServicePage[] = [
       {
         title: "Workflow build",
         detail:
-          "Triggers, transformations, branching and integrations built and tested against real scenarios, with secrets kept in the platform's credential store and every workflow versioned so changes can be reviewed and rolled back.",
+          "Triggers, transformations, branching and integrations built and tested against real scenarios, with secrets kept in the platform’s credential store and every workflow versioned so changes can be reviewed and rolled back.",
       },
       {
         title: "Reliability engineering",
@@ -372,7 +372,7 @@ export const engineeringServices: ServicePage[] = [
       {
         title: "Redesign",
         detail:
-          "Simplify the process on paper before automating it. Remove redundant approvals and duplicate data entry, agree the rules for exceptions, and decide which steps stay with people.",
+          "Simplify the process on paper before automating it. Remove redundant approvals and duplicate data entry, agree on the rules for exceptions, and decide which steps stay with people.",
       },
       {
         title: "Choose and build",
@@ -400,7 +400,7 @@ export const engineeringServices: ServicePage[] = [
     ],
     fit: {
       for: [
-        "Operations teams retyping data between systems that don't talk to each other",
+        "Operations teams retyping data between systems that don’t talk to each other",
         "Companies whose existing zaps and scripts have grown into something nobody can map",
         "Businesses preparing to grow volume without growing headcount at the same rate",
         "Teams that want to own and maintain the automation themselves afterward",
@@ -462,19 +462,19 @@ export const engineeringServices: ServicePage[] = [
       "ai integration services",
       "ai chatbot development services",
     ],
-    updated: "2026-10-21",
+    updated: "2026-12-24",
     hero: {
       eyebrow: "Custom AI",
       title: ["Language models, grounded in your data.", "Tested before anyone depends on them."],
       lead:
-        "We build applications on large language models for the jobs off-the-shelf tools don't fit: an assistant that answers from your policies and contracts, extraction that turns documents into clean records, AI features inside your own product. The work is mostly engineering around the model: retrieval, permissions, evaluation and the interface people use.",
+        "We build applications on large language models for the jobs off-the-shelf tools don’t fit: an assistant that answers from your policies and contracts, extraction that turns documents into clean records, AI features inside your own product. The work is mostly engineering around the model: retrieval, permissions, evaluation and the interface people use.",
     },
     problem: {
       heading: "The model is the easy part.",
       body: [
-        "Calling a model API takes an afternoon. Making it useful on your data takes much more. A chatbot over your documents fails in ways that are hard to see at first: it retrieves the outdated version of a policy, cites a document the user isn't allowed to read, merges two similar products into one answer, or invents a clause when the right passage wasn't found. Each answer sounds equally sure of itself.",
-        "Most of these failures trace back to retrieval and data, not the model. Documents are split in places that cut a table in half. Search matches on words and misses meaning, or matches on meaning and misses an exact part number. Nobody built a test set, so nobody knows whether a prompt change improved answers or broke them. And sensitive data gets sent to an external API without anyone checking the provider's retention terms.",
-        "Good LLM development treats the model as one component among several. Ingestion is cleaned and kept current. Retrieval combines keyword and semantic search and respects the user's permissions. Answers cite their sources and say plainly when they don't know. A labeled evaluation set measures quality before launch and after every change. Fine-tuning comes later, if at all, once retrieval and prompting have been pushed as far as they go.",
+        "Calling a model API takes an afternoon. Making it useful on your data takes much more. A chatbot over your documents fails in ways that are hard to see at first: it retrieves the outdated version of a policy, cites a document the user isn’t allowed to read, merges two similar products into one answer, or invents a clause when the right passage wasn’t found. Each answer sounds equally sure of itself.",
+        "Most of these failures trace back to retrieval and data, not the model. Documents are split in places that cut a table in half. Search matches on words and misses meaning, or matches on meaning and misses an exact part number. Nobody built a test set, so nobody knows whether a prompt change improved answers or broke them. And sensitive data gets sent to an external API without anyone checking the provider’s retention terms.",
+        "Good LLM development treats the model as one component among several. Ingestion is cleaned and kept current. Retrieval combines keyword and semantic search and respects the user’s permissions. Answers cite their sources and say plainly when they don’t know. A labeled evaluation set measures quality before launch and after every change. Fine-tuning comes later, if at all, once retrieval and prompting have been pushed as far as they go.",
       ],
     },
     included: [
@@ -486,7 +486,7 @@ export const engineeringServices: ServicePage[] = [
       {
         title: "Permission-aware access",
         detail:
-          "Retrieval filtered by who is asking, mirroring the access rules in your source systems, so the assistant never surfaces a document the user couldn't open directly.",
+          "Retrieval filtered by who is asking, mirroring the access rules in your source systems, so the assistant never surfaces a document the user couldn’t open directly.",
       },
       {
         title: "Assistants and chatbots",
@@ -570,7 +570,7 @@ export const engineeringServices: ServicePage[] = [
       },
       {
         q: "Should we fine-tune a model on our data?",
-        a: "Usually not first. Fine-tuning changes how a model writes or behaves, but it is a poor way to teach it facts that change. Retrieval keeps answers current and traceable. Fine-tuning can help later for consistent formatting, tone or narrow classification tasks once there's enough labeled data.",
+        a: "Usually not first. Fine-tuning changes how a model writes or behaves, but it is a poor way to teach it facts that change. Retrieval keeps answers current and traceable. Fine-tuning can help later for consistent formatting, tone or narrow classification tasks once there’s enough labeled data, on an open-weight model or with a provider that offers it.",
       },
       {
         q: "Can the model run in our own cloud?",
@@ -578,7 +578,7 @@ export const engineeringServices: ServicePage[] = [
       },
       {
         q: "How do you stop the chatbot from making things up?",
-        a: "We can reduce it a lot but not eliminate it. Answers are grounded in retrieved passages, the model is instructed to say when it can't find support, citations are checked, and out-of-scope questions are declined. Where a wrong answer would be costly, a person reviews before it goes out.",
+        a: "We can reduce it a lot but not eliminate it. Answers are grounded in retrieved passages, the model is instructed to say when it can’t find support, citations are checked, and out-of-scope questions are declined. Where a wrong answer would be costly, a person reviews before it goes out.",
       },
       {
         q: "Do you integrate AI into existing software?",
@@ -608,7 +608,7 @@ export const engineeringServices: ServicePage[] = [
       "mvp development services",
       "custom software development company",
     ],
-    updated: "2026-10-21",
+    updated: "2026-12-24",
     hero: {
       eyebrow: "Web App Development",
       title: ["Software your team can own.", "Long after it ships."],
@@ -618,9 +618,9 @@ export const engineeringServices: ServicePage[] = [
     problem: {
       heading: "Most rebuilds are paying for shortcuts taken in the first build.",
       body: [
-        "Software projects rarely fail on the first day. They fail at the handover. The app works in the demo, but there are no tests, deploys happen from one developer's machine, the database schema grew by accident, and the only person who understands authentication has moved on. Every new feature takes longer than the last, until a rewrite looks cheaper than continuing.",
+        "Software projects rarely fail on the first day. They fail at the handover. The app works in the demo, but there are no tests, deploys happen from one developer’s machine, the database schema grew by accident, and the only person who understands authentication has moved on. Every new feature takes longer than the last, until a rewrite looks cheaper than continuing.",
         "The other common failure is building too much before learning anything. An MVP turns into a nine-month project with every feature anyone suggested, launched to users who wanted something narrower. Scope grew because nobody wrote down what the first release was for or what would count as evidence it was working.",
-        "Good product engineering is boring in the right places. The first release is small and aimed at a specific question. The stack is mainstream, so hiring and support are easy. There's a test suite, automated deploys, preview environments for every change, error tracking and a written record of the important decisions. When we leave, your team inherits a system it can read, run and change with confidence.",
+        "Good product engineering is boring in the right places. The first release is small and aimed at a specific question. The stack is mainstream, so hiring and support are easy. There’s a test suite, automated deploys, preview environments for every change, error tracking and a written record of the important decisions. When we leave, your team inherits a system it can read, run and change with confidence.",
       ],
     },
     included: [
@@ -659,7 +659,7 @@ export const engineeringServices: ServicePage[] = [
       {
         title: "Scope",
         detail:
-          "Agree the problem, the users and the smallest release that tests the core idea. Write down what is out of scope, the main technical risks and how we'll know the release is working.",
+          "Agree on the problem, the users and the smallest release that tests the core idea. Write down what is out of scope, the main technical risks and how we’ll know the release is working.",
       },
       {
         title: "Design and architect",
@@ -688,7 +688,7 @@ export const engineeringServices: ServicePage[] = [
       "Error rate and slowest pages in production",
       "Core Web Vitals on the key user flows",
       "Test coverage of critical business logic and paths",
-      "Activation and retention on the first release's core job",
+      "Activation and retention on the first release’s core job",
     ],
     fit: {
       for: [
@@ -698,7 +698,7 @@ export const engineeringServices: ServicePage[] = [
         "Organizations with an existing app that needs stabilizing before it can grow",
       ],
       notFor: [
-        "Projects where the full feature list is fixed and learning from users isn't wanted",
+        "Projects where the full feature list is fixed and learning from users isn’t wanted",
         "Anyone looking for the lowest hourly rate rather than a team that makes decisions",
         "Simple marketing sites, which a website build serves better than an application",
         "Teams unwilling to make time for weekly reviews of working software",
@@ -712,19 +712,19 @@ export const engineeringServices: ServicePage[] = [
     faqs: [
       {
         q: "How much does it cost to build a web app?",
-        a: "It depends mainly on the number of distinct user roles and core flows, the integrations involved, data and compliance requirements, and how polished the first release must be. The clearest way to estimate is to agree a narrow first release, size it in weeks of a small team's time, and multiply by that team's rate. Be wary of a fixed number given before scope is written down.",
+        a: "It depends mainly on the number of distinct user roles and core flows, the integrations involved, data and compliance requirements, and how polished the first release must be. The clearest way to estimate is to agree on a narrow first release, size it in weeks of a small team’s time, and multiply by that team’s rate. Be wary of a fixed number given before scope is written down.",
       },
       {
         q: "What stack do you use?",
-        a: "Usually TypeScript throughout, React and Next.js on the front end, Node.js on the back end and Postgres for data, hosted on a mainstream cloud platform. It's widely known, which makes hiring and handover easier. We'll use something else when your team or constraints call for it.",
+        a: "Usually TypeScript throughout, React and Next.js on the front end, Node.js on the back end and Postgres for data, hosted on a mainstream cloud platform. It’s widely known, which makes hiring and handover easier. We’ll use something else when your team or constraints call for it.",
       },
       {
         q: "What is an MVP, and how small should it be?",
-        a: "A minimum viable product is the smallest release that lets real users do the core job so you can learn whether it's worth building more. It should be small enough to ship quickly and complete enough that people use it for real. Leave out anything that doesn't help answer that question.",
+        a: "A minimum viable product is the smallest release that lets real users do the core job so you can learn whether it’s worth building more. It should be small enough to ship quickly and complete enough that people use it for real. Leave out anything that doesn’t help answer that question.",
       },
       {
         q: "Who owns the code?",
-        a: "You do. The repository, infrastructure and accounts live in your organization from the start, and we work inside them. When the engagement ends, nothing needs to be transferred because it was always yours.",
+        a: "You do, under the agreement we sign: US copyright law generally needs ownership of an outside team’s code to be assigned in writing. The repository, infrastructure and accounts live in your organization from the start, so nothing has to move when the engagement ends.",
       },
       {
         q: "Can you take over an existing codebase?",
@@ -756,7 +756,7 @@ export const engineeringServices: ServicePage[] = [
       "front end web development agency",
       "front end development services company",
     ],
-    updated: "2026-10-21",
+    updated: "2026-12-24",
     hero: {
       eyebrow: "Front-End Development",
       title: ["Interfaces that feel fast.", "Code that stays easy to change."],
@@ -767,8 +767,8 @@ export const engineeringServices: ServicePage[] = [
       heading: "Front ends decay one quick fix at a time.",
       body: [
         "A front end usually starts clean. Then each deadline adds a one-off button, a copied modal, a slightly different shade of the brand color and another state library someone preferred. A year later there are four ways to show an error, the bundle has doubled, and changing a form means touching a dozen files with no tests to say what else broke.",
-        "Performance and accessibility are usually the first casualties. Pages load heavy scripts users don't need. Images arrive unoptimized. Data is fetched in the browser in waterfalls that could have run on the server. Custom dropdowns can't be used with a keyboard, focus disappears after a dialog closes, and nobody notices because nobody tested with a screen reader.",
-        "A healthy front end has a design system that encodes decisions once, tokens for color, type and spacing, and components that are accessible by default. Rendering strategy is chosen per route: static where content rarely changes, server-rendered where it's personal, client-side only where interaction demands it. Performance budgets are checked in CI, so regressions fail a build instead of reaching users.",
+        "Performance and accessibility are usually the first casualties. Pages load heavy scripts users don’t need. Images arrive unoptimized. Data is fetched in the browser in waterfalls that could have run on the server. Custom dropdowns can’t be used with a keyboard, focus disappears after a dialog closes, and nobody notices because nobody tested with a screen reader.",
+        "A healthy front end has a design system that encodes decisions once, tokens for color, type and spacing, and components that are accessible by default. Rendering is chosen part by part, and one page can mix them: static where content rarely changes, server-rendered where it’s personal, client-side only where interaction demands it. Performance budgets are checked in CI, so regressions fail a build instead of reaching users.",
       ],
     },
     included: [
@@ -780,7 +780,7 @@ export const engineeringServices: ServicePage[] = [
       {
         title: "React and Next.js applications",
         detail:
-          "Routing, layouts, data fetching and rendering choices made per route, using server components and server rendering where they cut client JavaScript, and client components where interaction needs them.",
+          "Routing, layouts, data fetching and rendering choices made part by part, using server components and server rendering where they cut client JavaScript, and client components where interaction needs them.",
       },
       {
         title: "Accessibility",
@@ -807,7 +807,7 @@ export const engineeringServices: ServicePage[] = [
       {
         title: "Audit",
         detail:
-          "For an existing product, review the codebase, bundle, performance data and accessibility, and list the problems in order of user impact. For a new one, agree the routes, data needs and design inputs.",
+          "For an existing product, review the codebase, bundle, performance data and accessibility, and list the problems in order of user impact. For a new one, agree on the routes, data needs and design inputs.",
       },
       {
         title: "Set foundations",
@@ -827,7 +827,7 @@ export const engineeringServices: ServicePage[] = [
       {
         title: "Document and transfer",
         detail:
-          "Write the component documentation, contribution guidelines and architecture notes, and pair with your engineers until they're comfortable extending the system on their own.",
+          "Write the component documentation, contribution guidelines and architecture notes, and pair with your engineers until they’re comfortable extending the system on their own.",
       },
     ],
     measures: [
@@ -863,14 +863,14 @@ export const engineeringServices: ServicePage[] = [
       },
       {
         q: "Do you work with our existing design team?",
-        a: "Yes, and that's the best case. We work from your design files, help turn recurring patterns into tokens and components, and flag where a design will be hard to build accessibly or will cost performance, before engineering time is spent.",
+        a: "Yes, and that’s the best case. We work from your design files, help turn recurring patterns into tokens and components, and flag where a design will be hard to build accessibly or will cost performance, before engineering time is spent.",
       },
       {
         q: "How do you make a front end accessible?",
         a: "By building it into components rather than auditing at the end. That means semantic HTML, keyboard navigation, visible focus, proper labels, sufficient contrast and testing with screen readers, plus automated checks in CI. Automated tools catch only some issues, so manual testing stays part of the process.",
       },
       {
-        q: "Can you improve our site's speed without a rebuild?",
+        q: "Can you improve our site’s speed without a rebuild?",
         a: "Often. Common gains come from moving data fetching to the server, splitting bundles by route, removing unused dependencies, optimizing images and fonts, and deferring third-party scripts. An audit shows which of these apply before anything is rewritten.",
       },
     ],
@@ -910,8 +910,8 @@ export const engineeringServices: ServicePage[] = [
       heading: "Back ends fail at the edges: bad data, retries, and nobody watching.",
       body: [
         "A back end can pass every demo and still be fragile. The API returns slightly different shapes depending on the path taken. The schema has columns nobody can explain, missing foreign keys and no plan for migrations. Slow work like sending emails or generating reports runs inside the web request, so a third-party outage takes the whole app down with it.",
-        "Integrations are where most of the pain collects. A partner's webhook arrives twice and creates two orders. Another arrives unsigned and nobody checks. A rate limit is hit at month-end and requests are silently dropped. Authentication works, but authorization was bolted on later, so one customer can sometimes see another's records if they guess an ID.",
-        "Solid back-end engineering starts from contracts: an API described before it's built, with types shared with the front end, and a data model designed around the questions the business asks of it. Slow and unreliable work moves to queues with retries and idempotency. Every request is traced and logged. Permissions are checked at the data layer, not just the screen. And the system is documented for whoever runs it next.",
+        "Integrations are where most of the pain collects. A partner’s webhook arrives twice and creates two orders. Another arrives unsigned and nobody checks. A rate limit is hit at month-end and requests are silently dropped. Authentication works, but authorization was bolted on later, so one customer can sometimes see another’s records if they guess an ID.",
+        "Solid back-end engineering starts from contracts: an API described before it’s built, with types shared with the front end, and a data model designed around the questions the business asks of it. Slow and unreliable work moves to queues with retries and idempotency. Every request is traced and logged. Permissions are checked at the data layer, not just the screen. And the system is documented for whoever runs it next.",
       ],
     },
     included: [
@@ -1018,7 +1018,7 @@ export const engineeringServices: ServicePage[] = [
       },
       {
         q: "What is an idempotency key?",
-        a: "A unique value sent with a request so that if the same request arrives twice, the server performs the action only once. It's how payment and order APIs avoid duplicate charges when a client retries after a timeout, and we use the same pattern for webhooks and jobs.",
+        a: "A unique value sent with a request so that if the same request arrives twice, the server performs the action only once. It’s how payment and order APIs avoid duplicate charges when a client retries after a timeout, and we use the same pattern for webhooks and jobs.",
       },
     ],
     related: {

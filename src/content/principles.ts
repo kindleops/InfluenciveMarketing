@@ -1,36 +1,19 @@
+/** The four rules the work is held to, printed on /about. */
 export const principles = [
   {
-    index: "I",
-    title: "Beautiful is the baseline.",
-    accent: "Performance is the requirement.",
-    detail:
-      "Craft earns attention. But a design is only finished when it moves a number the business cares about — and we define that number before we start.",
+    title: "We agree on the number before we start",
+    detail: "A design is finished when it moves that number. Settling it first gives everyone the same thing to check the work against.",
   },
   {
-    index: "II",
-    title: "Systems over deliverables.",
-    accent: "We build what keeps working.",
-    detail:
-      "A logo, a site, a campaign — each is a component. We design the connections between them, so every piece makes the others more effective.",
+    title: "We decide how the parts connect before we draw them",
+    detail: "A logo, a site and a campaign are parts. Planning what passes between them comes first, so each one makes the next easier to build.",
   },
   {
-    index: "III",
-    title: "Every interaction",
-    accent: "should move the business forward.",
-    detail:
-      "If a page, a motion or a workflow does not help someone understand, decide or act, it is removed. Restraint is a performance strategy.",
+    title: "What helps nobody decide or act comes out",
+    detail: "A page, a motion or a workflow has to help someone understand something, choose, or get something done. The rest is removed.",
   },
   {
-    index: "IV",
-    title: "Measure what matters.",
-    accent: "Automate what repeats.",
-    detail:
-      "Evidence decides where effort goes. Repetition decides what gets automated. Judgment is reserved for people.",
+    title: "Repeat work goes to software, and judgment stays with people",
+    detail: "Evidence decides where the effort goes. Repetition decides what gets automated.",
   },
-];
-
-export const manifesto = [
-  "Strategy becomes design.",
-  "Design becomes infrastructure.",
-  "Infrastructure compounds.",
 ];

@@ -160,7 +160,7 @@ export function SocialPage() {
               </li>
               <li>
                 <h3>Define</h3>
-                <p>We choose the channels, give each one a job, and agree what social will answer for and what it will not.</p>
+                <p>We choose the channels, give each one a job, and agree on what social will answer for and what it will not.</p>
               </li>
               <li>
                 <h3>Shoot and publish</h3>

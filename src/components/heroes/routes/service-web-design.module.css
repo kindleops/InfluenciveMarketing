@@ -13,7 +13,8 @@
   max-width: 1602px;
   margin-inline: auto;
 }
-.sheet {
+/* Named with its element, so the paper keeps its own corner inside the frame in any load order. */
+div.sheet {
   --ink: #191612;
   --ink-2: #47413a;
   --ink-3: #5f584d;
@@ -101,10 +102,7 @@
 .h1 em {
   display: block;
   text-align: right;
-  /* Set right, in the proof's vermilion, like a correction in the margin:
-     colour and placement, not italic, carry the second voice. */
   font-style: normal;
-  color: var(--verm);
 }
 
 /* ---- The spread ------------------------------------------------------- */
@@ -482,7 +480,7 @@
   .hero {
     padding: calc(var(--header-h) + 0.25rem) 0.5rem 0.5rem;
   }
-  .sheet {
+  div.sheet {
     padding: 0.9rem 1rem 1.5rem;
   }
   .folio {

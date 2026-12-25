@@ -2,11 +2,17 @@
  * The desk, the glass and the words beside them. Every length on the paper
  * is a multiple of --u, one hundredth of an inch of it; ./desk.ts reads this
  * layout and moves things from here by transform alone.
+ *
+ * On a narrow screen the desk and the film are one frame: the words stand
+ * over the foot of the desk, on the page's own dark, and rise only as far as
+ * what has been said. The frame itself never changes its height.
  */
 .open {
   position: relative;
   isolation: isolate;
   container-type: inline-size;
+  display: grid;
+  grid-template: auto auto / minmax(0, 1fr);
   background: var(--ground);
 }
 
@@ -22,19 +28,23 @@
   --rest-x: 502;
   --rest-y: 190;
   --slide: calc(100cqw * (0.36 + 0.21 * var(--rest-x) / 728) - var(--px) - var(--rest-x) * var(--u));
+  /* What the longest words leave of the desk: the glass at rest, whole, where the screen is tall enough. */
+  --desk: clamp(210px, 36svh, calc(34px + 340 * var(--u)));
 }
 
 /* ---- The title ----------------------------------------------------------- */
 .copy {
+  grid-area: 1 / 1;
   position: relative;
   z-index: 2;
-  padding: calc(var(--header-h) + clamp(1.75rem, 5svh, 3.5rem)) var(--l) 0;
+  padding: calc(var(--header-h) + clamp(0.5rem, 2.4svh, 1.75rem)) var(--l) 0;
 }
 .copy h1 span {
   white-space: nowrap;
 }
 .copy h1 {
   max-width: 6.6em;
+  margin-top: 0.12em;
 }
 .copy p {
   max-width: 34ch;
@@ -45,13 +55,15 @@
 }
 
 /* ---- The desk ------------------------------------------------------------ */
+/* Up and down scroll the page, wherever the finger lands; sideways it has the glass. */
 .stage {
+  grid-area: 2 / 1;
   position: relative;
   z-index: 1;
   isolation: isolate;
   overflow: hidden;
-  height: clamp(340px, 46svh, 440px);
   margin-top: 1.25rem;
+  touch-action: pan-y pinch-zoom;
   user-select: none;
   -webkit-user-select: none;
 }
@@ -63,10 +75,12 @@
 }
 .wood {
   position: absolute;
-  inset: -12% auto auto -8%;
+  inset: -240px auto auto -8%;
   width: 230%;
-  height: 210%;
+  height: calc(100% + 780px);
   max-width: none;
+  object-fit: cover;
+  object-position: 0 0;
 }
 .paper {
   position: absolute;
@@ -80,6 +94,9 @@
   position: absolute;
   display: block;
   max-width: none;
+}
+.paper[data-wait] {
+  display: none;
 }
 .paper[data-paper="invoice"] {
   transform: rotate(-0.021rad);
@@ -164,7 +181,6 @@
   width: calc(2 * var(--r));
   height: calc(2 * var(--r));
   border-radius: 50%;
-  touch-action: none;
   cursor: grab;
 }
 .glass:active {
@@ -233,21 +249,32 @@
 }
 
 /* ---- The film's words ---------------------------------------------------- */
-/* On a phone the film's box reaches up over the desk, so it starts when the paper is in view; the hand goes through it. */
+/* The hand goes through the film's box to the desk, except where there is something to press. */
 .film {
+  grid-area: 2 / 1;
+  align-self: end;
   position: relative;
   z-index: 2;
-  margin-top: -300px;
-  padding: calc(300px + 0.75rem) var(--l) clamp(4rem, 12vw, 6rem);
+  display: flex;
+  flex-direction: column;
+  margin-top: calc(1.25rem + var(--desk));
   pointer-events: none;
 }
-.film > * {
-  pointer-events: auto;
-}
+/* The three steps and the pause stand still, in reach of a thumb; the words come and go above them. */
 .head {
+  order: 2;
+  position: relative;
   display: flex;
   align-items: center;
   justify-content: space-between;
+  padding: 0.5rem var(--l) 0;
+  background: var(--ground);
+  pointer-events: auto;
+}
+.note {
+  order: 3;
+  padding: 1.25rem var(--l) clamp(3.5rem, 11vw, 5.5rem);
+  background: var(--ground);
 }
 .tabs {
   display: flex;
@@ -280,44 +307,79 @@
 .tab[aria-selected="true"]::after {
   transform: none;
 }
+.tab:active,
+.value:active {
+  opacity: 0.6;
+}
 .panels {
   display: grid;
-  margin-top: 1rem;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: end;
+  overflow: hidden;
+  overflow: clip;
+  padding-top: 3.75rem;
 }
+/* --sunk: the height of what has not been said yet (Opening.tsx). */
 .panel {
   grid-area: 1 / 1;
+  position: relative;
+  padding-inline: var(--l);
   opacity: 0;
   visibility: hidden;
+  transform: translateY(var(--sunk, 0px));
   transition:
     opacity var(--m-interface) var(--e-fade),
-    visibility 0s var(--m-interface);
+    visibility 0s var(--m-interface),
+    transform var(--m-transform) var(--e-settle);
 }
 .panel[data-on] {
   opacity: 1;
   visibility: visible;
-  transition-delay: 160ms, 0s;
+  pointer-events: auto;
+  transition-delay: 160ms, 0s, 0s;
+}
+.panel::before {
+  content: "";
+  position: absolute;
+  inset: -3.75rem 0 -2px;
+  z-index: -1;
+  background: linear-gradient(transparent, rgb(8 8 11 / 0.6) 1.4rem, var(--ground) 2.9rem);
 }
 .panel > p {
   text-wrap: pretty;
 }
-/* A sentence is written as it is read: each part comes in when the glass has got there. */
+/* A sentence is written as it is read: each part comes in when the glass has got there. Until then nothing in it can be reached. */
 .said {
   opacity: 0;
-  transition: opacity 260ms var(--e-fade);
+  visibility: hidden;
+  transition:
+    opacity 260ms var(--e-fade),
+    visibility 0s 260ms;
 }
 .said[data-on] {
   opacity: 1;
-  transition-duration: 620ms;
+  visibility: visible;
+  transition:
+    opacity 620ms var(--e-fade),
+    visibility 0s;
 }
 .whole {
   white-space: nowrap;
 }
-/* A finger's height of target: the padding is taken back, so the lines stay as they were set. */
+/* A reader's own spacing: smaller type, so the sentence still ends inside the picture; a value keeps its stop. */
+:global([data-spaced]) .panel .tie {
+  white-space: normal;
+}
+:global([data-spaced]) .panel > p:first-child {
+  font-size: calc(var(--t-title) * 0.92);
+}
+:global([data-spaced]) .panel .sum {
+  font-size: calc((100cqw - 2 * var(--l)) / 7.2);
+  white-space: nowrap;
+}
 .value {
   position: relative;
   display: inline-block;
-  margin-block: -8px;
-  padding-block: 8px;
   color: inherit;
   font: inherit;
   letter-spacing: inherit;
@@ -332,7 +394,7 @@
 .value:focus-visible {
   text-decoration-color: rgb(var(--sky-3));
 }
-.quiet {
+p.quiet {
   margin-top: 1.15rem;
 }
 .sum {
@@ -349,10 +411,12 @@
   gap: 0.625rem;
   margin-top: 1.25rem;
   opacity: 0;
+  visibility: hidden;
   transition: opacity var(--m-transform) var(--e-fade);
 }
 .answers[data-on] {
   opacity: 1;
+  visibility: visible;
 }
 .answer {
   min-height: 48px;
@@ -369,6 +433,9 @@
 }
 .answer:hover {
   background: rgb(240 240 255 / 0.2);
+}
+.answer:active {
+  background: rgb(240 240 255 / 0.28);
 }
 .answer[aria-pressed="true"] {
   color: #111118;
@@ -391,23 +458,22 @@
   visibility: visible;
   transition-delay: 140ms, 0s;
 }
-.note {
-  margin-top: 1.5rem;
+
+/* Where a finger reads: the lines are as far apart as it is wide, and each value fills its own and no other. */
+@media (max-width: 62.4375em) {
+  .panel > p:first-child {
+    line-height: 1.32;
+  }
 }
 
 /* ---- A tablet ------------------------------------------------------------ */
-@media (min-width: 600px) {
+@media (min-width: 37.5em) {
   .open > * {
     --u: calc((100cqw - 2 * var(--l)) / 672);
     --px: calc(var(--l) - 56 * var(--u));
     --py: 40px;
     --r: calc(148 * var(--u));
-    --rest-x: 462;
-    --rest-y: 412;
-  }
-  .stage {
-    height: calc(640 * var(--u));
-    max-height: 62svh;
+    --desk: clamp(380px, 46svh, 600px);
   }
   .copy h1 {
     max-width: none;
@@ -416,50 +482,59 @@
   .ends > p {
     max-width: 30em;
   }
+  /* As many lines before the font has come as after it. */
+  .panel > p:first-child {
+    max-width: 24.5em;
+  }
   .sum {
     font-size: 8rem;
   }
 }
 
 /* ---- A desk: the paper stays while the title, then the film, pass over it. */
-@media (min-width: 1000px) {
+@media (min-width: 62.5em) {
   .open {
     --screen: max(100svh, 600px);
-    display: grid;
     grid-template: var(--screen) var(--screen) / minmax(0, 1fr);
   }
+  /* The paper is as large as the frame allows with the glass whole beside it: over the totals it reaches 831 units across. */
   .open > * {
     --pan: 0;
-    --close: 1.25;
+    --close: 1.3;
     --l: max(var(--edge), calc((100cqw - var(--wide)) / 2));
-    --px: calc(var(--l) + min(41cqw, 560px));
-    --u: min(calc((100cqw - var(--px) - 6.7cqw) / 720), calc((var(--screen) - 142px) / 655));
+    --px: calc(var(--l) + min(41cqw, 560px + max(0px, (100cqw - 1440px) * 0.06)));
+    --u: min(calc((100cqw - var(--px) - 26px) / 831), calc((var(--screen) - 104px) / 751));
     --py: max(82px, calc(0.46 * var(--screen) - 350 * var(--u)));
+    /* At the title the paper stands lower: its corner clears the header. (desk.ts has the same sum.) */
+    --drop: max(0px, calc(80px + 17.85 * var(--close) * var(--u) - var(--py)));
     --col: calc(var(--px) - var(--l) - 44px);
     --rest-x: 462;
-    --rest-y: 428;
+    --rest-y: 412;
   }
   .stage {
     grid-area: 1 / 1 / 3 / 2;
     position: sticky;
     top: 0;
     height: var(--screen);
-    max-height: none;
     margin: 0;
+    touch-action: auto;
+    background: #131318;
   }
   .world {
-    transform: translate(calc(var(--px) * (1 - var(--close))), calc(var(--py) * (1 - var(--close)))) scale(var(--close));
+    transform: translate(calc(var(--px) * (1 - var(--close))), calc(var(--py) * (1 - var(--close)) + var(--drop))) scale(var(--close));
   }
+  /* At its foot the desk runs out into the dark the next room begins with. */
   .wood {
-    inset: 0;
+    inset: -60px 0 0;
     width: 100%;
-    height: 100%;
+    height: calc(100% + 60px);
+    -webkit-mask-image: linear-gradient(#000 calc(100% - 21svh), rgb(0 0 0 / 0.5) calc(100% - 8svh), transparent);
+    mask-image: linear-gradient(#000 calc(100% - 21svh), rgb(0 0 0 / 0.5) calc(100% - 8svh), transparent);
   }
   .stage::after {
     display: none;
   }
   .copy {
-    grid-area: 1 / 1;
     align-self: end;
     justify-self: start;
     width: calc(var(--px) - 12px);
@@ -468,45 +543,77 @@
   }
   .copy h1 {
     max-width: 6.6em;
+    /* The words end where the paper begins, however wide the screen. */
+    font-size: calc(min(var(--t-display), 6rem) * var(--loose, 1));
   }
   .copy p {
     max-width: 33ch;
-    margin-top: clamp(1rem, 2.4svh, 1.6rem);
+    margin-top: clamp(1.45rem, 2.6svh, 1.75rem);
   }
   .copy > div {
     margin-top: clamp(1.25rem, 3.4svh, 2.1rem);
   }
-  .copy > div > * {
+  .copy > :is(nav, div) > * {
     pointer-events: auto;
   }
   .film {
     grid-area: 2 / 1;
+    align-self: stretch;
     display: grid;
     grid-template-rows: auto minmax(0, 1fr) auto;
     width: calc(var(--px) - 44px);
     margin: 0;
     padding: 94px 0 clamp(1.75rem, 5svh, 3.25rem) var(--l);
   }
-  .film > * {
+  .head {
+    order: 0;
+    padding: 0;
+    background: none;
     pointer-events: none;
   }
-  .head > *,
-  .panel[data-on] button {
+  .head > * {
     pointer-events: auto;
   }
   .panels {
+    align-items: start;
+    overflow: visible;
     margin-top: clamp(1.5rem, 5svh, 3.25rem);
+    padding: 0;
+  }
+  .panel {
+    padding: 0;
+    transform: none;
+  }
+  .panel[data-on] {
+    pointer-events: none;
+  }
+  .panel[data-on] button {
+    pointer-events: auto;
+  }
+  .panel::before {
+    display: none;
+  }
+  .note {
+    padding: 0;
+    background: none;
   }
   .tie {
     white-space: nowrap;
   }
-  .value {
-    margin-block: 0;
-    padding-block: 0;
-  }
   .sum {
     margin-top: 1.9rem;
     font-size: calc(var(--col) / 4.02);
+  }
+  :global([data-spaced]) .panel .sum {
+    font-size: calc(var(--col) / 8);
+  }
+  /* Where the words are then longer than the screen, the picture waits beside them. */
+  :global([data-spaced]) .open {
+    grid-template-rows: var(--screen) minmax(var(--screen), auto);
+  }
+  :global([data-spaced]) .film {
+    grid-template-rows: auto auto minmax(0, 1fr);
+    align-items: end;
   }
   .answers {
     margin-top: 1.6rem;
@@ -516,15 +623,92 @@
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .open > * {
-    --close: 1;
-  }
   .said,
+  .said[data-on],
   .panel,
   .ends > p {
     transition: none;
   }
   .pen path {
     animation: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) and (min-width: 62.5em) {
+  /* The finished picture: the camera has drawn back, and the glass lies on the price. */
+  .open > * {
+    --close: 1;
+    --py: max(100px, calc(0.46 * var(--screen) - 350 * var(--u)));
+    --rest-x: 556;
+  }
+}
+
+/* The system's own colors: which step is on, and which answer was given, still show. */
+@media (forced-colors: active) {
+  .tab::after {
+    background: Highlight;
+    forced-color-adjust: none;
+  }
+  .panel::before {
+    background: Canvas;
+  }
+  .answer {
+    border: 1px solid ButtonText;
+  }
+  .answer[aria-pressed="true"] {
+    color: HighlightText;
+    background: Highlight;
+    border-color: Highlight;
+    forced-color-adjust: none;
+  }
+}
+/* Beside the paper there are words, so there the desk gives way to the system's ground. */
+@media (forced-colors: active) and (min-width: 62.5em) {
+  .wood,
+  .lamp {
+    visibility: hidden;
+  }
+}
+
+/* Without script: the whole pile, and the three steps one under another. */
+@media (scripting: none) {
+  .paper[data-wait] {
+    display: block;
+  }
+  .head,
+  .answers,
+  .ends > p:last-child {
+    display: none;
+  }
+  .panels {
+    row-gap: 3rem;
+  }
+  .panel {
+    grid-area: auto;
+  }
+  /* One under another, the steps leave gaps: the desk behind them must not show there. */
+  .panel + .panel::before {
+    top: -3rem;
+    background: var(--ground);
+  }
+  .panel,
+  .said,
+  .ends > p:first-child {
+    opacity: 1;
+    visibility: visible;
+  }
+}
+@media (scripting: none) and (min-width: 62.5em) {
+  .open {
+    grid-template-rows: var(--screen) auto;
+  }
+  .note {
+    margin-top: 2.5rem;
+  }
+}
+
+/* Text twice its size on a phone: the steps stand in as many lines as they need. */
+@media (max-width: 18em) {
+  .tabs {
+    flex-wrap: wrap;
   }
 }

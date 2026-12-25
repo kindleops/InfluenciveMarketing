@@ -19,7 +19,7 @@ export const SEO_DEMOS: Record<string, Demo> = {
   /* A cookware store: thousands of filter URLs, collections that should rank, products that share a manufacturer's copy. */
   "seo/ecommerce": {
     tagline: "Won in the template.",
-    label: "SEO demonstration: a cookware store's index, a results page and its sales from search",
+    label: "SEO demonstration: a cookware store’s index, a results page and its sales from search",
     identity: { mark: "B", name: "Brenning & Lusk", line: "brenninglusk.example", color: "#7a3b2a" },
     scenes: [
       {

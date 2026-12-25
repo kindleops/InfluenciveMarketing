@@ -814,3 +814,11 @@
     transition: none !important;
   }
 }
+@media (forced-colors: active) {
+  .walk::-webkit-slider-thumb {
+    border: 2px solid Highlight;
+  }
+  .walk::-moz-range-thumb {
+    border: 2px solid Highlight;
+  }
+}

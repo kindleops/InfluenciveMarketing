@@ -12,7 +12,7 @@ export const miami: LocationPage = {
     "spanish language marketing agency miami",
     "fort lauderdale marketing agency",
   ],
-  updated: "2026-09-29",
+  updated: "2026-12-24",
   city: "Miami",
   region: "Florida",
   regionCode: "FL",
@@ -22,7 +22,7 @@ export const miami: LocationPage = {
   area: "South",
   hero: {
     eyebrow: "Miami · Florida",
-    title: ["An international market", "that happens to have a U.S. zip code."],
+    title: ["Miami marketing for buyers", "across the Americas"],
     lead:
       "Miami buyers arrive from Bogotá, New York and Broward County in the same week, in more than one language. We build search, paid media and websites for that mix, with measurement that shows which audience is actually paying.",
   },
@@ -76,24 +76,24 @@ export const miami: LocationPage = {
   ],
   rules: [
     {
-      title: "Florida's telephone solicitation law",
+      title: "Florida’s telephone solicitation law",
       detail:
         "Florida has its own version of federal calling rules, covering calls and texts and giving consumers a private right to sue. It was amended in recent years, but the risk for texting campaigns is still meaningful. We keep written consent, opt-out handling and quiet hours in every lead flow that ends in a call or text.",
     },
     {
-      title: "The Florida Bar's advertising rules",
+      title: "The Florida Bar’s advertising rules",
       detail:
-        "Florida regulates lawyer advertising closely, including rules on testimonials, past results and how practice areas are described, and requires many advertisements to be filed with the Bar for review. We build review time into launch plans for legal clients.",
+        "Florida regulates lawyer advertising closely, including rules on testimonials, past results and how practice areas are described, and requires many advertisements to be filed with the Bar for review. Text-only sponsored search results have been exempt from filing since October 2026, but the content rules still apply to them. We build review time into launch plans for legal clients.",
     },
     {
       title: "Brokerage names in real estate ads",
       detail:
-        "Florida requires real estate advertising to show the licensed brokerage's name, so an agent's personal branding cannot stand alone. Social profiles and landing pages need that detail as much as print ads.",
+        "Florida requires real estate advertising to show the licensed brokerage’s name, so an agent’s personal branding cannot stand alone. Social profiles and landing pages need that detail as much as print ads.",
     },
     {
-      title: "Florida's privacy law has narrow reach",
+      title: "Florida’s privacy law has narrow reach",
       detail:
-        "The Florida Digital Bill of Rights applies mainly to very large companies, so most mid-sized businesses are not directly covered. Many still follow other states' privacy rules because their audience is national and international.",
+        "The Florida Digital Bill of Rights applies mainly to very large companies, so its full duties do not reach most mid-sized businesses. One part does: a for-profit company operating in Florida generally needs consent before it sells sensitive personal data, such as a health diagnosis or precise location. Many still follow other states’ privacy rules because their audience is national and international.",
     },
   ],
   serviceArea: [

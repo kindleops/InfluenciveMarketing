@@ -12,7 +12,7 @@ export const charlotte: LocationPage = {
     "charlotte nc marketing agency",
     "fort mill marketing agency",
   ],
-  updated: "2026-09-29",
+  updated: "2026-12-24",
   city: "Charlotte",
   region: "North Carolina",
   regionCode: "NC",
@@ -22,14 +22,14 @@ export const charlotte: LocationPage = {
   area: "South",
   hero: {
     eyebrow: "Charlotte · North Carolina",
-    title: ["A banking city", "that spans two states."],
+    title: ["Charlotte marketing", "for a banking metro in two states"],
     lead:
-      "Charlotte's buyers include some of the most compliance-minded marketers anywhere, and its suburbs cross into South Carolina. We plan search, paid media and web around both of those facts, so review cycles and the state line shape the work from the start instead of stalling it later.",
+      "Charlotte’s buyers include some of the most compliance-minded marketers anywhere, and its suburbs cross into South Carolina. We plan search, paid media and web around both of those facts, so review cycles and the state line shape the work from the start instead of stalling it later.",
   },
   market: {
     heading: "Finance at the center, growth at the edges.",
     body: [
-      "Charlotte is one of the country's major banking centers. Large national banks are headquartered or have major operations uptown, and around them has grown a network of fintech companies, asset managers, insurers and the legal and consulting firms that serve them. Energy, healthcare systems, logistics and motorsports — with many racing teams around Concord and Mooresville — round out the economy.",
+      "Charlotte is one of the country’s major banking centers. Large national banks are headquartered or have major operations uptown, and around them has grown a network of fintech companies, asset managers, insurers and the legal and consulting firms that serve them. Energy, healthcare systems, logistics and motorsports — with many racing teams around Concord and Mooresville — round out the economy.",
       "The metro straddles the state line. Fort Mill and Rock Hill in South Carolina are part of daily life here, and many residents live in one state and work in the other. Lake Norman to the north and Ballantyne to the south anchor affluent suburbs that keep expanding.",
       "For growth, that creates two practical constraints. Financial-services marketing faces heavy review, so speed comes from building compliance into the process rather than fighting it. And any local business serving the whole region has to account for two sets of state rules and two sets of licenses.",
     ],
@@ -83,7 +83,7 @@ export const charlotte: LocationPage = {
     {
       title: "No blind real estate ads in North Carolina",
       detail:
-        "The North Carolina Real Estate Commission prohibits advertising that fails to identify the broker or firm. Agent-branded social accounts and landing pages need that information as clearly as yard signs do.",
+        "The North Carolina Real Estate Commission requires a broker’s advertising to include the name of the firm or sole proprietorship the broker is affiliated with. On agent-branded social accounts and landing pages, that name has to appear in the ad itself, because a mention in the profile does not count.",
     },
     {
       title: "State telemarketing laws on both sides",

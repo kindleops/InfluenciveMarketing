@@ -328,6 +328,10 @@
   outline: 2px solid var(--o-accent);
   outline-offset: 1px;
 }
+/* A page that has left the stage must not take the press meant for the one it stood on. */
+.hit[aria-hidden="true"] {
+  pointer-events: none;
+}
 .node[data-em="dim"] .hit {
   opacity: 0.9;
 }

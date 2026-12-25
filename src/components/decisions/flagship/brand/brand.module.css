@@ -142,6 +142,7 @@
   font-size: 0.875rem;
   line-height: 1.5;
   color: rgb(244 245 247 / 0.72);
+  text-wrap: balance;
 }
 .sheets {
   display: grid;
@@ -214,6 +215,7 @@
   font-size: 0.9375rem;
   line-height: 1.4;
   letter-spacing: -0.008em;
+  text-wrap: balance;
 }
 .sheetTick {
   position: absolute;
@@ -254,12 +256,12 @@
 /* ---- 2. The drawing table --------------------------------------------------- */
 .table {
   display: grid;
-  grid-template-columns: minmax(0, 336px) minmax(0, 1fr) minmax(0, 260px);
+  grid-template-columns: minmax(0, 336px) minmax(0, 1fr) minmax(0, 264px);
   gap: 0 clamp(28px, 3vw, 48px);
   align-items: start;
   padding: clamp(56px, 5.6vw, 88px) 0 clamp(80px, 9vw, 136px);
 }
-@media (min-width: 1181px) and (min-height: 760px) {
+@media (min-width: 73.8125em) and (min-height: 47.5em) {
   .say,
   .beside {
     position: sticky;
@@ -314,6 +316,7 @@
 .drawn {
   display: none;
   margin-top: 4px;
+  text-wrap: pretty;
 }
 .line[data-on] .drawn {
   display: block;
@@ -590,6 +593,7 @@
 }
 .world {
   --k: 1;
+  --u: calc(var(--k) * 1px);
   --cx: 37%;
   --cy: 50%;
   position: absolute;
@@ -597,10 +601,10 @@
 }
 .object {
   position: absolute;
-  left: calc(var(--cx) + (var(--dx) - var(--ox)) * var(--k) * 1px);
-  top: calc(var(--cy) + (var(--dy) - var(--oy)) * var(--k) * 1px);
-  width: calc(var(--w) * var(--k) * 1px);
-  transform-origin: calc(var(--ox) * var(--k) * 1px) calc(var(--oy) * var(--k) * 1px);
+  left: calc(var(--cx) + (var(--dx) - var(--ox)) * var(--u));
+  top: calc(var(--cy) + (var(--dy) - var(--oy)) * var(--u));
+  width: calc(var(--w) * var(--u));
+  transform-origin: calc(var(--ox) * var(--u)) calc(var(--oy) * var(--u));
   transform: scale(var(--z));
 }
 .world[data-moving] .object {
@@ -845,9 +849,10 @@
     color: inherit;
   }
 }
+/* A chosen word is set in the ground's own color, so its ring takes the ink. */
 .onBrand input:focus-visible + span,
 .bandFoot button:focus-visible {
-  outline: 2px solid currentColor;
+  outline: 2px solid var(--b-ink);
   outline-offset: 3px;
 }
 .speech {
@@ -1201,7 +1206,11 @@
 .room :is(button, label, input, h3) {
   scroll-margin-block: 96px 88px;
 }
-@media (max-height: 480px) {
+/* The tray itself is always in view: pressing it must not move the page. */
+.docket :is(button, label, input) {
+  scroll-margin-block: 0;
+}
+@media (max-height: 30em) {
   .docket {
     position: relative;
   }
@@ -1267,8 +1276,18 @@
   outline-color: #fff;
 }
 
+/* A low window: the things on the stage keep some air above and below. */
+@media (min-width: 56.3125em) and (max-height: 51.1875em) {
+  .world {
+    --k: 0.88;
+  }
+}
+
 /* ---- Tablet ------------------------------------------------------------------------------ */
-@media (max-width: 1180px) {
+@media (max-width: 73.75em) {
+  .head {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  }
   .board {
     --sx: 136;
   }
@@ -1308,14 +1327,35 @@
   .colorRow {
     grid-template-columns: 1fr;
   }
+  /* The mark on one side, what it does on the other. */
+  .motion {
+    display: grid;
+    grid-template: "head head" auto "mark text" auto "mark play" 1fr / minmax(0, 200px) minmax(0, 1fr);
+    gap: 14px clamp(22px, 5vw, 48px);
+    align-items: start;
+  }
+  .motion h3 {
+    grid-area: head;
+    margin-bottom: 8px;
+  }
   .motionStage {
-    grid-template-columns: 200px auto;
-    align-items: center;
+    display: contents;
+  }
+  .motionStage svg {
+    grid-area: mark;
+  }
+  .motion p {
+    grid-area: text;
+    max-width: 24em;
+  }
+  .play {
+    grid-area: play;
+    justify-self: start;
   }
 }
-@media (max-width: 900px) {
+@media (max-width: 56.25em) {
   .head {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
   .sheet {
     aspect-ratio: 420 / 680;
@@ -1332,9 +1372,6 @@
     padding: 0;
   }
   .workHead {
-    grid-template-columns: 1fr;
-  }
-  .test {
     grid-template-columns: 1fr;
   }
   .line::before {
@@ -1390,23 +1427,33 @@
 }
 
 /* ---- Phone --------------------------------------------------------------------------------- */
-@media (max-width: 640px) {
+@media (max-width: 40em) {
   .sheets {
     grid-template-columns: 1fr;
     gap: 12px;
   }
   .sheet {
     aspect-ratio: auto;
-    height: 148px;
+    height: 9.25rem;
   }
   .sheet[data-on] {
     transform: none;
     outline: 2px solid #fff;
     outline-offset: 3px;
   }
+  /* A reader's larger text grows these words as far as the space beside the mark goes. */
+  .h2 {
+    font-size: min(clamp(2.125rem, 1.2rem + 3.4vw, 4.25rem), 11.6vw);
+  }
   .sheetWords {
     max-width: 54%;
     padding: 18px 0 0 18px;
+  }
+  .sheetWords b {
+    font-size: min(1.375rem, 6.9vw);
+  }
+  .sheetWords > span {
+    font-size: min(0.9375rem, 6.4vw);
   }
   .sheetTick {
     display: none;
@@ -1445,16 +1492,21 @@
   }
   .legend .choice {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     width: 100%;
+  }
+  .legend .choice span {
+    text-align: center;
+    white-space: normal;
   }
   /* The card comes round again as the second stop of the ruler. */
   .beside.beside {
     display: none;
   }
+  /* As wide as the screen allows: the shed and the van are never cut. */
   .world {
-    --k: 0.46;
-    --cy: 150px;
+    --u: min(0.118vw, 0.5px);
+    --cy: min(150px, 44vw);
   }
   .sizesIn {
     padding: 300px 0 20px;
@@ -1484,7 +1536,13 @@
     width: 48px;
     height: 48px;
   }
+  /* The two figures stand on one line, whichever label needs two. */
+  .pair figure {
+    display: grid;
+    grid-template-rows: auto 1fr;
+  }
   .pair figcaption {
+    align-content: space-between;
     font-size: 0.75rem;
   }
   .pair b {
@@ -1499,20 +1557,35 @@
   .stops span {
     font-size: 0.75rem;
   }
+  /* It grows with a reader's own text size, and so does the room the words stand in. */
   .band {
     --unit: calc((100vw - 40px) / 6);
-    height: 640px;
+    height: max(580px, 36.25rem);
+  }
+  .speech {
+    font-size: min(2.125rem, 10.8vw);
   }
   .band[data-id="saggar"] .speech {
     top: calc(var(--unit) * 3 + 0.1em);
   }
+  @supports (top: round(up, 1px, 1px)) {
+    .band[data-id="saggar"] .speech {
+      top: calc(round(up, max(var(--unit) * 3, 9.5rem), var(--unit)) + 0.1em);
+    }
+  }
   .bandH {
     max-width: none;
   }
+  /* Three alike in a row, or fewer to a row where larger text needs it. */
   .onBrand {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    display: flex;
+    flex-wrap: wrap;
     width: 100%;
+    border-radius: 25px;
+  }
+  .onBrand label {
+    flex: 1 1 0;
+    min-width: max-content;
   }
   .bandFoot {
     display: grid;
@@ -1544,11 +1617,10 @@
     width: 84px;
   }
   .sample b {
-    font-size: 1.5rem;
+    font-size: min(1.5rem, 7.4vw);
   }
-  .motionStage {
-    grid-template-columns: 1fr;
-    justify-items: start;
+  .motion {
+    grid-template-columns: minmax(0, 152px) minmax(0, 1fr);
   }
   .rules {
     display: grid;
@@ -1564,25 +1636,9 @@
   .rules span {
     padding: 0 8px;
   }
+  /* Room for the longest answer, so the pictures never move when a rule is broken. */
   .verdictLine {
-    min-height: 7.7em;
-  }
-  .spread {
-    grid-template-columns: 1fr;
-  }
-  .panel {
-    height: calc(100vw * min(var(--ar), 1.12) + var(--cap));
-  }
-  .panel[data-at="wide"],
-  .panel[data-at="full"] {
-    height: calc(100vw * var(--ar) + var(--cap));
-  }
-  .panel[data-at="wide"] [data-fine] {
-    display: none;
-  }
-  /* Close enough to read: the middle poster, and the edges of the other two. */
-  .panel[data-thing="posters"] {
-    --ar: 1.04;
+    min-height: 6.08em;
   }
   .docket {
     --tray: 58px;
@@ -1620,8 +1676,119 @@
   }
 }
 
+/* Text twice its size on a phone: what the mark does stands under it, not in a strip beside it. */
+@media (max-width: 18em) {
+  .motion {
+    grid-template: "head" auto "mark" auto "text" auto "play" auto / minmax(0, 1fr);
+  }
+  .motionStage svg {
+    max-width: 200px;
+  }
+}
+
+/* The narrowest phones: the tray holds the longest three words, and the longest answer has a fifth line. */
+@media (max-width: 23.375em) {
+  .docketIn {
+    gap: 8px;
+    width: calc(100% - 16px);
+  }
+  .docketMarks {
+    gap: 4px;
+  }
+  .docketMarks span {
+    width: 34px;
+  }
+}
+@media (max-width: 21.8125em) {
+  .verdictLine {
+    min-height: 7.7em;
+  }
+}
+
+/*
+ * On a phone the applications stand in one row that slides, each as wide as
+ * the screen but for the edge of the next, and each a close-up: --mid is the
+ * part of the drawing that stands in the middle, --zoom how near it comes.
+ * The question is the same as in Studio.tsx.
+ */
+@media (max-width: 40em), (max-width: 60em) and (max-height: 30em) {
+  .work {
+    --pic: 100vw;
+  }
+  .spread {
+    display: flex;
+    overflow: auto hidden;
+    scroll-snap-type: x mandatory;
+    overscroll-behavior-x: contain;
+  }
+  /* The row runs from edge to edge, so its ring lies over the pictures. */
+  .work .spread:focus-visible {
+    outline: none;
+  }
+  .work:has(.spread:focus-visible)::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 0;
+    height: calc(var(--pic) + 46px);
+    border: 3px solid #4a4ea0;
+    box-shadow: inset 0 0 0 3px #fff;
+    pointer-events: none;
+  }
+  .spread .panel {
+    flex: none;
+    width: 86vw;
+    height: calc(var(--pic) + var(--cap));
+    scroll-snap-align: start;
+  }
+  .panel > svg {
+    --whole: max(100%, var(--zoom, 1.08) * var(--pic) / var(--h));
+    inset: 0 auto auto clamp(100% - var(--whole), 50% - var(--mid, 0.5) * var(--whole), 0%);
+    width: var(--whole);
+    max-width: none;
+    height: var(--pic);
+  }
+  /* The mark in the middle, and no word of the drawing cut in two. */
+  .panel[data-thing="shed"] {
+    --mid: 0.263;
+  }
+  .panel[data-thing="docket"] {
+    --mid: 0.465;
+    --zoom: 1;
+  }
+  .panel[data-thing="tug"] {
+    --mid: 0.424;
+  }
+  .panel[data-thing="front"] {
+    --mid: 0.267;
+  }
+  .panel[data-thing="van"] {
+    --mid: 0.52;
+  }
+  .panel[data-thing="hall"] {
+    --mid: 0.44;
+    --zoom: 1.1;
+  }
+  .panel[data-thing="program"] {
+    --mid: 0.368;
+    --zoom: 1.15;
+  }
+  .panel figcaption {
+    padding-inline: var(--k-gutter, 20px);
+  }
+}
+/* On its side it shows each of them whole. */
+@media (max-width: 60em) and (max-height: 30em) {
+  .work {
+    --pic: 64svh;
+  }
+  .spread .panel {
+    --zoom: 1;
+    width: min(86vw, var(--pic) / var(--h));
+  }
+}
+
 /* The same table, set closer: space only. Every control keeps its place, its size and its words. */
-@media (max-width: 719px) {
+@media (max-width: 44.9375em) {
   .open {
     padding: 56px 0 44px;
   }
@@ -1659,6 +1826,7 @@
     margin-top: 22px;
   }
   .test {
+    grid-template-columns: 1fr;
     gap: 22px;
     margin-top: 28px;
     padding-top: 22px;
@@ -1672,7 +1840,7 @@
   }
   .workHead {
     gap: 18px;
-    padding-bottom: 26px;
+    padding-bottom: 16px;
   }
 }
 
@@ -1691,5 +1859,86 @@
 @media (prefers-reduced-transparency: reduce) {
   .cut {
     background: #211f42 !important;
+  }
+}
+/*
+ * Where the reader's system sets the colors. What is chosen is filled, ringed
+ * or underlined in the system's highlight. The companies' own colors are the
+ * subject of these controls, so the prints and the swatches keep them.
+ */
+@media (forced-colors: active) {
+  .sheet,
+  .docketMarks span,
+  .palette i,
+  .sample,
+  .dots i {
+    forced-color-adjust: none;
+    opacity: 1;
+    box-shadow: 0 0 0 1px CanvasText;
+  }
+  .sheet[data-on],
+  .dots input:checked + i {
+    outline: 4px solid Highlight;
+    outline-offset: 3px;
+  }
+  .docketMarks input:checked + span {
+    outline: 4px solid Highlight;
+    outline-offset: 1px;
+  }
+  /* A mark in the company's ink needs its paper under it. */
+  .board,
+  .pair figure > span {
+    forced-color-adjust: none;
+    background: #fdfcfb;
+  }
+  .motionStage svg {
+    color: CanvasText;
+  }
+  .choice {
+    outline: 1px solid CanvasText;
+  }
+  .choice input:checked + span {
+    forced-color-adjust: none;
+    background: Highlight !important;
+    color: HighlightText !important;
+  }
+  .line::before,
+  .fixes button::before,
+  .stops button[aria-pressed="true"]::before {
+    background: Highlight;
+  }
+  .play,
+  .bandFoot button {
+    outline: 1px solid ButtonText;
+  }
+  .docket {
+    outline: 1px solid CanvasText;
+    outline-offset: -1px;
+  }
+  .cut {
+    background: Canvas !important;
+  }
+  .ruler input::-webkit-slider-runnable-track {
+    background: CanvasText;
+  }
+  .ruler input::-moz-range-track {
+    background: CanvasText;
+  }
+  .ruler input::-webkit-slider-thumb {
+    border: 3px solid CanvasText;
+    background: Highlight;
+  }
+  .ruler input::-moz-range-thumb {
+    border: 3px solid CanvasText;
+    background: Highlight;
+  }
+  .sheet:has(input:focus-visible),
+  .choice input:focus-visible + span,
+  .docketMarks input:focus-visible + span,
+  .dots input:focus-visible + i,
+  .bandFoot button:focus-visible,
+  .play:focus-visible {
+    outline: 3px dashed CanvasText;
+    outline-offset: 3px;
   }
 }

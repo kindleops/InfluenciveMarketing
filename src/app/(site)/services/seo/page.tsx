@@ -9,8 +9,7 @@ import lower from "@/components/bench/seo/lower.module.css";
 import check from "@/components/bench/seo/livecheck.module.css";
 import hero from "@/components/bench/seo/hero.module.css";
 import { SearchEngineering } from "@/components/decisions/flagship/organic/SearchEngineering";
-import { Page, rise } from "@/components/kit/Kit";
-import kit from "@/components/kit/kit.module.css";
+import { Headline, Page, rise } from "@/components/kit/Kit";
 import { Backdrop, GlowFrame } from "@/components/premium/Premium";
 import pm from "@/components/premium/premium.module.css";
 import { JsonLd } from "@/components/seo/JsonLd";
@@ -82,12 +81,7 @@ export default function SeoServicePage() {
           <Backdrop />
           <div className={hero.wrap}>
             <h1 id="seo-title" className={hero.h1}>
-              <span className={`${pm.rise} ${pm.ink}`} style={rise(0)}>
-                Show up in search.
-              </span>{" "}
-              <span className={`${pm.rise} ${kit.tone}`} style={rise(1)}>
-                And in the answer.
-              </span>
+              <Headline text="Show up in search and in the answer" />
             </h1>
             <p className={`${hero.lead} ${pm.rise}`} style={rise(2)}>We fix what stops search engines reading your site, then build the pages that rank and get quoted in AI answers.</p>
             <div className={`${hero.actions} ${pm.rise}`} style={rise(3)}>

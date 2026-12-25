@@ -25,7 +25,7 @@ export default function ManagedServices() {
         secondary={{ label: "Business systems", href: "/solutions" }}
       />
       <ManagedRack />
-      <Chapter id="how" eyebrow="How it works" title={["The same rules", "for every service."]} light>
+      <Chapter id="how" title="The same rules for every service" light>
         <Checks
           items={[
             "Nothing changes in your systems outside the agreed process, and anything outbound or binding waits for a person.",

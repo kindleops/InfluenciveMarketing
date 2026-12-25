@@ -24,7 +24,7 @@ const THIRD = "#e3d6e8";
 /* /solutions: an inquiry matched to a system, then that system's outline. */
 export const SOLUTIONS_HUB: Demo = {
   tagline: "",
-  label: "Solutions demonstration: an inquiry matched to the system that fixes it, then that system's parts in build order",
+  label: "Solutions demonstration: an inquiry matched to the system that fixes it, then that system’s parts in build order",
   scenes: [
     {
       key: "match",
@@ -113,7 +113,7 @@ export const USE_CASES_HUB: Demo = {
             { who: "Engineering lead", color: THIRD, when: "9:17 AM", text: "New platform goes live in six weeks. Who owns the redirects?", tag: { text: "Migration", tone: "info" }, at: 2300 },
             { who: "CFO", color: "#dfe7d6", when: "9:30 AM", text: "The board approved more for paid. How far can it go before cost per customer slips?", tag: { text: "Scaling paid", tone: "info" }, at: 3200 },
           ]}
-          compose={{ text: "Starting with the search drop. It's costing signups now.", at: 4000 }}
+          compose={{ text: "Starting with the search drop. It’s costing signups now.", at: 4000 }}
         />
       ),
     },
@@ -136,7 +136,7 @@ export const USE_CASES_HUB: Demo = {
             { kind: "p", runs: [{ ins: "Restore the tags in the theme, request reindexing for the product templates, then compare clicks page by page.", at: 2600 }] },
           ]}
           comments={[
-            { who: "Head of growth", color: THEM, role: "Your company", text: "That update was meant to be cosmetic. Didn't know it touched the head tags.", at: 1800 },
+            { who: "Head of growth", color: THEM, role: "Your company", text: "That update was meant to be cosmetic. Didn’t know it touched the head tags.", at: 1800 },
             { who: "Engineering lead", color: THIRD, role: "Your company", text: "Restoring them now. Adding a check to the deploy.", at: 3400, resolve: 4300 },
           ]}
         />
@@ -211,7 +211,7 @@ export const COMPARE_HUB: Demo = {
           topic="Leadership · decisions"
           msgs={[
             { who: "CEO", color: YOU, when: "4:10 PM", text: "With knowing the product weighted up, in-house comes out ahead. We hire a marketing lead first.", attach: { icon: "doc", title: "Who does the marketing work", sub: "Decision sheet · Weights" } },
-            { who: "CFO", color: "#dfe7d6", when: "4:18 PM", text: "Fine, if the lead owns the paid search specialist's work and the budget.", at: 1300 },
+            { who: "CFO", color: "#dfe7d6", when: "4:18 PM", text: "Fine, if the lead owns the paid search specialist’s work and the budget.", at: 1300 },
             { who: "Head of sales", color: THEM, when: "4:25 PM", text: "Can the lead start with the comparison pages? Prospects keep asking.", at: 2300 },
             { who: "CEO", color: YOU, when: "4:31 PM", text: "Yes. Adding both to the role description. We look again once the lead has a full quarter of data.", at: 3300, tag: { text: "Decided", tone: "good" } },
           ]}
@@ -224,7 +224,7 @@ export const COMPARE_HUB: Demo = {
 /* /alternatives: the four arrangements, each in the tool it is run from. */
 export const ALTERNATIVES_HUB: Demo = {
   tagline: "",
-  label: "Alternatives demonstration: one marketer's week, an agency's scope, a site builder's settings and a roster of freelancers",
+  label: "Alternatives demonstration: one marketer’s week, an agency’s scope, a site builder’s settings and a roster of freelancers",
   scenes: [
     {
       key: "team",
@@ -324,9 +324,9 @@ export const ALTERNATIVES_HUB: Demo = {
           topic="Contractors · spring site"
           msgs={[
             { who: "Designer", role: "Contract", color: THIRD, when: "10:02 AM", text: "Final page designs are in the shared folder.", attach: { icon: "image", title: "Spring pages", sub: "6 frames" } },
-            { who: "Developer", role: "Contract", color: THEM, when: "11:40 AM", text: "Built them. Who's adding the tracking tags?", at: 1200 },
+            { who: "Developer", role: "Contract", color: THEM, when: "11:40 AM", text: "Built them. Who’s adding the tracking tags?", at: 1200 },
             { who: "Ads freelancer", role: "Contract", color: "#dfe7d6", when: "1:15 PM", text: "I can, but I only see the ad account, not the site.", at: 2200 },
-            { who: "You", color: YOU, when: "1:30 PM", text: "Sharing site access now. I'll keep the list of who owns what.", at: 3200, tag: { text: "Owner: you", tone: "info" } },
+            { who: "You", color: YOU, when: "1:30 PM", text: "Sharing site access now. I’ll keep the list of who owns what.", at: 3200, tag: { text: "Owner: you", tone: "info" } },
           ]}
         />
       ),

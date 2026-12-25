@@ -23,7 +23,7 @@ export function WebAppsPage() {
   return (
     <Shell
       slug="web-app-development"
-      h1={["Software your team owns.", "Long after it ships."]}
+      h1="Software your team owns long after it ships"
       lead="Portals, SaaS products and internal tools, built front end to back end, shipped in small reviewed changes, and handed over complete."
       aside={{ label: "The handover", href: "#handover" }}
       demo={<WebAppDemo />}

@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { Disclosure } from "@/components/kit/Kit";
 import { archivo } from "@/components/stage3/fonts";
 import { Button } from "@/components/ui/Button";
@@ -21,9 +20,9 @@ export function PaidMediaHero({ start }: { start: string }) {
             <Button href={start} arrow>
               Start a project
             </Button>
-            <Link href="#how" className={s.link}>
+            <a href="#how" className={s.link}>
               How it runs
-            </Link>
+            </a>
           </div>
         </div>
         <div className={s.demo}>

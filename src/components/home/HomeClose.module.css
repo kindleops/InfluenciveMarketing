@@ -14,6 +14,7 @@
 }
 .inner {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   justify-items: center;
 }
 .inner h2 {
@@ -64,7 +65,7 @@
   }
 }
 
-.ask {
+div.ask {
   --pane-r: clamp(20px, 1rem + 1vw, 30px);
   padding: clamp(1.35rem, 0.9rem + 2vw, 2.6rem);
   /* Its own colour is indigo where the sky is behind it and rose where the sun is, or warm light would turn to mud. */
@@ -74,7 +75,7 @@
 }
 /* The thickness of the glass: a band inside the edge that is clearer and
    brighter than the face, so what is behind it shows through it bent. */
-.ask::before {
+div.ask::before {
   content: "";
   position: absolute;
   inset: 0;
@@ -107,7 +108,7 @@
   height: 3.375rem;
   padding: 0 1.1rem;
   border-radius: var(--r-control);
-  background: linear-gradient(180deg, rgb(74 80 168 / 0.62), rgb(48 50 122 / 0.62));
+  background: linear-gradient(180deg, rgb(66 72 158 / 0.74), rgb(45 47 116 / 0.74));
   box-shadow:
     inset 0 1px 0 rgb(255 255 255 / 0.24),
     inset 0 0 0 1px rgb(255 255 255 / 0.08),
@@ -141,29 +142,36 @@
 .foot p {
   max-width: 30ch;
 }
-@media (min-width: 640px) {
+@media (min-width: 40em) {
   .choices {
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 }
 
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-  .ask {
+  div.ask {
     background: linear-gradient(142deg, #3b4384, #262b5e 60%, #2f2f5c);
   }
 }
 @media (prefers-reduced-transparency: reduce) {
-  .ask {
+  div.ask {
     background: #23264f;
     -webkit-backdrop-filter: none;
     backdrop-filter: none;
   }
-  .ask::before {
+  div.ask::before {
     display: none;
   }
 }
 @media (prefers-reduced-motion: reduce) {
   .choices a {
     transition: none;
+  }
+}
+
+/* Text twice its size on a phone: one answer to a line. */
+@media (max-width: 18em) {
+  .choices {
+    grid-template-columns: minmax(0, 1fr);
   }
 }

@@ -3,7 +3,6 @@ import { Chapter, Checks } from "@/components/landing/Landing";
 import { ConsultHero } from "@/components/landing/heroes/ConsultHero";
 import { ConsultantChat } from "@/components/consultant/ConsultantChat";
 import { JsonLd } from "@/components/seo/JsonLd";
-import { brand } from "@/config/brand";
 import { breadcrumbLd } from "@/seo/jsonld";
 import { pageMetadata } from "@/seo/site";
 
@@ -24,18 +23,17 @@ export default function IntelligencePage() {
       <JsonLd data={breadcrumbLd([{ name: "Home", path: "/" }, { name: "Intelligence", path: "/intelligence" }])} />
       <ConsultHero
         crumbs={[{ name: "Intelligence", path: "/intelligence" }]}
-        eyebrow={`${brand.name} Intelligence`}
-        title={["Tell us what’s in the way.", "We’ll show you what fits."]}
-        lead="A solutions consultant that knows our services, our demonstrations and how we work. It asks the questions a senior consultant would, recommends only what fits, and turns the conversation into a project brief — no sales sequence, no invented prices."
+        title={["Describe the problem", "and we’ll show you what fits"]}
+        lead="A solutions consultant that knows our services, our demonstrations and how we work. It asks the questions a senior consultant would, recommends only what fits, and turns the conversation into a project brief. It never invents a price."
         primary={{ label: "Start the conversation", href: "#consultant" }}
         secondary={{ label: "Plan with the Project Architect", href: "/architect" }}
       >
         <ConsultantChat variant="page" />
       </ConsultHero>
-      <Chapter id="how" eyebrow="How it works" title={["Useful first.", "Honest throughout."]} light>
+      <Chapter id="how" title="What it will and will not do" light>
         <Checks
           items={[
-            "It recommends services from our published catalog only, with the reason in your own words — and says so when nothing fits.",
+            "It recommends services from our published catalog only, with the reason in your own words, and says so when nothing fits.",
             "It never quotes a price it hasn’t been authorized to use. Pricing comes from a short scoped review with a person.",
             "Your conversation is kept in this browser tab. Each message goes to our server, and to an AI provider when AI replies are on, to write the answer. You review the project brief before it is sent.",
             "It cannot book meetings, send messages or make commitments. A person reads every brief and replies personally.",

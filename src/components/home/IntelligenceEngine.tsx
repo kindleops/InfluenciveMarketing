@@ -146,7 +146,7 @@ const SC: Record<string, Screen> = {
     icon: "📘",
     title: "Qualification",
     space: "Sales playbook",
-    blocks: ["Mid-market fit: 50–500 staff, ops-heavy teams.", "Book discovery with the territory's rep within two business days.", "Never quote price before discovery."],
+    blocks: ["Mid-market fit: 50–500 staff, ops-heavy teams.", "Book discovery with the territory’s rep within two business days.", "Never quote price before discovery."],
     hl: [0],
     note: "Used to qualify Bellweir Logistics",
   },

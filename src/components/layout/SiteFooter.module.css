@@ -69,7 +69,7 @@
   background-size: 100% 1px;
   background-position: left 100%;
 }
-@media (min-width: 1024px) {
+@media (min-width: 64em) {
   .lead {
     grid-template-columns: 1.4fr 1fr;
     align-items: end;
@@ -92,13 +92,18 @@
 .brandLink {
   justify-self: start;
 }
+@media (forced-colors: active) {
+  .brandLink svg {
+    color: CanvasText;
+  }
+}
 .col :global(.t-label) {
   margin-bottom: var(--space-4);
 }
 /* From 720px up a group stands open whatever its state, and its label is
    plain text. A browser that cannot reach inside a closed <details> shows the
    title as a control instead, until FooterFolds opens the group. */
-@media (min-width: 720px) {
+@media (min-width: 45em) {
   .fold::details-content {
     content-visibility: visible;
   }
@@ -107,7 +112,7 @@
   }
 }
 @supports not selector(::details-content) {
-  @media (min-width: 720px) {
+  @media (min-width: 45em) {
     .fold:not([open]) > summary {
       display: list-item;
     }
@@ -142,7 +147,7 @@
 .link:hover {
   color: var(--text-primary);
 }
-@media (min-width: 900px) {
+@media (min-width: 56.25em) {
   .grid {
     grid-template-columns: 1.6fr repeat(4, minmax(0, 1fr));
   }
@@ -154,7 +159,7 @@
 
 /* On a phone the groups fold: four titles, each a full row for the thumb, in
    place of forty-two links. */
-@media (max-width: 719.98px) {
+@media (max-width: 44.99875em) {
   .grid {
     grid-template-columns: minmax(0, 1fr);
     gap: 0;
@@ -258,7 +263,7 @@
   gap: var(--space-5);
 }
 
-@media (max-width: 719.98px) {
+@media (max-width: 44.99875em) {
   .base {
     gap: var(--space-1) var(--space-5);
     padding-block: var(--space-4) calc(var(--space-6) + env(safe-area-inset-bottom));
@@ -312,7 +317,7 @@
   background: rgb(255 255 255 / 0.175);
 }
 /* A phone has read these four words on the page above. */
-@media (max-width: 719.98px) {
+@media (max-width: 44.99875em) {
   .horizon {
     display: none;
   }

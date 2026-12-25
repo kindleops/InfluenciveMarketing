@@ -1,9 +1,9 @@
 /*
- * What changes: three findings, one ground each. Below 1180px the words come
- * first and the object follows; above it each finding has its own plan:
- * the form hangs from the top left with the words low beside it, the intake
- * record lies under its headline and runs off two edges, and the two pages
- * come first, with the words under their light.
+ * What changes: three findings, one ground each, and each with its own plan.
+ * Below 1180px the words come first and the object follows. Above it the form
+ * hangs from the top left with the words beside it; the intake record lies
+ * under its headline and runs off two edges; the two pages stand between
+ * their heading and the paragraphs that explain them, one under each.
  */
 .angle {
   --left: max(var(--edge), calc((100vw - var(--wide)) / 2));
@@ -13,11 +13,6 @@
   margin: 0;
   padding: 0;
   list-style: none;
-}
-.what {
-  position: relative;
-  z-index: 1;
-  padding: var(--room-tight) var(--left) 0;
 }
 .said {
   padding-inline: var(--left);
@@ -34,17 +29,22 @@
 .whole {
   white-space: nowrap;
 }
+@media (min-width: 43.75em) {
+  .turn {
+    display: inline-block;
+  }
+}
 
 /* ---- One: the form ------------------------------------------------------- */
 .one {
   padding-bottom: var(--room-tight);
 }
 .one .said {
-  padding-top: clamp(1.75rem, 1rem + 3vw, 3rem);
+  padding-top: var(--room-tight);
   padding-bottom: clamp(1.5rem, 1rem + 2vw, 2.75rem);
 }
 .one h3 {
-  max-width: 24ch;
+  max-width: 9.4em;
 }
 .choices {
   display: flex;
@@ -66,13 +66,16 @@
 .choices button:hover {
   color: var(--ink);
 }
+.choices button:active {
+  opacity: 0.62;
+}
 .choices button[aria-pressed="true"] {
   color: var(--ink);
   text-decoration-color: rgb(var(--sky-3));
 }
 
 /* ---- Two: the intake desk, by day ------------------------------------------ */
-.two {
+.two.two {
   padding-block: calc(var(--room-tight) * 0.86) 0;
   overflow: clip;
 }
@@ -84,59 +87,88 @@
 .three {
   display: flex;
   flex-direction: column;
+  padding-top: var(--room-tight);
 }
-.three .said {
-  padding-top: calc(var(--room-tight) * 0.8);
+.three :is(.said, .why) {
+  display: contents;
 }
 .three h3 {
-  max-width: 17ch;
+  max-width: 14em;
+  margin-inline: var(--left);
 }
+.three > :last-child {
+  margin-top: clamp(1.75rem, 1rem + 3vw, 3.75rem);
+}
+.three .why p {
+  order: 1;
+  margin: 2rem var(--left) 0;
+}
+.three .why p + p {
+  margin-top: 1rem;
+}
+/* Who in the firm looked at the template, once. */
 .notes {
   display: grid;
-  gap: 0.85rem 1.5rem;
-  margin: 1.75rem 0 0;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: 0.4rem 1.5rem;
+  order: 2;
+  margin: 1.5rem var(--left) 0;
+  font-size: var(--t-small);
+  line-height: 1.5;
+}
+.notes > div {
+  display: contents;
 }
 .notes dt {
   color: var(--ink);
-  font-size: var(--t-small);
   font-weight: 530;
-  line-height: 1.5;
 }
 .notes dd {
   margin: 0;
   color: var(--ink-2);
-  font-size: var(--t-small);
-  line-height: 1.5;
 }
 
 /* ---- What we measure ---------------------------------------------------------- */
 .measures {
   display: grid;
-  gap: 1.5rem var(--gap);
-  padding: clamp(3.5rem, 2.4rem + 2.4vw, 4.5rem) var(--left) clamp(3.5rem, 2.4rem + 3vw, 5rem);
+  gap: 1rem var(--gap);
+  padding: clamp(3.75rem, 2.4rem + 4vw, 6rem) var(--left) var(--room-tight);
 }
-.measures > div {
+.measures ul {
   display: grid;
-  gap: 1.25rem 3rem;
+  gap: 0.7rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
-.measures p {
-  max-width: 34ch;
+.measures li {
+  max-width: 36em;
   color: var(--ink);
+  font-size: var(--t-sub);
+  line-height: 1.4;
+  letter-spacing: -0.012em;
+  text-wrap: pretty;
 }
+/* What a measure is good for stays in one piece: beside it where it fits, else under it. */
+.measures .tells {
+  display: inline-block;
+  color: var(--ink-2);
+}
+
 /*
  * A phone keeps the finding, the object and its control. What the reviewers
  * said is in the paragraphs already, so their notes stay on wider screens.
  */
-@media (max-width: 699px) {
+@media (max-width: 43.6875em) {
   .angle {
     --room-tight: 3rem;
-  }
-  .what {
-    padding-top: 2rem;
   }
   .why {
     gap: 0.75rem;
     margin-top: 0.9rem;
+  }
+  .why p + p {
+    text-wrap: pretty;
   }
   .why p {
     font-size: 1rem;
@@ -145,34 +177,20 @@
   .choices {
     margin-top: 0.75rem;
   }
-  .notes {
+  .three .notes {
     display: none;
   }
-  .three .said {
-    padding-block: var(--room-tight) 1.75rem;
+  .three .why p {
+    margin-top: 1.1rem;
   }
-  .two {
-    padding-top: var(--room-tight);
+  .three .why p + p {
+    margin-top: 0.75rem;
   }
   .measures {
-    gap: 0.7rem;
-    padding-block: 2rem var(--room-tight);
-  }
-  .measures > div {
-    display: block;
-    font-size: 1rem;
-    line-height: 1.5;
-  }
-  .measures p {
-    display: inline;
-    font-size: inherit;
-    line-height: inherit;
-  }
-  .measures p::after {
-    content: " ";
+    padding-block: 2.5rem var(--room-tight);
   }
 }
-@media (max-width: 559px) {
+@media (max-width: 34.9375em) {
   .one {
     padding-bottom: 0;
   }
@@ -199,95 +217,86 @@
   }
 }
 
-@media (min-width: 700px) {
-  .notes {
-    grid-template-columns: max-content minmax(0, 1fr);
-  }
-  .notes div {
-    display: contents;
-  }
-  .measures > div {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-@media (min-width: 860px) {
+@media (min-width: 53.75em) {
   .two .said,
-  .three .said,
   .measures {
     display: grid;
     grid-template-columns: repeat(12, minmax(0, 1fr));
     column-gap: var(--gap);
   }
-  .two h3,
-  .three h3 {
+  .two h3 {
     grid-column: 1 / 8;
   }
-  .two .why,
-  .three .why {
+  .two .why {
     grid-column: 8 / -1;
     margin-top: 0.55rem;
   }
   .measures h3 {
-    grid-column: 1 / 5;
+    grid-column: 1 / 6;
   }
-  .measures > div {
-    grid-column: 5 / -1;
-    margin-top: 0.4rem;
-    row-gap: 1.75rem;
+  .measures ul {
+    grid-column: 6 / -1;
+    margin-top: 0.3rem;
   }
-  .three .why {
-    grid-row: 1 / span 2;
+  /* Two columns that meet where the pages do: what is said of a page stands under it, on its text's own edge. */
+  .three {
+    display: grid;
+    grid-template-columns: var(--left) minmax(0, 1fr) minmax(0, 1fr) var(--left);
+    align-content: start;
   }
-  .notes {
-    grid-column: 1 / 7;
-    align-self: end;
+  .three h3 {
+    grid-column: 2 / -2;
+    margin-inline: 0;
   }
-}
-@media (min-width: 700px) {
   .three > :last-child {
-    order: -1;
+    grid-column: 1 / -1;
+  }
+  .three .why p {
+    grid-area: 3 / 2 / span 2;
+    margin: 2.75rem 3.5rem 0 0;
+  }
+  .three .why p + p {
+    grid-area: 3 / 3 / auto;
+    margin: 2.75rem 0 0 3.125rem;
+  }
+  .three .notes {
+    grid-area: 4 / 3;
+    align-self: start;
+    margin: 1.5rem 0 0 3.125rem;
   }
 }
 
-/* The form's sheet hangs from the top of the room, and the section's statement stands beside it. */
-@media (min-width: 1180px) {
-  .angle {
-    display: grid;
-    grid-template-columns: calc(var(--left) + 45rem) minmax(0, 1fr);
-    grid-template-rows: auto 1fr auto auto auto;
-  }
-  .what {
-    grid-area: 1 / 2;
-    max-width: calc(37rem + 5rem + var(--edge));
-    padding: var(--room-tight) var(--edge) 0 5rem;
-  }
-  .list {
-    display: grid;
-    grid-area: 1 / 1 / span 4 / -1;
-    grid-template: subgrid / subgrid;
-  }
+/* The form's sheet hangs from the top of the room; the finding stands beside it, its first line on the line of the form's own title. */
+@media (min-width: 73.75em) {
   .one {
     display: grid;
-    grid-area: 1 / 1 / span 2 / -1;
-    grid-template: subgrid / subgrid;
+    grid-template-columns: calc(var(--left) + 45rem) minmax(0, 1fr);
     padding-bottom: 4.5rem;
   }
   .one .said {
-    grid-area: 2 / 2;
-    align-self: end;
-    max-width: calc(37rem + 5rem + var(--edge));
-    padding: 3rem var(--edge) 0.5rem 5rem;
+    --gutter: clamp(3.25rem, -1.5rem + 6.4vw, 5rem);
+    /* Its longest line, "the conflict check", has to stay whole beside the sheet. */
+    --size: min(var(--t-headline), calc((100vw - var(--left) - 45rem - var(--gutter) - var(--edge)) / 7.75));
+    /* What stands above the title on the sheet, then the two baselines: the form's face and ours. */
+    --down: calc(5rem + clamp(1.75rem, 1.2rem + 2vw, 3.25rem) + 0.736 * clamp(2.75rem, 1.9rem + 3.2vw, 4.5rem) - 0.868 * var(--size));
+    grid-area: 1 / 2;
+    padding: var(--down) var(--edge) 1.5rem var(--gutter);
+  }
+  .one h3 {
+    font-size: var(--size);
+  }
+  .one .why {
+    max-width: 37rem;
+    margin-top: 1.75rem;
   }
   .one > :last-child {
-    grid-area: 1 / 1 / span 2 / auto;
+    grid-area: 1 / 1;
   }
-  .two {
-    grid-area: 3 / 1 / auto / -1;
-  }
-  .three {
-    grid-area: 4 / 1 / auto / -1;
-  }
-  .measures {
-    grid-area: 5 / 1 / auto / -1;
+}
+
+/* Forced colors draw every underline: only the chosen form keeps one. */
+@media (forced-colors: active) {
+  .choices button:not([aria-pressed="true"]) {
+    text-decoration-line: none;
   }
 }

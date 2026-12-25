@@ -6,14 +6,16 @@ import { textOf, wordCount } from "@/seo/quality";
 import o from "../optic.module.css";
 import { CheapLeads } from "./CheapLeads";
 import { CloseRate } from "./CloseRate";
-import { Contents, Margin, Shelf } from "./Margin";
-import { LINKS } from "./model";
+import { Contents, Margin, Reading, Shelf } from "./Margin";
+import { whole } from "./words";
 import s from "./report.module.css";
 
 /*
  * The report itself, set as a feature: one reading column, a margin that
- * keeps the five figures beside the text, and three places where the page
- * opens to its full width: the formula, the close rate, and the two stacks.
+ * keeps the five figures beside the text, and four places where the page
+ * opens to its full width: the formula, the close rate, the two stacks, and
+ * the plan it ends on. Whatever is set across the page says so (`data-wide`),
+ * and the margin steps aside for it.
  *
  * Every word comes from the registry entry. Blocks are drawn by type, in
  * order, so a paragraph added to the source appears here without a change.
@@ -40,12 +42,13 @@ export const Text = ({ children, after }: { children: ReactNode; after?: boolean
 );
 
 /* ---- Running text ---------------------------------------------------------- */
+const set = (text: string) => whole(curly(text));
+
 /* Where the text names something this site, or Google, explains in full. */
 const NAMED: { words: string; after?: string; href: string }[] = [
   { words: "landing page", after: "one in twenty visitors to the ", href: "/guides/landing-page-optimization" },
   { words: "speed of follow-up", after: "Sales capacity and ", href: "/playbooks/speed-to-lead" },
   { words: "offline conversion import", after: "describes this as ", href: "https://support.google.com/google-ads/answer/2998031" },
-  { words: "matched to the original ad click", href: "/guides/marketing-attribution-models" },
 ];
 
 function linked(text: string): ReactNode {
@@ -58,7 +61,7 @@ function linked(text: string): ReactNode {
     if (!hit) break;
     const at = hit.from + hit.skip;
     out.push(
-      rest.slice(0, at),
+      whole(rest.slice(0, at)),
       hit.href.startsWith("/") ? (
         <Link key={hit.href} href={hit.href}>
           {hit.words}
@@ -71,8 +74,29 @@ function linked(text: string): ReactNode {
     );
     rest = rest.slice(at + hit.words.length);
   }
-  return out.length ? [...out, rest] : rest;
+  return out.length ? [...out, whole(rest)] : whole(rest);
 }
+
+/* The first words of each item in the two lists: what to look at, what to do. Set in bold, they are the list. */
+const LEADS = [
+  "Cost per qualified lead",
+  "Lead-to-qualified rate",
+  "Median time to first response",
+  "The search terms report:",
+  "Qualified and won events",
+  "Pipeline value",
+  "Pull twelve months of CRM data",
+  "Agree on an acquisition allowance",
+  "Compare those numbers",
+  "Set up offline conversion import",
+  "Measure speed to lead",
+  "Start the weekly review",
+];
+/** An item cut after its first words; one that starts with none of them stays whole. */
+const cut = (text: string): [lead: string, rest: string] => {
+  const lead = LEADS.find((x) => text.startsWith(x)) ?? "";
+  return [lead, text.slice(lead.length)];
+};
 
 /* Which of the five figures a block talks about: the margin marks those. */
 const ABOUT: [i: number, says: RegExp][] = [
@@ -80,12 +104,12 @@ const ABOUT: [i: number, says: RegExp][] = [
   [1, /\$18,000|gross profit|gross margin/i],
   [2, /\$5,400|acquisition cost|allowance|to win (a|the) customer/i],
   [3, /\$540|\bleads?\b|per-lead/i],
-  [4, /\$27\b|per click|\bclick\b/i],
+  [4, /\$27\b|\b(per|a|each) click\b/i],
 ];
 const about = (text: string) =>
   ABOUT.filter(([, says]) => says.test(text))
     .map(([i]) => i)
-    .join(" ");
+    .join(" ") || undefined;
 
 function Block({ b }: { b: ArticleBlock }) {
   const mark = about(textOf([b]));
@@ -98,7 +122,7 @@ function Block({ b }: { b: ArticleBlock }) {
       return (
         <ul data-about={mark}>
           {b.items.map((x) => (
-            <li key={x}>{curly(x)}</li>
+            <li key={x}>{set(x)}</li>
           ))}
         </ul>
       );
@@ -106,35 +130,41 @@ function Block({ b }: { b: ArticleBlock }) {
     case "checklist":
       return (
         <ol className={s.order} role="list" data-about={mark}>
-          {b.items.map((x) => (
-            <li key={x}>
-              <span>{linked(curly(x))}</span>
-            </li>
-          ))}
+          {b.items.map((x) => {
+            const [lead, rest] = cut(curly(x));
+            return (
+              <li key={x}>
+                <span>
+                  {lead && <strong>{lead}</strong>}
+                  {linked(rest)}
+                </span>
+              </li>
+            );
+          })}
         </ol>
       );
     case "quote":
-      return <blockquote>{curly(b.text)}</blockquote>;
+      return <blockquote>{set(b.text)}</blockquote>;
     case "callout":
       return (
         <div className={s.aside} role="note" data-about={mark}>
           <strong className={o.sub}>{curly(b.title)}</strong>
-          <p>{curly(b.text)}</p>
+          <p>{set(b.text)}</p>
         </div>
       );
     case "pullquote":
       return (
-        <figure className={s.pull}>
+        <figure className={s.pull} data-wide="">
           <blockquote>{curly(b.text)}</blockquote>
         </figure>
       );
     case "steps":
       return (
-        <ol className={cx(s.steps, s.out)} role="list" data-about={mark}>
+        <ol className={cx(s.steps, s.out)} role="list" data-about={mark} data-wide="">
           {b.items.map((x) => (
             <li key={x.title}>
               <h3 className={o.title}>{curly(x.title)}</h3>
-              <p>{curly(x.detail)}</p>
+              <p>{set(x.detail)}</p>
             </li>
           ))}
         </ol>
@@ -147,7 +177,9 @@ function Block({ b }: { b: ArticleBlock }) {
       if (b.figure.kind === "calculator")
         return (
           <p>
-            <a href="#chain">{curly(b.title)}</a>
+            <a href="#chain" className={s.alone}>
+              {curly(b.title)}
+            </a>
           </p>
         );
       return null;
@@ -163,14 +195,19 @@ function Formula({ title, caption, figure }: Figure) {
       <dl>
         {figure.lines.map((l) => (
           <div key={l.label}>
-            <dt>{l.label}</dt>
-            <dd className={s.expr}>{l.expr}</dd>
-            <dd className={s.means}>{curly(l.means)}</dd>
+            <dt>{whole(l.label)}</dt>
+            {/* A line too long for a phone breaks before its sign, so "=" and "×" stand under each other. */}
+            <dd className={s.expr}>
+              {l.expr.split(/(?=× )/).map((term) => (
+                <span key={term}>{term}</span>
+              ))}
+            </dd>
+            <dd className={s.means}>{set(l.means)}</dd>
           </div>
         ))}
       </dl>
       <figcaption>
-        <strong id="formula-title">{title}</strong> {curly(caption)}
+        <strong id="formula-title">{title}</strong> {set(caption)}
       </figcaption>
     </figure>
   );
@@ -180,7 +217,7 @@ function Formula({ title, caption, figure }: Figure) {
 /* Its rows are laid out as a grid, or as records on a phone; the roles keep it a table to everyone. */
 function Tiers({ caption, columns, rows }: Of<"table">) {
   return (
-    <div className={cx(s.tiers, s.out)}>
+    <div className={cx(s.tiers, s.out)} data-wide="">
       <table role="table">
         <caption className={o.sub}>{caption}</caption>
         <thead role="rowgroup">
@@ -200,7 +237,7 @@ function Tiers({ caption, columns, rows }: Of<"table">) {
               </th>
               {cells.map((cell, j) => (
                 <td key={columns[j + 1]} role="cell" data-label={columns[j + 1]}>
-                  {curly(cell)}
+                  {set(cell)}
                 </td>
               ))}
             </tr>
@@ -208,6 +245,23 @@ function Tiers({ caption, columns, rows }: Of<"table">) {
         </tbody>
       </table>
     </div>
+  );
+}
+
+/* ---- The plan: a list that is its own section, each step a line of its own --- */
+function Plan({ items }: { items: string[] }) {
+  return (
+    <ol className={s.plan} role="list">
+      {items.map((x) => {
+        const [lead, rest] = cut(curly(x));
+        return (
+          <li key={x}>
+            {lead && <strong>{lead}</strong>}
+            <span>{whole(rest)}</span>
+          </li>
+        );
+      })}
+    </ol>
   );
 }
 
@@ -222,13 +276,14 @@ function Section({ id, title, blocks }: Part) {
   const figure = at < 0 ? null : (blocks[at] as Figure);
   const before = <Blocks blocks={blocks.slice(0, Math.max(at, 0))} />;
   const rest = <Blocks blocks={blocks.slice(at + 1)} />;
+  const [first, ...others] = blocks;
   let inside: ReactNode;
 
   if (figure?.figure.kind === "formula")
     /* The formula opens its section at the page's width. */
     inside = (
       <>
-        <div className={s.wide}>
+        <div className={s.wide} data-wide="">
           <div className={o.wrap}>{heading}</div>
           <Text>{before}</Text>
           <div className={o.wrap}>
@@ -257,6 +312,19 @@ function Section({ id, title, blocks }: Part) {
         <Text after>{rest}</Text>
       </>
     );
+  else if (first?.type === "ol")
+    /* The plan for the quarter, on the lines the formula hangs on. */
+    inside = (
+      <>
+        <div className={cx(o.wrap, s.wide, s.quarter)} data-wide="">
+          {heading}
+          <Plan items={first.items} />
+        </div>
+        <Text after>
+          <Blocks blocks={others} />
+        </Text>
+      </>
+    );
   else
     inside = (
       <Text>
@@ -274,13 +342,11 @@ function Section({ id, title, blocks }: Part) {
 export function Report({ report, questions }: { report: Research; questions: ReactNode }) {
   const all = parts(report.body);
   const minutes = Math.max(1, Math.round(wordCount(textOf(report.body)) / 230));
-  /* The report ends on two lists; they are set as a pair. */
-  const lists = all.length - 2;
   const items = [...all.map((p) => ({ id: p.id, label: p.title })), { id: "faq-title", label: "Questions" }];
   return (
     <div className={s.report}>
       <header className={cx(o.wrap, s.head)}>
-        <p className={s.dek}>{curly(report.dek)}</p>
+        <p className={s.dek}>{set(report.dek)}</p>
         <div className={s.facts}>
           <p>
             <time dateTime={report.published}>Published {fmtDate(report.published)}</time>
@@ -295,42 +361,30 @@ export function Report({ report, questions }: { report: Research; questions: Rea
         </div>
         <div className={s.basis}>
           <h2 className={o.sub}>What this rests on</h2>
-          <p>{curly(report.basis)}</p>
+          <p>{set(report.basis)}</p>
         </div>
         <div className={s.short}>
           <h2 className={o.sub}>The short version</h2>
           <ul role="list">
             {report.keyPoints.map((k) => (
-              <li key={k}>{curly(k)}</li>
+              <li key={k}>{set(k)}</li>
             ))}
           </ul>
         </div>
       </header>
 
       <div className={s.body}>
-        <div className={cx(o.wrap, s.margins)}>
-          <Contents items={items} />
-          <Margin names={LINKS.map((l) => l.name)} />
-        </div>
-        {all.slice(0, lists).map((p) => (
-          <Section key={p.id} {...p} />
-        ))}
-        <div className={cx(s.section, s.pair)}>
-          <div className={o.wrap}>
-            {all.slice(lists).map((p) => (
-              <section key={p.id} className={s.section} aria-labelledby={p.id}>
-                <h2 id={p.id} className={o.headline}>
-                  {p.title}
-                </h2>
-                <div className={s.prose}>
-                  <Blocks blocks={p.blocks} />
-                </div>
-              </section>
-            ))}
+        <Reading items={items}>
+          <div className={cx(o.wrap, s.margins)}>
+            <Contents />
+            <Margin />
           </div>
-        </div>
-        {questions}
-        <Shelf items={items} />
+          {all.map((p) => (
+            <Section key={p.id} {...p} />
+          ))}
+          {questions}
+          <Shelf />
+        </Reading>
       </div>
     </div>
   );

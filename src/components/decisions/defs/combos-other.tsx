@@ -21,7 +21,7 @@ export const OTHER_DEMOS: Record<string, Demo> = {
   /* A product analytics company: pages marketing can edit, a landing page without an engineer, then launch with its events verified. */
   "web-design/b2b-saas": {
     tagline: "The product, made legible.",
-    label: "Web design demonstration: a software company's page system, a landing page build and launch tracking",
+    label: "Web design demonstration: a software company’s page system, a landing page build and launch tracking",
     identity: { mark: "G", name: "Gantrywise", line: "gantrywise.example", color: "#4338ca" },
     scenes: [
       {
@@ -138,7 +138,7 @@ export const OTHER_DEMOS: Record<string, Demo> = {
   /* A kitchen and tableware store: the leak by device, a test on delivery cost, then the admin. */
   "cro/ecommerce": {
     tagline: "Evidence before fixes.",
-    label: "Conversion demonstration: a tableware store's funnel by device, a delivery cost test, and the decision posted to the team",
+    label: "Conversion demonstration: a tableware store’s funnel by device, a delivery cost test, and the decision posted to the team",
     identity: { mark: "S", name: "Saltmere", line: "saltmere.example", color: "#6b4f3f" },
     scenes: [
       {
@@ -176,7 +176,7 @@ export const OTHER_DEMOS: Record<string, Demo> = {
             a={{ label: "A: cost at checkout", art: <StillLife kind="jar" bg="#ece5dc" accent="#6b4f3f" /> }}
             b={{ label: "B: threshold under the price", art: <StillLife kind="jar" bg="#e4e9e4" accent="#3f6b55" /> }}
             metric={{ label: "Revenue per visitor", a: 2.84, b: 3.21, prefix: "$", decimals: 2, lowA: 2.71, highA: 2.97, lowB: 3.07, highB: 3.35, min: 2.5, max: 3.5 }}
-            result={{ status: "B wins", text: "The ranges don't overlap. B ships to all phones; desktop gets its own test.", at: 2400 }}
+            result={{ status: "B wins", text: "The ranges don’t overlap. B ships to all phones; desktop gets its own test.", at: 2400 }}
           />
         ),
       },
@@ -192,7 +192,7 @@ export const OTHER_DEMOS: Record<string, Demo> = {
             channels={["general", "tests", "merchandising", "support"]}
             topic="Every test: what we changed, what happened, what we decided"
             msgs={[
-              { who: "Experiments", color: "#e3e7f4", role: "App", when: "9:02 AM", text: "Free delivery threshold on the product page has finished: B wins on phones.", attach: { icon: "chart", title: "Revenue per visitor, phones", sub: "A $2.84 · B $3.21 · ranges don't overlap" } },
+              { who: "Experiments", color: "#e3e7f4", role: "App", when: "9:02 AM", text: "Free delivery threshold on the product page has finished: B wins on phones.", attach: { icon: "chart", title: "Revenue per visitor, phones", sub: "A $2.84 · B $3.21 · ranges don’t overlap" } },
               { who: "Ecommerce lead", color: "#ead9cf", role: "Saltmere", when: "9:20 AM", text: "Shipping B to every phone today. Desktop gets its own test; the gap there is smaller.", at: 1100, tag: { text: "Decided", tone: "good" } },
               { who: "Developer", color: "#dde7e1", role: "Saltmere", when: "11:45 AM", text: "Live on phones. Checkout events checked in the debug view before and after.", at: 2300, attach: { icon: "link", title: "Product template · threshold block", sub: "Published" } },
               { who: "Support", color: "#efe6d2", role: "Saltmere", when: "2:10 PM", text: "Fewer “how much is shipping?” chats since lunch. Will keep an eye on it.", at: 3300 },
@@ -218,7 +218,7 @@ export const OTHER_DEMOS: Record<string, Demo> = {
   /* A coffee roaster: a reorder flow by behavior, then a holdout that shows what it adds, on a clean list. */
   "email-marketing/ecommerce": {
     tagline: "The channel you own.",
-    label: "Email demonstration: a coffee roaster's reorder flow and the holdout test that shows what it adds",
+    label: "Email demonstration: a coffee roaster’s reorder flow and the holdout test that shows what it adds",
     identity: { mark: "O", name: "Okenfold Coffee", line: "okenfold.example", color: "#5b3a29" },
     scenes: [
       {
@@ -270,7 +270,7 @@ export const OTHER_DEMOS: Record<string, Demo> = {
             lines={[
               { k: "Domain", v: "DMARC, SPF, DKIM aligned", tone: "good" },
               { k: "Unengaged 180 days", v: "Sunset, then suppressed", at: 3200 },
-              { k: "Consent at checkout", v: "Unticked, logged", at: 3600 },
+              { k: "Consent at checkout", v: "Unchecked, logged", at: 3600 },
             ]}
           />
         ),

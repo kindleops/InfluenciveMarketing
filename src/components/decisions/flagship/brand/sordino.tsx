@@ -6,6 +6,7 @@ import { Cast, Grain, Light, Lin, Lines, Lock, Mk, Person, Phone, Shadow, T, U, 
 const LAMPS = [282, 446, 610, 742];
 const HALL: Thing = {
   id: "hall",
+  alone: true,
   name: "The hall at night",
   about: "The hall’s blank front wall at night, lit from the ground, with the mark cut into the stone nine meters tall",
   w: 1200,

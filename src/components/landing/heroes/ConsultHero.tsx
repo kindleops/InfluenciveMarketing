@@ -10,13 +10,12 @@ import s from "./consult.module.css";
  * The conversation is the page's first screen; everything else follows it.
  */
 
-export function ConsultHero({ crumbs, eyebrow, title, lead, primary, secondary, children }: HeroLinks & { eyebrow: string; title: [string, string]; lead: string; children: ReactNode }) {
+export function ConsultHero({ crumbs, title, lead, primary, secondary, children }: HeroLinks & { title: [string, string]; lead: string; children: ReactNode }) {
   return (
     <section className={s.hero} aria-labelledby="page-title">
       <div className={`container ${s.frame}`}>
         <HeroCrumbs crumbs={crumbs} className={s.crumbs} />
         <header className={s.head}>
-          <p className={s.eyebrow}>{eyebrow}</p>
           <h1 id="page-title" className={s.title}>
             {title[0]} {title[1]}
           </h1>

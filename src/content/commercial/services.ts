@@ -74,7 +74,7 @@ export const servicePages: ServicePage[] = [
       {
         title: "Architect",
         detail:
-          "Build the topic map, decide which sections and templates the site needs, and specify the technical changes. This is where we agree what the site should rank for and why.",
+          "Build the topic map, decide which sections and templates the site needs, and specify the technical changes. This is where we agree on what the site should rank for and why.",
       },
       {
         title: "Build",
@@ -104,8 +104,8 @@ export const servicePages: ServicePage[] = [
       ],
       notFor: [
         "Anyone looking for promised rankings or a fixed number of links",
-        "A single launch that needs traffic next week — that's paid media",
-        "Sites that can't make technical changes to templates or hosting",
+        "A single launch that needs traffic next week — that’s paid media",
+        "Sites that can’t make technical changes to templates or hosting",
       ],
     },
     engagement: {
@@ -116,7 +116,7 @@ export const servicePages: ServicePage[] = [
     faqs: [
       {
         q: "How long does SEO take to show results?",
-        a: "Technical fixes on a site with existing authority can show movement within weeks of being crawled. New content usually takes months to reach its potential, and competitive head terms take longer. You see what moved, what didn't and why as the work goes.",
+        a: "Technical fixes on a site with existing authority can show movement within weeks of being crawled. New content usually takes months to reach its potential, and competitive head terms take longer. You see what moved, what didn’t and why as the work goes.",
       },
       {
         q: "Can you promise rankings?",
@@ -124,7 +124,7 @@ export const servicePages: ServicePage[] = [
       },
       {
         q: "Do you write the content or do we?",
-        a: "Either. We brief, write and edit, but the best results come when your experts contribute knowledge we can't get elsewhere — product detail, customer questions, opinions. We make that as light as a short interview.",
+        a: "Either. We brief, write and edit, but the best results come when your experts contribute knowledge we can’t get elsewhere — product detail, customer questions, opinions. We make that as light as a short interview.",
       },
       {
         q: "Can you work with our developers and CMS?",
@@ -152,12 +152,12 @@ export const servicePages: ServicePage[] = [
       "Paid search, paid social and shopping run against incremental revenue, not platform ROAS — with creative testing and weekly budget pacing built in.",
     primaryQuery: "paid media agency",
     secondaryQueries: ["ppc agency", "paid social agency", "google ads agency", "performance marketing agency", "paid search management"],
-    updated: "2026-09-29",
+    updated: "2026-12-24",
     hero: {
       eyebrow: "Paid Media",
       title: ["Spend that answers to revenue.", "Counted in your own CRM."],
       lead:
-        "We run paid search, paid social and shopping as one budget with one question behind it: what did this spend cause that wouldn't have happened anyway? Bids, audiences and creative are all set up to answer it.",
+        "We run paid search, paid social and shopping as one budget with one question behind it: what did this spend cause that wouldn’t have happened anyway? Bids, audiences and creative are all set up to answer it.",
     },
     problem: {
       heading: "Ad platforms grade their own homework.",
@@ -171,12 +171,12 @@ export const servicePages: ServicePage[] = [
       {
         title: "Paid search",
         detail:
-          "Google Ads and Microsoft Ads structured around intent, not keyword volume. Brand, non-brand and competitor terms are separated so each is judged on its own economics, and search term reports are read weekly, not once a quarter.",
+          "Google Ads and Microsoft Advertising, structured around intent rather than keyword volume. Brand, non-brand and competitor terms are separated so each is judged on its own economics, and search term reports are read weekly, not once a quarter.",
       },
       {
         title: "Paid social",
         detail:
-          "Meta, LinkedIn, TikTok and others, chosen by where your buyers actually spend attention. Account structures stay simple enough for each platform's delivery system to learn, with prospecting and retargeting measured apart.",
+          "Meta, LinkedIn, TikTok and others, chosen by where your buyers actually spend attention. Account structures stay simple enough for each platform’s delivery system to learn, with prospecting and retargeting measured apart.",
       },
       {
         title: "Shopping and product feeds",
@@ -235,12 +235,12 @@ export const servicePages: ServicePage[] = [
         "Companies spending enough that measurement errors are expensive",
         "Teams that can share CRM or order data, not just ad account access",
         "Offers that already convert once the right people see them",
-        "Leaders who want to know what's incremental, even when the answer is uncomfortable",
+        "Leaders who want to know what’s incremental, even when the answer is uncomfortable",
       ],
       notFor: [
         "Anyone who wants a ROAS target written into the contract",
-        "Offers that don't yet convert through sales or organic channels — ads only make that problem more expensive",
-        "Accounts where new creative can't be produced more than once a quarter",
+        "Offers that don’t yet convert through sales or organic channels — ads only make that problem more expensive",
+        "Accounts where new creative can’t be produced more than once a quarter",
       ],
     },
     engagement: {
@@ -251,15 +251,15 @@ export const servicePages: ServicePage[] = [
     faqs: [
       {
         q: "How much should we spend on paid media?",
-        a: "That depends on your acquisition economics, not an industry benchmark. We work backward from what a customer is worth and what you can afford to pay for one, then find the spend level where marginal cost stays inside that limit. We'd rather tell you a channel is saturated than keep spending into it.",
+        a: "That depends on your acquisition economics, not an industry benchmark. We work backward from what a customer is worth and what you can afford to pay for one, then find the spend level where marginal cost stays inside that limit. We’d rather tell you a channel is saturated than keep spending into it.",
       },
       {
         q: "Can you promise a ROAS or cost per lead?",
-        a: "No. Auction prices, competitor behavior and platform changes are outside anyone's control, and a promised target encourages chasing easy attributed conversions. We commit to disciplined testing, honest reporting and a clear account of what the spend actually caused.",
+        a: "No. Auction prices, competitor behavior and platform changes are outside anyone’s control, and a promised target encourages chasing easy attributed conversions. We commit to disciplined testing, honest reporting and a clear account of what the spend actually caused.",
       },
       {
-        q: "Why don't our ad platform numbers match our CRM?",
-        a: "Each platform counts conversions within its own attribution windows and rules, and several platforms often claim the same sale. Tracking gaps, consent choices and cross-device journeys widen the difference. We reconcile the sources and agree which number the business steers by.",
+        q: "Why don’t our ad platform numbers match our CRM?",
+        a: "Each platform counts conversions within its own attribution windows and rules, and several platforms often claim the same sale. Tracking gaps, consent choices and cross-device journeys widen the difference. We reconcile the sources and agree on which number the business steers by.",
       },
       {
         q: "Do you produce the ad creative?",
@@ -267,7 +267,7 @@ export const servicePages: ServicePage[] = [
       },
       {
         q: "Can you take over our existing ad accounts?",
-        a: "Yes, and we usually prefer to. Account history helps the platforms' bidding systems. We audit first, keep what works and restructure in stages so performance doesn't reset all at once.",
+        a: "Yes, and we usually prefer to. Account history helps the platforms’ bidding systems. We audit first, keep what works and restructure in stages so performance doesn’t reset all at once.",
       },
     ],
     related: {
@@ -291,14 +291,14 @@ export const servicePages: ServicePage[] = [
     updated: "2026-09-29",
     hero: {
       eyebrow: "Web Design & Development",
-      title: ["A site your team can run.", "Kept up to date in-house."],
+      title: ["A site your team can edit", "without a developer"],
       lead:
         "We design and build marketing sites as working systems: a content model that matches how you actually publish, templates that stay fast as pages multiply, and design decisions made with the conversion path in view.",
     },
     problem: {
       heading: "Websites decay from the inside out.",
       body: [
-        "Most redesigns are judged on launch day, by how the homepage looks. Six months later marketing is filing tickets to change a headline, landing pages live in a separate tool because the CMS can't handle them, and each new section has been bolted on with its own styles. The site looks finished and behaves like a bottleneck.",
+        "Most redesigns are judged on launch day, by how the homepage looks. Six months later marketing is filing tickets to change a headline, landing pages live in a separate tool because the CMS can’t handle them, and each new section has been bolted on with its own styles. The site looks finished and behaves like a bottleneck.",
         "The cause is usually structural. The content model was designed around the mockups rather than the content, components were built one-off per page, and performance was checked once before launch and never again. Nobody owned how the site would change after the agency left.",
         "We design for the second year, not just launch day: a design system of components that combine without breaking, a CMS your marketers can publish in without a developer, and performance budgets enforced in the build so the site stays fast as it grows.",
       ],
@@ -327,7 +327,7 @@ export const servicePages: ServicePage[] = [
       {
         title: "Front-end engineering",
         detail:
-          "Accessible, semantic front ends with performance budgets set against Google's Core Web Vitals: LCP at or under 2.5 seconds, INP at or under 200 milliseconds and CLS at or under 0.1, measured at the 75th percentile of real visits.",
+          "Accessible, semantic front ends with performance budgets set against Google’s Core Web Vitals: LCP at or under 2.5 seconds, INP at or under 200 milliseconds and CLS at or under 0.1, measured at the 75th percentile of real visits.",
       },
       {
         title: "Launch and migration",
@@ -344,7 +344,7 @@ export const servicePages: ServicePage[] = [
       {
         title: "Structure",
         detail:
-          "Agree the sitemap, content model and wireframes before visual design begins. Settling structure first prevents the most expensive rework there is: redesigning pages because the real content didn't fit them.",
+          "Agree on the sitemap, content model and wireframes before visual design begins. Settling structure first prevents the most expensive rework there is: redesigning pages because the real content didn’t fit them.",
       },
       {
         title: "Design",
@@ -403,7 +403,7 @@ export const servicePages: ServicePage[] = [
       },
       {
         q: "Can our team update the site after launch?",
-        a: "That's one of the main design goals. We build templates and flexible sections your marketers can combine, with guardrails so pages stay on-brand and fast. Training and documentation are part of every handover.",
+        a: "That’s one of the main design goals. We build templates and flexible sections your marketers can combine, with guardrails so pages stay on-brand and fast. Training and documentation are part of every handover.",
       },
       {
         q: "Do you only design, or build as well?",
@@ -423,13 +423,13 @@ export const servicePages: ServicePage[] = [
     discipline: "growth",
     metaTitle: "Social Media Marketing Agency: Organic, Creator & Paid",
     metaDescription:
-      "Organic social strategy, creator partnerships and paid social support planned together — with a clear view of what organic reach can and can't deliver.",
+      "Organic social strategy, creator partnerships and paid social support planned together — with a clear view of what organic reach can and can’t deliver.",
     primaryQuery: "social media marketing agency",
     secondaryQueries: ["social media agency", "social media management agency", "b2b social media agency", "creator marketing agency", "influencer marketing agency"],
     updated: "2026-09-29",
     hero: {
       eyebrow: "Social Media",
-      title: ["Presence with a purpose.", "Every post earns its place."],
+      title: ["One shoot, a month", "of posts"],
       lead:
         "We plan organic social, creator partnerships and paid social support as one program, so each does the job it’s suited to, and nobody expects a content calendar to do the work of a media budget.",
     },
@@ -437,7 +437,7 @@ export const servicePages: ServicePage[] = [
       heading: "Posting more is not a strategy.",
       body: [
         "Many social programs are defined by output: a fixed number of posts a week on every platform, a calendar filled weeks ahead, and a monthly report on followers and impressions. The content is on-brand and forgettable, and nobody can say what it changed.",
-        "Organic reach depends on each platform's algorithm deciding a post is worth showing, and that decision favors content people stop for, respond to and share — not content that restates the website. Brand accounts compete in the same feed as creators and friends. That is a hard contest, and pretending otherwise sets a program up to disappoint.",
+        "Organic reach depends on each platform’s algorithm deciding a post is worth showing, and that decision favors content people stop for, respond to and share — not content that restates the website. Brand accounts compete in the same feed as creators and friends. That is a hard contest, and pretending otherwise sets a program up to disappoint.",
         "Organic social does some things well. It builds familiarity with people who already follow you, gives founders and experts a public voice, shows you what your audience cares about and supplies creative that paid social can amplify. What it rarely does alone is generate predictable demand on a schedule. We plan around both facts.",
       ],
     },
@@ -482,17 +482,17 @@ export const servicePages: ServicePage[] = [
       {
         title: "Define",
         detail:
-          "Choose channels, give each a role and a success measure, and design formats your team can sustain. We agree up front what social is responsible for — and what it isn't.",
+          "Choose channels, give each a role and a success measure, and design formats your team can sustain. We agree up front what social is responsible for — and what it isn’t.",
       },
       {
         title: "Produce and publish",
         detail:
-          "Create content in batches with approvals built around your team's calendar, and publish on a cadence the program can keep for a year rather than one that burns out in a month.",
+          "Create content in batches with approvals built around your team’s calendar, and publish on a cadence the program can keep for a year rather than one that burns out in a month.",
       },
       {
         title: "Learn and amplify",
         detail:
-          "Review performance by format and series, not just by post. Retire what doesn't land, extend what does, and move organic and creator content that has already earned attention into paid testing.",
+          "Review performance by format and series, not just by post. Retire what doesn’t land, extend what does, and move organic and creator content that has already earned attention into paid testing.",
       },
     ],
     measures: [
@@ -508,7 +508,7 @@ export const servicePages: ServicePage[] = [
         "Brands whose buyers spend real time on specific platforms",
         "Companies with founders or experts willing to be visible",
         "Teams that want organic and paid social planned together",
-        "Consumer brands open to working with creators on the creators' terms",
+        "Consumer brands open to working with creators on the creators’ terms",
       ],
       notFor: [
         "Anyone expecting organic posts alone to hit a lead target",
@@ -532,11 +532,11 @@ export const servicePages: ServicePage[] = [
       },
       {
         q: "How do creator partnerships work?",
-        a: "We find creators whose audience overlaps with your buyers, agree terms, usage rights and disclosure, and brief them on the message while leaving the execution to them. Content that performs can then run as paid ads, with the creator's permission.",
+        a: "We find creators whose audience overlaps with your buyers, agree terms, usage rights and disclosure, and brief them on the message while leaving the execution to them. Content that performs can then run as paid ads, with the creator’s permission.",
       },
       {
         q: "How do you measure social media ROI?",
-        a: "In layers, and honestly. Direct conversions from social capture only part of its effect, so we also track branded search, direct traffic, assisted conversions and how social content performs in paid. We'll tell you where the evidence is strong and where it's only directional.",
+        a: "In layers, and honestly. Direct conversions from social capture only part of its effect, so we also track branded search, direct traffic, assisted conversions and how social content performs in paid. We’ll tell you where the evidence is strong and where it’s only directional.",
       },
       {
         q: "Do you handle community management?",
@@ -563,16 +563,16 @@ export const servicePages: ServicePage[] = [
     updated: "2026-09-29",
     hero: {
       eyebrow: "CRO",
-      title: ["Find what's in the way.", "Then prove it's gone."],
+      title: ["Find what’s in the way.", "Then prove it’s gone."],
       lead:
-        "We start with research into why visitors don't convert, test changes with enough rigor to trust the result, and keep a record of what each test taught — so the next one starts smarter than the last.",
+        "We start with research into why visitors don’t convert, test changes with enough rigor to trust the result, and keep a record of what each test taught — so the next one starts smarter than the last.",
     },
     problem: {
       heading: "Most tests prove nothing at all.",
       body: [
         "A typical testing program tries button colors and headline tweaks, calls a winner as soon as the dashboard turns green and ships it. A quarter later the conversion rate is where it started. The wins were noise: tests stopped early, run on too little traffic or judged on a metric that moved by chance.",
-        "Statistics is only half the story. Tests stay small because the ideas come from opinion rather than evidence. Without research, a program tests what someone on the team suspects instead of what visitors actually struggle with — and small ideas produce effects too small for most sites' traffic to detect reliably.",
-        "Good CRO works the other way round. Research identifies the real friction — an unclear offer, missing information, a broken flow, a reason to distrust — and tests are designed to be large enough to detect and specific enough to explain. Some findings don't need a test at all. A form that fails on mobile just needs fixing.",
+        "Statistics is only half the story. Tests stay small because the ideas come from opinion rather than evidence. Without research, a program tests what someone on the team suspects instead of what visitors actually struggle with — and small ideas produce effects too small for most sites’ traffic to detect reliably.",
+        "Good CRO works the other way round. Research identifies the real friction — an unclear offer, missing information, a broken flow, a reason to distrust — and tests are designed to be large enough to detect and specific enough to explain. Some findings don’t need a test at all. A form that fails on mobile just needs fixing.",
       ],
     },
     included: [
@@ -594,7 +594,7 @@ export const servicePages: ServicePage[] = [
       {
         title: "Statistical discipline",
         detail:
-          "Tests run for full business cycles, aren't stopped the moment they look good, and are checked for uneven traffic splits and misleading segment effects before anyone calls a result.",
+          "Tests run for full business cycles, aren’t stopped the moment they look good, and are checked for uneven traffic splits and misleading segment effects before anyone calls a result.",
       },
       {
         title: "Landing pages",
@@ -642,7 +642,7 @@ export const servicePages: ServicePage[] = [
         "Sites with enough traffic on key pages to test meaningfully",
         "Teams paying for traffic and wanting more from every visit",
         "Organizations that can ship changes quickly once a test wins",
-        "Leaders comfortable hearing that most ideas don't win",
+        "Leaders comfortable hearing that most ideas don’t win",
       ],
       notFor: [
         "Low-traffic sites expecting a steady stream of A/B tests — research and fixes will serve you better",
@@ -665,8 +665,8 @@ export const servicePages: ServicePage[] = [
         a: "Until it reaches the sample size planned before launch, and for at least one full business cycle so weekday and weekend behavior are both represented. Stopping a test the moment it looks significant is one of the most common ways programs produce false winners.",
       },
       {
-        q: "What's the difference between CRO and a website redesign?",
-        a: "A redesign changes many things at once, so you can't tell which change helped or hurt. CRO changes things in measured steps. They work well together: CRO research should shape a redesign, and a new site gives testing a clean foundation to build on.",
+        q: "What’s the difference between CRO and a website redesign?",
+        a: "A redesign changes many things at once, so you can’t tell which change helped or hurt. CRO changes things in measured steps. They work well together: CRO research should shape a redesign, and a new site gives testing a clean foundation to build on.",
       },
       {
         q: "Can you promise a higher conversion rate?",
@@ -692,7 +692,7 @@ export const servicePages: ServicePage[] = [
       "Brand strategy, positioning, identity and messaging built as a living system, with guidelines your team actually uses instead of a PDF sitting in a drive.",
     primaryQuery: "branding agency",
     secondaryQueries: ["brand strategy agency", "brand identity agency", "b2b branding agency", "brand positioning agency"],
-    updated: "2026-09-29",
+    updated: "2026-12-24",
     hero: {
       eyebrow: "Branding",
       title: ["Know what you stand for.", "Then look like it everywhere."],
@@ -702,16 +702,16 @@ export const servicePages: ServicePage[] = [
     problem: {
       heading: "A logo is not a position.",
       body: [
-        "Many branding projects start with the visible layer. A new logo, palette and typeface arrive in a polished presentation, everyone agrees it looks better, and within months the sales deck, the website and the product have drifted back into inconsistency. The identity changed; what the company says about itself didn't.",
+        "Many branding projects start with the visible layer. A new logo, palette and typeface arrive in a polished presentation, everyone agrees it looks better, and within months the sales deck, the website and the product have drifted back into inconsistency. The identity changed; what the company says about itself didn’t.",
         "Brands that hold up rest on decisions made before any design: who the company is for, what it does better than the alternatives buyers are really weighing, and what it is willing not to be. Without those decisions the identity has nothing specific to express, and the messaging falls back on category language any competitor could claim.",
-        "The second failure is the guidelines document. A static PDF can't anticipate every use, so teams improvise and the brand erodes one exception at a time. We build identity as a system — tokens, components, templates and worked examples — that people use inside the tools they already work in, with a plan for how it grows.",
+        "The second failure is the guidelines document. A static PDF can’t anticipate every use, so teams improvise and the brand erodes one exception at a time. We build identity as a system — tokens, components, templates and worked examples — that people use inside the tools they already work in, with a plan for how it grows.",
       ],
     },
     included: [
       {
         title: "Brand strategy",
         detail:
-          "Research with customers, prospects and leadership to define the audience, the company's purpose and the role the brand has to play in the business plan for the next few years.",
+          "Research with customers, prospects and leadership to define the audience, the company’s purpose and the role the brand has to play in the business plan for the next few years.",
       },
       {
         title: "Positioning",
@@ -789,8 +789,8 @@ export const servicePages: ServicePage[] = [
     },
     faqs: [
       {
-        q: "What's the difference between branding and a rebrand?",
-        a: "Branding is the ongoing work of defining and expressing who a company is. A rebrand is a deliberate change to that — to positioning, name or identity — usually prompted by a shift in strategy, audience or reputation. We'll tell you if a refresh would serve you better than a full rebrand.",
+        q: "What’s the difference between branding and a rebrand?",
+        a: "Branding is the ongoing work of defining and expressing who a company is. A rebrand is a deliberate change to that — to positioning, name or identity — usually prompted by a shift in strategy, audience or reputation. We’ll tell you if a refresh would serve you better than a full rebrand.",
       },
       {
         q: "Do you help with naming?",
@@ -802,7 +802,7 @@ export const servicePages: ServicePage[] = [
       },
       {
         q: "What do we receive at the end of a branding project?",
-        a: "Strategy and positioning, the messaging framework, the full identity system with source files, living guidelines, templates for your most-used materials and a rollout plan. All of it is yours to use and extend.",
+        a: "Strategy and positioning, the messaging framework, the full identity system with source files, living guidelines, templates for your most-used materials and a rollout plan. All of it is yours to use and extend; fonts and stock photography keep their makers’ licenses.",
       },
       {
         q: "Can you carry the new brand through our website and product?",
@@ -828,7 +828,7 @@ export const servicePages: ServicePage[] = [
     updated: "2026-09-29",
     hero: {
       eyebrow: "Content Marketing",
-      title: ["Say something worth reading.", "Then make sure it gets read."],
+      title: ["Say something worth reading,", "then make sure it gets read"],
       lead:
         "We build content programs around what your experts know that nobody else can write, put it in front of the right people on purpose, and measure it against the pipeline it influences.",
     },
@@ -854,7 +854,7 @@ export const servicePages: ServicePage[] = [
       {
         title: "Writing and editing",
         detail:
-          "Writers who can hold a technical conversation, working to editorial standards for evidence, clarity and voice, with editors who cut whatever doesn't earn its place.",
+          "Writers who can hold a technical conversation, working to editorial standards for evidence, clarity and voice, with editors who cut whatever doesn’t earn its place.",
       },
       {
         title: "Formats beyond the blog",
@@ -881,12 +881,12 @@ export const servicePages: ServicePage[] = [
       {
         title: "Plan",
         detail:
-          "Set editorial themes, formats, cadence and channels, and agree how each type of content will be judged. A sales one-pager and a search guide shouldn't share a success metric.",
+          "Set editorial themes, formats, cadence and channels, and agree on how each type of content will be judged. A sales one-pager and a search guide shouldn’t share a success metric.",
       },
       {
         title: "Produce",
         detail:
-          "Run a steady production cycle — interview, draft, expert review, edit, design — with turnaround planned around your experts' calendars rather than ours.",
+          "Run a steady production cycle — interview, draft, expert review, edit, design — with turnaround planned around your experts’ calendars rather than ours.",
       },
       {
         title: "Distribute and measure",
@@ -905,7 +905,7 @@ export const servicePages: ServicePage[] = [
     fit: {
       for: [
         "B2B and considered-purchase companies with long buying cycles",
-        "Teams with real expertise that isn't yet visible in public",
+        "Teams with real expertise that isn’t yet visible in public",
         "Companies ready to connect content engagement to CRM data",
         "Leaders who can make experts available for regular interviews",
       ],
@@ -927,7 +927,7 @@ export const servicePages: ServicePage[] = [
       },
       {
         q: "Do you use AI to write content?",
-        a: "We use AI tools for research, transcription, outlining and editing support. People are responsible for the thinking, the writing and the fact-checking. Content that only restates what's already online doesn't help your buyers or your search visibility, whoever or whatever writes it.",
+        a: "We use AI tools for research, transcription, outlining and editing support. People are responsible for the thinking, the writing and the fact-checking. Content that only restates what’s already online doesn’t help your buyers or your search visibility, whoever or whatever writes it.",
       },
       {
         q: "How much time do you need from our experts?",
@@ -935,7 +935,7 @@ export const servicePages: ServicePage[] = [
       },
       {
         q: "How is content marketing different from SEO?",
-        a: "They overlap. SEO content answers questions people already search for; content marketing also covers pieces built for newsletters, social, events and sales, where search demand doesn't exist yet. A good program does both and makes each reinforce the other.",
+        a: "They overlap. SEO content answers questions people already search for; content marketing also covers pieces built for newsletters, social, events and sales, where search demand doesn’t exist yet. A good program does both and makes each reinforce the other.",
       },
       {
         q: "How often should we publish?",
@@ -1045,7 +1045,7 @@ export const servicePages: ServicePage[] = [
       notFor: [
         "Anyone planning to email purchased or rented lists",
         "Businesses with a single purchase and no ongoing relationship",
-        "Teams that can't pass customer or product data to their email platform",
+        "Teams that can’t pass customer or product data to their email platform",
       ],
     },
     engagement: {
@@ -1060,11 +1060,11 @@ export const servicePages: ServicePage[] = [
       },
       {
         q: "What are SPF, DKIM and DMARC?",
-        a: "Email authentication standards. SPF lists the servers allowed to send for your domain, DKIM adds a cryptographic signature showing the message wasn't altered, and DMARC tells providers what to do when mail fails those checks and sends you reports. Major mailbox providers now require them for bulk senders.",
+        a: "Email authentication standards. SPF lists the servers allowed to send for your domain, DKIM adds a cryptographic signature showing the message wasn’t altered, and DMARC tells providers what to do when mail fails those checks and sends you reports. Major mailbox providers now require them for bulk senders.",
       },
       {
         q: "Which email platform should we use?",
-        a: "It depends on your business model and data. Ecommerce brands often fit Klaviyo, B2B teams often send through HubSpot or their CRM's marketing tools, and product-led companies may need Braze or Customer.io for event-driven messaging. If your current platform can do the job, we'll work in it.",
+        a: "It depends on your business model and data. Ecommerce brands often fit Klaviyo, B2B teams often send through HubSpot or their CRM’s marketing tools, and product-led companies may need Braze or Customer.io for event-driven messaging. If your current platform can do the job, we’ll work in it.",
       },
       {
         q: "Are open rates still a useful metric?",
@@ -1072,7 +1072,7 @@ export const servicePages: ServicePage[] = [
       },
       {
         q: "How often should we email our list?",
-        a: "As often as the messages stay relevant and the list stays engaged. Behavior-triggered flows can add volume safely because they're timely; broadcast campaigns need frequency rules. We test cadence rather than guess at it.",
+        a: "As often as the messages stay relevant and the list stays engaged. Behavior-triggered flows can add volume safely because they’re timely; broadcast campaigns need frequency rules. We test cadence rather than guess at it.",
       },
     ],
     related: {
@@ -1142,7 +1142,7 @@ export const servicePages: ServicePage[] = [
       {
         title: "Audit",
         detail:
-          "Review the tag setup, GA4 configuration, consent implementation, CRM data and existing reports. We compare sources side by side to show where and how far they disagree, and document what's broken.",
+          "Review the tag setup, GA4 configuration, consent implementation, CRM data and existing reports. We compare sources side by side to show where and how far they disagree, and document what’s broken.",
       },
       {
         title: "Define",
@@ -1152,7 +1152,7 @@ export const servicePages: ServicePage[] = [
       {
         title: "Implement",
         detail:
-          "Rebuild tracking, deploy server-side tagging where it helps, connect sources to a warehouse where needed and QA every event against the plan before it's trusted in reports.",
+          "Rebuild tracking, deploy server-side tagging where it helps, connect sources to a warehouse where needed and QA every event against the plan before it’s trusted in reports.",
       },
       {
         title: "Report and test",
@@ -1192,12 +1192,12 @@ export const servicePages: ServicePage[] = [
         a: "The one that fits the decision in front of you. Rule-based models such as last click are simple but biased; data-driven models are better but still describe correlation, not cause. For large budget decisions we calibrate models with incrementality tests and recommend a combination rather than a single answer.",
       },
       {
-        q: "Why don't GA4 and our ad platforms agree?",
+        q: "Why don’t GA4 and our ad platforms agree?",
         a: "They count differently. Attribution windows, models, whether view-through conversions count and how cross-device journeys are stitched all vary, and consent choices remove some data from each. Some gap is normal. The goal is to understand it and decide which source steers which decision.",
       },
       {
         q: "What is incrementality testing?",
-        a: "An experiment that compares an exposed group with a comparable unexposed one — regions, audiences or time periods — to measure how much a channel actually changed outcomes. It's the most direct way to learn whether spend is causing sales or just being credited with them.",
+        a: "An experiment that compares an exposed group with a comparable unexposed one — regions, audiences or time periods — to measure how much a channel actually changed outcomes. It’s the most direct way to learn whether spend is causing sales or just being credited with them.",
       },
       {
         q: "Does server-side tagging make our tracking privacy-compliant?",
@@ -1227,7 +1227,7 @@ export const servicePages: ServicePage[] = [
     updated: "2026-09-29",
     hero: {
       eyebrow: "Automation & AI",
-      title: ["Let the system handle the routine.", "Keep people on the judgment calls."],
+      title: ["Marketing automation", "your whole team can read"],
       lead:
         "We automate the operational work between marketing and sales — capturing, enriching, scoring and routing leads, keeping the CRM clean, drafting the repetitive — using AI where it earns its place and a human checkpoint wherever a mistake would be expensive.",
     },
@@ -1235,7 +1235,7 @@ export const servicePages: ServicePage[] = [
       heading: "Automation nobody understands breaks quietly.",
       body: [
         "Most marketing automation grows by accretion. A workflow is added for each campaign, each form gets its own rules, and lead scoring is tuned once and never revisited. Eventually there are more workflows than anyone can map, leads slip through the gaps between them, and a single renamed field can break routing without anyone noticing for weeks.",
-        "AI is now being layered onto those same foundations: models drafting emails, summarizing calls, enriching records and classifying leads. Used carelessly, they add a new failure mode — confident output that's wrong, produced at scale, with nobody checking.",
+        "AI is now being layered onto those same foundations: models drafting emails, summarizing calls, enriching records and classifying leads. Used carelessly, they add a new failure mode — confident output that’s wrong, produced at scale, with nobody checking.",
         "Good automation is designed like software: documented, owned, tested before it changes and monitored after. AI steps get the same treatment plus guardrails — defined inputs, constrained outputs, human review where the stakes are high and a log of what the model did. The goal is faster operations that people can still explain.",
       ],
     },
@@ -1323,7 +1323,7 @@ export const servicePages: ServicePage[] = [
     faqs: [
       {
         q: "Which marketing automation platforms do you work with?",
-        a: "HubSpot and Salesforce with their marketing tools, plus integration platforms such as Zapier or Make, or custom code where those fall short. We recommend staying on your current platform unless it genuinely can't do the job, because migrations are costly.",
+        a: "HubSpot and Salesforce with their marketing tools, plus integration platforms such as Zapier or Make, or custom code where those fall short. We recommend staying on your current platform unless it genuinely can’t do the job, because migrations are costly.",
       },
       {
         q: "How do you use AI safely in marketing workflows?",
@@ -1339,7 +1339,7 @@ export const servicePages: ServicePage[] = [
       },
       {
         q: "What if our CRM data is a mess?",
-        a: "That's common, and it comes first. We deduplicate, standardize key fields and add validation so new records stay clean. Automation built on bad data just spreads the errors faster.",
+        a: "That’s common, and it comes first. We deduplicate, standardize key fields and add validation so new records stay clean. Automation built on bad data just spreads the errors faster.",
       },
     ],
     related: {

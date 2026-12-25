@@ -1009,7 +1009,7 @@ button.row[aria-current] {
 }
 
 /* ---- Narrow ---------------------------------------------------------------- */
-@media (max-width: 1100px) {
+@media (max-width: 68.75em) {
   .engine {
     --cols: 16px 88px 40px minmax(0, 1fr) 50px;
   }
@@ -1017,19 +1017,51 @@ button.row[aria-current] {
     display: none;
   }
 }
-/* A tablet: half a panel each, so the names keep their room and the axis its ends. */
-@media (min-width: 721px) and (max-width: 1000px) {
+/* A tablet: half a panel each, so the names keep their room and the axis only its two ends. */
+@media (min-width: 45.0625em) and (max-width: 68.75em) {
   .axis .track > span:nth-child(2),
-  .recent code {
+  .axisBreak {
+    display: none;
+  }
+}
+@media (min-width: 45.0625em) and (max-width: 62.5em) {
+  .recent code,
+  .landed {
     display: none;
   }
   .recent li {
     grid-template-columns: minmax(6.6rem, 1fr) auto auto;
     gap: 10px;
   }
+  .sceneMeta[data-alt] {
+    display: inline;
+  }
+  /* The result stands whole: the calendar with the booked call in front, the edges of the other two behind it. */
+  .desk[data-layout="outcome"] .slot[data-slot] {
+    width: calc(100% - 20px);
+    height: calc(100% - 24px);
+  }
+  .desk[data-layout="outcome"] .slot[data-slot="a"] {
+    left: 0;
+    top: 0;
+  }
+  .desk[data-layout="outcome"] .slot[data-slot="b"] {
+    left: 10px;
+    top: 12px;
+  }
+  .desk[data-layout="outcome"] .slot[data-slot="c"] {
+    left: 20px;
+    top: 24px;
+  }
+}
+/* A permission reads as its scope and its verdict; the app is in the scope already. */
+@media (min-width: 45.0625em) and (max-width: 55em) {
+  .permApp {
+    display: none;
+  }
 }
 
-@media (max-width: 720px) {
+@media (max-width: 45em) {
   .body {
     grid-template-columns: minmax(0, 1fr);
     height: auto;
@@ -1202,7 +1234,7 @@ button.row[aria-current] {
 
 /* The narrowest phones: a permission's verdict stays beside its scope when
    both fit and wraps under it when they do not, never past the frame's edge. */
-@media (max-width: 400px) {
+@media (max-width: 25em) {
   .perms,
   .perms tbody {
     display: block;

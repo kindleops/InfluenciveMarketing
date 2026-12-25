@@ -43,10 +43,11 @@
   font-size: 0.9375rem;
   font-weight: 600;
 }
-.table td {
+/* The element is named too: the shared window style sets a table of its own, and this one must win in any load order. */
+table.table td {
   padding: 9px 10px;
 }
-.table tr[data-off] td {
+table.table tr[data-off] td {
   color: var(--soft);
 }
 .switch {
@@ -304,7 +305,7 @@
   .goalCell {
     max-width: 130px;
   }
-  .table :is(td, th) {
+  table.table :is(td, th) {
     padding-inline: 6px;
   }
 }
@@ -402,16 +403,16 @@
   .main {
     flex: 1 1 auto;
   }
-  .table {
+  table.table {
     display: flex;
     flex-direction: column;
     flex: 1 1 auto;
     min-height: 0;
   }
-  .table thead {
+  table.table thead {
     display: none;
   }
-  .table tbody {
+  table.table tbody {
     display: flex;
     flex-direction: column;
     flex-wrap: wrap;
@@ -420,7 +421,7 @@
     min-height: 0;
     overflow: hidden;
   }
-  .table tbody tr {
+  table.table tbody tr {
     display: grid;
     grid-template-columns: 36px minmax(0, 1fr);
     grid-template-areas:
@@ -433,22 +434,22 @@
     padding: 9px 10px;
     border-bottom: 1px solid var(--line-2);
   }
-  .table tbody tr:last-child {
+  table.table tbody tr:last-child {
     border-bottom: 0;
   }
-  .table td {
+  table.table td {
     display: block;
     padding: 0;
     border: 0;
     min-width: 0;
   }
-  .table td:first-child {
+  table.table td:first-child {
     grid-area: sw;
   }
-  .table td:nth-child(2) {
+  table.table td:nth-child(2) {
     grid-area: name;
   }
-  .table .goalCell {
+  table.table .goalCell {
     grid-area: goal;
     justify-self: start;
     max-width: 100%;

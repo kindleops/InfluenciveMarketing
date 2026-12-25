@@ -225,3 +225,10 @@
 .ghost:focus-visible {
   border-radius: var(--radius-xs);
 }
+
+/* Forced colors drop the fill and the shadow; an edge keeps it a button. */
+@media (forced-colors: active) {
+  .button {
+    border: 1px solid ButtonText;
+  }
+}

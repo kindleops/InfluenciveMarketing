@@ -9,7 +9,7 @@
   --rule: rgb(58 63 158 / 0.46);
   overflow: clip;
 }
-.room.room {
+.room.room.room {
   padding-block: clamp(3rem, 1.8rem + 4.6vw, 5.5rem) clamp(1.25rem, 0.2rem + 4.6vw, 4rem);
 }
 .sheet > h2 {
@@ -90,7 +90,7 @@
   margin-top: var(--l);
 }
 
-@media (min-width: 700px) {
+@media (min-width: 43.75em) {
   .pairs {
     gap: 20px;
     margin-top: 2.25rem;
@@ -101,7 +101,7 @@
   }
 }
 /* Somebody with a mouse and no trackpad needs the bar. */
-@media (hover: hover) and (max-width: 1099px) {
+@media (hover: hover) and (max-width: 68.6875em) {
   .pairs {
     scrollbar-color: rgb(17 17 24 / 0.3) transparent;
     scrollbar-width: thin;
@@ -109,11 +109,11 @@
 }
 
 /* ---- One sheet --------------------------------------------------------------- */
-@media (min-width: 1100px) {
+@media (min-width: 68.75em) {
   .room {
     --l: 30px;
   }
-  .room.room {
+  .room.room.room {
     padding-block: 4rem 0;
   }
   .sheet {

@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import type { CSSProperties } from "react";
 import { ProjectCTA } from "@/components/home/ProjectCTA";
 import { Bento, Chapter, Convert, FaqList, PillLinks, Process, QuestionsChapter, Statement } from "@/components/landing/Landing";
 import { SectionDock } from "@/components/landing/SectionDock";
+import { curly } from "@/components/reading/typeset";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { Arrow } from "@/components/ui/Button";
 import { getWork } from "@/content/work";
@@ -25,7 +25,6 @@ import s from "./PillarPage.module.css";
 const TONE = { build: "blue", automate: "violet", grow: "teal" } as const;
 const SERVICE_TYPE = { build: "Software engineering", automate: "AI agents and workflow automation", grow: "Growth marketing" } as const;
 const START_LABEL = { build: "Start building", automate: "Start automating", grow: "Start growing" } as const;
-const pad = (n: number) => String(n).padStart(2, "0");
 
 export const pillarPath = (id: PillarId) => `/${id}`;
 
@@ -67,102 +66,62 @@ export function PillarPage({ id }: { id: PillarId }) {
           name: p.name,
           promise: p.promise,
           lead: p.plain,
-          eyebrow: copy.eyebrow,
           primary: start,
           secondary: { label: "How a project runs", href: "#process" },
-          facts: [
-            { label: "Step", value: `${pad(p.step + 1)} of ${pad(PILLARS.length)}` },
-            { label: "Works with", value: others.map((o) => o.name).join(" · ") },
-          ],
         }}
       />
 
-      <Chapter id="why" eyebrow={`Why ${p.name.toLowerCase()}`} title={copy.why.title}>
+      <Chapter id="why" title={copy.why.title}>
         <Statement body={copy.why.body} />
       </Chapter>
 
-      <Chapter id="what" eyebrow="What we build" title={["What lives in", `${p.name}.`]} light tone={tone}>
+      <Chapter id="what" title={`What ${p.name} covers`} light tone={tone}>
         <Bento items={p.capabilities.map((c) => ({ title: c.name, detail: [c.detail, copy.capabilityNotes[c.name]].filter(Boolean).join(" ") }))} />
       </Chapter>
 
-      <Chapter id="process" eyebrow="How a project runs" title={["Map, prototype, evaluate,", "launch, operate."]}>
+      <Chapter id="process" title="How a project runs">
         <Process items={copy.process} />
       </Chapter>
 
-      <Chapter id="services" eyebrow="Services" title={[`${p.name} services,`, "and when to choose each."]} light tone={tone}>
+      <Chapter id="services" title={`${p.name} services, and when to choose each`} light tone={tone}>
         <ul className={s.services} role="list">
-          {services.map((x, i) => (
-            <li key={x.href} data-reveal="up" style={{ "--reveal-delay": `${(i % 3) * 70}ms` } as CSSProperties}>
-              <Link href={x.href} className={`glass ${s.service}`} data-level="2" data-liquid="" data-interactive="true" data-pointer-light="">
-                <span className={s.serviceIdx}>{pad(i + 1)}</span>
+          {services.map((x) => (
+            <li key={x.href}>
+              <Link href={x.href} className={s.service}>
                 <span className={s.serviceName}>{x.label}</span>
                 {copy.serviceNotes[x.href] && <span className={s.serviceNote}>{copy.serviceNotes[x.href]}</span>}
-                <span className={s.go}>
-                  Open the service <Arrow />
-                </span>
+                <Arrow />
               </Link>
             </li>
           ))}
         </ul>
       </Chapter>
 
-      <Chapter id="brought" eyebrow="Questions buyers bring" title={["If this sounds familiar,", "here’s where we’d start."]}>
-        <ol className={s.brought} role="list">
+      <Chapter id="brought" title="If this sounds familiar, here’s where we’d start">
+        <ul className={s.brought} role="list">
           {p.questions.map((q, i) => (
-            <li key={q} className={`glass ${s.ask}`} data-level="2" data-liquid="" data-reveal="up" style={{ "--reveal-delay": `${i * 80}ms` } as CSSProperties}>
-              <p className={s.askQuote}>“{q}”</p>
-              {copy.questionAnswers[i] && (
-                <div className={s.askAnswer}>
-                  <p className={s.askLabel}>Where we’d start</p>
-                  <p>{copy.questionAnswers[i]}</p>
-                </div>
-              )}
+            <li key={q}>
+              <h3 className={s.quote}>“{curly(q)}”</h3>
+              {copy.questionAnswers[i] && <p className={s.answer}>{curly(copy.questionAnswers[i])}</p>}
             </li>
           ))}
-        </ol>
+        </ul>
       </Chapter>
 
-      <Chapter
-        id="connects"
-        eyebrow="One ascent"
-        title={["How it connects", "to the other two."]}
-        lead="Build, Automate and Grow are one system seen from three sides. Each makes the others work better, and each exposes the others’ gaps."
-        light
-        tone={tone}
-      >
-        <ol className={s.ascent} role="list" aria-label="The three pillars">
-          {PILLARS.map((x) => (
-            <li key={x.id} className={s.step} data-current={x.id === id || undefined} data-pillar={x.id} style={{ "--step": x.step } as CSSProperties}>
-              <span className={s.stepIdx}>{pad(x.step + 1)}</span>
-              {x.id === id ? (
-                <span className={s.stepName} aria-current="page">
-                  {x.name}
-                </span>
-              ) : (
-                <Link href={pillarPath(x.id)} className={s.stepName}>
-                  {x.name}
-                </Link>
-              )}
-              <span className={s.stepPromise}>{x.promise}</span>
-            </li>
-          ))}
-        </ol>
-        <div className={s.links2}>
+      <Chapter id="connects" title={`How ${p.name} works with ${others.map((o) => o.name).join(" and ")}`} light tone={tone}>
+        <ul className={s.connects} role="list">
           {others.map((o) =>
             copy.connects[o.id] ? (
-              <article key={o.id} className={`glass ${s.link}`} data-level="2" data-liquid="" data-pillar={o.id} data-reveal="up">
-                <p className={s.linkPair}>
-                  {p.name} <span aria-hidden="true">↔</span>
-                  <span className="sr-only">and</span> {o.name}
-                </p>
-                <p className={s.linkText}>{copy.connects[o.id]}</p>
-                <Link href={pillarPath(o.id)} className={s.go}>
-                  Explore {o.name} <Arrow />
-                </Link>
-              </article>
+              <li key={o.id}>
+                <h3 className={s.other}>
+                  <Link href={pillarPath(o.id)}>{o.name}</Link>
+                </h3>
+                <p className={s.promise}>{o.promise}</p>
+                <p className={s.answer}>{curly(copy.connects[o.id]!)}</p>
+              </li>
             ) : null,
           )}
-        </div>
+        </ul>
       </Chapter>
 
       <Convert stepAside
@@ -173,15 +132,15 @@ export function PillarPage({ id }: { id: PillarId }) {
         secondary={{ label: "Read the questions first", href: "#faq" }}
       />
 
-      <QuestionsChapter items={answers} title={["Answers worth", "reading first."]} />
+      <QuestionsChapter items={answers} title="Answers worth reading first" />
 
       {links.length > 0 && (
-        <Chapter id="further" eyebrow="Further" title={["Where to", "go next."]}>
+        <Chapter id="further" title="Where to go next">
           <PillLinks label={`More on ${p.name}`} items={links} />
         </Chapter>
       )}
 
-      <FaqList faqs={copy.faqs} title={[`What people ask`, `about ${p.name}.`]} />
+      <FaqList faqs={copy.faqs} title={`What people ask about ${p.name}`} />
       <ProjectCTA />
 
       <SectionDock

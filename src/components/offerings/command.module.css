@@ -60,17 +60,6 @@
   align-self: end;
   margin: 0;
   color: var(--plat);
-}
-.kicker {
-  display: block;
-  margin-bottom: 10px;
-  font: 500 0.95rem/1.2 var(--font-mono);
-  letter-spacing: 0.22em;
-  text-transform: uppercase;
-  color: var(--amber);
-}
-.big {
-  display: block;
   font: 620 clamp(2.5rem, 1rem + 4.2vw, 4.6rem) / 0.98 var(--font-sans);
   letter-spacing: -0.045em;
   text-wrap: balance;

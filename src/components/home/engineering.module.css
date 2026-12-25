@@ -325,7 +325,7 @@
     transform: scaleY(0.1);
   }
 }
-@media (max-width: 520px) {
+@media (max-width: 32.5em) {
   .app {
     grid-template-columns: minmax(0, 1fr);
     grid-template-rows: auto minmax(0, 1fr);
@@ -478,7 +478,7 @@
 .n {
   color: #ff9f8a;
 }
-@media (max-width: 520px) {
+@media (max-width: 32.5em) {
   .code pre {
     font-size: 11px;
   }
@@ -671,7 +671,7 @@
   background: none;
   box-shadow: none;
 }
-@media (max-width: 520px) {
+@media (max-width: 32.5em) {
   .arch {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }

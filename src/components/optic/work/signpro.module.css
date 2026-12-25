@@ -1,4 +1,4 @@
-.page {
+div.page {
   --font-paper: var(--font-agreement), "Times New Roman", Times, serif;
 }
 .whole {
@@ -8,10 +8,16 @@
 .what {
   display: grid;
   gap: clamp(1.1rem, 0.9rem + 0.8vw, 1.75rem);
-  margin-bottom: clamp(3.5rem, 2.4rem + 4.4vw, 7rem);
+  padding-block: var(--room-tight) clamp(3.5rem, 2.4rem + 4.4vw, 7rem);
 }
 .what p:first-child {
   max-width: 34em;
+}
+/* Browsers balance six lines at most; in the hand this has more. */
+@media (max-width: 37.4375em) {
+  .what p:first-child {
+    text-wrap: pretty;
+  }
 }
 .aside a {
   white-space: nowrap;
@@ -28,25 +34,23 @@
   padding-top: clamp(1.4rem, 1rem + 1vw, 2.1rem);
   border-top: 1px solid var(--line);
 }
+.refusal > div > p:first-child {
+  text-wrap: balance;
+}
 .log {
   --ground: #0c0c0e;
 }
 .retries {
   margin-top: clamp(3.5rem, 2.4rem + 4vw, 6.5rem);
 }
-.split {
-  display: grid;
-  gap: 1.25rem var(--gap);
-}
-.policy .split {
-  margin-bottom: clamp(1rem, 1vw, 2rem);
-}
+/* The key to the drawing, then what it stands on. */
 .count {
-  max-width: none;
-  margin-top: clamp(2rem, 1.4rem + 1.8vw, 3.25rem) !important;
+  display: grid;
+  gap: 1rem var(--gap);
+  margin-top: clamp(2rem, 1.4rem + 1.8vw, 3.25rem);
 }
-.count span {
-  color: var(--ink-2);
+.count p:first-child {
+  max-width: 19em;
 }
 
 /* Where it stands on the left; what was not checked, and how the rest was, on the right. */
@@ -66,6 +70,7 @@
 }
 .unchecked li {
   max-width: none;
+  text-wrap: balance;
   padding-block: 0.8rem;
   border-top: 1px solid var(--line);
 }
@@ -86,19 +91,15 @@
   color: var(--ink-2);
   font-size: var(--t-small);
   line-height: 1.55;
+  text-wrap: pretty;
 }
 .basis b {
   color: var(--ink);
   font-weight: 530;
 }
-.foot {
-  display: grid;
-  gap: 1.75rem;
-}
 .services ul {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0 1.5rem;
+  display: grid;
+  gap: 0 2rem;
   margin: 0.3rem 0 0;
   padding: 0;
   list-style: none;
@@ -117,59 +118,99 @@
 .services a:hover {
   color: var(--ink);
 }
-.start {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.75rem 1.5rem;
-}
-
-/* The next product, as wide as the page. */
-.nextLink {
+/* The next product: the plan of one of its missions, afloat on the black and lit by the page's two lights. */
+.next {
   position: relative;
-  display: block;
-  height: clamp(23rem, 43vw, 42rem);
-  overflow: hidden;
+  display: grid;
+  gap: clamp(2.5rem, 2rem + 2vw, 4rem) clamp(2rem, 4vw, 5rem);
 }
-.nextLink:focus-visible {
-  outline-offset: -4px;
+.next p {
+  max-width: 22em;
+  margin-top: 0.9rem;
 }
-.nextLink img {
-  position: absolute;
-  top: 0;
-  left: 50%;
-  width: max(1440px, min(100vw, 1600px));
-  max-width: none;
-  height: auto;
-  translate: -50% -3.2rem;
-  transition: scale 1200ms var(--e-settle);
+.see {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-top: 0.7rem;
+  font-size: var(--t-lede);
+  letter-spacing: -0.014em;
 }
-.nextLink:hover img {
-  scale: 1.012;
-}
-.nextLink::after {
+/* The whole panel answers to the link. */
+.see::after {
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, transparent 26%, rgb(8 8 11 / 0.95) 60%, var(--ground) 80%);
-}
-.nextLink > div {
-  position: absolute;
-  inset-inline: 0;
-  bottom: clamp(2.5rem, 1.5rem + 3vw, 4.5rem);
   z-index: 1;
-  display: grid;
-  gap: 0.9rem;
+}
+.plan {
+  /* 656 by 292 pixels of the capture, never smaller than life. */
+  --u: max(1px, 100cqw / 656);
+  position: relative;
+  container-type: inline-size;
+}
+/* Lavender where the light arrives, peach where it leaves. */
+.plan::before {
+  content: "";
+  position: absolute;
+  inset: -34% -14% -30%;
+  background:
+    radial-gradient(44% 50% at 44% 50%, rgb(150 158 236 / 0.34), rgb(150 158 236 / 0.12) 46%, rgb(150 158 236 / 0) 100%),
+    radial-gradient(30% 40% at 70% 60%, rgb(244 176 148 / 0.2), rgb(244 176 148 / 0) 100%);
+}
+.plan::after {
+  content: "";
+  display: block;
+  height: calc(282 * var(--u));
+}
+.plan img {
+  position: absolute;
+  top: calc(-308 * var(--u));
+  left: calc(-437 * var(--u));
+  width: calc(1600 * var(--u));
+  max-width: none;
+  height: auto;
+  clip-path: inset(calc(306 * var(--u)) calc(507 * var(--u)) calc(394 * var(--u)) calc(436 * var(--u)));
+  filter: contrast(1.11);
+  mix-blend-mode: screen;
 }
 
-@media (min-width: 860px) {
+/* The last word: the desk of the opening again, its far edge where the sky ends. */
+div.page .end {
+  /* The far edge of the desk lies 9.2 hundredths of the width below the top of the picture. The sky ends there. */
+  --shown: 38vw;
+  --desk: calc(var(--shown) - 9.2vw);
+  min-height: 0;
+  padding-bottom: calc(var(--desk) + clamp(3rem, 1.5rem + 3.4vw, 5.5rem));
+}
+.end > :first-child {
+  bottom: var(--desk);
+}
+.end h2 {
+  max-width: 12em !important;
+}
+.end p {
+  text-wrap: balance;
+}
+.dawn {
+  position: absolute;
+  inset: auto 0 0;
+  z-index: -1;
+  height: var(--shown);
+}
+.dawn img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 0;
+}
+
+@media (min-width: 53.75em) {
   .refusal,
-  .split {
+  .count {
     grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
     align-items: start;
-  }
-  .split {
-    align-items: end;
   }
   .status {
     grid-template-columns: minmax(0, 6fr) minmax(0, 6fr);
@@ -179,36 +220,50 @@
     grid-column: 2;
     grid-row: 1 / span 2;
   }
-  .foot {
+  .services {
     align-self: end;
   }
-}
-@media (max-width: 859px) {
-  .count {
-    font-size: var(--t-sub) !important;
-    line-height: 1.4 !important;
-    letter-spacing: -0.017em !important;
+  .next {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    align-items: center;
   }
-  .page {
+}
+/* Two by two where two of the longest names fit beside each other. */
+@media (min-width: 37.5em) and (max-width: 53.6875em), (min-width: 75em) {
+  .services ul {
+    grid-template-columns: repeat(2, max-content);
+  }
+}
+@media (max-width: 53.6875em) {
+  div.page {
     --room-tight: 3.4rem;
   }
   .unchecked li {
     font-size: var(--t-small);
   }
-  .nextLink::after {
-    background: linear-gradient(180deg, transparent 18%, rgb(8 8 11 / 0.97) 50%, var(--ground) 70%);
+  .services a {
+    font-size: var(--t-small);
   }
-  .nextLink img {
-    left: 0;
-    width: 1440px;
-    translate: -375px -12.6rem;
+  .nextRoom {
+    padding-block: var(--room-tight) 3rem !important;
+  }
+  /* The light is out before the room ends. */
+  .plan::before {
+    bottom: -3rem;
+  }
+  div.page .end {
+    --shown: 98vw;
+    --desk: calc(var(--shown) - 16.8vw);
+    padding-block: 4.25rem calc(var(--desk) + 2.75rem);
   }
 }
-@media (prefers-reduced-motion: reduce) {
-  .nextLink img {
-    transition: none;
+/* On the reader's own ground the capture keeps its own: blended into white it would be gone. */
+@media (forced-colors: active) {
+  .plan::before {
+    display: none;
   }
-  .nextLink:hover img {
-    scale: none;
+  .plan img {
+    filter: none;
+    mix-blend-mode: normal;
   }
 }

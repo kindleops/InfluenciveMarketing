@@ -105,9 +105,9 @@ ol[role="list"]:not(:where([data-portal] *)) {
   padding: 0;
 }
 
+/* Selected text keeps its own color, so it reads on dark and on light grounds alike. */
 ::selection {
   background: rgb(143 155 255 / 0.38);
-  color: #fff;
 }
 
 html {
@@ -441,6 +441,43 @@ main:has([data-hero-path="/services/social-media"]) { --hero-accent: 201 154 61;
 main:has([data-hero-path="/services/web-app-development"]) { --hero-accent: 165 150 255; }
 main:has([data-hero-path^="/use-cases/"]) { --hero-accent: 240 192 120; }
 main:has([data-hero-path^="/solutions/"]) { --hero-accent: 154 168 230; }
+
+/* ---- Contrast themes --------------------------------------------------- */
+
+/* A visitor's contrast theme takes away every ground, shade and shadow. What has to be told apart keeps a sign of its
+   own: the chosen one of a group is outlined, a slider keeps its line and its handle, and a marked passage is
+   underlined in the color of the text. */
+@media (forced-colors: active) {
+  :where(
+      [role="tab"][aria-selected="true"],
+      [role="radio"][aria-checked="true"],
+      [role="switch"][aria-checked="true"],
+      button[aria-pressed="true"],
+      label:has(> input[type="radio"]:checked)
+    ):not(:where([data-portal] *)) {
+    outline: 2px solid Highlight;
+    outline-offset: 2px;
+  }
+  /* data-drawn: the page draws this one's line and handle itself, and says how they look here. */
+  input[type="range"]:not([data-drawn])::-webkit-slider-runnable-track {
+    background: CanvasText !important;
+  }
+  input[type="range"]:not([data-drawn])::-moz-range-track {
+    background: CanvasText !important;
+  }
+  input[type="range"]:not([data-drawn])::-webkit-slider-thumb {
+    background: Highlight !important;
+  }
+  input[type="range"]:not([data-drawn])::-moz-range-thumb {
+    background: Highlight !important;
+  }
+  mark {
+    color: CanvasText !important;
+    text-decoration: underline !important;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.18em;
+  }
+}
 
 /* ---- Global atmosphere: grain ----------------------------------------- */
 

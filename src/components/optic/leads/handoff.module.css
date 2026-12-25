@@ -6,18 +6,46 @@
  * Every shape is one element, placed by transform and sized by width and
  * height, so a state is a short list of numbers and a change of state is the
  * same shapes travelling. Three lines never change place: who it is about,
- * what the question is to them, and the question. --x0 is the page's left
- * edge, and all three stand on it.
+ * what the question is to them, and the question.
+ *
+ * Two edges hold the picture. --x0 is the page's own, and those three lines
+ * stand on it. --col is where the fourth moment stands, and everything
+ * beside the question begins there: the way in, the small fields, the facts,
+ * the owners. Every sheet ends on one line, --foot, so from act to act only
+ * its width changes.
  */
 .opening {
   --ground: #f2f1f6;
   container-type: inline-size;
+}
+/*
+ * Two lines here are set to fill a width: our headline and the question. The
+ * site's stand-in is drawn to the widths of small text and is a tenth too
+ * wide for them, so until the font arrives they would run out of the page
+ * and out of the field. This one is drawn to the display cut. It answers
+ * only to the two lines that ask for its width; the font itself has one
+ * width, and takes no notice.
+ */
+@font-face {
+  font-family: "sans Fallback";
+  font-stretch: 99%;
+  src: local("Arial"), local("Liberation Sans");
+  size-adjust: 97.7%;
+  ascent-override: 99.16%;
+  descent-override: 24.69%;
+  line-gap-override: 0%;
+}
+.title,
+.words {
+  font-stretch: 99%;
 }
 .scene {
   --violet: #5b3fdc;
   --rule: rgb(17 17 34 / 0.13);
   --hour: rgb(17 17 34 / 0.24);
   --x0: max(var(--edge), (100cqw - var(--wide)) / 2);
+  --tab: calc((100cqw - var(--x0) * 2 - 44px - var(--gap)) / 4);
+  --col: calc(var(--x0) + var(--tab) * 3);
   /* Where the light stands, and which way the shadows lean from it. */
   --sun: 13cqw;
   --lean: 16px;
@@ -45,9 +73,7 @@
   --ink-3: rgb(248 246 255 / 0.84);
   position: relative;
   isolation: isolate;
-  /* A little taller than its words in any font, so the table never moves when ours arrives. */
-  min-height: 24.5rem;
-  padding: 5.25rem 0 4.5rem;
+  padding: 5.25rem 0 3.875rem;
 }
 .sky {
   position: absolute;
@@ -75,18 +101,32 @@
   opacity: 0.16;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.95' numOctaves='2' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 1.6 -0.92'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
-/* Our words stand on the rail's columns: the title over the first moment, the rest over the third. */
+/*
+ * The headline is one line, and as long as the page: from the logo to the
+ * last button in the header, the way the four moments below it run. What it
+ * offers stands under its first word, and the way in under its last.
+ */
 .head {
   display: grid;
-  grid-template-columns: calc((100% - 44px - var(--gap)) / 2) minmax(0, 32rem);
+  grid-template-columns: calc(var(--tab) * 3) minmax(0, 1fr);
+  align-items: start;
+  row-gap: 1.375rem;
+  padding-top: 0.5rem;
 }
-.lead p {
-  max-width: none;
-  margin-top: 0.35rem;
-  font-size: 1.1875rem;
+.head .title {
+  grid-column: 1 / -1;
+  font-size: calc((100cqw - var(--x0) * 2) / 18.72);
+  white-space: nowrap;
 }
-.lead > div {
-  margin-top: 1.5rem;
+:global([data-spaced]) .head .title {
+  white-space: normal;
+}
+:global([data-spaced]) .stage {
+  --loose: 0.66;
+}
+.head .lead {
+  max-width: 27.5em;
+  font-size: clamp(1.125rem, 0.45rem + 0.82cqw, 1.375rem);
 }
 
 /* ---- The table ----------------------------------------------------------- */
@@ -97,29 +137,36 @@
   --line: rgb(17 17 34 / 0.13);
   --focus: #3a3f9e;
 
-  /* The question: its size, its height, and where it stands. */
-  --fs: clamp(4.25rem, 1.05rem + 4.7cqw, 6rem);
-  --sh: calc(var(--fs) * 2.12);
-  --sy: 13.5rem;
-  /* A sheet hangs this far outside the words, and is this wide to hold them. */
+  /* A sheet hangs this far outside the words, and a small box this far. */
   --pad: 1.75rem;
+  --box: 1.25rem;
   --in: calc(var(--x0) - var(--pad));
-  --fit: calc(var(--fs) * 10.8 + var(--pad) * 2);
-  --right: calc(var(--in) + var(--fit));
-  /* Heights every state shares, and where each one's sheet ends. */
+  --out: calc(100cqw - var(--in) * 2);
+  /* The question's own sheet stops just short of the second edge. */
+  --right: calc(var(--col) - var(--box) - 0.875rem);
+  --fit: calc(var(--right) - var(--in));
+  /* The question fills it: its size, its height, and where it stands. */
+  --fs: calc((var(--fit) - var(--pad) * 2) / 10.72);
+  --sh: calc(var(--fs) * 2.12);
+  --sy: 12.25rem;
+  /* Heights every state shares. */
   --rail: 3.5rem;
-  --top: 4.625rem;
-  --under-who: 8.875rem;
+  --top: 4rem;
+  --under-who: 7.875rem;
   --who: calc(var(--top) + (var(--under-who) - var(--top) - 1.75rem) / 2);
-  --known: 34.25rem;
-  --sent: calc(var(--sy) + var(--sh) + 6.75rem);
-  --half: calc(var(--sy) + var(--sh) + 6rem);
-  /* Where the button in the message stands. */
-  --press: calc(var(--sy) + var(--sh) + 1.75rem);
+  --foot: calc(var(--sy) + var(--sh) + 6.25rem);
+  /* The field, in the first. */
+  --above: 3.75rem;
+  --field: calc(var(--sh) + var(--above) + 1.5rem);
+  --small: 4.25rem;
+  /* One of the four facts, in the second: the accent stands beside the last. */
+  --fact: calc((var(--foot) - var(--under-who)) / 4);
+  --mark-x: calc(var(--right) - 1.5px);
+  --mark-in: 0rem;
+  /* The button in the message. */
+  --press: calc(var(--sy) + var(--sh) + 1.5rem);
   --press-x: calc(var(--right) - var(--pad) - 9rem);
-  --above: 4rem;
-  --rule-w: 100cqw;
-  --h: 41.5rem;
+  --h: calc(var(--foot) + 6.75rem);
 
   position: relative;
   isolation: isolate;
@@ -192,6 +239,9 @@
 .tabs button:hover {
   color: #0b0b12;
 }
+.tabs button:active {
+  opacity: 0.62;
+}
 .tabs button::before {
   content: "";
   position: absolute;
@@ -211,7 +261,9 @@
   z-index: 4;
   margin: 0;
   color: #0c0c13;
-  font-size: var(--fs);
+  font-size: calc(var(--fs) * var(--loose, 1));
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
   font-weight: 480;
   line-height: 1.06;
   letter-spacing: -0.046em;
@@ -222,6 +274,7 @@
 .seg > span {
   position: relative;
   display: inline-block;
+  white-space: pre;
 }
 /* The place the next letter would go. */
 .seg {
@@ -276,24 +329,17 @@
 }
 .email,
 .size {
-  --y: var(--top);
-  --hh: calc(var(--sy) - var(--top) - var(--above) - var(--between, 0.875rem));
+  --x: calc(var(--col) - var(--box));
+  --y: calc(var(--sy) - var(--above));
+  --w: calc(var(--in) + var(--out) - var(--x));
+  --hh: var(--small);
   --r: 14px;
   z-index: 2;
   background: #fff;
   box-shadow: 0 0 0 1px rgb(17 17 34 / 0.14);
 }
-.email {
-  --x: var(--in);
-  --w: calc(var(--fit) * var(--split));
-}
 .size {
-  --x: calc(var(--in) + var(--fit) * var(--split) + 0.875rem);
-  --w: var(--size-w);
-}
-.stage {
-  --split: 0.56;
-  --size-w: 100cqw;
+  --y: calc(var(--sy) - var(--above) + var(--small) + 0.75rem);
 }
 .scene:not([data-at="asked"]) :is(.email, .size) {
   opacity: 0;
@@ -311,14 +357,14 @@
 .line {
   --x: var(--x0);
   --y: var(--under-who);
-  --w: var(--rule-w);
+  --w: calc(100cqw - var(--x0) * 2);
   --hh: 1px;
 }
 .side {
   --x: var(--right);
   --y: var(--under-who);
   --w: 1px;
-  --hh: calc(var(--known) - var(--under-who));
+  --hh: calc(var(--foot) - var(--under-who));
 }
 .cross {
   --x: var(--right);
@@ -328,7 +374,7 @@
 }
 .foot {
   --x: var(--in);
-  --y: var(--half);
+  --y: var(--foot);
   --w: var(--fit);
   --hh: 1px;
   opacity: 0;
@@ -357,14 +403,37 @@
 .accent[data-down] i {
   background: #4027b4;
 }
+.scene[data-hop] .accent {
+  --wait-x: 120ms;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .scene[data-hop="in"] .accent i {
+    animation: hop-in 900ms linear;
+  }
+  .scene[data-hop="out"] .accent i {
+    animation: hop-out 900ms linear;
+  }
+}
+@keyframes hop-in {
+  12%,
+  72% {
+    opacity: 0;
+  }
+}
+@keyframes hop-out {
+  12%,
+  72% {
+    opacity: 0;
+  }
+}
 
-/* Asked: the end of a form. Every box hangs outside the left edge, so what is written in it stands on it. */
+/* Asked: a form, whole. Every box hangs outside its edge, so what is written in it stands on it. */
 .scene[data-at="asked"] {
   .sheet {
     --x: var(--in);
     --y: calc(var(--sy) - var(--above));
-    --w: var(--field-w, 100cqw);
-    --hh: calc(var(--sh) + var(--above) + 1.75rem);
+    --w: var(--fit);
+    --hh: var(--field);
     --r: 14px;
     box-shadow:
       0 0 0 2px var(--violet),
@@ -384,21 +453,21 @@
     --hh: 0px;
   }
   .accent {
-    --x: var(--in);
-    --y: calc(var(--sy) + var(--sh) + 3rem);
+    --x: calc(var(--col) - var(--box));
+    --y: calc(var(--sy) + var(--sh) - 2rem);
     --w: 11.75rem;
     --hh: 3.5rem;
     --r: 12px;
     --wait-w: 520ms;
   }
 }
-/* Known: the customer's record, a porcelain tablet that runs off the screen. */
+/* Known: the sheet opens to the page's other edge and is the customer's record. */
 .scene[data-at="known"] {
   .sheet {
     --x: var(--in);
     --y: var(--top);
-    --w: var(--record-w, 110cqw);
-    --hh: calc(var(--known) - var(--top));
+    --w: var(--out);
+    --hh: calc(var(--foot) - var(--top));
     --r: 20px;
     box-shadow:
       0 0 0 1px rgb(17 17 34 / 0.05),
@@ -408,10 +477,10 @@
       calc(var(--lean) * 3 * var(--air)) calc(70px * var(--air)) calc(90px * var(--air)) calc(-40px * var(--air)) rgb(24 24 60 / 0.3);
   }
   .accent {
-    --x: var(--in);
-    --y: calc(var(--sy) + var(--fs) * 0.11);
-    --w: 5px;
-    --hh: calc(var(--sh) - var(--fs) * 0.17);
+    --x: var(--mark-x);
+    --y: calc(var(--foot) - var(--fact) + var(--mark-in));
+    --w: 4px;
+    --hh: calc(var(--fact) - var(--mark-in) * 2);
     --r: 0px;
     --wait-y: 260ms;
   }
@@ -422,7 +491,7 @@
     --x: var(--in);
     --y: var(--top);
     --w: var(--fit);
-    --hh: calc(var(--sent) - var(--top));
+    --hh: calc(var(--foot) - var(--top));
     --r: 20px;
     box-shadow:
       0 0 0 1px rgb(17 17 34 / 0.05),
@@ -439,7 +508,7 @@
     transition-delay: 0ms, 0ms, 0ms, 0ms, 0ms, 0ms, 560ms;
   }
   .cross {
-    --w: 3.75rem;
+    --w: calc(var(--col) - var(--right) - 0.75rem);
     --hh: 2px;
     background: #0b0b12;
     transition-delay: 0ms, 760ms, 0ms, 0ms, 0ms, 0ms, 0ms;
@@ -461,7 +530,7 @@
     --x: var(--in);
     --y: var(--top);
     --w: var(--fit);
-    --hh: calc(var(--half) - var(--top));
+    --hh: calc(var(--foot) - var(--top));
     --r: 10px;
     background-color: #e2dcfb;
     box-shadow:
@@ -492,13 +561,13 @@
   .cross {
     --x: 0px;
     --w: 100cqw;
-    --y: calc((var(--top) + var(--half)) / 2);
+    --y: calc((var(--top) + var(--foot)) / 2);
   }
   .accent {
     --x: var(--in);
     --y: var(--top);
     --w: 6px;
-    --hh: calc(var(--half) - var(--top));
+    --hh: calc(var(--foot) - var(--top));
     --r: 0px;
     --wait-y: 300ms;
   }
@@ -532,8 +601,6 @@
   position: absolute;
   left: var(--x0);
   top: var(--who);
-  display: flex;
-  gap: 0.55em;
   font-size: 1.375rem;
   line-height: 1.75rem;
   letter-spacing: -0.02em;
@@ -543,12 +610,13 @@
   font-weight: 540;
 }
 .who span {
+  margin-left: 0.29em;
   color: var(--ink-2);
 }
 .label {
   position: absolute;
   left: var(--x0);
-  top: calc(var(--sy) - 2.55rem);
+  top: calc(var(--sy) - 2.4rem);
   color: var(--ink-2);
   font-size: var(--t-body);
   line-height: 1.5rem;
@@ -557,19 +625,28 @@
 .under {
   position: absolute;
   left: var(--x0);
-  top: calc(var(--sy) + var(--sh) + 1.6rem);
+  top: calc(var(--sy) + var(--sh) + 1.35rem);
   width: min(38rem, var(--fit) - var(--pad) * 2);
   font-size: 1.25rem;
   line-height: 1.45;
   letter-spacing: -0.012em;
 }
+/* The message stands on two lines and stops short of its button, so on the narrowest of the wide screens it gives up a point. */
+@media (min-width: 75em) {
+  .under {
+    font-size: min(1.25rem, (var(--press-x) - var(--x0) - 1.5rem) / 29.5);
+  }
+  .sent .under {
+    width: min(38rem, var(--press-x) - var(--x0) - 1.5rem);
+  }
+}
 .fields > div {
   position: absolute;
-  left: var(--x0);
-  top: calc(var(--top) + (var(--sy) - var(--top) - var(--above) - var(--between, 0.875rem) - 3rem) / 2);
+  left: var(--col);
+  top: calc(var(--sy) - var(--above) + (var(--small) - 3rem) / 2);
 }
 .fields > div + div {
-  left: calc(var(--x0) + var(--fit) * var(--split) + 0.875rem);
+  top: calc(var(--sy) - var(--above) + var(--small) + 0.75rem + (var(--small) - 3rem) / 2);
 }
 .fields dt {
   color: var(--ink-2);
@@ -599,8 +676,8 @@
   transition: opacity 260ms linear 860ms;
 }
 .asked .press {
-  left: var(--in);
-  top: calc(var(--sy) + var(--sh) + 3rem);
+  left: calc(var(--col) - var(--box));
+  top: calc(var(--sy) + var(--sh) - 2rem);
   width: 11.75rem;
   height: 3.5rem;
 }
@@ -610,6 +687,20 @@
   width: 9rem;
   height: 3.25rem;
 }
+/* What stands where the sheet's edge passes waits until it has gone by. */
+.found,
+.owners {
+  opacity: 0;
+  transition: opacity 90ms linear;
+}
+.panel[data-on] .found {
+  opacity: 1;
+  transition: opacity 200ms linear 480ms;
+}
+.panel[data-on] .owners {
+  opacity: 1;
+  transition: opacity 420ms var(--e-fade) 700ms;
+}
 .beat {
   opacity: 0;
   transition: opacity 420ms var(--e-fade);
@@ -617,25 +708,34 @@
 .beat[data-in] {
   opacity: 1;
 }
+/* Four rows of one height, so what they come to is always in the same place. */
 .found {
   position: absolute;
-  left: calc(var(--right) + var(--pad));
+  left: var(--col);
   top: var(--under-who);
-  width: 21.5rem;
+  display: grid;
+  grid-auto-rows: var(--fact);
+  width: calc(100cqw - var(--x0) - var(--col));
 }
 .found li {
-  padding-block: 1.35rem;
-  font-size: 1.5rem;
-  line-height: 1.25;
-  letter-spacing: -0.024em;
+  display: flex;
+  align-items: center;
+  border-top: 1px solid var(--rule);
+  font-size: 1.375rem;
+  line-height: 1.22;
+  letter-spacing: -0.022em;
   text-wrap: balance;
 }
-.found li + li {
-  border-top: 1px solid var(--rule);
+.found li:first-child {
+  border-top: 0;
+}
+.found li:last-child {
+  color: #0b0b12;
+  font-weight: 540;
 }
 .owners {
   position: absolute;
-  left: calc(var(--right) + 4.75rem);
+  left: var(--col);
   top: calc(var(--sy) + var(--sh) / 2 - 5.625rem);
 }
 .owners li {
@@ -650,14 +750,14 @@
 }
 .hours li {
   position: absolute;
-  top: calc(var(--top) - 0.75rem);
+  top: calc(var(--top) + 0.3rem);
   right: var(--x0);
   font-size: var(--t-body);
   line-height: 1.5rem;
   white-space: nowrap;
 }
 .hours li + li {
-  top: calc(var(--half) - 0.75rem);
+  top: calc(var(--foot) + 0.3rem);
 }
 .note {
   position: absolute;
@@ -668,66 +768,152 @@
   color: var(--ink-2);
   font-size: var(--t-small);
   line-height: 1.5;
+  text-wrap: balance;
+}
+/* A wide form says who is asking above its first field; a narrow one leaves that to the note. */
+@media (min-width: 75em) {
+  .note span {
+    display: none;
+  }
+}
+@media (max-width: 74.9375em) {
+  .asked .who {
+    display: none;
+  }
 }
 
-/* A short wide screen still shows the whole question at once. */
-@media (min-width: 1200px) and (max-height: 830px) {
+/* A short wide screen still holds every act whole. */
+@media (min-width: 75em) and (max-height: 51.875em) {
   .masthead {
-    min-height: 21.75rem;
     padding-top: 4.5rem;
-    padding-bottom: 4.25rem;
+    padding-bottom: 2.75rem;
   }
   .head {
-    grid-template-columns: calc((100% - 44px - var(--gap)) / 2) minmax(0, 37.5rem);
+    row-gap: 1.1rem;
+    padding-top: 0.25rem;
+  }
+  .head .lead {
+    font-size: 1.0625rem;
   }
   .stage {
-    --fs: clamp(4rem, 1.05rem + 4cqw, 5.25rem);
-    --sy: 13.25rem;
-    --under-who: 8.625rem;
-    --rail: 3.25rem;
-    --top: 4.375rem;
-    --known: 33.5rem;
-    --h: 40.5rem;
+    --fs: clamp(3.25rem, 9.2svh, (var(--fit) - var(--pad) * 2) / 10.72);
+    --rail: 3rem;
+    --top: 3.375rem;
+    --under-who: 6.5rem;
+    --sy: 9rem;
+    --above: 2.375rem;
+    --small: 3.375rem;
+    --foot: calc(var(--sy) + var(--sh) + 5rem);
+    --press: calc(var(--sy) + var(--sh) + 0.875rem);
+    --h: calc(var(--foot) + 5.5rem);
+  }
+  .label {
+    top: calc(var(--sy) - 1.95rem);
+  }
+  .asked .who {
+    top: calc(var(--who) - 0.375rem);
+  }
+  .under {
+    top: calc(var(--sy) + var(--sh) + 0.75rem);
+    font-size: 1.125rem;
+  }
+  .found li {
+    font-size: 1.1875rem;
+  }
+  .owners {
+    top: calc(var(--sy) + var(--sh) / 2 - 4.875rem);
+  }
+  .owners li {
+    font-size: 1.5rem;
+    line-height: 3.25rem;
+  }
+  .note {
+    bottom: 2rem;
   }
 }
 
 /* ---- A tablet: the question the width of the screen, what is known below it ---- */
-@media (max-width: 1199px) {
+@media (max-width: 74.9375em) {
+  .head {
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: 2.5rem;
+  }
+  .head .title {
+    font-size: var(--t-display);
+    white-space: normal;
+  }
+  .title > span {
+    display: block;
+  }
   .stage {
     --fs: clamp(3.4rem, 8.3cqw, 5.5rem);
-    --fit: calc(100cqw - var(--x0) * 2 + var(--pad) * 2);
     --pad: 1.25rem;
-    --size-w: calc(var(--fit) * (1 - var(--split)) - 0.875rem);
-    --field-w: var(--fit);
-    --record-w: var(--fit);
-    --known: calc(var(--sy) + var(--sh) + 13rem);
-    --sent: calc(var(--sy) + var(--sh) + 12.5rem);
-    --half: calc(var(--sy) + var(--sh) + 9rem);
+    --right: calc(var(--in) + var(--out));
+    --sy: 13.5rem;
+    --top: 4.625rem;
+    --under-who: 8.875rem;
+    --above: 4rem;
+    --foot: calc(var(--sy) + var(--sh) + 12.5rem);
+    /* The form ends where the sheets do: its button on that line, and its field with room left to write in. */
+    --ask: calc(var(--foot) - 3.5rem);
+    --field: calc(var(--ask) - 1.25rem - var(--sy) + var(--above));
+    --split: 0.56;
+    --between: 0.875rem;
+    --fact: 5.25rem;
+    --mark-x: calc(var(--x0) + (var(--fit) - var(--pad) * 2) / 2 - 2px);
     --press: calc(var(--sy) + var(--sh) + 6.75rem);
     --press-x: var(--x0);
-    --rule-w: calc(var(--fit) - var(--pad) * 2);
-    --h: calc(var(--sy) + var(--sh) + 23.5rem);
+    --h: calc(var(--foot) + 11rem);
   }
   .side,
   .cross {
     display: none;
   }
+  .email,
+  .size {
+    --y: var(--top);
+    --hh: calc(var(--sy) - var(--top) - var(--above) - var(--between));
+  }
+  .email {
+    --x: var(--in);
+    --w: calc(var(--fit) * var(--split));
+  }
+  .size {
+    --x: calc(var(--in) + var(--fit) * var(--split) + var(--between));
+    --w: calc(var(--fit) * (1 - var(--split)) - var(--between));
+  }
+  .fields > div,
+  .fields > div + div {
+    left: var(--x0);
+    top: calc(var(--top) + (var(--sy) - var(--top) - var(--above) - var(--between) - 3rem) / 2);
+  }
+  .fields > div + div {
+    left: calc(var(--x0) + var(--fit) * var(--split) + var(--between));
+  }
+  .scene[data-at="asked"] .accent {
+    --x: var(--in);
+    --y: var(--ask);
+  }
+  .asked .press {
+    left: var(--in);
+    top: var(--ask);
+  }
+  .label {
+    top: calc(var(--sy) - 2.55rem);
+  }
   .found {
     left: var(--x0);
-    top: calc(var(--sy) + var(--sh) + 1.5rem);
-    display: grid;
+    top: calc(var(--foot) - var(--fact) * 2);
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    column-gap: var(--gap);
+    column-gap: calc(var(--gap) * 2);
     width: calc(var(--fit) - var(--pad) * 2);
   }
-  .found li {
-    padding-block: 1.1rem;
+  .found li:first-child {
     border-top: 1px solid var(--rule);
-    font-size: 1.375rem;
   }
   .owners {
     left: var(--x0);
-    top: calc(var(--sent) + 2.35rem);
+    top: calc(var(--foot) + 2.35rem);
     display: flex;
     gap: 2.25rem;
   }
@@ -746,41 +932,45 @@
     height: 2rem;
     background: #0b0b12;
   }
+  /* The half hour begins with what it is and ends with who is there. */
+  .booked .under {
+    top: calc(var(--foot) - 4.875rem);
+  }
   .hours li {
     top: calc(var(--top) + 0.35rem);
     right: calc(var(--x0) - var(--pad) + 1rem);
   }
   .hours li + li {
-    top: calc(var(--half) - 1.85rem);
+    top: calc(var(--foot) - 1.85rem);
   }
   .scene[data-at="booked"] :is(.line, .foot) {
     --w: 100cqw;
   }
 }
-@media (max-width: 1023px) {
+@media (max-width: 63.9375em) {
   .head {
     grid-template-columns: minmax(0, 1fr);
-    gap: 1.25rem;
-  }
-  .lead p {
-    max-width: 34rem;
+    row-gap: 1.4rem;
   }
 }
 
 /* ---- A phone: the question fills the middle, the software changes above and below ---- */
-@media (max-width: 699px) {
+@media (max-width: 43.6875em) {
   .masthead {
-    min-height: 0;
     padding: 5rem 0 4.5rem;
   }
   .head {
-    gap: 0.9rem;
+    row-gap: 1.1rem;
+    padding-top: 0.25rem;
   }
-  .lead p {
+  .title > span:last-child > span {
+    display: block;
+  }
+  .head .lead {
     font-size: 1.0625rem;
   }
-  .lead > div {
-    margin-top: 1.25rem;
+  div.go {
+    column-gap: 1.25rem;
   }
   .sun,
   .spill {
@@ -795,15 +985,16 @@
     --top: 4.75rem;
     --under-who: 8.6rem;
     --sy: 12.75rem;
-    --split: 0.6;
-    --known: calc(var(--sy) + var(--sh) + 12.25rem);
-    --sent: calc(var(--sy) + var(--sh) + 11.75rem);
-    --half: calc(var(--sy) + var(--sh) + 6.5rem);
+    --split: 0.615;
+    --between: 0.5rem;
+    --foot: calc(var(--sy) + var(--sh) + 11.75rem);
+    --fact: 3.4rem;
+    --mark-x: var(--in);
+    --mark-in: 0.95rem;
     --press: calc(var(--sy) + var(--sh) + 7.25rem);
     --above: 3.25rem;
-    --between: 0.6875rem;
     --slab: 0.625rem;
-    --h: calc(var(--sy) + var(--sh) + 19.25rem);
+    --h: calc(var(--foot) + 7.5rem);
   }
   .words {
     line-height: 1.02;
@@ -818,24 +1009,25 @@
   .scene {
     --air: 0.5;
   }
+  .email,
   .size {
-    --x: calc(var(--in) + var(--fit) * var(--split) + 0.5rem);
+    --hh: calc(var(--sy) - var(--top) - var(--above) - 0.6875rem);
   }
-  .stage {
-    --size-w: calc(var(--fit) * (1 - var(--split)) - 0.5rem);
-  }
-  .fields > div {
-    top: calc(var(--top) + 0.55rem);
-  }
+  .fields > div,
   .fields > div + div {
-    left: calc(var(--x0) + var(--fit) * var(--split) + 0.5rem);
+    top: calc(var(--top) + 0.55rem);
   }
   .fields dt {
     font-size: var(--t-fine);
   }
+  .fields {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
   .fields dd {
-    font-size: 1rem;
+    font-size: min(1rem, 4cqw);
     line-height: 1.5rem;
+    white-space: nowrap;
   }
   .rail {
     gap: 0.5rem;
@@ -848,32 +1040,39 @@
     align-items: flex-start;
     justify-content: center;
     gap: 0;
-    font-size: var(--t-small);
+    font-size: min(var(--t-small), 4.7vw);
   }
   .who {
     top: 5.35rem;
-    flex-direction: column;
-    gap: 0;
     font-size: 1.125rem;
     line-height: 1.4rem;
+  }
+  .who :is(b, span) {
+    display: block;
+    margin-left: 0;
   }
   .sent .who {
     top: var(--who);
   }
   .label {
-    font-size: var(--t-small);
+    font-size: min(var(--t-small), 4.2cqw);
+    white-space: nowrap;
   }
   .under {
     top: calc(var(--sy) + var(--sh) + 1.1rem);
     font-size: 1.0625rem;
     line-height: 1.42;
   }
+  .booked .under {
+    top: calc(var(--foot) - 3.65rem);
+  }
   .found {
-    top: calc(var(--sy) + var(--sh) + 0.9rem);
-    display: block;
+    top: calc(var(--foot) - var(--fact) - 2.4rem * 3);
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: repeat(3, 2.4rem) var(--fact);
+    grid-auto-rows: auto;
   }
   .found li {
-    padding-block: 0.6rem;
     font-size: 1.0625rem;
     letter-spacing: -0.014em;
   }
@@ -884,11 +1083,40 @@
     font-size: var(--t-small);
   }
 }
+@media (max-width: 26.25em) {
+  .title > span > span {
+    display: block;
+  }
+}
+/* A narrow phone sets the message on four lines and the last fact on two: a little more table for both. */
+@media (max-width: 23.9375em) {
+  .stage {
+    --fact: 4.1rem;
+    --foot: calc(var(--sy) + var(--sh) + 12.75rem);
+    --press: calc(var(--sy) + var(--sh) + 8.4rem);
+  }
+}
 
 @media (prefers-reduced-motion: reduce) {
   .scene *,
   .scene *::before,
   .scene *::after {
     transition: none !important;
+  }
+}
+/* Where the colors are the reader's own, the shapes keep their edges and the rules their ink. */
+@media (forced-colors: active) {
+  .shapes :is(.sheet, .email, .size, .accent i) {
+    outline: 1px solid;
+    outline-offset: -1px;
+  }
+  .accent i {
+    outline-width: 2px !important;
+    outline-offset: -2px !important;
+  }
+  .tabs button::before,
+  .seg::after,
+  .shapes :is(.line, .side, .cross, .foot) {
+    background: CanvasText;
   }
 }

@@ -1,6 +1,7 @@
 "use client";
 
 import { memo, useEffect, useId, useMemo, useRef, useState, type CSSProperties, type PointerEvent as Pointer } from "react";
+import { useMediaQuery } from "@/lib/useMediaQuery";
 import { LiquidGlass } from "../../chapters/LiquidGlass";
 import { Gradient } from "../../gradient/Gradient";
 import { Glass } from "../../material/Glass";
@@ -298,7 +299,7 @@ const WHY: Record<Identity["kind"], Record<Cut, string>> = {
     large: "The joint narrows by a third. At this size it looks wide on its own.",
   },
   string: {
-    micro: "The whole swing as one solid stroke, the same for all three positions. Separate lines turn to grey.",
+    micro: "The whole swing as one solid stroke, the same for all three positions. Separate lines turn to gray.",
     small: "Half the lines, each of them heavier.",
     master: "The drawing every other cut is made from.",
     large: "Half as many lines again, each finer. There is room for them now.",
@@ -522,6 +523,12 @@ function Voice({ b, p, uid }: Props) {
   );
 }
 
+/** A ratio in words, to one decimal, and never rounded up to a limit it misses. */
+const toOne = (r: number) => {
+  const t = r.toFixed(1);
+  return [3, 4.5].some((need) => +t >= need && r < need) ? r.toFixed(2) : t;
+};
+
 function Colors({ b, p, uid }: Props) {
   const [on, setOn] = useState(b.ground);
   const [fg, setFg] = useState(b.ink);
@@ -568,7 +575,7 @@ function Colors({ b, p, uid }: Props) {
           {row("Ink", fg, setFg, "fg")}
           <div className={s.verdict} role="status">
             <p>
-              <b>{r.toFixed(1)}</b> to 1
+              <b>{toOne(r)}</b> to 1
             </p>
             {tests.map((x) => (
               <p key={x.t} data-ok={!same && r >= x.need ? "" : undefined}>
@@ -648,7 +655,7 @@ function verdict(b: Identity, shape: Shape, rule: Rule): string {
   if (rule === "crowd") return "The rule is a third of the mark’s width kept clear on every side. With the space gone, name and mark compete and neither is read first.";
   if (rule === "pair") {
     const bad = b.colors.find((c) => c.hex === badOn(b, G))!;
-    return `Every color here is from the palette. ${bad.name} on ${b.colors.find((c) => c.id === b.ground)!.name.toLowerCase()} is ${ratio(bad.hex, G).toFixed(1)} to 1, and a mark needs 3 to 1 to be seen.`;
+    return `Every color here is from the palette. ${bad.name} on ${b.colors.find((c) => c.id === b.ground)!.name.toLowerCase()} is ${toOne(ratio(bad.hex, G))} to 1, and a mark needs 3 to 1 to be seen.`;
   }
   if (rule === "cut") {
     const mm = big.thing.mm;
@@ -660,11 +667,28 @@ function verdict(b: Identity, shape: Shape, rule: Rule): string {
   return "Each company gets the things it needs, and each is laid out by its own rules. Break one and see what goes.";
 }
 
+/** Where the applications stand in one row that slides (brand.module.css asks the same). */
+const RAIL = "(max-width: 40em), (max-width: 60em) and (max-height: 30em)";
+
 function Work({ b, p, uid }: Props) {
   const ref = useRef<HTMLDivElement>(null);
   const near = useNear(ref);
+  // A row that slides is a stop for the keyboard; the arrows move it. A grid is not.
+  const slides = useMediaQuery(RAIL) ? { role: "group", "aria-label": `${b.name} ${b.trade} at work`, tabIndex: 0 } : {};
   const shape = useTween(p.shape, b.id, near);
   const [rule, setRule] = useState<Rule>("none");
+  const row = useRef<HTMLDivElement>(null);
+  // In the row one piece is seen at a time. If the mark stands on it alone, there is nothing to crowd: the nearest piece with a name comes up.
+  useEffect(() => {
+    const el = row.current;
+    if (rule !== "crowd" || !el || !matchMedia(RAIL).matches) return;
+    const things = SETS[b.id].spread.map((x) => x.thing);
+    const pieces = [...el.children] as HTMLElement[];
+    const here = pieces.findIndex((x) => x.offsetLeft + x.offsetWidth / 2 > el.scrollLeft);
+    if (!things[here]?.alone) return;
+    const at = things.flatMap((t, i) => (t.alone ? [] : [i])).sort((x, y) => Math.abs(x - here) - Math.abs(y - here))[0];
+    el.scrollTo({ left: pieces[at].offsetLeft, behavior: still() ? "instant" : "smooth" });
+  }, [rule, b.id]);
   return (
     <div className={s.work} ref={ref} style={vars(b)} data-board="work" data-rule={rule}>
       <div className={`${s.wrap} ${s.workHead}`}>
@@ -676,7 +700,7 @@ function Work({ b, p, uid }: Props) {
           </p>
         </div>
       </div>
-      <div className={s.spread} data-id={b.id} key={b.id} data-board="spread">
+      <div ref={row} className={s.spread} data-id={b.id} key={b.id} data-board="spread" {...slides}>
         {SETS[b.id].spread.map(({ thing, at }) => (
           <Panel key={thing.id} thing={thing} at={at} b={b} p={p} shape={shape} rule={rule} uid={uid} />
         ))}

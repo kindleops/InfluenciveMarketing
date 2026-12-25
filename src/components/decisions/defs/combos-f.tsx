@@ -129,13 +129,13 @@ export const COMBOS_F: Record<string, Demo> = {
   /* Three adobe hotels: an accessible room made bookable at its total price, a property page with the booking bar, then direct bookings by property. */
   "web-design/hospitality-luxury": {
     tagline: "Priced all-in.",
-    label: "Web design demonstration: a hotel group's accessible room page with its total price and booking engine, a property page in the site editor and direct bookings by hotel",
+    label: "Web design demonstration: a hotel group’s accessible room page with its total price and booking engine, a property page in the site editor and direct bookings by hotel",
     identity: { mark: "M", name: "Mesavelle Hotels", line: "Santa Fe and Taos, New Mexico", color: "#8a4b2f" },
     scenes: [
       {
         key: "room",
         label: "Rooms",
-        caption: "The total price and the room's real features",
+        caption: "The total price and the room’s real features",
         duration: 5200,
         view: (
           <Cms
@@ -239,7 +239,7 @@ export const COMBOS_F: Record<string, Demo> = {
   /* A Boston restaurant group: a raw bar post kept inside the state's happy-hour ban, a creator visit disclosed, then tonight's book. */
   "social-media/hospitality-luxury": {
     tagline: "Cleared to pour.",
-    label: "Social media demonstration: a restaurant group's raw bar post checked against state liquor rules, a creator visit agreed with disclosure, and tonight's reservations from social",
+    label: "Social media demonstration: a restaurant group’s raw bar post checked against state liquor rules, a creator visit agreed with disclosure, and tonight’s reservations from social",
     identity: { mark: "B", name: "Brineworth Hospitality", line: "Three restaurants · Boston", color: "#2f4f5f" },
     scenes: [
       {
@@ -279,7 +279,7 @@ export const COMBOS_F: Record<string, Demo> = {
               {
                 day: "Fri",
                 date: 12,
-                posts: [{ title: "Tonight's crudo at Fort Point", channel: "TikTok", icon: "play", time: "4:30 PM", status: { text: "Scheduled", tone: "good" } }],
+                posts: [{ title: "Tonight’s crudo at Fort Point", channel: "TikTok", icon: "play", time: "4:30 PM", status: { text: "Scheduled", tone: "good" } }],
               },
             ]}
             open={{
@@ -308,7 +308,7 @@ export const COMBOS_F: Record<string, Demo> = {
       {
         key: "inbox",
         label: "Inbox",
-        caption: "A creator's tasting, comped and disclosed",
+        caption: "A creator’s tasting, comped and disclosed",
         duration: 4800,
         view: (
           <Desk
@@ -322,7 +322,7 @@ export const COMBOS_F: Record<string, Demo> = {
             ]}
             ticket="Instagram DM · food creator, Boston"
             thread={[{ who: "Creator, Boston", color: "#cdd9de", text: "Love the raw bar! Could I come in with a friend for a tasting and post about it?", when: "10:42 AM" }]}
-            draft={{ label: "Reply as the group's social lead", text: "We'd be glad to host you, and the tasting is on us. Please use Instagram's paid partnership label and mention it was complimentary. Thursday at 3?", at: 1100, sent: 2400 }}
+            draft={{ label: "Reply as the group’s social lead", text: "We’d be glad to host you, and the tasting is on us. Please use Instagram’s paid partnership label and mention it was complimentary. Thursday at 3?", at: 1100, sent: 2400 }}
             order={{
               title: "Creator visit · agreement",
               lines: [
@@ -397,7 +397,7 @@ export const COMBOS_F: Record<string, Demo> = {
   /* A Sedona resort: Hotel Ads bid on booking value with the resort fee in the feed, Meta at the total price, then channel cost against commission. */
   "paid-media/hospitality-luxury": {
     tagline: "Booked, not clicked.",
-    label: "Paid media demonstration: a resort's Google Ads hotel campaigns with Hotel Center price checks, Meta campaigns at the all-in price, and channel cost against agency commission",
+    label: "Paid media demonstration: a resort’s Google Ads hotel campaigns with Hotel Center price checks, Meta campaigns at the all-in price, and channel cost against agency commission",
     identity: { mark: "A", name: "Ardosa Resort", line: "Sedona, Arizona · 64 rooms", color: "#9a4a2c" },
     scenes: [
       {
@@ -497,7 +497,7 @@ export const COMBOS_F: Record<string, Demo> = {
   /* A Fort Worth brokerage: an office profile renamed and verified, the map won around the office, then a seller's call in the CRM. */
   "local-seo/real-estate": {
     tagline: "Every office, verified.",
-    label: "Local SEO demonstration: a brokerage's office profile under Google's rules, map visibility around the office with a neighborhood page in broker review, and a seller's call in the CRM",
+    label: "Local SEO demonstration: a brokerage’s office profile under Google’s rules, map visibility around the office with a neighborhood page in broker review, and a seller’s call in the CRM",
     identity: { mark: "T", name: "Trinbrook Realty", line: "Fort Worth and Weatherford, TX", color: "#2e4a3a" },
     scenes: [
       {
@@ -512,7 +512,7 @@ export const COMBOS_F: Record<string, Demo> = {
             categories={["Real estate agency", "Real estate agent"]}
             fields={[
               { k: "Name", v: "Trinbrook Realty", was: "Trinbrook Realty | Fort Worth Homes for Sale", at: 1100 },
-              { k: "Weatherford", v: "Own profile, staffed office", was: "An agent's home address", at: 1700 },
+              { k: "Weatherford", v: "Own profile, staffed office", was: "An agent’s home address", at: 1700 },
             ]}
             review={{
               who: "Seller, Fairmount",
@@ -600,7 +600,7 @@ export const COMBOS_F: Record<string, Demo> = {
   /* A Providence practice: a school project credited accurately, a K–12 sector page with its licensed leaders, then a shortlist on the pursuits board. */
   "web-design/professional-services": {
     tagline: "Credit where due.",
-    label: "Web design demonstration: an architecture practice's project record with credits and image rights, a sector page in the site editor and a shortlisted pursuit",
+    label: "Web design demonstration: an architecture practice’s project record with credits and image rights, a sector page in the site editor and a shortlisted pursuit",
     identity: { mark: "S", name: "Sillwork Architecture", line: "Providence, Rhode Island", color: "#3d4a5c" },
     scenes: [
       {

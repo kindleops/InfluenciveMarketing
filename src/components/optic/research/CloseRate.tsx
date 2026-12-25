@@ -7,6 +7,7 @@ import o from "../optic.module.css";
 import { DEFAULTS, ems, fmt, snap, usd, work } from "./model";
 import { useNumbers } from "./Numbers";
 import { Field } from "./Rate";
+import { whole } from "./words";
 import s from "./closerate.module.css";
 
 /*
@@ -63,7 +64,8 @@ export function CloseRate({ figure: { title, caption, figure }, children }: Prop
     if (e.button) return;
     e.currentTarget.setPointerCapture(e.pointerId);
     held.current = { x: e.clientX, moved: false, grip: onGrip(e) };
-    if (!onGrip(e)) slide("won", rateAt(e.clientX), true);
+    /* A finger that lands here may only want to read on: it chooses by a tap or by moving sideways. */
+    if (!onGrip(e) && e.pointerType !== "touch") slide("won", rateAt(e.clientX), true);
   };
   const move = (e: PointerEvent<HTMLDivElement>) => {
     const h = held.current;
@@ -72,10 +74,13 @@ export function CloseRate({ figure: { title, caption, figure }, children }: Prop
     h.moved = true;
     slide("won", rateAt(e.clientX), true);
   };
-  const up = () => {
-    /* Pressed and not dragged: the number itself is wanted. */
-    if (held.current?.grip && !held.current.moved) area.current!.querySelector("input")?.select();
+  const up = (e: PointerEvent<HTMLDivElement>) => {
+    const h = held.current;
     held.current = null;
+    if (!h || h.moved) return;
+    /* Pressed and not dragged: on the number, the number itself is wanted. */
+    if (h.grip) area.current!.querySelector("input")?.select();
+    else if (e.pointerType === "touch") slide("won", rateAt(e.clientX), true);
   };
 
   const same = v.deal === DEFAULTS.deal && v.margin === DEFAULTS.margin && v.allowance === DEFAULTS.allowance && v.qualified === DEFAULTS.qualified && v.conversion === DEFAULTS.conversion;
@@ -85,11 +90,22 @@ export function CloseRate({ figure: { title, caption, figure }, children }: Prop
     : `Holds your other inputs fixed: ${usd(cost)} allowable acquisition cost, ${fmt(v.qualified)} of every 100 leads qualified, ${fmt(v.conversion)} of every 100 visitors converting. Only the qualified-to-won rate changes. The ceiling scales in direct proportion to it.`;
 
   return (
-    <Room as="div" ground="void" className={s.room}>
+    <Room as="div" ground="void" className={s.room} data-wide="">
       <div className={`${o.wrap} ${s.spread}`}>
         <div className={s.words}>{children}</div>
         <figure className={s.figure} aria-labelledby={`${id}-t`} style={{ "--at": at.toFixed(4), "--high": high.toFixed(4), "--n": ems(amount).toFixed(3), "--half": `${(50 / across(full)).toFixed(3)}%` } as CSSProperties}>
-          <div ref={area} className={s.area} onPointerDown={down} onPointerMove={move} onPointerUp={up} onPointerCancel={() => (held.current = null)}>
+          {/* A finger's press on the number ends as a mouse press, which would take the focus away again. */}
+          <div
+            ref={area}
+            className={s.area}
+            onPointerDown={down}
+            onPointerMove={move}
+            onPointerUp={up}
+            onPointerCancel={() => (held.current = null)}
+            onMouseDown={(e) => {
+              if ((e.target as HTMLElement).closest("[data-grip]")) e.preventDefault();
+            }}
+          >
             <svg className={s.slots} viewBox={`0 0 ${across(full)} 100`} preserveAspectRatio="none" aria-hidden="true">
               <defs>
                 <linearGradient id={`${id}-s`} gradientUnits="userSpaceOnUse" x1="0" y1="100" x2="0" y2="0">
@@ -128,7 +144,7 @@ export function CloseRate({ figure: { title, caption, figure }, children }: Prop
             ))}
           </ol>
           <figcaption>
-            <strong id={`${id}-t`}>{title}.</strong> {holds}
+            <strong id={`${id}-t`}>{title}.</strong> {whole(holds)}
           </figcaption>
         </figure>
       </div>

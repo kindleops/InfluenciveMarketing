@@ -22,7 +22,7 @@ export const atlanta: LocationPage = {
   area: "South",
   hero: {
     eyebrow: "Atlanta · Georgia",
-    title: ["Inside the Perimeter or out,", "buyers here do their homework."],
+    title: ["Atlanta marketing,", "inside the Perimeter and out"],
     lead:
       "Atlanta is too wide and too varied to market as one place. The job we do is concrete — deciding which part of this wide metro and which buyers deserve the budget, then building the search, paid and web work to reach them.",
   },
@@ -31,7 +31,7 @@ export const atlanta: LocationPage = {
     body: [
       "Atlanta is a major corporate center for the Southeast, home to the headquarters of large national brands in logistics, retail, beverages and air travel. Its airport is one of the busiest anywhere and ties the city to much of the country, which makes it a natural base for regional operations and sales teams.",
       "The city is also a longtime center of payment processing and financial technology, a cluster sometimes called Transaction Alley. Add Georgia Tech, Emory, a large public-health presence and a film and television production industry, and the buyer base ranges from enterprise procurement teams to creative studios to specialist physicians.",
-      "Geographically, the metro spreads across Fulton, DeKalb, Cobb and Gwinnett counties and beyond, and locals divide it by the I-285 Perimeter. Commutes are long and neighborhoods feel distinct, so for growth the useful unit is rarely \"Atlanta\" as a whole — it is a corridor like GA-400 up to Alpharetta, or a cluster of intown neighborhoods.",
+      "Geographically, the metro spreads across Fulton, DeKalb, Cobb and Gwinnett counties and beyond, and locals divide it by the I-285 Perimeter. Commutes are long and neighborhoods feel distinct, so for growth the useful unit is rarely “Atlanta” as a whole — it is a corridor like GA-400 up to Alpharetta, or a cluster of intown neighborhoods.",
     ],
   },
   landscape: [
@@ -78,7 +78,7 @@ export const atlanta: LocationPage = {
     {
       title: "State privacy law: check the current status",
       detail:
-        "Georgia has debated a broad consumer privacy law like those in Texas or Virginia, so check its current status with counsel. Either way, companies selling across state lines still fall under other states' laws and federal rules, so consent and tracking should be set up for the strictest audience you reach.",
+        "Georgia has debated a broad consumer privacy law like those in Texas or Virginia, so check its current status with counsel. Either way, companies selling across state lines still fall under other states’ laws and federal rules, so consent and tracking should be set up for the strictest audience you reach.",
     },
     {
       title: "Georgia real estate advertising",
@@ -107,7 +107,7 @@ export const atlanta: LocationPage = {
     heading: "Eastern Time, with room for long evaluations.",
     body: [
       "Atlanta engagements keep Eastern Time hours and settle into a weekly working session with the person who owns demand on your side — a VP of marketing at a payments company in Midtown, a regional director responsible for several Southeast states, or the owner of a home-services business in Gwinnett. A short written update closes each week with spend, qualified leads by corridor or state, and open questions. Monthly reviews trace opportunities through a sales cycle that can run for quarters; quarterly reviews re-plan the mix of search, paid media and account-based work against the accounts your sales team is actually pursuing.",
-      "In payments, fintech and healthcare, approvals usually run through compliance and legal as well as marketing, so every claim, rate and licensing statement is flagged in the draft and routed to the right reviewer with enough lead time that launches do not slip. We join your sales team's pipeline meetings once a month so that account lists, messaging and landing pages follow what the sellers hear from prospects. For businesses covering several states from Atlanta, each state gets its own budget line and its own section in the report, which keeps regional leaders arguing about results rather than about whose numbers are whose.",
+      "In payments, fintech and healthcare, approvals usually run through compliance and legal as well as marketing, so every claim, rate and licensing statement is flagged in the draft and routed to the right reviewer with enough lead time that launches do not slip. We join your sales team’s pipeline meetings once a month so that account lists, messaging and landing pages follow what the sellers hear from prospects. For businesses covering several states from Atlanta, each state gets its own budget line and its own section in the report, which keeps regional leaders arguing about results rather than about whose numbers are whose.",
     ],
   },
   services: ["seo", "paid-media", "web-design", "marketing-analytics", "marketing-automation"],

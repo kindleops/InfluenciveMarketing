@@ -1,5 +1,5 @@
 import Link from "next/link";
-import type { CSSProperties, ReactNode } from "react";
+import { Fragment, type CSSProperties, type ReactNode } from "react";
 import pm from "@/components/premium/premium.module.css";
 import { Button } from "@/components/ui/Button";
 import { LinkGroup } from "./LinkGroup";
@@ -183,3 +183,15 @@ export function CloseLight() {
 
 /** The premium rise's stagger step (premium.module.css .rise reads --d). */
 export const rise = (n: number) => ({ "--d": n }) as CSSProperties;
+
+/** The words of a page's h1: one sentence in one ink, no period. Two parts only where a line has to break. */
+export function Headline({ text }: { text: string | readonly string[] }) {
+  return [text].flat().map((part, i) => (
+    <Fragment key={part}>
+      {i > 0 && " "}
+      <span className={`${pm.rise} ${pm.ink}`} style={rise(i)}>
+        {part}
+      </span>
+    </Fragment>
+  ));
+}

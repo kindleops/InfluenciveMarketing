@@ -58,6 +58,7 @@ export function Notice({ title }: { title: string }) {
         <div className={s.ticks} aria-hidden="true" />
         <input
           type="range"
+          data-drawn=""
           className={s.range}
           min={0}
           max={SPAN}

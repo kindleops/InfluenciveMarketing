@@ -195,7 +195,7 @@ export function AutomationPage() {
               </li>
               <li>
                 <h3>Design</h3>
-                <p>Sales and marketing agree the words, the owners and how fast a reply should be. Then we choose what to automate and what to leave alone.</p>
+                <p>Sales and marketing agree on the words, the owners and how fast a reply should be. Then we choose what to automate and what to leave alone.</p>
                 <p>You get the rules on one page.</p>
               </li>
               <li>

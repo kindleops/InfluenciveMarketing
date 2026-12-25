@@ -1,8 +1,8 @@
 import Link from "next/link";
 import { Backend } from "@/components/decisions/flagship/backend/Backend";
-import { Close, Onward, Optic, Questions, Room, Scope } from "../Optic";
+import { Close, Crumbs, Onward, Optic, Questions, Room, Scope } from "../Optic";
 import o from "../optic.module.css";
-import { ServiceLd, serviceLinks } from "../service";
+import { ServiceLd, serviceLinks, serviceTrail } from "../service";
 import { Architecture } from "./Architecture";
 import { Failures } from "./Failures";
 import { Saved } from "./Saved";
@@ -26,7 +26,7 @@ const AREAS = [
   { title: "Data", text: "Postgres schemas, indexes, backfills and migrations that run while the product is open." },
   { title: "Queues and jobs", text: "Background and scheduled work with retries, backoff and a place for whatever still fails, so a slow vendor never holds up a customer." },
   { title: "Integrations", text: "Payments, CRMs and partner APIs behind adapters, with webhooks that are verified and can be replayed." },
-  { title: "Security", text: "Sign-in, roles, secrets and audit logs, settled once at the edge of the system." },
+  { title: "Security", text: "Authentication and roles checked on every request, secrets kept out of the code, and an audit log of who did what." },
   { title: "Running it", text: "Logs, traces, alerts and scaling rules, written down in a runbook your team owns." },
 ];
 
@@ -36,7 +36,9 @@ export function BackendPage() {
     <>
       <ServiceLd slug={SLUG} />
       <Optic>
-        <Architecture title="The part nobody sees until it breaks" lead="Backend development for the APIs, data and queues behind a product, ready for the day a request arrives twice or a vendor goes down." start={start} />
+        <Architecture title="The part nobody sees until it breaks" lead="Backend development for the APIs, data and queues behind a product, ready for the day a request arrives twice or a vendor goes down." start={start}>
+          <Crumbs trail={serviceTrail(SLUG)} />
+        </Architecture>
         <Room ground="porcelain" aria-labelledby="failures-title">
           <Failures title="Three ways it breaks, and the lines that stop it" />
         </Room>
@@ -58,7 +60,7 @@ export function BackendPage() {
         <Room id="more" tight aria-labelledby="more-title" style={{ paddingTop: 0 }}>
           <Onward groups={groups} />
         </Room>
-        <Close className={end.last} title="Tell us what keeps breaking" lead="Duplicate orders, a slow report, a sync that drops. A few lines are enough to start." href={start} sun={64} object={<Saved />} />
+        <Close className={end.last} title="What keeps breaking?" lead={"Duplicate orders, a slow report, a sync that drops. A\u00a0few lines are enough to\u00a0start."} href={start} sun={64} object={<Saved />} />
       </Optic>
     </>
   );

@@ -273,6 +273,8 @@ export type Thing = {
   h: number;
   mark: [x: number, y: number, s: number];
   mm: number;
+  /** No name stands beside its mark, so there is nothing to crowd. */
+  alone?: true;
   /** Which part survives when its panel is wider than the drawing. The middle, unless the foot matters. */
   crop?: "xMidYMax";
   /** The setting: a wall, a sky, a table. Left out when the object is cut out. */

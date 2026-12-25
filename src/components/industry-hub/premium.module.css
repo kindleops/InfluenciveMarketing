@@ -2,8 +2,7 @@
  * The premium layer on the industry hub (src/components/premium), kept apart
  * from hub.module.css so every hub picks it up with the shared page.
  *
- *  - .tone        the h1's quieter second line, in the premium ink's fall, its
- *                 darkest point held at 4.5:1 or more on the hero's ground
+ *  - .tone        the h1's second line
  *  - .stageFrame  one GlowFrame laid under the stage's moments, exactly
  *                 around the product window (map.module.css .frame), so the
  *                 edge light and the bloom stay put while moments change
@@ -12,15 +11,6 @@
  */
 .tone {
   display: block;
-  background: linear-gradient(180deg, rgb(198 202 211) 0%, rgb(162 166 174) 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent !important;
-}
-/* Room for the tails of g, p and y, which the clipped ink used to cut off. */
-.tone.tone {
-  padding-bottom: 0.16em;
-  margin-bottom: -0.16em;
 }
 
 /*

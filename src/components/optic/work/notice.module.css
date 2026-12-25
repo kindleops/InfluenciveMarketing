@@ -2,7 +2,9 @@
 .date {
   margin: clamp(2rem, 1rem + 3.6vw, 4rem) 0 0 -0.03em;
   color: #fff;
-  font-size: min(var(--t-monument), 12.9vw);
+  font-size: calc(min(var(--t-monument), 12.9vw) * var(--loose, 1));
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
   font-weight: 460;
   line-height: 0.95;
   letter-spacing: -0.056em;
@@ -27,6 +29,9 @@
   mask: repeating-linear-gradient(90deg, #000 0 2px, transparent 2px calc((100% - 2px) / 71));
 }
 .range {
+  /* Reached by keyboard, it comes into view with its answer below it. */
+  scroll-margin-block: 6rem 10rem;
+  --hand: #fff;
   position: relative;
   display: block;
   width: 100%;
@@ -52,8 +57,8 @@
   appearance: none;
   border: 0;
   background:
-    radial-gradient(circle at 50% calc(100% - 15px), #fff 0 9px, transparent 9.6px),
-    linear-gradient(#fff, #fff) 50% 0 / 2px calc(100% - 20px) no-repeat;
+    radial-gradient(circle at 50% calc(100% - 15px), var(--hand) 0 9px, transparent 9.6px),
+    linear-gradient(var(--hand), var(--hand)) 50% 0 / 2px calc(100% - 20px) no-repeat;
 }
 .range::-moz-range-thumb {
   width: var(--thumb);
@@ -61,11 +66,14 @@
   border: 0;
   border-radius: 0;
   background:
-    radial-gradient(circle at 50% calc(100% - 15px), #fff 0 9px, transparent 9.6px),
-    linear-gradient(#fff, #fff) 50% 0 / 2px calc(100% - 20px) no-repeat;
+    radial-gradient(circle at 50% calc(100% - 15px), var(--hand) 0 9px, transparent 9.6px),
+    linear-gradient(var(--hand), var(--hand)) 50% 0 / 2px calc(100% - 20px) no-repeat;
+}
+.range:active {
+  --hand: rgb(var(--sky-5));
 }
 .range:focus-visible {
-  outline-offset: 6px;
+  outline-offset: 1px;
   border-radius: 6px;
 }
 .marks {
@@ -87,22 +95,25 @@
 .short {
   display: none;
 }
+/* The first of March stands close to the last day: its name waits for a wide scale. */
+@media (max-width: 79.9375em) {
+  .third {
+    display: none;
+  }
+}
 /* Two sentences on two lines: neither moves the other as the days change. */
-.verdict {
+p.verdict {
   min-height: 2.24em;
   margin-top: clamp(1.75rem, 1.2rem + 1.4vw, 2.5rem);
   text-wrap: pretty;
 }
-.verdict > span {
+p.verdict > span {
   display: block;
   font-variant-numeric: tabular-nums;
 }
-.verdict > span + span {
-  color: var(--ink-2);
-}
-@media (max-width: 859px) {
+@media (max-width: 53.6875em) {
   .date {
-    font-size: 17.6vw;
+    font-size: calc(17.6vw * var(--loose, 1));
     line-height: 0.92;
   }
   .short {
@@ -114,12 +125,21 @@
   .marks {
     font-size: var(--t-fine);
   }
-  .third {
-    display: none;
-  }
-  .verdict {
+  p.verdict {
     min-height: 3.4em;
     margin-top: 1.25rem;
+  }
+}
+/* In the hand the first sentence always has one line and the second at most two, so nothing moves. */
+@media (max-width: 37.4375em) {
+  p.verdict {
+    min-height: 4.05em;
+    font-size: min(var(--t-sub), 4.25vw);
+    line-height: 1.35;
+    text-wrap: wrap;
+  }
+  p.verdict > span:last-child {
+    text-wrap: balance;
   }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -127,9 +147,16 @@
     transition: none;
   }
 }
+/* The reader's own colors: the days in the text color, the hand in the color of a selection. */
 @media (forced-colors: active) {
-  .ticks {
+  .ticks,
+  .range {
     forced-color-adjust: none;
+  }
+  .ticks {
     background: CanvasText;
+  }
+  .range {
+    --hand: Highlight;
   }
 }

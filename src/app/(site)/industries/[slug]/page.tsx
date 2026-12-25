@@ -75,25 +75,25 @@ export default async function IndustryLanding({ params }: Props) {
       )}
       <Marquee items={p.channels.map((x) => x.channel)} tone={tone} />
 
-      <Chapter id="market" eyebrow="The market" title={[p.context.heading, ""]}>
+      <Chapter id="market" title={p.context.heading}>
         <Statement body={p.context.body} />
       </Chapter>
 
       {world && <WorldChapter id={world} industry={p.name} start={start} />}
 
-      <Chapter id="challenges" eyebrow="What gets in the way" title={["The problems", "worth solving first."]} light tone={tone}>
+      <Chapter id="challenges" title="The problems worth solving first" light tone={tone}>
         <Bento items={p.challenges} />
       </Chapter>
 
-      <Chapter id="channels" eyebrow="The channel mix" title={["What each channel", "is actually for."]}>
+      <Chapter id="channels" title="What each channel is for">
         <RoleMap items={p.channels.map((c) => ({ name: c.channel, role: c.role }))} />
       </Chapter>
 
-      <Chapter id="measures" eyebrow="Measurement" title={["What we report on —", "and why."]} light tone="blue" raised>
+      <Chapter id="measures" title="What we report on, and why" light tone="blue" raised>
         <Bento items={p.metrics} />
       </Chapter>
 
-      <Chapter id="plan" eyebrow="The first ninety days" title={["Where an engagement", "usually starts."]}>
+      <Chapter id="plan" title="The first ninety days">
         <Process items={p.firstNinetyDays} />
         <PillLinks label={`Services for ${sentence(p.name)}`} items={combos.map((c) => ({ href: `/services/${c.service}/${c.industry}`, label: comboTitle(c) }))} />
         <PillLinks label={`Key markets for ${sentence(p.name)}`} items={markets.map((m) => ({ href: `/locations/${m.slug}`, label: m.city }))} />

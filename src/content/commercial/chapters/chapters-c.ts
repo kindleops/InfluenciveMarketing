@@ -13,12 +13,12 @@ export const chaptersC: ChapterSet = {
       kicker: "The committee",
       title: "Each reader on the buying committee asks something else",
       body: [
-        "A warehouse system is never chosen by one person. The 3PL's controller wants to know how storage and kitting get billed, the operations manager wants cycle counts that don't stop picking, and IT wants to know what the security review will ask.",
-        "A broad article about the category answers none of them, and AI summaries absorb it anyway. Content earns its place by explaining the work better than the buyer's own team could, with real screens and worked examples.",
+        "A warehouse system is never chosen by one person. The 3PL’s controller wants to know how storage and kitting get billed, the operations manager wants cycle counts that don’t stop picking, and IT wants to know what the security review will ask.",
+        "A broad article about the category answers none of them, and AI summaries absorb it anyway. Content earns its place by explaining the work better than the buyer’s own team could, with real screens and worked examples.",
       ],
       visual: {
         type: "thread",
-        channel: "Shared channel · a 3PL's evaluation",
+        channel: "Shared channel · a 3PL’s evaluation",
         items: [
           { from: "Controller", text: "Before the demo: how would they bill a client for storage by the pallet versus by the bin?", tag: "Billing", when: "Mon" },
           { from: "Operations manager", text: "Can we run cycle counts on second shift without freezing the pick faces?", tag: "Operations", when: "Tue" },
@@ -42,7 +42,7 @@ export const chaptersC: ChapterSet = {
           { kind: "h", runs: ["Billing and inventory questions"] },
           {
             kind: "p",
-            runs: ["The controller asked ", { hi: "how storage is billed when a client's pallets sit half empty", n: 1 }, ", the third prospect this month to ask."],
+            runs: ["The controller asked ", { hi: "how storage is billed when a client’s pallets sit half empty", n: 1 }, ", the third prospect this month to ask."],
           },
           {
             kind: "p",
@@ -69,7 +69,7 @@ export const chaptersC: ChapterSet = {
       ],
       visual: {
         type: "journey",
-        actor: "A 3PL's controller",
+        actor: "A 3PL’s controller",
         span: "Over about a month",
         steps: [
           { label: "Finds a billing guide", line: "From a search about pallet versus bin storage pricing.", tag: "Organic" },
@@ -128,7 +128,7 @@ export const chaptersC: ChapterSet = {
           },
           {
             kind: "p",
-            runs: ["On calls, ", { hi: "buyers ask whether the per-agent price covers light agents", n: 2 }, ", and the page doesn't say."],
+            runs: ["On calls, ", { hi: "buyers ask whether the per-agent price covers light agents", n: 2 }, ", and the page doesn’t say."],
           },
           {
             kind: "p",
@@ -138,7 +138,7 @@ export const chaptersC: ChapterSet = {
         notes: [
           { n: 1, who: "Product designer", text: "Test a demo path for larger teams beside the trial." },
           { n: 2, who: "Sales lead", text: "Answer it in the plan table. It comes up on most pricing calls." },
-          { n: 3, who: "Support lead", text: "Show the trial's limits on the page, not after sign-up." },
+          { n: 3, who: "Support lead", text: "Show the trial’s limits on the page, not after sign-up." },
         ],
       },
     },
@@ -170,7 +170,7 @@ export const chaptersC: ChapterSet = {
       title: "The day-three email for someone who finished on day one",
       body: [
         "A trial is a race for attention. An engineer signs up, looks around, and either reaches the moment the product proves itself, a first flag evaluated in a real service, or drifts away.",
-        "A timed drip sends the same day-three message to the engineer who connected the SDK on day one and to the one who never logged in. Onboarding that branches on product events sends each the one step they're missing, and stops at conversion.",
+        "A timed drip sends the same day-three message to the engineer who connected the SDK on day one and to the one who never logged in. Onboarding that branches on product events sends each the one step they’re missing, and stops at conversion.",
       ],
       visual: {
         type: "compare",
@@ -190,7 +190,7 @@ export const chaptersC: ChapterSet = {
     },
     {
       kicker: "The plumbing",
-      title: "Product events reaching email with the CRM's own IDs",
+      title: "Product events reaching email with the CRM’s own IDs",
       body: [
         "Branching depends on plumbing. Events have to reach the email platform reliably, through an SDK, a customer data platform or the warehouse, carrying the same user and account identifiers the CRM uses.",
         "Account context matters in B2B: whether a teammate already connected the SDK, which plan the workspace is on, and whether a salesperson owns the account and should send the next message personally.",
@@ -212,7 +212,7 @@ export const chaptersC: ChapterSet = {
       kicker: "Stricter than assumed",
       title: "Opt-outs, consent and the bulk-sender rules",
       body: [
-        "CAN-SPAM covers business email too: commercial messages need a working opt-out and a postal address, and opt-outs are honored within ten business days. EU and UK rules generally need prior consent for marketing to individuals, and a pre-ticked box is not consent.",
+        "CAN-SPAM covers business email too: commercial messages need a working opt-out and a postal address, and opt-outs are honored within ten business days. EU and UK rules generally need prior consent for marketing to individuals, and a pre-checked box is not consent.",
         "Setup steps and security notices are treated differently from newsletters. Gmail and Yahoo now expect bulk senders to authenticate with SPF, DKIM and DMARC and to offer one-click unsubscribe.",
       ],
       visual: {
@@ -222,7 +222,7 @@ export const chaptersC: ChapterSet = {
         rules: [
           { rule: "Working opt-out, honored in ten business days", detail: "Unsubscribes reach every list within the hour.", stamp: "passes" },
           { rule: "Release notes inside a security notice", detail: "Split out: the notice goes alone, the news goes later.", stamp: "fixed" },
-          { rule: "EU sign-ups with a pre-ticked box", detail: "Not consent. They get account messages only.", stamp: "not-allowed" },
+          { rule: "EU sign-ups with a pre-checked box", detail: "Not consent. They get account messages only.", stamp: "not-allowed" },
           { rule: "One-click unsubscribe on marketing mail", detail: "The newsletter waits until the header is live.", stamp: "held" },
         ],
       },
@@ -234,7 +234,7 @@ export const chaptersC: ChapterSet = {
       kicker: "Two-part score",
       title: "Fit and usage, scored apart, both required",
       body: [
-        "Scoring built for gated downloads and webinar sign-ups fills a sales queue with students and competitors. In a product-led motion the stronger signals come from inside the trial: a fleet team invited its mechanics, connected telematics or hit the plan's vehicle limit.",
+        "Scoring built for gated downloads and webinar sign-ups fills a sales queue with students and competitors. In a product-led motion the stronger signals come from inside the trial: a fleet team invited its mechanics, connected telematics or hit the plan’s vehicle limit.",
         "Those mean something only next to fit: fleet size, industry and the role of the person acting. So the score has two halves, and a handoff needs both.",
       ],
       visual: {
@@ -255,8 +255,8 @@ export const chaptersC: ChapterSet = {
       kicker: "Owner first",
       title: "Routing that checks the account before the round robin",
       body: [
-        "Most handoffs fail at routing. A lead from a company with an open opportunity belongs to that deal's owner, not the next rep in rotation, and a sign-up from a personal address has to be matched to its company before it is scored.",
-        "Territory, segment and existing accounts decide the owner. The rep's task then says which signals fired, which pages were read and whether a security review has been asked for.",
+        "Most handoffs fail at routing. A lead from a company with an open opportunity belongs to that deal’s owner, not the next rep in rotation, and a sign-up from a personal address has to be matched to its company before it is scored.",
+        "Territory, segment and existing accounts decide the owner. The rep’s task then says which signals fired, which pages were read and whether a security review has been asked for.",
       ],
       visual: {
         type: "route",
@@ -265,7 +265,7 @@ export const chaptersC: ChapterSet = {
         sources: ["Work email sign-up", "Gmail sign-up", "Demo request"],
         decision: { label: "Account match", line: "Company, open deals, territory" },
         outcomes: [
-          { label: "Open deal's owner", line: "Added to that opportunity, not a new one", tone: "good", tag: "Matched" },
+          { label: "Open deal’s owner", line: "Added to that opportunity, not a new one", tone: "good", tag: "Matched" },
           { label: "Territory rep", line: "By region and fleet size", tone: "good", tag: "Assigned" },
           { label: "Enrichment queue", line: "Personal address, company not found yet", tone: "hold", tag: "Held" },
         ],
@@ -283,7 +283,7 @@ export const chaptersC: ChapterSet = {
         channel: "#revops-changes",
         items: [
           { from: "Account executive", text: "Rejected: 12 vans, below the fleet size we sell to.", tag: "Rejected", tone: "stop", when: "9:04 AM" },
-          { from: "Sales operations", text: "Reason logged. The fleet-size rule goes to Friday's model review.", tag: "Logged", tone: "info", when: "9:20 AM" },
+          { from: "Sales operations", text: "Reason logged. The fleet-size rule goes to Friday’s model review.", tag: "Logged", tone: "info", when: "9:20 AM" },
           { from: "Marketing operations", text: "Paused a workflow that reset lifecycle stages on renewal accounts.", tag: "Paused", tone: "hold", when: "10:12 AM" },
           { from: "Sales operations", text: "AI summary said “comparing vendors”, and no event supports it. Not written.", tag: "Blocked", tone: "stop", when: "11:30 AM" },
         ],
@@ -296,8 +296,8 @@ export const chaptersC: ChapterSet = {
       kicker: "What bidding learns",
       title: "Teaching ad platforms which clicks became deals",
       body: [
-        "Ad platforms optimize toward whatever conversion they're given. Fed raw form fills, they get very good at finding students, competitors, vendors and job seekers.",
-        "Importing qualified-pipeline stages from HubSpot or Salesforce into Google Ads, LinkedIn and Meta as offline conversions points the bidding at the kind of accounts that buy. It works only if the click ID is captured when the form is submitted, so each deal can be matched to the ad that started it.",
+        "Ad platforms optimize toward whatever conversion they’re given. Fed raw form fills, they get very good at finding students, competitors, vendors and job seekers.",
+        "Importing qualified-pipeline stages from HubSpot or Salesforce into Google Ads, LinkedIn and Meta as offline conversions points the bidding at the kind of accounts that buy. Each deal has to be matched to the ad that started it, by a click ID saved when the form is submitted or, on Google Ads, by the lead’s hashed email address.",
       ],
       visual: {
         type: "ledger",
@@ -373,7 +373,7 @@ export const chaptersC: ChapterSet = {
         type: "compare",
         artifact: "Guide: three-way match · closing section",
         before: {
-          runs: ["That's how a three-way match works. ", { del: "Want to learn more? Contact our sales team." }],
+          runs: ["That’s how a three-way match works. ", { del: "Want to learn more? Contact our sales team." }],
         },
         after: {
           runs: [
@@ -419,12 +419,12 @@ export const chaptersC: ChapterSet = {
       title: "Comparison pages that admit where others fit better",
       body: [
         "Comparison and alternatives pages sit closest to a purchase, and buyers search for them whether a vendor publishes one or not.",
-        "They persuade only when they're accurate. A finance team that has used the other tool will spot a page that pretends it has no strengths. So every claim about a competitor is checked against something public and dated, and the page says plainly which teams the other product suits better.",
+        "They persuade only when they’re accurate. A finance team that has used the other tool will spot a page that pretends it has no strengths. So every claim about a competitor is checked against something public and dated, and the page says plainly which teams the other product suits better.",
       ],
       visual: {
         type: "rulebook",
         title: "Comparison page review · alternatives",
-        source: "competitors' public docs and pricing pages",
+        source: "competitors’ public docs and pricing pages",
         rules: [
           { rule: "Competitor pricing quoted", detail: "Linked to their public pricing page, and dated.", stamp: "fixed" },
           { rule: "“The only tool that syncs both ways”", detail: "Two others do. The claim is gone.", stamp: "not-allowed" },
@@ -440,7 +440,7 @@ export const chaptersC: ChapterSet = {
       kicker: "Three visitors",
       title: "One site, three roles, three different first questions",
       body: [
-        "Software is abstract, so the website ends up giving the first demo. Within a few screens a visitor tries to work out what the product does, who it's for and whether it fits their stack.",
+        "Software is abstract, so the website ends up giving the first demo. Within a few screens a visitor tries to work out what the product does, who it’s for and whether it fits their stack.",
         "Each role arrives with something else. The champion wants use cases, the technical evaluator wants security, the API and docs, and the budget holder wants pricing and a clear way to talk to someone. Navigation follows those questions, not the org chart.",
       ],
       visual: {
@@ -461,7 +461,7 @@ export const chaptersC: ChapterSet = {
       title: "Product screens shown simply, and never out of date",
       body: [
         "Real interface views do more than abstract illustration, simplified where that helps and never faked. But a screenshot set goes stale after every release.",
-        "So the messaging is agreed first, in the buyer's words rather than internal feature names, and the product is shown through component-based illustrations or a managed screenshot set refreshed with each release. Interactive tours and integration listings carry the rest of the first demo.",
+        "So the messaging is agreed first, in the buyer’s words rather than internal feature names, and the product is shown through component-based illustrations or a managed screenshot set refreshed with each release. Interactive tours and integration listings carry the rest of the first demo.",
       ],
       visual: {
         type: "annotate",
@@ -474,8 +474,8 @@ export const chaptersC: ChapterSet = {
           { kind: "p", runs: ["Below it, ", { hi: "a four-step tour of a failed load and its fix", n: 3 }, "."] },
         ],
         notes: [
-          { n: 1, who: "Product marketing", text: "Buyers search for pipelines, not our engine's name." },
-          { n: 2, who: "Designer", text: "Built from the product's components, so it updates with releases." },
+          { n: 1, who: "Product marketing", text: "Buyers search for pipelines, not our engine’s name." },
+          { n: 2, who: "Designer", text: "Built from the product’s components, so it updates with releases." },
           { n: 3, who: "Sales engineer", text: "That moment wins demos. Show it first." },
         ],
       },
@@ -485,7 +485,7 @@ export const chaptersC: ChapterSet = {
       title: "Components marketing can publish without an engineering ticket",
       body: [
         "SaaS positioning shifts often: a new segment, a new tier, a second product. A site of bespoke pages hard-coded by the app team turns each shift into a sprint ticket.",
-        "The answer is a component system inside the CMS, so marketing can assemble feature, comparison and campaign pages itself, kept apart from the application's release process, on a framework that renders on the server and passes Core Web Vitals.",
+        "The answer is a component system inside the CMS, so marketing can assemble feature, comparison and campaign pages itself, kept apart from the application’s release process, on a framework that renders on the server and passes Core Web Vitals.",
       ],
       visual: {
         type: "layers",
@@ -507,7 +507,7 @@ export const chaptersC: ChapterSet = {
       kicker: "Not routine",
       title: "Red flags go to people, never to the model",
       body: [
-        "A caller to a medical office may be describing a symptom that matters: chest pain, trouble breathing, thoughts of self-harm, a reaction to a new medication. The agent's first job is to notice that a call is not routine.",
+        "A caller to a medical office may be describing a symptom that matters: chest pain, trouble breathing, thoughts of self-harm, a reaction to a new medication. The agent’s first job is to notice that a call is not routine.",
         "Those calls get a fixed instruction to seek emergency care, or a warm transfer to clinical staff, with no triage by the model. Any clinical question goes to a nurse or provider. The agent schedules, routes and records; it does not advise.",
       ],
       visual: {
@@ -528,27 +528,27 @@ export const chaptersC: ChapterSet = {
       title: "A business associate agreement for each piece of the call",
       body: [
         "Every part of the system touches protected health information: the voice platform, transcription, the model provider, the logs and the link into the practice system. Each vendor needs a business associate agreement covering the specific product in use.",
-        "The agent reaches only the data a task needs, verifies the caller with the practice's own steps before discussing care, and keeps recordings under the practice's retention policy and the consent rules where callers are.",
+        "The agent reaches only the data a task needs, verifies the caller with the practice’s own steps before discussing care, and keeps recordings under the practice’s retention policy and the consent rules where callers are.",
       ],
       visual: {
         type: "layers",
-        title: "Where the call's data goes",
+        title: "Where the call’s data goes",
         layers: [
-          { name: "Caller check", line: "The practice's verification fields before any detail", tag: "Verified" },
+          { name: "Caller check", line: "The practice’s verification fields before any detail", tag: "Verified" },
           { name: "Voice platform", line: "Runs the call; no access to the chart", tag: "BAA signed" },
           { name: "Transcription", line: "Text of the call, under its own agreement", tag: "BAA signed" },
           { name: "Model provider", line: "Sees the transcript only, never the full chart", tag: "BAA signed" },
           { name: "Practice system", line: "Reads open slots; writes requests staff confirm", tag: "Scoped" },
-          { name: "Logs and recordings", line: "Kept and deleted on the practice's schedule", tag: "Retention" },
+          { name: "Logs and recordings", line: "Kept and deleted on the practice’s schedule", tag: "Retention" },
         ],
       },
     },
     {
       kicker: "Said up front",
-      title: "Callers hear it's automated, and how to reach staff",
+      title: "Callers hear it’s automated, and how to reach staff",
       body: [
         "Callers should hear in the greeting that they are speaking with an automated assistant, and how to reach a person. A human name and a scripted pause to sound natural erode trust once callers notice.",
-        "Some states have begun requiring specific disclosures when generative AI is used in patient communications, and the rules are still developing, so the wording is built in from the first greeting and checked with the practice's compliance lead.",
+        "Some states have begun requiring specific disclosures when generative AI is used in patient communications, and the rules are still developing, so the wording is built in from the first greeting and checked with the practice’s compliance lead.",
       ],
       visual: {
         type: "rulebook",
@@ -556,8 +556,8 @@ export const chaptersC: ChapterSet = {
         source: "practice policy and state disclosure rules",
         rules: [
           { rule: "Introduces itself as automated", detail: "In the first sentence, before any question.", stamp: "passes" },
-          { rule: "A human first name for the agent", detail: "Dropped. It is the practice's automated assistant.", stamp: "not-allowed" },
-          { rule: "Emergency line before the menu", detail: "Moved up: hang up and call 911 if it's an emergency.", stamp: "fixed" },
+          { rule: "A human first name for the agent", detail: "Dropped. It is the practice’s automated assistant.", stamp: "not-allowed" },
+          { rule: "Emergency line before the menu", detail: "Moved up: hang up and call 911 if it’s an emergency.", stamp: "fixed" },
           { rule: "“Say front desk” at any point", detail: "Reaches a person during office hours.", stamp: "passes" },
           { rule: "State AI disclosure wording", detail: "The compliance lead is confirming current rules.", stamp: "held" },
         ],
@@ -568,10 +568,10 @@ export const chaptersC: ChapterSet = {
   "content-marketing/healthcare": [
     {
       kicker: "Already asked",
-      title: "The front desk hears next month's articles every day",
+      title: "The front desk hears next month’s articles every day",
       body: [
-        "The questions are already in the building. Front desk staff hear the same ones daily: whether a home sleep test is covered, what happens if CPAP doesn't work, whether a referral is needed first.",
-        "Each is a page patients search for, and the practice's answer beats a generic article because it reflects its own process, its insurers and how referrals really arrive. Calls, portal messages and intake forms are logged without patient details and ranked by how close each question sits to booking.",
+        "The questions are already in the building. Front desk staff hear the same ones daily: whether a home sleep test is covered, what happens if CPAP doesn’t work, whether a referral is needed first.",
+        "Each is a page patients search for, and the practice’s answer beats a generic article because it reflects its own process, its insurers and how referrals really arrive. Calls, portal messages and intake forms are logged without patient details and ranked by how close each question sits to booking.",
       ],
       visual: {
         type: "thread",
@@ -588,16 +588,16 @@ export const chaptersC: ChapterSet = {
       kicker: "Held to evidence",
       title: "Every claim checked by a clinician and dated",
       body: [
-        "Accuracy carries more weight in medicine. Google's search quality rater guidelines treat health as a topic where poor information can cause real harm, so a page shows who wrote it, which clinician reviewed it, when, and what sources support it.",
+        "Accuracy carries more weight in medicine. Google’s search quality rater guidelines treat health as a topic where poor information can cause real harm, so a page shows who wrote it, which clinician reviewed it, when, and what sources support it.",
         "The FTC expects health claims to rest on competent and reliable scientific evidence. Words like “cure” and “permanent” rarely survive review, and every page carries a date for its next one.",
       ],
       visual: {
         type: "rulebook",
         title: "Clinical review · insomnia and CBT-I",
-        source: "the FTC Act, Google's rater guidelines and the clinic's review policy",
+        source: "the FTC Act, Google’s rater guidelines and the clinic’s review policy",
         rules: [
           { rule: "“Fixes insomnia for good”", detail: "Not true for every patient. Now: what CBT-I involves.", stamp: "not-allowed" },
-          { rule: "Reviewer's role and credentials", detail: "Sleep psychologist, with the review date.", stamp: "passes" },
+          { rule: "Reviewer’s role and credentials", detail: "Sleep psychologist, with the review date.", stamp: "passes" },
           { rule: "Sources for each treatment claim", detail: "Linked under the article after review.", stamp: "fixed" },
           { rule: "Patient quote in the sidebar", detail: "Waiting on a signed HIPAA authorization.", stamp: "held" },
           { rule: "Next review date", detail: "Set six months out and shown on the page.", stamp: "passes" },
@@ -608,18 +608,18 @@ export const chaptersC: ChapterSet = {
       kicker: "Privacy first",
       title: "Stories with signed authorization, analytics without health details",
       body: [
-        "A patient's story, photo or quote used in marketing needs a signed HIPAA authorization, not a verbal yes in the exam room.",
-        "Analytics needs the same care. Pixels that tell ad platforms what a visitor read about a condition have drawn HHS guidance, FTC enforcement and class actions, and laws such as Washington's My Health My Data Act add rules of their own. A court narrowed part of the HHS guidance in 2024; the cautious design stays: no ad pixels on condition pages or appointment requests.",
+        "A patient’s story, photo or quote used in marketing needs a signed HIPAA authorization, not a verbal yes in the exam room.",
+        "Analytics needs the same care. Pixels that tell ad platforms what a visitor read about a condition have drawn HHS guidance, FTC enforcement and class actions, and laws such as Washington’s My Health My Data Act add rules of their own. A court narrowed part of the HHS guidance in 2024; the cautious design stays: no ad pixels on condition pages or appointment requests.",
       ],
       visual: {
         type: "annotate",
         doc: "Patient story · a first month on CPAP",
         meta: "Before publishing",
         excerpt: [
-          { kind: "h", runs: ["A first month on CPAP, in the patient's words"] },
+          { kind: "h", runs: ["A first month on CPAP, in the patient’s words"] },
           {
             kind: "p",
-            runs: ["Told ", { hi: "in the patient's own words", n: 1 }, ", with ", { hi: "a signed authorization for marketing use kept with the piece", n: 2 }, "."],
+            runs: ["Told ", { hi: "in the patient’s own words", n: 1 }, ", with ", { hi: "a signed authorization for marketing use kept with the piece", n: 2 }, "."],
           },
           {
             kind: "p",
@@ -627,7 +627,7 @@ export const chaptersC: ChapterSet = {
           },
         ],
         notes: [
-          { n: 1, who: "Sleep physician", text: "One patient's experience; nothing presented as typical." },
+          { n: 1, who: "Sleep physician", text: "One patient’s experience; nothing presented as typical." },
           { n: 2, who: "Privacy officer", text: "Authorization on file, and it covers this use." },
           { n: 3, who: "Web lead", text: "Tag check run on the page before it goes live." },
         ],
@@ -638,9 +638,9 @@ export const chaptersC: ChapterSet = {
   "paid-media/healthcare": [
     {
       kicker: "Health is sensitive",
-      title: "What Google and Meta let a clinic's ads do",
+      title: "What Google and Meta let a clinic’s ads do",
       body: [
-        "Both major platforms treat health as sensitive. Google's personalized advertising policy bars targeting or remarketing based on health conditions, and some services, addiction treatment among them, need LegitScript certification before ads run. Meta forbids ads that assert or imply the viewer has a condition.",
+        "Both major platforms treat health as sensitive. Google’s personalized advertising policy bars targeting or remarketing based on health conditions, and some services, addiction treatment among them, need LegitScript certification before ads run. Meta forbids ads that assert or imply the viewer has a condition.",
         "Since early 2025 Meta has also stopped many health advertisers from optimizing toward leads and purchases. What remains is search intent, location, schedule and honest creative, which for most clinics is plenty.",
       ],
       visual: {
@@ -650,7 +650,7 @@ export const chaptersC: ChapterSet = {
         rules: [
           { rule: "Remarketing list from the flu page", detail: "Built on a health interest. Deleted, not tuned.", stamp: "not-allowed" },
           { rule: "“Still coughing? We can help.”", detail: "Implied the viewer is ill. Now: what the clinic treats.", stamp: "fixed" },
-          { rule: "Meta campaign optimized for leads", detail: "Paused while the account's eligibility is checked.", stamp: "held" },
+          { rule: "Meta campaign optimized for leads", detail: "Paused while the account’s eligibility is checked.", stamp: "held" },
           { rule: "Search ads for sports physicals", detail: "No certification needed; health policies still apply.", stamp: "passes" },
         ],
       },
@@ -683,10 +683,10 @@ export const chaptersC: ChapterSet = {
     },
     {
       kicker: "By service line",
-      title: "Each clinic's radius, budget and goal set apart",
+      title: "Each clinic’s radius, budget and goal set apart",
       body: [
         "Clinics value a click differently. An urgent care network wants patients tonight at the clinic with the shortest wait; an orthopedic group wants consultations that turn into surgery weeks later.",
-        "So campaigns are split by service line and by clinic, each with its own location assets and radius. Budgets follow capacity, and every campaign's goal is the visit it exists to produce: a check-in tonight, an employer's drug screen, a sports physical before the season.",
+        "So campaigns are split by service line and by clinic, each with its own location assets and radius. Budgets follow capacity, and every campaign’s goal is the visit it exists to produce: a check-in tonight, an employer’s drug screen, a sports physical before the season.",
       ],
       visual: {
         type: "map",
@@ -697,7 +697,7 @@ export const chaptersC: ChapterSet = {
           { label: "Office parks", line: "Occupational health, weekdays", x: 26, y: 24 },
           { label: "High school fields", line: "Sports physicals, before the season", x: 63, y: 26 },
           { label: "New subdivisions", line: "Urgent care near me, evenings", x: 34, y: 76 },
-          { label: "South clinic's area", line: "Left to its own campaign", x: 88, y: 82, outside: true },
+          { label: "South clinic’s area", line: "Left to its own campaign", x: 88, y: 82, outside: true },
         ],
       },
     },
@@ -708,8 +708,8 @@ export const chaptersC: ChapterSet = {
       kicker: "Two searches",
       title: "Understanding a symptom, then finding someone nearby",
       body: [
-        "Patients search in two modes: trying to understand what's wrong, and trying to find someone close by who treats it. A single search can show both, a condition page beside a clinic listing.",
-        "Google's search quality guidelines group health with finance and safety as topics where poor information causes real harm, and weigh demonstrated expertise heavily. So condition pages are written or reviewed by named clinicians, with credentials and a date of last review on the page.",
+        "Patients search in two modes: trying to understand what’s wrong, and trying to find someone close by who treats it. A single search can show both, a condition page beside a clinic listing.",
+        "Google’s search quality guidelines group health with finance and safety as topics where poor information causes real harm, and weigh demonstrated expertise heavily. So condition pages are written or reviewed by named clinicians, with credentials and a date of last review on the page.",
       ],
       visual: {
         type: "query",
@@ -722,17 +722,17 @@ export const chaptersC: ChapterSet = {
             source: "ashcombehealth.example",
             own: true,
           },
-          { title: "Ankle sprains: symptoms and treatment", text: "A national health publisher's overview.", source: "healthpublisher.example" },
+          { title: "Ankle sprains: symptoms and treatment", text: "A national health publisher’s overview.", source: "healthpublisher.example" },
           { title: "Ashcombe Health · Clintonville urgent care", text: "X-ray on site. Open until 9 PM.", source: "Map listing", own: true },
         ],
       },
     },
     {
       kicker: "Listings kept true",
-      title: "Every location's listings matched to the practice's records",
+      title: "Every location’s listings matched to the practice’s records",
       body: [
-        "Most searches that fill appointment books are local: an urgent care nearby, a pediatric walk-in, a physician's name. They're won with substantial location and provider pages, a well-kept Google Business Profile for each site, consistent directory listings and reviews.",
-        "Practices change. Offices move, groups merge and providers leave, and a listing left stale sends patients to the wrong door. Each location is checked against the practice's own records on a schedule.",
+        "Most searches that fill appointment books are local: an urgent care nearby, a pediatric walk-in, a physician’s name. They’re won with substantial location and provider pages, a well-kept Google Business Profile for each site, consistent directory listings and reviews.",
+        "Practices change. Offices move, groups merge and providers leave, and a listing left stale sends patients to the wrong door. Each location is checked against the practice’s own records on a schedule.",
       ],
       visual: {
         type: "ledger",
@@ -779,7 +779,7 @@ export const chaptersC: ChapterSet = {
       kicker: "The directory",
       title: "Provider profiles that change when the record does",
       body: [
-        "The provider directory is the center of a medical group's site and the hardest part to keep true. Physicians join and leave, close their panels, add a clinic day at a second office or stop taking a plan.",
+        "The provider directory is the center of a medical group’s site and the hardest part to keep true. Physicians join and leave, close their panels, add a clinic day at a second office or stop taking a plan.",
         "Built from the records the group already keeps for credentialing and scheduling, each profile shows board certification, conditions treated, locations and days, plans accepted and new-patient status. A person approves any change that adds or removes a physician.",
       ],
       visual: {
@@ -795,9 +795,9 @@ export const chaptersC: ChapterSet = {
     },
     {
       kicker: "Access for everyone",
-      title: "Accessible forms, and help in a patient's language",
+      title: "Accessible forms, and help in a patient’s language",
       body: [
-        "HHS's Section 504 rule makes WCAG 2.1 AA the standard for the websites and apps of providers that receive HHS funding, Medicaid included. HHS moved the compliance dates back in 2026, which buys time, not an exemption.",
+        "HHS’s Section 504 rule makes WCAG 2.1 AA the standard for the websites and apps of providers that receive HHS funding, Medicaid included. HHS moved the compliance dates back in 2026, which buys time, not an exemption.",
         "The Section 1557 rule asks covered providers to post a notice that free language assistance is available, in English and at least the fifteen languages most spoken in their state. Patient PDFs give way to accessible pages and forms, tested by hand rather than covered by an overlay.",
       ],
       visual: {
@@ -815,7 +815,7 @@ export const chaptersC: ChapterSet = {
             { ins: "errors announced to screen readers" },
             " and ",
             { ins: "a link to finish later" },
-            ". Sent only to the practice's patient system.",
+            ". Sent only to the practice’s patient system.",
           ],
         },
         note: "Tested by keyboard and screen reader; no tracking tags on the form.",
@@ -825,7 +825,7 @@ export const chaptersC: ChapterSet = {
       kicker: "Book or request",
       title: "Book online, or request when a referral comes first",
       body: [
-        "Patients can book the visit types they're free to choose, such as a new sports injury or a follow-up. Visits that need a referral, imaging or prior authorization start as a request the scheduling team completes, and the site says what's needed first.",
+        "Patients can book the visit types they’re free to choose, such as a new sports injury or a follow-up. Visits that need a referral, imaging or prior authorization start as a request the scheduling team completes, and the site says what’s needed first.",
         "Scheduling, forms and portal links are mapped with the privacy officer: every script listed with what it collects and where it sends it, and no ad pixels or session recording on any of them.",
       ],
       visual: {

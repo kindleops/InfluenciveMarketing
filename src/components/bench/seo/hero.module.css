@@ -46,7 +46,6 @@
 }
 .h1 span {
   display: block;
-  color: var(--text-tone-solid);
 }
 .lead {
   grid-area: lead;

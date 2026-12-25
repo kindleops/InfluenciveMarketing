@@ -1,0 +1,63 @@
+/*
+ * The close: the same land as in the opening, an hour earlier. The page's
+ * signature sky ends on the photograph's horizon, and the photograph lends
+ * only its land; the last of the light still lies on the far ground.
+ */
+section.close {
+  --land: clamp(15rem, 20vw, 27rem);
+  /* Where the photograph's horizon is, and how high the photograph stands. */
+  --skyline: 0.207;
+  --photo: 56.25vw;
+  padding-block: clamp(5.5rem, 3rem + 6vw, 8.5rem) calc(var(--land) + clamp(3rem, 5vw, 5.5rem));
+}
+/* The sky ends where the land begins. */
+section.close > :first-child {
+  bottom: var(--land);
+}
+.dusk {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+/* The ground under the picture; and the evening over it, which begins a little above the horizon, so that no line is drawn there. */
+.dusk::before,
+.dusk::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: var(--land);
+}
+.dusk::before {
+  background: #08080b;
+}
+.dusk::after {
+  height: calc(var(--land) + 1.5rem);
+  background:
+    linear-gradient(transparent 48%, #08080b),
+    linear-gradient(transparent, rgb(140 122 204 / 0.12) 0.75rem, rgb(140 122 204 / 0.36) 1.5rem, rgb(84 80 170 / 0.17) 28%, transparent 64%);
+}
+.dusk img {
+  position: absolute;
+  top: calc(100% - var(--land) - var(--skyline) * var(--photo));
+  right: 0;
+  width: 100%;
+  max-width: none;
+  height: var(--photo);
+  /* It comes in with its own last light: above that its sky is darker than the page's. */
+  mask-image: linear-gradient(transparent 15.6%, rgb(0 0 0 / 0.07) 16.9%, rgb(0 0 0 / 0.26) 18%, rgb(0 0 0 / 0.62) 19.2%, rgb(0 0 0 / 0.9) 20.1%, #000 20.7%);
+}
+@media (max-aspect-ratio: 1/1) {
+  section.close {
+    --land: clamp(15rem, 38vw, 26rem);
+    --skyline: 0.428;
+    --photo: 181.8182vw;
+  }
+  .dusk img {
+    right: auto;
+    left: -12.5vw;
+    width: 125vw;
+    mask-image: linear-gradient(transparent 37.4%, rgb(0 0 0 / 0.07) 38.8%, rgb(0 0 0 / 0.26) 40%, rgb(0 0 0 / 0.62) 41.3%, rgb(0 0 0 / 0.9) 42.2%, #000 42.8%);
+  }
+}

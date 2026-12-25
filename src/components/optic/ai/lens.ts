@@ -15,6 +15,9 @@
  *
  * The canvas is only as large as the glass and is drawn only when something
  * under it or in it has moved. It samples the same pictures the page shows.
+ *
+ * Getting ready never holds the page up: the program is compiled beside it,
+ * each picture is decoded off its thread and handed over in a quiet moment.
  */
 
 /** Paper units: a hundredth of an inch. A picture covers this box of its paper. */
@@ -47,6 +50,8 @@ export type Glass = {
   size: (css: number, dpr: number) => void;
   /** What a person has written on the top paper, and where. */
   write: (mark: Picture) => void;
+  /** Papers that come in later lie under the ones already there. */
+  add: (papers: readonly Paper[]) => Promise<void>;
   dispose: () => void;
 };
 
@@ -65,6 +70,7 @@ uniform vec3 uFrame;     // the camera: shift, zoom. The lamp stays with the fra
 uniform vec4 uWood;      // the desk picture's box, css px
 uniform float uUnit;     // css px per paper unit
 uniform vec4 uPose[3];   // x, y, cos, sin: top paper first
+uniform int uPapers;     // how many have come in
 uniform vec4 uSheetBox[3];
 uniform vec4 uInkBox[3];
 uniform sampler2D uDesk;
@@ -117,6 +123,7 @@ vec3 scene(vec2 p, vec2 gx, vec2 gy) {
   vec3 acc = vec3(0.0), pool = lin(texture(uLamp, (p * uFrame.z + uFrame.xy) / uStage).rgb);
   float left = 1.0;
   for (int i = 0; i < 3; i++) {
+    if (i >= uPapers) break;
     vec2 q = turned(p - uPose[i].xy, uPose[i]), qx = turned(gx, uPose[i]), qy = turned(gy, uPose[i]);
     vec4 s = inBox(q, uSheetBox[i]);
     if (s.z < 0.5) continue;
@@ -209,7 +216,24 @@ void main() {
   o = vec4(toSrgb(shoulder(c)), 1.0) * cover;
 }`;
 
-export function makeGlass(canvas: HTMLCanvasElement, pictures: { desk: HTMLImageElement; lamp: HTMLImageElement; glow: HTMLImageElement; papers: readonly Paper[] }): Glass | null {
+const pause = (ms: number) => new Promise<void>((next) => setTimeout(next, ms));
+/** The next moment the browser has nothing better to do, or half a second from now. */
+const moment = () => new Promise<void>((next) => ("requestIdleCallback" in window ? window.requestIdleCallback(() => next(), { timeout: 500 }) : setTimeout(next, 40)));
+
+/** The same file the page shows, decoded off the page's thread: colors as written, multiplied by their cover. */
+async function unpack(image: HTMLImageElement): Promise<HTMLImageElement | ImageBitmap> {
+  try {
+    const file = await fetch(image.currentSrc, { cache: "force-cache" });
+    return await createImageBitmap(await file.blob(), { premultiplyAlpha: "premultiply", colorSpaceConversion: "none" });
+  } catch {
+    return image;
+  }
+}
+
+export async function makeGlass(
+  canvas: HTMLCanvasElement,
+  pictures: { desk: HTMLImageElement; lamp: HTMLImageElement; glow: HTMLImageElement; papers: readonly Paper[] },
+): Promise<Glass | null> {
   let gl: WebGL2RenderingContext | null = null;
   try {
     gl = canvas.getContext("webgl2", { alpha: true, premultipliedAlpha: true, antialias: false, depth: false, stencil: false, preserveDrawingBuffer: true });
@@ -220,12 +244,13 @@ export function makeGlass(canvas: HTMLCanvasElement, pictures: { desk: HTMLImage
   const g = gl;
 
   const compile = (type: number, src: string) => {
-    const s = g.createShader(type);
-    if (!s) return null;
-    g.shaderSource(s, src);
-    g.compileShader(s);
-    return g.getShaderParameter(s, g.COMPILE_STATUS) ? s : null;
+    const shader = g.createShader(type);
+    if (!shader) return null;
+    g.shaderSource(shader, src);
+    g.compileShader(shader);
+    return shader;
   };
+  const beside = g.getExtension("KHR_parallel_shader_compile");
   const vs = compile(g.VERTEX_SHADER, VERT);
   const fs = compile(g.FRAGMENT_SHADER, FRAG);
   const prog = g.createProgram();
@@ -233,6 +258,7 @@ export function makeGlass(canvas: HTMLCanvasElement, pictures: { desk: HTMLImage
   g.attachShader(prog, vs);
   g.attachShader(prog, fs);
   g.linkProgram(prog);
+  for (let n = 0; beside && n < 300 && !g.getProgramParameter(prog, beside.COMPLETION_STATUS_KHR); n++) await pause(20);
   if (!g.getProgramParameter(prog, g.LINK_STATUS)) return null;
   g.useProgram(prog);
 
@@ -247,8 +273,9 @@ export function makeGlass(canvas: HTMLCanvasElement, pictures: { desk: HTMLImage
   const aniso = g.getExtension("EXT_texture_filter_anisotropic");
   const limit = g.getParameter(g.MAX_TEXTURE_SIZE) as number;
   const textures: (WebGLTexture | null)[] = [];
-  /** A picture becomes a texture once; the pen mark, whenever it changes. */
-  const load = (image: HTMLImageElement, name: string, mips = true, again = -1) => {
+  let gone = false;
+  /** A picture becomes a texture once; the pen mark, whenever it changes. `small`: with smaller copies of it, for print. */
+  const load = (picture: HTMLImageElement | ImageBitmap, name: string, small: boolean, again = -1) => {
     const unit = again < 0 ? textures.length : again;
     const tex = again < 0 ? g.createTexture() : textures[again];
     if (again < 0) textures.push(tex);
@@ -256,39 +283,62 @@ export function makeGlass(canvas: HTMLCanvasElement, pictures: { desk: HTMLImage
     g.bindTexture(g.TEXTURE_2D, tex);
     g.pixelStorei(g.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true);
     g.pixelStorei(g.UNPACK_COLORSPACE_CONVERSION_WEBGL, g.NONE);
-    let from: TexImageSource = image;
-    const big = Math.max(image.naturalWidth, image.naturalHeight);
+    let from: TexImageSource = picture;
+    const [w, h] = picture instanceof HTMLImageElement ? [picture.naturalWidth, picture.naturalHeight] : [picture.width, picture.height];
+    const big = Math.max(w, h);
     if (big > limit) {
       const c = document.createElement("canvas");
-      c.width = Math.floor((image.naturalWidth * limit) / big);
-      c.height = Math.floor((image.naturalHeight * limit) / big);
-      c.getContext("2d")?.drawImage(image, 0, 0, c.width, c.height);
+      c.width = Math.floor((w * limit) / big);
+      c.height = Math.floor((h * limit) / big);
+      c.getContext("2d")?.drawImage(picture, 0, 0, c.width, c.height);
       from = c;
     }
     g.texImage2D(g.TEXTURE_2D, 0, g.RGBA8, g.RGBA, g.UNSIGNED_BYTE, from);
+    if (!(picture instanceof HTMLImageElement)) picture.close();
     g.texParameteri(g.TEXTURE_2D, g.TEXTURE_WRAP_S, g.CLAMP_TO_EDGE);
     g.texParameteri(g.TEXTURE_2D, g.TEXTURE_WRAP_T, g.CLAMP_TO_EDGE);
     g.texParameteri(g.TEXTURE_2D, g.TEXTURE_MAG_FILTER, g.LINEAR);
-    g.texParameteri(g.TEXTURE_2D, g.TEXTURE_MIN_FILTER, mips ? g.LINEAR_MIPMAP_LINEAR : g.LINEAR);
-    if (mips) g.generateMipmap(g.TEXTURE_2D);
-    if (mips && aniso) g.texParameterf(g.TEXTURE_2D, aniso.TEXTURE_MAX_ANISOTROPY_EXT, 4);
+    g.texParameteri(g.TEXTURE_2D, g.TEXTURE_MIN_FILTER, small ? g.LINEAR_MIPMAP_LINEAR : g.LINEAR);
+    if (small) g.generateMipmap(g.TEXTURE_2D);
+    if (small && aniso) g.texParameterf(g.TEXTURE_2D, aniso.TEXTURE_MAX_ANISOTROPY_EXT, 4);
     g.uniform1i(u(name), unit);
+  };
+  const bring = async (image: HTMLImageElement, name: string, small: boolean) => {
+    const picture = await unpack(image);
+    await moment();
+    if (!gone && !g.isContextLost()) load(picture, name, small);
+  };
+  /** Until the card has taken in all it was given. Asking it sooner would make the page wait for the answer. */
+  const settled = async () => {
+    const fence = g.fenceSync(g.SYNC_GPU_COMMANDS_COMPLETE, 0);
+    g.flush();
+    for (let n = 0; fence && n < 400 && !g.isContextLost() && g.getSyncParameter(fence, g.SYNC_STATUS) !== g.SIGNALED; n++) await pause(16);
+    g.deleteSync(fence);
+  };
+
+  const boxes = { sheet: new Float32Array(12), ink: new Float32Array(12) };
+  let count = 0;
+  const add = async (papers: readonly Paper[]) => {
+    for (const p of papers.slice(0, 3 - count)) {
+      await Promise.all([bring(p.sheet.image, `uSheet[${count}]`, false), bring(p.ink.image, `uInk[${count}]`, true)]);
+      await settled();
+      if (gone || g.isContextLost()) return;
+      boxes.sheet.set(p.sheet.box, count * 4);
+      boxes.ink.set(p.ink.box, count * 4);
+      count++;
+      g.uniform4fv(u("uSheetBox"), boxes.sheet);
+      g.uniform4fv(u("uInkBox"), boxes.ink);
+      g.uniform1i(u("uPapers"), count);
+    }
   };
 
   try {
-    load(pictures.desk, "uDesk", false);
-    load(pictures.lamp, "uLamp", false);
-    load(pictures.glow, "uGlow", false);
-    pictures.papers.forEach((p, i) => {
-      load(p.sheet.image, `uSheet[${i}]`);
-      load(p.ink.image, `uInk[${i}]`);
-    });
+    await Promise.all([bring(pictures.desk, "uDesk", false), bring(pictures.lamp, "uLamp", false), bring(pictures.glow, "uGlow", false), add(pictures.papers)]);
+    await settled();
   } catch {
     return null;
   }
-  if (g.getError() !== g.NO_ERROR) return null;
-  g.uniform4fv(u("uSheetBox"), pictures.papers.flatMap((p) => [...p.sheet.box]));
-  g.uniform4fv(u("uInkBox"), pictures.papers.flatMap((p) => [...p.ink.box]));
+  if (g.isContextLost() || g.getError() !== g.NO_ERROR) return null;
 
   const U = { size: u("uSize"), lens: u("uLens"), stage: u("uStage"), frame: u("uFrame"), wood: u("uWood"), unit: u("uUnit"), pose: u("uPose"), pen: u("uPenOn"), penBox: u("uPenBox") };
   const poses = new Float32Array(12);
@@ -318,12 +368,16 @@ export function makeGlass(canvas: HTMLCanvasElement, pictures: { desk: HTMLImage
       pen = unit;
       g.uniform4f(U.penBox, ...mark.box);
     },
+    add,
     dispose() {
+      gone = true;
       textures.forEach((t) => g.deleteTexture(t));
       g.deleteBuffer(buffer);
       g.deleteProgram(prog);
       g.deleteShader(vs);
       g.deleteShader(fs);
+      // A browser keeps only a few contexts. Once the canvas has left the page, this one is given back at once.
+      if (!canvas.isConnected) g.getExtension("WEBGL_lose_context")?.loseContext();
     },
   };
 }

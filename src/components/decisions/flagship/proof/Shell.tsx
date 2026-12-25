@@ -5,8 +5,7 @@ import lower from "@/components/bench/seo/lower.module.css";
 import hero from "@/components/bench/seo/hero.module.css";
 import { Mark } from "@/components/growth/Mark";
 import type { Area } from "@/components/growth/Scope";
-import { CloseLight, Page, rise } from "@/components/kit/Kit";
-import kit from "@/components/kit/kit.module.css";
+import { CloseLight, Headline, Page, rise } from "@/components/kit/Kit";
 import { GlowFrame } from "@/components/premium/Premium";
 import pm from "@/components/premium/premium.module.css";
 import { JsonLd } from "@/components/seo/JsonLd";
@@ -29,7 +28,8 @@ import s from "./shell.module.css";
  */
 type Props = {
   slug: string;
-  title: [string, string];
+  /** One sentence, no period. */
+  title: string | readonly string[];
   lead: string;
   film: ReactNode;
   toolLink: string;
@@ -65,12 +65,7 @@ export function Shell({ slug, title, lead, film, toolLink, close, children }: Pr
           <span className={s.light} aria-hidden="true" />
           <div className={hero.wrap}>
             <h1 id={`${slug}-title`} className={hero.h1}>
-              <span className={`${pm.rise} ${pm.ink}`} style={rise(0)}>
-                {title[0]}
-              </span>{" "}
-              <span className={`${pm.rise} ${kit.tone} ${s.tone}`} style={rise(1)}>
-                {title[1]}
-              </span>
+              <Headline text={title} />
             </h1>
             <p className={`${hero.lead} ${pm.rise} ${s.lead}`} style={rise(2)}>
               {lead}

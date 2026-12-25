@@ -29,7 +29,7 @@
   white-space: nowrap;
   color: var(--text-faint);
 }
-@media (max-width: 640px) {
+@media (max-width: 40em) {
   .aside {
     display: none;
   }
@@ -50,7 +50,7 @@
 .lead {
   max-width: 42ch;
 }
-@media (min-width: 960px) {
+@media (min-width: 60em) {
   .split {
     grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
     align-items: end;

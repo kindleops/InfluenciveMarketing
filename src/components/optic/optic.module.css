@@ -17,10 +17,11 @@
 /* ---- The page: every token lives here ------------------------------------ */
 .page {
   /* Type: nine sizes, and no others. */
-  --t-monument: clamp(4rem, 1.2rem + 11.2vw, 13rem);
-  --t-display: clamp(2.625rem, 1.25rem + 5.1vw, 6.75rem);
-  --t-headline: clamp(2.125rem, 1.3rem + 2.9vw, 4.25rem);
-  --t-title: clamp(1.5rem, 1.25rem + 1vw, 2.25rem);
+  /* The second value only speaks on a phone set to much larger text: display type grows as far as its longest words still fit. */
+  --t-monument: min(clamp(4rem, 1.2rem + 11.2vw, 13rem), 20vw);
+  --t-display: min(clamp(2.625rem, 1.25rem + 5.1vw, 6.75rem), 13.2vw);
+  --t-headline: min(clamp(2.125rem, 1.3rem + 2.9vw, 4.25rem), 10.7vw);
+  --t-title: min(clamp(1.5rem, 1.25rem + 1vw, 2.25rem), 8.6vw);
   --t-sub: clamp(1.125rem, 1.05rem + 0.3vw, 1.375rem);
   --t-lede: clamp(1.125rem, 1.02rem + 0.42vw, 1.375rem);
   --t-body: 1.0625rem;
@@ -28,7 +29,7 @@
   --t-fine: 0.8125rem;
 
   /* Space. */
-  --edge: clamp(1.25rem, 0.5rem + 3vw, 3.5rem);
+  --edge: max(clamp(1.25rem, 0.5rem + 3vw, 3.5rem), env(safe-area-inset-left), env(safe-area-inset-right));
   /* The header and the footer keep to --container; the text keeps to the same edge. */
   --wide: var(--container);
   /* The instruments kept from the original pages take the same edges. */
@@ -76,6 +77,22 @@
   color: var(--ink);
   font-size: var(--t-body);
 }
+/* A reader's own letter spacing (Spacing.tsx): what was fitted to the screen gives way. */
+.page[data-spaced] {
+  --loose: 0.74;
+}
+.probe {
+  position: absolute;
+  width: max-content;
+  visibility: hidden;
+  font-size: 1rem;
+  letter-spacing: 0;
+}
+/* A phone's own text size control enlarges what is read, never a title that already fills the screen. */
+.page h1 {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
 .page :focus-visible {
   outline: 2px solid var(--focus);
   outline-offset: 3px;
@@ -118,7 +135,7 @@
   display: grid;
   gap: var(--gap);
 }
-@media (min-width: 860px) {
+@media (min-width: 53.75em) {
   .grid {
     grid-template-columns: repeat(12, minmax(0, 1fr));
   }
@@ -139,13 +156,13 @@
   text-wrap: balance;
 }
 .monument {
-  font-size: var(--t-monument);
+  font-size: calc(var(--t-monument) * var(--loose, 1));
   font-weight: 460;
   line-height: 0.88;
   letter-spacing: -0.058em;
 }
 .display {
-  font-size: var(--t-display);
+  font-size: calc(var(--t-display) * var(--loose, 1));
   font-weight: 480;
   line-height: 0.98;
   letter-spacing: -0.047em;
@@ -354,7 +371,7 @@
 .crumbs li {
   display: flex;
   align-items: center;
-  color: var(--ink-3);
+  color: var(--ink-2);
   font-size: var(--t-small);
 }
 .crumbs li:not(:first-child, :last-child)::before {
@@ -373,7 +390,7 @@
   color: var(--ink);
 }
 /* A phone shows the way up, and only that. */
-@media (max-width: 699px) {
+@media (max-width: 43.6875em) {
   .crumbs li:not(:nth-last-child(2), :last-child) {
     display: none;
   }
@@ -406,7 +423,7 @@
 .areas p {
   margin-top: 0.45rem;
 }
-@media (min-width: 860px) {
+@media (min-width: 53.75em) {
   .scope[data-set="table"] .areas > li {
     display: grid;
     grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
@@ -443,6 +460,13 @@
     padding-top: 0.55rem;
     border-top: 0;
   }
+  /* The heading goes along with its list. */
+  .scope[data-set="beside"]:not(:has(> .last)) .scopeHead {
+    position: sticky;
+    top: calc(var(--header-h) + 3rem);
+    grid-row: 1 / span 2;
+    align-self: start;
+  }
   .scope[data-set="pairs"] .areas {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -463,6 +487,7 @@
   border-bottom: 1px solid var(--line);
 }
 .ask summary {
+  text-wrap: balance;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -511,7 +536,7 @@
 .foldHead > button {
   display: none;
 }
-@media (max-width: 699px) and (scripting: enabled) {
+@media (max-width: 43.6875em) and (scripting: enabled) {
   .foldHead {
     display: flex;
     align-items: center;
@@ -542,8 +567,7 @@
   .fold[data-open="true"] .foldHead svg {
     transform: rotate(45deg);
   }
-  .fold:not([data-open="true"], :target, :target .fold) .foldBody,
-  .fold[data-open="false"] .foldBody {
+  .fold:not([data-open="true"]) .foldBody {
     display: none;
   }
 }
@@ -556,9 +580,15 @@
   display: grid;
   gap: 2rem var(--gap);
 }
-@media (min-width: 700px) {
+@media (min-width: 43.75em) {
   .onward {
     grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  }
+}
+/* Four groups stand two and two until four fit in a row: none is left alone. */
+@media (min-width: 43.75em) and (max-width: 62.4375em) {
+  .onward:has(> :nth-child(4):last-child) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 .onward h3 {
@@ -585,11 +615,23 @@
 .onward a:hover {
   text-decoration-color: color-mix(in oklab, currentColor 60%, transparent);
 }
-/* On a phone each group runs on as lines of links, still a thumb tall. */
-@media (max-width: 699px) {
+/* A finger gets a thumb's height for every link. */
+@media (pointer: coarse) {
+  .onward a {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    padding-block: 0.55rem;
+  }
+}
+/* Folded, the title is the line itself; without script it stands over its links. */
+@media (max-width: 43.6875em) and (scripting: enabled) {
   .onwardTitle {
     margin-bottom: 0;
   }
+}
+/* On a phone each group runs on as lines of links, still a thumb tall. */
+@media (max-width: 43.6875em) {
   .onward {
     gap: 1.6rem;
   }
@@ -656,5 +698,20 @@
   .link,
   .transport {
     transition: none;
+  }
+}
+/* Without script no film runs, so nothing offers to pause one. */
+@media (scripting: none) {
+  .transport {
+    visibility: hidden;
+  }
+}
+@media (forced-colors: active) {
+  .ask summary svg,
+  .foldHead svg {
+    color: inherit;
+  }
+  .transport {
+    border: 1px solid ButtonText;
   }
 }

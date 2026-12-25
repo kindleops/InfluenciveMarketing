@@ -7,7 +7,7 @@ import { DEMOS, SERVICE_DEMO, type DemoId } from "@/components/demo/registry";
  */
 export const INSTRUMENT: Record<string, { anchor: string; title: string }> = {
   "ai-agent-development": { anchor: "limits", title: "Take one line out. See who it costs." },
-  "ai-automation": { anchor: "orchestration", title: "Decide what it may do without asking." },
+  "ai-automation": { anchor: "orchestration", title: "Decide what it may do without asking" },
   "backend-development": { anchor: "load", title: "Go on, break it. Then count the orders." },
   branding: { anchor: "demo", title: "Three companies, three complete identities" },
   "content-marketing": { anchor: "manuscript", title: "Put a competitor’s name on it. Is it still true?" },

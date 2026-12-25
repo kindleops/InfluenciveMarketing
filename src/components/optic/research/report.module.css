@@ -1,14 +1,15 @@
 /*
  * The report, set as a feature. The reading column is the library's own
  * (Newsreader, 19 on 31.5, about 62 characters; components/reading); what
- * is wider than text takes the page and passes over the margin.
+ * is wider than text takes the page.
+ *
+ *   --lines  what everything hangs on from 1000px: a margin, the reading
+ *            column, a margin. The text, the formula and the plan share them.
  */
 
 .report {
+  --lines: [page-start text-start] minmax(0, 1fr) [text-end page-end];
   position: relative;
-}
-.report ::selection {
-  background: rgb(58 63 158 / 0.18);
 }
 
 /* ---- Before the first heading --------------------------------------------- */
@@ -30,6 +31,7 @@
 .facts {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   gap: 0.1rem 1.25rem;
   color: var(--ink-2);
   font-size: var(--t-small);
@@ -37,6 +39,7 @@
 }
 .facts p {
   margin: 0;
+  text-wrap: balance;
 }
 .facts a {
   display: inline-flex;
@@ -77,7 +80,7 @@
   inset: 0;
   z-index: 0;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-columns: var(--lines);
   pointer-events: none;
 }
 .margins:focus-within {
@@ -85,7 +88,7 @@
 }
 .flow {
   display: grid;
-  grid-template-columns: [page-start text-start] minmax(0, 1fr) [text-end page-end];
+  grid-template-columns: var(--lines);
 }
 .flow > * {
   grid-column: text;
@@ -120,6 +123,12 @@
 .prose a:hover {
   text-decoration-color: currentColor;
 }
+/* A link that is its own line: a thumb's height, in the same place. */
+.prose .alone {
+  display: inline-block;
+  padding-block: 13px;
+  margin-block: -13px;
+}
 .prose > h2 {
   max-width: 13em;
   margin-bottom: 0.32em;
@@ -129,6 +138,7 @@
 }
 
 /* ---- Set wide ------------------------------------------------------------------ */
+/* The margin steps aside for these (Margin.tsx); without scripts they cover it. */
 .wide {
   position: relative;
   z-index: 1;
@@ -136,17 +146,6 @@
 }
 .wide h2 {
   margin-bottom: 1.6rem;
-}
-/* What passes over the margin wipes it softly, not with an edge. */
-.wide::before,
-.flow > .out::before,
-.flow > .pull::before {
-  content: "";
-  position: absolute;
-  inset: auto 0 100%;
-  height: 3rem;
-  background: linear-gradient(to top, var(--ground), transparent);
-  pointer-events: none;
 }
 .flow > .out {
   position: relative;
@@ -168,6 +167,7 @@
 }
 .formula dl > div {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 0.2rem var(--gap);
   padding-block: clamp(0.85rem, 0.55rem + 1vw, 1.6rem);
   border-top: 1px solid var(--line);
@@ -180,6 +180,7 @@
   font-weight: 510;
   line-height: 1.16;
   letter-spacing: -0.028em;
+  text-wrap: balance;
 }
 .formula dd {
   margin: 0;
@@ -193,6 +194,9 @@
 .expr::before {
   content: "= ";
   color: var(--ink-3);
+}
+.expr span + span {
+  white-space: nowrap;
 }
 .means {
   color: var(--ink-2);
@@ -251,6 +255,7 @@
   font-size: var(--t-body);
   line-height: 1.5;
   letter-spacing: -0.008em;
+  text-wrap: pretty;
   vertical-align: top;
 }
 .tiers td:last-child {
@@ -276,7 +281,7 @@
   letter-spacing: -0.008em;
 }
 
-/* A list in a real order. */
+/* A list in a real order: its first words in the sans of the tables, run in. */
 .order {
   padding: 0;
   list-style: none;
@@ -299,22 +304,53 @@
 .order li + li {
   margin-top: 0.8em;
 }
+.order strong {
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 0.9em;
+  font-weight: 620;
+  letter-spacing: -0.014em;
+}
 
-/* Two lists to keep, side by side: what to read weekly, what to do now. */
-.pair {
-  position: relative;
-  z-index: 1;
-  background: var(--ground);
+/* The plan: what to do on its own line, how beside it. */
+.plan {
+  margin: clamp(1.6rem, 1.2rem + 1.4vw, 2.75rem) 0 0;
+  padding: 0;
+  border-bottom: 1px solid var(--line);
+  list-style: none;
+  counter-reset: n;
 }
-.pair .section + .section {
-  margin-top: 4rem;
+.plan li {
+  display: grid;
+  gap: 0.35rem 0;
+  align-items: baseline;
+  padding-block: clamp(0.95rem, 0.6rem + 1vw, 1.6rem);
+  border-top: 1px solid var(--line);
+  counter-increment: n;
 }
-.pair h2 {
-  max-width: 9em;
-  margin-bottom: 1.5rem;
+.plan li::before {
+  content: counter(n);
+  grid-area: 1 / 1;
+  color: var(--ink-3);
+  font-size: var(--t-small);
+  font-variant-numeric: tabular-nums;
 }
-.pair .prose {
-  max-width: 33rem;
+.plan strong {
+  grid-area: 1 / 1;
+  padding-left: 1.9rem;
+  font-size: 1.25rem;
+  font-weight: 510;
+  line-height: 1.16;
+  letter-spacing: -0.028em;
+  text-wrap: balance;
+}
+.plan li > span {
+  padding-left: 1.9rem;
+  color: var(--ink-2);
+  font-size: var(--t-small);
+  line-height: 1.5;
+  letter-spacing: -0.008em;
+  text-wrap: pretty;
 }
 
 /* The decision, set apart by two rules and a change of voice. */
@@ -324,6 +360,9 @@
 }
 .prose > .aside {
   margin-top: 2.4rem;
+}
+.aside strong {
+  display: block;
 }
 .aside p {
   margin: 0.55rem 0 0;
@@ -351,20 +390,31 @@
   text-wrap: balance;
 }
 
-@media (min-width: 700px) and (max-width: 899px) {
-  .formula dl > div {
+@media (min-width: 43.75em) {
+  .formula dl > div,
+  .plan li {
     grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
   }
   .formula dt {
     grid-row: 1 / 3;
+    padding-right: var(--gap);
+    font-size: 1.375rem;
   }
   .formula dd {
     grid-column: 2;
   }
+  .plan strong {
+    padding-right: var(--gap);
+    font-size: 1.375rem;
+  }
+  .plan li > span {
+    grid-column: 2;
+    padding-left: 0;
+  }
 }
-@media (min-width: 760px) {
-  .flow {
-    grid-template-columns: [page-start text-start] minmax(0, 33rem) [text-end] minmax(0, 1fr) [page-end];
+@media (min-width: 47.5em) {
+  .report {
+    --lines: [page-start text-start] minmax(0, 33rem) [text-end] minmax(0, 1fr) [page-end];
   }
   .prose,
   .basis p,
@@ -379,7 +429,7 @@
     grid-column: text-start / page-end;
   }
 }
-@media (min-width: 900px) {
+@media (min-width: 56.25em) {
   .head {
     grid-template-columns: repeat(12, minmax(0, 1fr));
     row-gap: clamp(3rem, 2rem + 3vw, 5rem);
@@ -390,12 +440,10 @@
   .facts {
     grid-column: 10 / -1;
     flex-direction: column;
+    align-items: flex-end;
     justify-content: flex-end;
     gap: 0;
     text-align: right;
-  }
-  .facts a {
-    justify-content: flex-end;
   }
   .basis {
     grid-column: 1 / 6;
@@ -412,14 +460,8 @@
   .short li + li {
     margin-top: 0;
   }
-  .formula dl > div {
-    grid-template-columns: minmax(0, 4.2fr) minmax(0, 4.4fr) minmax(0, 3.4fr);
-    align-items: baseline;
-  }
-  .formula dt {
-    font-size: var(--t-title);
-  }
-  .expr {
+  .expr,
+  .plan li > span {
     font-size: var(--t-body);
   }
   .tiers :is(table, thead, tbody, caption) {
@@ -435,24 +477,21 @@
   .tiers tbody td {
     padding-top: 1.6rem;
   }
-  .pair > div {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    column-gap: clamp(3rem, 7vw, 8rem);
-  }
-  .pair .section + .section {
-    margin-top: 0;
-  }
   .steps {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
     column-gap: var(--gap);
   }
+  /* A step's rule runs to the edge of the page; its words keep to their own column. */
   .steps li {
+    display: grid;
     grid-row: 1;
+    grid-template-columns: subgrid;
+    align-content: start;
     padding-bottom: 0;
   }
   .steps li > * {
+    grid-column: 1;
     max-width: 16.5rem;
   }
   .steps li:nth-child(1) {
@@ -471,13 +510,17 @@
     margin-top: 15rem;
   }
 }
-@media (min-width: 1200px) {
-  .flow {
-    grid-template-columns: [page-start] minmax(0, 5fr) [text-start] minmax(0, 33rem) [text-end] minmax(0, 4fr) [page-end];
+/* From here there are margins, and the wide parts hang on the text's own lines. */
+@media (min-width: 62.5em) {
+  .report {
+    --lines: [page-start] minmax(0, 5fr) [text-start] minmax(0, 33rem) [text-end] minmax(0, 4fr) [page-end];
   }
-  /* The formula hangs on the same lines as the text around it. */
+  /* A heading called from the contents lands level with them. */
+  .body h2 {
+    scroll-margin-top: 1rem;
+  }
   .formula dl > div {
-    grid-template-columns: minmax(0, 5fr) minmax(0, 33rem) minmax(0, 4fr);
+    grid-template-columns: var(--lines);
     column-gap: 0;
   }
   .formula figcaption {
@@ -488,9 +531,51 @@
     grid-template-columns: calc((100% - 33rem) * 5 / 9) repeat(3, minmax(0, 1fr));
   }
 }
+@media (min-width: 75em) {
+  .formula dl > div {
+    align-items: baseline;
+  }
+  .formula dt {
+    grid-row: auto;
+  }
+  .formula .means {
+    grid-column: 3;
+  }
+  .formula dt,
+  .plan strong {
+    font-size: var(--t-title);
+  }
+  /* The plan stands beside its title: what to do in the reading column, how in the margin. */
+  .quarter {
+    display: grid;
+    grid-template-columns: var(--lines);
+  }
+  .quarter h2 {
+    padding-right: var(--gap);
+  }
+  .plan {
+    grid-column: text-start / page-end;
+    margin-top: 0.55rem;
+  }
+  .plan li {
+    grid-template-columns: minmax(0, 33rem) minmax(0, 1fr);
+  }
+  .plan li > span {
+    font-size: var(--t-small);
+  }
+}
+/* The larger title would break the longest of them: it takes the gap, and the words beside it step back. */
+@media (min-width: 92.5em) {
+  .plan strong {
+    padding-right: 0;
+  }
+  .plan li > span {
+    padding-left: 1rem;
+  }
+}
 
 /* A phone reads a row of the table as one record, its labels run in. */
-@media (max-width: 899px) {
+@media (max-width: 56.1875em) {
   .tiers thead {
     position: absolute;
     width: 1px;
@@ -539,4 +624,11 @@
 }
 .asks summary {
   text-wrap: balance;
+}
+
+/* Text twice its size on a phone: a formula may break inside its last term. */
+@media (max-width: 18em) {
+  .expr span + span {
+    white-space: normal;
+  }
 }

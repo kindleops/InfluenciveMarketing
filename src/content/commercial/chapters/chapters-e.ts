@@ -46,7 +46,7 @@ export const chaptersE: ChapterSet = {
           { name: "Open API", line: "Reads openings and writes bookings directly", tag: "Supported" },
           { name: "Approved partner", line: "Scheduling and recall through a listed vendor", tag: "Supported" },
           { name: "Server connector", line: "Software on the office server, synced overnight", tag: "Check version" },
-          { name: "Staff approval", line: "A person confirms each write the system can't take", tag: "Fallback" },
+          { name: "Staff approval", line: "A person confirms each write the system can’t take", tag: "Fallback" },
           { name: "Screen scraping", line: "Breaks on the next update and can corrupt the schedule", tag: "Not used" },
         ],
       },
@@ -55,7 +55,7 @@ export const chaptersE: ChapterSet = {
       kicker: "The dentist signs",
       title: "Drafts for the chart, decisions for the dentist",
       body: [
-        "A dictated note becomes a draft in the chart's format, and a treatment plan becomes a plain-language summary the patient can take home. Neither is final until the dentist reads it, corrects it and signs.",
+        "A dictated note becomes a draft in the chart’s format, and a treatment plan becomes a plain-language summary the patient can take home. Neither is final until the dentist reads it, corrects it and signs.",
         "Reading radiographs is a separate matter. Software that finds disease on X-rays is generally regulated in the US as a medical device, so a practice that wants it buys a cleared product instead of commissioning a custom one.",
       ],
       visual: {
@@ -112,8 +112,8 @@ export const chaptersE: ChapterSet = {
       kicker: "Careful replies",
       title: "A thank-you that never mentions the crown",
       body: [
-        "A review reply is public, permanent and written by the practice, which makes it the easiest place to disclose something by accident. Naming the reviewer's crown, or the visit booked for next month, confirms that they are a patient, and federal regulators have taken action against dental offices over replies that revealed patient details.",
-        "So replies thank, stay general and offer a phone number. A before-and-after goes on the profile only with the patient's written authorization.",
+        "A review reply is public, permanent and written by the practice, which makes it the easiest place to disclose something by accident. Naming the reviewer’s crown, or the visit booked for next month, confirms that they are a patient, and federal regulators have taken action against dental offices over replies that revealed patient details.",
+        "So replies thank, stay general and offer a phone number. A before-and-after goes on the profile only with the patient’s written authorization.",
       ],
       visual: {
         type: "compare",
@@ -185,17 +185,17 @@ export const chaptersE: ChapterSet = {
       kicker: "The same-day clock",
       title: "Emergency ads that ring the front desk",
       body: [
-        "Emergencies run to a different clock. Someone with a cracked molar wants a chair today, so the campaign uses call ads, a tight radius around the office and a schedule that stops when the front desk can no longer fit anyone in.",
+        "Emergencies run to a different clock. Someone with a cracked molar wants a chair today, so the campaign uses search ads with call assets, a tight radius around the office and a schedule that stops when the front desk can no longer fit anyone in.",
         "It has its own budget and its own measures: same-day appointments from paid calls, and how many of those calls were answered. It never competes with the implant campaigns for the same dollars.",
       ],
       visual: {
         type: "map",
-        area: "Emergency call ads · a tight radius",
+        area: "Emergency ads with a call button · a tight radius",
         center: { label: "Halberwick Dental", x: 50, y: 46 },
         radius: 20,
         pins: [
           { label: "Commuter route", line: "Calls before the first patient", x: 36, y: 28 },
-          { label: "Apartments east", line: "Call ads on during office hours", x: 64, y: 28 },
+          { label: "Apartments east", line: "Call button on during office hours", x: 64, y: 28 },
           { label: "Campus housing", line: "Weekday lunch-hour calls", x: 58, y: 72 },
           { label: "Far suburb", line: "Outside the radius: no emergency ads", x: 88, y: 62, outside: true },
           { label: "Next town over", line: "Its own practices are closer", x: 12, y: 74, outside: true },
@@ -267,7 +267,7 @@ export const chaptersE: ChapterSet = {
       kicker: "Signed, not spoken",
       title: "The form behind every smile on the feed",
       body: [
-        "The most persuasive post a practice can make is a patient's new smile, and HIPAA treats that post as marketing. It needs the patient's written authorization, specific about where the photo will appear and revocable. Agreement in the chair, however enthusiastic, does not count.",
+        "The most persuasive post a practice can make is a patient’s new smile, and HIPAA treats that post as marketing. It needs the patient’s written authorization, specific about where the photo will appear and revocable. Agreement in the chair, however enthusiastic, does not count.",
         "The same care reaches the edges of team photos: a schedule on a monitor, an X-ray on a screen, someone sitting in the next operatory.",
       ],
       visual: {
@@ -275,7 +275,7 @@ export const chaptersE: ChapterSet = {
         doc: "Marketing authorization · patient photos",
         meta: "Signed before filming",
         excerpt: [
-          { kind: "h", runs: ["Use of my photographs in Umberfield Dental's marketing"] },
+          { kind: "h", runs: ["Use of my photographs in Umberfield Dental’s marketing"] },
           {
             kind: "p",
             runs: [
@@ -313,7 +313,7 @@ export const chaptersE: ChapterSet = {
           { from: "Direct message", text: "My gum is swollen after an extraction. Is that normal?", when: "9:41 AM", tag: "Clinical", tone: "stop" },
           {
             from: "Office manager",
-            text: "Please call us at (970) 555-0142 so a clinician can help. If it's severe, seek care now.",
+            text: "Please call us at (970) 555-0142 so a clinician can help. If it’s severe, seek care now.",
             when: "9:43 AM",
             tag: "Moved to phone",
             tone: "good",
@@ -328,8 +328,8 @@ export const chaptersE: ChapterSet = {
       kicker: "Before the phone",
       title: "The questions a new patient settles online",
       body: [
-        "The website is usually where a new patient first meets the practice, often on a phone at night, and plenty of them would sooner book there than ring the office next morning. Four questions come first: is my insurance taken, what will it cost if it isn't, is there an opening this week, and who will I see.",
-        "Answer those high on every page, then offer a genuine appointment, and the site does the front desk's job around the clock.",
+        "The website is usually where a new patient first meets the practice, often on a phone at night, and plenty of them would sooner book there than ring the office next morning. Four questions come first: is my insurance taken, what will it cost if it isn’t, is there an opening this week, and who will I see.",
+        "Answer those high on every page, then offer a genuine appointment, and the site does the front desk’s job around the clock.",
       ],
       visual: {
         type: "journey",
@@ -357,7 +357,7 @@ export const chaptersE: ChapterSet = {
         before: {
           label: "Before",
           title: "Request an appointment",
-          runs: [{ del: "Leave your details and preferred times. We'll call you back within one business day." }],
+          runs: [{ del: "Leave your details and preferred times. We’ll call you back within one business day." }],
         },
         after: {
           label: "After",
@@ -372,12 +372,12 @@ export const chaptersE: ChapterSet = {
       title: "Accessible booking, held to a published standard",
       body: [
         "Behind the forms sits protected health information, so intake runs through tools covered by a business associate agreement, and scheduling pages carry no advertising pixels or session replay.",
-        "Accessibility is part of the same obligation. A 2024 HHS rule under Section 504 names WCAG 2.1 AA as the bar for the websites of providers that take HHS funding, which includes Medicaid, and a booking flow that a keyboard or screen reader can't finish shuts patients out.",
+        "Accessibility is part of the same obligation. A 2024 HHS rule under Section 504 names WCAG 2.1 AA as the bar for the websites of providers that take HHS funding, which includes Medicaid, and a booking flow that a keyboard or screen reader can’t finish shuts patients out.",
       ],
       visual: {
         type: "rulebook",
         title: "Accessibility pass · booking flow",
-        source: "WCAG 2.1 AA, the standard in HHS's Section 504 rule",
+        source: "WCAG 2.1 AA, the standard in HHS’s Section 504 rule",
         rules: [
           { rule: "Date picker works by keyboard", detail: "Arrow keys move between days; Enter picks a time.", stamp: "fixed" },
           { rule: "Form fields have spoken labels", detail: "Each field read aloud by name, errors included.", stamp: "passes" },
@@ -395,7 +395,7 @@ export const chaptersE: ChapterSet = {
       kicker: "The brand fight",
       title: "Guests who searched the resort by name",
       body: [
-        "Hotel advertising is largely a fight with the online travel agencies for travelers who have already chosen the property. Type a resort's name into Google and an agency's ad frequently sits on top, bought with the hotel's own brand.",
+        "Hotel advertising is largely a fight with the online travel agencies for travelers who have already chosen the property. Type a resort’s name into Google and an agency’s ad frequently sits on top, bought with the hotel’s own brand.",
         "Sit that auction out and the guest still books, just through the agency, with a commission attached. Brand campaigns go first: an ad showing the all-in price, a reason to book with the hotel and links straight to rooms and offers.",
       ],
       visual: {
@@ -419,7 +419,7 @@ export const chaptersE: ChapterSet = {
       title: "The feed, the ad and the engine agree",
       body: [
         "Hotel Ads are built from rates rather than headlines. The engine feeds prices and availability into Hotel Center, Google checks each advertised price against the booking page, and a property that keeps failing those checks may find its ads restricted.",
-        "The FTC's fee rule, effective May 2025, adds a second test: a mandatory resort fee has to sit inside the total a US guest sees. Feed, ad and engine therefore need one identical all-in figure.",
+        "The FTC’s fee rule, effective May 2025, adds a second test: a mandatory resort fee has to sit inside the total a US guest sees. Feed, ad and engine therefore need one identical all-in figure.",
       ],
       visual: {
         type: "ledger",
@@ -455,7 +455,7 @@ export const chaptersE: ChapterSet = {
           { label: "Sees a spring video", line: "Red rocks at sunrise, in their feed, three hours away.", tag: "Reach" },
           { label: "Checks dates", line: "Two nights in April on the site, then leaves.", tag: "Browse" },
           { label: "Sees the room again", line: "Catalog ad: the Canyon King for those dates, total price.", tag: "Catalog" },
-          { label: "Books direct", line: "On Ardosa's own engine, breakfast included.", tag: "Booked" },
+          { label: "Books direct", line: "On Ardosa’s own engine, breakfast included.", tag: "Booked" },
           { label: "Value sent back", line: "Booking value, net of cancellations, returned to Meta.", tag: "Signal" },
         ],
       },
@@ -467,8 +467,8 @@ export const chaptersE: ChapterSet = {
       kicker: "Winnable searches",
       title: "Where a 22-room inn can actually win",
       body: [
-        "The generic searches are spoken for. A query like “hotels in” a wine-country town opens on Google's hotel module packed with agency rates, followed by the agencies' pages and the big travel publishers, and a 22-room inn will rarely shift that order.",
-        "Its opportunity is in smaller searches worth more per visitor: weddings, buyouts and private dinners, the valley in each season, and the inn's own name, which agencies often bid on.",
+        "The generic searches are spoken for. A query like “hotels in” a wine-country town opens on Google’s hotel module packed with agency rates, followed by the agencies’ pages and the big travel publishers, and a 22-room inn will rarely shift that order.",
+        "Its opportunity is in smaller searches worth more per visitor: weddings, buyouts and private dinners, the valley in each season, and the inn’s own name, which agencies often bid on.",
       ],
       visual: {
         type: "route",
@@ -485,10 +485,10 @@ export const chaptersE: ChapterSet = {
     },
     {
       kicker: "The checkout seam",
-      title: "Following the guest through a vendor's checkout",
+      title: "Following the guest through a vendor’s checkout",
       body: [
-        "Because the engine usually runs on its vendor's domain, analytics drops the guest exactly when they pay, unless measurement follows them across and brings the booking value back. Left alone, the engine's date and rate parameters also create thousands of URLs for crawlers to wander.",
-        "Hotel Center is the other system. Connected through the engine or the channel manager, it puts the inn's direct rate beside the agencies' prices in free booking links.",
+        "Because the engine usually runs on its vendor’s domain, analytics drops the guest exactly when they pay, unless measurement follows them across and brings the booking value back. Left alone, the engine’s date and rate parameters also create thousands of URLs for crawlers to wander.",
+        "Hotel Center is the other system. Connected through the engine or the channel manager, it puts the inn’s direct rate beside the agencies’ prices in free booking links.",
       ],
       visual: {
         type: "layers",
@@ -499,7 +499,7 @@ export const chaptersE: ChapterSet = {
           { name: "Booking engine", line: "Vendor domain; date and rate URLs kept out of the index", tag: "Not indexed" },
           { name: "Cross-domain analytics", line: "The same visit followed through checkout", tag: "Measured" },
           { name: "Booking value", line: "Returned to analytics when the stay is confirmed", tag: "Revenue" },
-          { name: "Hotel Center", line: "Direct rate beside the agencies' in free booking links", tag: "Free links" },
+          { name: "Hotel Center", line: "Direct rate beside the agencies’ in free booking links", tag: "Free links" },
         ],
       },
     },
@@ -507,7 +507,7 @@ export const chaptersE: ChapterSet = {
       kicker: "Fees up front",
       title: "Room rates that already include the resort fee",
       body: [
-        "How a rate is displayed is now a legal question. Under the FTC's fee rule, effective May 2025, lodging prices must show the total with mandatory resort or destination fees built in, and that total must be the most prominent price; taxes may be listed apart. Hotels in California also fall under that state's all-in pricing law.",
+        "How a rate is displayed is now a legal question. Under the FTC’s fee rule, effective May 2025, lodging prices must show the total with mandatory resort or destination fees built in, and that total must be the most prominent price; taxes may be listed apart. Hotels in California also fall under that state’s all-in pricing law.",
         "Every room page, package and rate shown in a search snippet has to match the same total.",
       ],
       visual: {
@@ -533,7 +533,7 @@ export const chaptersE: ChapterSet = {
       kicker: "The first menu",
       title: "An inbox that turns questions into covers",
       body: [
-        "Diners now read a restaurant's Instagram or TikTok the way they once read the menu in the window. They trust the photos other guests tag over the polished ones, and they message the account with plans: a birthday, an allergy, whether the patio is open.",
+        "Diners now read a restaurant’s Instagram or TikTok the way they once read the menu in the window. They trust the photos other guests tag over the polished ones, and they message the account with plans: a birthday, an allergy, whether the patio is open.",
         "Timely posts start the interest; the inbox converts it. A manager on duty who answers with the booking link while the guest is still deciding fills the table.",
       ],
       visual: {
@@ -549,7 +549,7 @@ export const chaptersE: ChapterSet = {
           },
           {
             from: "Manager on duty",
-            text: "Happy to. Here's the booking link; we'll note the allergy for the kitchen.",
+            text: "Happy to. Here’s the booking link; we’ll note the allergy for the kitchen.",
             when: "4:19 PM",
             tag: "Link sent",
             tone: "good",
@@ -588,21 +588,21 @@ export const chaptersE: ChapterSet = {
       kicker: "Honest praise",
       title: "Creator visits and reviews that hold up",
       body: [
-        "Hosting a food creator for free is a material connection under the FTC's Endorsement Guides, so their post must say so plainly, and Instagram's paid partnership label puts that disclosure on screen.",
-        "Since October 2024 the FTC's consumer review rule has outlawed fake reviews, paying for positive ones, certain ways of hiding negative ones and passing staff praise off as a guest's. Google is stricter still: nothing may be offered in return for a review, good or bad.",
+        "Hosting a food creator for free is a material connection under the FTC’s Endorsement Guides, so their post must say so plainly, and Instagram’s paid partnership label puts that disclosure on screen.",
+        "Since October 2024 the FTC’s consumer review rule has outlawed fake reviews, paying for positive ones, certain ways of hiding negative ones and passing staff praise off as a guest’s. Google is stricter still: nothing may be offered in return for a review, good or bad.",
       ],
       visual: {
         type: "rulebook",
         title: "Approval queue · creators and reviews",
-        source: "the FTC's Endorsement Guides, its consumer review rule and Google's policy",
+        source: "the FTC’s Endorsement Guides, its consumer review rule and Google’s policy",
         rules: [
           {
             rule: "Creator Reel after a comped tasting",
             detail: "Paid partnership label and “complimentary meal” added.",
             stamp: "fixed",
           },
-          { rule: "Free dessert for a five-star review", detail: "Incentives for reviews break Google's policy.", stamp: "not-allowed" },
-          { rule: "A server reviewing as a guest", detail: "Staff praise can't be presented as a guest's.", stamp: "not-allowed" },
+          { rule: "Free dessert for a five-star review", detail: "Incentives for reviews break Google’s policy.", stamp: "not-allowed" },
+          { rule: "A server reviewing as a guest", detail: "Staff praise can’t be presented as a guest’s.", stamp: "not-allowed" },
           { rule: "Review request on every receipt", detail: "Asked of all guests, pleased or not.", stamp: "passes" },
         ],
       },
@@ -612,9 +612,9 @@ export const chaptersE: ChapterSet = {
   "web-design/hospitality-luxury": [
     {
       kicker: "The second look",
-      title: "From an agency listing to the hotel's own site",
+      title: "From an agency listing to the hotel’s own site",
       body: [
-        "By the time a guest lands on a hotel's site, they have usually met it elsewhere: Google's hotel results, an agency page, a friend's feed. They come to check what those can't tell them, like how the rooms actually look, what the courtyard is like, and the fine print on parking and dogs.",
+        "By the time a guest lands on a hotel’s site, they have usually met it elsewhere: Google’s hotel results, an agency page, a friend’s feed. They come to check what those can’t tell them, like how the rooms actually look, what the courtyard is like, and the fine print on parking and dogs.",
         "Answer that, put dates and an all-in price within reach, and the stay is booked direct. Hide the button under a slideshow and the agency takes it back, commission and all.",
       ],
       visual: {
@@ -622,11 +622,11 @@ export const chaptersE: ChapterSet = {
         actor: "A guest comparing hotels in Taos",
         span: "One evening",
         steps: [
-          { label: "Finds a rate", line: "Mesavelle Taos, in an agency's listing.", tag: "Agency" },
-          { label: "Opens the hotel's site", line: "Looks for the courtyard rooms and the parking rules.", tag: "Research" },
+          { label: "Finds a rate", line: "Mesavelle Taos, in an agency’s listing.", tag: "Agency" },
+          { label: "Opens the hotel’s site", line: "Looks for the courtyard rooms and the parking rules.", tag: "Research" },
           { label: "Reads the room facts", line: "Size, beds, view and bath, with real photographs.", tag: "Rooms" },
           { label: "Picks dates", line: "The widget on the room page, total price shown.", tag: "Dates" },
-          { label: "Books direct", line: "On the hotel's engine, with no second search.", tag: "Booked" },
+          { label: "Books direct", line: "On the hotel’s engine, with no second search.", tag: "Booked" },
         ],
       },
     },
@@ -634,7 +634,7 @@ export const chaptersE: ChapterSet = {
       kicker: "Across the seam",
       title: "One engine, two hotels, no second search",
       body: [
-        "The booking engine is a separate system, usually on the vendor's domain, and a group often runs one engine with a code for each property. The design work covers both sides: the widget passes property, dates and guests straight through, the engine's pages match the site, and analytics follows the guest across both domains.",
+        "The booking engine is a separate system, usually on the vendor’s domain, and a group often runs one engine with a code for each property. The design work covers both sides: the widget passes property, dates and guests straight through, the engine’s pages match the site, and analytics follows the guest across both domains.",
         "Where agency contracts keep public rates at parity, direct guests get other reasons: member rates, breakfast, flexible cancellation.",
       ],
       visual: {
@@ -654,13 +654,13 @@ export const chaptersE: ChapterSet = {
       kicker: "Two rules",
       title: "Total prices and accessible rooms, bookable online",
       body: [
-        "Room pages now answer to two rules. The FTC's fee rule, in force since May 2025, says any displayed price for a stay must already include mandatory resort, destination or amenity charges; taxes can be listed on their own. So even a “from” rate is an all-in number.",
-        "The ADA's reservations rule asks hotels to describe each accessible room well enough for a guest to decide if it works for them, and to let them reserve it as easily as any other.",
+        "Room pages now answer to two rules. The FTC’s fee rule, in force since May 2025, says any displayed price for a stay must already include mandatory resort, destination or amenity charges; taxes can be listed on their own. So even a “from” rate is an all-in number.",
+        "The ADA’s reservations rule asks hotels to describe each accessible room well enough for a guest to decide if it works for them, and to let them reserve it as easily as any other.",
       ],
       visual: {
         type: "rulebook",
         title: "Launch review · Mesavelle room pages",
-        source: "the FTC's fee rule and the ADA reservations rule",
+        source: "the FTC’s fee rule and the ADA reservations rule",
         rules: [
           { rule: "“From $219” on the Santa Fe page", detail: "Now the total with the amenity fee: $246.", stamp: "fixed" },
           { rule: "Taxes listed separately", detail: "Allowed; shown beside the total at booking.", stamp: "passes" },
@@ -707,20 +707,20 @@ export const chaptersE: ChapterSet = {
     },
     {
       kicker: "The line",
-      title: "Client data stays inside the firm's agreements",
+      title: "Client data stays inside the firm’s agreements",
       body: [
         "Where automation stops is set by professional obligations. CPAs owe confidentiality under the AICPA code and their state boards, and anyone preparing returns is bound by section 7216 of the tax code on how return information is used and disclosed.",
-        "That settles the design. Client data lives only in systems the firm's contracts cover, any vendor that would train on it is excluded, and nothing goes to a client or a regulator until a qualified professional has reviewed and released it.",
+        "That settles the design. Client data lives only in systems the firm’s contracts cover, any vendor that would train on it is excluded, and nothing goes to a client or a regulator until a qualified professional has reviewed and released it.",
       ],
       visual: {
         type: "route",
         title: "Calvermoor · where client data may go",
         labels: ["Data", "Checked against", "Result"],
         sources: ["Client uploads", "Ledger exports", "Prior-year returns"],
-        decision: { label: "Firm's vendor agreements", line: "No training on client data" },
+        decision: { label: "Firm’s vendor agreements", line: "No training on client data" },
         outcomes: [
           { label: "Covered systems", line: "Portal, practice management, contracted model", tone: "good", tag: "Allowed" },
-          { label: "Personal AI", line: "Accounts outside the firm's agreements", tone: "stop", tag: "Blocked" },
+          { label: "Personal AI", line: "Accounts outside the firm’s agreements", tone: "stop", tag: "Blocked" },
           { label: "Advice or a return", line: "Released only by a professional", tone: "hold", tag: "Review" },
         ],
       },
@@ -730,7 +730,7 @@ export const chaptersE: ChapterSet = {
       title: "Reminders that stop the moment a document arrives",
       body: [
         "Filing season and year-end close cram months into weeks, and most of the delay is waiting for clients. Automation helps by shrinking that wait: each request names the precise document, each reminder ends once it is uploaded, and a board separates engagements stalled on the client from those stalled inside the firm.",
-        "Every workflow has a named owner, a log of what it did and a way to turn it off, details the firm's written security program needs under the FTC's Safeguards Rule.",
+        "Every workflow has a named owner, a log of what it did and a way to turn it off, details the firm’s written security program needs under the FTC’s Safeguards Rule.",
       ],
       visual: {
         type: "thread",
@@ -774,18 +774,18 @@ export const chaptersE: ChapterSet = {
       kicker: "The referral check",
       title: "A referred client looks up the partner first",
       body: [
-        "In a firm, the practitioners are the product, and searches show it: a partner's name, a practice area with a city, or a situation such as selling a business with an earnout. Even a warm referral looks the firm up before calling.",
-        "Bios, practice pages and articles built around a client's circumstances do most of the ranking. Yet many firms reduce a bio to a headshot and a paragraph, and hide the practice detail behind a contact form.",
+        "In a firm, the practitioners are the product, and searches show it: a partner’s name, a practice area with a city, or a situation such as selling a business with an earnout. Even a warm referral looks the firm up before calling.",
+        "Bios, practice pages and articles built around a client’s circumstances do most of the ranking. Yet many firms reduce a bio to a headshot and a paragraph, and hide the practice detail behind a contact form.",
       ],
       visual: {
         type: "journey",
         actor: "A business owner, referred by an attorney",
         span: "Over a week",
         steps: [
-          { label: "Searches the partner's name", line: "The bio comes up first, with credentials and focus.", tag: "Name" },
+          { label: "Searches the partner’s name", line: "The bio comes up first, with credentials and focus.", tag: "Name" },
           { label: "Reads the practice page", line: "Owner exits: how an engagement runs, what to prepare.", tag: "Fit" },
           { label: "Finds an article", line: "How earnout payments are taxed, reviewed by the partner.", tag: "Depth" },
-          { label: "Calls the Denver office", line: "From the office page, with the partner's name in mind.", tag: "Inquiry" },
+          { label: "Calls the Denver office", line: "From the office page, with the partner’s name in mind.", tag: "Inquiry" },
         ],
       },
     },
@@ -793,7 +793,7 @@ export const chaptersE: ChapterSet = {
       kicker: "Bios that rank",
       title: "A partner bio a search engine can read",
       body: [
-        "A bio is often among the most-visited pages on a firm's site, and among the thinnest. The version that gets found lists admissions and credentials, the matters the person focuses on, what they have published and where they have spoken, marked up as a Person in structured data.",
+        "A bio is often among the most-visited pages on a firm’s site, and among the thinnest. The version that gets found lists admissions and credentials, the matters the person focuses on, what they have published and where they have spoken, marked up as a Person in structured data.",
         "Every article that partner writes or reviews links back to it, so the expertise on the page and the person behind it reinforce each other.",
       ],
       visual: {
@@ -812,17 +812,17 @@ export const chaptersE: ChapterSet = {
       kicker: "Expert review",
       title: "Advice pages read by the ethics lead first",
       body: [
-        "Legal, tax and financial topics get the same scrutiny as health information, because a wrong answer costs people money. Every article needs a credentialed author, the jurisdiction stated plainly and the profession's conduct rules respected; some bar rules, for instance, restrict “specialist” or how past results are described.",
+        "Legal, tax and financial topics get the same scrutiny as health information, because a wrong answer costs people money. Every article needs a credentialed author, the jurisdiction stated plainly and the profession’s conduct rules respected; some bar rules, for instance, restrict “specialist” or how past results are described.",
         "Search volume in these niches is small and scattered, so a few qualified inquiries count for more than any traffic chart.",
       ],
       visual: {
         type: "rulebook",
         title: "Article review · sales tax nexus for remote sellers",
-        source: "professional conduct rules, checked by the firm's ethics lead",
+        source: "professional conduct rules, checked by the firm’s ethics lead",
         rules: [
           { rule: "Author and reviewer named", detail: "A CPA licensed in Colorado, with a dated review.", stamp: "passes" },
           { rule: "Jurisdiction stated", detail: "Added: which states it covers, and that rules differ.", stamp: "fixed" },
-          { rule: "“Our sales tax specialists”", detail: "Changed to the partner's focus areas.", stamp: "fixed" },
+          { rule: "“Our sales tax specialists”", detail: "Changed to the partner’s focus areas.", stamp: "fixed" },
           { rule: "“Saved a client six figures”", detail: "An outcome claim the ethics lead cut.", stamp: "not-allowed" },
         ],
       },
@@ -835,16 +835,16 @@ export const chaptersE: ChapterSet = {
       title: "How a school board shortlists its architects",
       body: [
         "An architecture firm sells its past buildings, which makes the portfolio the whole site. Public clients choose architects and engineers by qualifications, not fee, under the federal Brooks Act and comparable state statutes, and they comb project pages while drawing up a shortlist.",
-        "What scores is plain information: the building, the client, the firm's role, the problem it solved and the people who did it, with comparable work and licensed leaders one click from the home page.",
+        "What scores is plain information: the building, the client, the firm’s role, the problem it solved and the people who did it, with comparable work and licensed leaders one click from the home page.",
       ],
       visual: {
         type: "journey",
-        actor: "A district's selection committee",
+        actor: "A district’s selection committee",
         span: "During an RFQ",
         steps: [
           { label: "Issues an RFQ", line: "A K–8 addition, scored on qualifications, not fee.", tag: "RFQ" },
           { label: "Reads the submissions", line: "Seven firms, each claiming school experience.", tag: "Review" },
-          { label: "Checks each website", line: "Comparable projects, and the firm's role on each.", tag: "Verify" },
+          { label: "Checks each website", line: "Comparable projects, and the firm’s role on each.", tag: "Verify" },
           { label: "Looks up the leaders", line: "Who would run the work, and where they are licensed.", tag: "People" },
           { label: "Scores and shortlists", line: "Three firms invited to interview.", tag: "Shortlist" },
         ],
@@ -855,7 +855,7 @@ export const chaptersE: ChapterSet = {
       title: "Projects credited the way the AIA code asks",
       body: [
         "Credit is where firms get into trouble. Members of the AIA agree, under its Code of Ethics, not to overstate their qualifications or experience and to describe truthfully how much of a claimed project was theirs.",
-        "So a library a principal designed at an earlier firm stays credited to that firm, with the principal's part spelled out. A firm that served as associate or interior architect names the architect of record, and unbuilt work is shown as a labeled rendering.",
+        "So a library a principal designed at an earlier firm stays credited to that firm, with the principal’s part spelled out. A firm that served as associate or interior architect names the architect of record, and unbuilt work is shown as a labeled rendering.",
       ],
       visual: {
         type: "rulebook",
@@ -864,13 +864,13 @@ export const chaptersE: ChapterSet = {
         rules: [
           {
             rule: "Town library, from a previous firm",
-            detail: "Now names that firm and the principal's role as design lead.",
+            detail: "Now names that firm and the principal’s role as design lead.",
             stamp: "fixed",
           },
           { rule: "Middle school, as associate architect", detail: "Role stated; architect of record named.", stamp: "passes" },
           { rule: "Waterfront pavilion, unbuilt", detail: "Images labeled as renderings.", stamp: "fixed" },
           {
-            rule: "Clinic wing, shown as Sillwork's design",
+            rule: "Clinic wing, shown as Sillwork’s design",
             detail: "The firm was a consultant. Pulled until the credit is fixed.",
             stamp: "held",
           },
@@ -902,7 +902,7 @@ export const chaptersE: ChapterSet = {
         ],
         notes: [
           { n: 1, who: "Principal in charge", text: "Not licensed yet. Title changed to designer." },
-          { n: 2, who: "Office manager", text: "Matches the licensing board's lookup." },
+          { n: 2, who: "Office manager", text: "Matches the licensing board’s lookup." },
           { n: 3, who: "Marketing coordinator", text: "Not cleared for paid social. Asking the photographer." },
         ],
       },

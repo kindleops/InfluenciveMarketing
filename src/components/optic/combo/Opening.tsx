@@ -1,8 +1,9 @@
 "use client";
 
-import { useRef, useState, type KeyboardEvent, type ReactNode } from "react";
+import { Fragment, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
 import { Button } from "@/components/ui/Button";
 import { Crumbs, Room } from "../Optic";
+import { Light } from "./Light";
 import o from "../optic.module.css";
 import s from "./opening.module.css";
 
@@ -23,6 +24,9 @@ type Props = {
 
 const SHEETS = ["back", "front"] as const;
 
+/** The title in the lines it is meant to be read in, so it stands still when its font arrives. */
+const TITLE = ["Law firm website", "design for the client", "reading at midnight"];
+
 export function Opening({ trail, start, note, en, es }: Props) {
   const [lang, setLang] = useState<Lang>("en");
   const tabs = useRef<(HTMLButtonElement | null)[]>([]);
@@ -36,28 +40,29 @@ export function Opening({ trail, start, note, en, es }: Props) {
   };
 
   return (
-    <Room ground="void" bleed className={s.room}>
+    <Room ground="void" bleed className={s.place}>
       <div className={s.words}>
         <Crumbs trail={trail} />
-        <h1 className={o.display}>Law firm website design for the client reading at midnight</h1>
+        <h1 className={o.display}>
+          {TITLE.map((line, i) => (
+            <Fragment key={line}>
+              {i ? " " : null}
+              <span>{line}</span>
+            </Fragment>
+          ))}
+        </h1>
         <p className={`${o.lede} ${s.lede}`}>People seldom call a lawyer cold. They read the practice page and the attorney’s bio first, usually on a phone and often late at night. We design and build both, and the form that comes after them.</p>
         <div className={`${o.actions} ${s.actions}`}>
           <Button href={start} size="lg" arrow>
             Start a project
           </Button>
         </div>
+        <p className={`${o.fine} ${s.example}`}>Ivelstone is an example firm.</p>
       </div>
 
       <div className={s.stage} data-stage="">
         <div className={s.scene}>
-          <picture className={s.light}>
-            <source media="(max-width: 699px)" srcSet="/optic/law-firms/night-phone.avif" type="image/avif" />
-            <source media="(max-width: 699px)" srcSet="/optic/law-firms/night-phone.webp" type="image/webp" />
-            <source media="(max-width: 1099px), (max-aspect-ratio: 4/3)" srcSet="/optic/law-firms/night-tall.avif" type="image/avif" />
-            <source media="(max-width: 1099px), (max-aspect-ratio: 4/3)" srcSet="/optic/law-firms/night-tall.webp" type="image/webp" />
-            <source srcSet="/optic/law-firms/night.avif" type="image/avif" />
-            <img src="/optic/law-firms/night.webp" alt="" width={1900} height={1300} fetchPriority="high" />
-          </picture>
+          <Light hour="night" className={s.light} first />
           <div className={s.sheets}>
             {LANGS.map((l) => (
               <div key={l.key} role="tabpanel" id={`open-${l.key}`} aria-labelledby={`open-tab-${l.key}`} lang={l.key} data-on={lang === l.key ? "" : undefined} inert={lang !== l.key} className={s.panel}>

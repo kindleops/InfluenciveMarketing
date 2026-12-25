@@ -27,7 +27,7 @@ const serif = localFont({
  */
 
 const NOTES = {
-  guard: ["Guardrails", "Inputs and outputs are constrained to a schema. Personal data is redacted before it reaches a model."],
+  guard: ["Guardrails", "Inputs and outputs are constrained to a schema. Personal data the model does not need is taken out before it reaches one."],
   source: ["Grounded in your documents", "Answers come from your policies, product docs and records, with the passage cited. No source, no answer."],
   person: ["A person where it matters", "Anything costly, public or irreversible waits for approval, in the tool your team already uses."],
   trace: ["Every run traced", "Each step, tool call, prompt and output is logged, so a wrong answer can be traced to its cause in minutes."],

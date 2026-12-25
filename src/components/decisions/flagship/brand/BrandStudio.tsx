@@ -19,7 +19,7 @@ export function BrandStudio() {
         intro={
           <header className={s.head}>
             <h2 id="studio-title" className={s.h2}>
-              Three companies, three complete identities
+              Three companies, three{"\u00a0"}complete identities
             </h2>
             <div>
               <p className={s.lead}>A tug operator, a tile maker and a concert hall. Pick one and follow it from a single sentence to a mark, a voice, a set of colors and a building.</p>

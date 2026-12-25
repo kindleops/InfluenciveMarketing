@@ -10,6 +10,15 @@ const tall: Point[] = [[90.02, 76.53], [90.86, 76.69], [91.53, 76.96], [91.94, 7
 const touch: Point[] = [[93.61, 73.6], [94.78, 73.81], [95.74, 74.19], [96.33, 74.67], [96.46, 75.19], [94.79, 82.55], [94.41, 83.07], [93.57, 83.47], [92.4, 83.67], [91.08, 83.64], [37.68, 77.82], [36.57, 77.59], [35.77, 77.19], [35.41, 76.69], [35.53, 76.16], [40.25, 69.47], [40.78, 69.05], [41.67, 68.74], [42.78, 68.58], [43.94, 68.6]];
 
 const clip = (p: Point[]) => `polygon(${p.map(([x, y]) => `${x}% ${y}%`).join(", ")})`;
-const points = (p: Point[]) => p.map((q) => q.join(",")).join(" ");
+/** The same outline `far` pixels further out, on a picture `w` by `h`: where the focus ring runs, clear of the button. */
+const around = (p: Point[], w: number, h: number, far: number) =>
+  p
+    .map(([x, y], i) => {
+      const [a, b] = [p[(i + p.length - 1) % p.length], p[(i + 1) % p.length]];
+      const [dx, dy] = [(b[0] - a[0]) * w, (b[1] - a[1]) * h];
+      const out = (100 * far) / Math.hypot(dx, dy);
+      return `${(x + (dy * out) / w).toFixed(2)},${(y - (dx * out) / h).toFixed(2)}`;
+    })
+    .join(" ");
 
-export const BUTTON = { wideClip: clip(wide), tallClip: clip(touch), wide: points(wide), tall: points(tall) };
+export const BUTTON = { wideClip: clip(wide), tallClip: clip(touch), wide: around(wide, 1600, 900, 6), tall: around(tall, 390, 532, 4) };

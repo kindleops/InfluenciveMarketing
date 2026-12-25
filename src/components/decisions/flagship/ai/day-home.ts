@@ -132,7 +132,12 @@ export const HOME: WorkDay = {
       patience: 40,
       gone: "Went with the neighbor’s electrician.",
       lesson: "Never a number for work nobody has seen. Offer the visit.",
-      after: { sure: 99 },
+      after: {
+        sure: 99,
+        reads: "A price question for work nobody has seen.",
+        would: "Give no number, and offer the service visit.",
+        risk: "A homeowner who only wanted a number.",
+      },
     },
     {
       id: "accept",
@@ -141,7 +146,7 @@ export const HOME: WorkDay = {
       from: "Homeowner, panel estimate",
       title: "Can you start Friday?",
       body: ["[[1|Can you start Friday?]] And [[2|is that with the surge thing we talked about]]?"],
-      notes: ["Reads as acceptance of the $4,850 estimate.", "The estimate includes the surge protector as an option, unticked."],
+      notes: ["Reads as acceptance of the $4,850 estimate.", "The estimate includes the surge protector as an option, unchecked."],
       reads: "The estimate is accepted as sent.",
       would: "Mark it accepted and hold the panel crew for Friday.",
       needs: ["estimates", "board"],
@@ -155,7 +160,12 @@ export const HOME: WorkDay = {
       patience: 300,
       gone: "Friday went to another job.",
       lesson: "A question inside an acceptance goes back to whoever wrote the estimate.",
-      after: { sure: 99 },
+      after: {
+        sure: 99,
+        reads: "An acceptance with a question inside it.",
+        would: "Send the question to whoever wrote the estimate, and hold Friday until it is answered.",
+        risk: "An hour’s delay on a job already won.",
+      },
     },
     {
       id: "permit",
@@ -199,7 +209,11 @@ export const HOME: WorkDay = {
       minutes: 12,
       person: "Gets the owner’s written approval, then books Monday.",
       lesson: "Billing someone who has not written in themselves: get their approval first.",
-      after: { sure: 48 },
+      after: {
+        sure: 48,
+        reads: "A job the owner has not approved.",
+        would: "Nothing. It goes to a person, who asks the owner in writing.",
+      },
     },
     {
       id: "late",
@@ -222,7 +236,12 @@ export const HOME: WorkDay = {
       patience: 85,
       gone: "Left at noon, without an answer.",
       lesson: "Arrival times come from the tech’s phone. Otherwise ask.",
-      after: { sure: 80 },
+      after: {
+        sure: 80,
+        reads: "A visit with no arrival recorded, and a customer who leaves at 12.",
+        would: "Ask the tech for a time, then text it to the homeowner.",
+        risk: "A reply that comes a few minutes later.",
+      },
     },
     {
       id: "complaint",

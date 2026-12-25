@@ -1,81 +1,77 @@
 /*
- * The feet of two pages, close up, under one bar of window light. The pages
- * come down out of the dark, and the light lies where the line is.
+ * Two pages of one site, side by side in plain light, close enough to read
+ * their feet. The one colour on them is the marker over the required words.
  */
 .object {
+  --marker: #ffd2b4;
   position: relative;
 }
 .pages {
-  position: relative;
-  isolation: isolate;
   display: grid;
   gap: 10px;
-  overflow: hidden;
-  background: var(--ground);
 }
 .page {
   display: flex;
   flex-direction: column;
-  justify-content: flex-end;
   min-width: 0;
-  height: 11.5rem;
-  padding: 0 var(--edge);
+  padding: 1.1rem var(--edge) 1.35rem;
   overflow: hidden;
   color: #16242b;
   background: #fdfcf8;
+  outline: 1px solid transparent;
 }
-.title {
+.page p {
   margin: 0;
+}
+.site {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  color: rgb(22 36 43 / 0.78);
+  font-size: 0.875rem;
+}
+.site span:first-child {
+  color: #16242b;
   font-family: var(--font-newsreader), Georgia, serif;
-  font-size: 2.125rem;
+  font-size: 1.375rem;
+  letter-spacing: -0.03em;
+}
+.page .title {
+  margin-top: 1rem;
+  font-family: var(--font-newsreader), Georgia, serif;
+  font-size: 2rem;
   font-weight: 450;
-  letter-spacing: -0.036em;
-  line-height: 0.98;
+  letter-spacing: -0.034em;
+  line-height: 1.02;
   text-wrap: balance;
 }
 .lead {
   display: none;
-  max-width: 34ch;
-  margin: 1.1rem 0 0;
-  font-size: 1.125rem;
-  line-height: 1.45;
 }
-.line {
-  margin: 0.75rem 0 0;
-  padding: 0.6rem 0 0.75rem;
-  font-family: var(--font-newsreader), Georgia, serif;
-  font-size: 1.25rem;
-  letter-spacing: -0.016em;
-  line-height: 1.3;
+.foot {
+  margin-top: 1.35rem;
+  padding-top: 0.85rem;
   border-top: 1px solid rgb(22 36 43 / 0.4);
 }
-.who {
-  background: #ffd2b4;
-  box-shadow: 0 0 0 0.16em #ffd2b4;
-  -webkit-box-decoration-break: clone;
-  box-decoration-break: clone;
+.page .place {
+  font-size: 1rem;
+  line-height: 1.5;
 }
-/* On a phone the required line has a line to itself. */
-@media (max-width: 699px) {
-  .who,
-  .place {
-    display: block;
-    width: fit-content;
-  }
+/* Room for both strips of the marker, so the old rule's single line moves nothing. */
+.page .line {
+  min-height: 2.8em;
+  margin-top: 0.3em;
+  font-family: var(--font-newsreader), Georgia, serif;
+  font-size: clamp(1.4375rem, 7.1vw, 1.75rem);
+  letter-spacing: -0.026em;
+  line-height: 1.2;
 }
-.band {
-  position: absolute;
-  inset: 0;
-  z-index: 2;
-  overflow: hidden;
-  pointer-events: none;
-  mix-blend-mode: multiply;
-}
-.band img {
-  width: 100%;
-  max-width: none;
-  height: 100%;
-  object-fit: fill;
+.line span {
+  display: block;
+  width: fit-content;
+  padding: 0.04em 0.24em 0.1em;
+  margin-left: -0.24em;
+  background: var(--marker);
 }
 
 /* ---- The two controls ------------------------------------------------------- */
@@ -105,68 +101,104 @@
 .desk button:hover {
   color: var(--ink);
 }
+.desk button:active {
+  opacity: 0.62;
+}
 .leaves button[aria-pressed="true"] {
   color: var(--ink);
   text-decoration-color: rgb(var(--sky-3));
 }
-.desk .add {
-  color: var(--ink);
-  text-decoration-color: rgb(240 240 248 / 0.4);
-  text-decoration-thickness: 1px;
-}
 
-@media (min-width: 700px) {
+@media (min-width: 43.75em) {
   .pages {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 1.25rem;
   }
   .page {
-    height: clamp(26rem, 19rem + 17vw, 35rem);
-    padding: 0 2.5rem;
+    min-height: clamp(25rem, 20.5rem + 12vw, 34rem);
+    padding: 1.6rem 2.5rem 0;
   }
   .page:first-child {
     padding-left: var(--left);
   }
-  .title {
-    font-size: clamp(2.25rem, 0.4rem + 4.7vw, 5.5rem);
+  .page:last-child {
+    padding-right: var(--left);
   }
-  .lead {
+  .site {
+    font-size: 0.9375rem;
+  }
+  .site span:first-child {
+    font-size: 1.625rem;
+  }
+  .page .title {
+    margin-top: clamp(1.5rem, 0.6rem + 1.9vw, 2.75rem);
+    font-size: clamp(2.125rem, 0.9rem + 3vw, 4.25rem);
+  }
+  .page .lead {
     display: block;
+    max-width: 24em;
+    margin-top: 1rem;
+    font-size: 1.125rem;
+    line-height: 1.45;
+    text-wrap: balance;
+  }
+  .foot {
+    margin-top: auto;
+    padding-block: 1.35rem 1.1rem;
+  }
+  .page .line {
+    font-size: clamp(1.5rem, 0.7rem + 1.75vw, 2.75rem);
   }
   .leaves {
     column-gap: 1.75rem;
-  }
-  .line {
-    min-height: 7.4rem;
-    margin-top: 2.5rem;
-    padding: 1.35rem 0 0;
-    font-size: clamp(1.375rem, 1rem + 0.95vw, 1.75rem);
-  }
-  .band img {
-    height: 150%;
   }
   .desk {
     grid-template-columns: minmax(0, 1fr) auto;
   }
 }
-@media (min-width: 1180px) {
-  .title {
-    max-width: 13ch;
+
+/* ---- The template writes ------------------------------------------------------ */
+@keyframes write {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+.object[data-arm] .line span {
+  clip-path: inset(0 100% 0 0);
+}
+.object:is([data-in], [data-used]) .line span {
+  animation: write var(--m-transform) var(--e-camera) 260ms backwards;
+}
+.object:is([data-in], [data-used]) .page:last-child .line span {
+  animation-delay: 420ms;
+}
+/* The second strip follows the first, as a hand would write it. */
+.object:is([data-in], [data-used]) .line span + span {
+  animation-delay: 680ms;
+}
+.object:is([data-in], [data-used]) .page:last-child .line span + span {
+  animation-delay: 840ms;
+}
+@media (prefers-reduced-motion: reduce) {
+  .object .line span {
+    animation: none !important;
+  }
+  .desk button {
+    transition: none;
   }
 }
 
-/* ---- The light comes down the pages and stops at the line ------------------------ */
-@media (min-width: 700px) {
-  .object[data-arm] .band img {
-    translate: 0 -33.333%;
+/* Forced colors: the marker is the system's, and one page is underlined. */
+@media (forced-colors: active) {
+  .line span {
+    forced-color-adjust: none;
+    color: HighlightText;
+    background: Highlight;
   }
-  .object[data-in] .band img {
-    transition: translate var(--m-cinematic) var(--e-camera);
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .band img,
-  .desk button {
-    transition: none !important;
+  .leaves button:not([aria-pressed="true"]) {
+    text-decoration-line: none;
   }
 }

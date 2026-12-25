@@ -46,7 +46,10 @@
 }
 .h1 span {
   display: block;
-  color: var(--text-tone-solid);
+}
+/* Short sentences that share a line and never break inside. */
+.h1 .whole {
+  display: inline-block;
 }
 .lead {
   grid-area: lead;

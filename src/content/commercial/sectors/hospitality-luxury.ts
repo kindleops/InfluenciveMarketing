@@ -23,11 +23,11 @@ export const hospitalityLuxury: IndustryPage = {
       "Guests judge a property by its website, its replies and whether anyone remembers them the second time. We build hospitality and luxury marketing around that: direct relationships instead of rented ones, preferences carried from inquiry to return visit, and an editorial presence that feels like the place itself.",
   },
   context: {
-    heading: "Four businesses that sell an experience before anyone has had it.",
+    heading: "Four businesses that sell an experience before anyone has had it",
     body: [
       "A boutique hotel competes with chains that have loyalty programs and with online travel agencies that rank above it for its own name. A private club sells belonging, not rooms, so the application matters more than the click and discretion matters more than reach. A luxury travel company sells itineraries that are planned in conversation over weeks. A premium brand protects its price by refusing to discount, which leaves service, story and private client attention to do the persuading. Each needs a different plan, but all four are bought on trust before the experience can be tried.",
       "The common economic problem is intermediation. Online travel agencies and marketplaces bring guests a property could not reach alone, and they take a commission on every booking and keep the relationship. A guest who booked through an agency arrives as a stranger: the property often has no consented email address, no record of what they liked and no easy way to invite them back. Growing direct share is less about fighting the agencies than about making the direct path the better one, with a fast booking engine, clear total prices, something only direct guests receive and a team that answers inquiries quickly.",
-      "The rules around pricing and guest data differ by country and change: how a total price and mandatory fees must be shown, what a distribution contract may say about the rates a house offers on its own site, and what consent a guest's email and preference notes need. A property settles those with its own counsel, for the places it sells to, before a booking flow or a campaign is built. Dietary, medical and accessibility notes deserve stricter care than a mailing list in any case. We plan campaigns, booking flows and guest profiles around those answers from the first week.",
+      "The rules around pricing and guest data differ by country and change: how a total price and mandatory fees must be shown, what a distribution contract may say about the rates a house offers on its own site, and what consent a guest’s email and preference notes need. A property settles those with its own counsel, for the places it sells to, before a booking flow or a campaign is built. Dietary, medical and accessibility notes deserve stricter care than a mailing list in any case. We plan campaigns, booking flows and guest profiles around those answers from the first week.",
     ],
   },
   challenges: [
@@ -39,7 +39,7 @@ export const hospitalityLuxury: IndustryPage = {
     {
       title: "Preferences that are captured, then lost",
       detail:
-        "The arrival time sits in an email, the allergy note in the restaurant system and the room preference in someone's memory. Without one guest profile, the second stay starts from nothing.",
+        "The arrival time sits in an email, the allergy note in the restaurant system and the room preference in someone’s memory. Without one guest profile, the second stay starts from nothing.",
     },
     {
       title: "A website that undersells the property",
@@ -58,10 +58,10 @@ export const hospitalityLuxury: IndustryPage = {
     },
   ],
   channels: [
-    { channel: "Editorial website and booking engine", role: "The property's own voice, fast on a phone and generous on a large screen, with total prices shown and a booking path that never feels handed off." },
+    { channel: "Editorial website and booking engine", role: "The property’s own voice, fast on a phone and generous on a large screen, with total prices shown and a booking path that never feels handed off." },
     { channel: "Guest profiles and CRM", role: "One record per guest holding consented contact details, stays, spend and preferences, so the team and every message can use what is already known." },
     { channel: "Pre-arrival and post-stay email", role: "Arrival details, requests and itineraries before the stay; a personal thank-you, a reason to return and a private offer after it." },
-    { channel: "Metasearch and brand search", role: "Visible with a direct rate where travelers compare prices, and present on searches for the property's own name so agencies do not collect that demand." },
+    { channel: "Metasearch and brand search", role: "Visible with a direct rate where travelers compare prices, and present on searches for the property’s own name so agencies do not collect that demand." },
     { channel: "Organic search and editorial content", role: "Destination guides, seasonal stories and pages for weddings, private events and buyouts that answer what planners and travelers actually search for." },
     { channel: "Paid social and partnerships", role: "Image-led creative to reach new guests who resemble the best existing ones, plus collaborations with aligned brands and writers rather than mass reach." },
     { channel: "Online travel agencies", role: "Kept as distribution where they fill rooms the direct channel cannot, judged on net revenue after commission rather than on volume alone." },

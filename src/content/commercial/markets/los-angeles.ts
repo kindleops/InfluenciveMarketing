@@ -4,7 +4,7 @@ export const losAngeles: LocationPage = {
   slug: "los-angeles",
   metaTitle: "Los Angeles Marketing Agency for High-Ticket Brands",
   metaDescription:
-    "Growth partner for Los Angeles companies: paid media, search and web built for a crowded creative market and California's pricing and renewal rules.",
+    "Growth partner for Los Angeles companies: paid media, search and web built for a crowded creative market and California’s pricing and renewal rules.",
   primaryQuery: "los angeles marketing agency",
   secondaryQueries: [
     "marketing agency in los angeles",
@@ -12,7 +12,7 @@ export const losAngeles: LocationPage = {
     "los angeles ppc agency",
     "los angeles growth marketing agency",
   ],
-  updated: "2026-09-29",
+  updated: "2026-12-24",
   city: "Los Angeles",
   region: "California",
   regionCode: "CA",
@@ -22,7 +22,7 @@ export const losAngeles: LocationPage = {
   area: "West",
   hero: {
     eyebrow: "Los Angeles · California",
-    title: ["A city fluent in advertising.", "Buyers who see straight through it."],
+    title: ["Los Angeles marketing for buyers", "who see through advertising"],
     lead:
       "Angelenos grew up next to the entertainment business, and they notice when marketing is performing instead of informing. For Los Angeles companies, we build the search, paid media and site work that turns a crowded, creative market into qualified demand — creative that holds its own in the feed, and numbers that hold up afterward.",
   },
@@ -78,17 +78,17 @@ export const losAngeles: LocationPage = {
     {
       title: "Advertised prices must include mandatory fees",
       detail:
-        "Since mid-2024 California has banned drip pricing: a displayed price has to include every mandatory charge, with narrow exceptions such as government taxes and shipping. Ads, product pages and checkout for DTC brands, venues and hospitality need to show the same all-in number.",
+        "Since mid-2024 California has banned drip pricing: a displayed price has to include every mandatory charge, with narrow exceptions such as government taxes and shipping. Ads, product pages and checkout for DTC brands, event venues and hotels need to show the same all-in number. Restaurants and bars may add a mandatory fee if it is clearly displayed wherever prices are shown.",
     },
     {
       title: "Subscriptions and memberships",
       detail:
-        "The state's automatic renewal law requires clear renewal terms before purchase, affirmative consent and a straightforward way to cancel online. Replenishment boxes, clinic membership plans and creator-led subscriptions all sit inside it, and recent amendments tightened consent and cancellation further.",
+        "The state’s automatic renewal law requires clear renewal terms before purchase, affirmative consent and a straightforward way to cancel online. Replenishment boxes, clinic membership plans and creator-led subscriptions all sit inside it, and recent amendments tightened consent and cancellation further.",
     },
     {
       title: "Real estate license numbers on marketing",
       detail:
-        "California licensees must show their name and Department of Real Estate license number on first-point-of-contact materials, which reaches ads and many digital placements. Short-form social and search ads need a plan for where that line lives.",
+        "California licensees must show their name, their Department of Real Estate license number and the responsible broker’s name on first-point-of-contact materials, which reaches ads and many digital placements. Short-form social and search ads need a plan for where that line lives.",
     },
     {
       title: "Health advertising and outcome claims",
@@ -111,7 +111,7 @@ export const losAngeles: LocationPage = {
   howWeWork: {
     heading: "An engagement paced like a production calendar.",
     body: [
-      "Los Angeles businesses tend to run on launches, drops and shoot days, so the engagement is planned the same way. Working hours sit inside the Pacific workday. A weekly working session walks through what's live, what's being tested and what the next creative batch needs, and a written update lands every Friday with spend, results and the one or two calls we need you to make. Launch dates are set against your content calendar, product drops and production schedule rather than the other way round.",
+      "Los Angeles businesses tend to run on launches, drops and shoot days, so the engagement is planned the same way. Working hours sit inside the Pacific workday. A weekly working session walks through what’s live, what’s being tested and what the next creative batch needs, and a written update lands every Friday with spend, results and the one or two calls we need you to make. Launch dates are set against your content calendar, product drops and production schedule rather than the other way round.",
       "Approvals flow through one named owner on your side — often a founder, brand lead or marketing director — with a clear line between what we adjust on our own, such as bids, budget shifts between ad sets and retiring tired creative, and what needs your sign-off, such as new claims, pricing or anything a medical or real estate board would read. We slot in beside your in-house designers, creators and editors, write the briefs they shoot from and send performance back to them. Monthly reviews look at contribution by channel and neighborhood; quarterly reviews reset budget, offers and the creative themes worth another season.",
     ],
   },

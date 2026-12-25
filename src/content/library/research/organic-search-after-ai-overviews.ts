@@ -17,7 +17,7 @@ export const aiOverviews: Research = {
   ],
   topic: "organic",
   published: "2026-09-29",
-  updated: "2026-09-29",
+  updated: "2026-12-24",
   format: "analysis",
   number: 3,
   keyPoints: [
@@ -46,7 +46,7 @@ export const aiOverviews: Research = {
     ] } },
 
     { type: "h2", text: "What didn't change" },
-    { type: "p", text: "The answer is new. The supply chain behind it is not. Google's documentation on AI features says the same foundations apply: a page has to be indexed and eligible to appear with a snippet to be shown as a supporting link, and there is no separate technical requirement to qualify. The snippet controls a site already uses, such as nosnippet and max-snippet, also govern how its content can appear in these features." },
+    { type: "p", text: "The answer is new. The supply chain behind it is not. Google's documentation on AI features says the same foundations apply: a page has to be indexed and eligible to appear with a snippet to be shown as a supporting link, and the site has to be included in generative AI features in Search Console, which is the default. The snippet controls a site already uses, such as nosnippet and max-snippet, still govern how its content can appear in these features, and that Search Console setting can take a whole site out of them." },
     { type: "p", text: "So the things that decided visibility before still decide it now. A site that search engines can crawl and render. A clear structure, where each important question has one obvious page. Content written by people who know the subject, with evidence a system can pick up on. None of that became less important. It became the price of being a source at all." },
     { type: "p", text: "Buyers didn't change either. Someone comparing vendors, checking pricing or ready to book still wants to see the page. And when a searcher types your company's name, no summary replaces the visit. That demand is worth more now, because it is the traffic least exposed to the new page." },
     { type: "table", caption: "What changed and what didn't", columns: ["Area", "What changed", "What didn't"], rows: [
@@ -70,7 +70,7 @@ export const aiOverviews: Research = {
 
     { type: "h2", text: "Measure it in a way that survives the new page" },
     { type: "p", text: "A falling organic sessions line is no longer enough to judge a program. It may mean the work is failing. It may mean informational clicks are being absorbed while the queries that matter are growing. You need to see which." },
-    { type: "p", text: "Google's documentation says traffic from its AI features is counted within the ordinary Search Console performance data, not reported as a separate line. That means you can't isolate it directly, but you can segment around it. The useful cuts are these." },
+    { type: "p", text: "Search Console now has a separate generative AI performance report. Since December 2026 it shows clicks as well as impressions from AI Overviews and AI Mode, by page, country and device. The same visits still count in the main performance report, and the AI report does not list individual queries, so segment the main report as well. The useful cuts are these." },
     { type: "list", items: [
       "Search Console clicks and impressions by query class: branded, commercial, simple informational, complex informational. Tag queries with regular-expression filters and track each class on its own.",
       "Branded search volume over time. It is the clearest signal that the market knows your name, and it is the demand least exposed to AI answers.",
@@ -84,7 +84,7 @@ export const aiOverviews: Research = {
     { type: "h2", text: "Content that can't be summarized away" },
     { type: "p", text: "A summary replaces what is common to many pages. It can't replace what exists on only one. The test for any piece is simple: if a system condensed every page on this topic into one paragraph, would anything on ours survive that isn't elsewhere?" },
     { type: "list", items: [
-      "Original data. Numbers you collected, with the method shown. A summary can cite them but has to credit where they came from.",
+      "Original data. Numbers you collected, with the method shown. A summary can repeat the headline figure, but a reader who needs the method still has to open your page.",
       "Tools. Calculators, templates, checkers. The value is in using them, which happens on the page.",
       "Opinions with evidence. A clear position on a contested question, with the reasoning laid out. Consensus gets summarized; a well-argued view gets cited and read.",
       "Deep comparisons. Side-by-side detail on options a buyer is choosing between, including where each one is the wrong fit.",
@@ -106,8 +106,8 @@ export const aiOverviews: Research = {
   ],
   faqs: [
     { q: "Do AI Overviews reduce organic traffic?", a: "For many simple informational queries, yes: the answer is shown on the results page and fewer people click through. Commercial and branded queries are far less exposed, because the searcher still needs to visit a page to compare, buy or log in. The overall effect on a site depends on its mix of query types." },
-    { q: "How do I get my site cited in AI Overviews?", a: "Google's guidance is that there are no special technical requirements beyond ordinary search eligibility: the page has to be indexed and able to show a snippet. In practice, pages that are crawlable, clearly structured and genuinely expert on a specific question are the ones selected as sources. No one can promise a citation." },
-    { q: "Can I see AI Overview traffic in Google Search Console?", a: "Not as its own line. Google's documentation says clicks and impressions from AI features are included in the standard performance report. The practical approach is to segment queries by type and watch how clicks and impressions move within each segment." },
+    { q: "How do I get my site cited in AI Overviews?", a: "Google's guidance starts from ordinary search eligibility: the page has to be indexed and able to show a snippet. The site also has to be included in generative AI features in Search Console, which is the default setting. In practice, pages that are crawlable, clearly structured and genuinely expert on a specific question are the ones selected as sources. No one can promise a citation." },
+    { q: "Can I see AI Overview traffic in Google Search Console?", a: "Yes. The generative AI performance report, open to every site since August 2026, shows impressions and, since December 2026, clicks from AI Overviews and AI Mode together, by page, country and device. It does not list individual queries, and the same clicks also count in the standard performance report, so keep segmenting queries by type there and watch how each segment moves." },
   ],
   related: {
     services: ["seo", "content-marketing", "marketing-analytics"],

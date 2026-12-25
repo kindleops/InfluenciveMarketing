@@ -10,57 +10,57 @@ export const process: Stage[] = [
   {
     index: "01",
     name: "Diagnose",
-    line: "Find the constraint before designing anything.",
+    line: "Find what is holding the business back before designing anything.",
     detail:
-      "Stakeholder and customer interviews, analytics and funnel review, technical audit and competitive teardown. We look for the one or two constraints that limit everything else.",
+      "Interviews with your team and your customers, a review of the analytics and the funnel, a technical audit and a look at competitors. We are after the one or two constraints that limit everything else.",
     outputs: ["Diagnostic report", "Opportunity map", "Baseline metrics"],
   },
   {
     index: "02",
     name: "Architect",
-    line: "Design the system on paper first.",
+    line: "Plan it on paper first.",
     detail:
-      "Positioning, information architecture, measurement plan and technical approach — decided together, so brand, experience and data fit before a pixel is drawn.",
-    outputs: ["System blueprint", "Measurement plan", "Roadmap & sequencing"],
+      "Positioning, information architecture, measurement and technical approach are decided together, so brand, experience and data fit before anything is drawn.",
+    outputs: ["System blueprint", "Measurement plan", "Roadmap"],
   },
   {
     index: "03",
     name: "Design",
-    line: "Make it unmistakable, then make it usable.",
+    line: "Draw it, then try it with the people who will use it.",
     detail:
-      "Identity, interface and content designed as a system. Every decision is traceable to the architecture and tested with real users where it matters.",
+      "Identity, interface and content are designed as one set. Every decision can be traced to the plan, and the ones that matter are tested with real users.",
     outputs: ["Design system", "Key journeys", "Prototype"],
   },
   {
     index: "04",
     name: "Build",
-    line: "Engineered to the same standard as it is designed.",
+    line: "Release a working piece every week.",
     detail:
-      "Production front-end, CMS, integrations and automation, shipped in weekly increments with performance budgets, accessibility and analytics built in — not bolted on.",
+      "Production front end, CMS, integrations and automation, in weekly increments. Performance budgets, accessibility and analytics are part of the work from the first one.",
     outputs: ["Production release", "Component library", "Integrations"],
   },
   {
     index: "05",
     name: "Launch",
-    line: "A launch is a controlled experiment.",
+    line: "Roll it out in stages.",
     detail:
-      "Staged rollout, QA across devices, redirect and search migration, and a monitoring plan. Launch day is quiet because the work happened before it.",
-    outputs: ["Launch plan", "Migration & QA", "Live dashboards"],
+      "Checks across devices, redirects and search migration, and a monitoring plan. Launch day is quiet because the work happened before it.",
+    outputs: ["Launch plan", "Migration and checks", "Live dashboards"],
   },
   {
     index: "06",
     name: "Optimize",
-    line: "Evidence over opinion, every week.",
+    line: "Test changes and write down what each one showed.",
     detail:
-      "Experimentation across pages, offers, creative and lifecycle. Results feed a shared library so learning compounds instead of disappearing into slide decks.",
+      "Experiments across pages, offers, creative and lifecycle. Results go into one shared library, so the next test starts from what the last one found.",
     outputs: ["Experiment backlog", "Results library", "Monthly review"],
   },
   {
     index: "07",
     name: "Scale",
-    line: "Extend what works. Automate what repeats.",
+    line: "Extend what works and automate what repeats.",
     detail:
-      "New channels, markets and automations layered onto a system that already works — with the documentation and ownership your team needs to run it without us.",
+      "New channels, markets and automations on a base that already works, with the documentation and ownership your team needs to run it without us.",
     outputs: ["Scale roadmap", "Automation layer", "Team enablement"],
   },
 ];

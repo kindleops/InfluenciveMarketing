@@ -5,8 +5,7 @@ import hero from "@/components/bench/eng/hero.module.css";
 import lower from "@/components/bench/eng/lower.module.css";
 import { Index, Queries } from "@/components/bench/seo/Lower";
 import seoLower from "@/components/bench/seo/lower.module.css";
-import { CloseLight, Page, rise } from "@/components/kit/Kit";
-import kit from "@/components/kit/kit.module.css";
+import { CloseLight, Headline, Page, rise } from "@/components/kit/Kit";
 import { GlowFrame } from "@/components/premium/Premium";
 import pm from "@/components/premium/premium.module.css";
 import { JsonLd } from "@/components/seo/JsonLd";
@@ -31,7 +30,8 @@ import s from "./shell.module.css";
  */
 type Props = {
   slug: string;
-  h1: [string, string];
+  /** One sentence, no period. */
+  h1: string;
   lead: string;
   aside: { label: string; href: string };
   demo: ReactNode;
@@ -70,12 +70,7 @@ export function Shell({ slug, h1, lead, aside, demo, light = "right", close, chi
           <span className={s.light} aria-hidden="true" />
           <div className={hero.wrap}>
             <h1 id="bench-title" className={hero.h1}>
-              <span className={`${pm.rise} ${pm.ink}`} style={rise(0)}>
-                {h1[0]}
-              </span>{" "}
-              <span className={`${pm.rise} ${kit.tone} ${s.tone}`} style={rise(1)}>
-                {h1[1]}
-              </span>
+              <Headline text={h1} />
             </h1>
             <p className={`${hero.lead} ${pm.rise} ${s.lead}`} style={rise(2)}>
               {lead}

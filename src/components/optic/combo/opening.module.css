@@ -1,43 +1,67 @@
 /*
- * The opening. The law firm's own pages, live text and all, laid over a
- * rendered photograph of blank paper on a wall at night: the pages multiply
- * with the light that falls on the paper, so they take its shadows. The
- * scene is laid out in its own units and scaled by --k; every number here
- * is the same number in the render's scene file.
+ * The opening, and the close that comes back to it. The law firm's own pages,
+ * live text and all, laid over a rendered photograph of blank paper on a wall:
+ * the pages multiply with the light that falls on the paper, so they take its
+ * shadows. The scene is laid out in its own units and scaled by --k; every
+ * number here is the same number in the render's scene file.
  */
-.room {
+.place.place {
   /* Not clip: accessibility checkers read past it, and take the pages below the edge for the wall's background. */
   overflow: hidden;
-  /* The widest line of the headline, and the air after it: the pages take what is left, and stay whole on a short window. */
+  /* The widest line of the headline (7.71em), and the air after it: the pages take what is left, and stay whole on a short window. */
   --left: max(var(--edge), calc((100vw - var(--wide)) / 2));
-  --fit-w: calc(100vw - var(--left) - 6.2 * var(--t-display) - 3.25rem);
+  --head: min(0.375rem + 4.8vw, 10.5svh, 6.75rem);
+  --fit-w: calc(100vw - var(--left) - 7.71 * var(--head) - 2.75rem);
   --fit-h: 100svh;
   --k: min(tan(atan2(var(--fit-w), 860px)), tan(atan2(var(--fit-h), 980px)));
+  /* Where the page's own question ends, just above the first line of its list. */
+  --asked: calc(var(--k) * 938px + max(0px, 82px - 88px * var(--k)));
+  /* The last edge of the pages falls between two lines of that list, never through one. */
+  min-height: calc(var(--asked) + round(up, max(0px, 100svh - var(--asked)), var(--k) * 101px));
 }
 
 /* ---- The words ----------------------------------------------------------- */
 .words {
   position: relative;
   z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
   width: min(100% - 2 * var(--edge), var(--wide));
   min-height: 100svh;
   margin-inline: auto;
-  padding: calc(4.5rem + 8.5svh) 0 4rem;
+  padding: calc(4.5rem + 9svh) 0 1.75rem;
   pointer-events: none;
 }
 .words > * {
-  max-width: 600px;
   pointer-events: auto;
 }
-.words h1 {
-  margin-top: 0.1em;
+:global([data-spaced]) .place.place {
+  --loose: 0.68;
 }
+.words h1 {
+  margin-top: 0.12em;
+  font-size: calc(var(--head) * var(--loose, 1));
+}
+/* Three lines at every size, whichever font is there to draw them. */
+.words h1 span {
+  display: block;
+  white-space: nowrap;
+}
+/* Balanced lines fall alike in the stand-in font and in Inter. */
 .words .lede {
-  max-width: 36ch;
+  max-width: 24em;
   margin-top: clamp(1.1rem, 0.8rem + 1vw, 1.75rem);
+  text-wrap: balance;
 }
 .words .actions {
   margin-top: clamp(1.5rem, 1.1rem + 1.3vw, 2.25rem);
+}
+/* The caption of the whole picture, at its foot. */
+.words .example {
+  margin-top: auto !important;
+  padding-top: 1.5rem;
+  color: rgb(240 240 248 / 0.74);
 }
 
 /* ---- The scene ------------------------------------------------------------ */
@@ -78,11 +102,11 @@
 }
 .light {
   position: absolute;
-  top: 0;
+  top: -60px;
   left: -300px;
   width: 1900px;
   max-width: none;
-  height: 1300px;
+  height: 1360px;
   -webkit-mask: linear-gradient(90deg, transparent, #000 300px);
   mask: linear-gradient(90deg, transparent, #000 300px);
 }
@@ -130,6 +154,11 @@
   --x: 740px;
   --y: 300px;
   --s: 0.86;
+  /* It stands a little off the page behind: a dark line where they meet, and the shade it keeps. The sheets multiply, so the shade falls on lit paper and is lost on the wall. */
+  box-shadow:
+    0 0 2px rgb(34 24 58 / 0.62),
+    0 -4px 12px rgb(34 24 58 / 0.3),
+    0 -16px 54px -6px rgb(34 24 58 / 0.46);
 }
 /* The site's own language switch, in the gap of its own header. */
 .langs {
@@ -163,14 +192,17 @@
 .langs button:focus-visible {
   outline-color: #2d4a5a;
 }
+/* In the open corner of the page: clear of the question beside it. */
 .note {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
   position: absolute;
-  top: 752px;
-  left: 1190px;
+  top: 748px;
+  left: 1232px;
   z-index: 3;
   display: block;
-  width: 340px;
-  height: 208px;
+  width: 314px;
+  height: 214px;
   padding: 26px 28px 0;
   color: #2b1710;
   background: #ffd2b4;
@@ -198,28 +230,138 @@
   outline: 2px solid #2b1710;
   outline-offset: -8px;
 }
+/* A finger has no hover: the answer is under it. */
+a.note:active {
+  background: #f7c09c;
+}
+.langs button:active {
+  opacity: 0.6;
+}
+/* The front page lies over the rest of this one. What nobody can see is not painted: a browser would take its photograph for the largest of all. */
+.sheet[data-at="back"] > [data-page] > [data-block="head"] ~ * {
+  visibility: hidden;
+}
+/* The Spanish question is longer; it still keeps to one line, as the English one does. */
+.sheet[data-at="back"] > [data-page] [data-block="head"] > b {
+  white-space: nowrap;
+}
+.panel[lang="es"] .sheet[data-at="back"] > [data-page] [data-block="head"] > b {
+  font-size: 54px;
+}
+
+/* ---- The close: the same place, and it is morning --------------------------- */
+.close.close.close {
+  --ground: #08080b;
+  /* The words lie on a lit wall here, so they are a shade stronger than elsewhere. */
+  --ink-2: rgb(248 246 255 / 0.94);
+  padding-block: clamp(6.5rem, 3rem + 11svh, 10rem) 5rem;
+}
+/* The wall stands where the sky would. */
+.close > :first-child {
+  display: none;
+}
+.close > :last-child {
+  position: relative;
+  z-index: 2;
+  pointer-events: none;
+}
+.close > :last-child > * {
+  pointer-events: auto;
+}
+.close > :last-child h2 {
+  max-width: 6.4em !important;
+  font-size: var(--head);
+}
+.close > :last-child p {
+  max-width: 21em;
+}
+/* Both hours in one frame, which comes up out of the dark above and beside it. */
+.hours {
+  position: absolute;
+  top: -60px;
+  left: -300px;
+  width: 1900px;
+  height: 1360px;
+  -webkit-mask:
+    linear-gradient(90deg, transparent, #000 300px),
+    linear-gradient(180deg, transparent 60px, #000 320px);
+  -webkit-mask-composite: source-in;
+  mask:
+    linear-gradient(90deg, transparent, #000 300px) intersect,
+    linear-gradient(180deg, transparent 60px, #000 320px);
+}
+.hours .light {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  -webkit-mask: none;
+  mask: none;
+}
+/* Morning comes in at the top and down the wall. */
+.hours .dawn {
+  -webkit-mask: linear-gradient(165deg, #000 40%, transparent 62%) 0 0 / 100% 300% no-repeat;
+  mask: linear-gradient(165deg, #000 40%, transparent 62%) 0 0 / 100% 300% no-repeat;
+}
+.done {
+  visibility: hidden;
+  opacity: 0;
+}
+.stage[data-arm] .dawn {
+  -webkit-mask-position: 0 100%;
+  mask-position: 0 100%;
+}
+.stage[data-arm] .done {
+  visibility: visible;
+  opacity: 1;
+}
+.stage[data-in] .dawn {
+  transition:
+    -webkit-mask-position 2200ms var(--e-camera) 200ms,
+    mask-position 2200ms var(--e-camera) 200ms;
+}
+.stage[data-in] .done {
+  transition:
+    opacity 700ms var(--e-fade) 1000ms,
+    visibility 0s 1700ms;
+}
 
 /* ---- Upright: the words, then the pages under them ------------------------- */
-@media (max-width: 1099px), (max-aspect-ratio: 4/3) {
-  .room {
+@media (max-width: 68.6875em), (max-aspect-ratio: 4/3) {
+  .place.place {
+    --head: min(1rem + 8vw, 6.75rem);
     --fit-w: 100vw;
     --k: tan(atan2(var(--fit-w), 820px));
+    min-height: 0;
   }
   .words {
     min-height: 0;
-    padding: 7rem 0 2.5rem;
-  }
-  .words > * {
-    max-width: 48rem;
+    padding: 6.5rem 0 2.25rem;
   }
   .words .lede {
-    max-width: 46ch;
-    text-wrap: balance;
+    max-width: 32em;
+  }
+  .words .example {
+    padding-top: 1.25rem;
   }
   .stage {
     position: relative;
     inset: auto;
     height: calc(var(--k) * 780px);
+  }
+  .close.close.close {
+    padding-block: 7rem 0;
+  }
+  .close .stage {
+    order: 1;
+    margin-top: 2.25rem;
+  }
+  .hours {
+    top: -260px;
+    left: 0;
+    width: 820px;
+    height: 1040px;
+    -webkit-mask: linear-gradient(180deg, transparent, #000 260px);
+    mask: linear-gradient(180deg, transparent, #000 260px);
   }
   .scene {
     top: 0;
@@ -255,34 +397,64 @@
     --y: 236px;
     --s: 0.79;
   }
+  /* The front page would cut through the one line, and the frame through the other: both wait outside. */
+  .sheet[data-at="back"] > [data-page] [data-block="head"] > p {
+    visibility: hidden;
+  }
+  .sheet[data-at="front"] > [data-page] [data-block="cards"] {
+    margin-top: 72px;
+  }
   .langs {
     top: 236px;
     left: 184px;
     height: 66px;
   }
   .note {
-    top: 590px;
-    left: 470px;
-    width: 320px;
-    height: 186px;
+    top: 582px;
+    left: 496px;
+    width: 300px;
+    height: 190px;
     padding: 22px 26px 0;
   }
   .noteText {
     font-size: 20.5px;
   }
 }
-@media (max-width: 699px) {
-  .room {
-    --k: tan(atan2(var(--fit-w), 390px));
-  }
-  .words .lede {
-    text-wrap: pretty;
+/* A phone on its side: the whole headline, and the start of what follows it. */
+@media (min-width: 43.75em) and (max-width: 68.6875em) and (max-height: 31.25em) {
+  .place.place {
+    --head: 3.4rem;
   }
   .words {
-    padding: 5rem 0 0.75rem;
+    padding-top: 5.5rem;
+  }
+}
+@media (max-width: 43.6875em) {
+  .place.place {
+    --head: min(2.625rem, (100vw - 2 * var(--edge)) / 7.9);
+    --k: tan(atan2(var(--fit-w), 390px));
+  }
+  .words {
+    padding: 5rem 0 0.5rem;
+  }
+  .words .example {
+    padding-top: 0.75rem;
   }
   .stage {
     height: calc(var(--k) * 492px);
+  }
+  .close.close.close {
+    padding-top: 4.5rem;
+  }
+  .close .stage {
+    margin-top: 0;
+  }
+  .hours {
+    top: -200px;
+    width: 390px;
+    height: 692px;
+    -webkit-mask: linear-gradient(180deg, transparent, #000 200px);
+    mask: linear-gradient(180deg, transparent, #000 200px);
   }
   .scene {
     width: 390px;
@@ -346,10 +518,39 @@
   }
 }
 
+/* Under this width one more word would fit in one font and not in the other. */
+@media (max-width: 23.9375em) {
+  .words .lede {
+    max-width: 18.2em;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .panel,
   .langs button,
-  .noteText {
+  .noteText,
+  .stage :is(.dawn, .done) {
     transition: none;
+  }
+}
+
+/* Forced colors: the pages stand on the system's own ground, without the light, and one language is underlined. */
+@media (forced-colors: active) {
+  .light,
+  .hours {
+    display: none;
+  }
+  .sheets {
+    mix-blend-mode: normal;
+  }
+  .sheet > [data-page] {
+    background: Canvas;
+    outline: 1px solid CanvasText;
+  }
+  .note {
+    outline: 1px solid LinkText;
+  }
+  .langs button:not([aria-selected="true"]) {
+    text-decoration-line: none;
   }
 }

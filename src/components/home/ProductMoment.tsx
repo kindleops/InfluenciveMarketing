@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
+import { useCallback, useEffect, useRef, useState, type CSSProperties, type MouseEvent, type ReactNode } from "react";
 import o from "@/components/optic/optic.module.css";
 import { prefersReducedMotion as still } from "@/lib/motion";
 import s from "./product.module.css";
@@ -23,7 +23,7 @@ type At = 0 | 1 | 2;
 const SLIPS: { kind: string; title: string; note: string; zone: Zone; now: string }[] = [
   { kind: "Email", title: "Re: re: re: launch dates?", note: "14 replies, 5 people", zone: "time", now: "A launch date on the timeline" },
   { kind: "Sheet", title: "Q4 tracker (FINAL v3)", note: "Last edited by someone", zone: "work", now: "Live progress on every workstream" },
-  { kind: "Chat", title: "can someone approve the ads", note: "Unanswered for 2 days", zone: "ask", now: "A decision with an owner and a due date" },
+  { kind: "Chat", title: "can someone approve the ads", note: "Unanswered for 2 days", zone: "ask", now: "A decision with an owner and a due\u00a0date" },
   { kind: "Drive", title: "Creative_round2_new.zip", note: "Which one is current?", zone: "files", now: "One current version, attached to it" },
   { kind: "Meeting", title: "Weekly status", note: "60 minutes to learn what changed", zone: "status", now: "Status that updates from the work" },
 ];
@@ -142,7 +142,10 @@ export function ProductMoment({ children }: { children: ReactNode }) {
     if (at[i] === 0) send(i);
     else setFocus(SLIPS[i].zone);
   };
-  const approve = () => {
+  const foot = useRef<HTMLDivElement>(null);
+  const approve = (e: MouseEvent<HTMLButtonElement>) => {
+    // The button goes with the approval: a keyboard keeps its place, on the answer.
+    if (e.currentTarget.matches(":focus-visible")) requestAnimationFrame(() => foot.current?.focus({ preventScroll: true }));
     taken.current = true;
     setPlaying(false);
     put(2, 2);
@@ -264,7 +267,7 @@ export function ProductMoment({ children }: { children: ReactNode }) {
                 <span style={{ gridColumn: "2 / span 4" }} data-c={approved ? "done" : "need"}>
                   Ad set
                 </span>
-                <span style={{ gridColumn: "4 / span 4", gridRow: 2 }} data-c="need">
+                <span style={{ gridColumn: "5 / span 4", gridRow: 2 }} data-c="need">
                   Photo selects
                 </span>
                 <span className={s.launch} style={{ gridColumn: "8 / span 4" }} data-c="launch">
@@ -295,7 +298,7 @@ export function ProductMoment({ children }: { children: ReactNode }) {
                     </span>
                   </span>
                 </p>
-                <div className={s.askFoot} role="status">
+                <div ref={foot} className={s.askFoot} role="status" tabIndex={approved ? -1 : undefined}>
                   {approved ? (
                     <span className={s.done}>
                       <svg width="14" height="14" viewBox="0 0 12 12" aria-hidden="true">

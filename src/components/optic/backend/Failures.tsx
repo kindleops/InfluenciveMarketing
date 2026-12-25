@@ -52,8 +52,8 @@ export function Failures({ title }: { title: string }) {
             <div key={f.key} {...film.panelProps(i)} className={s.act}>
               <Source f={f} b={b} />
               <div className={s.outcome}>
-                <p className={`${s.verdict} ${o.num}`} data-bad={v.bad ? "" : undefined}>
-                  {v.text}
+                <p className={`${s.verdict} ${o.num}`} data-bad={v.bad ? "" : undefined} data-longest={longest(f)}>
+                  <span>{v.text}</span>
                 </p>
                 <div className={s.picture}>{f.key === "retry" ? <Statement b={b} /> : f.key === "outage" ? <Saturday b={b} /> : <Table b={b} />}</div>
                 <p className={s.say}>{b.say}</p>
@@ -76,6 +76,9 @@ export function Failures({ title }: { title: string }) {
     </div>
   );
 }
+
+/** The most words a film's title carries at any moment. */
+const longest = (f: Failure) => f.beats.map((b) => f.verdict(b).text).reduce((a, b) => (b.length > a.length ? b : a));
 
 /* ---- The code -------------------------------------------------------------- */
 const most = (f: Failure) => Math.max(...(["before", "after"] as const).map((p) => f.slots.filter((x) => x[p] !== undefined).length));

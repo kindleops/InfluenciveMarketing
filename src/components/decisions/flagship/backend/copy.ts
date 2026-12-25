@@ -1,4 +1,4 @@
-import { BATCH, BOOT, filled, load, migrating, sampling, TOTAL_ROWS, wanted, type Order, type Sim, type Step, type StepKey, type Try } from "./sim";
+import { BATCH, BOOT, filled, sampling, startingAt, TOTAL_ROWS, wanted, type Order, type Sample, type Sim, type Step, type StepKey, type Try } from "./sim";
 
 /* The words of the instrument, and the code each step ran. Lines of code stay under 47 characters. */
 
@@ -153,7 +153,8 @@ await crm.upsert({ externalId: orderId, ...order });`,
 export type Row = {
   id: string;
   kind: "step" | "try";
-  k: StepKey;
+  /** What pressing the row asks for. A try that was cut short has a key of its own, so it never answers for the step it stopped in. */
+  k: StepKey | "stopped";
   title: string;
   where: string;
   a: number;
@@ -194,7 +195,7 @@ export function rowsOf(o: Order): { rows: Row[]; tries: Try[]; gaps: number[] } 
     }
     const last = x.steps[x.steps.length - 1];
     if (x.result === "cut") {
-      rows.push({ id: `${i}-try`, kind: "try", k: last.k, a: x.at, b: x.end, title: `Worker ${x.worker + 1} stopped`, where: "First try", code: TRY.cut.code, note: TRY.cut.note, tone: "bad", tag: `while ${DURING[last.k]}`, parts: x.steps });
+      rows.push({ id: `${i}-try`, kind: "try", k: "stopped", a: x.at, b: x.end, title: `Worker ${x.worker + 1} stopped`, where: "First try", code: TRY.cut.code, note: TRY.cut.note, tone: "bad", tag: `while ${DURING[last.k]}`, parts: x.steps });
     } else if (x.result === "busy") {
       rows.push({ id: `${i}-try`, kind: "try", k: "busy", a: x.at, b: x.end, title: "Turned away with 429", where: "Edge", code: STEPS.busy.code, note: STEPS.busy.note, tone: "bad", parts: x.steps });
     } else {
@@ -236,36 +237,38 @@ export function follow(o: Order, t: number) {
 const IN_TEN = (b: number) => (b >= 0.96 ? "full" : `${Math.max(1, Math.round(b * 10))} in 10 busy`);
 export const busyText = IN_TEN;
 
-/** `short` is the same thing in a few words, for the count on a phone. */
-export function verdict(s: Sim): { text: string; short: string; tone: "ok" | "warn" | "bad" } {
-  const l = load(s);
-  const want = wanted(s.rps, s.auto);
-  const starting = s.workers.filter((w) => w.state === "boot").length;
-  const stop = s.lastStop && s.t - s.lastStop.t < BOOT + 1500 ? s.lastStop : null;
-  if (!l.up) return { text: "No workers are running. The edge tells every request to come back in two seconds.", short: "No workers. Requests are told to come back.", tone: "bad" };
-  if (l.shed > 0) {
-    if (starting) return { text: `More than ${l.up} workers can take. ${num(l.shed)} requests a second are told to come back in two seconds while ${starting} more ${starting === 1 ? "worker starts" : "workers start"}.`, short: `${num(l.shed)} a second turned away, for now`, tone: "bad" };
-    return { text: `Past the ceiling. ${num(l.shed)} requests a second are turned away with 429 and a time to return, so everyone else still gets an answer.`, short: `${num(l.shed)} a second turned away with 429`, tone: "bad" };
+/** `short` is the same thing in a few words, for the count on a phone and for a screen reader. */
+export type Verdict = { text: string; short: string; tone: "ok" | "warn" | "bad" };
+
+/** The service at a moment on the tape, said in a sentence. Wound back, the sentence belongs to the moment shown, like every reading beside it. */
+export function verdict(s: Sim, x: Sample): Verdict {
+  const t = x.t;
+  const starting = startingAt(s, t);
+  const gone = s.workers.findIndex((w) => w.runs.some((r) => r.lost && r.to !== null && r.to <= t && t - r.to < BOOT + 1500));
+  const stop = s.lastStop && s.lastStop.t <= t && t - s.lastStop.t < BOOT + 1500 ? s.lastStop : gone >= 0 ? { worker: gone, moved: 0 } : null;
+  if (!x.up) return { text: "No workers are running. The edge tells every request to come back in two seconds.", short: "No workers. Requests are told to come back.", tone: "bad" };
+  if (x.shed > 0) {
+    if (starting) return { text: `More than ${x.up} workers can take. ${num(x.shed)} requests a second are told to come back in two seconds while ${starting} more ${starting === 1 ? "worker starts" : "workers start"}.`, short: `${num(x.shed)} a second turned away, for now`, tone: "bad" };
+    return { text: `Past the ceiling. ${num(x.shed)} requests a second are turned away with 429 and a time to return, so everyone else still gets an answer.`, short: `${num(x.shed)} a second turned away with 429`, tone: "bad" };
   }
   if (stop) {
     const n = stop.moved;
     return {
-      text: `Worker ${stop.worker + 1} stopped${n ? ` with ${n} drawn ${n === 1 ? "order" : "orders"} in hand. Sent again with the same ${n === 1 ? "key" : "keys"}, finished elsewhere` : " with nothing in hand"}. ${starting ? "A replacement is starting." : want > l.up ? "A replacement is next." : ""}`.trim(),
-      short: n ? `Worker ${stop.worker + 1} stopped. Its orders finish elsewhere.` : `Worker ${stop.worker + 1} stopped with nothing in hand`,
+      text: `Worker ${stop.worker + 1} stopped${n ? ` with ${n} drawn ${n === 1 ? "order" : "orders"} in hand. Sent again with the same ${n === 1 ? "key" : "keys"}, finished elsewhere` : stop === s.lastStop ? " with nothing in hand" : ""}. ${starting ? "A replacement is starting." : wanted(x.rps, x.auto) > x.up ? "A replacement is next." : ""}`.trim(),
+      short: n ? `Worker ${stop.worker + 1} stopped. Its orders finish elsewhere.` : `Worker ${stop.worker + 1} stopped${stop === s.lastStop ? " with nothing in hand" : ""}`,
       tone: "warn",
     };
   }
-  if (migrating(s) && s.migration) {
-    const done = filled(s.migration, s.t);
+  if (s.migration && t >= s.migration.start - 200 && t < s.migration.end) {
+    const done = filled(s.migration, t);
     return { text: `The schema is changing with the store open. ${done && done < TOTAL_ROWS ? `${num(done)} of ${num(TOTAL_ROWS)} rows filled, ${num(BATCH)} at a time.` : "Orders keep going through beside it."}`, short: "Schema changing. Orders keep going through.", tone: "ok" };
   }
-  if (!s.crm) return { text: "The CRM is down and checkout has not noticed. Its updates wait in the queue, tried again after longer and longer waits.", short: "CRM down. Checkout has not noticed.", tone: "warn" };
-  if (s.dead > 0) return { text: `The CRM is back. ${num(s.dead)} updates ran out of tries while it was down. They are parked, and can be replayed.`, short: `CRM back. ${num(s.dead)} updates are parked.`, tone: "warn" };
-  const S = s.samples[s.samples.length - 1];
-  if (S && S.depth > l.served * 0.35 * 0.5 + 40) return { text: "The CRM is back and the queue is emptying.", short: "CRM back. The queue is emptying.", tone: "ok" };
-  if (s.lastTwice && s.t - s.lastTwice.t < 4000) return { text: `${s.lastTwice.id} was sent twice with one key. The second got the first one’s answer.`, short: "Sent twice, one order", tone: "ok" };
-  if (l.busy > 0.9) return { text: "Still answering, but slower. This is where the next worker should already be starting.", short: "Slower. The next worker is due.", tone: "warn" };
+  if (!x.crm) return { text: "The CRM is down and checkout has not noticed. Its updates wait in the queue, tried again after longer and longer waits.", short: "CRM down. Checkout has not noticed.", tone: "warn" };
+  if (x.dead > 0) return { text: `The CRM is back. ${num(x.dead)} updates ran out of tries while it was down. They are parked, and can be replayed.`, short: `CRM back. ${num(x.dead)} updates are parked.`, tone: "warn" };
+  if (x.depth > (x.rps - x.shed) * 0.35 * 0.5 + 40) return { text: "The CRM is back and the queue is emptying.", short: "CRM back. The queue is emptying.", tone: "ok" };
+  if (s.lastTwice && s.lastTwice.t <= t && t - s.lastTwice.t < 4000) return { text: `${s.lastTwice.id} was sent twice with one key. The second got the first one’s answer.`, short: "Sent twice, one order", tone: "ok" };
+  if (x.busy > 0.9) return { text: "Still answering, but slower. This is where the next worker should already be starting.", short: "Slower. The next worker is due.", tone: "warn" };
   if (starting) return { text: `Busier than 8 in 10, so ${starting} more ${starting === 1 ? "worker is" : "workers are"} starting.`, short: "Busier. Another worker is starting.", tone: "ok" };
-  return { text: s.auto ? "Comfortable. Workers are added before the ones running get busy." : "Comfortable for now, on a fixed four workers.", short: "Running normally", tone: "ok" };
+  return { text: x.auto ? "Comfortable. Workers are added before the ones running get busy." : "Comfortable for now, on a fixed four workers.", short: "Running normally", tone: "ok" };
 }
 export { sampling };

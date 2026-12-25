@@ -11,9 +11,9 @@ import { industryBySlug, published } from "@/seo/registry";
 import { pageMetadata } from "@/seo/site";
 
 const description =
-  "The US markets we work in — each page covers that market's economy, search landscape, key industries and the state rules that shape the marketing.";
+  "The US markets we work in. Each page covers that market's economy, search landscape, key industries and the state rules that shape the marketing.";
 
-export const metadata: Metadata = pageMetadata({ title: "Markets", description, path: "/locations" });
+export const metadata: Metadata = pageMetadata({ title: `US Markets: Marketing in ${published.locations.length} Cities`, description, path: "/locations" });
 
 const AREAS = ["Northeast", "South", "Midwest", "West"];
 
@@ -35,10 +35,9 @@ export default function MarketsHub() {
       <JsonLd data={breadcrumbLd([{ name: "Home", path: "/" }, { name: "Markets", path: "/locations" }])} />
       <Masthead
         trail={[{ name: "Home", path: "/" }, { name: "Markets" }]}
-        kicker={[<b key="k">Markets</b>]}
-        title="One team. Every major market."
-        dek="Each market page covers how growth works there — the economy, the search landscape, the industries and the state rules that shape the marketing."
-        meta={[`${markets.length} markets`, `${zones.size} time zones`, `${industries.size} industries`]}
+        title={`Marketing in ${markets.length} US markets, city by city`}
+        dek="Each page covers the city’s economy, how people search there, its main industries and the state rules that shape the marketing."
+        meta={[`${zones.size} time zones`, `${industries.size} industries`]}
         figure={<Zones zones={zoneList} />}
       />
       <section className={h.paper} aria-label="Every market, by region" data-sheet="" id="index">

@@ -6,6 +6,7 @@ import { Chapter } from "@/components/landing/Landing";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { Cards } from "@/components/seo/blocks";
 import { breadcrumbLd, collectionLd } from "@/seo/jsonld";
+import { capitalized, inWords } from "@/lib/words";
 import { allEntries, published } from "@/seo/registry";
 import { pageMetadata } from "@/seo/site";
 
@@ -13,7 +14,7 @@ const lead =
   "Every market has its own economics, rules and buying behavior. These pages set out how the work changes in each: what matters, what goes wrong and where we’d start.";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Industries",
+  title: `Industries: Marketing and Software for ${capitalized(inWords(published.industries.length))} Trades`,
   description: "How we approach marketing for high-ticket industries: law firms, real estate, dental and medical practices, multi-location brands, B2B SaaS, fintech and more.",
   path: "/industries",
 });
@@ -34,8 +35,8 @@ export default function IndustriesHub() {
     <>
       <JsonLd data={collectionLd({ name: "Industries", description: lead, path: "/industries", items: entries.map((e) => ({ name: e.title, path: e.path })) })} />
       <JsonLd data={breadcrumbLd([{ name: "Home", path: "/" }, { name: "Industries", path: "/industries" }])} />
-      <IndustriesHero crumbs={[{ name: "Industries", path: "/industries" }]} title={["Same system.", "Different physics."]} lead={lead} swatches={swatches} indexHref="#index" />
-      <Chapter id="index" eyebrow="Index" title={["Every page,", "one line each."]} light tone="gold">
+      <IndustriesHero crumbs={[{ name: "Industries", path: "/industries" }]} title={`How the work changes in ${inWords(published.industries.length)} industries`} lead={lead} swatches={swatches} indexHref="#index" />
+      <Chapter id="index" title="Pick your industry" light tone="gold">
         <Cards entries={entries} label="Industries" />
       </Chapter>
       <ProjectCTA />

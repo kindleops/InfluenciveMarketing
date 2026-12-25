@@ -65,9 +65,7 @@
 }
 .title em {
   padding-left: 12%;
-  /* Roman: the italic accent line is retired. */
   font-style: normal;
-  color: var(--red);
 }
 
 /* ---- Two pages ------------------------------------------------------- */

@@ -51,13 +51,13 @@
 .list div:last-child dd {
   color: var(--ink);
 }
-.note {
+p.note {
   max-width: 62ch;
   margin-top: 1.5rem;
 }
 
 /* ---- The list, from a tablet up ------------------------------------------- */
-@media (min-width: 700px) {
+@media (min-width: 43.75em) {
   .columns,
   .list li {
     display: grid;
@@ -105,7 +105,7 @@
     white-space: nowrap;
   }
 }
-@media (min-width: 1100px) {
+@media (min-width: 68.75em) {
   .grid {
     grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
     column-gap: clamp(3rem, 5vw, 5.5rem);
@@ -118,7 +118,7 @@
 }
 
 /* ---- The phone: twelve keys, one answer ------------------------------------ */
-@media (max-width: 699px) {
+@media (max-width: 43.6875em) {
   .columns {
     display: none;
   }
@@ -200,5 +200,13 @@
   .systems:has(input[value="10"]:checked) .list > :nth-child(11),
   .systems:has(input[value="11"]:checked) .list > :nth-child(12) {
     display: block;
+  }
+}
+
+/* Text twice its size on a phone: what a line is called stands above what it says. */
+@media (max-width: 18em) {
+  .list dl > div {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.15rem;
   }
 }

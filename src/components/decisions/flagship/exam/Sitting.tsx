@@ -218,6 +218,7 @@ export function Sitting({ exam: x }: { exam: Exam }) {
           <span className={s.water} aria-hidden="true" />
           <input
             type="range"
+            data-drawn=""
             className={s.walk}
             min={0}
             max={x.cases.length - 1}

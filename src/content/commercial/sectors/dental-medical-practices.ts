@@ -22,11 +22,11 @@ export const dentalMedical: IndustryPage = {
       "Implants, clear aligners, cosmetic dentistry and aesthetic medicine are considered purchases, mostly paid out of pocket. We build the local visibility, paid media and phone-to-consult path that bring those patients in, inside HIPAA, platform and licensing board rules.",
   },
   context: {
-    heading: "An elective case is a sales process with a clinical ending.",
+    heading: "An elective case is a sales process with a clinical ending",
     body: [
-      "Someone weighing implants or a smile makeover isn't picking the closest office for a cleaning. They compare practices, study reviews and before-and-after work, and worry about cost. Insurance typically covers little, so price and financing come up on the first call. One accepted case can outweigh years of routine visits, which is why marketing for these procedures should be judged on treatment started, not inquiries collected.",
+      "Someone weighing implants or a smile makeover isn’t picking the closest office for a cleaning. They compare practices, study reviews and before-and-after work, and worry about cost. Insurance typically covers little, so price and financing come up on the first call. One accepted case can outweigh years of routine visits, which is why marketing for these procedures should be judged on treatment started, not inquiries collected.",
       "Whoever answers the phone, the coordinator running the consult, and the follow-up after a patient says they need to think decide more of the outcome than any ad. We work both sides: attracting good candidates, then turning calls into consults and consults into plans.",
-      "Compliance runs through all of it. HIPAA limits what patient information reaches analytics and ad platforms, and when a patient's story or photos can appear in marketing. Google and Meta restrict health targeting and some treatments. State dental and medical boards set their own advertising standards. Health systems are a different problem; this is about local practices.",
+      "Compliance runs through all of it. HIPAA limits what patient information reaches analytics and ad platforms, and when a patient’s story or photos can appear in marketing. Google and Meta restrict health targeting and some treatments. State dental and medical boards set their own advertising standards. Health systems are a different problem; this is about local practices.",
     ],
   },
   challenges: [
@@ -55,7 +55,7 @@ export const dentalMedical: IndustryPage = {
     { channel: "Local search & Business Profile", role: "Categories and services matching each procedure line, and real photos of the office and team." },
     { channel: "Procedure pages", role: "A substantial page per high-value treatment covering candidacy, steps, recovery, cost drivers and financing, reviewed by the treating clinician." },
     { channel: "Paid search", role: "Implant, aligner and aesthetic campaigns with tight radius targeting, and conversions imported from booked consults." },
-    { channel: "Paid social", role: "Cosmetic and aesthetic offers written so the ad never implies knowledge of the viewer's health, measured without sending patient data back." },
+    { channel: "Paid social", role: "Cosmetic and aesthetic offers written so the ad never implies knowledge of the viewer’s health, measured without sending patient data back." },
     { channel: "Reviews", role: "An incentive-free request after treatment milestones that invites mention of the procedure, and replies that never confirm the reviewer was treated." },
     { channel: "Calls & consult follow-up", role: "Call tracking from a vendor that will sign a business associate agreement, talk tracks for cost questions, and paced follow-up for undecided patients." },
   ],
@@ -66,7 +66,7 @@ export const dentalMedical: IndustryPage = {
     { title: "Call-to-consult conversion", detail: "Answered calls that became scheduled consults, by who answered." },
   ],
   firstNinetyDays: [
-    { title: "Weeks 1–3: Economics and compliance baseline", detail: "Agree which procedures to grow and what a case is worth, audit tags and forms for patient-data exposure, and check current claims and testimonials against board rules with the practice's advisor." },
+    { title: "Weeks 1–3: Economics and compliance baseline", detail: "Agree on which procedures to grow and what a case is worth, audit tags and forms for patient-data exposure, and check current claims and testimonials against board rules with the practice’s advisor." },
     { title: "Weeks 2–6: Tie marketing to the schedule", detail: "Set up call tracking and a privacy-conscious match from inquiry to consult to accepted plan." },
     { title: "Weeks 4–9: Procedure pages and local search", detail: "Build a page for each priority treatment, tune Business Profile services, and start a steady review routine." },
     { title: "Weeks 7–13: Paid media and the consult path", detail: "Rebuild campaigns around booked consults, and coach the front desk on cost and financing questions." },
@@ -78,11 +78,11 @@ export const dentalMedical: IndustryPage = {
     },
     {
       q: "Can we use patient testimonials and before-and-after photos?",
-      a: "Often, with care. Using a patient's identifiable information or images in marketing generally requires their written HIPAA authorization, and many boards add rules on testimonials, disclaimers and photo editing. We settle both before any patient story goes live.",
+      a: "Often, with care. Using a patient’s identifiable information or images in marketing generally requires their written HIPAA authorization, and many boards add rules on testimonials, disclaimers and photo editing. We settle both before any patient story goes live.",
     },
     {
       q: "Will Google and Meta let us advertise implants or injectables?",
-      a: "Dental procedures are generally allowed. Prescription-only treatments, including some injectables and weight-loss medications, face tighter rules and sometimes certification. Both platforms limit health-based targeting and remarketing, and Meta rejects copy implying it knows the viewer's health. We check current policy per service.",
+      a: "Dental procedures are generally allowed. Prescription-only treatments, including some injectables and weight-loss medications, face tighter rules and sometimes certification. Both platforms limit health-based targeting and remarketing, and Meta rejects copy implying it knows the viewer’s health. We check current policy per service.",
     },
     {
       q: "Is it safe to run an ad pixel on our website?",

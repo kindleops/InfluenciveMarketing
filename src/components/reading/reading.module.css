@@ -144,10 +144,6 @@
   vertical-align: middle;
   opacity: 0.6;
 }
-.kicker b {
-  font-weight: 560;
-  color: var(--r-ink);
-}
 .h1 {
   max-width: 20ch;
   font-size: clamp(2.25rem, 1.55rem + 2.3vw, 3.625rem);
@@ -165,6 +161,9 @@
 .unbroken.unbroken {
   display: inline;
   white-space: nowrap;
+}
+:global([data-spaced]) .unbroken.unbroken {
+  white-space: normal;
 }
 .h1[data-size="long"] {
   max-width: 24ch;

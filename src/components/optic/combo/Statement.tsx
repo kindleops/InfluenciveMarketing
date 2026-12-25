@@ -6,54 +6,76 @@ import { useArrive } from "./useArrive";
 import s from "./statement.module.css";
 
 /*
- * The foot of any page on the site, in both its languages, close enough to
- * read. The pages change; the line at the bottom belongs to the template and
- * does not. One switch adds the responsible attorney, on both pages at once.
+ * A page of the firm's site and its Spanish twin, in plain light. The
+ * template writes the line New York requires at the foot of whichever page
+ * is turned to, in both languages at once. The rule changed in June 2026, so
+ * the visitor can put the old one back: one switch, every page.
  */
 
 export type Leaf = { name: string; en: { title: string; lead: string }; es: { title: string; lead: string } };
 type Props = { leaves: Leaf[]; words: StatementWords };
 
-const WHO = { en: "Responsible attorney: managing attorney.", es: "Abogada responsable: abogada principal." };
+const TONGUE = { en: "English", es: "Español" };
 const PLACE = { en: "Ivelstone. Queens, New York.", es: "Ivelstone. Queens, Nueva York." };
+/** What New York asked for until the end of May 2026. */
+const OLD = { en: "Attorney advertising.", es: "Publicidad de abogados." };
+
+/** The line turns after its colon: what it says, then whom to call. */
+const parts = (line: string) => line.split(/(?<=:) /);
 
 export function Statement({ leaves, words }: Props) {
-  const { ref, mark } = useArrive<HTMLDivElement>(0.5);
-  const [at, setAt] = useState(1);
-  const [who, setWho] = useState(false);
+  const { ref, mark } = useArrive<HTMLDivElement>(0.6);
+  // It opens on the page nobody has written yet: that one shows what inheriting means.
+  const [at, setAt] = useState(leaves.length - 1);
+  const [old, setOld] = useState(false);
+  const [used, setUsed] = useState(false);
   const leaf = leaves[at];
+  const press = (act: () => void) => () => {
+    act();
+    setUsed(true);
+  };
 
   return (
-    <div ref={ref} {...mark} className={s.object}>
+    <div ref={ref} {...mark} data-used={used ? "" : undefined} className={s.object}>
       <div className={s.pages}>
         {(["en", "es"] as const).map((l) => (
           <div key={l} lang={l} className={s.page}>
+            <p className={s.site} aria-hidden="true">
+              <span>Ivelstone</span>
+              <span>{TONGUE[l]}</span>
+            </p>
             <p className={s.title}>{leaf[l].title}</p>
             <p className={s.lead}>{leaf[l].lead}</p>
-            <p className={s.line}>
-              <span>{words.line[l]}</span>. {who ? <span className={s.who}>{WHO[l]} </span> : null}
-              <span className={s.place}>{PLACE[l]}</span>
-            </p>
+            <div key={`${at}${old}`} className={s.foot}>
+              <p className={s.place}>{PLACE[l]}</p>
+              <p className={s.line}>
+                {parts(old ? OLD[l] : words.line[l]).map((x, i) => (
+                  <span key={x}>
+                    {i ? " " : null}
+                    {x}
+                  </span>
+                ))}
+              </p>
+            </div>
           </div>
         ))}
-        <picture className={s.band}>
-          <source media="(max-width: 699px)" srcSet="/optic/law-firms/band-phone.avif" type="image/avif" />
-          <source media="(max-width: 699px)" srcSet="/optic/law-firms/band-phone.webp" type="image/webp" />
-          <source srcSet="/optic/law-firms/band.avif" type="image/avif" />
-          <img src="/optic/law-firms/band.webp" alt="" width={1600} height={960} loading="lazy" decoding="async" />
-        </picture>
       </div>
       <div className={s.desk}>
         <div role="group" aria-label="Page" className={s.leaves}>
           {leaves.map((x, i) => (
-            <button key={x.name} type="button" aria-pressed={at === i} onClick={() => setAt(i)}>
+            <button key={x.name} type="button" aria-pressed={at === i} onClick={press(() => setAt(i))}>
               {x.name}
             </button>
           ))}
         </div>
-        <button type="button" className={s.add} onClick={() => setWho((v) => !v)}>
-          {who ? "Take the responsible attorney off" : "Add the responsible attorney"}
-        </button>
+        <div role="group" aria-label="New York’s rule" className={s.leaves}>
+          <button type="button" aria-pressed={old} onClick={press(() => setOld(true))}>
+            Until May 2026
+          </button>
+          <button type="button" aria-pressed={!old} onClick={press(() => setOld(false))}>
+            Since June 2026
+          </button>
+        </div>
       </div>
     </div>
   );

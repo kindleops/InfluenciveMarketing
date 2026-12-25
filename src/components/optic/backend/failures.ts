@@ -161,9 +161,9 @@ const migration: Beat[] = [
   { phase: "before", out: 45, ms: 2300, say: HELD },
   { phase: "after", out: 0, ms: 2300, say: BATCH },
   { phase: "after", at: 1, who: "38 ms", out: 5, ms: 560, say: BATCH },
-  { phase: "after", at: 5, who: "Batch 40", out: 11, ms: 560, say: BATCH },
-  { phase: "after", at: 6, who: "Batch 101", out: 18, ms: 560, say: BATCH },
-  { phase: "after", at: 7, who: "Batch 186", out: 27, ms: 560, say: BATCH },
+  { phase: "after", at: 5, who: "Batch 51", out: 11, ms: 560, say: BATCH },
+  { phase: "after", at: 6, who: "Batch 111", out: 18, ms: 560, say: BATCH },
+  { phase: "after", at: 7, who: "Batch 188", out: 27, ms: 560, say: BATCH },
   { phase: "after", at: 7, who: `Batch ${BATCHES}`, out: 35, ms: 560, say: BATCH },
   { phase: "after", at: 9, who: "Built beside", out: 41, ms: 700, say: BATCH },
   { phase: "after", out: 45, ms: 0, say: BATCH },
@@ -174,7 +174,7 @@ export const FAILURES: Failure[] = [
   { key: "outage", label: "Outage", file: "orders/place.ts", lang: "ts", slots: OUTAGE, beats: outage, broke: 7, fixed: 8, verdict: (b) => {
     const n = placed(b.out);
     if (!n) return { text: "Taking orders" };
-    return b.phase === "before" ? { text: `${n} charged, then refused`, bad: true } : { text: `${n} charged and confirmed` };
+    return b.phase === "before" ? { text: `${n} charged, then\u00a0refused`, bad: true } : { text: `${n} charged and confirmed` };
   } },
   { key: "migration", label: "Migration", file: "migrations/0058_pickup_windows.sql", lang: "sql", slots: MIGRATION, beats: migration, broke: 7, fixed: 8, verdict: (b) => {
     const shut = 2 * Math.max(0, Math.min(b.out, LOCK[1]) - LOCK[0]);

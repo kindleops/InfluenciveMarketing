@@ -1,69 +1,126 @@
 .title {
   max-width: 17ch;
 }
-/* Rows are 66px apart in the capture; the failed call is at 603 to 669. */
-.band {
+/* The capture's own two lines to a call, about one and a half times its size:
+   the status, the method and the path, then what the call left behind. */
+.log {
   --side: max(var(--edge), (100% - var(--wide)) / 2);
-  position: relative;
-  margin-top: clamp(1.75rem, 1rem + 2.4vw, 3.25rem);
+  --f: clamp(1rem, 0.42rem + 1.05vw, 1.6rem);
+  margin: clamp(1.75rem, 1rem + 2.4vw, 3.25rem) 0 0;
+  padding: 0;
+  list-style: none;
 }
-.view {
-  --top: 471px;
-  position: relative;
-  height: 331px;
-  overflow: hidden;
-  -webkit-mask-image: linear-gradient(90deg, transparent calc(var(--side) - 22px), #000 calc(var(--side) - 8px), #000 calc(var(--side) + 900px), transparent calc(var(--side) + 1010px));
-  mask-image: linear-gradient(90deg, transparent calc(var(--side) - 22px), #000 calc(var(--side) - 8px), #000 calc(var(--side) + 900px), transparent calc(var(--side) + 1010px));
+.log > li {
+  padding: 1.35rem var(--side);
+  border-top: 1px solid rgb(240 240 255 / 0.075);
 }
-.view img {
-  position: absolute;
-  top: calc(-1 * var(--top));
-  left: calc(var(--side) - 332px);
-  width: 1600px;
-  max-width: none;
-  height: 1000px;
+.log > li:last-child {
+  border-bottom: 1px solid rgb(240 240 255 / 0.075);
 }
-.view::before,
-.view::after {
-  content: "";
-  position: absolute;
-  inset-inline: 0;
-  z-index: 1;
-  background: rgb(12 12 14 / 0.5);
+.call {
+  display: grid;
+  grid-template-columns: 3.4em 3.95em minmax(0, 1fr) auto;
+  align-items: baseline;
+  color: rgb(240 240 248 / 0.56);
+  font-size: var(--f);
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  line-height: 1.6;
+  white-space: nowrap;
 }
-.view::before {
-  top: 0;
-  height: calc(603px - var(--top));
+.status {
+  color: rgb(204 217 245 / 0.76);
 }
-.view::after {
-  top: calc(670px - var(--top));
-  bottom: 0;
+.path {
+  color: rgb(240 240 248 / 0.76);
 }
-.says {
-  width: calc(100% - 2 * var(--edge));
-  max-width: 46ch;
-  margin: 1.25rem 0 0 var(--side);
+.took {
+  grid-column: 1 / 3;
+  font-size: 0.93em;
+  text-align: right;
 }
-/* Where the application leaves an empty margin, the words stand in it, level with the row. */
-@media (min-width: 1240px) {
-  .says {
-    position: absolute;
-    top: calc(636px - 471px);
-    left: calc(var(--side) + 940px);
-    right: var(--side);
-    width: auto;
-    margin: 0;
-    transform: translateY(-50%);
+.rest {
+  grid-column: 3 / -1;
+  display: flex;
+  gap: 1.05em;
+  padding-left: 1.05em;
+  font-size: 0.93em;
+}
+/* The one that failed: full strength, on a ground the light from the left has reached. */
+.log > [data-failed] {
+  padding-block: clamp(1.9rem, 1.2rem + 1.6vw, 2.9rem) clamp(2rem, 1.3rem + 1.6vw, 3rem);
+  background: linear-gradient(90deg, rgb(150 158 236 / 0.13), rgb(150 158 236 / 0.045) 46%, rgb(240 240 255 / 0.03));
+}
+[data-failed] .call {
+  color: rgb(240 240 248 / 0.78);
+}
+[data-failed] :is(.status, .path, .id) {
+  color: #fff;
+}
+:global([data-spaced]) .call {
+  white-space: normal;
+}
+:global([data-spaced]) .id {
+  overflow-wrap: anywhere;
+}
+p.says {
+  max-width: 34em;
+  margin: clamp(1.1rem, 0.8rem + 0.8vw, 1.6rem) 0 0 calc(7.35 * var(--f));
+}
+p.says a {
+  white-space: nowrap;
+}
+/* In the hand: a line for the call before and after, and the failed one whole, its request ID too. */
+@media (max-width: 53.6875em) {
+  .log {
+    --f: min(0.9375rem, 4vw);
+  }
+  .log > li {
+    padding-block: 0.95rem;
+  }
+  .key,
+  .log > :not([data-failed]) :is(.took, .rest) {
+    display: none;
+  }
+  .call {
+    grid-template-columns: 3.1em 3.3em minmax(0, 1fr);
+  }
+  .took {
+    grid-column: 1;
+    padding: 0;
+    text-align: left;
+  }
+  .rest {
+    display: contents;
+  }
+  .took,
+  .rest {
+    font-size: 1em;
+  }
+  .rest > span {
+    grid-row: 2;
+    grid-column: 2 / -1;
+  }
+  .error {
+    grid-row: 2;
+    grid-column: 3;
+    justify-self: end;
+  }
+  [data-failed] .rest > .id {
+    grid-row: 3;
+    grid-column: 1 / -1;
+  }
+  p.says {
+    margin-left: 0;
+    font-size: var(--t-body);
   }
 }
-@media (max-width: 859px) {
-  .view {
-    --top: 537px;
-    height: 199px;
-    -webkit-mask-image: none;
-    mask-image: none;
+/* A tablet has the room to read it from further away. */
+@media (min-width: 37.5em) and (max-width: 53.6875em) {
+  .log {
+    --f: 1.25rem;
   }
-  .view img {
-    left: calc(var(--edge) - 332px);
+  .log > li {
+    padding-block: 1.15rem;
   }
 }

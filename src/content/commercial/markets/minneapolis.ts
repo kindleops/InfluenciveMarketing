@@ -22,7 +22,7 @@ export const minneapolis: LocationPage = {
   area: "Midwest",
   hero: {
     eyebrow: "Minneapolis–St. Paul · Minnesota",
-    title: ["Headquarters country.", "Marketing for the firms that sell into it."],
+    title: ["Minneapolis marketing for companies", "that sell to corporate headquarters"],
     lead:
       "The Twin Cities hold an unusual number of large corporate headquarters, a deep medical device cluster and a food and agriculture base with global reach. Our work is built for the mid-sized companies that sell to those exacting buyers and need marketing that holds up under a formal vendor review.",
   },
@@ -71,19 +71,19 @@ export const minneapolis: LocationPage = {
     },
     {
       industry: "b2b-saas",
-      note: "Vendors selling into the region's enterprises face security reviews and large buying groups, so pipeline rather than lead volume is the measure.",
+      note: "Vendors selling into the region’s enterprises face security reviews and large buying groups, so pipeline rather than lead volume is the measure.",
     },
   ],
   rules: [
     {
       title: "Minnesota Consumer Data Privacy Act",
       detail:
-        "Minnesota's comprehensive privacy law took effect in 2025. Like its counterparts in other states, it gives consumers rights to access and delete data and to opt out of targeted advertising and data sales. It adds features of its own, including a right to question the outcome of certain profiling decisions and a duty to keep a data inventory. Marketing teams should know which tools collect personal data and honor opt-out requests.",
+        "Minnesota’s comprehensive privacy law took effect in 2025. Like its counterparts in other states, it gives consumers rights to access and delete data and to opt out of targeted advertising and data sales. It adds features of its own, including a right to question the outcome of certain profiling decisions and a duty to keep a data inventory. Marketing teams should know which tools collect personal data and honor opt-out requests.",
     },
     {
       title: "Deceptive trade practices and fee disclosure",
       detail:
-        "Minnesota's consumer fraud and deceptive trade practices statutes prohibit misleading advertising, and a recent amendment requires advertised prices to include mandatory fees. Offers and landing pages should show the full price.",
+        "Minnesota’s consumer fraud and deceptive trade practices statutes prohibit misleading advertising, and a recent amendment requires advertised prices to include mandatory fees. Offers and landing pages should show the full price.",
     },
     {
       title: "FDA promotion rules for medical devices",
@@ -122,7 +122,7 @@ export const minneapolis: LocationPage = {
     },
     {
       q: "We sell to one of the large local headquarters. What can marketing do for us?",
-      a: "It shapes how you're judged before a procurement review: a site that explains capabilities clearly, proof your internal champion can forward, and content that shows depth. The same work helps you win the next account.",
+      a: "It shapes how you’re judged before a procurement review: a site that explains capabilities clearly, proof your internal champion can forward, and content that shows depth. The same work helps you win the next account.",
     },
     {
       q: "Does the Minnesota privacy law apply to us?",

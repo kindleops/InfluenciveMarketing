@@ -175,6 +175,7 @@ const HULL = "M118 296C300 306 620 306 820 282C930 268 1020 244 1090 222C1088 29
 /* First light, low and off the bow: everything that faces right is warm, everything aft is the sky's. */
 const TUG: Thing = {
   id: "tug",
+  alone: true,
   name: "Tug No. 4",
   about: "A harbor tug in side view at first light: black hull, red oxide below the waterline, white deckhouse, and the mark on a yellow funnel",
   w: 1200,
@@ -488,7 +489,7 @@ const SIGN: Thing = {
           4
         </T>
         <path d="M148 516H472" stroke={c.hull} strokeWidth="5" />
-        <Lines v={v} x={148} y={556} fs={30} fill={inkOn(v, c.hull, c.house)} lines={wrap(v.p.says.door, 22)} />
+        <Lines v={v} x={148} y={556} fs={32} fill={inkOn(v, c.hull, c.house)} lines={wrap(v.p.says.door, 22)} />
         <path d="M478 372H398M424 340L392 372L424 404" fill="none" stroke={c.funnel} strokeWidth="20" />
         {[[124, 92], [496, 92], [124, 600], [496, 600]].map(([x, y]) => (
           <g key={`${x}${y}`}>

@@ -25,14 +25,21 @@
   transition: transform var(--m-interface) var(--e-settle);
 }
 .rail li {
-  /* The rail lands near the top, less the 88px the site's smooth scrolling adds. */
-  scroll-margin-top: calc(2rem - 88px - var(--header-h, 4rem) - var(--space-5, 2rem));
+  /* A link to a screen lands with the section's heading whole, clear of the header when it shows. */
+  scroll-margin-top: calc(7.25rem - var(--space-5, 1.5rem));
+}
+@media (max-width: 53.6875em) {
+  .rail li {
+    scroll-margin-top: calc(4.9rem - var(--space-5, 1.5rem));
+  }
 }
 .rail button {
-  width: 100%;
+  /* Its ring ends before the next name begins. */
+  width: calc(100% - 0.75rem);
   min-height: 48px;
   color: var(--ink-3);
-  font-size: var(--t-body);
+  /* Ten names share the column; the longest keeps clear of the next. */
+  font-size: min(var(--t-body), 1.6vw);
   letter-spacing: -0.012em;
   text-align: left;
   transition: color var(--m-micro) var(--e-fade);
@@ -48,8 +55,14 @@
   gap: 1.5rem;
   margin-top: clamp(1.25rem, 0.8rem + 1vw, 2rem);
 }
+/* Room for the longest caption, so the picture stays where it is from step to step. */
 .caption > div:first-child {
-  min-height: 6.6rem;
+  min-height: 8.1rem;
+}
+@media (max-width: 47.4375em) {
+  .caption > div:first-child {
+    min-height: 9.1rem;
+  }
 }
 .caption .turn {
   display: flex;
@@ -59,6 +72,7 @@
 .caption p {
   max-width: 68ch;
   margin-top: 0.4rem;
+  text-wrap: balance;
 }
 .turn button:disabled {
   opacity: 0.36;
@@ -72,30 +86,54 @@
   min-height: 34rem;
   margin: clamp(1rem, 0.6rem + 1vw, 1.75rem) auto 0;
   overflow: hidden;
+  isolation: isolate;
   background: #0c0c0c;
   touch-action: pan-y;
 }
-.frame picture {
-  display: contents;
+/* Each picture stands on a layer as black as the room, so a new one covers the last completely. */
+.shot {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: #0c0c0c;
 }
-.frame img {
+.shot[data-state="wait"] {
+  opacity: 0;
+}
+.shot[data-state="in"] {
+  animation: arrive var(--m-interface) var(--e-fade);
+}
+/* When the next one is slow to come, the last one steps back and waits with you. */
+.shot[data-state="under"] {
+  z-index: 0;
+  animation: step-back 500ms var(--e-fade) 500ms both;
+}
+@keyframes arrive {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes step-back {
+  to {
+    opacity: 0.25;
+  }
+}
+.shot picture {
+  position: absolute;
+  inset: 0;
+  display: block;
+}
+.shot img {
   display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
   object-position: 50% 0;
-  animation: arrive 260ms var(--e-fade);
 }
-.frame[data-foot] img {
+.shot[data-foot] img {
   object-position: 50% 100%;
 }
-@keyframes arrive {
-  from {
-    opacity: 0.35;
-  }
-}
-/* On a tablet the captures are cropped, not shrunk. */
-@media (max-width: 859px) {
+@media (max-width: 53.6875em) {
   /* The site's reset for lists is stronger than one class. */
   .root .rail {
     display: flex;
@@ -121,28 +159,41 @@
     padding-inline: 0 1.5rem;
     font-size: var(--t-sub);
   }
+}
+/* Up to a tablet on its side the captures are cropped, not shrunk: their type keeps its size. */
+@media (max-width: 74.9375em) {
   .frame {
     height: 600px;
     min-height: 0;
   }
-  .frame img,
-  .frame[data-foot] img {
+  .shot img,
+  .shot[data-foot] img {
     object-fit: none;
     object-position: var(--lx) var(--ly);
   }
 }
-@media (max-width: 599px) {
+/* A crop from the middle of a screen comes out of the dark, so no line of type is cut in half. */
+@media (min-width: 37.5em) and (max-width: 74.9375em) {
+  .shot[data-mid] picture {
+    --lit: transparent 0.5rem, #000 2rem;
+    -webkit-mask-image: linear-gradient(180deg, var(--lit));
+    mask-image: linear-gradient(180deg, var(--lit));
+  }
+  .shot[data-foot] picture {
+    --lit: transparent 1.2rem, #000 2.3rem;
+  }
+}
+@media (max-width: 37.4375em) {
   .root {
     display: flex;
     flex-direction: column;
-  }
-  .caption {
-    order: 3;
-    margin-top: 1.25rem;
+    padding-bottom: 1.75rem;
   }
   .caption {
     position: relative;
     display: block;
+    order: 3;
+    margin-top: 1.25rem;
   }
   .caption > div:first-child {
     min-height: 10.6rem;
@@ -161,28 +212,59 @@
     top: 0;
     right: 0;
   }
+  /* The line says where the picture ends and its caption begins: both stand on the same black. */
   .frame {
     height: 452px;
     margin-top: 0.4rem;
+    border-bottom: 1px solid var(--line);
   }
-  .frame img,
-  .frame[data-foot] img {
+  .shot img,
+  .shot[data-foot] img {
     object-position: var(--hx) var(--hy);
   }
-  .frame[data-hand="whole"] img {
+  .shot[data-hand="whole"] img {
     height: auto;
+    aspect-ratio: 1170 / 1992;
     object-fit: fill;
+  }
+  /* The lower half, down to its button. It comes out of the dark, since it begins in the middle of a screen. */
+  .shot[data-hand="whole"][data-low] picture {
+    -webkit-mask-image: linear-gradient(180deg, transparent 0.5rem, #000 2.25rem);
+    mask-image: linear-gradient(180deg, transparent 0.5rem, #000 2.25rem);
+  }
+  .shot[data-hand="whole"][data-low] img {
+    position: absolute;
+    bottom: -3.4vw;
+  }
+}
+@media (max-width: 23.6875em) {
+  .caption > div:first-child {
+    min-height: 11.1rem;
+  }
+}
+@media (max-width: 21.1875em) {
+  .caption > div:first-child {
+    min-height: 12.55rem;
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .rail li {
-    scroll-margin-top: calc(2rem - var(--header-h, 4rem) - var(--space-5, 2rem));
-  }
   .rail::before,
   .rail button {
     transition: none;
   }
-  .frame img {
+  .shot[data-state="in"] {
     animation: none;
+  }
+  .shot[data-state="under"] {
+    animation-duration: 1ms;
+  }
+}
+@media (forced-colors: active) {
+  .rail button[aria-current="step"] {
+    text-decoration: underline;
+    text-underline-offset: 0.4em;
+  }
+  .turn button {
+    border: 1px solid currentColor;
   }
 }

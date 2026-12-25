@@ -35,7 +35,7 @@ export const agencyWebBrandAnswers: AnswerPage[] = [
           caption: "Common agency pricing models",
           columns: ["Model", "What you pay for", "Fits when", "Watch for"],
           rows: [
-            ["Monthly retainer", "A team's time on agreed channels each month", "The work compounds, like SEO or paid media management", "Vague scope that lets output drift"],
+            ["Monthly retainer", "A team’s time on agreed channels each month", "The work compounds, like SEO or paid media management", "Vague scope that lets output drift"],
             ["Project fee", "A defined deliverable at a fixed price", "The end point is clear, like a site build or identity", "Change requests priced after the fact"],
             ["Hourly or day rate", "Time, billed as used", "Short advisory work or overflow capacity", "No built-in reason to be efficient"],
             ["Share of ad spend", "Media management that scales with budget", "Spend is stable and the scope is purely paid media", "Pressure to raise spend rather than returns"],
@@ -61,7 +61,7 @@ export const agencyWebBrandAnswers: AnswerPage[] = [
         heading: "What would an agency cost for a business like mine?",
         body: [
           "Build the budget from the work rather than from a figure you heard. Take an example company that wants paid search and landing pages managed. Suppose the plan needs a senior strategist for 15 hours a month, a paid media specialist for 30 and a designer for 10, at an illustrative blended rate of $160 an hour. That is 55 hours, or $8,800 a month, before any ad spend.",
-          "Now test it against the economics. If each new customer is worth $4,000 in gross profit, the fee is covered by a little over two extra customers a month, with the media budget on top. If the business can't plausibly win that many more, the scope is too big for now and a narrower engagement makes more sense.",
+          "Now test it against the economics. If each new customer is worth $4,000 in gross profit, the fee is covered by a little over two extra customers a month, with the media budget on top. If the business can’t plausibly win that many more, the scope is too big for now and a narrower engagement makes more sense.",
           "Those hours and rates are illustrative only. Real quotes vary with market, seniority and scope.",
         ],
       },
@@ -77,7 +77,7 @@ export const agencyWebBrandAnswers: AnswerPage[] = [
       },
       {
         q: "How much does hiring a marketing agency cost beyond the fee?",
-        a: "Plan for regular time from someone senior on your side for onboarding, approvals and sales feedback. There may also be software, tracking and production costs. An agency that can't say what it needs from you will cost more in delays.",
+        a: "Plan for regular time from someone senior on your side for onboarding, approvals and sales feedback. There may also be software, tracking and production costs. An agency that can’t say what it needs from you will cost more in delays.",
       },
       {
         q: "Is the cheapest agency quote a false economy?",
@@ -107,7 +107,7 @@ export const agencyWebBrandAnswers: AnswerPage[] = [
     shortAnswer:
       "A marketing agency plans and runs the work that brings customers to a business: strategy, paid advertising, search, content, email, websites, creative and measurement. Some cover all of it; many specialize in one or two channels. In practice an agency supplies senior judgment and specialist hands you would otherwise need to hire, and it should answer for a commercial result such as qualified leads or revenue, not for activity.",
     keyPoints: [
-      "Agencies supply strategy, specialist execution and measurement most companies can't staff full time.",
+      "Agencies supply strategy, specialist execution and measurement most companies can’t staff full time.",
       "Full-service agencies cover many channels; specialists go deep on one or two.",
       "A good agency is judged on leads, pipeline or revenue, not on activity counts.",
       "You still own the offer, pricing, sales follow-up and the final decisions.",
@@ -148,7 +148,7 @@ export const agencyWebBrandAnswers: AnswerPage[] = [
       {
         heading: "What should you keep in-house?",
         body: [
-          "An agency can't fix a weak offer, slow lead follow-up or unclear pricing by itself. Those sit with you, and they often decide whether marketing works at all.",
+          "An agency can’t fix a weak offer, slow lead follow-up or unclear pricing by itself. Those sit with you, and they often decide whether marketing works at all.",
           "Keep ownership of your ad accounts, analytics, domain and content. A good agency works inside accounts you control, so the history stays with you if you part ways.",
         ],
       },
@@ -156,7 +156,7 @@ export const agencyWebBrandAnswers: AnswerPage[] = [
     faqs: [
       {
         q: "What does a digital marketing agency do?",
-        a: "It handles the online side of marketing: paid search and social, SEO, content, email, websites and the tracking that connects them. Most agencies are digital by default now, so the label mainly tells you which channels they won't touch, such as print or broadcast.",
+        a: "It handles the online side of marketing: paid search and social, SEO, content, email, websites and the tracking that connects them. Most agencies are digital by default now, so the label mainly tells you which channels they won’t touch, such as print or broadcast.",
       },
       {
         q: "What can a marketing agency do for me?",
@@ -200,7 +200,7 @@ export const agencyWebBrandAnswers: AnswerPage[] = [
         heading: "How do you work out whether an agency will pay for itself?",
         body: [
           "Start with what a new customer is worth to you in gross profit. Then ask how many extra customers the agency must produce to cover both its fee and the media it spends.",
-          "Suppose, as an example, a firm pays a $6,000 monthly fee plus $10,000 in ad spend, and each new client brings $5,000 in gross profit over the first year. The firm needs a little over three new clients a month from that work to break even. If the agency's plan can realistically deliver five, it is worth it; if the plan points to one or two, it isn't yet.",
+          "Suppose, as an example, a firm pays a $6,000 monthly fee plus $10,000 in ad spend, and each new client brings $5,000 in gross profit over the first year. The firm needs a little over three new clients a month from that work to break even. If the agency’s plan can realistically deliver five, it is worth it; if the plan points to one or two, it isn’t yet.",
           "Count what you would pay otherwise. Hiring a strategist, a paid media specialist and a designer yourself means salaries, benefits, tools and management time, and months of recruiting before any work starts.",
         ],
       },
@@ -212,7 +212,7 @@ export const agencyWebBrandAnswers: AnswerPage[] = [
           "Leads wait hours or days for a reply.",
           "The budget is too small to test more than one idea at a time.",
           "Nobody internally can make decisions or approve work quickly.",
-          "You want a fixed plan executed and don't need anyone's judgment.",
+          "You want a fixed plan executed and don’t need anyone’s judgment.",
         ],
       },
       {
@@ -224,7 +224,7 @@ export const agencyWebBrandAnswers: AnswerPage[] = [
           caption: "Where each option tends to win",
           columns: ["Factor", "Agency", "In-house team"],
           rows: [
-            ["Range of skills", "Several specialists for one fee", "Limited to the people you've hired"],
+            ["Range of skills", "Several specialists for one fee", "Limited to the people you’ve hired"],
             ["Speed to start", "Weeks", "Months of recruiting"],
             ["Business context", "Learned over time", "Deep from day one"],
             ["Cost at small scale", "Usually below a full team", "Hard to justify several hires"],
@@ -244,11 +244,11 @@ export const agencyWebBrandAnswers: AnswerPage[] = [
       },
       {
         q: "How long before you know if an agency is working?",
-        a: "Paid media usually gives useful signal within the first couple of months, once campaigns have gathered data. SEO and content take longer. Agree leading indicators up front, such as cost per qualified lead, so you aren't judging on gut feel.",
+        a: "Paid media usually gives useful signal within the first couple of months, once campaigns have gathered data. SEO and content take longer. Agree leading indicators up front, such as cost per qualified lead, so you aren’t judging on gut feel.",
       },
       {
-        q: "What should you do if the agency isn't working?",
-        a: "First check whether the problem is the agency or something downstream, like sales follow-up. If it is the agency, raise specifics with a deadline to fix them. Own your ad and analytics accounts so switching doesn't wipe your history.",
+        q: "What should you do if the agency isn’t working?",
+        a: "First check whether the problem is the agency or something downstream, like sales follow-up. If it is the agency, raise specifics with a deadline to fix them. Own your ad and analytics accounts so switching doesn’t wipe your history.",
       },
     ],
     related: {
@@ -263,7 +263,7 @@ export const agencyWebBrandAnswers: AnswerPage[] = [
     topic: "Agencies",
     metaTitle: "When to Hire a Marketing Agency (and When to Wait)",
     metaDescription:
-      "Hire a marketing agency when growth is capped by marketing skill or capacity, not by your product or sales process. Here are the signs you're ready and when to wait.",
+      "Hire a marketing agency when growth is capped by marketing skill or capacity, not by your product or sales process. Here are the signs you’re ready and when to wait.",
     primaryQuery: "when to hire a marketing agency",
     secondaryQueries: ["when to hire a digital marketing agency"],
     updated: "2026-09-30",
@@ -277,23 +277,23 @@ export const agencyWebBrandAnswers: AnswerPage[] = [
     ],
     sections: [
       {
-        heading: "What are the signs you're ready for an agency?",
+        heading: "What are the signs you’re ready for an agency?",
         body: [
           "Readiness is about the state of the business, not its size. These are the situations where outside help tends to pay back fastest.",
         ],
         list: [
           "Founders still run marketing, and it is crowding out everything else.",
-          "You need three or more specialist skills but can't justify hiring each one.",
+          "You need three or more specialist skills but can’t justify hiring each one.",
           "Paid spend is growing and nobody senior is watching efficiency.",
           "A launch, rebrand, migration or post-funding push has a fixed date.",
-          "Leads arrive, but you can't tell which channels produce customers.",
+          "Leads arrive, but you can’t tell which channels produce customers.",
           "An in-house marketer needs specialist support rather than more generalist hands.",
         ],
       },
       {
         heading: "When should you wait?",
         body: [
-          "Hold off if customers aren't yet buying reliably through any channel. An agency can find more of the people who buy; it can't make people buy.",
+          "Hold off if customers aren’t yet buying reliably through any channel. An agency can find more of the people who buy; it can’t make people buy.",
           "Also wait if nobody can give the agency a few hours a week for approvals, access and sales feedback, because even a strong team stalls without that. Use the time to tighten the offer, set up basic tracking and write down who your best customers are.",
         ],
       },
@@ -361,9 +361,9 @@ export const agencyWebBrandAnswers: AnswerPage[] = [
       {
         heading: "How does a marketing retainer work?",
         body: [
-          "You agree a monthly fee in exchange for a defined team working on your account every month. The agency plans the work, ships it, reports on results and adjusts, and the fee stays level unless the scope changes.",
+          "You agree on a monthly fee in exchange for a defined team working on your account every month. The agency plans the work, ships it, reports on results and adjusts, and the fee stays level unless the scope changes.",
           "For example, a paid search retainer might cover account management on two platforms, four new ad concepts and one landing page test a month, plus a monthly report and a call every two weeks.",
-          "The appeal on both sides is continuity. The agency can keep the same people on your account and learn the business; you get a predictable cost and a team that doesn't need re-briefing for every task.",
+          "The appeal on both sides is continuity. The agency can keep the same people on your account and learn the business; you get a predictable cost and a team that doesn’t need re-briefing for every task.",
         ],
       },
       {
@@ -388,7 +388,7 @@ export const agencyWebBrandAnswers: AnswerPage[] = [
           caption: "Choosing an engagement model",
           columns: ["Model", "Best for", "Main risk"],
           rows: [
-            ["Retainer", "Ongoing channels that improve with iteration", "Paying for capacity you don't use"],
+            ["Retainer", "Ongoing channels that improve with iteration", "Paying for capacity you don’t use"],
             ["Project", "Work with a clear finish line, like a site or identity", "Scope disputes when needs change midway"],
             ["Hourly", "Ad hoc advice and small, unpredictable tasks", "Costs that are hard to forecast"],
           ],
@@ -406,7 +406,7 @@ export const agencyWebBrandAnswers: AnswerPage[] = [
       },
       {
         q: "What happens to unused retainer hours?",
-        a: "That depends on the contract. Some agencies roll a limited number of hours into the next month and others don't. Agree this in writing, and question any month where output drops without explanation.",
+        a: "That depends on the contract. Some agencies roll a limited number of hours into the next month and others don’t. Agree this in writing, and question any month where output drops without explanation.",
       },
       {
         q: "Is a retainer better than paying per project?",
@@ -468,7 +468,7 @@ export const agencyWebBrandAnswers: AnswerPage[] = [
         heading: "What costs do people forget?",
         body: ["The agency invoice is rarely the whole bill. Put these on the budget from the start."],
         list: [
-          "Your team's time for workshops, content review and approvals.",
+          "Your team’s time for workshops, content review and approvals.",
           "Photography, video and stock licenses.",
           "Plugin, theme, font and software subscriptions.",
           "Redirect mapping and ranking checks after launch.",
@@ -480,7 +480,7 @@ export const agencyWebBrandAnswers: AnswerPage[] = [
     faqs: [
       {
         q: "How much should a website redesign cost?",
-        a: "It should cost what the business case supports. Estimate the value of the improvement, such as more inquiries, fewer support calls or faster publishing, and set a budget that pays back in a period you're comfortable with. Then fit the scope to that budget.",
+        a: "It should cost what the business case supports. Estimate the value of the improvement, such as more inquiries, fewer support calls or faster publishing, and set a budget that pays back in a period you’re comfortable with. Then fit the scope to that budget.",
       },
       {
         q: "How much does a full website redesign cost?",
@@ -556,7 +556,7 @@ export const agencyWebBrandAnswers: AnswerPage[] = [
           "Name one decision-maker with the authority to approve.",
           "Start content work in week one, not after design.",
           "Limit design to the templates you actually need.",
-          "Agree the number of revision rounds in advance.",
+          "Agree on the number of revision rounds in advance.",
           "Launch the core site first and add lower-priority sections afterward.",
         ],
       },
@@ -597,12 +597,12 @@ export const agencyWebBrandAnswers: AnswerPage[] = [
     secondaryQueries: ["how often should a website be redesigned"],
     updated: "2026-09-30",
     shortAnswer:
-      "Redesign your website when it is blocking the business, not on a calendar: when it no longer describes what you sell, converts poorly despite healthy traffic, can't be edited without a developer, struggles on mobile or speed, or can't support new services, markets or integrations. If only a few pages underperform, fix those pages instead. A full redesign is the expensive answer.",
+      "Redesign your website when it is blocking the business, not on a calendar: when it no longer describes what you sell, converts poorly despite healthy traffic, can’t be edited without a developer, struggles on mobile or speed, or can’t support new services, markets or integrations. If only a few pages underperform, fix those pages instead. A full redesign is the expensive answer.",
     keyPoints: [
       "Redesign because the site blocks growth, not because a set number of years has passed.",
       "If only a few pages underperform, improve those pages instead.",
       "A change in what you sell, who you sell to or your brand is a strong trigger.",
-      "Plan SEO migration from the start so a redesign doesn't cost you traffic.",
+      "Plan SEO migration from the start so a redesign doesn’t cost you traffic.",
     ],
     sections: [
       {
@@ -616,7 +616,7 @@ export const agencyWebBrandAnswers: AnswerPage[] = [
           "Traffic is healthy but few visitors take the next step.",
           "Simple edits need a developer, so pages go stale.",
           "It is slow or awkward on phones.",
-          "It can't support new locations, products, languages or integrations without workarounds.",
+          "It can’t support new locations, products, languages or integrations without workarounds.",
           "Your sales team avoids sending prospects to it.",
         ],
       },
@@ -652,7 +652,7 @@ export const agencyWebBrandAnswers: AnswerPage[] = [
       },
       {
         q: "Will a redesign increase conversions?",
-        a: "Only if it fixes the reasons people don't convert, such as unclear messaging, weak proof or a hard form. Research those reasons before designing, and measure conversion before and after so you know what changed.",
+        a: "Only if it fixes the reasons people don’t convert, such as unclear messaging, weak proof or a hard form. Research those reasons before designing, and measure conversion before and after so you know what changed.",
       },
       {
         q: "Should you redesign before or after a rebrand?",
@@ -786,7 +786,7 @@ export const agencyWebBrandAnswers: AnswerPage[] = [
           rows: [
             ["Merger or acquisition", "Strong", "Two brands need one story"],
             ["New market or price tier", "Strong", "The old brand signals the wrong buyer"],
-            ["Trademark conflict or confusing name", "Strong", "Legal or search problems won't go away"],
+            ["Trademark conflict or confusing name", "Strong", "Legal or search problems won’t go away"],
             ["Buyers consistently misread what you do", "Strong", "Positioning is failing, not just visuals"],
             ["Logo looks dated", "Refresh instead", "Keep the equity, update the execution"],
             ["New leadership wants to make a mark", "Weak", "Not a customer problem"],
@@ -797,7 +797,7 @@ export const agencyWebBrandAnswers: AnswerPage[] = [
       {
         heading: "Rebrand vs refresh: which do you need?",
         body: [
-          "A refresh updates the visual expression (logo details, color, type, photography) while keeping the name, positioning and messaging. It is faster and keeps the recognition you've built.",
+          "A refresh updates the visual expression (logo details, color, type, photography) while keeping the name, positioning and messaging. It is faster and keeps the recognition you’ve built.",
           "A rebrand changes what the company stands for and how it describes itself, often with a new identity or name. Choose it when the problem is meaning, not appearance. If you can describe the problem without mentioning how the brand looks, you probably need a rebrand.",
         ],
       },

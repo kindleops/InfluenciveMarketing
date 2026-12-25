@@ -192,6 +192,9 @@
   border-radius: 22px;
   color: var(--env-ink);
   box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.22);
+  transition:
+    color 200ms ease,
+    translate 520ms var(--w-ease);
 }
 
 /* ---- The wall ------------------------------------------------------------------- */
@@ -963,23 +966,21 @@
     opacity: 0;
     pointer-events: none;
   }
-  .inner[data-up] .look {
-    position: static;
+  /* What is left of the line over the stage is Pause, and it stays where it was. */
+  .inner[data-up] .top {
+    z-index: 5;
+    pointer-events: none;
   }
   .inner[data-up] .pause {
-    position: absolute;
-    z-index: 5;
-    top: calc(min(100svh, 1240px) - var(--land) - 56px);
-    right: var(--side);
-  }
-  .inner[data-up]:has(.pause) .asks {
-    padding-right: calc(var(--side) + 92px);
+    pointer-events: auto;
+    /* A page may lie under it now, so it brings its own ground. */
+    background: linear-gradient(180deg, rgb(48 46 92 / 0.94), rgb(26 25 54 / 0.96));
+    translate: 0 12px;
   }
   .inner[data-up] .asks {
     grid-template-columns: repeat(5, minmax(0, 1fr));
     gap: 0;
     margin: 4px 0 0;
-    /* Pause stands at the end of this line, under the list. */
     pointer-events: none;
     animation: tuck 520ms var(--w-ease);
   }
@@ -1064,8 +1065,16 @@
     justify-content: space-between;
     margin-left: -13px;
   }
-  .inner:not([data-up]) .pause {
+  .pause {
     right: 0;
+  }
+  /* The line is two deep here: Pause goes up into the first, clear of the page that opens under it. */
+  .inner[data-up] .look {
+    position: static;
+  }
+  .inner[data-up] .pause {
+    top: 0;
+    right: var(--side);
   }
   .root .asks {
     grid-template-columns: repeat(6, minmax(0, 1fr));
@@ -1154,6 +1163,18 @@
   .wall[data-view="job"] .sheet[data-target] .face > [data-phone] {
     height: auto;
     min-height: 640px;
+  }
+  /* On a phone these pages keep their one button further down. Under this lens they are read on to where it stands. */
+  .wall .sheet:is([data-kind="entry"], [data-kind="visit"]) .face > [data-page] {
+    transition: translate 900ms var(--w-ease);
+  }
+  .wall[data-lens="act"][data-view="wall"] .sheet[data-kind="entry"] .face > [data-page] {
+    height: calc(100% + 290px);
+    translate: 0 -290px;
+  }
+  .wall[data-lens="act"][data-view="wall"] .sheet[data-kind="visit"] .face > [data-page] {
+    height: calc(100% + 100px);
+    translate: 0 -100px;
   }
   .look {
     gap: 4px;
@@ -1244,13 +1265,13 @@
   }
 }
 /* On a phone the line about what happened stands under the wall, so the light ends before it. */
-@media (max-width: 699px) {
+@media (max-width: 43.6875em) {
   .light {
     -webkit-mask: linear-gradient(180deg, transparent, rgb(0 0 0 / 0.62) 90px, #000 420px, #000 760px, transparent 1000px);
     mask: linear-gradient(180deg, transparent, rgb(0 0 0 / 0.62) 90px, #000 420px, #000 760px, transparent 1000px);
   }
 }
-@media (max-width: 1100px) {
+@media (max-width: 68.75em) {
   .intro {
     grid-template-columns: 1fr;
   }
@@ -1281,5 +1302,31 @@
   .inner[data-up] .who {
     font-size: 0.8125rem;
     letter-spacing: -0.01em;
+  }
+}
+
+/* On a phone the requests lie edge to edge, and their round corners cut off what is outside: the ring is inside. */
+@media (max-width: 43.6875em) {
+  .root .asks button:focus-visible {
+    border-radius: 5px;
+    outline: 2px solid #2b1710;
+    outline-offset: -6px;
+  }
+}
+/* Forced colors take the cards away from under the requests: each keeps an edge, and an open one its ground. */
+@media (forced-colors: active) {
+  .note,
+  .end {
+    background: Canvas;
+  }
+  .note {
+    border: 1px solid;
+  }
+  .root .asks button {
+    background: Canvas;
+  }
+  .root .asks button:not(:focus-visible) {
+    outline: 1px solid;
+    outline-offset: -1px;
   }
 }

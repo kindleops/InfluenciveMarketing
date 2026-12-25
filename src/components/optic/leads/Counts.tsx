@@ -1,10 +1,11 @@
 "use client";
 
-import { Fragment, useCallback, useLayoutEffect, useRef, useState, type ReactNode } from "react";
+import { Fragment, useCallback, useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { prefersReducedMotion } from "@/lib/motion";
 import { Transport, useFilm, type Act } from "../film";
+import { Plus } from "../Plus";
 import o from "../optic.module.css";
-import { cost, FATES, place, SAYS, SIZES, STEPS, TOPICS, Word, type Fate, type Placed, type Rule } from "./counts";
+import { cost, FATES, inShort, LONGEST, place, SAYS, SIZES, STEPS, TOPICS, Word, type Fate, type Placed, type Rule } from "./counts";
 import s from "./counts.module.css";
 
 /*
@@ -18,11 +19,15 @@ import s from "./counts.module.css";
  *
  * It is served at rest on a sensible rule. Once it is seen, it shows how that
  * rule was reached, one agreement at a time, and then it is the visitor's.
+ *
+ * Whatever is chosen, it keeps its size. Every question takes the same room
+ * wherever it lands, the three places are there when they are empty, and the
+ * sentence stands in the room of the longest one there is.
  */
 
 const ACTS: Act[] = [{ key: "rule", label: "The rule", beats: STEPS.length - 1, delay: (b) => [2800, 2400, 2400][b] }];
 const GROUP: Record<Fate, string> = { called: "called today", useful: "sent something useful", declined: "politely declined" };
-const found = (q: Placed) => (q.buyer ? (q.fate === "called" ? "Buyer" : "Missed buyer") : q.fate === "called" ? "Goes nowhere" : null);
+const found = (q: Placed) => (q.buyer ? (q.fate === "called" ? "Buyer" : "Missed buyer") : q.fate === "called" ? "No sale" : null);
 
 type Spot = { top: number; size: number; color: string };
 
@@ -32,7 +37,7 @@ export function Counts({ children }: { children: ReactNode }) {
   const [mine, setMine] = useState<Rule | null>(null);
   const rule = mine ?? STEPS[film.beat];
   const all = place(rule);
-  const { text } = cost(rule);
+  const { said } = cost(rule);
 
   const { take, run } = film;
   const set = useCallback(
@@ -42,6 +47,21 @@ export function Counts({ children }: { children: ReactNode }) {
     },
     [rule, take],
   );
+  /* On a phone the three choices fold away under the sentence: a tap brings them up, and scrolling on puts them back. */
+  const [open, setOpen] = useState(false);
+  const fold = useRef<HTMLButtonElement>(null);
+  const rows = useRef<HTMLDivElement>(null);
+  const close = useCallback(() => {
+    if (rows.current?.contains(document.activeElement)) fold.current?.focus({ preventScroll: true });
+    setOpen(false);
+  }, []);
+  useEffect(() => {
+    if (!open) return;
+    const from = window.scrollY;
+    const onScroll = () => Math.abs(window.scrollY - from) > 24 && close();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, [close, open]);
   const replay = useCallback(() => {
     setMine(null);
     run(0, 0, STEPS.length - 1);
@@ -90,18 +110,50 @@ export function Counts({ children }: { children: ReactNode }) {
     <div {...film.rootProps} aria-label="Twelve inquiries and the rule that sorts them" className={`${o.wrap} ${s.instrument}`}>
       <div className={s.intro}>{children}</div>
 
-      <div className={s.decide}>
-        <div className={s.rule}>
+      <div className={s.decide} data-open={open ? "" : undefined} onKeyDown={(e) => open && e.key === "Escape" && close()}>
+        <button
+          ref={fold}
+          type="button"
+          className={s.fold}
+          aria-expanded={open}
+          aria-controls="counts-rule"
+          onClick={() => {
+            take();
+            setOpen(!open);
+          }}
+        >
+          <span className={s.change}>Change who counts</span>
+          <span className={s.now}>
+            {inShort(rule).map((x, i) => (
+              <Fragment key={x.text}>
+                {i > 0 && ", "}
+                <span className={s.part}>
+                  {x.text}
+                  {x.more && <span className={s.or}>{x.more}</span>}
+                </span>
+              </Fragment>
+            ))}
+          </span>
+          <Plus />
+        </button>
+        <div ref={rows} id="counts-rule" className={s.rule}>
           <Choice name="size" legend="Company size" options={SIZES} value={rule.size} onChoose={(size) => set({ size })} />
           <Choice name="say" legend="The person" options={SAYS} value={rule.say} onChoose={(say) => set({ say })} />
           <Choice name="topic" legend="Asked about" options={TOPICS} value={rule.ours} onChoose={(ours) => set({ ours })} />
         </div>
-        <p className={s.cost} aria-live={mine ? "polite" : "off"} aria-atomic="true">
-          {text.split(" ").map((w, i) => (
-            <Fragment key={`${i} ${w}`}>
-              <span>{w}</span>{" "}
-            </Fragment>
-          ))}
+        <p className={s.cost} data-room={LONGEST} aria-live={mine ? "polite" : "off"} aria-atomic="true">
+          <span className={s.said}>
+            {/* Who is reached, and what it costs, each on a line of its own: from rule to rule only the words that change are changed. */}
+            {said.map((t, n) => (
+              <span key={n}>
+                {t.split(" ").map((w, i) => (
+                  <Fragment key={`${i} ${w}`}>
+                    <span>{w}</span>{" "}
+                  </Fragment>
+                ))}
+              </span>
+            ))}
+          </span>
         </p>
       </div>
 
@@ -110,11 +162,10 @@ export function Counts({ children }: { children: ReactNode }) {
         <ul ref={list} role="list">
           {FATES.flatMap((f) => {
             const rows = all.filter((q) => q.fate === f);
-            if (!rows.length) return [];
             return [
               <li key={f} data-id={f} className={s.group}>
                 <span>
-                  {Word(rows.length)} {GROUP[f]}
+                  {`${rows.length ? Word(rows.length) : "None"} ${GROUP[f]}`}
                 </span>
               </li>,
               ...rows.map((q) => (
@@ -161,9 +212,9 @@ function Choice<T extends string | number | boolean>({
         {options.map((x) => (
           <label key={String(x.value)}>
             <input type="radio" name={`counts-${name}`} checked={x.value === value} onChange={() => onChoose(x.value)} />
-            <span>
+            <span data-word={x.label} data-more={x.more && ` ${x.more}`}>
               {x.label}
-              {x.more && <span className={s.more}> {x.more}</span>}
+              {x.more && <span className={s.more}>{` ${x.more}`}</span>}
             </span>
           </label>
         ))}

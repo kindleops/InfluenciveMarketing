@@ -59,12 +59,12 @@
 }
 
 /* Between a phone and a laptop the words reach the light, so it starts lower. */
-@media (max-width: 1180px) {
+@media (max-width: 73.75em) {
   .thread {
     height: calc(var(--w) * 0.26);
   }
 }
-@media (max-width: 859px) {
+@media (max-width: 53.6875em) {
   section.last {
     --shown: clamp(21rem, 96vw, 38rem);
     padding-bottom: calc(var(--shown) + 2.5rem);

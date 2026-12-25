@@ -256,7 +256,7 @@ export default function Hero({ data }: { data: HeroData }) {
               )}
             </div>
           </div>
-          <div className={s.pipe} role="img" aria-label="Example acquisition pipeline: 14 researched, 3 awaiting approval, 9 contacted, 4 in conversation, 2 appointments, 1 offer, 1 under contract. 214 Linden is awaiting a person's approval.">
+          <div className={s.pipe} role="img" aria-label="Example acquisition pipeline: 14 researched, 3 awaiting approval, 9 contacted, 4 in conversation, 2 appointments, 1 offer, 1 under contract. 214 Linden is awaiting a person’s approval.">
             {PIPE.map(([name, n], i) => (
               <span key={name} data-here={i === 1 ? "" : undefined} style={{ "--n": n } as CSSProperties}>
                 <b>{n}</b>

@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { pageMetadata } from "@/seo/site";
-import type { CSSProperties } from "react";
 import { brand } from "@/config/brand";
 import { AboutHero } from "@/components/pages/AboutHero";
 import { PointOfView } from "@/components/home/PointOfView";
@@ -11,30 +10,30 @@ import { AmbientGlow, Section } from "@/components/ui/Surface";
 import styles from "./page.module.css";
 
 export const metadata: Metadata = pageMetadata({
-  title: "About",
-  description: `${brand.name} is a strategy, design and engineering company building connected growth systems.`,
+  title: "About: Design, Engineering and AI in One Company",
+  description: `${brand.name} designs and engineers AI agents, automations and software, and runs the marketing that brings people to them.`,
   path: "/about",
 });
 
-const nature = [
-  { word: "Studio", line: "The craft of a design studio.", detail: "Identity, interface and motion held to an editorial standard. Taste is not optional." },
-  { word: "Consultancy", line: "The rigor of a strategy firm.", detail: "Diagnosis before prescription. Every recommendation traceable to evidence and a number." },
-  { word: "Engineering", line: "The discipline of a product team.", detail: "Production-grade front-end, data and automation — built to be operated, not admired." },
+const crafts = [
+  { name: "Strategy", detail: "What to build first and what to leave out. Every recommendation says what it rests on." },
+  { name: "Design", detail: "Identity, interface and motion, designed by the people who will build them." },
+  { name: "Engineering", detail: "Front end, data and automation, with the tests and documents your team needs to run them without us." },
 ];
 
 const disciplines = [
   { name: "Strategy", detail: "Positioning, growth models, roadmaps and the business case behind them." },
-  { name: "Brand & Design", detail: "Identity systems, art direction, interface and motion design." },
+  { name: "Brand and design", detail: "Identity systems, art direction, interface and motion design." },
   { name: "Product", detail: "Research, UX architecture and design systems for software." },
-  { name: "Engineering", detail: "Web platforms, front-end, integrations and internal tools." },
+  { name: "Engineering", detail: "Web platforms, front end, integrations and internal tools." },
   { name: "Growth", detail: "Acquisition, lifecycle, SEO, content and experimentation." },
-  { name: "Data & AI", detail: "Measurement, attribution, intelligence and applied AI workflows." },
+  { name: "Data and AI", detail: "Measurement, attribution, agents and applied AI workflows." },
 ];
 
-const clients = [
+const fits = [
   { name: "Venture-backed software", detail: "Series A to C companies whose product has outgrown their brand and site." },
   { name: "Scaling consumer brands", detail: "Businesses where acquisition costs are rising faster than revenue." },
-  { name: "Professional & services firms", detail: "Teams whose growth is capped by manual operations." },
+  { name: "Professional and services firms", detail: "Teams whose growth is capped by manual operations." },
   { name: "Established companies", detail: "Organizations modernizing their digital core without pausing the business." },
 ];
 
@@ -42,10 +41,8 @@ export default function AboutPage() {
   return (
     <>
       <AboutHero
-        name={brand.name}
-        title={["The company", "behind the machine."]}
-        lead={`${brand.name} is a design and engineering company. We build the AI agents, automations and software that let ambitious companies operate faster, sell better and look the part, at the same time.`}
-        words={nature.map((n) => ({ word: n.word, line: n.line }))}
+        title={["Design and engineering", "in one company"]}
+        lead={`${brand.name} builds AI agents, automations and software, designs the brands and websites around them, and runs the marketing that brings people to them.`}
         primary={{ label: "Start a project", href: "/start" }}
         secondary={{ label: "How we work", href: "/approach" }}
       />
@@ -54,64 +51,47 @@ export default function AboutPage() {
         <AmbientGlow color="brand" size={1000} x="50%" y="50%" intensity={0.07} />
         <SectionHeading
           id="nature-title"
-          eyebrow="What we are"
           layout="split"
-          title={["Three companies,", <em key="a" className="t-accent">one standard.</em>]}
-          lead="Many firms are strong at one of these. The work only compounds when all three sit at the same table."
+          title={["Strategy, design and engineering on one project team"]}
+          lead="The people who shape the plan are the people who do the work."
         />
-        <div className={styles.nature}>
-          {nature.map((n, i) => (
-            <div key={n.word} className={styles.natureItem} data-reveal="up" style={{ "--reveal-delay": `${i * 90}ms` } as CSSProperties}>
-              <p className={styles.word}>{n.word}</p>
-              <p className={styles.natureLine}>{n.line}</p>
-              <p className={styles.natureDetail}>{n.detail}</p>
+        <dl className={styles.crafts}>
+          {crafts.map((n) => (
+            <div key={n.name}>
+              <dt>{n.name}</dt>
+              <dd>{n.detail}</dd>
             </div>
           ))}
-        </div>
+        </dl>
       </Section>
 
       <Section tone="dark" labelledBy="disciplines-title">
         <SectionHeading
           id="disciplines-title"
-          eyebrow="Under one roof"
           layout="split"
-          title={["Six disciplines.", <em key="a" className="t-accent">One team.</em>]}
-          lead="Every engagement draws on the disciplines it needs, with one accountable lead."
+          title={["The six disciplines on a project"]}
+          lead="A project uses the ones it needs, with one person accountable for the whole of it."
         />
-        <ol className={styles.disciplines} role="list" data-stagger="">
-          {disciplines.map((d, i) => (
-            <li key={d.name}>
-              <span className={styles.dIdx}>{String(i + 1).padStart(2, "0")}</span>
-              <span className={styles.dName}>{d.name}</span>
-              <span className={styles.dDetail}>{d.detail}</span>
-            </li>
-          ))}
-        </ol>
-      </Section>
-
-      <Section tone="raised" labelledBy="clients-title">
-        <SectionHeading
-          id="clients-title"
-          eyebrow="Who we build for"
-          layout="split"
-          title={["Built for companies", <em key="a" className="t-accent">with momentum.</em>]}
-        />
-        <div className={styles.clients}>
-          {clients.map((c, i) => (
-            <div
-              key={c.name}
-              className={`glass ${styles.client}`}
-              data-level="2"
-              data-interactive="true"
-              data-pointer-light=""
-              data-reveal="up"
-              style={{ "--reveal-delay": `${i * 70}ms` } as CSSProperties}
-            >
-              <p className={styles.clientName}>{c.name}</p>
-              <p className={styles.clientDetail}>{c.detail}</p>
+        <dl className={styles.disciplines}>
+          {disciplines.map((d) => (
+            <div key={d.name}>
+              <dt>{d.name}</dt>
+              <dd>{d.detail}</dd>
             </div>
           ))}
-        </div>
+        </dl>
+      </Section>
+
+      <Section tone="raised" labelledBy="fits-title">
+        <SectionHeading id="fits-title" layout="split" title={["Where we fit best"]} />
+        <dl className={styles.fits}>
+          {fits.map((c) => (
+            <div key={c.name}>
+              <dt>{c.name}</dt>
+              <dd>{c.detail}</dd>
+            </div>
+          ))}
+        </dl>
       </Section>
 
       <ProofSection />

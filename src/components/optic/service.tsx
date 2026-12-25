@@ -41,6 +41,15 @@ export function serviceLinks(slug: string) {
   return { p, path, start: startHref(p.slug), groups };
 }
 
+/** Home, Services, this page: the breadcrumb on the page and in its structured data. */
+export function serviceTrail(slug: string) {
+  return [
+    { name: "Home", path: "/" },
+    { name: "Services", path: "/services" },
+    { name: serviceBySlug(slug)?.name ?? "", path: `/services/${slug}` },
+  ];
+}
+
 /** The Service, BreadcrumbList and FAQPage structured data. */
 export function ServiceLd({ slug }: { slug: string }) {
   const p = serviceBySlug(slug);
@@ -49,13 +58,7 @@ export function ServiceLd({ slug }: { slug: string }) {
   return (
     <>
       <JsonLd data={serviceLd({ name: p.name, description: p.metaDescription, path, serviceType: p.name })} />
-      <JsonLd
-        data={breadcrumbLd([
-          { name: "Home", path: "/" },
-          { name: "Services", path: "/services" },
-          { name: p.name, path },
-        ])}
-      />
+      <JsonLd data={breadcrumbLd(serviceTrail(slug))} />
       <JsonLd data={faqLd(p.faqs)} />
     </>
   );

@@ -70,7 +70,7 @@ export default async function AnswerPage({ params }: Props) {
       <article aria-labelledby="page-title">
         <Masthead
           trail={[{ name: "Home", path: "/" }, { name: "Answers", path: "/answers" }, { name: p.topic, path: `/answers#${topicId(p.topic)}` }]}
-          kicker={[<b key="k">Answer</b>, p.topic]}
+          kicker={[p.topic]}
           title={p.question}
           titleSize={p.question.length > 56 ? "long" : undefined}
           meta={[`${minutes} min read`, <time key="t" dateTime={p.updated}>Updated {fmtDate(p.updated)}</time>]}

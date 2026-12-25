@@ -17,12 +17,12 @@ export const solutionPages: SolutionPage[] = [
         "Most redesigns change the surface and keep the problems. We start from what the site needs to do — for buyers, for search and for the team that runs it — and design from there, with the migration planned long before launch day.",
     },
     outcome:
-      "A site that explains what you do to the people you want, converts the traffic it already gets, keeps the search visibility you've earned and can be updated by your own team without a developer ticket for every change. The redesign is judged after launch — on qualified conversions and organic performance against the old site — not on how the homepage looked in the final review. Behind it sits a design system and a set of templates that let the site keep improving, so the next redesign is a long way off.",
+      "A site that explains what you do to the people you want, converts the traffic it already gets, keeps the search visibility you’ve earned and can be updated by your own team without a developer ticket for every change. The redesign is judged after launch — on qualified conversions and organic performance against the old site — not on how the homepage looked in the final review. Behind it sits a design system and a set of templates that let the site keep improving, so the next redesign is a long way off.",
     signs: [
       "Your positioning has changed and the site still describes the company you used to be",
       "Sales avoids sending prospects to the website",
       "Small page updates need a developer and a week of waiting",
-      "Traffic holds steady but conversions don't, and nobody can say where visitors drop",
+      "Traffic holds steady but conversions don’t, and nobody can say where visitors drop",
       "Mobile pages miss Core Web Vitals thresholds — LCP over 2.5s, INP over 200ms or CLS over 0.1",
       "Years of additions have left duplicate pages, orphaned content and a navigation nobody owns",
     ],
@@ -78,7 +78,7 @@ export const solutionPages: SolutionPage[] = [
       },
       {
         q: "Will we lose search rankings when we redesign?",
-        a: "Some fluctuation after a significant change is normal. The causes of lasting losses — missing redirects, removed content, broken internal linking, blocked crawling — are preventable with a careful migration plan, which is why it's part of the project from the first week. We don't guarantee rankings, but we plan and monitor to protect them.",
+        a: "Some fluctuation after a significant change is normal. The causes of lasting losses — missing redirects, removed content, broken internal linking, blocked crawling — are preventable with a careful migration plan, which is why it’s part of the project from the first week. We don’t guarantee rankings, but we plan and monitor to protect them.",
       },
       {
         q: "Do we need to change CMS?",
@@ -86,7 +86,7 @@ export const solutionPages: SolutionPage[] = [
       },
       {
         q: "Can you redesign the site without a full rebrand?",
-        a: "Yes. Many redesigns work within the existing identity and sharpen messaging and structure instead. If the audit shows the brand itself is holding the site back, we'll say so and scope that separately.",
+        a: "Yes. Many redesigns work within the existing identity and sharpen messaging and structure instead. If the audit shows the brand itself is holding the site back, we’ll say so and scope that separately.",
       },
       {
         q: "What happens after launch?",
@@ -114,16 +114,16 @@ export const solutionPages: SolutionPage[] = [
       eyebrow: "Rebrand",
       title: ["Change what people understand,", "as well as what they see."],
       lead:
-        "A rebrand works when it resolves a real mismatch between what the company has become and how it's perceived. We start with positioning, design an identity that expresses it, and plan the rollout so the change lands everywhere at once.",
+        "A rebrand works when it resolves a real mismatch between what the company has become and how it’s perceived. We start with positioning, design an identity that expresses it, and plan the rollout so the change lands everywhere at once.",
     },
     outcome:
-      "A brand that says clearly who you serve, what you do differently and why it matters — expressed in a verbal and visual identity your teams can apply without guessing. It launches in a coordinated rollout across the website, product, sales material and channels, with the recognition and search equity you've already built carried forward rather than thrown away. Internally, people can explain the company the same way, which is often the change customers notice first.",
+      "A brand that says clearly who you serve, what you do differently and why it matters — expressed in a verbal and visual identity your teams can apply without guessing. It launches in a coordinated rollout across the website, product, sales material and channels, with the recognition and search equity you’ve already built carried forward rather than thrown away. Internally, people can explain the company the same way, which is often the change customers notice first.",
     signs: [
       "The company has moved upmarket, into new markets or into new products, and the brand still reflects the old business",
       "A merger or acquisition has left two identities competing for attention",
       "Prospects misunderstand what you do after reading the website",
       "Every team produces its own version of the brand and nothing looks related",
-      "The name causes confusion, trademark trouble or doesn't travel to new markets",
+      "The name causes confusion, trademark trouble or doesn’t travel to new markets",
       "Sales, recruiting and fundraising conversations start by correcting outdated impressions",
     ],
     plan: [
@@ -145,7 +145,7 @@ export const solutionPages: SolutionPage[] = [
       {
         title: "Build the system",
         detail:
-          "Guidelines, templates and a component library so the brand can be applied consistently by people who weren't in the room when it was made.",
+          "Guidelines, templates and a component library so the brand can be applied consistently by people who weren’t in the room when it was made.",
       },
       {
         title: "Plan and run the rollout",
@@ -174,7 +174,7 @@ export const solutionPages: SolutionPage[] = [
     faqs: [
       {
         q: "Do we need a rebrand or a refresh?",
-        a: "If your positioning is still right and the problem is dated or inconsistent execution, a refresh is usually enough. If what you do, who you serve or how you're different has changed, the brand needs to change at the strategy level too. The diagnostic phase exists to answer this before you commit to either.",
+        a: "If your positioning is still right and the problem is dated or inconsistent execution, a refresh is usually enough. If what you do, who you serve or how you’re different has changed, the brand needs to change at the strategy level too. The diagnostic phase exists to answer this before you commit to either.",
       },
       {
         q: "Will a rebrand hurt our search traffic?",
@@ -214,14 +214,14 @@ export const solutionPages: SolutionPage[] = [
       eyebrow: "Lead Generation",
       title: ["Fewer leads that go nowhere.", "More that become pipeline."],
       lead:
-        "Lead volume is easy to inflate and hard to turn into revenue. We build lead generation around the accounts that can buy, the moments they're ready to talk and a handoff to sales that doesn't waste their interest.",
+        "Lead volume is easy to inflate and hard to turn into revenue. We build lead generation around the accounts that can buy, the moments they’re ready to talk and a handoff to sales that doesn’t waste their interest.",
     },
     outcome:
-      "A steady flow of inquiries from companies that match your ideal customer profile, reaching sales quickly and with enough context for a useful first conversation. Reporting shows which programs create opportunities and revenue, not just form fills, so spend and effort move toward what produces pipeline and away from what only produces volume. Marketing and sales work from one set of definitions, which ends most of the arguments about lead quality.",
+      "Inquiries from companies that match your ideal customer profile, reaching sales quickly and with enough context for a useful first conversation. Reporting shows which programs create opportunities and revenue, not just form fills, so spend and effort move toward what produces pipeline and away from what only produces volume. Marketing and sales work from one set of definitions, so an argument about lead quality has something to settle it.",
     signs: [
-      "Sales says most marketing leads aren't worth calling",
+      "Sales says most marketing leads aren’t worth calling",
       "Cost per lead looks healthy but pipeline from marketing is flat",
-      "Nobody can say which campaigns produced last quarter's closed deals",
+      "Nobody can say which campaigns produced last quarter’s closed deals",
       "Demo and contact requests wait hours or days for a response",
       "Gated content attracts students, job seekers and competitors",
       "Paid campaigns target broad job titles with no account list behind them",
@@ -231,12 +231,12 @@ export const solutionPages: SolutionPage[] = [
       {
         title: "Define who counts",
         detail:
-          "Agree the ideal customer profile, buying roles and qualification criteria with sales, and write shared definitions for each stage from inquiry to opportunity. Without this, every metric that follows is disputed.",
+          "Agree on the ideal customer profile, buying roles and qualification criteria with sales, and write shared definitions for each stage from inquiry to opportunity. Without this, every metric that follows is disputed.",
       },
       {
         title: "Fix the conversion paths",
         detail:
-          "Rework demo, contact and pricing pages, cut unnecessary form fields and make routing fast — with the prospect's pages viewed and questions asked passed to whoever follows up.",
+          "Rework demo, contact and pricing pages, cut unnecessary form fields and make routing fast — with the prospect’s pages viewed and questions asked passed to whoever follows up.",
       },
       {
         title: "Build intent-led programs",
@@ -244,9 +244,9 @@ export const solutionPages: SolutionPage[] = [
           "Search campaigns and content aimed at people actively researching the problem, plus account-based programs on LinkedIn and elsewhere aimed at a defined list of target accounts.",
       },
       {
-        title: "Nurture what isn't ready",
+        title: "Nurture what isn’t ready",
         detail:
-          "Behavior-triggered email and retargeting for prospects who fit but aren't ready to buy — useful enough that they come back when the timing changes.",
+          "Behavior-triggered email and retargeting for prospects who fit but aren’t ready to buy — useful enough that they come back when the timing changes.",
       },
       {
         title: "Measure on pipeline",
@@ -278,7 +278,7 @@ export const solutionPages: SolutionPage[] = [
       },
       {
         q: "Do you run outbound or cold email?",
-        a: "Our focus is inbound and account-based programs — search, content, paid and conversion. We work alongside outbound teams so their messages and marketing's tell the same story, but we don't run bulk cold outreach.",
+        a: "Our focus is inbound and account-based programs: search, content, paid and conversion. We work alongside outbound teams so their messages and marketing’s tell the same story, but we don’t run bulk cold outreach.",
       },
       {
         q: "How soon will we see more pipeline?",
@@ -323,9 +323,9 @@ export const solutionPages: SolutionPage[] = [
       "A lower, steadier cost to acquire a customer, measured blended across channels and set against what those customers are worth — with a clear view of which spend is incremental, which pages and steps leak, and which channels are over-credited. Growth continues because the savings come from removing waste and converting better, not from switching off the programs that create demand. Finance and marketing agree on the number, so budget conversations start from the same place.",
     signs: [
       "Acquisition cost has risen quarter after quarter with no clear cause",
-      "Every ad platform reports strong return, but total new customers haven't moved with spend",
+      "Every ad platform reports strong return, but total new customers haven’t moved with spend",
       "Branded search and retargeting take a large share of budget and credit",
-      "Landing pages and sign-up or checkout flows haven't been tested in a long time",
+      "Landing pages and sign-up or checkout flows haven’t been tested in a long time",
       "Most new customers come from one channel, so costs follow its auction",
       "Nobody can say what a customer is worth over time, so nobody knows what is affordable",
       "Discounts and promotions have become the default way to hit acquisition targets",
@@ -334,7 +334,7 @@ export const solutionPages: SolutionPage[] = [
       {
         title: "Establish the real number",
         detail:
-          "Calculate blended acquisition cost from finance and CRM data rather than platform dashboards, and set it against customer value and payback. Agree which costs are in and out so the number doesn't move with the definition.",
+          "Calculate blended acquisition cost from finance and CRM data rather than platform dashboards, and set it against customer value and payback. Agree on which costs are in and out so the number doesn’t move with the definition.",
       },
       {
         title: "Find the waste",
@@ -385,7 +385,7 @@ export const solutionPages: SolutionPage[] = [
       },
       {
         q: "What is a good customer acquisition cost?",
-        a: "There's no universal figure. A good acquisition cost is one your customer value and cash position can support, with a payback period the business is comfortable carrying. We work from your economics, not a benchmark.",
+        a: "There’s no universal figure. A good acquisition cost is one your customer value and cash position can support, with a payback period the business is comfortable carrying. We work from your economics, not a benchmark.",
       },
       {
         q: "Do we need incrementality tests?",
@@ -415,7 +415,7 @@ export const solutionPages: SolutionPage[] = [
     updated: "2026-09-29",
     hero: {
       eyebrow: "Marketing Attribution",
-      title: ["Know what's working.", "Well enough to move budget."],
+      title: ["Know what’s working.", "Well enough to move budget."],
       lead:
         "No attribution model is true. Some are useful. We build measurement that combines clean tracking, CRM data and controlled tests, and turn it into decisions about where the next dollar goes.",
     },
@@ -423,11 +423,11 @@ export const solutionPages: SolutionPage[] = [
       "A measurement setup the leadership team trusts: consistent tracking across site, product and CRM; an attribution view that fits your sales motion; periodic incrementality tests that check what the model claims; and a regular review where budget moves on the evidence. Marketing, sales and finance look at the same numbers and argue about strategy instead of data. Where the numbers are uncertain, the reporting says so rather than hiding it.",
     signs: [
       "Ad platforms together claim more conversions than you actually had",
-      "Finance doesn't trust marketing's numbers, and budget meetings stall on them",
+      "Finance doesn’t trust marketing’s numbers, and budget meetings stall on them",
       "UTM tagging is inconsistent and much of your traffic shows as direct or unassigned",
-      "The CRM can't tell you where closed deals originally came from",
+      "The CRM can’t tell you where closed deals originally came from",
       "Budget is allocated on last-click reports nobody believes",
-      "You've bought an attribution tool, but nobody uses its output to make decisions",
+      "You’ve bought an attribution tool, but nobody uses its output to make decisions",
     ],
     plan: [
       {
@@ -443,12 +443,12 @@ export const solutionPages: SolutionPage[] = [
       {
         title: "Choose methods for the decisions you make",
         detail:
-          "Multi-touch or position-based views for channel planning, self-reported attribution for word of mouth and private sharing that tracking can't see, and marketing mix modeling where spend and history support it — each used for what it's good at.",
+          "Multi-touch or position-based views for channel planning, self-reported attribution for word of mouth and private sharing that tracking can’t see, and marketing mix modeling where spend and history support it — each used for what it’s good at.",
       },
       {
         title: "Test for causality",
         detail:
-          "Holdouts, geo experiments and platform lift studies on the largest channels, so the model's claims are checked against controlled evidence rather than taken on trust.",
+          "Holdouts, geo experiments and platform lift studies on the largest channels, so the model’s claims are checked against controlled evidence rather than taken on trust.",
       },
       {
         title: "Turn it into decisions",
@@ -484,7 +484,7 @@ export const solutionPages: SolutionPage[] = [
       },
       {
         q: "How does privacy affect attribution?",
-        a: "Consent requirements, browser tracking limits and platform changes mean a growing share of journeys can't be followed user by user. That's why we lean on first-party data, aggregate methods and controlled tests rather than trying to track everyone.",
+        a: "Consent requirements, browser tracking limits and platform changes mean a growing share of journeys can’t be followed user by user. That’s why we lean on first-party data, aggregate methods and controlled tests rather than trying to track everyone.",
       },
       {
         q: "How long until attribution is reliable?",
@@ -492,7 +492,7 @@ export const solutionPages: SolutionPage[] = [
       },
       {
         q: "Will this satisfy our finance team?",
-        a: "That's part of the goal. We reconcile marketing reporting with finance and CRM totals, document definitions and assumptions, and show where the numbers are uncertain instead of smoothing it over.",
+        a: "That’s part of the goal. We reconcile marketing reporting with finance and CRM totals, document definitions and assumptions, and show where the numbers are uncertain instead of smoothing it over.",
       },
       {
         q: "Can attribution work with long B2B sales cycles?",
@@ -524,14 +524,14 @@ export const solutionPages: SolutionPage[] = [
         "Launching a product, entering a market or moving into a new segment forces decisions about who to sell to, what to say, how to price and which channels to use. We help you make those decisions with evidence, then turn them into a plan marketing and sales can execute.",
     },
     outcome:
-      "A go-to-market plan built on clear choices: the segment and buyer you're targeting first, the positioning that wins them, the motion — self-serve, sales-led or partner — that fits how they buy, the channels to test and in what order, and the metrics that decide whether to scale, adjust or stop. Owners, timelines and budgets are attached, and the first programs are live, not just planned. When the market answers differently than expected, the plan has a mechanism for changing course.",
+      "A go-to-market plan built on clear choices: the segment and buyer you’re targeting first, the positioning that wins them, the motion — self-serve, sales-led or partner — that fits how they buy, the channels to test and in what order, and the metrics that decide whether to scale, adjust or stop. Owners, timelines and budgets are attached, and the first programs are live, not just planned. When the market answers differently than expected, the plan has a mechanism for changing course.",
     signs: [
-      "You're launching a new product and each team has a different idea of who it's for",
+      "You’re launching a new product and each team has a different idea of who it’s for",
       "Early customers came through founder networks and nothing repeatable has replaced them",
-      "You're entering a new segment or market with the message that worked in the last one",
+      "You’re entering a new segment or market with the message that worked in the last one",
       "Pricing and packaging were set once and never revisited",
       "Marketing and sales disagree on the target customer and how to sell to them",
-      "New funding needs to become growth quickly, and there's no agreed plan for spending it",
+      "New funding needs to become growth quickly, and there’s no agreed plan for spending it",
     ],
     plan: [
       {
@@ -581,7 +581,7 @@ export const solutionPages: SolutionPage[] = [
     faqs: [
       {
         q: "How is go-to-market strategy different from a marketing plan?",
-        a: "A marketing plan decides which campaigns to run. A go-to-market strategy decides who you're selling to, what you're selling them, how it's priced and how it's sold — the choices a marketing plan depends on. We do both, in that order.",
+        a: "A marketing plan decides which campaigns to run. A go-to-market strategy decides who you’re selling to, what you’re selling them, how it’s priced and how it’s sold — the choices a marketing plan depends on. We do both, in that order.",
       },
       {
         q: "How long does go-to-market strategy work take?",
@@ -596,7 +596,7 @@ export const solutionPages: SolutionPage[] = [
         a: "Yes, on the marketing side: adapting positioning, messaging, channel plans and web presence for new markets. Legal, tax and entity setup should sit with specialists.",
       },
       {
-        q: "What if we're not sure the product is ready?",
+        q: "What if we’re not sure the product is ready?",
         a: "Then the plan should say so. We can design a smaller, controlled launch to a specific segment to learn quickly before committing the full budget.",
       },
       {

@@ -15,6 +15,9 @@ type Props = {
   children: ReactNode;
 };
 
+/* Runs while the page is being read, before the section is first drawn, so a direct link does not push the page about. */
+const arrive = (id: string) => `location.hash==="#${id}"&&(document.currentScript.parentNode.dataset.open="true")`;
+
 /**
  * A section that waits behind its heading on a phone and simply stands open
  * everywhere else. The style sheet folds it, so nothing moves when the script
@@ -24,18 +27,18 @@ export function Fold({ id, title, className = "", section = "", bare, children }
   const [open, setOpen] = useState<boolean>();
 
   useEffect(() => {
-    const arrive = () => window.location.hash === `#${id}` && setOpen(true);
-    const raf = requestAnimationFrame(arrive);
-    window.addEventListener("hashchange", arrive);
+    const named = () => window.location.hash === `#${id}` && setOpen(true);
+    const raf = requestAnimationFrame(named);
+    window.addEventListener("hashchange", named);
     return () => {
       cancelAnimationFrame(raf);
-      window.removeEventListener("hashchange", arrive);
+      window.removeEventListener("hashchange", named);
     };
   }, [id]);
 
   const Tag = bare ? "div" : "section";
   return (
-    <Tag {...(bare ? {} : { id, "aria-labelledby": `${id}-title` })} className={`${o.fold} ${section}`} data-open={open}>
+    <Tag {...(bare ? {} : { id, "aria-labelledby": `${id}-title` })} className={`${o.fold} ${section}`} data-open={open} suppressHydrationWarning>
       <div className={o.foldHead}>
         <h2 id={`${id}-title`} className={className}>
           {title}
@@ -44,6 +47,12 @@ export function Fold({ id, title, className = "", section = "", bare, children }
           <Plus />
         </button>
       </div>
+      {/* React renders no running script on a client-side visit; there the effect above opens the section. */}
+      <script
+        type={typeof window === "undefined" ? "text/javascript" : "text/plain"}
+        suppressHydrationWarning
+        dangerouslySetInnerHTML={{ __html: arrive(id) }}
+      />
       <div id={`${id}-body`} className={o.foldBody}>
         {children}
       </div>

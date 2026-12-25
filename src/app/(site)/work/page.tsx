@@ -1,23 +1,21 @@
 import type { Metadata } from "next";
-import { WORK_KIND, WORK_KIND_ORDER, work, workName, workOfKind, type WorkKind } from "@/content/work";
-import { WorkHero } from "@/components/hubs/WorkHero";
-import { CaseStudyPreview } from "@/components/work/CaseStudyPreview";
-import { WorkCover } from "@/components/work/Cover";
-import { ProjectCTA } from "@/components/home/ProjectCTA";
+import { WORK_KIND, WORK_KIND_ORDER, work, workOfKind, type WorkKind } from "@/content/work";
+import { Close, Crumbs, Optic, Room } from "@/components/optic/Optic";
+import o from "@/components/optic/optic.module.css";
 import { ProofSection } from "@/components/proof/Proof";
 import { JsonLd } from "@/components/seo/JsonLd";
-import { Section } from "@/components/ui/Surface";
+import { WorkLines, WorkRoom, staged } from "@/components/work/Rooms";
 import { breadcrumbLd, collectionLd } from "@/seo/jsonld";
 import { pageMetadata } from "@/seo/site";
-import styles from "./page.module.css";
+import s from "./page.module.css";
 
 const description =
   "Our own products and internal builds, each checked against its source and local runs, and engagement concepts, every entry labeled by kind and evidence.";
 
 export const metadata: Metadata = pageMetadata({ title: "Work: Own Products, Internal Builds, Concepts", description, path: "/work" });
 
-/* Section headings per kind, in display order. */
-const HEADING: Record<string, string> = {
+/* Section headings per kind. */
+const HEADING: Record<WorkKind, string> = {
   client: "Client work",
   product: "Own products",
   internal: "Internal builds",
@@ -25,56 +23,69 @@ const HEADING: Record<string, string> = {
   concept: "Engagement concepts",
 };
 
-/* Built work wears a solid tag, a concept a dashed one. */
-const look = (k: WorkKind) => (k === "concept" ? "concept" : k === "client" ? "client" : "built") as "built" | "concept" | "client";
-
+/**
+ * /work: the products first, a room to each, then everything that is told in
+ * words. A kind with nothing published has no heading.
+ */
 export default function WorkPage() {
   const groups = WORK_KIND_ORDER.map((kind) => ({ kind, items: workOfKind(kind) })).filter((g) => g.items.length);
+  const rooms = staged(work);
+  const shown = new Set(rooms.map((w) => w.kind));
+  const lines = groups.map((g) => ({ ...g, items: g.items.filter((w) => !rooms.includes(w)) })).filter((g) => g.items.length);
 
   return (
-    <>
+    <Optic>
       <JsonLd data={breadcrumbLd([{ name: "Home", path: "/" }, { name: "Work", path: "/work" }])} />
       <JsonLd data={collectionLd({ name: "Work", description, path: "/work", items: work.map((w) => ({ name: w.title, path: `/work/${w.slug}` })) })} />
-      <WorkHero
-        crumbs={[{ name: "Work", path: "/work" }]}
-        title={["What we build,", "labeled honestly."]}
-        lead="Our own products and internal builds, and concepts for the systems we build for recurring types of company, across software, AI automation and growth. Every entry says what kind it is, where it stands and how it was checked. Client work is published here only with the client’s approval and results they have verified."
-        entries={groups.flatMap((g) => g.items).map((w, i) => ({
-          slug: w.slug,
-          no: String(i + 1).padStart(2, "0"),
-          name: workName(w),
-          archetype: w.archetype,
-          label: WORK_KIND[w.kind].label,
-          look: look(w.kind),
-          disciplines: w.disciplines,
-          duration: w.duration,
-        }))}
-        legend={groups.map((g) => ({ label: WORK_KIND[g.kind].label, look: look(g.kind), note: WORK_KIND[g.kind].note }))}
-      />
 
-      {groups.map((g) => {
-        const id = `work-${g.kind}`;
-        return (
-          <Section key={g.kind} tone="dark" labelledBy={id} spacing="tight">
-            <div className={styles.groupHead}>
-              <h2 id={id} className={styles.groupTitle}>
-                {HEADING[g.kind]} <span className={styles.count}>{String(g.items.length).padStart(2, "0")}</span>
+      <Room as="header" className={s.open} aria-labelledby="page-title">
+        <div className={o.wrap}>
+          <Crumbs trail={[{ name: "Home", path: "/" }, { name: "Work", path: "/work" }]} />
+          <div className={s.head}>
+            <h1 id="page-title" className={o.display}>
+              What we build, labeled by kind
+            </h1>
+            <p className={o.lede}>Our own products, our internal builds, and concepts for systems we would build. Client work appears here only with the client’s approval and results they have verified.</p>
+          </div>
+        </div>
+      </Room>
+
+      {groups
+        .filter((g) => shown.has(g.kind))
+        .map((g) => (
+          <section key={g.kind} aria-labelledby={`work-${g.kind}`}>
+            <div className={`${o.wrap} ${s.kind}`}>
+              <h2 id={`work-${g.kind}`} className={o.title}>
+                {HEADING[g.kind]}
               </h2>
-              <p className={styles.note} data-reveal="fade">
-                {WORK_KIND[g.kind].note}
-              </p>
+              <p className={o.small}>{WORK_KIND[g.kind].note} Every screen was captured on synthetic data.</p>
             </div>
-            <div className={styles.list}>
-              {g.items.map((item) => (
-                <CaseStudyPreview key={item.slug} item={item} layout="feature" media={item.shots?.length ? <WorkCover item={item} /> : undefined} />
+            {rooms
+              .filter((w) => w.kind === g.kind)
+              .map((w, i) => (
+                <WorkRoom key={w.slug} item={w} first={i === 0} />
               ))}
-            </div>
-          </Section>
-        );
-      })}
+          </section>
+        ))}
+
+      <Room ground="porcelain" as="div">
+        <div className={`${o.wrap} ${s.told}`}>
+          {lines.map((g) => (
+            <section key={g.kind} aria-labelledby={`lines-${g.kind}`}>
+              <div className={s.toldHead}>
+                <h2 id={`lines-${g.kind}`} className={o.headline}>
+                  {HEADING[g.kind]}
+                </h2>
+                <p className={o.body}>{WORK_KIND[g.kind].note}</p>
+              </div>
+              <WorkLines items={g.items} />
+            </section>
+          ))}
+        </div>
+      </Room>
 
       <ProofSection />
-      <ProjectCTA />
-    </>
+      <Close title="Tell us what you need built" lead="A person reads every brief and replies with a first view of the work." href="/start" />
+    </Optic>
   );
 }

@@ -1,7 +1,8 @@
 "use client";
 
-import { useRef, useState, type CSSProperties } from "react";
+import { useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { Button } from "@/components/ui/Button";
+import { byHand } from "../film";
 import o from "../optic.module.css";
 import s from "./architecture.module.css";
 
@@ -28,15 +29,15 @@ const LAYERS = [
 const DIR = "/optic/backend";
 const Shot = ({ name, className, eager, on, style }: { name: string; className?: string; eager?: boolean; on?: boolean; style?: CSSProperties }) => (
   <picture>
-    <source media="(max-width: 859px)" type="image/avif" srcSet={`${DIR}/tall-${name}.avif`} />
-    <source media="(max-width: 859px)" type="image/webp" srcSet={`${DIR}/tall-${name}.webp`} />
+    <source media="(max-width: 53.6875em)" type="image/avif" srcSet={`${DIR}/tall-${name}.avif`} />
+    <source media="(max-width: 53.6875em)" type="image/webp" srcSet={`${DIR}/tall-${name}.webp`} />
     <source type="image/avif" srcSet={`${DIR}/wide-${name}.avif`} />
     {/* A plain img: the light passes are laid over each other pixel for pixel, and a resized one would not line up. */}
     <img src={`${DIR}/wide-${name}.webp`} alt="" className={className} data-on={on ? "" : undefined} style={style} decoding="async" fetchPriority={eager ? "high" : "auto"} draggable={false} />
   </picture>
 );
 
-export function Architecture({ title, lead, start }: { title: string; lead: string; start: string }) {
+export function Architecture({ title, lead, start, children }: { title: string; lead: string; start: string; children?: ReactNode }) {
   const [lit, setLit] = useState<number | null>(null);
   /* Once somebody has held the lamp, the trip is over for good. */
   const [held, setHeld] = useState(false);
@@ -57,6 +58,7 @@ export function Architecture({ title, lead, start }: { title: string; lead: stri
   return (
     <section className={s.hero} aria-labelledby="page-title">
       <div className={`${o.wrap} ${s.copy}`}>
+        {children}
         <h1 id="page-title" className={o.display}>
           {title}
         </h1>
@@ -88,7 +90,7 @@ export function Architecture({ title, lead, start }: { title: string; lead: stri
               <button
                 type="button"
                 aria-pressed={lit === i}
-                onPointerEnter={(e) => e.pointerType === "mouse" && light(i)}
+                onPointerMove={(e) => lit !== i && byHand(e) && light(i)}
                 onPointerDown={(e) => {
                   was.current = e.pointerType === "mouse" ? null : lit;
                 }}

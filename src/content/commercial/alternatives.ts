@@ -24,20 +24,20 @@ export const alternativePages: AlternativePage[] = [
       eyebrow: "Alternatives",
       title: ["Before you build a team,", "know what shape it needs."],
       lead:
-        "A full in-house marketing team is a big, fixed commitment. Here are the realistic alternatives — including ones that don't involve us — and what each is actually good for.",
+        "A full in-house marketing team is a big, fixed commitment. Here are the realistic alternatives — including ones that don’t involve us — and what each is actually good for.",
     },
     replacing: {
       heading: "Why companies look for another way before hiring a department.",
       body: [
-        "A full in-house team is the natural ambition for a growing company, and for many it's the right end state. It is also a significant fixed commitment: salaries and benefits, management attention, tools, and months of recruiting before anyone ships work. A team comes with a fixed shape, too. The skills you hire for this year may not be the ones you need next year, and changing a team's shape is slower and harder than changing a plan.",
-        "Companies usually look for alternatives when the need is real but the shape is unclear. They know marketing has to do more, but not yet which channels will work or which roles deserve a full-time seat. Others need senior judgment they can't yet attract or afford full-time, or specialist depth for work that arrives in bursts — a relaunch, a migration, a new market.",
+        "A full in-house team is the natural ambition for a growing company, and for many it’s the right end state. It is also a significant fixed commitment: salaries and benefits, management attention, tools, and months of recruiting before anyone ships work. A team comes with a fixed shape, too. The skills you hire for this year may not be the ones you need next year, and changing a team’s shape is slower and harder than changing a plan.",
+        "Companies usually look for alternatives when the need is real but the shape is unclear. They know marketing has to do more, but not yet which channels will work or which roles deserve a full-time seat. Others need senior judgment they can’t yet attract or afford full-time, or specialist depth for work that arrives in bursts — a relaunch, a migration, a new market.",
         "The options below each solve a different part of that problem. Most companies end up combining two or three of them, and moving between them as they grow. None is right for everyone, including us.",
       ],
     },
     reasons: [
-      "Recruiting takes months, and the plan can't wait that long",
+      "Recruiting takes months, and the plan can’t wait that long",
       "The work spans several specialties, none of them full-time",
-      "Leadership doesn't yet know which channels will work",
+      "Leadership doesn’t yet know which channels will work",
       "A senior marketing leader is hard to attract or justify at this stage",
       "Fixed headcount feels risky while revenue or funding is uncertain",
     ],
@@ -47,7 +47,7 @@ export const alternativePages: AlternativePage[] = [
         bestFor:
           "Companies that know marketing will be central long term and want someone inside the business owning it from the start.",
         tradeoffs:
-          "One person can't be expert in every channel, so even a strong generalist will need outside help for specialist work. A mis-hire at this level is expensive and slow to undo, and the search itself can take a long time.",
+          "One person can’t be expert in every channel, so even a strong generalist will need outside help for specialist work. A mis-hire at this level is expensive and slow to undo, and the search itself can take a long time.",
       },
       {
         name: "A fractional marketing leader",
@@ -68,19 +68,19 @@ export const alternativePages: AlternativePage[] = [
         bestFor:
           "Companies that need several disciplines — brand, web, growth, analytics, automation — working together without hiring each one.",
         tradeoffs:
-          "More expensive per hour than freelancers, and less day-to-day context than employees. It works only with an internal owner setting priorities, and it creates dependency if the agency doesn't document its work and hand it over.",
+          "More expensive per hour than freelancers, and less day-to-day context than employees. It works only with an internal owner setting priorities, and it creates dependency if the agency doesn’t document its work and hand it over.",
       },
       {
         name: "Do less, deliberately",
         bestFor:
-          "Early companies whose growth still comes mainly from founder-led sales, referrals or a single channel that's working.",
+          "Early companies whose growth still comes mainly from founder-led sales, referrals or a single channel that’s working.",
         tradeoffs:
           "It may cap growth, and it requires the discipline to say no to activities that look like progress. But one channel done well often beats five done thinly, and it keeps options open until the need is clearer.",
       },
     ],
     howToDecide: [
-      "Start from the constraint. If nobody knows what to do, you need judgment first — a senior hire or a fractional leader. If you know what to do but can't get it done, you need capacity.",
-      "Be honest about duration. Work that fills a full week indefinitely usually justifies a hire. Work that comes in projects or bursts usually doesn't.",
+      "Start from the constraint. If nobody knows what to do, you need judgment first — a senior hire or a fractional leader. If you know what to do but can’t get it done, you need capacity.",
+      "Be honest about duration. Work that fills a full week indefinitely usually justifies a hire. Work that comes in projects or bursts usually doesn’t.",
       "Count the coordination cost. The cheapest option per hour is often the most expensive in management time.",
       "Keep ownership inside. Whatever you choose, someone internal should own the goals, and your company should own the accounts, data and creative files.",
       "Pick the option that makes the next step easier. Most companies move through several of these models, so choose one that documents its work and hands over cleanly.",
@@ -96,7 +96,7 @@ export const alternativePages: AlternativePage[] = [
       },
       {
         q: "When is it the right time to build an in-house team?",
-        a: "When the work is steady, central to how you compete, and you know which roles you need because you've seen what works. Building the team after that clarity arrives is far cheaper than reshaping one built before it.",
+        a: "When the work is steady, central to how you compete, and you know which roles you need because you’ve seen what works. Building the team after that clarity arrives is far cheaper than reshaping one built before it.",
       },
       {
         q: "What does a fractional CMO actually do?",
@@ -132,13 +132,13 @@ export const alternativePages: AlternativePage[] = [
       eyebrow: "Alternatives",
       title: ["Some problems need", "something other than an agency."],
       lead:
-        "Frustration with an agency usually comes from something specific — seniority, speed, reporting or fragmentation. Each points to a different alternative. We're one of them, and not always the right one.",
+        "Frustration with an agency usually comes from something specific — seniority, speed, reporting or fragmentation. Each points to a different alternative. We’re one of them, and not always the right one.",
     },
     replacing: {
       heading: "What people are usually trying to get away from.",
       body: [
-        "When companies look for an alternative to a marketing agency, they're rarely rejecting outside help altogether. They're reacting to a model: senior people in the pitch and junior people on the account, retainers priced on hours rather than outcomes, monthly reports full of activity, and channels run in isolation because each sits with a different team or a different agency.",
-        "Some of those complaints are about one particular agency. Others are structural. An agency paid on retained hours has little reason to reduce the hours. An agency that owns one channel will naturally argue for that channel. An agency that holds your ad accounts and data creates a dependency that's hard to exit. None of that requires bad intent — it's what the incentives produce.",
+        "When companies look for an alternative to a marketing agency, they’re rarely rejecting outside help altogether. They’re reacting to a model: senior people in the pitch and junior people on the account, retainers priced on hours rather than outcomes, monthly reports full of activity, and channels run in isolation because each sits with a different team or a different agency.",
+        "Some of those complaints are about one particular agency. Others are structural. An agency paid on retained hours has little reason to reduce the hours. An agency that owns one channel will naturally argue for that channel. An agency that holds your ad accounts and data creates a dependency that’s hard to exit. None of that requires bad intent — it’s what the incentives produce.",
         "We are an agency of a kind, so read this with that in mind. The alternatives below are real, and several of them will be a better choice than us for some companies.",
       ],
     },
@@ -148,7 +148,7 @@ export const alternativePages: AlternativePage[] = [
       "Slow turnaround caused by layers of account management",
       "Channels run separately, each optimized for its own metrics",
       "Accounts, data and know-how held by the agency rather than the client",
-      "Long contracts that are hard to exit when things aren't working",
+      "Long contracts that are hard to exit when things aren’t working",
     ],
     options: [
       {
@@ -170,42 +170,42 @@ export const alternativePages: AlternativePage[] = [
         bestFor:
           "Companies that want senior direction and flexible execution without a large retainer.",
         tradeoffs:
-          "Leaner and often cheaper, but coordination is heavy, quality depends on the leader's network, and it can be hard to scale when the workload grows.",
+          "Leaner and often cheaper, but coordination is heavy, quality depends on the leader’s network, and it can be hard to scale when the workload grows.",
       },
       {
         name: "A consultant or advisor",
         bestFor:
           "Companies with capable internal teams that need an outside view on strategy, a specific decision or an audit.",
         tradeoffs:
-          "You get advice, not execution. The value depends entirely on your team's ability and capacity to act on it.",
+          "You get advice, not execution. The value depends entirely on your team’s ability and capacity to act on it.",
       },
       {
         name: "A senior, integrated studio — our model",
         bestFor:
           "Companies that need brand, web, growth and data working as one system, and want the people who scope the work to be the ones doing it.",
         tradeoffs:
-          "Small senior teams have limited capacity and are often more expensive per hour than volume agencies. It's a poor fit for large volumes of routine production, and it still needs an internal owner to set direction.",
+          "Small senior teams have limited capacity and are often more expensive per hour than volume agencies. It’s a poor fit for large volumes of routine production, and it still needs an internal owner to set direction.",
       },
     ],
     howToDecide: [
       "Name the specific problem with your current or past agency. Seniority, speed, reporting and fragmentation each point to a different alternative.",
       "Ask who will actually do the work, and meet them before you sign.",
       "Insist that your company owns its ad accounts, analytics, CRM and creative files, whichever option you choose.",
-      "Match the commitment to your certainty. A defined project or a short initial term makes sense when you're unsure; a retainer makes sense for ongoing work that has proven itself.",
+      "Match the commitment to your certainty. A defined project or a short initial term makes sense when you’re unsure; a retainer makes sense for ongoing work that has proven itself.",
       "Decide who integrates. If several partners are involved, someone — inside or outside — has to own how their work fits together.",
     ],
     faqs: [
       {
-        q: "What's the difference between a studio and an agency?",
-        a: "The labels are used loosely and overlap. 'Studio' usually suggests a smaller, senior team doing hands-on work across disciplines; 'agency' covers everything from narrow specialists to large networks. Judge by who does the work and how they're paid, not by the label.",
+        q: "What’s the difference between a studio and an agency?",
+        a: "The labels are used loosely and overlap. “Studio” usually suggests a smaller, senior team doing hands-on work across disciplines; “agency” covers everything from narrow specialists to large networks. Judge by who does the work and how they’re paid, not by the label.",
       },
       {
         q: "Is a specialist agency better than a full-service one?",
-        a: "It depends on how many channels matter to you. If one channel drives most of your growth, a specialist's depth is valuable. If results depend on several channels and the site working together, integration matters more, and you either need a partner who provides it or someone in-house who does.",
+        a: "It depends on how many channels matter to you. If one channel drives most of your growth, a specialist’s depth is valuable. If results depend on several channels and the site working together, integration matters more, and you either need a partner who provides it or someone in-house who does.",
       },
       {
         q: "How do we leave an agency relationship cleanly?",
-        a: "Check the notice terms, confirm your company owns every account and file, and ask for documentation of campaigns, automations and tracking. Plan a short overlap with whoever takes over so performance history and learnings aren't lost.",
+        a: "Check the notice terms, confirm your company owns every account and file, and ask for documentation of campaigns, automations and tracking. Plan a short overlap with whoever takes over so performance history and learnings aren’t lost.",
       },
       {
         q: "Should we bring marketing in-house instead?",
@@ -213,7 +213,7 @@ export const alternativePages: AlternativePage[] = [
       },
       {
         q: "How do we evaluate a new partner before committing?",
-        a: "Meet the people who will do the work, ask how they'd approach your specific problem, check how they measure and report, and start with a defined project or short initial term. How they handle scoping tells you a lot about how they'll handle the work.",
+        a: "Meet the people who will do the work, ask how they’d approach your specific problem, check how they measure and report, and start with a defined project or short initial term. How they handle scoping tells you a lot about how they’ll handle the work.",
       },
     ],
     related: {
@@ -244,23 +244,23 @@ export const alternativePages: AlternativePage[] = [
     updated: "2026-09-29",
     hero: {
       eyebrow: "Alternatives",
-      title: ["Outgrowing your builder?", "Rebuilding isn't the only answer."],
+      title: ["Outgrowing your builder?", "Rebuilding isn’t the only answer."],
       lead:
-        "Hosted website builders are the right tool for many businesses. When the site's job grows past what they allow, there are several ways forward — from using the builder better to a fully custom build.",
+        "Hosted website builders are the right tool for many businesses. When the site’s job grows past what they allow, there are several ways forward — from using the builder better to a fully custom build.",
     },
     replacing: {
-      heading: "Builders are good at what they're for. The limits show as the job grows.",
+      heading: "Builders are good at what they’re for. The limits show as the job grows.",
       body: [
         "Hosted, drag-and-drop website builders solve a real problem. They let a small team publish a professional-looking site quickly, without developers, hosting decisions or ongoing maintenance. For many businesses they remain the right choice, and moving off one is not automatically an upgrade.",
-        "The friction appears as the site's job gets bigger. Marketing wants landing pages assembled from reusable components rather than duplicated one-offs. SEO needs control over templates, URLs, structured data or performance that the builder doesn't expose. Sales needs forms connected properly to the CRM. Content grows past what page-by-page editing handles well, or several people need to publish with roles and approvals. And the design starts to look like the template it came from.",
-        "When that happens, there are several paths forward, and not all of them involve starting over. The right one depends on which limit you've actually hit.",
+        "The friction appears as the site’s job gets bigger. Marketing wants landing pages assembled from reusable components rather than duplicated one-offs. SEO needs control over templates, URLs, structured data or performance that the builder doesn’t expose. Sales needs forms connected properly to the CRM. Content grows past what page-by-page editing handles well, or several people need to publish with roles and approvals. And the design starts to look like the template it came from.",
+        "When that happens, there are several paths forward, and not all of them involve starting over. The right one depends on which limit you’ve actually hit.",
       ],
     },
     reasons: [
       "Limited control over templates, URLs, metadata or structured data",
-      "Page speed you can't improve because the platform controls the code",
+      "Page speed you can’t improve because the platform controls the code",
       "CRM, automation or product-data integrations that are fragile or missing",
-      "A design that's hard to tell apart from other sites on the same templates",
+      "A design that’s hard to tell apart from other sites on the same templates",
       "Content that has outgrown page-by-page editing",
       "Several editors who need roles, workflows and approvals",
     ],
@@ -277,7 +277,7 @@ export const alternativePages: AlternativePage[] = [
         bestFor:
           "Smaller sites that need better design and structure on a modest budget, usually on an established open-source or hosted CMS.",
         tradeoffs:
-          "Faster and cheaper than custom work, but you inherit the theme's code and constraints. Plugins add features and also add maintenance, performance and security upkeep.",
+          "Faster and cheaper than custom work, but you inherit the theme’s code and constraints. Plugins add features and also add maintenance, performance and security upkeep.",
       },
       {
         name: "A custom build on a traditional CMS",
@@ -291,18 +291,18 @@ export const alternativePages: AlternativePage[] = [
         bestFor:
           "Sites that sit close to a product, need very fast performance, serve several channels or handle complex data — with developers available to support them.",
         tradeoffs:
-          "The most flexible option and very fast when done well, but the most expensive and the most dependent on engineering. Editors can lose visual editing convenience unless it's deliberately built back in.",
+          "The most flexible option and very fast when done well, but the most expensive and the most dependent on engineering. Editors can lose visual editing convenience unless it’s deliberately built back in.",
       },
       {
         name: "A studio-led build, like ours",
         bestFor:
           "Companies whose website is a core sales and brand asset and who want positioning, content, design and engineering handled as one project.",
         tradeoffs:
-          "A significant investment with a timeline measured in weeks to months. It's more than a simple brochure site needs — if a builder serves you well, keep it.",
+          "A significant investment with a timeline measured in weeks to months. It’s more than a simple brochure site needs — if a builder serves you well, keep it.",
       },
     ],
     howToDecide: [
-      "List the specific limits you've hit. If they're about design or content, the builder may still work. If they're about control of code, data or integrations, it probably won't.",
+      "List the specific limits you’ve hit. If they’re about design or content, the builder may still work. If they’re about control of code, data or integrations, it probably won’t.",
       "Decide who will maintain the site afterward. More flexibility means more ongoing care, and someone has to own it.",
       "Treat any platform change as a migration. URLs and templates change, and organic traffic depends on redirects and careful testing.",
       "Match the platform to the people who publish. The best system is one your marketing team can use without filing a ticket for every change.",
@@ -355,15 +355,15 @@ export const alternativePages: AlternativePage[] = [
     updated: "2026-09-29",
     hero: {
       eyebrow: "Alternatives",
-      title: ["Hiring is the easy part.", "Connecting the work isn't."],
+      title: ["Hiring is the easy part.", "Connecting the work isn’t."],
       lead:
         "Freelance marketplaces make it quick to find people. Getting consistent quality and a connected program out of them is harder. Here are the realistic alternatives, and what each trades away.",
     },
     replacing: {
       heading: "Marketplaces make hiring fast. Managing the work is another matter.",
       body: [
-        "Freelance marketplaces give you fast access to a very large pool of talent, flexible terms and clear pricing. For a well-defined task with a clear brief — a logo refresh, a batch of product descriptions, a one-off landing page — they can work very well, and there's no reason to replace them.",
-        "The problems usually appear as the work gets bigger or more connected. Vetting takes time, and profiles and ratings don't always predict how someone performs on your project. Good freelancers get booked up or move on, taking context with them. And a marketing program assembled from several independent contractors — a designer here, a copywriter there, someone running ads — needs someone to set direction, write briefs, connect the pieces and check the quality. On a marketplace, that someone is you.",
+        "Freelance marketplaces give you fast access to a very large pool of talent, flexible terms and clear pricing. For a well-defined task with a clear brief — a logo refresh, a batch of product descriptions, a one-off landing page — they can work very well, and there’s no reason to replace them.",
+        "The problems usually appear as the work gets bigger or more connected. Vetting takes time, and profiles and ratings don’t always predict how someone performs on your project. Good freelancers get booked up or move on, taking context with them. And a marketing program assembled from several independent contractors — a designer here, a copywriter there, someone running ads — needs someone to set direction, write briefs, connect the pieces and check the quality. On a marketplace, that someone is you.",
         "Companies looking for alternatives are usually trying to get more consistent quality, less coordination work, or both. Different options deliver different amounts of each.",
       ],
     },
@@ -379,16 +379,16 @@ export const alternativePages: AlternativePage[] = [
       {
         name: "Direct relationships with trusted freelancers",
         bestFor:
-          "Ongoing work where you've found people you trust — often through referrals, professional communities or past colleagues.",
+          "Ongoing work where you’ve found people you trust — often through referrals, professional communities or past colleagues.",
         tradeoffs:
-          "Better continuity and no platform in the middle, but you still coordinate everything, and the program depends on a few individuals' availability.",
+          "Better continuity and no platform in the middle, but you still coordinate everything, and the program depends on a few individuals’ availability.",
       },
       {
         name: "A curated or vetted talent network",
         bestFor:
           "Companies that want pre-screened specialists without running a long search themselves.",
         tradeoffs:
-          "Screening lowers the risk of a bad hire, usually at higher rates. You're still managing individual contractors, and integration is still your job.",
+          "Screening lowers the risk of a bad hire, usually at higher rates. You’re still managing individual contractors, and integration is still your job.",
       },
       {
         name: "A specialist agency",
@@ -407,7 +407,7 @@ export const alternativePages: AlternativePage[] = [
       {
         name: "A part-time or full-time hire",
         bestFor:
-          "Recurring work that fills a meaningful part of someone's week and benefits from deep product and customer context.",
+          "Recurring work that fills a meaningful part of someone’s week and benefits from deep product and customer context.",
         tradeoffs:
           "The most context and continuity, but slow to recruit and a fixed cost. One person rarely covers every skill the work requires.",
       },
@@ -422,7 +422,7 @@ export const alternativePages: AlternativePage[] = [
     faqs: [
       {
         q: "Are freelancers cheaper than an agency?",
-        a: "Per hour, usually yes. The total cost depends on how much time you spend finding, briefing, reviewing and replacing them, and on how much rework happens when pieces don't fit. For small, well-defined tasks freelancers are often the better value.",
+        a: "Per hour, usually yes. The total cost depends on how much time you spend finding, briefing, reviewing and replacing them, and on how much rework happens when pieces don’t fit. For small, well-defined tasks freelancers are often the better value.",
       },
       {
         q: "What is a vetted freelance network?",
@@ -434,11 +434,11 @@ export const alternativePages: AlternativePage[] = [
       },
       {
         q: "How do we protect our company when hiring freelancers?",
-        a: "Use written agreements that cover scope, payment and ownership of the work, keep accounts and files under your company's control, and remove access when the engagement ends. Have your own legal counsel review contract terms.",
+        a: "Use written agreements that cover scope, payment and ownership of the work, keep accounts and files under your company’s control, and remove access when the engagement ends. Have your own legal counsel review contract terms.",
       },
       {
         q: "When is a marketplace still the right choice?",
-        a: "When the task is well defined, doesn't depend on much context and has a clear finish line. For that kind of work, the speed and flexibility of a marketplace are hard to beat.",
+        a: "When the task is well defined, doesn’t depend on much context and has a clear finish line. For that kind of work, the speed and flexibility of a marketplace are hard to beat.",
       },
     ],
     related: {

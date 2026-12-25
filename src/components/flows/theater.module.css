@@ -21,7 +21,7 @@
     inset 0 1px 0 rgb(255 255 255 / 0.08),
     0 60px 140px -60px rgb(0 0 0 / 1);
 }
-@media (max-width: 720px) {
+@media (max-width: 45em) {
   .theater {
     --card: 196px;
     --gap: 52px;
@@ -128,7 +128,7 @@
   overflow: clip;
   perspective: 1600px;
 }
-@media (max-width: 720px) {
+@media (max-width: 45em) {
   .stage {
     height: 690px;
   }
@@ -189,7 +189,7 @@
     transform: translateY(8px);
   }
 }
-@media (max-width: 720px) {
+@media (max-width: 45em) {
   .flowSummary {
     display: none;
   }
@@ -214,7 +214,7 @@
     filter: blur(6px);
   }
 }
-@media (max-width: 720px) {
+@media (max-width: 45em) {
   .track {
     top: 452px;
   }
@@ -460,7 +460,7 @@
   border-radius: 50%;
   background: var(--ok);
 }
-@media (max-width: 720px) {
+@media (max-width: 45em) {
   .result span:last-child {
     display: none;
   }
@@ -538,7 +538,7 @@
 .log li[data-kind="human"] .lsays {
   color: var(--human);
 }
-@media (max-width: 720px) {
+@media (max-width: 45em) {
   /* Phones: the marker, the system and the call, wrapped in full. */
   .log li {
     grid-template-columns: 10px 104px minmax(0, 1fr);
@@ -662,7 +662,7 @@
   font-size: 11px;
   color: var(--ink-3);
 }
-@media (max-width: 720px) {
+@media (max-width: 45em) {
   .screens {
     top: 64px;
     width: calc(100cqw - 24px);
@@ -736,7 +736,7 @@
 .stepNav {
   display: none;
 }
-@media (max-width: 720px) {
+@media (max-width: 45em) {
   .play {
     width: 44px;
     height: 44px;

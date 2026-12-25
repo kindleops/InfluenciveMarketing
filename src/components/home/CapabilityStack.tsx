@@ -5,12 +5,9 @@ import { capabilityLayers } from "@/content/capabilities";
 import styles from "./CapabilityStack.module.css";
 
 /**
- * Capabilities — "What can you do?"
- *
- * Twelve capabilities presented as six layers of one machine. Selecting a
- * layer lights its position in the stack and the flow that runs through it.
- * Desktop: vertical tablist + detail panel. Mobile: the same data recomposed
- * as an accordion (the tab list itself expands in place).
+ * The six groups of work, one open at a time: the question it answers, what
+ * each kind of work is, and what you hold at the end. Beside the list on a
+ * desktop; on a phone the list itself opens in place.
  */
 export function CapabilityStack() {
   const [active, setActive] = useState(0);
@@ -55,11 +52,10 @@ export function CapabilityStack() {
                 }}
               >
                 <span className={styles.node} aria-hidden="true" />
-                <span className={styles.index}>{l.index}</span>
                 <span className={styles.name}>{l.layer}</span>
                 <span className={styles.question}>{l.question}</span>
                 <span className={styles.count}>
-                  {l.capabilities.map((c) => c.name).join(" · ")}
+                  {l.capabilities.map((c) => c.name).join(", ")}
                 </span>
               </button>
 
@@ -72,6 +68,7 @@ export function CapabilityStack() {
                     <div key={c.name} className={styles.inlineCap}>
                       <p className={styles.capName}>{c.name}</p>
                       <p className={styles.capLine}>{c.line}</p>
+                      <p className={styles.scope}>{c.scope.join(", ")}</p>
                     </div>
                   ))}
                 </div>
@@ -90,17 +87,6 @@ export function CapabilityStack() {
         aria-labelledby={`${uid}-tab-${active}`}
         data-reveal="scale"
       >
-        <div className={styles.panelTop}>
-          <span className={styles.panelLabel}>
-            Layer {layer.index} <i>/</i> 06
-          </span>
-          <ol className={styles.meter} aria-hidden="true">
-            {capabilityLayers.map((l, i) => (
-              <li key={l.id} data-on={i <= active || undefined} />
-            ))}
-          </ol>
-        </div>
-
         <div className={styles.panelBody} key={layer.id}>
           <h3 className={styles.panelTitle}>{layer.layer}</h3>
           <p className={styles.panelSummary}>{layer.summary}</p>
@@ -108,23 +94,14 @@ export function CapabilityStack() {
           <div className={styles.caps}>
             {layer.capabilities.map((c, i) => (
               <div key={c.name} className={styles.cap} style={{ "--i": i } as CSSProperties}>
-                <div className={styles.capHead}>
-                  <span className={styles.capName}>{c.name}</span>
-                  <span className={styles.capRule} aria-hidden="true" />
-                </div>
+                <p className={styles.capName}>{c.name}</p>
                 <p className={styles.capLine}>{c.line}</p>
-                <ul className={styles.scope} role="list">
-                  {c.scope.map((s) => (
-                    <li key={s}>{s}</li>
-                  ))}
-                </ul>
               </div>
             ))}
           </div>
 
           <p className={styles.output}>
-            <span className={styles.outputLabel}>Output</span>
-            {layer.output}
+            <span>You get</span> {layer.output.replace(/^[A-Z](?=[a-z])/, (m) => m.toLowerCase())}
           </p>
         </div>
       </div>

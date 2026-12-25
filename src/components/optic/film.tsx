@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useRef, useState, type KeyboardEvent, type RefObject } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore, type KeyboardEvent, type PointerEvent, type RefObject } from "react";
 import { prefersReducedMotion as still } from "@/lib/motion";
 import o from "./optic.module.css";
 
@@ -11,7 +11,8 @@ import o from "./optic.module.css";
  *
  *   - The first frame is complete in the HTML. Nothing waits for script.
  *   - It plays once, when most of it is on screen, and holds its place
- *     while it is off screen.
+ *     while it is off screen. A finished picture that has been read for a
+ *     while, because the script came late, is left alone.
  *   - The visitor's hand ends the performance: choosing an act plays that
  *     act and rests, touching a part holds the film there, and so does the
  *     keyboard when it arrives in one.
@@ -40,6 +41,14 @@ type Options = {
 
 export type Film = ReturnType<typeof useFilm>;
 
+/** A mouse that was moved: not one that lay still while the page slid under it or opened under it. Only a hand ends a performance. */
+export const byHand = (e: PointerEvent) => e.pointerType === "mouse" && (e.movementX !== 0 || e.movementY !== 0);
+
+/** How long a served picture may stand before a film may still begin over it. */
+const LATE = 1200;
+const never = () => () => {};
+const painted = () => performance.getEntriesByName("first-contentful-paint")[0]?.startTime ?? performance.now();
+
 const after = (from: number, last: number) => Array.from({ length: Math.max(0, last - from) }, (_, i) => from + 1 + i);
 
 export function useFilm(id: string, acts: readonly Act[], { between = 1100, opening = "start", starts = 0.55 }: Options = {}) {
@@ -56,6 +65,8 @@ export function useFilm(id: string, acts: readonly Act[], { between = 1100, open
   /* Where a partial run stops; null plays to the end. */
   const [until, setUntil] = useState<number | null>(null);
   const taken = useRef(false);
+  /* Whether this came as HTML, to be read before the script was there; what the script draws itself cannot be late. */
+  const served = useRef(useSyncExternalStore(never, () => false, () => true));
 
   const put = useCallback((i: number, b: number) => setBeats((bs) => bs.map((x, k) => (k === i ? b : x))), []);
 
@@ -73,11 +84,15 @@ export function useFilm(id: string, acts: readonly Act[], { between = 1100, open
   useEffect(() => {
     const el = root.current;
     if (!el || still()) return;
+    let first = true;
     const io = new IntersectionObserver(
       ([e]) => {
         const room = Math.min(e.boundingClientRect.height, window.innerHeight) || 1;
         const seen = e.intersectionRect.height / room;
         setAway(!e.isIntersecting);
+        /* On screen when the script arrived, long after the page was painted: somebody is reading it. */
+        if (first && opening === "finished" && served.current && seen >= starts && performance.now() - painted() > LATE) taken.current = true;
+        first = false;
         if (seen < starts || taken.current) return;
         taken.current = true;
         if (opening === "finished") put(0, 0);

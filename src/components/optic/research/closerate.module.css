@@ -8,8 +8,9 @@
  *   --half  half the way from one slot to the next, so the light stops between them
  *   --rise  how steep it is, height over width, so an amount wider than the
  *           ground it stands on can be lifted clear of the slope beside it
+ *   --room  how wide the amount may be, in ems: a longer one is set smaller
  */
-.room {
+div.room {
   /* It lies inside the porcelain article, so it brings its own dark. */
   --ground: #08080b;
   --ink: #f4f4f7;
@@ -25,6 +26,7 @@
   --H: clamp(13rem, 25.5vw, 26rem);
   --amount: clamp(4.25rem, 2.2rem + 6vw, 8.5rem);
   --rise: 0.275;
+  --room: 3.75;
 }
 .words {
   position: relative;
@@ -96,7 +98,9 @@
   bottom: calc(max(var(--high) * var(--H), var(--n) * 1em * var(--rise)) + 1.2rem);
   margin-right: -0.058em;
   color: var(--ink);
-  font-size: var(--amount);
+  font-size: calc(var(--amount) * min(1, var(--room) / var(--n)));
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
   font-weight: 460;
   font-variant-numeric: tabular-nums;
   line-height: 0.74;
@@ -118,7 +122,7 @@
 /* ---- The number in the hand ------------------------------------------------- */
 /* It hangs under the wall and stays inside its ends; the post marks the place. */
 .grip {
-  --g: 11.75rem;
+  --g: min(11.75rem, 100%);
   position: absolute;
   top: 100%;
   left: clamp(0px, var(--at) * 100% - var(--g) / 2, 100% - var(--g));
@@ -227,31 +231,46 @@
 }
 
 /* The slope's low end leaves room, so the words come down into it. */
-@media (min-width: 860px) {
+@media (min-width: 53.75em) {
   .area {
     margin-top: calc(var(--amount) * -0.25);
   }
 }
-@media (min-width: 1200px) {
+/* As far as the slope lets them: the amount climbs beside the words, never into them. */
+@media (min-width: 75em) {
   .area {
-    margin-top: -9.5rem;
+    margin-top: max(-9.5rem, 4.5rem - 14.9vw);
   }
 }
-@media (max-width: 859px) {
+@media (max-width: 53.6875em) {
   .spread {
     --H: 58vw;
     --amount: clamp(2.9rem, 14vw, 7rem);
     --rise: 0.66;
+    --room: 5.75;
   }
   .area {
     margin-top: 0.5rem;
+  }
+}
+/* On a phone the wall is a little lower, so the amount at its very top still stops short of the words. */
+@media (max-width: 37.4375em) {
+  .spread {
+    --H: calc(58vw - 2rem);
+    --rise: 0.58;
+  }
+  .area {
+    margin-top: 2.5rem;
+  }
+  .amount small {
+    bottom: calc(100% + 0.7rem);
   }
 }
 /* On a phone the five stand in a row, each under its own ratio's name. */
 .marks i {
   display: none;
 }
-@media (max-width: 859px) {
+@media (max-width: 53.6875em) {
   .marks {
     display: grid;
     grid-template-columns: repeat(5, minmax(0, 1fr));
@@ -278,7 +297,7 @@
   }
 }
 /* A label with no room beside its neighbours is still there to be heard. */
-@media (max-width: 859px) {
+@media (max-width: 53.6875em) {
   .marks span {
     position: absolute;
     width: 1px;
@@ -287,7 +306,16 @@
     clip-path: inset(50%);
   }
 }
-@media (min-width: 860px) {
+/* Five names in a row that is not yet long enough for them take a second line. */
+@media (min-width: 53.75em) and (max-width: 82.4375em) {
+  .marks {
+    height: 8rem;
+  }
+  .marks span {
+    max-width: 4.5rem;
+  }
+}
+@media (min-width: 53.75em) {
   .marks[data-full="100"] span {
     position: absolute;
     width: 1px;
@@ -306,5 +334,40 @@
   }
   .marks[data-full="100"] li:nth-child(even) {
     top: 2.9rem;
+  }
+}
+
+/* ---- A visitor's own colors: the wall drawn in ink, the shut slots in gray --- */
+@media (forced-colors: active) {
+  .shut {
+    fill: GrayText;
+    opacity: 0.4;
+  }
+  .lit {
+    fill: CanvasText;
+  }
+  .floor {
+    display: none;
+  }
+  .post {
+    background: CanvasText;
+  }
+  .grip {
+    border: 1px solid CanvasText;
+    background: Canvas;
+  }
+  .marks button[aria-pressed="true"] b {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+}
+
+/* Text twice its size on a phone: the capsule is as wide as the drawing, and its words fit it. */
+@media (max-width: 18em) {
+  .grip {
+    font-size: min(var(--t-small), 5vw);
+  }
+  .field {
+    font-size: min(1.25rem, 6.6vw);
   }
 }

@@ -25,7 +25,7 @@ export const localSeo: ServicePage = {
   problem: {
     heading: "Map results are judged on the business, not the page.",
     body: [
-      "A standard organic ranking is mostly about a web page. A map ranking is about the business itself. Google's help documentation names three factors for local results: relevance, or how well a listing matches the search; distance from the searcher or the place named in the query; and prominence, how well known the business is across reviews, links, press and directories.",
+      "A standard organic ranking is mostly about a web page. A map ranking is about the business itself. Google’s help documentation names three factors for local results: relevance, or how well a listing matches the search; distance from the searcher or the place named in the query; and prominence, how well known the business is across reviews, links, press and directories.",
       "Distance is the one nobody can change. A business can hold the top map spot two streets from its door and disappear a few miles out. Reports showing a single citywide position hide that. Tactics that fight it with fake addresses or keyword-stuffed names get profiles suspended.",
       "What works is slower: a precise profile, a review flow that never stops, listings that agree, pages with real substance for each location or area, and measurement that follows the phone call rather than the ranking.",
     ],
@@ -39,7 +39,7 @@ export const localSeo: ServicePage = {
     {
       title: "Reviews and responses",
       detail:
-        "A request built into the moment service is delivered, sent to every customer rather than only the happy ones, and replies that are specific, calm and safe under your industry's confidentiality rules. No incentives and no filtering: Google prohibits both, and the FTC treats fake or suppressed reviews as deceptive.",
+        "A request built into the moment service is delivered, sent to every customer rather than only the happy ones, and replies that are specific, calm and safe under your industry’s confidentiality rules. No incentives and no filtering: Google prohibits both, and the FTC treats fake or suppressed reviews as deceptive.",
     },
     {
       title: "Citations and NAP consistency",
@@ -49,7 +49,7 @@ export const localSeo: ServicePage = {
     {
       title: "Location and service-area pages",
       detail:
-        "One page per real location, and a page per service area only where there is something true and particular to say: projects completed there, staff who cover it, local conditions or rules. Pages that would merely swap a town name are not built. Google's spam policies call those doorway pages.",
+        "One page per real location, and a page per service area only where there is something true and particular to say: projects completed there, staff who cover it, local conditions or rules. Pages that would merely swap a town name are not built. Google’s spam policies call those doorway pages.",
     },
     {
       title: "Local links and PR",
@@ -117,7 +117,7 @@ export const localSeo: ServicePage = {
     },
     {
       q: "We travel to customers. Should our address be visible?",
-      a: "If customers don't come to your address, Google's guidelines say to hide it and set a service area instead. You can still appear in the map near your base. Farther out, pages on the website do more of the work.",
+      a: "If customers don’t come to your address, Google’s guidelines say to hide it and set a service area instead. You can still appear in the map near your base. Farther out, pages on the website do more of the work.",
     },
     {
       q: "Can you guarantee a spot in the map pack?",

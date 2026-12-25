@@ -34,7 +34,7 @@ export default async function GuidePage({ params }: Props) {
       {g.faqs && g.faqs.length > 0 && <JsonLd data={faqLd(g.faqs)} />}
       <ArticleTemplate
         trail={[{ name: "Home", path: "/" }, { name: "Guides", path: "/guides" }]}
-        kicker={[<b key="k">Guide</b>, g.level]}
+        kicker={[g.level]}
         title={g.title}
         dek={g.dek}
         meta={[`${minutes} min read`, <time key="t" dateTime={g.updated}>Updated {fmtDate(g.updated)}</time>]}

@@ -5,6 +5,7 @@ import o from "../optic.module.css";
 import type { IntakeWords } from "./Findings";
 import { lastFirst, type Inquiry } from "./inquiry";
 import { useArrive } from "./useArrive";
+import { whole } from "./whole";
 import s from "./intake.module.css";
 
 /*
@@ -55,7 +56,13 @@ function openAt(letters: string, held: string[]) {
   return [...letters.slice(from, from + 7)];
 }
 
-const letterOf = (text: string) => (/^[a-z]/i.test(text) ? text[0].toUpperCase() : "A");
+/** Letters that are not another one with an accent, and where a card index puts them. */
+const FILED: Record<string, string> = { "Æ": "A", "Đ": "D", "Ð": "D", "Ł": "L", "Ø": "O", "Œ": "O", "Þ": "T" };
+/** The first letter of a name, without its accent: Élan is filed under E. */
+const letterOf = (text: string) => {
+  for (const c of text.normalize("NFD").toUpperCase()) if (/[A-Z]/.test(c) || FILED[c]) return FILED[c] ?? c;
+  return "A";
+};
 
 type Props = { inquiry: Inquiry; matters: { en: string[]; es: string[] }; words: IntakeWords };
 
@@ -80,7 +87,9 @@ export function Intake({ inquiry, matters, words }: Props) {
   const verdict = !party
     ? ["No name to check yet", "The form asks for one before it can be sent."]
     : known
-      ? [`${party} is a client`, `The firm cannot act, and says so on the phone. Nobody here has read the story, because the ${chat ? "chat" : "form"} never asked for it.`]
+      ? other
+        ? [`${other} is a client`, `That may be a conflict, so a lawyer looks at it before anyone calls back. Nobody here has read the story, because the ${chat ? "chat" : "form"} never asked for it.`]
+        : [`${name} is already a client`, "The call goes to the attorney who has the file."]
       : [
           filed.length > 1 ? "No match on either name" : "No match on the name",
           chat
@@ -141,10 +150,11 @@ export function Intake({ inquiry, matters, words }: Props) {
 
         <div className={s.verdict} role="status">
           <p className={o.title}>{verdict[0]}</p>
-          <p className={o.body}>{verdict[1]}</p>
+          <p className={o.body}>{whole(verdict[1])}</p>
         </div>
-        <button type="button" className={s.suppose} aria-pressed={known} disabled={!party} onClick={() => setKnown((k) => !k)}>
-          Suppose {party || "the other side"} is a client
+        {/* It says what it does next, both ways. */}
+        <button type="button" className={s.suppose} disabled={!party} onClick={() => setKnown((k) => !k)}>
+          {`Suppose ${party || "the other side"} is ${known ? "not " : ""}a client`}
         </button>
       </div>
 

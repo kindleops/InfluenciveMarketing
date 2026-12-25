@@ -1,0 +1,405 @@
+/*
+ * The market by day: an essay, and the land it is about, printed on the
+ * page's own paper. Level ground on the sheet is exactly the page's ground,
+ * so the map has no edge: it thins out towards the words. Type and grounds
+ * come from ../optic.module.css.
+ */
+.market {
+  --rust: #a8451f;
+  --pool: #3f489f;
+  /* What a name stands on: the paper itself, pressed through the print. */
+  --paper: 0 0 3px var(--ground), 0 0 3px var(--ground), 0 0 5px var(--ground), 0 0 7px var(--ground);
+  --hair: rgb(17 17 34 / 0.62);
+}
+
+/* ---- The essay ------------------------------------------------------------- */
+.essay h2 {
+  max-width: 11em;
+  margin-bottom: clamp(1.75rem, 1.3rem + 1.8vw, 3rem);
+}
+/* The library's reading setting (components/reading/reading.module.css, .prose). */
+.essay p {
+  max-width: 27.5em;
+  margin: 0;
+  color: #36383e;
+  font-family: var(--font-text);
+  font-size: clamp(1.1875rem, 1.02rem + 0.42vw, 1.375rem);
+  font-optical-sizing: auto;
+  line-height: 1.62;
+  hanging-punctuation: first;
+  text-wrap: pretty;
+}
+.essay p + p {
+  margin-top: 1.05em;
+}
+
+/* ---- The map ---------------------------------------------------------------- */
+.note h3 {
+  margin-bottom: 0.35rem;
+}
+.note p {
+  text-wrap: balance;
+}
+.land picture {
+  display: block;
+}
+.land img {
+  display: block;
+  max-width: none;
+}
+.names {
+  color: var(--ink-3);
+  font-size: var(--t-fine);
+  line-height: 1.2;
+  white-space: nowrap;
+  text-shadow: var(--paper);
+  pointer-events: none;
+}
+.names > * {
+  position: absolute;
+}
+.place {
+  left: var(--x);
+  top: var(--y);
+}
+/* A town: a small dot, and its name beside it. */
+.place::before {
+  content: "";
+  position: absolute;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--ink-2);
+  box-shadow: 0 0 0 1.5px var(--ground);
+  translate: -50% -50%;
+}
+.place > span {
+  position: absolute;
+  left: 0.6rem;
+  translate: 0 -52%;
+}
+.place[data-side="left"] > span {
+  right: 0.6rem;
+  left: auto;
+}
+/* The ones the essay names are set in full ink. */
+.place[data-essay] {
+  color: var(--ink);
+  font-weight: 530;
+}
+.place[data-essay]::before {
+  background: var(--ink);
+}
+.city,
+.street {
+  color: var(--ink);
+  translate: calc(-100% - 0.75rem) -50%;
+}
+.city {
+  font-size: var(--t-sub);
+  font-weight: 560;
+  letter-spacing: -0.017em;
+}
+.street {
+  font-weight: 530;
+}
+.road {
+  color: var(--rust);
+  font-weight: 560;
+}
+.region {
+  color: var(--ink-2);
+  font-size: var(--t-sub);
+  letter-spacing: -0.01em;
+}
+.water {
+  color: var(--pool);
+  font-weight: 500;
+}
+/* Where a note is tied. */
+.ring {
+  width: 11px;
+  height: 11px;
+  border: 1.5px solid var(--ink);
+  border-radius: 50%;
+  background: var(--ground);
+  translate: -50% -50%;
+}
+
+/* ---- A phone: a note, the land, a note ---------------------------------------- */
+@media (max-width: 43.6875em) {
+  .market {
+    /* The city and South Congress, on a phone's sheet. */
+    --cx: 53.4%;
+    --cy: 56.9%;
+    --sx: 52.4%;
+    --sy: 59.3%;
+  }
+  .map {
+    display: grid;
+    margin-top: 2.75rem;
+  }
+  .notes {
+    display: contents;
+  }
+  .note {
+    margin-inline: var(--edge);
+  }
+  .land {
+    order: 1;
+  }
+  .note:last-child {
+    order: 2;
+  }
+  /* The sheet's own shape, whether or not it has come. */
+  .land {
+    position: relative;
+    aspect-ratio: 1000 / 1130;
+  }
+  .land picture {
+    position: absolute;
+    inset: 0;
+    mask-image: linear-gradient(transparent, #000 14%, #000 86%, transparent);
+  }
+  .land img {
+    width: 100%;
+    height: 100%;
+  }
+  .names {
+    position: absolute;
+    inset: 0;
+  }
+  .place {
+    --x: var(--tx);
+    --y: var(--ty);
+  }
+  .place:not([data-tall]) {
+    display: none;
+  }
+  .city {
+    top: calc(var(--cy) - 0.55rem);
+    left: var(--cx);
+  }
+  .street {
+    top: calc(var(--sy) + 0.45rem);
+    left: var(--sx);
+  }
+  .road {
+    top: 82%;
+    left: 43.5%;
+  }
+  .region {
+    top: 80%;
+    left: 8%;
+  }
+  .water {
+    top: 45.5%;
+    left: 17%;
+  }
+  .ring {
+    width: 9px;
+    height: 9px;
+  }
+  .ring:nth-last-child(2) {
+    top: var(--cy);
+    left: var(--cx);
+  }
+  .ring:last-child {
+    top: var(--sy);
+    left: var(--sx);
+  }
+  /* The ties: down from the first note to the city, and on from South Congress to the second. */
+  .names::before,
+  .names::after {
+    content: "";
+    position: absolute;
+    width: 1px;
+    background: var(--hair);
+  }
+  .names::before {
+    top: 0.75rem;
+    left: var(--cx);
+    height: calc(var(--cy) - 0.75rem - 4px);
+  }
+  .names::after {
+    top: calc(var(--sy) + 4px);
+    bottom: 0.75rem;
+    left: var(--sx);
+  }
+}
+
+/* ---- Wider: one sheet, the notes on the open plain east of the city ------------ */
+@media (min-width: 43.75em) {
+  .market {
+    /* The sheet's width, and where the city falls on this page. */
+    --w: 100cqw;
+    --left: var(--edge);
+    --span: calc(100cqw - 2 * var(--edge));
+    --x: 48.8cqw;
+    --y: calc(0.387 * var(--w) + 3.5rem);
+    /* West of here it is paper, and here it is all land. */
+    --from: calc(var(--x) - 0.488 * var(--w));
+    --to: calc(var(--x) - 0.38 * var(--w));
+    /* The print thins out to both sides, with no line where it begins. */
+    --run: (var(--to) - var(--from));
+    --east: (var(--x) + 0.08 * var(--w));
+    --thin: linear-gradient(
+      90deg,
+      transparent var(--from),
+      rgb(0 0 0 / 0.07) calc(var(--from) + 0.18 * var(--run)),
+      rgb(0 0 0 / 0.26) calc(var(--from) + 0.38 * var(--run)),
+      rgb(0 0 0 / 0.74) calc(var(--from) + 0.7 * var(--run)),
+      #000 var(--to),
+      #000 calc(var(--east)),
+      rgb(0 0 0 / 0.55) calc(var(--east) + 0.16 * var(--w)),
+      rgb(0 0 0 / 0.18) calc(var(--east) + 0.31 * var(--w)),
+      transparent calc(var(--east) + 0.42 * var(--w))
+    );
+    /* Where the notes begin. */
+    --nx: calc(var(--x) + 0.137 * var(--w));
+    padding-bottom: 0;
+  }
+  .map {
+    position: relative;
+    container-type: size;
+    height: calc(38.7vw + 36rem);
+    margin-top: 1rem;
+    overflow: hidden;
+  }
+  .notes {
+    position: absolute;
+    top: calc(var(--y) - 0.65 * var(--t-sub));
+    left: var(--nx);
+    z-index: 1;
+    display: grid;
+    gap: 2.25rem;
+    width: min(22rem, var(--left) + var(--span) - var(--nx));
+    text-shadow: var(--paper), var(--paper);
+  }
+  .note h3 {
+    max-width: 13em;
+  }
+  /* The ties. One runs straight across from the city; the other leaves South Congress southwards and turns to its note. */
+  .notes::before,
+  .notes::after {
+    content: "";
+    position: absolute;
+    grid-area: 1 / 1 / 2 / 2;
+    left: calc(-0.137 * var(--w));
+    border: 0 solid var(--hair);
+  }
+  .notes::before {
+    top: calc(0.65 * var(--t-sub));
+    width: calc(0.137 * var(--w) - 0.6rem - 5px);
+    margin-left: 5px;
+    border-top-width: 1px;
+  }
+  .notes::after {
+    top: calc(0.65 * var(--t-sub) + 0.0193 * var(--w) + 5px);
+    bottom: calc(-2.25rem - 0.65 * var(--t-sub));
+    width: calc(0.144 * var(--w) - 0.6rem);
+    margin-left: calc(-0.007 * var(--w));
+    border-width: 0 0 1px 1px;
+  }
+  .land,
+  .land picture {
+    position: absolute;
+    inset: 0;
+  }
+  .land picture {
+    mask-image: var(--thin), linear-gradient(transparent, #000 7rem);
+    mask-composite: intersect;
+  }
+  .land img,
+  .names {
+    position: absolute;
+    top: calc(var(--y) - 0.8069 * var(--w));
+    left: calc(var(--x) - 0.488 * var(--w));
+    width: var(--w);
+    height: calc(var(--w) / 0.62091);
+  }
+  .place {
+    --x: var(--wx);
+    --y: var(--wy);
+  }
+  .city {
+    top: calc(50.1% - 0.5rem);
+    left: 48.8%;
+  }
+  .street {
+    top: calc(51.3% + 0.4rem);
+    left: 48.1%;
+  }
+  .road {
+    top: 61.8%;
+    left: 42.7%;
+  }
+  .region {
+    top: 61%;
+    left: 23%;
+  }
+  .water {
+    top: 43%;
+    left: 30%;
+  }
+  .ring:nth-last-child(2) {
+    top: 50.1%;
+    left: 48.8%;
+  }
+  .ring:last-child {
+    top: 51.3%;
+    left: 48.1%;
+  }
+}
+
+/* A tablet on its side: the heading beside the essay, the sheet below both. */
+@media (min-width: 62.5em) and (max-width: 74.9375em) {
+  .essay {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--gap);
+  }
+  .essay h2 {
+    grid-area: 1 / 1 / span 2 / 6;
+  }
+  .essay p {
+    grid-column: 6 / -1;
+  }
+}
+
+/* Beside the essay: the sheet runs from edge to edge of the section, and thins out where the words begin. */
+@media (min-width: 75em) {
+  .market {
+    --w: clamp(71cqh, 62cqw, 74rem);
+    --left: max(var(--edge), (100cqw - var(--wide)) / 2);
+    --span: min(100cqw - 2 * var(--edge), var(--wide));
+    --x: calc(var(--left) + 0.661 * var(--span));
+    /* Low enough for Georgetown to stand on the page. */
+    --y: max(43cqh, 0.3865 * var(--w) + 4.5rem);
+    --from: calc(var(--left) + 0.4 * var(--span));
+    --to: calc(var(--left) + 0.54 * var(--span));
+    padding-bottom: var(--room);
+  }
+  .essay h2 {
+    max-width: 41%;
+  }
+  .essay p {
+    max-width: min(25em, 40%);
+  }
+  .map {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    height: auto;
+    margin: 0;
+  }
+  .land picture {
+    mask-image: var(--thin);
+  }
+}
+/* The reader's own colours: the print steps back so that the names and the ties stand out on it. */
+@media (forced-colors: active) {
+  .land picture {
+    opacity: 0.4;
+  }
+}

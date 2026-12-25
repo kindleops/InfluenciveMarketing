@@ -9,7 +9,7 @@ import { NapCheck } from "./NapCheck";
 
 export const LOCAL: GrowthDef = {
   slug: "local-seo",
-  title: ["Found on the map.", "Chosen from the shortlist."],
+  title: "Found on the map and chosen from the shortlist",
   lead: "We work on what decides who shows in the map results, and on what makes searchers pick you.",
   film: <LocalFilm id="demo" />,
   feature: <LocalIntelligence service="local-seo" industry="service" identity={{ mark: ACCOUNT.initial, name: ACCOUNT.name, color: ACCOUNT.tint }} />,

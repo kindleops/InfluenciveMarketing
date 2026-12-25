@@ -41,6 +41,7 @@
 }
 .pile button {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   width: 100%;
   padding: 0;
   border: 0;
@@ -171,9 +172,9 @@
   transition: opacity var(--m-interface) var(--e-fade);
 }
 .home s {
-  color: var(--ink-3);
+  color: rgb(246 244 255 / 0.82);
   font-size: var(--t-small);
-  text-decoration-color: rgb(246 244 255 / 0.4);
+  text-decoration-color: rgb(246 244 255 / 0.5);
 }
 .home b {
   color: var(--ink);
@@ -554,8 +555,11 @@
 }
 
 /* ---- The phone: a pile in the hand, then the portal cut to its width ------ */
-@media (max-width: 699px) {
+@media (max-width: 43.6875em) {
+  /* Above the shadow of the screens it follows. */
   .invite {
+    position: relative;
+    z-index: 1;
     display: block;
     margin: 1.75rem var(--edge) 0;
   }
@@ -604,7 +608,7 @@
 }
 
 /* ---- The tablet: words beside the pile, the portal under both ------------- */
-@media (min-width: 700px) {
+@media (min-width: 43.75em) {
   .moment {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   }
@@ -620,14 +624,14 @@
     gap: 0.875rem;
   }
 }
-@media (min-width: 700px) and (max-width: 999px) {
+@media (min-width: 43.75em) and (max-width: 62.4375em) {
   .third {
     display: none;
   }
 }
 
 /* ---- The desk: the pile under the words, the portal beside them ----------- */
-@media (min-width: 1000px) {
+@media (min-width: 62.5em) {
   .moment {
     grid-template: auto 1fr / minmax(0, 24.5rem) minmax(0, 1fr);
     column-gap: clamp(2.5rem, 4vw, 5rem);
@@ -665,7 +669,7 @@
     align-self: end;
   }
 }
-@media (min-width: 1180px) {
+@media (min-width: 73.75em) {
   .portal {
     grid-template-columns: 12.5rem minmax(0, 1fr);
   }
@@ -727,5 +731,26 @@
   .bar i,
   .askFoot button {
     transition: none;
+  }
+}
+
+/* Text twice its size on a phone: what stood side by side stands in two lines. */
+@media (max-width: 18em) {
+  /* Eight days share the width, so their letters may only take an eighth of it. */
+  .days {
+    font-size: min(0.8125rem, 3.1vw);
+  }
+  .days b {
+    font-size: min(0.9375rem, 4vw);
+  }
+  .track > span {
+    font-size: min(0.8125rem, 4.4vw);
+  }
+  .cardHead,
+  .askFoot {
+    flex-wrap: wrap;
+  }
+  .cardHead > b {
+    white-space: normal;
   }
 }

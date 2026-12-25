@@ -14,7 +14,7 @@ export const lawFirms: IndustryPage = {
     "lawyer advertising agency",
     "local services ads for lawyers",
   ],
-  updated: "2026-09-29",
+  updated: "2026-12-24",
   hero: {
     eyebrow: "Law firms",
     title: ["A lead is a phone call.", "A case is a signed agreement."],
@@ -22,11 +22,11 @@ export const lawFirms: IndustryPage = {
       "Legal clicks are expensive because the matters behind them are valuable. We plan backwards from the retained client: which practice areas pay, how fast intake answers and what your state bar lets you say.",
   },
   context: {
-    heading: "Case value sets the budget. Intake decides the return.",
+    heading: "Case value sets the budget, and intake decides the return",
     body: [
       "One retained matter can be worth more than months of ad spend, which is why legal keywords sit among the costliest in paid search. That value cuts both ways: a missed call or a poorly screened consultation wastes far more than the click behind it. The question is rarely how to get more inquiries. It is how many signed clients each dollar produces, and where between the first ring and the engagement letter they are lost.",
       "Practice areas behave like different businesses. Personal injury runs on contingency fees, fierce competition and urgency after an accident. Family law involves private, emotional decisions and people who compare several attorneys. Criminal defense calls come at night, often from a relative. Immigration clients may need another language and are wary of anything that sounds like a scam. Business and estate work moves slowly, arrives through referral and is chosen on credibility. One campaign and one intake script cannot serve them all.",
-      "All of it sits inside professional regulation. Lawyer advertising is governed by each state's rules of professional conduct, most modeled on the ABA Model Rules and adapted differently. Common themes: no false or misleading statements, limits on past results and testimonials, restrictions on claiming to be a specialist without certification, rules on paying for referrals and, in some states, required labels or disclaimers. We write with those rules in view, and the responsible attorney reviews every launch.",
+      "All of it sits inside professional regulation. Lawyer advertising is governed by each state’s rules of professional conduct, most modeled on the ABA Model Rules and adapted differently. Common themes: no false or misleading statements, limits on past results and testimonials, restrictions on claiming to be a specialist without certification, rules on paying for referrals and, in some states, required labels or disclaimers. We write with those rules in view, and the responsible attorney reviews every launch.",
     ],
   },
   challenges: [
@@ -38,7 +38,7 @@ export const lawFirms: IndustryPage = {
     {
       title: "Lead counts that hide the wrong matters",
       detail:
-        "A campaign can look healthy while filling intake with matters outside the firm's practice or jurisdiction. Without outcomes tied back to source, bad traffic keeps getting funded.",
+        "A campaign can look healthy while filling intake with matters outside the firm’s practice or jurisdiction. Without outcomes tied back to source, bad traffic keeps getting funded.",
     },
     {
       title: "Ad copy that invites a grievance",
@@ -52,7 +52,7 @@ export const lawFirms: IndustryPage = {
     },
   ],
   channels: [
-    { channel: "Local Services Ads", role: "Pay-per-lead placements above the results for many legal categories, behind Google's screening and license checks, managed for response rate and lead disputes." },
+    { channel: "Local Services Ads", role: "Pay-per-lead placements above the results for many legal categories, behind Google’s screening and license checks, managed for response rate and for practice and area settings that match the firm, because Google no longer accepts lead disputes." },
     { channel: "Google Business Profile", role: "Accurate categories, hours, attorney photos and a steady flow of reviews, which together shape map visibility near the firm." },
     { channel: "Paid search", role: "Practice-area campaigns split by matter type and urgency, with bids informed by retained-case value imported from the case management system." },
     { channel: "Practice-area and attorney pages", role: "Plain answers on process, timeline and fees for each matter type, and profiles showing who will handle the case." },
@@ -78,11 +78,11 @@ export const lawFirms: IndustryPage = {
     },
     {
       q: "Are Local Services Ads worth it for a law firm?",
-      a: "For many practice areas they hold the most visible spot and charge per lead, not per click. Whether they pay depends on answer speed, screening and disputing invalid leads.",
+      a: "For many practice areas they hold the most visible spot and charge per lead, not per click. Whether they pay depends on answer speed, screening, and practice and area settings that match the firm, because Google now credits invalid leads on its own and gives no credit for matters or places the firm doesn’t cover.",
     },
     {
       q: "Can you promise a certain number of cases each month?",
-      a: "No, and be wary of anyone who does. Case volume depends on intake, competition and matters outside marketing's control. We commit to tracking from click to signed agreement and steady work on the weakest link.",
+      a: "No, and be wary of anyone who does. Case volume depends on intake, competition and matters outside marketing’s control. We commit to tracking from click to signed agreement and steady work on the weakest link.",
     },
     {
       q: "Should we buy leads from a legal lead-generation service?",

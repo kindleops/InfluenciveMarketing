@@ -20,13 +20,13 @@
   padding-block: clamp(1.1rem, 0.85rem + 0.8vw, 1.6rem);
   border-top: 1px solid var(--line);
 }
-@media (min-width: 640px) {
+@media (min-width: 40em) {
   .steps li {
     grid-template-columns: 10rem minmax(0, 1fr);
     align-items: baseline;
   }
 }
-@media (min-width: 1000px) {
+@media (min-width: 62.5em) {
   .grid {
     grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
     column-gap: clamp(3rem, 7vw, 7rem);

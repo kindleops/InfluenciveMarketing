@@ -666,7 +666,7 @@ export function AppBody({ screen: x }: { screen: Screen }) {
       return (
         <div className={a.slack}>
           <div className={a.skRail}>
-            <span className={a.skWs}>N</span>
+            <span className={a.skWs}>Q</span>
             <span data-on="">
               <Icon n="home" size={15} />
               <small>Home</small>

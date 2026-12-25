@@ -13,7 +13,7 @@ const desk: Desk = {
 };
 
 const rows: Lead[] = [
-  { id: "s1", t: at(1, "10:22"), who: "Buyer, South Hill", ask: "wants to see a listing", patch: "H", form: true, text: true, raw: [["from", "a listing portal"], ["message", "Is this one still available?"], ["texts", "yes, box ticked"]] },
+  { id: "s1", t: at(1, "10:22"), who: "Buyer, South Hill", ask: "wants to see a listing", patch: "H", form: true, text: true, raw: [["from", "a listing portal"], ["message", "Is this one still available?"], ["texts", "yes, box checked"]] },
   { id: "s2", t: at(1, "19:35"), who: "Renter, downtown", ask: "asks if dogs are fine", patch: "R", form: true, raw: [["from", "website form"], ["message", "2 dogs, both elderly"], ["texts", "blank"]] },
   { id: "s3", t: at(2, "9:10"), who: "Past client, north side", ask: "thinking of selling", patch: "N", known: "P", text: true, raw: [["from", "website form"], ["message", "you sold us this place in 2018"], ["agent then", "still here"]] },
   { id: "s4", t: at(3, "12:50"), who: "Buyer, Valley", ask: "a tour on Saturday", patch: "V", form: true, text: true, raw: [["from", "a listing portal"], ["message", "sat after 2? driving from Coeur d’Alene"]] },

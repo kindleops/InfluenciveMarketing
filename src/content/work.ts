@@ -362,7 +362,7 @@ export const allWork: WorkItem[] = [
     engagement: "Brand + Web system",
     disciplines: ["Brand", "Web", "Content", "Conversion"],
     summary:
-      "For companies whose product has outgrown its brand. We rebuild positioning, identity and the marketing site as one system — so the story sales tells is the story the market sees.",
+      "For companies whose product has outgrown its brand. We rebuild positioning, identity and the marketing site as one system, so the story sales tells is the story the market sees.",
     challenge:
       "The product has matured faster than the brand. The website explains features instead of value, every page is a one-off, and the sales deck carries the narrative the site should.",
     approach: [
@@ -424,9 +424,9 @@ export const allWork: WorkItem[] = [
     engagement: "Automation + AI + Intelligence",
     disciplines: ["Automation", "AI", "Analytics", "Intelligence"],
     summary:
-      "For companies whose growth is capped by manual work. We design the workflows, AI systems and dashboards that let the same team handle multiples of the volume.",
+      "For companies whose growth is capped by manual work. We design the workflows, AI systems and dashboards that take the routine steps off the team.",
     challenge:
-      "Leads are routed by hand, reporting is assembled in spreadsheets on Friday, and institutional knowledge lives in a few inboxes. The team is busy — and the bottleneck.",
+      "Leads are routed by hand, reporting is assembled in spreadsheets on Friday, and institutional knowledge lives in a few inboxes. The team is busy, and it is also the bottleneck.",
     approach: [
       { step: "Diagnose", detail: "Process mapping, time studies and a ranked automation opportunity map." },
       { step: "Architect", detail: "System design with human checkpoints, fallbacks and audit trails." },
@@ -434,7 +434,7 @@ export const allWork: WorkItem[] = [
       { step: "Scale", detail: "Monitoring, evaluation and a roadmap for the next layer of automation." },
     ],
     system: [
-      { name: "Intake & routing", detail: "Enrichment, scoring and routing to the right owner in seconds." },
+      { name: "Intake & routing", detail: "Enrichment, scoring and routing to the right owner as each request arrives." },
       { name: "Qualification agent", detail: "AI-assisted triage with confidence thresholds and human review." },
       { name: "Internal copilot", detail: "Answers grounded in company knowledge, with sources." },
       { name: "Live operations view", detail: "Pipeline, capacity and throughput in one dashboard." },
@@ -453,7 +453,7 @@ export const allWork: WorkItem[] = [
     engagement: "Product + Design system",
     disciplines: ["Product", "Brand", "Web"],
     summary:
-      "For software that has grown feature by feature. We re-architect the experience, build the design system and ship the front-end — so the product feels as considered as the company behind it.",
+      "For software that has grown feature by feature. We re-architect the experience, build the design system and ship the front end, so the product feels as considered as the company behind it.",
     challenge:
       "Years of shipping have left inconsistent patterns, slow onboarding and a design debt that makes every release harder. Customers value the product but struggle to use it.",
     approach: [

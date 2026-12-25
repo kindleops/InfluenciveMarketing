@@ -5,8 +5,9 @@
  *
  *   --P  the pitch: from one baseline to the next
  *   --F  the size of a figure      --T  the size of the title
- *   --w1..5  each figure's own width in ems (model.ts), so a long amount
- *            sets every figure a little smaller instead of leaving the page
+ *   --w1..5  each figure's own final width in ems (model.ts): a long amount
+ *            sets every figure a little smaller instead of leaving the page,
+ *            and an amount still counting keeps the box it will end in
  *
  * Three compositions. A phone: the title, then the staircase at the width of
  * the screen, with each rate a tap away. A tablet: a ledger, words left and
@@ -18,18 +19,22 @@
   position: relative;
 }
 .stage {
-  --F: min(calc(100cqw / max(var(--w1), var(--w2), var(--w3), var(--w4))), 44svh);
+  --F: calc(min(100cqw / max(var(--w1), var(--w2), var(--w3), var(--w4)), 44svh) * var(--loose, 1));
   position: relative;
   padding-block: 0.35rem 2.25rem;
 }
 /* Three lines on any phone: the longest, "High-Ticket Services", fills the width. */
-.heading {
+h1.heading {
   margin-top: 0.1rem;
   max-width: 9em;
-  font-size: min(var(--t-display), (100vw - 2 * var(--edge)) / 8.5);
+  font-size: calc(min(var(--t-display), (100vw - 2 * var(--edge)) / 8.5) * var(--loose, 1));
 }
-.heading span {
+h1.heading span {
   white-space: nowrap;
+}
+.chain {
+  position: relative;
+  margin-top: 1rem;
 }
 .chain:focus {
   outline: none;
@@ -45,6 +50,8 @@
   margin: 0;
   color: var(--ink);
   font-size: var(--F);
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
   font-weight: 460;
   font-variant-numeric: tabular-nums;
   line-height: 0.74;
@@ -60,6 +67,12 @@
   display: inline-flex;
   transform: translateY(calc(-1 * var(--up, 0) * var(--P)));
 }
+/* A result stands on its right edge: its digits come and go at the left, in a box already as wide as the answer. */
+label.lit {
+  display: inline-block;
+  width: calc(var(--w) * 1em);
+  direction: rtl;
+}
 .lit[data-off] {
   opacity: 0;
 }
@@ -72,11 +85,13 @@
 .unlit::before {
   content: attr(data-figure);
 }
+/* The last digit leans a little out of its width; the field leaves it the room. */
 .big {
+  --lean: 0.07em;
   box-sizing: content-box;
-  width: calc(var(--n) * 1em);
+  width: calc(var(--n) * 1em + var(--lean));
   height: 1.1em;
-  margin-block: -0.18em;
+  margin: -0.18em calc(-1 * var(--lean)) -0.18em 0;
   padding: 0;
   border: 0;
   border-radius: 6px;
@@ -87,15 +102,30 @@
   letter-spacing: inherit;
 }
 
+/* With a reader's own letter spacing the boxes are as wide as what is in them turns out to be. */
+:global([data-spaced]) .big {
+  width: calc(var(--n) * 1.34em + var(--lean));
+  height: auto;
+  margin-block: 0;
+}
+:global([data-spaced]) label.lit {
+  width: auto;
+}
+:global([data-spaced]) .field.field {
+  width: calc(var(--n) * 1.4em + 0.12em);
+}
+
 /* ---- The words ------------------------------------------------------------ */
 .name,
 .step,
-.rates {
+.rates,
+.hint {
   transition: opacity 240ms var(--e-fade);
 }
 .name[data-off],
 .step[data-off],
-.rates[data-off] {
+.rates[data-off],
+.hint[data-off] {
   opacity: 0;
 }
 .name {
@@ -103,23 +133,52 @@
   color: var(--ink);
   letter-spacing: -0.012em;
 }
-.back {
+/* The rows of the staircase have a fixed height, so their words keep their size with them. */
+.name,
+.step {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+/* One line says that the figures move; when one has, the same place takes it back. */
+.hint {
+  position: absolute;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  margin: 0;
   color: var(--ink-2);
   font-size: var(--t-small);
+  line-height: 1.2;
+  letter-spacing: -0.012em;
+  white-space: nowrap;
+}
+.hint button {
+  min-height: 44px;
   text-decoration: underline;
   text-decoration-color: color-mix(in oklab, currentColor 38%, transparent);
   text-underline-offset: 0.28em;
 }
-.back:hover {
+.hint button:hover {
   color: var(--ink);
+}
+.hint button:active {
+  opacity: 0.62;
 }
 
 /* ---- A phone: the staircase at the width of the screen ------------------- */
+.stage {
+  --row: max(46px, 4.5rem - 26px); /* the words between two figures: more air for larger type */
+  --P: calc(0.74 * var(--F) + var(--row));
+}
+/* As high as it will be before its rows have arrived, so nothing under them moves. */
+.links {
+  min-height: calc(5 * var(--P));
+}
 .link {
-  --P: calc(0.74 * var(--F) + 46px);
   position: relative;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template: minmax(var(--row), auto) auto / minmax(0, 1fr) auto;
   align-items: center;
   column-gap: 0.75rem;
 }
@@ -128,8 +187,8 @@
   line-height: 1.2;
 }
 .step {
-  min-width: 44px;
-  min-height: 46px;
+  min-width: 8.1em;
+  min-height: var(--row);
   color: var(--ink-2);
   font-size: var(--t-small);
   font-variant-numeric: tabular-nums;
@@ -138,10 +197,18 @@
   text-decoration-color: rgb(17 17 34 / 0.32);
   text-underline-offset: 0.32em;
   text-align: right;
+  transition:
+    opacity 240ms var(--e-fade),
+    text-decoration-color var(--m-interface) var(--e-fade);
 }
 .step b {
   color: var(--ink);
   font-weight: 620;
+  direction: rtl;
+}
+.step[data-held],
+.step:active {
+  text-decoration-color: var(--ink);
 }
 /* The whole row answers to the thumb. */
 .step::after {
@@ -160,34 +227,64 @@
 .rates {
   display: none;
 }
-.back {
-  position: absolute;
-  bottom: 0;
+/* Beside the last figure while that leaves the room, under it when it does not. */
+.hint {
+  bottom: max(-44px, min(0px, (100cqw - var(--w5) * var(--F) - 9.5rem) * 99));
   left: 0;
-  min-height: 44px;
+  pointer-events: none;
 }
-.chain {
-  position: relative;
-  margin-top: 1rem;
+.hint button {
+  pointer-events: auto;
 }
 
-@media (max-width: 359px) {
+/* The longest name keeps to its line on the narrowest phones: first "every" goes, then a size. */
+@media (max-width: 23.375em) {
+  .step {
+    min-width: 5.2em;
+  }
   .step span {
     display: none;
   }
 }
+@media (max-width: 21.1875em) {
+  .name {
+    font-size: var(--t-fine);
+  }
+}
 
 /* ---- From a tablet up: every rate on the page, on its own line ------------ */
-@media (min-width: 700px) and (min-height: 560px) {
+/*
+ * Between two baselines stand a rate and its line, perhaps a second pair,
+ * and the name of the next amount. Every distance is a share of the pitch,
+ * so the words that clear each other at one height clear at all of them.
+ */
+@media (min-width: 43.75em) and (min-height: 35em) {
+  .stage {
+    --drop: calc(0.305 * var(--P)); /* a figure's baseline to the first rate's */
+    --under: calc(0.122 * var(--P)); /* a rate's baseline to its line */
+    --next: calc(0.207 * var(--P)); /* a line to the baseline of the rate after it */
+    --base: 0.86em; /* where the baseline lies in a line of words */
+    --hit: 14px; /* how far above and below a line a hand can take it */
+    --hit-under: 14px;
+  }
+  .links {
+    min-height: 0;
+  }
   .link {
-    --P: inherit;
     display: block;
     height: var(--P);
+  }
+  /* The first row is as high as its figure, and leaves the hint its line when the figures are small. */
+  .link:first-child {
+    height: max(0.86 * var(--F), 4.5rem);
   }
   .figure {
     position: absolute;
     right: 0;
     bottom: 0;
+  }
+  .figure label {
+    cursor: pointer;
   }
   .big {
     pointer-events: auto;
@@ -205,24 +302,38 @@
   .rates,
   .whole {
     position: absolute;
-    top: calc(100% + 0.19 * var(--P));
-    display: grid;
-    gap: calc(0.1 * var(--P));
+    display: block;
     width: max-content;
     font-size: var(--words);
     letter-spacing: -0.012em;
   }
+  /* Over the row that follows, which would otherwise take every press meant for these lines. */
+  .rates {
+    top: calc(100% + var(--drop) - var(--base));
+    z-index: 1;
+  }
+  .rate {
+    position: relative;
+    height: calc(var(--under) + var(--next));
+  }
   .rate p {
+    position: relative;
+    z-index: 1;
+    height: 1em;
     margin: 0;
     color: var(--ink-2);
     line-height: 1;
     white-space: nowrap;
   }
+  .num {
+    position: relative;
+  }
   .field {
     box-sizing: content-box;
-    width: calc(var(--n) * 1.1em + 0.1em);
-    margin: -0.4em 0;
-    padding: 0.4em 0;
+    /* A hair wider than its digits, for the caret and the ring; the hair takes no room in the line. */
+    width: calc(var(--n) * 1.083em + 0.12em);
+    margin: -0.36em -0.12em;
+    padding: 0.36em 0 0.36em 0.12em;
     border: 0;
     border-radius: 3px;
     background: none;
@@ -232,12 +343,30 @@
     font-variant-numeric: tabular-nums;
     letter-spacing: inherit;
   }
+  .field:focus-visible {
+    outline-offset: 0;
+  }
+  /* The number on its way: over its place, and longer only at the left. */
+  .num[data-count]::before {
+    content: attr(data-count);
+    position: absolute;
+    top: 0;
+    right: 0;
+    color: var(--ink);
+    font-weight: 620;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.21;
+    direction: rtl;
+  }
+  .num[data-count] .field {
+    color: transparent;
+  }
   .track {
-    position: relative;
+    position: absolute;
+    top: calc(var(--base) + var(--under) - var(--hit));
     display: block;
     width: var(--track);
-    height: 1.75rem;
-    margin: 0 0 -0.85rem;
+    height: calc(var(--hit) + var(--hit-under));
     cursor: ew-resize;
     touch-action: pan-y;
   }
@@ -245,58 +374,97 @@
   .track::after {
     content: "";
     position: absolute;
-    top: 50%;
+    top: var(--hit);
     left: 0;
     width: 100%;
     height: 1px;
     background: rgb(17 17 34 / 0.24);
   }
   .track::after {
-    top: calc(50% - 0.5px);
+    top: calc(var(--hit) - 0.5px);
     width: calc(var(--p) * 100%);
     height: 2px;
     background: var(--ink);
   }
   .track i {
     position: absolute;
-    top: calc(50% - 5.5px);
+    top: calc(var(--hit) - 5.5px);
     left: calc(var(--p) * 100% - 6px);
     z-index: 1;
     width: 12px;
     height: 12px;
     border-radius: 50%;
     background: var(--ink);
-    transition: transform var(--m-micro) var(--e-fade);
-  }
-  .track:hover i,
-  .rate:focus-within i {
-    transform: scale(1.35);
+    box-shadow: 0 0 0 0 rgb(17 17 34 / 0);
+    transition:
+      box-shadow var(--m-interface) var(--e-settle),
+      transform var(--m-interface) var(--e-settle);
   }
   /* The first amount is nobody's share: its line runs above its own name. */
   .whole {
-    top: auto;
-    bottom: 2.1rem;
+    bottom: calc(0.235 * var(--P));
+  }
+  .whole .track {
+    top: calc(-1 * var(--hit));
+  }
+  /* A line held in place while the figures shrank slides, once let go, to where it now belongs. */
+  .rate,
+  .whole {
+    transition: translate var(--m-interface) var(--e-settle);
+  }
+  .rate:has(.track:active),
+  .whole:has(.track:active) {
+    transition: none;
+  }
+
+  /* In reach: the dot opens under the pointer, and under the figure it makes. */
+  .rate[data-held] i,
+  .track:active i {
+    box-shadow: 0 0 0 7px rgb(17 17 34 / 0.13);
+    transform: scale(1.12);
+  }
+  /* In the keyboard's hand: the arrow keys move this one. */
+  .rate:has(:focus-visible) i,
+  .link:has(.big:focus-visible) .whole i {
+    box-shadow:
+      0 0 0 3px var(--ground),
+      0 0 0 5px var(--focus);
+  }
+}
+@media (min-width: 43.75em) and (min-height: 35em) and (hover: hover) {
+  .rate:hover i,
+  .whole:hover i,
+  .link:has(.big:hover) .whole i,
+  .link:has(+ .link label:hover) .rate i {
+    box-shadow: 0 0 0 7px rgb(17 17 34 / 0.13);
+    transform: scale(1.12);
+  }
+}
+@media (min-width: 43.75em) and (min-height: 35em) and (pointer: coarse) {
+  .stage {
+    --hit: 12px;
+    --hit-under: 28px;
   }
 }
 
 /* With room for it, "in" goes with what it introduces. */
-@media (min-width: 700px) and (min-height: 560px) {
-  .heading span:nth-of-type(2)::after {
+@media (min-width: 43.75em) and (min-height: 35em) {
+  h1.heading span:nth-of-type(2)::after {
     content: "\a";
     white-space: pre;
   }
 }
 
 /* ---- A tablet: a ledger ---------------------------------------------------- */
-@media (min-width: 700px) and (max-width: 999px) and (min-height: 560px) {
+@media (min-width: 43.75em) and (max-width: 62.4375em) and (min-height: 35em) {
   .stage {
     --words: var(--t-body);
     --track: 11.25rem;
-    --P: clamp(118px, min((100svh - var(--header-h) - 2 * var(--t-display) - 11rem) / 5, 20.6cqw), 176px);
+    --P: clamp(7.375rem, min((100svh - var(--header-h) - 2 * var(--t-display) - 11rem) / 5, 20.6cqw), 11rem);
     --F: min(0.97 * var(--P), (100cqw - 13.4rem) / max(var(--w1), var(--w2)), (100cqw - 17rem) / var(--w3), (100cqw - 19rem) / var(--w4));
     padding-block: 0.5rem 3.5rem;
   }
-  .heading {
+  h1.heading {
     max-width: none;
     font-size: min(var(--t-display), 7.4vw);
     white-space: nowrap;
@@ -304,28 +472,36 @@
   .chain {
     margin-top: 3rem;
   }
-  .link:first-child {
-    height: calc(0.86 * var(--F));
-  }
   .name {
     max-width: 10.6em;
+  }
+  .track {
+    left: 0;
+  }
+  .hint {
+    top: -0.4rem;
+    bottom: auto;
   }
 }
 
 /* ---- Wide: the title stands in the steps ---------------------------------- */
-@media (min-width: 1000px) and (min-height: 560px) {
+@media (min-width: 62.5em) and (min-height: 35em) {
   .stage {
     --words: var(--t-body);
     --track: 15rem;
-    --P: clamp(97px, min((100svh - var(--header-h) - 4.9rem) / 5, 11.8cqw), 186px);
-    --T: min(0.587 * var(--P), (100cqw - 294px - 3.03 * var(--P)) / 5.7873, var(--t-display));
+    --P: clamp(6.5rem, min((100svh - var(--header-h) - 4.9rem) / 5, 11.8cqw), 11.625rem);
+    /* The title's first line, 6.23em, ends clear of the longest rate beside it, 13.5 of its own ems; its third, 5.51em, of the last one, 16.8. */
+    --clear: 3.75rem;
+    --T: min(0.587 * var(--P), (100cqw - var(--clear) - 13.5 * var(--words) - 3.03 * var(--P)) / 6.23, var(--t-display));
     --F: min(
       0.97 * var(--P),
-      (100cqw - 294px - 5.7873 * var(--T)) / var(--w3),
-      (100cqw - 324px - 5.5076 * var(--T)) / var(--w4),
-      (100cqw - 274px) / max(var(--w1), var(--w2))
+      (100cqw - var(--clear) - 13.5 * var(--words) - 6.23 * var(--T)) / var(--w3),
+      (100cqw - var(--clear) - 16.8 * var(--words) - 5.51 * var(--T)) / var(--w4),
+      (100cqw - 1.75rem - var(--track)) / max(var(--w1), var(--w2))
     );
     display: grid;
+    /* The height is known before the rows are: on a slow line the title is painted first, and stays where it is. */
+    grid-template-rows: calc(max(0.86 * var(--F), 4.5rem) + 4 * var(--P));
     padding-block: 1.6rem 2.9rem;
   }
   .stage > * {
@@ -336,10 +512,10 @@
     align-self: start;
     justify-self: start;
   }
-  .heading span:last-of-type {
+  h1.heading span:last-of-type {
     white-space: normal;
   }
-  .heading {
+  h1.heading {
     z-index: 1;
     align-self: end;
     justify-self: start;
@@ -351,35 +527,151 @@
   .chain {
     margin: 0;
   }
-  .link:first-child {
-    height: calc(0.86 * var(--F));
-  }
   .name,
   .rates,
   .whole {
     right: calc(var(--w) * var(--F) + 1.75rem);
   }
+  /* Rates stand between two figures, and clear of both. */
+  .rates {
+    right: calc(max(var(--w), var(--wn)) * var(--F) + 1.75rem);
+  }
   .name {
     max-width: 10.6em;
     text-align: right;
   }
-  .rate p,
-  .field {
+  .rate p {
     text-align: right;
   }
   .track {
-    margin-left: auto;
+    right: 0;
   }
-  .back {
-    top: 0.2rem;
+  /* On the line of the trail, over the words it is about. */
+  .hint {
+    top: 0;
     right: calc(var(--w1) * var(--F) + 1.75rem);
     bottom: auto;
     left: auto;
   }
 }
-@media (min-width: 1000px) and (max-width: 1239px), (min-width: 1000px) and (max-height: 799px) {
+@media (min-width: 62.5em) and (max-width: 77.4375em), (min-width: 62.5em) and (max-height: 49.9375em) {
   .stage {
     --words: var(--t-small);
     --track: 12.5rem;
+  }
+}
+
+/* ---- A reader's own spacing ----------------------------------------------- */
+/* The staircase counts on the height of its lines, so it is laid flat: the title, then every amount in a row of its own. */
+@media (min-width: 43.75em) and (min-height: 35em) {
+  :global([data-spaced]) .stage {
+    --F: calc(min(15cqw, 20svh) * var(--loose));
+    display: block;
+  }
+  :global([data-spaced]) h1.heading {
+    max-width: 14em;
+    margin: 0.4rem 0 1.5rem;
+    font-size: calc(var(--t-display) * var(--loose));
+  }
+  :global([data-spaced]) h1.heading span {
+    white-space: normal;
+  }
+  :global([data-spaced]) .hint {
+    position: static;
+  }
+  :global([data-spaced]) .link.link {
+    display: grid;
+    grid-template: auto auto / minmax(0, 1fr) auto;
+    align-items: center;
+    column-gap: 2rem;
+    height: auto;
+    padding-block: 0.9rem;
+    border-top: 1px solid var(--line);
+  }
+  :global([data-spaced]) .link :is(.figure, .name, .rates, .whole) {
+    position: static;
+    grid-column: 1;
+    width: auto;
+    max-width: none;
+    text-align: left;
+  }
+  :global([data-spaced]) .link .figure {
+    grid-area: 1 / 2 / span 2;
+  }
+  :global([data-spaced]) .rate {
+    height: auto;
+    padding-bottom: 2rem;
+  }
+  :global([data-spaced]) .rate p {
+    height: auto;
+    text-align: left;
+  }
+  :global([data-spaced]) .link .track {
+    position: absolute;
+    top: auto;
+    bottom: calc(0.7rem - var(--hit-under));
+    left: 0;
+    right: auto;
+  }
+  :global([data-spaced]) .link .whole {
+    position: relative;
+    height: 2.5rem;
+  }
+}
+
+/* ---- A visitor's own colors ------------------------------------------------ */
+@media (forced-colors: active) {
+  /* The browser lays a plate behind text here, and the plate of a figure this size covers the words above it. */
+  .figure,
+  .figure[data-last] {
+    forced-color-adjust: none;
+    color: CanvasText;
+  }
+  .big:focus-visible {
+    outline-color: Highlight;
+  }
+  .figure .big::selection {
+    background: Highlight;
+    color: HighlightText;
+  }
+  .track::before,
+  .track::after,
+  .track i {
+    background: CanvasText;
+  }
+  .track::after {
+    top: calc(var(--hit) - 1px);
+    height: 3px;
+  }
+  .track i {
+    outline: 2px solid Canvas;
+  }
+  .rate:is(:hover, :focus-within, [data-held]) i,
+  .link:has(.big:is(:hover, :focus-visible)) .whole i,
+  .whole:hover i {
+    outline: 3px solid Highlight;
+    outline-offset: 2px;
+  }
+  .num[data-count]::before {
+    display: none;
+  }
+  .unlit {
+    opacity: 0;
+  }
+}
+/* Nothing on this page can be changed without its script, so it does not say so. */
+@media (scripting: none) {
+  .hint,
+  .link:first-child .step {
+    visibility: hidden;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .track i,
+  .name,
+  .step,
+  .rates,
+  .hint {
+    transition: none;
   }
 }

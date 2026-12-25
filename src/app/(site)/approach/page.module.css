@@ -3,27 +3,27 @@
   gap: var(--space-7) var(--space-6);
   margin-top: var(--space-9);
 }
-.working li {
+.working > div {
   display: grid;
   gap: var(--space-4);
   align-content: start;
   padding-top: var(--space-5);
   border-top: 1px solid var(--border-default);
 }
-/* Commitments beside each other share their rows: number, title, text. A
-   title on two lines moves every text in its row, not only its own. */
+/* Entries beside each other share their rows: a title on two lines moves
+   every text in its row, not only its own. */
 @media (min-width: 760px) {
   .working {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     row-gap: var(--space-4);
   }
-  .working li {
-    grid-row: span 3;
+  .working > div {
+    grid-row: span 2;
     grid-template-rows: subgrid;
   }
 }
 @media (min-width: 760px) and (max-width: 1199px) {
-  .working li:nth-child(-n + 2) {
+  .working > div:nth-child(-n + 2) {
     padding-bottom: var(--space-6);
   }
 }
@@ -32,18 +32,15 @@
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 }
-.idx {
-  font-family: var(--font-mono);
-  font-size: var(--fs-label);
-  color: var(--spectral-gold);
-}
-.title {
+.working dt {
   font-size: var(--fs-heading);
   line-height: var(--lh-title);
   letter-spacing: -0.03em;
   font-weight: 500;
+  text-wrap: balance;
 }
-.detail {
-  font-size: var(--fs-small);
+.working dd {
+  line-height: 1.55;
+  text-wrap: pretty;
   color: var(--text-secondary);
 }

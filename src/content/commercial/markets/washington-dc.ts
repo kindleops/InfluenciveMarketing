@@ -12,7 +12,7 @@ export const washingtonDc: LocationPage = {
     "association marketing agency dc",
     "northern virginia marketing agency",
   ],
-  updated: "2026-09-29",
+  updated: "2026-12-24",
   city: "Washington, D.C.",
   region: "District of Columbia",
   regionCode: "DC",
@@ -22,15 +22,15 @@ export const washingtonDc: LocationPage = {
   area: "Northeast",
   hero: {
     eyebrow: "Washington · District of Columbia",
-    title: ["Selling to government", "and to everyone who surrounds it."],
+    title: ["Washington, D.C. marketing", "for contractors and associations"],
     lead:
       "In the capital region the buyer is often an agency, a member organization or a firm that advises both. We build the marketing that helps contractors, associations and professional firms across the District, Northern Virginia and suburban Maryland get found, understood and shortlisted.",
   },
   market: {
     heading: "Where the largest customer is the federal government.",
     body: [
-      "The Washington region's economy centers on the federal government and the ecosystem it supports: contractors clustered in Northern Virginia and suburban Maryland, defense and intelligence suppliers, trade associations and professional societies, advocacy nonprofits, think tanks, and the law, lobbying and consulting firms working among all of them.",
-      "Government buying follows its own logic. Awards come through formal procurement, contract vehicles and past performance, so marketing never replaces capture and business development. What it does is shape perception long before a solicitation appears: whether evaluators and teaming partners know the name, whether capabilities can be verified in a few clicks, and whether the company's experts show up in the conversations agencies follow.",
+      "The Washington region’s economy centers on the federal government and the ecosystem it supports: contractors clustered in Northern Virginia and suburban Maryland, defense and intelligence suppliers, trade associations and professional societies, advocacy nonprofits, think tanks, and the law, lobbying and consulting firms working among all of them.",
+      "Government buying follows its own logic. Awards come through formal procurement, contract vehicles and past performance, so marketing never replaces capture and business development. What it does is shape perception long before a solicitation appears: whether evaluators and teaming partners know the name, whether capabilities can be verified in a few clicks, and whether the company’s experts show up in the conversations agencies follow.",
       "Associations and nonprofits face a different puzzle. They speak to members, donors and policymakers at the same time, frequently with lean staff and board oversight. For them, growth usually comes from clearer programs, better online membership journeys and campaigns tied to renewals, conferences and certification revenue.",
     ],
   },
@@ -91,9 +91,9 @@ export const washingtonDc: LocationPage = {
         "Organizations whose campaigns involve direct lobbying contacts may have registration and reporting duties under the federal Lobbying Disclosure Act. Associations running advocacy work should confirm with counsel where marketing ends and lobbying begins.",
     },
     {
-      title: "The District's Consumer Protection Procedures Act",
+      title: "The District’s Consumer Protection Procedures Act",
       detail:
-        "D.C. law prohibits unfair and deceptive trade practices and allows suits by consumers and, in some cases, by public-interest organizations. Consumer-facing offers aimed at District residents need substantiation on file.",
+        "D.C. law prohibits unfair, deceptive and, since September 2026, abusive trade practices, and allows suits by consumers and, in some cases, by public-interest organizations. Prices shown to District residents must now include mandatory fees, apart from government taxes and actual shipping costs, and claims need substantiation on file.",
     },
   ],
   serviceArea: [
@@ -106,12 +106,12 @@ export const washingtonDc: LocationPage = {
     "Bethesda",
     "Rockville",
     "Silver Spring",
-    "Prince George's County",
+    "Prince George’s County",
   ],
   howWeWork: {
     heading: "Working to the procurement calendar and the board cycle.",
     body: [
-      "Capital-region engagements keep Eastern Time and a cadence shaped by fiscal years and board meetings. A standing weekly session with your marketing or growth lead handles the week's priorities, and a written weekly note records decisions, open approvals and anything waiting on a contracting or legal check. Monthly reviews cover pipeline, membership and event registrations; quarterly reviews line up the plan with the federal fiscal year, the fourth-quarter spending surge, renewal seasons and the annual meeting.",
+      "Capital-region engagements keep Eastern Time and a cadence shaped by fiscal years and board meetings. A standing weekly session with your marketing or growth lead handles the week’s priorities, and a written weekly note records decisions, open approvals and anything waiting on a contracting or legal check. Monthly reviews cover pipeline, membership and event registrations; quarterly reviews line up the plan with the federal fiscal year, the fourth-quarter spending surge, renewal seasons and the annual meeting.",
       "Many organizations here keep tight access policies, so we work inside the accounts and tools you provision, with only the permissions each task needs. Approvals usually pass through contracts or counsel before anything names an agency, and through the executive director or board for associations. We plan alongside capture and proposal teams so capability pages match what goes into bids, and we keep to public-facing marketing; anything touching controlled or classified information belongs with a partner cleared for it.",
     ],
   },
@@ -127,7 +127,7 @@ export const washingtonDc: LocationPage = {
     },
     {
       q: "Do you work with associations and membership organizations?",
-      a: "Yes, especially on membership growth, renewals and events. We would start with the online member journey, since that's where many associations lose people.",
+      a: "Yes, especially on membership growth, renewals and events. We would start with the online member journey, since that’s where many associations lose people.",
     },
     {
       q: "Can we advertise directly to federal employees?",

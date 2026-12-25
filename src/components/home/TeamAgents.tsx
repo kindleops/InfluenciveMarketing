@@ -10,6 +10,7 @@ import type { Screen } from "@/content/flow-screens";
 import { SlackMark } from "@/components/flows/SlackMark";
 import { BrandLogo } from "@/components/ui/BrandLogo";
 import { LOGOS } from "@/content/logos";
+import { prefersReducedMotion } from "@/lib/motion";
 
 /*
  * Where agents and automations earn their keep, team by team. Each job
@@ -74,7 +75,7 @@ const TEAMS: { id: string; label: string; jobs: Job[] }[] = [
         items: [
           { who: "Ticket #5521", what: "Where is my order?", facts: "Order #1042 · tracking stale 3 days", out: "Shipping · medium", to: "Tier 1 queue, with reason" },
           { who: "Ticket #5522", what: "Charged twice", facts: "2 charges · same card · 4 min apart", out: "Billing · high", to: "Billing queue, flagged urgent" },
-          { who: "Ticket #5523", what: "Can't log in", facts: "SSO user · Okta error 400", out: "Access · high", to: "Tier 2, posted in #support" },
+          { who: "Ticket #5523", what: "Can’t log in", facts: "SSO user · Okta error 400", out: "Access · high", to: "Tier 2, posted in #support" },
         ],
       },
       {
@@ -161,7 +162,7 @@ const TEAMS: { id: string; label: string; jobs: Job[] }[] = [
       },
       {
         title: "Close prep",
-        does: "Assembles the month-end checklist, pulls balances and lists what's missing.",
+        does: "Assembles the month-end checklist, pulls balances and lists what’s missing.",
         person: "The controller closes the books.",
         items: [
           { who: "Bank reconciliation", what: "3 accounts", facts: "2 reconciled · 1 off by $112.40", out: "Missing card fee found", to: "Entry posted · account reconciled", hold: "Controller posts the entry" },
@@ -325,6 +326,15 @@ export function TeamAgents({ children }: { children: ReactNode }) {
   const tabs = useRef<(HTMLButtonElement | null)[]>([]);
   const tablist = useRef<HTMLDivElement>(null);
   useScrollEdges(tablist);
+  /* On a phone the names run off the side: the chosen one stands in the middle, clear of the fade. */
+  const placed = useRef(false);
+  useEffect(() => {
+    const rail = tablist.current!;
+    const a = rail.getBoundingClientRect();
+    const b = tabs.current[active]!.getBoundingClientRect();
+    rail.scrollTo({ left: rail.scrollLeft + b.left - a.left - (a.width - b.width) / 2, behavior: placed.current && !prefersReducedMotion() ? "smooth" : "instant" });
+    placed.current = true;
+  }, [active]);
   const surface = useRef<HTMLDivElement>(null);
   const space = useRef<HTMLDivElement>(null);
   const team = TEAMS[active];
@@ -474,7 +484,27 @@ export function TeamAgents({ children }: { children: ReactNode }) {
     return () => clearTimeout(t);
   }, [leaving]);
 
-  const approve = (key: string) => {
+  /** What a screen reader is told once an approval has gone through. */
+  const [said, setSaid] = useState("");
+  // Approved by keyboard, the button goes and must not take the focus with it: it passes to the control that stops
+  // the work now under way, and waits in its row while nothing moves yet.
+  const handOn = useRef<string | null>(null);
+  useEffect(() => {
+    if (!handOn.current) return;
+    const row = feed.current?.querySelector<HTMLElement>(`[data-k="${CSS.escape(handOn.current)}"]`);
+    const at = document.activeElement;
+    if (at && at !== document.body && at !== row) {
+      handOn.current = null;
+      return;
+    }
+    const pause = surface.current?.querySelector<HTMLElement>("[data-pause]");
+    if (pause) handOn.current = null;
+    (pause ?? row)?.focus({ preventScroll: true });
+  }, [rows, still]);
+  const approve = (key: string, button?: HTMLElement) => {
+    const done = rows.find((r) => r.key === key)?.item;
+    if (done) setSaid(`Approved. ${done.who}: ${done.to.replace(/ · /g, ", ")}.`);
+    if (button?.matches(":focus-visible")) handOn.current = key;
     // An approval sets the work going again, whether it was held or had ended.
     setPlaying(true);
     // A held row already at the end of the line counts as handled once approved.
@@ -576,6 +606,7 @@ export function TeamAgents({ children }: { children: ReactNode }) {
               {!still && (
                 <button
                   type="button"
+                  data-pause=""
                   className={s.pause}
                   onClick={() => (ended ? reset(active, jobIdx) : setPlaying((p) => !p))}
                   aria-label={ended ? "Replay the example" : playing ? "Pause the example" : "Play the example"}
@@ -603,7 +634,7 @@ export function TeamAgents({ children }: { children: ReactNode }) {
                 const holding = !!r.item.hold && !r.approved && r.stage >= 3;
                 const status = r.stage < 1 ? "Arrived" : r.stage < 2 ? "Reading" : r.stage < 3 ? "Enriching" : holding ? "Waiting for a person" : r.stage < 4 ? "Routing" : r.approved ? "Approved" : "Done";
                 return (
-                  <li key={r.key} data-k={r.key} className={s.row} data-stage={r.stage} data-hold={holding || undefined} data-approved={r.approved || undefined}>
+                  <li key={r.key} tabIndex={r.approved ? -1 : undefined} data-k={r.key} className={s.row} data-stage={r.stage} data-hold={holding || undefined} data-approved={r.approved || undefined}>
                     <div className={s.rowMain}>
                       <span className={s.who}>{r.item.who}</span>
                       <span className={s.what}>{r.item.what}</span>
@@ -620,7 +651,7 @@ export function TeamAgents({ children }: { children: ReactNode }) {
                       {holding ? (
                         <>
                           <span className={s.holdNote}>{r.item.hold}</span>
-                          <button type="button" className={s.approve} onClick={() => approve(r.key)}>
+                          <button type="button" className={s.approve} onClick={(e) => approve(r.key, e.currentTarget)}>
                             Approve
                           </button>
                         </>
@@ -639,6 +670,9 @@ export function TeamAgents({ children }: { children: ReactNode }) {
               })}
             </ol>
             <p className={s.foot}>Touches {systems.join(", ")}.</p>
+            <p className="sr-only" role="status">
+              {said}
+            </p>
           </div>
 
           <div className={s.desk} aria-hidden="true">

@@ -170,7 +170,7 @@
   align-items: center;
   gap: 0.3rem;
 }
-@media (max-width: 599px), (hover: none) {
+@media (max-width: 37.4375em), (hover: none) {
   .field {
     padding-block: 0.5rem;
     padding-right: 0.5rem;
@@ -196,19 +196,20 @@
     display: none;
   }
 }
+/* Where the panel lies on the page's own words, its ground is deeper, or they could be read between the results. */
+@media (max-width: 63.9375em), (max-height: 37.4375em) {
+  .panel.panel[data-liquid] {
+    --g-fill: rgb(14 16 22 / 0.9);
+  }
+}
 /* On a phone the panel takes the top of the screen and ends above the
    keyboard; the palette keeps --view-* on the part that is really visible. */
-@media (max-width: 599px) {
+@media (max-width: 37.4375em) {
   .scrim {
     padding: calc(var(--view-top, 0px) + max(10px, env(safe-area-inset-top))) 10px 0;
   }
   .panel {
     max-height: calc(var(--view-h, 100svh) - 20px - env(safe-area-inset-top));
-  }
-  /* A deeper ground than at a desk: here the panel lies on the page's own
-     words, and they could be read between the results. */
-  .panel.panel[data-liquid] {
-    --g-fill: rgb(14 16 22 / 0.9);
   }
   .label {
     font-size: var(--fs-label);

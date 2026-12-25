@@ -39,14 +39,6 @@ const CLOSE_ROUTES = ["/start", "/architect", "/intelligence"];
  * is the section dock and the interactive checks.
  */
 
-const pad = (n: number) => String(n).padStart(2, "0");
-
-/** A detail split into sentences. A full stop only ends one after a
-    lowercase letter, digit or closing quote, so "U.S." stays whole. */
-function sentences(text: string) {
-  return text.split(/(?<=[a-z0-9)”"’][.!?])\s+(?=[A-Z“"‘])/);
-}
-
 type Tone = "blue" | "gold" | "violet" | "teal";
 type Link2 = { label: string; href: string };
 
@@ -150,12 +142,7 @@ export function LandingHero({
  */
 export { HeroCrumbs } from "./HeroCrumbs";
 
-/**
- * What this work is judged on, as a reporting sheet: a double rule, a head
- * line, one numbered line per measure. Figures are never shown; the
- * measures are the content. (The live-trace instrument with empty bars that
- * stood here is retired.)
- */
+/** What this work is judged on: a head line, then one ruled line per measure. Figures are never shown. */
 export function SignalPanel({ label, aside, items, chip }: { label: string; aside?: string; items: string[]; chip?: [string, string] }) {
   return (
     <div className={s.measures}>
@@ -164,11 +151,8 @@ export function SignalPanel({ label, aside, items, chip }: { label: string; asid
         {aside && <span>{aside}</span>}
       </p>
       <ol className={s.measuresList} role="list">
-        {items.map((it, i) => (
-          <li key={it}>
-            <span aria-hidden="true">L{pad(i + 1)}</span>
-            {it}
-          </li>
+        {items.map((it) => (
+          <li key={it}>{it}</li>
         ))}
       </ol>
       {chip && (
@@ -195,8 +179,7 @@ export function ModelChapter({ tone = "blue" }: { tone?: Tone }) {
   return (
     <Chapter
       id="model"
-      eyebrow="Run the numbers"
-      title={["What can you afford", "to pay for a click?"]}
+      title="What can you afford to pay for a click?"
       lead="Work backwards from what a customer is worth. Your numbers stay in your browser."
       light
       tone={tone}
@@ -216,10 +199,10 @@ export function ModelChapter({ tone = "blue" }: { tone?: Tone }) {
  * page: a ruled two-column list of links (the approved homepage's answers
  * list), not a wall of glass cards.
  */
-export function QuestionsChapter({ items, title = ["Questions buyers", "ask first."] }: { items: { question: string; slug: string; shortAnswer: string }[]; title?: [string, string] }) {
+export function QuestionsChapter({ items, title = "Questions buyers ask first" }: { items: { question: string; slug: string; shortAnswer: string }[]; title?: string }) {
   if (!items.length) return null;
   return (
-    <Chapter id="questions" eyebrow="Answers" title={title}>
+    <Chapter id="questions" title={title}>
       <ul className={s.links} role="list">
         {items.slice(0, 6).map((q) => (
           <li key={q.slug}>
@@ -244,21 +227,17 @@ export function QuestionsChapter({ items, title = ["Questions buyers", "ask firs
 
 /* ---- Chapters ------------------------------------------------------------ */
 
-/**
- * What each kind of chapter is, by its id: the form its <Bento> takes, the
- * reference letter a register uses and the line over a spec sheet. A kind
- * not listed here gets a spec sheet.
- */
+/** The form a chapter's <Bento> takes, by the chapter's id. One not listed here gets a spec sheet. */
 type BentoForm = "register" | "spec" | "notes" | "ledger";
-const KIND: Record<string, { form: BentoForm; ref?: string; caption?: string }> = {
-  challenges: { form: "register", ref: "P" },
-  risks: { form: "register", ref: "R" },
-  pitfalls: { form: "register", ref: "M" },
-  included: { form: "spec", caption: "Scope of work" },
-  what: { form: "spec", caption: "Capabilities" },
-  priorities: { form: "spec", caption: "In priority order" },
-  landscape: { form: "notes" },
-  measures: { form: "ledger" },
+const FORM: Record<string, BentoForm> = {
+  challenges: "register",
+  risks: "register",
+  pitfalls: "register",
+  included: "spec",
+  what: "spec",
+  priorities: "spec",
+  landscape: "notes",
+  measures: "ledger",
 };
 /** Chapters whose head sits beside the content on wide screens. */
 const ASIDE_HEAD = new Set(["measures"]);
@@ -268,7 +247,6 @@ const MINOR_HEAD = new Set(["questions", "faq", "further"]);
 
 export function Chapter({
   id,
-  eyebrow,
   title,
   lead,
   tone,
@@ -279,9 +257,8 @@ export function Chapter({
   children,
 }: {
   id: string;
-  eyebrow: string;
-  /** Written as two parts for the old two-tone line; read as one sentence. */
-  title: [ReactNode, ReactNode];
+  /** One sentence; the older callers still pass it in two parts. */
+  title: string | [ReactNode, ReactNode];
   lead?: ReactNode;
   /** The chapter's light. The first toned chapter (or hero) names the page's accent. */
   tone?: Tone;
@@ -295,14 +272,14 @@ export function Chapter({
   voice?: Exclude<Voice, "statement">;
   children: ReactNode;
 }) {
-  const kind = KIND[id];
+  const form = FORM[id];
   const argument = Children.toArray(children).some((child) => isValidElement(child) && (child.type === Statement || child.type === Verdict));
   // Hand the kind's form to the blocks that have one.
   const body = Children.map(children, (child) => {
     if (!isValidElement(child)) return child;
     if (child.type === Bento) {
       const el = child as ReactElement<BentoProps>;
-      return el.props.form ? el : cloneElement(el, { form: kind?.form ?? "spec", refLetter: kind?.ref, caption: kind?.caption });
+      return el.props.form ? el : cloneElement(el, { form: form ?? "spec" });
     }
     return child;
   });
@@ -312,7 +289,7 @@ export function Chapter({
     <section
       id={id}
       className={`${s.chapter} ${HEAD_FACE}`}
-      data-kind={kind?.form ?? (argument ? "argument" : undefined)}
+      data-kind={form ?? (argument ? "argument" : undefined)}
       data-head={head}
       data-voice={v}
       data-lp-tone={tone}
@@ -323,10 +300,7 @@ export function Chapter({
     >
       <div className={`container ${s.chapterFrame}`}>
         <header className={s.chapterHead}>
-          <p className={s.label} data-reveal="fade">
-            {eyebrow}
-          </p>
-          <SplitText as="h2" id={`${id}-title`} mode="lines" className={`${VOICE_CLASS[v]} ${s.h2}`} lines={joinLines([title[0], title[1]])} />
+          <SplitText as="h2" id={`${id}-title`} mode="lines" className={`${VOICE_CLASS[v]} ${s.h2}`} lines={joinLines([title].flat())} />
           {lead && (
             <p className={s.chapterLead} data-reveal="up" style={{ "--reveal-delay": "80ms" } as CSSProperties}>
               {lead}
@@ -360,88 +334,60 @@ export function Statement({ body }: { body: string[] }) {
 
 type BentoProps = {
   items: Item[];
-  /** Set by the Chapter from its kind; a page may also name it. */
+  /** Set by the Chapter from its id; a page may also name it. */
   form?: BentoForm;
-  /** A register's reference letter ("P" gives P-01, P-02 …). */
-  refLetter?: string;
-  /** The line over a spec sheet. */
-  caption?: string;
 };
 
 /**
- * A set of titled items, in the form its chapter's kind calls for (the
- * glass icon-card grid that stood here is retired):
- * - register: problems, risks and mistakes, each with a reference, its
- *   title and first sentence, and the rest of the detail as a note beside;
- * - spec: what's included, as a ruled sheet of numbered parts;
+ * A set of titled items, in the form its chapter calls for:
+ * - register: problems, risks and mistakes, each with its first sentence, and
+ *   the rest of the detail as a note beside;
+ * - spec: what's included, as a ruled sheet;
  * - notes: field notes in two columns, the title run into the text;
  * - ledger: what is reported, line by line with what each line shows.
  */
-export function Bento({ items, form = "spec", refLetter = "N", caption }: BentoProps) {
-  if (form === "register") return <Register items={items} refLetter={refLetter} />;
+export function Bento({ items, form = "spec" }: BentoProps) {
+  if (form === "register") return <Register items={items} />;
   if (form === "notes") return <Notes items={items} />;
   if (form === "ledger") return <Ledger items={items} />;
-  return <SpecSheet items={items} caption={caption} />;
+  return <SpecSheet items={items} />;
 }
 
-function Register({ items, refLetter }: { items: Item[]; refLetter: string }) {
+function Register({ items }: { items: Item[] }) {
   return (
-    <ol className={s.register} role="list">
-      {items.map((it, i) => {
-        const [first, ...rest] = sentences(it.detail);
-        return (
-          <li key={it.title} className={s.regRow}>
-            <span className={s.regRef} aria-hidden="true">
-              {refLetter}-{pad(i + 1)}
-            </span>
-            <div className={s.regMain}>
-              <h3 className={s.regTitle}>{it.title}</h3>
-              <p className={s.regLead}>{first}</p>
-            </div>
-            {rest.length > 0 && <p className={s.regNote}>{rest.join(" ")}</p>}
-          </li>
-        );
-      })}
-    </ol>
+    <ul className={s.register} role="list">
+      {items.map((it) => (
+        <li key={it.title} className={s.regRow}>
+          <h3 className={s.regTitle}>{it.title}</h3>
+          <p className={s.regText}>{it.detail}</p>
+        </li>
+      ))}
+    </ul>
   );
 }
 
-function SpecSheet({ items, caption = "Scope of work" }: { items: Item[]; caption?: string }) {
+function SpecSheet({ items }: { items: Item[] }) {
   return (
-    <div className={s.sheet}>
-      <p className={s.sheetHead} aria-hidden="true">
-        <span>{caption}</span>
-        <span>
-          {pad(items.length)} {items.length === 1 ? "part" : "parts"}
-        </span>
-      </p>
-      <ol className={s.sheetGrid} role="list" data-count={items.length}>
-        {items.map((it, i) => (
-          <li key={it.title} className={s.sheetCell}>
-            <span className={s.sheetNo} aria-hidden="true">
-              {pad(i + 1)}
-            </span>
-            <h3 className={s.sheetTitle}>{it.title}</h3>
-            <p className={s.sheetText}>{it.detail}</p>
-          </li>
-        ))}
-      </ol>
-    </div>
+    <ul className={s.sheetGrid} role="list" data-count={items.length}>
+      {items.map((it) => (
+        <li key={it.title} className={s.sheetCell}>
+          <h3 className={s.sheetTitle}>{it.title}</h3>
+          <p className={s.sheetText}>{it.detail}</p>
+        </li>
+      ))}
+    </ul>
   );
 }
 
 function Notes({ items }: { items: Item[] }) {
   return (
-    <ol className={s.notes} role="list">
-      {items.map((it, i) => (
+    <ul className={s.notes} role="list">
+      {items.map((it) => (
         <li key={it.title} className={s.note}>
-          <span className={s.noteNo} aria-hidden="true">
-            {pad(i + 1)}
-          </span>
           <h3 className={s.noteTitle}>{/[.!?]$/.test(it.title) ? it.title : `${it.title}.`}</h3> <p className={s.noteText}>{it.detail}</p>
         </li>
       ))}
-    </ol>
+    </ul>
   );
 }
 
@@ -452,15 +398,13 @@ function Ledger({ items }: { items: Item[] }) {
         <caption className="sr-only">What each reported line shows</caption>
         <thead>
           <tr>
-            <th scope="col">Line</th>
             <th scope="col">Measure</th>
             <th scope="col">What it shows</th>
           </tr>
         </thead>
         <tbody>
-          {items.map((it, i) => (
+          {items.map((it) => (
             <tr key={it.title}>
-              <td className={s.ledgerNo}>L{pad(i + 1)}</td>
               <th scope="row" className={s.ledgerName}>
                 {it.title}
               </th>
@@ -502,13 +446,10 @@ export function Process({ items }: { items: Item[] }) {
           </span>
         </div>
         <ol className={s.ganttRows} role="list">
-          {rows.map((r, i) => (
+          {rows.map((r) => (
             <li key={r.key} className={s.ganttRow} style={{ "--from": r.from, "--to": r.to } as CSSProperties}>
               <div className={s.ganttCopy}>
-                <p className={s.ganttWhen}>
-                  <span aria-hidden="true">{pad(i + 1)}</span>
-                  {r.when}
-                </p>
+                <p className={s.ganttWhen}>{r.when}</p>
                 <h3 className={s.ganttStage}>{r.stage}</h3>
                 <p className={s.ganttText}>{r.detail}</p>
               </div>
@@ -523,11 +464,8 @@ export function Process({ items }: { items: Item[] }) {
   }
   return (
     <ol className={s.sequence} role="list" style={{ "--steps": Math.min(rows.length, 5) } as CSSProperties}>
-      {rows.map((r, i) => (
+      {rows.map((r) => (
         <li key={r.key} className={s.sequenceStep}>
-          <span className={s.sequenceNo} aria-hidden="true">
-            {pad(i + 1)}
-          </span>
           <h3 className={s.sequenceName}>
             {r.when && <span className={s.sequenceWhen}>{r.when}</span>}
             {r.stage}
@@ -591,22 +529,14 @@ export function Checks({ items }: { items: string[] }) {
   );
 }
 
-/** The engagement's terms as a terms sheet: numbered clauses, each a label
-    over its value, then the next step as a link (the page's one close is
-    at its foot). */
+/** The engagement's terms, each a label over its value, then the next step as a link. */
 export function Spec({ items, cta }: { items: { label: string; value: ReactNode }[]; cta: Link2 }) {
   return (
     <div className={s.terms}>
-      <p className={s.termsHead} aria-hidden="true">
-        Terms
-      </p>
       <dl className={s.termsList}>
-        {items.map((f, i) => (
+        {items.map((f) => (
           <div key={f.label}>
-            <dt>
-              <span aria-hidden="true">§{i + 1}</span>
-              {f.label}
-            </dt>
+            <dt>{f.label}</dt>
             <dd>{f.value}</dd>
           </div>
         ))}
@@ -618,16 +548,12 @@ export function Spec({ items, cta }: { items: { label: string; value: ReactNode 
   );
 }
 
-/** Channels and the role each plays, as a compact lettered index read
-    across the page. Names can link onward. */
+/** Channels and the role each plays, read across the page. Names can link onward. */
 export function RoleMap({ items }: { items: { name: string; role: string; href?: string }[] }) {
   return (
     <ul className={s.roles} role="list">
-      {items.map((c, i) => (
+      {items.map((c) => (
         <li key={c.name}>
-          <span className={s.roleIdx} aria-hidden="true">
-            {String.fromCharCode(65 + (i % 26))}
-          </span>
           <h3 className={s.roleName}>{c.href ? <Link href={c.href}>{c.name} →</Link> : c.name}</h3>
           <p className={s.roleText}>{c.role}</p>
         </li>
@@ -784,9 +710,9 @@ export function Convert({ title, text, primary, secondary, stepAside }: { title:
 
 /** Questions buyers ask, answered in place, as one flat list, and marked up
     as an FAQ. */
-export function FaqList({ faqs, title = ["What people ask", "before they start."], schema = true }: { faqs: Faq[]; title?: [string, string]; schema?: boolean }) {
+export function FaqList({ faqs, title = "What people ask before they start", schema = true }: { faqs: Faq[]; title?: string; schema?: boolean }) {
   return (
-    <Chapter id="faq" eyebrow="Questions" title={title}>
+    <Chapter id="faq" title={title}>
       {schema && <JsonLd data={faqLd(faqs)} />}
       <ul className={s.faqs} role="list">
         {faqs.map((f) => (

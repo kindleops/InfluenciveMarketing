@@ -174,7 +174,11 @@ export const DENTAL: WorkDay = {
       patience: 300,
       gone: "Nobody told the patient before the visit.",
       lesson: "Two plans and no order of benefits: always call.",
-      after: { sure: 48 },
+      after: {
+        sure: 48,
+        reads: "Two plans, and no word on which one pays first.",
+        would: "Nothing. It goes to a person before the patient hears a price.",
+      },
     },
     {
       id: "form",
@@ -200,7 +204,12 @@ export const DENTAL: WorkDay = {
       minutes: 7,
       person: "Books the longer visit and adds a note for the hygienist.",
       lesson: "Words about fear or a long gap: book the longer visit.",
-      after: { sure: 99 },
+      after: {
+        sure: 99,
+        reads: "A new patient who is anxious and has been away a while.",
+        would: "Book the longer visit and add a note for the hygienist.",
+        risk: "A long visit where a short one would do.",
+      },
     },
     {
       id: "bill",
@@ -221,7 +230,12 @@ export const DENTAL: WorkDay = {
       minutes: 9,
       person: "Explains the two visits and sends both receipts.",
       lesson: "Match a charge to the family member before calling it a duplicate.",
-      after: { sure: 78 },
+      after: {
+        sure: 78,
+        reads: "Two visits, one of them for a second family member.",
+        would: "Explain the two visits and send both receipts.",
+        risk: "An answer the office has to correct.",
+      },
     },
     {
       id: "upset",

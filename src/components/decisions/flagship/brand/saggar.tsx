@@ -52,6 +52,7 @@ export function Field({ v, id, x, y, cols, rows, t, skip, base, shades }: { v: V
 const PANES: [x: number, w: number][] = [[108, 244], [372, 244], [760, 184], [964, 128]];
 const FRONT: Thing = {
   id: "front",
+  alone: true,
   name: "Showroom front",
   about: "A showroom front at dusk, clad in the company’s own tile with the mark set four tiles high, its lamps lighting the pavement",
   w: 1200,
@@ -446,6 +447,7 @@ const CARTON: Thing = {
 
 const APRON: Thing = {
   id: "apron",
+  alone: true,
   name: "Setter’s apron",
   about: "A tile setter’s apron on a peg, the mark on the bib",
   w: 620,
@@ -531,6 +533,7 @@ const PLANNER: Thing = {
 const plate = (v: View) => wrap(v.p.says.door, 14);
 const BLADE: Thing = {
   id: "blade",
+  alone: true,
   name: "Street sign",
   about: "A hanging street sign: the mark on an enamel square, and a second plate below it with the words",
   w: 620,

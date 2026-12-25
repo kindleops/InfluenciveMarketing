@@ -12,7 +12,7 @@ export const denver: LocationPage = {
     "boulder marketing agency",
     "colorado marketing agency",
   ],
-  updated: "2026-09-29",
+  updated: "2026-12-24",
   city: "Denver",
   region: "Colorado",
   regionCode: "CO",
@@ -22,15 +22,15 @@ export const denver: LocationPage = {
   area: "West",
   hero: {
     eyebrow: "Denver · Colorado",
-    title: ["A Front Range market,", "as the people who work here see it."],
+    title: ["Denver marketing for companies", "that sell past the Front Range"],
     lead:
-      "Denver companies sell to a well-educated, fast-growing region and, more and more, to the rest of the country. We build the positioning, search and paid media that make a high-ticket offer easy to choose, and we plan measurement around Colorado's privacy rules from the start.",
+      "Denver companies sell to a well-educated region and, more and more, to the rest of the country. We build the positioning, search and paid media that make a high-ticket offer easy to choose, and we plan measurement around Colorado’s privacy rules from the start.",
   },
   market: {
     heading: "A diversified economy along the Front Range.",
     body: [
-      "The metro's economy spreads across several strong sectors: aerospace and satellite companies from the Denver Tech Center to Boulder County and Colorado Springs, energy firms old and new, a growing set of B2B software and fintech startups, large health systems, and an outdoor and consumer products community with deep roots in Boulder.",
-      "People keep moving to the Front Range and bring buying habits from elsewhere. That sustains demand for housing, home improvement, legal and health services, and it means a reputation built over decades counts for less than being findable and credible right now.",
+      "The metro’s economy spreads across several strong sectors: aerospace and satellite companies from the Denver Tech Center to Boulder County and Colorado Springs, energy firms old and new, a growing set of B2B software and fintech startups, large health systems, and an outdoor and consumer products community with deep roots in Boulder.",
+      "Years of newcomers brought buying habits from elsewhere to the Front Range, although growth has slowed sharply and Colorado now loses more residents to other states than it gains. With so many households that did not grow up here, a reputation built over decades counts for less in housing, home improvement, legal and health services than being findable and credible right now.",
       "Many B2B companies here sell nationally from a Denver base. Their marketing leaders weigh local strength against the same national competition any coastal startup faces, usually with leaner budgets and more pressure to show efficiency.",
     ],
   },
@@ -53,7 +53,7 @@ export const denver: LocationPage = {
     {
       title: "Opt-out signals shrink retargeting pools",
       detail:
-        "Colorado requires covered businesses to honor a universal opt-out signal, so some visitors can't be used for targeted ads. First-party lists and consented audiences matter more as a result.",
+        "Colorado requires covered businesses to honor a universal opt-out signal, so some visitors can’t be used for targeted ads. First-party lists and consented audiences matter more as a result.",
     },
   ],
   sectors: [
@@ -63,11 +63,11 @@ export const denver: LocationPage = {
     },
     {
       industry: "home-services",
-      note: "Roofing, exterior, HVAC and remodeling firms riding storm cycles and steady population growth.",
+      note: "Roofing, exterior, HVAC and remodeling firms riding storm cycles and new building in Douglas, Larimer and Weld counties.",
     },
     {
       industry: "healthcare",
-      note: "Health systems, specialty groups and health tech, where Colorado's sensitive-data consent rules change how audiences are built.",
+      note: "Health systems, specialty groups and health tech, where Colorado’s sensitive-data consent rules change how audiences are built.",
     },
     {
       industry: "real-estate",
@@ -78,7 +78,7 @@ export const denver: LocationPage = {
     {
       title: "Colorado Privacy Act",
       detail:
-        "Colorado's comprehensive privacy law gives residents the right to opt out of targeted advertising, data sales and certain profiling, and requires a privacy notice that explains those rights plainly. The Attorney General enforces it and has issued detailed rules on consent and notices.",
+        "Colorado’s comprehensive privacy law gives residents the right to opt out of targeted advertising, data sales and certain profiling, and requires a privacy notice that explains those rights plainly. The Attorney General enforces it and has issued detailed rules on consent and notices.",
     },
     {
       title: "Universal opt-out mechanisms",
@@ -93,7 +93,7 @@ export const denver: LocationPage = {
     {
       title: "Pay ranges in job postings",
       detail:
-        "Colorado's pay transparency law requires compensation ranges and a general description of benefits in job postings. Recruitment campaigns and careers pages for roles open to Colorado applicants need them.",
+        "Colorado’s pay transparency law requires compensation ranges and a general description of benefits in job postings. Recruitment campaigns and careers pages for roles open to Colorado applicants need them.",
     },
   ],
   serviceArea: [
@@ -111,7 +111,7 @@ export const denver: LocationPage = {
   howWeWork: {
     heading: "Mountain Time, with room to move after a storm.",
     body: [
-      "The week is built around Mountain Time: working hours placed in the middle of your day, a weekly working session on what's live and what's next, and campaign changes timed for when your team is at work, so nobody is reacting to surprises over dinner. A written update lands each week with what changed and why, next to a live dashboard tied to your CRM or booking system.",
+      "The week is built around Mountain Time: working hours placed in the middle of your day, a weekly working session on what’s live and what’s next, and campaign changes timed for when your team is at work, so nobody is reacting to surprises over dinner. A written update lands each week with what changed and why, next to a live dashboard tied to your CRM or booking system.",
       "For seasonal businesses — roofing after hail, ski-season and summer outdoor retail — we agree in advance what we can change without sign-off, such as raising budgets in hit neighborhoods or pausing a promotion that has sold through, so response time never waits on a meeting. New positioning, pricing and anything touching sensitive data go to a named approver on your side. We work alongside lean in-house marketing teams and founder-led sales at B2B companies selling nationally; a monthly review keeps spend efficient, and a quarterly review resets targets against pipeline or booked revenue.",
     ],
   },
@@ -119,7 +119,7 @@ export const denver: LocationPage = {
   faqs: [
     {
       q: "Can a Denver B2B company compete nationally on a leaner budget?",
-      a: "Yes, if it picks its ground. Rather than bidding against coastal rivals on broad category terms, we focus on the problems and buyer roles where your product is clearly stronger, build comparison and use-case pages that earn search over time, and put paid spend behind named accounts and high-intent queries. Efficiency comes from declining the terms you can't win.",
+      a: "Yes, if it picks its ground. Rather than bidding against coastal rivals on broad category terms, we focus on the problems and buyer roles where your product is clearly stronger, build comparison and use-case pages that earn search over time, and put paid spend behind named accounts and high-intent queries. Efficiency comes from declining the terms you can’t win.",
     },
     {
       q: "How does the Colorado Privacy Act change our advertising?",

@@ -47,7 +47,8 @@ export function Day({ day, who, intro }: { day: WorkDay; who: Who; intro: ReactN
   const field = useRef<HTMLDivElement>(null);
   const touched = useRef(false);
   const visible = useRef(false);
-  const back = useRef<HTMLElement | null>(null);
+  /** The card a reader opened, and how far down the screen it stood. */
+  const back = useRef<{ id: string; at: number } | null>(null);
 
   const today = useMemo(() => runDay(day, limits), [day, limits]);
   const taught = useMemo(() => (tomorrow ? lessons(day, today) : []), [day, today, tomorrow]);
@@ -97,7 +98,8 @@ export function Day({ day, who, intro }: { day: WorkDay; who: Who; intro: ReactN
         visible.current = !!e?.isIntersecting;
         if (e && e.intersectionRatio >= 0.5 && !touched.current && !reduce) {
           touched.current = true;
-          setTour(0);
+          // A visitor already in here by keyboard keeps the day as it stands: papers still to come would take the focus with them.
+          if (!root.current?.querySelector(":focus-visible")) setTour(0);
         }
       },
       { threshold: [0, 0.5] },
@@ -184,16 +186,24 @@ export function Day({ day, who, intro }: { day: WorkDay; who: Who; intro: ReactN
     el.addEventListener("pointercancel", up);
   };
 
-  /* One piece of work, read closely. */
+  /* One piece of work, read closely. Closing it goes back to its card, where it was on the screen when it was opened. */
   const show = (id: string, from: HTMLElement) => {
     take();
-    back.current = from;
+    back.current = { id, at: from.getBoundingClientRect().top };
     setOpen(id);
   };
   const shut = useCallback(() => {
+    const id = open;
     setOpen(null);
-    requestAnimationFrame(() => back.current?.focus({ preventScroll: true }));
-  }, []);
+    requestAnimationFrame(() => {
+      const card = root.current?.querySelector<HTMLElement>(`[data-scrap="${id}"]`);
+      if (!card) return;
+      card.focus({ preventScroll: true });
+      const top = card.getBoundingClientRect().top;
+      const was = back.current?.id === id ? back.current.at : (innerHeight - card.offsetHeight) / 2;
+      scrollTo({ top: scrollY + top - was, behavior: "instant" });
+    });
+  }, [open]);
   useEffect(() => {
     if (!open) return;
     const c = root.current?.querySelector<HTMLElement>(`[data-case="${open}"] [data-close]`);
@@ -271,11 +281,13 @@ export function Day({ day, who, intro }: { day: WorkDay; who: Who; intro: ReactN
             <Tally day={day} r={result} t={t} work={work} />
           </div>
 
-          <div className={s.plane}>
+          {/* The keyboard finds every piece of work in its place: papers still to come would take the focus unseen. */}
+          <div className={s.plane} onFocusCapture={(e) => running && e.target.matches(":focus-visible") && stop()}>
             <div className={s.band}>
-              <h3 className={s.zone}>
-                Always a person <span>No setting changes these</span>
-              </h3>
+              <div className={s.zone}>
+                <h3>Always a person</h3>
+                <p>No setting changes these</p>
+              </div>
               <div className={s.bandRow}>{work.filter(always).map(scrap)}</div>
             </div>
 
@@ -303,6 +315,7 @@ export function Day({ day, who, intro }: { day: WorkDay; who: Who; intro: ReactN
               </span>
               <input
                 type="range"
+                data-drawn=""
                 className={s.stakeRange}
                 min={0}
                 max={100}
@@ -323,6 +336,7 @@ export function Day({ day, who, intro }: { day: WorkDay; who: Who; intro: ReactN
             <div className={s.across}>
               <input
                 type="range"
+                data-drawn=""
                 className={s.sureRange}
                 min={50}
                 max={100}
@@ -375,9 +389,10 @@ export function Day({ day, who, intro }: { day: WorkDay; who: Who; intro: ReactN
             </div>
 
             <div className={s.rules}>
-              <h3 className={s.zone}>
-                Settled by a rule <span>No model involved</span>
-              </h3>
+              <div className={s.zone}>
+                <h3>Settled by a rule</h3>
+                <p>No model involved</p>
+              </div>
               <div className={s.ruleCol}>{work.filter((w) => w.rule).map(scrap)}</div>
             </div>
           </div>
@@ -393,6 +408,8 @@ export function Day({ day, who, intro }: { day: WorkDay; who: Who; intro: ReactN
               key={w.id}
               w={w}
               was={raw}
+              tomorrow={tomorrow}
+              learned={taught.includes(w.id)}
               r={r}
               day={day}
               limits={limits}
@@ -545,6 +562,8 @@ function outcome(w: Work, r: Result, day: WorkDay): { head: string; text: string
 function Case({
   w,
   was,
+  tomorrow,
+  learned,
   r,
   day,
   limits,
@@ -555,6 +574,8 @@ function Case({
 }: {
   w: Work;
   was: Work;
+  tomorrow: boolean;
+  learned: boolean;
   r: Result;
   day: WorkDay;
   limits: Limits;
@@ -586,7 +607,7 @@ function Case({
       </div>
 
       <div className={s.caseGrid}>
-        <Sheet w={w} date={day.date} time={clock(w.at)} />
+        <Sheet w={w} date={tomorrow ? "The next day" : day.date} time={clock(w.at)} />
 
         <div className={s.reading}>
           <p className={s.k}>It read this as</p>
@@ -621,8 +642,8 @@ function Case({
           <p>{o.text}</p>
           {w.lesson ? (
             <div className={s.lesson}>
-              <p className={s.k}>What it learns</p>
-              <p>{r.by === "person" && r.state === "done" ? w.lesson : r.state === "mistake" ? `Once found: ${w.lesson.charAt(0).toLowerCase()}${w.lesson.slice(1)}` : "Nothing today. It learns from corrections, and nobody made one."}</p>
+              <p className={s.k}>{learned ? "What it learned yesterday" : "What it learns"}</p>
+              <p>{learned ? w.lesson : r.by === "person" && r.state === "done" ? w.lesson : r.state === "mistake" ? `Once found: ${w.lesson.charAt(0).toLowerCase()}${w.lesson.slice(1)}` : "Nothing today. It learns from corrections, and nobody made one."}</p>
             </div>
           ) : null}
           {model ? (

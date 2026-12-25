@@ -12,7 +12,7 @@ export const phoenix: LocationPage = {
     "phoenix digital marketing agency",
     "arizona marketing agency",
   ],
-  updated: "2026-09-29",
+  updated: "2026-12-24",
   city: "Phoenix",
   region: "Arizona",
   regionCode: "AZ",
@@ -22,7 +22,7 @@ export const phoenix: LocationPage = {
   area: "West",
   hero: {
     eyebrow: "Phoenix · Arizona",
-    title: ["A metro still being built,", "one subdivision at a time."],
+    title: ["Phoenix marketing", "for a metro still being built"],
     lead:
       "Greater Phoenix keeps growing outward, and the businesses that serve it — builders, brokers, contractors, clinics, law firms — compete for buyers who are often new to the Valley. We build the search, paid media and websites that turn that growth into booked work.",
   },
@@ -38,7 +38,7 @@ export const phoenix: LocationPage = {
     {
       title: "Summer turns HVAC into emergency search",
       detail:
-        "When air conditioning fails in July, people call whoever answers first. Paid search, Local Services Ads and call handling for cooling companies have to be budgeted and staffed for that peak, including nights and weekends.",
+        "When air conditioning fails in July, people call whoever answers first. Paid search, Local Services Ads (which Google is moving into Performance Max as pay-per-lead campaigns) and call handling for cooling companies have to be budgeted and staffed for that peak, including nights and weekends.",
     },
     {
       title: "East Valley and West Valley are separate searches",
@@ -67,7 +67,7 @@ export const phoenix: LocationPage = {
     },
     {
       industry: "law-firms",
-      note: "Injury, family and estate practices, plus firms structured under Arizona's alternative business structure licensing, all competing for the same searches.",
+      note: "Injury, family and estate practices, plus firms structured under Arizona’s alternative business structure licensing, all competing for the same searches.",
     },
     {
       industry: "dental-medical-practices",
@@ -83,7 +83,7 @@ export const phoenix: LocationPage = {
     {
       title: "Law firms can have non-lawyer owners",
       detail:
-        "Arizona removed its ban on non-lawyer ownership of law firms and now licenses alternative business structures. That brings well-capitalized new competitors into consumer legal markets, and the state's lawyer advertising rules still govern what every firm publishes.",
+        "Arizona removed its ban on non-lawyer ownership of law firms and now licenses alternative business structures. That brings well-capitalized new competitors into consumer legal markets, and the state’s lawyer advertising rules still govern what every firm publishes.",
     },
     {
       title: "Contractor license numbers in advertising",
@@ -106,8 +106,8 @@ export const phoenix: LocationPage = {
   howWeWork: {
     heading: "Arizona time, without the confusion.",
     body: [
-      "Because Arizona doesn't observe daylight saving time, your clock matches Pacific time in summer and Mountain time in winter. We set working hours and the weekly working session against Arizona time directly, so nothing drifts twice a year, and the written weekly update arrives early Monday — calls, booked jobs and cost per job by part of the Valley — in time to plan the week's crews.",
-      "Service businesses need speed more than meetings. Through the summer cooling peak and snowbird season we watch call tracking and lead flow daily and flag problems — a campaign spending into a slow day, a spike in missed calls — in writing the same day. Owners and operations managers approve new offers and pricing; bids, budgets and ad copy within agreed limits we adjust ourselves. We work with whoever answers the phone and books the jobs, because intake decides much of the result. Monthly reviews plan the next season's budget, and quarterly reviews look at which services and suburbs deserve more.",
+      "Because Arizona doesn’t observe daylight saving time, your clock matches Pacific time in summer and Mountain time in winter. We set working hours and the weekly working session against Arizona time directly, so nothing drifts twice a year, and the written weekly update arrives early Monday — calls, booked jobs and cost per job by part of the Valley — in time to plan the week’s crews.",
+      "Service businesses need speed more than meetings. Through the summer cooling peak and snowbird season we watch call tracking and lead flow daily and flag problems — a campaign spending into a slow day, a spike in missed calls — in writing the same day. Owners and operations managers approve new offers and pricing; bids, budgets and ad copy within agreed limits we adjust ourselves. We work with whoever answers the phone and books the jobs, because intake decides much of the result. Monthly reviews plan the next season’s budget, and quarterly reviews look at which services and suburbs deserve more.",
     ],
   },
   services: ["paid-media", "local-seo", "web-design", "cro"],
@@ -118,7 +118,7 @@ export const phoenix: LocationPage = {
     },
     {
       q: "How do you prepare for the summer HVAC rush?",
-      a: "In spring. Budgets and bids get set for peak, after-hours call routing is tested, listings and Local Services Ads are cleaned up, and reporting ties calls to booked jobs so spend follows revenue rather than clicks.",
+      a: "In spring. Budgets and bids get set for peak, after-hours call routing is tested, listings and pay-per-lead campaigns are cleaned up, and reporting ties calls to booked jobs so spend follows revenue rather than clicks.",
     },
     {
       q: "Can you market a law firm that operates as an ABS?",

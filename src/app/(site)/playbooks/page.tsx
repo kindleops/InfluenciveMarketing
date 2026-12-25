@@ -10,8 +10,8 @@ import { allEntries, published } from "@/seo/registry";
 import { textOf, wordCount } from "@/seo/quality";
 import { pageMetadata } from "@/seo/site";
 
-const description = "Operational playbooks for running marketing systems: creative testing, speed to lead and topic cluster programs — phases, owners, cadences and decision rules.";
-const lead = "The operating procedures behind the work: who does what, how often, and how decisions get made. Take them and run them yourself.";
+const description = "Operational playbooks for running marketing systems: creative testing, speed to lead and topic cluster programs, with phases, owners, cadences and decision rules.";
+const lead = "The operating procedures behind the work: who does what, how often, and how decisions get made.";
 
 export const metadata: Metadata = pageMetadata({ title: "Playbooks", description, path: "/playbooks" });
 
@@ -26,8 +26,7 @@ export default function PlaybooksHub() {
       <JsonLd data={breadcrumbLd([{ name: "Home", path: "/" }, { name: "Playbooks", path: "/playbooks" }])} />
       <Masthead
         trail={[{ name: "Home", path: "/" }, { name: "Playbooks" }]}
-        kicker={[<b key="k">Playbooks</b>]}
-        title="How we run it, step by step."
+        title="The playbooks we work from, free to run yourself"
         dek={lead}
         meta={[`${playbooks.length} playbooks`, ...(updated ? [`Updated ${fmtDate(updated)}`] : [])]}
         figure={<Contents title="In the playbooks" groups={[{ title: "Playbooks", items: playbooks.map((p) => ({ href: `/playbooks/${p.slug}`, title: p.title, meta: `${minutes(p)} min` })) }]} />}

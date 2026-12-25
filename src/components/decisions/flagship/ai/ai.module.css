@@ -184,6 +184,11 @@
   box-shadow: inset 0 0 0 1px rgb(214 212 244 / 0.14), 0 18px 34px -18px rgb(4 4 20 / 0.8);
   pointer-events: none;
   animation: dock 260ms ease;
+  transition: top 320ms ease;
+}
+/* The header slides away on the way down; the plate takes its place, so no card shows in a slit above it. */
+:global(body:has(header[data-hidden])) .stage[data-docked] .tally {
+  top: 12px;
 }
 @keyframes dock {
   from {
@@ -254,13 +259,18 @@
   column-gap: 28px;
 }
 .zone {
+  color: var(--a-ink);
+}
+.zone h3 {
+  display: inline;
   margin: 0;
   font-size: 0.9375rem;
   font-weight: 520;
-  color: var(--a-ink);
+  color: inherit;
 }
-.zone span {
-  margin-left: 8px;
+.zone p {
+  display: inline;
+  margin: 0 0 0 8px;
   font-size: 0.875rem;
   font-weight: 400;
   color: var(--a-ink-3);
@@ -278,7 +288,7 @@
   width: 172px;
   color: var(--a-person);
 }
-.band .zone span {
+.band .zone p {
   display: block;
   margin: 3px 0 0;
 }
@@ -296,7 +306,7 @@
   padding: 20px 0 0 28px;
   border-left: 1px solid var(--a-line);
 }
-.rules .zone span {
+.rules .zone p {
   display: block;
   margin: 3px 0 0;
 }
@@ -486,6 +496,38 @@
   outline-offset: 2px;
   border-radius: 12px;
 }
+/* A finger on its way down the page must not move a limit: on a touch screen only the knob takes it, and the knob is as large as a finger. */
+@media (pointer: coarse) {
+  .stakeRange {
+    top: calc(var(--sh) / 2 - 22px);
+    height: calc(100% - var(--sh) + 44px);
+    pointer-events: none;
+    touch-action: auto;
+  }
+  .stakeRange::-webkit-slider-thumb {
+    width: 44px;
+    height: 44px;
+    margin-left: -21px;
+    border: 11px solid transparent;
+    background:
+      radial-gradient(circle at 34% 28%, #fff, #dedaf8 70%) padding-box,
+      radial-gradient(closest-side, rgb(255 255 255 / 0.14) 68%, transparent 70%) border-box;
+    box-shadow: none;
+    pointer-events: auto;
+    touch-action: none;
+  }
+  .stakeRange::-moz-range-thumb {
+    width: 22px;
+    height: 22px;
+    border: 11px solid transparent;
+    background:
+      radial-gradient(circle at 34% 28%, #fff, #dedaf8 70%) padding-box,
+      radial-gradient(closest-side, rgb(255 255 255 / 0.14) 68%, transparent 70%) border-box;
+    box-shadow: none;
+    pointer-events: auto;
+    touch-action: none;
+  }
+}
 .axisUp {
   position: absolute;
   left: -10px;
@@ -508,7 +550,7 @@
   color: var(--a-ink-2);
 }
 .axisUp i:nth-of-type(1) {
-  top: 29px;
+  top: calc(12px + 1.308em);
 }
 .axisUp i:nth-of-type(2) {
   top: 30%;
@@ -542,12 +584,15 @@
 /* ---- The work: scraps of paper ---------------------------------------------- */
 
 .scrap {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
   --tone: var(--p-ink-2);
   position: relative;
   display: flex;
   flex-direction: column;
   width: var(--sw);
-  height: var(--sh);
+  /* Taller only where a reader's own spacing asks for it. */
+  min-height: var(--sh);
   padding: 11px 14px 11px 15px;
   border: 0;
   border-radius: 5px;
@@ -596,11 +641,12 @@
 .scrap[data-kind="photo"] {
   background: linear-gradient(150deg, #fdf3ea, #e9dff0);
 }
+/* A card in the field has its place and its height in the drawing: past a point its type stops growing with the browser's. Open, it is read at any size. */
 .scrapTop {
   display: flex;
   align-items: center;
   gap: 6px;
-  font-size: 0.8125rem;
+  font-size: min(0.8125rem, 14px);
   line-height: 1;
   color: var(--p-ink-2);
 }
@@ -614,8 +660,9 @@
   margin-right: 10px;
 }
 .scrapTitle {
+  flex: none;
   margin-top: 7px;
-  font-size: 1.0625rem;
+  font-size: min(1.0625rem, 18px);
   font-weight: 530;
   line-height: 1.16;
   letter-spacing: -0.018em;
@@ -626,12 +673,16 @@
   /* Room for the last line's descenders inside the clamp. */
   padding-bottom: 2px;
 }
+:global([data-spaced]) .scrapTitle {
+  display: block;
+}
 .state {
   margin-top: auto;
+  padding-top: 4px;
   display: flex;
   align-items: center;
   gap: 7px;
-  font-size: 0.8125rem;
+  font-size: min(0.8125rem, 14px);
   font-weight: 540;
   line-height: 1;
   white-space: nowrap;
@@ -834,6 +885,7 @@
   background: none;
   border-radius: 10px;
   font-size: 0.875rem;
+  text-align: left;
   cursor: pointer;
 }
 .system:hover {
@@ -841,6 +893,7 @@
 }
 .dot {
   position: relative;
+  flex: none;
   width: 26px;
   height: 16px;
   border-radius: 999px;
@@ -1191,7 +1244,7 @@
 
 /* ---- Tablet ------------------------------------------------------------------------ */
 
-@media (max-width: 1100px) {
+@media (max-width: 68.75em) {
   .day {
     --says-h: calc(3.96 * var(--says));
     --sw: 212px;
@@ -1236,7 +1289,7 @@
   }
   .bandRow .scrapTitle,
   .ruleCol .scrapTitle {
-    font-size: 1rem;
+    font-size: min(1rem, 17px);
   }
   .bandRow {
     gap: 14px;
@@ -1277,7 +1330,7 @@
     gap: 12px;
   }
 }
-@media (max-width: 860px) {
+@media (max-width: 53.75em) {
   .intro {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -1293,8 +1346,8 @@
   .rules .zone {
     width: auto;
   }
-  .band .zone span,
-  .rules .zone span {
+  .band .zone p,
+  .rules .zone p {
     display: inline;
     margin: 0 0 0 8px;
   }
@@ -1304,9 +1357,29 @@
   }
 }
 
+/* On a tablet the name and the clock do not fit side by side: the clock takes the line below. */
+@media (min-width: 43.8125em) and (max-width: 68.75em) {
+  .site,
+  .clock {
+    grid-area: 1 / 1 / 2 / -1;
+  }
+  .site {
+    align-self: start;
+  }
+  .clock {
+    margin-top: 44px;
+  }
+  .clock .radios {
+    margin-left: auto;
+  }
+  .time {
+    text-align: left;
+  }
+}
+
 /* ---- Phone: a taller field, so every scrap keeps its title; the glass lights the ones it covers ---- */
 
-@media (max-width: 700px) {
+@media (max-width: 43.75em) {
   .motif {
     display: none;
   }
@@ -1360,8 +1433,8 @@
   .rules .zone {
     width: auto;
   }
-  .band .zone span,
-  .rules .zone span {
+  .band .zone p,
+  .rules .zone p {
     display: inline;
     margin: 0 0 0 8px;
   }
@@ -1394,7 +1467,7 @@
     top: -20px;
   }
   .axisUp i:nth-of-type(1) {
-    left: 88px;
+    left: 6.77em;
   }
   .axisUp i:nth-of-type(2) {
     display: none;
@@ -1410,19 +1483,19 @@
   .ruleCol .scrap {
     flex: 1 1 0;
     width: auto;
-    height: 108px;
+    min-height: 108px;
     padding: 9px 10px 9px 11px;
   }
   .bandRow .scrapTitle,
   .ruleCol .scrapTitle {
     -webkit-line-clamp: 3;
     margin-top: 5px;
-    font-size: 0.875rem;
+    font-size: min(0.875rem, 15px);
     letter-spacing: -0.015em;
   }
   .scrapTop,
   .state {
-    font-size: 0.75rem;
+    font-size: min(0.75rem, 13px);
   }
   /* In the field a scrap is its title and how it ended; what kind it is, a mark in the corner. */
   .field .scrap {
@@ -1430,7 +1503,7 @@
   }
   .field .scrapTitle {
     margin: 0;
-    font-size: 0.875rem;
+    font-size: min(0.875rem, 15px);
     line-height: 1.16;
     letter-spacing: -0.02em;
   }
@@ -1473,11 +1546,15 @@
     display: flex;
     width: 100%;
   }
+  /* Each part as wide as its words, with the same air round all three; where that cannot fit, a name takes two lines. */
   .radios button {
-    flex: 1;
+    flex: 1 1 auto;
     min-height: 44px;
-    padding: 0 6px;
+    padding: 2px 6px;
     font-size: 0.8125rem;
+    line-height: 1.2;
+    white-space: normal;
+    text-wrap: balance;
   }
   .systems {
     display: grid;
@@ -1534,7 +1611,7 @@
 }
 
 /* The narrowest phones: what no setting changes stands in rows, one to a line. */
-@media (max-width: 360px) {
+@media (max-width: 22.5em) {
   /* The longest sentences take a sixth line here. */
   .day {
     --says-h: calc(7.92 * var(--says));
@@ -1557,6 +1634,27 @@
   }
 }
 
+/* A reader's own spacing: the day's sentence and the words on the scale get the room they then need. */
+:global([data-spaced]) .day {
+  --says-h: calc(4.5 * var(--says));
+}
+@media (max-width: 68.75em) {
+  :global([data-spaced]) .day {
+    --says-h: calc(6 * var(--says));
+  }
+}
+@media (max-width: 43.75em) {
+  :global([data-spaced]) .day {
+    --says-h: calc(12 * var(--says));
+  }
+  :global([data-spaced]) .axisUp i:nth-of-type(1) {
+    left: 9.2em;
+  }
+  :global([data-spaced]) .field .scrapTop {
+    display: none;
+  }
+}
+
 /* ---- Preferences --------------------------------------------------------------------------- */
 
 @media (prefers-reduced-motion: reduce) {
@@ -1576,5 +1674,117 @@
   }
   .sheen {
     background: none;
+  }
+}
+
+/* A reader's own contrast theme: the drawing gives way to lines. Paper, glass and light have no colors of their own here. */
+@media (forced-colors: active) {
+  .dim,
+  .sheen,
+  .stage[data-open]::before {
+    display: none;
+  }
+  .sky,
+  .scrap[data-scrap],
+  .sheet[data-kind] {
+    background: Canvas;
+  }
+  /* The picture under it all. */
+  .sky > [aria-hidden]:first-child {
+    display: none;
+  }
+  .scrap[data-scrap],
+  .sheet[data-kind] {
+    border: 1px solid CanvasText;
+    clip-path: none;
+  }
+  .scrap[data-tone="bad"][data-scrap] {
+    border: 3px solid CanvasText;
+  }
+  .state i,
+  .gauge i,
+  .notes span,
+  .block {
+    background: CanvasText;
+    forced-color-adjust: none;
+  }
+  .notes span {
+    color: Canvas;
+  }
+  .gauge {
+    background: linear-gradient(CanvasText, CanvasText) 0 50% / 100% 1px no-repeat;
+    forced-color-adjust: none;
+  }
+  .gauge em {
+    background: Highlight;
+    opacity: 1;
+  }
+  .ref {
+    color: CanvasText;
+    line-height: 1;
+  }
+  .scrap[data-tone="gone"] i {
+    background: Canvas;
+    border: 1.5px solid CanvasText;
+  }
+  .pane,
+  .pane[data-pane] {
+    background: none;
+    border: 3px solid Highlight;
+    border-bottom-width: 1px;
+  }
+  .stage[data-docked] .tally {
+    background: Canvas;
+    border: 1px solid CanvasText;
+  }
+  .corner {
+    background: Canvas;
+    border: 2px solid Highlight;
+    color: CanvasText;
+  }
+  .stakeRange::-webkit-slider-runnable-track,
+  .sureRange::-webkit-slider-runnable-track {
+    background: CanvasText;
+  }
+  .stakeRange::-moz-range-track,
+  .sureRange::-moz-range-track {
+    background: CanvasText;
+  }
+  .stakeRange::-webkit-slider-thumb,
+  .sureRange::-webkit-slider-thumb {
+    background: linear-gradient(Highlight, Highlight) padding-box;
+    forced-color-adjust: none;
+  }
+  .stakeRange::-moz-range-thumb,
+  .sureRange::-moz-range-thumb {
+    background: linear-gradient(Highlight, Highlight) padding-box;
+    forced-color-adjust: none;
+  }
+  .play,
+  .quiet,
+  .move,
+  .radios,
+  .dot,
+  .track {
+    border: 1px solid ButtonBorder;
+  }
+  .move {
+    color: ButtonText !important;
+    background: ButtonFace;
+  }
+  .dot {
+    height: 18px;
+    background: Canvas;
+  }
+  .dot::after {
+    background: CanvasText;
+    forced-color-adjust: none;
+  }
+  .system[aria-checked="true"] .dot {
+    background: Highlight;
+    forced-color-adjust: none;
+  }
+  .system[aria-checked="true"] .dot::after {
+    background: HighlightText;
   }
 }

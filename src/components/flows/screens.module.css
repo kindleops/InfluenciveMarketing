@@ -5,7 +5,7 @@
   --bg: #ffffff;
   --bg2: #f6f7f9;
   --ink: #1f2328;
-  --dim: #6b7280;
+  --dim: #676e7b;
   --line: #e6e8eb;
   --okc: #0f7b4b;
   --okbg: #dff5e9;
@@ -1680,7 +1680,7 @@
 .bubble[data-who="us"] {
   align-self: flex-end;
   color: #fff;
-  background: #0a7cff;
+  background: #0971e9;
   border-bottom-right-radius: 5px;
 }
 .bubble small {

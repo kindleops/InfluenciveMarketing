@@ -32,7 +32,7 @@ export const SOLUTION_DEMOS: Record<string, Demo> = {
   /* An industrial pump maker: what the old site earns, a page system, then the index after launch. */
   "website-redesign": {
     tagline: "Keep what it earns.",
-    label: "Website redesign demonstration: an industrial company's content inventory, page system and index after launch",
+    label: "Website redesign demonstration: an industrial company’s content inventory, page system and index after launch",
     identity: { mark: "V", name: "Velloran Pumps", line: "velloran.example", color: "#1e4f7a" },
     scenes: [
       {
@@ -140,7 +140,7 @@ export const SOLUTION_DEMOS: Record<string, Demo> = {
   /* A mutual insurer: the identity leads, the messaging is rewritten with the people who say it, then the rollout. */
   rebrand: {
     tagline: "Then what they see.",
-    label: "Rebrand demonstration: an insurer's new identity, its messaging in review and the rollout",
+    label: "Rebrand demonstration: an insurer’s new identity, its messaging in review and the rollout",
     identity: { mark: "C", name: "Cradwell Mutual", line: "Home and auto insurance", color: "#21463d" },
     scenes: [
       {
@@ -155,7 +155,7 @@ export const SOLUTION_DEMOS: Record<string, Demo> = {
             after={{ name: "Cradwell", color: "#21463d", palette: ["#21463d", "#7fb08f", "#e9dcc4", "#f7f4ee"], type: "One sans family, two weights" }}
             line="Insurance from neighbors who pay what they promise."
             at={700}
-            touch={["Website header", "App icon", "Agent's card", "Social profile"]}
+            touch={["Website header", "App icon", "Agent’s card", "Social profile"]}
           />
         ),
       },
@@ -171,7 +171,7 @@ export const SOLUTION_DEMOS: Record<string, Demo> = {
             blocks={[
               { kind: "meta", runs: ["Positioning: owned by members, priced for the long run"] },
               { kind: "h1", runs: ["What we say when someone asks why Cradwell"] },
-              { kind: "p", runs: [{ del: "We're the low-cost leader in home and auto.", at: 1200 }, { ins: "We're owned by the people we insure, so we price for keeping you, not for this year's quote.", at: 1400 }] },
+              { kind: "p", runs: [{ del: "We’re the low-cost leader in home and auto.", at: 1200 }, { ins: "We’re owned by the people we insure, so we price for keeping you, not for this year’s quote.", at: 1400 }] },
               { kind: "h2", runs: ["On a claim"] },
               { kind: "p", runs: ["One adjuster from first call to check, ", { hi: "and a person answers the phone", at: 2600 }, "."] },
               { kind: "h2", runs: ["What we no longer say"] },
@@ -218,7 +218,7 @@ export const SOLUTION_DEMOS: Record<string, Demo> = {
   /* HR software: qualified, then routed, then the record sales works from. */
   "lead-generation": {
     tagline: "More become pipeline.",
-    label: "Lead generation demonstration: an HR software company's routing, a deal record and pipeline by program",
+    label: "Lead generation demonstration: an HR software company’s routing, a deal record and pipeline by program",
     identity: { mark: "C", name: "Cindral", line: "cindral.example", color: "#7c3aed" },
     scenes: [
       {
@@ -234,7 +234,7 @@ export const SOLUTION_DEMOS: Record<string, Demo> = {
             steps={[
               { icon: <Icon name="search" size={14} />, label: "Check the profile", detail: "Size, industry and role match the agreed profile", at: 800, done: "Fits" },
               { icon: <Icon name="users" size={14} />, label: "Find the owner", detail: "420 staff in Ohio: mid-market, Central", at: 1400, done: "Matched" },
-              { icon: <Icon name="calendar" size={14} />, label: "Offer times", detail: "The rep's calendar, within one business day", at: 2000, done: "Booked" },
+              { icon: <Icon name="calendar" size={14} />, label: "Offer times", detail: "The rep’s calendar, within one business day", at: 2000, done: "Booked" },
             ]}
             result={{ app: <Mark slug="hubspot" size={14} />, label: "CRM", title: "Logistics company · 420 seats", fields: [{ k: "Owner", v: "Mid-market AE, Central" }, { k: "Source", v: "Search, PTO accrual guide" }, { k: "Stage", v: "Meeting booked", at: 2500 }] }}
             approve={{ who: "Sales lead", action: "Accept lead", done: "Accepted", rule: "Sales accepts or returns every lead with a reason", at: 2900 }}
@@ -310,13 +310,13 @@ export const SOLUTION_DEMOS: Record<string, Demo> = {
   /* A meal kit brand: the real number in finance's model, spend that adds nothing, then a holdout. */
   "lower-acquisition-cost": {
     tagline: "Without starving growth.",
-    label: "Acquisition cost demonstration: a direct-to-consumer brand's cost model, wasted spend and a holdout test",
+    label: "Acquisition cost demonstration: a direct-to-consumer brand’s cost model, wasted spend and a holdout test",
     identity: { mark: "T", name: "Thimbleway", line: "thimbleway.example", color: "#9a3412" },
     scenes: [
       {
         key: "number",
         label: "Number",
-        caption: "The real number, in finance's model",
+        caption: "The real number, in finance’s model",
         duration: 5000,
         view: (
           <Sheet
@@ -342,7 +342,7 @@ export const SOLUTION_DEMOS: Record<string, Demo> = {
           <Note
             app={{ name: "Slack · #finance", icon: "chat", color: "#4a154b" }}
             who={{ name: "Controller", color: "#e9dcc4", when: "4:18 PM" }}
-            title="$209 is the number we'll plan on"
+            title="$209 is the number we’ll plan on"
             body="Brand search and retargeting were counting returning customers as new. Agreed."
           />
         ),
@@ -393,7 +393,7 @@ export const SOLUTION_DEMOS: Record<string, Demo> = {
   /* A furniture retailer online and in nine stores: events checked as they fire, credit redrawn, then a geo test. */
   "marketing-attribution": {
     tagline: "Enough to move budget.",
-    label: "Attribution demonstration: a furniture retailer's tracking checked in the debug stream, credit by model and a geo test",
+    label: "Attribution demonstration: a furniture retailer’s tracking checked in the debug stream, credit by model and a geo test",
     identity: { mark: "T", name: "Tamsell Home", line: "Furniture · online and 9 stores", color: "#5b4636" },
     scenes: [
       {
@@ -484,7 +484,7 @@ export const SOLUTION_DEMOS: Record<string, Demo> = {
   /* Construction finance software entering a new segment: the positioning document, the plan, then the first read. */
   "go-to-market-strategy": {
     tagline: "Run from the first week.",
-    label: "Go-to-market demonstration: a software company's positioning document, launch plan and first read",
+    label: "Go-to-market demonstration: a software company’s positioning document, launch plan and first read",
     identity: { mark: "L", name: "Ledgerpine", line: "ledgerpine.example", color: "#166534" },
     scenes: [
       {

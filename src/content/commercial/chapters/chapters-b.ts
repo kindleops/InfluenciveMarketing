@@ -13,10 +13,10 @@ export const chaptersB: ChapterSet = {
   "seo/real-estate": [
     {
       kicker: "Beyond the feed",
-      title: "Knowledge the portals can't copy from the MLS",
+      title: "Knowledge the portals can’t copy from the MLS",
       body: [
         "Every broker in the MLS can show the same listings through IDX, with identical photos and remarks, and the portals show them with far more authority. A brokerage that pushes thousands of short-lived listing URLs into the index mostly adds pages that expire before they rank.",
-        "What a portal cannot reproduce is what Wickbury's agents know street by street: lot widths, where an HOA applies, how the drive downtown really goes, what recent sales say about price.",
+        "What a portal cannot reproduce is what Wickbury’s agents know street by street: lot widths, where an HOA applies, how the drive downtown really goes, what recent sales say about price.",
       ],
       visual: {
         type: "query",
@@ -31,7 +31,7 @@ export const chaptersB: ChapterSet = {
           },
           {
             title: "Homes for sale in Boise",
-            text: "Hundreds of listings, with the same photos every broker's feed shows.",
+            text: "Hundreds of listings, with the same photos every broker’s feed shows.",
             source: "portal.example",
           },
           {
@@ -47,7 +47,7 @@ export const chaptersB: ChapterSet = {
       title: "Community pages describe homes, never the neighbors",
       body: [
         "Once a page describes a place, the Fair Housing Act sits in on the edit. The law forbids copy that signals a preference by race, color, religion, sex, disability, familial status or national origin, and a line about the kind of buyer a street attracts can look like steering.",
-        "So Wickbury's community pages stick to what a reader can check, like housing stock, parks and drive times, and send school questions to the district's own boundary map instead of rating anything.",
+        "So Wickbury’s community pages stick to what a reader can check, like housing stock, parks and drive times, and send school questions to the district’s own boundary map instead of rating anything.",
       ],
       visual: {
         type: "rulebook",
@@ -60,13 +60,13 @@ export const chaptersB: ChapterSet = {
             stamp: "fixed",
           },
           {
-            rule: "“One of Boise's safest areas”",
-            detail: "Removed. The police department's crime map is linked.",
+            rule: "“One of Boise’s safest areas”",
+            detail: "Removed. The police department’s crime map is linked.",
             stamp: "not-allowed",
           },
           {
             rule: "“Top-rated schools nearby”",
-            detail: "Now: the district's boundary lookup for each address.",
+            detail: "Now: the district’s boundary lookup for each address.",
             stamp: "fixed",
           },
           {
@@ -86,7 +86,7 @@ export const chaptersB: ChapterSet = {
       kicker: "Sellers first",
       title: "Seller searches are quieter and tend to pay back sooner",
       body: [
-        "Sellers are the client a brokerage has fewer of, and far fewer sites compete for what they type: what a house is worth, how selling works in one part of town, which listing agent to pick. Someone referred by a neighbor often types the agent's name before calling.",
+        "Sellers are the client a brokerage has fewer of, and far fewer sites compete for what they type: what a house is worth, how selling works in one part of town, which listing agent to pick. Someone referred by a neighbor often types the agent’s name before calling.",
         "Pages that answer those searches, plus agent bios carrying license numbers, areas served and languages, usually earn their keep before anything written for buyers does.",
       ],
       visual: {
@@ -94,8 +94,8 @@ export const chaptersB: ChapterSet = {
         actor: "A homeowner thinking about selling",
         span: "Over a few months",
         steps: [
-          { label: "Wonders what it's worth", line: "Searches a home value after a sign goes up next door.", tag: "Search" },
-          { label: "Reads the selling guide", line: "Prep, pricing and timing for the East End, on Wickbury's site.", tag: "Research" },
+          { label: "Wonders what it’s worth", line: "Searches a home value after a sign goes up next door.", tag: "Search" },
+          { label: "Reads the selling guide", line: "Prep, pricing and timing for the East End, on Wickbury’s site.", tag: "Research" },
           { label: "Gets a referral", line: "A friend names the agent who sold their house.", tag: "Referral" },
           { label: "Searches the agent", line: "The bio ranks, with license number and areas served.", tag: "Trust" },
           { label: "Requests a valuation", line: "Routed to that agent the same afternoon.", tag: "Lead" },
@@ -109,8 +109,8 @@ export const chaptersB: ChapterSet = {
       kicker: "Housing category",
       title: "Targeting goes wide, so each ad gets specific",
       body: [
-        "Ads for listings, rentals and mortgages run in Meta's Housing category, which drops age, gender and ZIP code targeting, holds a radius to at least fifteen miles and rules out lookalike audiences. Google's housing policy in the United States and Canada bars much the same personalization.",
-        "With the audience drawn by city, county or radius, the creative does the sorting: each Halsetter ad names one community's homes, streets and amenities, never the people it imagines moving in.",
+        "Ads for listings, rentals and mortgages run in Meta’s Housing category, which drops age, gender and ZIP code targeting, holds a radius to at least fifteen miles and rules out lookalike audiences. Google’s housing policy in the United States and Canada bars much the same personalization.",
+        "With the audience drawn by city, county or radius, the creative does the sorting: each Halsetter ad names one community’s homes, streets and amenities, never the people it imagines moving in.",
       ],
       visual: {
         type: "map",
@@ -149,8 +149,8 @@ export const chaptersB: ChapterSet = {
       kicker: "Signed, then sent",
       title: "Bidding learns from signed agreements, not form fills",
       body: [
-        "Since August 2024, practice changes from the NAR settlement have meant an MLS participant signs a written agreement with a buyer before they tour a home together. That signature is a clean sign of a real client.",
-        "Halsetter's CRM sends signed buyer agreements, listing appointments and signed listings back to Google Ads as offline conversions and to Meta through the Conversions API, and bidding starts looking for more people like them.",
+        "Since August 2024, practice changes from the NAR settlement have meant that in most states an MLS participant signs a written agreement with a buyer before they tour a home together. That signature is a clean sign of a real client.",
+        "Halsetter’s CRM sends signed buyer agreements, listing appointments and signed listings back to Google Ads as offline conversions and to Meta through the Conversions API, and bidding starts looking for more people like them.",
       ],
       visual: {
         type: "ledger",
@@ -176,10 +176,10 @@ export const chaptersB: ChapterSet = {
   "web-design/real-estate": [
     {
       kicker: "MLS display rules",
-      title: "Listing search built inside the MLS's display rules",
+      title: "Listing search built inside the MLS’s display rules",
       body: [
         "Buyers expect to search listings on a brokerage site, and the MLS decides how that feed may appear: the listing brokerage credited on every home, data refreshed on the schedule it sets, some fields and sold details held back where its rules say so.",
-        "Within those limits, the job is a search that stays quick on a phone even with big photo galleries and a map, and listings that live on Prandell's own domain as pages a search engine can crawl.",
+        "Within those limits, the job is a search that stays quick on a phone even with big photo galleries and a map, and listings that live on Prandell’s own domain as pages a search engine can crawl.",
       ],
       visual: {
         type: "layers",
@@ -199,12 +199,12 @@ export const chaptersB: ChapterSet = {
       title: "Neighborhood guides that pass a fair housing review",
       body: [
         "Every word the site prints about a neighborhood is covered by the Fair Housing Act. Calling a street safe, or naming the kind of household an area fits, can push buyers toward or away from protected groups, and HUD has gone after ads that state a preference.",
-        "Prandell's guides stick to the place itself, link schools to the district's lookup, show the Equal Housing Opportunity logo, and go through the broker review a listing ad gets.",
+        "Prandell’s guides stick to the place itself, link schools to the district’s lookup, show the Equal Housing Opportunity logo, and go through the broker review a listing ad gets.",
       ],
       visual: {
         type: "annotate",
         doc: "Neighborhood guide · the Bench",
-        meta: "Managing broker's review",
+        meta: "Managing broker’s review",
         excerpt: [
           { kind: "h", runs: ["Living on the Bench"] },
           {
@@ -217,7 +217,7 @@ export const chaptersB: ChapterSet = {
           },
           {
             kind: "p",
-            runs: ["Which school serves an address: ", { hi: "the district's boundary lookup", n: 3 }, "."],
+            runs: ["Which school serves an address: ", { hi: "the district’s boundary lookup", n: 3 }, "."],
           },
           { kind: "p", runs: [{ hi: "Equal Housing Opportunity", n: 4 }, " · Prandell Realty"] },
         ],
@@ -233,8 +233,8 @@ export const chaptersB: ChapterSet = {
       kicker: "Warm hand-off",
       title: "Every inquiry reaches an agent with its context",
       body: [
-        "A buyer asked to register before seeing a single home goes back to the portal. Prandell's site lets people browse freely and asks for an account only when they want to save a search or see sold data the MLS keeps behind a login.",
-        "From then on, a saved search, a repeat view or a showing request reaches the team's CRM with the listings viewed attached, assigned by area or by rotation.",
+        "A buyer asked to register before seeing a single home goes back to the portal. Prandell’s site lets people browse freely and asks for an account only when they want to save a search or see sold data the MLS keeps behind a login.",
+        "From then on, a saved search, a repeat view or a showing request reaches the team’s CRM with the listings viewed attached, assigned by area or by rotation.",
       ],
       visual: {
         type: "journey",
@@ -253,17 +253,17 @@ export const chaptersB: ChapterSet = {
 
   "social-media/real-estate": [
     {
-      kicker: "Agents' reach",
+      kicker: "Agents’ reach",
       title: "Most of the audience follows agents, not the brokerage",
       body: [
-        "Buyers follow the agent who sold a neighbor's house, watch that agent's walkthrough, and DM to ask if the home is still on the market. Leave them waiting until tomorrow afternoon and most have messaged another agent.",
-        "Quaymont's job is to hand every agent posts worth sharing, check each one before it publishes, and get every comment and DM into the CRM tagged with the post it came from.",
+        "Buyers follow the agent who sold a neighbor’s house, watch that agent’s walkthrough, and DM to ask if the home is still on the market. Leave them waiting until tomorrow afternoon and most have messaged another agent.",
+        "Quaymont’s job is to hand every agent posts worth sharing, check each one before it publishes, and get every comment and DM into the CRM tagged with the post it came from.",
       ],
       visual: {
         type: "route",
         title: "Comments and DMs · where they land",
         labels: ["Arrives on", "Routed by", "Answered by"],
-        sources: ["Agent's Instagram", "Brokerage Facebook", "YouTube Short"],
+        sources: ["Agent’s Instagram", "Brokerage Facebook", "YouTube Short"],
         decision: { label: "Listing match", line: "Logged in the CRM with its post" },
         outcomes: [
           { label: "Listing agent", line: "Asks about one of their listings", tone: "good", tag: "Assigned" },
@@ -276,8 +276,8 @@ export const chaptersB: ChapterSet = {
       kicker: "License and MLS",
       title: "A listing Reel is advertising before it is content",
       body: [
-        "In California, the DRE wants the agent's eight-digit license number and the responsible broker's name wherever a client first makes contact, and it counts social profiles and video; most states at least require the brokerage's name.",
-        "Most MLSs follow the Clear Cooperation Policy, so a public post about a listing generally starts a one-business-day clock to submit it to the MLS, unless the seller picked an exempt option. Sharing another brokerage's listing takes that broker's permission.",
+        "In California, the DRE wants the agent’s eight-digit license number and the responsible broker’s name wherever a client first makes contact, and it counts social profiles and video; most states at least require the brokerage’s name.",
+        "Most MLSs follow the Clear Cooperation Policy, so a public post about a listing generally starts a one-business-day clock to submit it to the MLS. The exempt options don’t change that: a delayed-marketing listing is still filed there, and an office exclusive may not be marketed publicly. Sharing another brokerage’s listing takes that broker’s permission.",
       ],
       visual: {
         type: "rulebook",
@@ -285,12 +285,12 @@ export const chaptersB: ChapterSet = {
         source: "DRE advertising rules, the MLS and brokerage policy",
         rules: [
           {
-            rule: "Agent's DRE number on profile and video",
+            rule: "Agent’s DRE number on profile and video",
             detail: "Eight digits, on screen in the end card.",
             stamp: "passes",
           },
           {
-            rule: "Responsible broker's name",
+            rule: "Responsible broker’s name",
             detail: "Added to the caption and the end card.",
             stamp: "fixed",
           },
@@ -300,12 +300,12 @@ export const chaptersB: ChapterSet = {
             stamp: "held",
           },
           {
-            rule: "Repost of another brokerage's listing",
+            rule: "Repost of another brokerage’s listing",
             detail: "No permission from the listing broker.",
             stamp: "not-allowed",
           },
           {
-            rule: "Seller's approval of photos and video",
+            rule: "Seller’s approval of photos and video",
             detail: "Signed and filed with the listing.",
             stamp: "passes",
           },
@@ -317,13 +317,13 @@ export const chaptersB: ChapterSet = {
       title: "Captions about the porch, not the buyer",
       body: [
         "A caption is read the way any housing ad is read under the Fair Housing Act, so a phrase about the ideal occupant, or about the neighbors, can state a preference. Captions name the bedrooms, the lot, the porch and the walk to the park.",
-        "Once a post is boosted it becomes a housing ad in Meta's eyes too, and runs in the special ad category, with its limits on age, gender and location targeting.",
+        "Once a post is boosted it becomes a housing ad in Meta’s eyes too, and runs in the special ad category, with its limits on age, gender and location targeting.",
       ],
       visual: {
         type: "compare",
         artifact: "Instagram caption · Elmhurst bungalow",
         before: {
-          label: "Agent's draft",
+          label: "Agent’s draft",
           runs: ["Just listed! ", { del: "Perfect for a young family" }, ", ", { del: "a short walk to the church" }, "."],
         },
         after: {
@@ -333,10 +333,10 @@ export const chaptersB: ChapterSet = {
             { ins: "three bedrooms, a deep backyard and a covered porch" },
             ", ",
             { ins: "five minutes on foot to the park" },
-            ". Quaymont Realty, agent's DRE number in the bio.",
+            ". Quaymont Realty, agent’s DRE number in the bio.",
           ],
         },
-        note: "Boosted in Meta's housing category, without age or ZIP code targeting.",
+        note: "Boosted in Meta’s housing category, without age or ZIP code targeting.",
       },
     },
   ],
@@ -346,8 +346,8 @@ export const chaptersB: ChapterSet = {
       kicker: "Long silences",
       title: "Past clients hear about their own house",
       body: [
-        "Most owners keep a house for years, so the relationship has to survive long stretches with nothing to discuss. A general newsletter gets skimmed and deleted. What earns a reply concerns the reader's own home: the purchase anniversary with a fresh value estimate, a sale on the street, a similar house just listed, a note before assessments go out.",
-        "Sent by the agent, not a no-reply address, those replies become Dovecraig's listing appointments.",
+        "Most owners keep a house for years, so the relationship has to survive long stretches with nothing to discuss. A general newsletter gets skimmed and deleted. What earns a reply concerns the reader’s own home: the purchase anniversary with a fresh value estimate, a sale on the street, a similar house just listed, a note before assessments go out.",
+        "Sent by the agent, not a no-reply address, those replies become Dovecraig’s listing appointments.",
       ],
       visual: {
         type: "journey",
@@ -356,7 +356,7 @@ export const chaptersB: ChapterSet = {
         steps: [
           { label: "Closes on a row house", line: "Joins the past-client list, the agent as sender.", tag: "Closed" },
           { label: "First anniversary", line: "A value estimate from sales on nearby blocks.", tag: "Email" },
-          { label: "A neighbor's house sells", line: "The sale price and a line from the agent.", tag: "Email" },
+          { label: "A neighbor’s house sells", line: "The sale price and a line from the agent.", tag: "Email" },
           { label: "Assessment season", line: "A reminder before the city mails its notices.", tag: "Email" },
           { label: "Replies to the agent", line: "“We might need more room next year.”", tag: "Reply" },
           { label: "Listing appointment", line: "Booked from the reply and tracked in the CRM.", tag: "Seller" },
@@ -367,7 +367,7 @@ export const chaptersB: ChapterSet = {
       kicker: "Three audiences",
       title: "Buyers, would-be sellers and past clients get different mail",
       body: [
-        "Active buyers want alerts on the searches they saved, at the pace they picked, from the IDX site or the CRM. Owners who requested a valuation but aren't ready to list want facts about their own area. Past clients want news about their house.",
+        "Active buyers want alerts on the searches they saved, at the pace they picked, from the IDX site or the CRM. Owners who requested a valuation but aren’t ready to list want facts about their own area. Past clients want news about their house.",
         "Dovecraig mails each group its own content and measures each one separately; a single roundup sent to the whole database teaches all three to stop opening.",
       ],
       visual: {
@@ -388,16 +388,16 @@ export const chaptersB: ChapterSet = {
       title: "Opt-outs, addresses and authentication under every email",
       body: [
         "CAN-SPAM requires an opt-out that works and is honored within ten business days, a real postal address and honest subject lines, and responsibility stays with the brokerage when an agent or a vendor does the sending. Gmail and Yahoo expect bulk senders to authenticate the domain and offer one-click unsubscribe.",
-        "Virginia's license law wants the brokerage named, and listing copy inside an email gets the same fair housing read as an ad.",
+        "Virginia’s license law wants the brokerage named, and listing copy inside an email gets the same fair housing read as an ad.",
       ],
       visual: {
         type: "layers",
         title: "What sits under every email",
         layers: [
           { name: "Domain", line: "SPF, DKIM and DMARC on dovecraig.example", tag: "Authenticated" },
-          { name: "Sender", line: "The agent's name, with replies going to the agent", tag: "Reply-to" },
+          { name: "Sender", line: "The agent’s name, with replies going to the agent", tag: "Reply-to" },
           { name: "Footer", line: "Brokerage name and a valid postal address", tag: "CAN-SPAM" },
-          { name: "Unsubscribe", line: "One click, honored within ten business days", tag: "Opt-out" },
+          { name: "Unsubscribe", line: "One click, honored within two days", tag: "Opt-out" },
           { name: "Suppression", line: "Bounces and long-silent addresses removed", tag: "Delivery" },
           { name: "Content", line: "Listing copy read for fair housing first", tag: "Reviewed" },
         ],
@@ -410,13 +410,13 @@ export const chaptersB: ChapterSet = {
       kicker: "Eligibility",
       title: "Which offices, agents and homes Google allows a profile",
       body: [
-        "An office with staff on hand during business hours can verify a Business Profile at its address. Agents who work with clients directly may have practitioner profiles in their own names, separate from the office's. Homes for sale, model homes and open houses don't qualify at all, and an agent based at home lists a service area and keeps the address hidden.",
+        "An office with staff on hand during business hours can verify a Business Profile at its address. Agents who work with clients directly may have practitioner profiles in their own names, separate from the office’s. Homes for sale, model homes and open houses don’t qualify at all, and an agent based at home lists a service area and keeps the address hidden.",
         "Profiles that cross those lines get suspended, sometimes in the middle of spring.",
       ],
       visual: {
         type: "rulebook",
         title: "Profile audit · Trinbrook Realty",
-        source: "Google's Business Profile guidelines",
+        source: "Google’s Business Profile guidelines",
         rules: [
           {
             rule: "Near Southside office, staffed weekdays",
@@ -425,12 +425,12 @@ export const chaptersB: ChapterSet = {
           },
           {
             rule: "Agent profile named “Fort Worth Home Expert”",
-            detail: "Now the agent's licensed name, nothing added.",
+            detail: "Now the agent’s licensed name, nothing added.",
             stamp: "fixed",
           },
           {
-            rule: "Profile for a listed home's open house",
-            detail: "Homes for sale and open houses aren't eligible.",
+            rule: "Profile for a listed home’s open house",
+            detail: "Homes for sale and open houses aren’t eligible.",
             stamp: "not-allowed",
           },
           {
@@ -450,7 +450,7 @@ export const chaptersB: ChapterSet = {
       kicker: "Texas names",
       title: "A name both Google and TREC will accept",
       body: [
-        "In Texas, the broker's name has to appear in every ad at no less than half the size of the biggest agent or team name. A team's name must end in “team” or “group”, be registered with TREC before it is used, and stay clear of words such as “company” or “brokerage”.",
+        "In Texas, the broker’s name has to appear in every ad at no less than half the size of the biggest agent or team name. A team’s name must end in “team” or “group”, be registered with TREC before it is used, and stay clear of words such as “company” or “brokerage”.",
         "Google, separately, wants a profile named as the business is known offline, with no city or service words added. What satisfies both: the registered brokerage name on the office, the licensed name on each agent.",
       ],
       visual: {
@@ -464,12 +464,12 @@ export const chaptersB: ChapterSet = {
             { del: "a team styled as a company" },
             " and ",
             { del: "city and service keywords" },
-            "; the broker's name nowhere.",
+            "; the broker’s name nowhere.",
           ],
         },
         after: {
           label: "Corrected",
-          title: "The agent's licensed name",
+          title: "The agent’s licensed name",
           runs: [
             "The linked page shows ",
             { ins: "Ridgeline Team, registered with TREC" },
@@ -478,14 +478,14 @@ export const chaptersB: ChapterSet = {
             ".",
           ],
         },
-        note: "Checked by the broker against TREC's advertising rules and Google's naming guidelines.",
+        note: "Checked by the broker against TREC’s advertising rules and Google’s naming guidelines.",
       },
     },
     {
       kicker: "Replies and posts",
       title: "Review replies that never mention who moved in",
       body: [
-        "Fair housing covers every surface local SEO works on: the profile's description, its posts, review replies and the area pages behind an office's ranking. Trinbrook asks every client for a review after closing, not only the happy ones, and offers nothing for it, since Google bars incentives.",
+        "Fair housing covers every surface local SEO works on: the profile’s description, its posts, review replies and the area pages behind an office’s ranking. Trinbrook asks every client for a review after closing, not only the happy ones, and offers nothing for it, since Google bars incentives.",
         "Replies thank the client without naming the price, the terms or the reason for the move, and never praise finding the right kind of buyer for a street.",
       ],
       visual: {
@@ -530,8 +530,8 @@ export const chaptersB: ChapterSet = {
       kicker: "First to answer",
       title: "Lead assignment that never waits for a manager",
       body: [
-        "A buyer who hits “contact agent” on three listings tends to go with whoever responds first. Galebrook's rules hand out each lead by area, price band and the language requested, and return anyone already working with a Galebrook agent to that agent instead of the rotation.",
-        "Leads left unclaimed past the team's window pass to the agent on duty, and the broker can trace where each one is and why.",
+        "A buyer who hits “contact agent” on three listings tends to go with whoever responds first. Galebrook’s rules hand out each lead by area, price band and the language requested, and return anyone already working with a Galebrook agent to that agent instead of the rotation.",
+        "Leads left unclaimed past the team’s window pass to the agent on duty, and the broker can trace where each one is and why.",
       ],
       visual: {
         type: "thread",
@@ -539,7 +539,7 @@ export const chaptersB: ChapterSet = {
         items: [
           {
             from: "Routing rules",
-            text: "Website lead, condo under $400K on the North Side. Assigned to that area's buyer's agent.",
+            text: "Website lead, condo under $400K on the North Side. Assigned to that area’s buyer’s agent.",
             tag: "Assigned",
             tone: "info",
             when: "8:14 PM",
@@ -573,12 +573,12 @@ export const chaptersB: ChapterSet = {
       title: "Follow-up built from what the buyer saved",
       body: [
         "What a buyer saves and views on the IDX site is a better guide than any drip sequence: fresh matches, a price cut on a favorite, a fourth look at one house. The automation emails buyers what their search calls for and gives the agent a call task when attention spikes.",
-        "Sellers follow a separate track of valuations and nearby sales, each message signed with the agent's name and direct line.",
+        "Sellers follow a separate track of valuations and nearby sales, each message signed with the agent’s name and direct line.",
       ],
       visual: {
         type: "annotate",
         doc: "Template · price change alert",
-        meta: "Broker's fair housing review",
+        meta: "Broker’s fair housing review",
         excerpt: [
           { kind: "h", runs: ["A home you saved just came down in price"] },
           {
@@ -593,13 +593,13 @@ export const chaptersB: ChapterSet = {
           },
           {
             kind: "p",
-            runs: [{ hi: "Your agent's name and direct number", n: 3 }, " · Galebrook Realty · Equal Housing Opportunity"],
+            runs: [{ hi: "Your agent’s name and direct number", n: 3 }, " · Galebrook Realty · Equal Housing Opportunity"],
           },
         ],
         notes: [
-          { n: 1, who: "Managing broker", text: "The home and the buyer's own search. Passes." },
+          { n: 1, who: "Managing broker", text: "The home and the buyer’s own search. Passes." },
           { n: 2, who: "Automation lead", text: "Matches use only the criteria the buyer set." },
-          { n: 3, who: "Buyer's agent", text: "Replies come to me, not a no-reply inbox." },
+          { n: 3, who: "Buyer’s agent", text: "Replies come to me, not a no-reply inbox." },
         ],
       },
     },
@@ -607,8 +607,8 @@ export const chaptersB: ChapterSet = {
       kicker: "Consent first",
       title: "Checks every automated message clears before sending",
       body: [
-        "Under the Telephone Consumer Protection Act an automated text generally needs the recipient's prior consent, the FCC's consent rules have been in flux, and some states have telemarketing laws of their own. Each form stores the exact consent wording, a timestamp and the brokerage it covers.",
-        "Templates talk about property and the buyer's criteria. And with NAR-affiliated MLSs requiring a written buyer agreement before a tour, no first showing is confirmed until one is signed.",
+        "Under the Telephone Consumer Protection Act an automated text generally needs the recipient’s prior consent, the FCC’s consent rules have been in flux, and some states have telemarketing laws of their own. Each form stores the exact consent wording, a timestamp and the brokerage it covers.",
+        "Templates talk about property and the buyer’s criteria. And with NAR-affiliated MLSs in most states requiring a written buyer agreement before a tour, no first showing is confirmed until one is signed.",
       ],
       visual: {
         type: "layers",
@@ -617,9 +617,9 @@ export const chaptersB: ChapterSet = {
           { name: "Consent record", line: "Wording, time and source page stored per lead", tag: "TCPA" },
           { name: "Channel", line: "No consent on file: email only, no automated texts", tag: "Held" },
           { name: "Templates", line: "Read for steering language before going live", tag: "Fair housing" },
-          { name: "Matching", line: "Only the buyer's own criteria, nothing else", tag: "Criteria" },
+          { name: "Matching", line: "Only the buyer’s own criteria, nothing else", tag: "Criteria" },
           { name: "First showing", line: "Confirmed after a written buyer agreement", tag: "Agreement" },
-          { name: "Broker view", line: "Every lead's owner, status and reason, visible", tag: "Audit" },
+          { name: "Broker view", line: "Every lead’s owner, status and reason, visible", tag: "Audit" },
         ],
       },
     },
@@ -630,7 +630,7 @@ export const chaptersB: ChapterSet = {
       kicker: "Mid-showing",
       title: "A useful first reply while the agent is busy",
       body: [
-        "Inquiries land at odd hours from listing portals, sign-in sheets, the website and texts off a yard sign, and the first useful reply tends to win the conversation. Orlinde's response assistant answers within a minute, asks what an agent would ask (buying or selling, timeline, area, financing) and books a call or showing straight onto the agent's calendar.",
+        "Inquiries land at odd hours from listing portals, sign-in sheets, the website and texts off a yard sign, and the first useful reply tends to win the conversation. Orlinde’s response assistant answers within a minute, asks what an agent would ask (buying or selling, timeline, area, financing) and books a call or showing straight onto the agent’s calendar.",
         "Anything that needs judgment goes to the agent, with a summary.",
       ],
       visual: {
@@ -640,7 +640,7 @@ export const chaptersB: ChapterSet = {
         sources: ["Listing portal", "Sign-in sheet", "Yard-sign text", "Brokerage site"],
         decision: { label: "Response assistant", line: "Asks four questions, writes to the CRM" },
         outcomes: [
-          { label: "Showing booked", line: "On the agent's calendar", tone: "good", tag: "Booked" },
+          { label: "Showing booked", line: "On the agent’s calendar", tone: "good", tag: "Booked" },
           { label: "Hot lead", line: "Agent alerted with a summary", tone: "info", tag: "Alerted" },
           { label: "Area question", line: "Handed straight to the agent", tone: "hold", tag: "Handed off" },
         ],
@@ -648,20 +648,20 @@ export const chaptersB: ChapterSet = {
     },
     {
       kicker: "Guardrails",
-      title: "An assistant that won't characterize a neighborhood",
+      title: "An assistant that won’t characterize a neighborhood",
       body: [
-        "Fair housing law covers automated messages as fully as anything an agent says, so the assistant never describes an area by who lives there, never steers, and won't discuss who attends a school or lives on a street. It points to objective sources and passes the question on.",
-        "Texts and calls also need consent and must respect do-not-call lists, and regulators have classed AI-generated voices as artificial voices under telemarketing rules, so outbound calling waits for the broker's sign-off.",
+        "Fair housing law covers automated messages as fully as anything an agent says, so the assistant never describes an area by who lives there, never steers, and won’t discuss who attends a school or lives on a street. It points to objective sources and passes the question on.",
+        "Texts and calls also need consent and must respect do-not-call lists, and regulators have classed AI-generated voices as artificial voices under telemarketing rules, so outbound calling waits for the broker’s sign-off.",
       ],
       visual: {
         type: "query",
         surface: "assistant",
         query: "Is Plaza Midwood a good area for families?",
-        answer: "I can't describe who an area suits, but here is what you can check, and your agent can talk it through.",
+        answer: "I can’t describe who an area suits, but here is what you can check, and your agent can talk it through.",
         cards: [
           {
             title: "School assignment by address",
-            text: "The district's own lookup, for the listing's address.",
+            text: "The district’s own lookup, for the listing’s address.",
             source: "school district site",
           },
           {
@@ -682,7 +682,7 @@ export const chaptersB: ChapterSet = {
       kicker: "Contract dates",
       title: "Deadlines read from the contract, then confirmed by a person",
       body: [
-        "Transactions run on paperwork and dates: inspection and appraisal windows, financing deadlines, closing tasks. That suits automation that reads the executed contract, builds the checklist and reminds the agent, client, lender and title contact.",
+        "Transactions run on paperwork and dates: deposits, due diligence and inspection windows, financing, closing tasks. That suits automation that reads the executed contract, builds the checklist and reminds the agent, client, lender and title contact.",
         "The condition is that the agent or transaction coordinator checks every extracted date against the signed contract before a single reminder goes out, because one misread deadline costs more than all the reminders save.",
       ],
       visual: {
@@ -690,16 +690,16 @@ export const chaptersB: ChapterSet = {
         title: "Contract dates · Plaza Midwood purchase",
         columns: ["Extracted", "Contract"],
         rows: [
-          { item: "Earnest money due", left: "Mar 6", right: "Mar 6" },
-          { item: "Inspection window ends", left: "Mar 14", right: "Mar 14" },
-          { item: "Appraisal deadline", left: "Mar 21", right: "Mar 21" },
+          { item: "Due diligence fee due", left: "Mar 2", right: "Mar 2" },
+          { item: "Initial earnest money due", left: "Mar 6", right: "Mar 6" },
+          { item: "Additional earnest money due", left: "Mar 14", right: "Mar 14" },
           {
-            item: "Financing deadline",
+            item: "Due diligence period ends",
             left: "Mar 24",
             right: "Mar 28",
             flag: "Read from an earlier draft. Corrected by the coordinator.",
           },
-          { item: "Closing", left: "Apr 4", right: "Apr 4" },
+          { item: "Settlement date", left: "Apr 4", right: "Apr 4" },
         ],
         result: "4 matched · 1 corrected before reminders start",
       },
@@ -733,13 +733,13 @@ export const chaptersB: ChapterSet = {
       kicker: "Deposit ad rules",
       title: "An explainer that promotes the account is an ad",
       body: [
-        "Regulation DD's advertising rules cover anyone promoting a deposit account. A rate shown has to be labeled annual percentage yield, a variable one has to say it can change, and minimums or fees that would reduce earnings must be disclosed; credit pages bring in Regulation Z's triggering terms.",
-        "The FDIC's misrepresentation rules reach non-banks too, so Yardlow never calls itself a bank, names its partner bank, and says the insurance protects against that bank failing.",
+        "Regulation DD’s advertising rules cover anyone promoting a deposit account. A rate shown has to be labeled annual percentage yield, a variable one has to say it can change, and minimums or fees that would reduce earnings must be disclosed; credit pages bring in Regulation Z’s triggering terms.",
+        "The FDIC’s misrepresentation rules reach non-banks too, so Yardlow never calls itself a bank, names its partner bank, and says the insurance protects against that bank failing.",
       ],
       visual: {
         type: "rulebook",
         title: "Claims review · transfer-times explainer",
-        source: "Regulation DD and the FDIC's rules",
+        source: "Regulation DD and the FDIC’s rules",
         rules: [
           {
             rule: "“Earn more interest with Yardlow”",
@@ -753,12 +753,12 @@ export const chaptersB: ChapterSet = {
           },
           {
             rule: "“Yardlow, your new bank”",
-            detail: "Yardlow isn't a bank; the partner bank is named.",
+            detail: "Yardlow isn’t a bank; the partner bank is named.",
             stamp: "not-allowed",
           },
           {
             rule: "Insurance described as covering Yardlow",
-            detail: "Now: it covers the partner bank's failure only.",
+            detail: "Now: it covers the partner bank’s failure only.",
             stamp: "fixed",
           },
           {
@@ -786,7 +786,7 @@ export const chaptersB: ChapterSet = {
         },
         after: {
           label: "After",
-          title: "Yardlow Savings: How It Works and How It's Insured",
+          title: "Yardlow Savings: How It Works and How It’s Insured",
           runs: [
             { ins: "How the APY is earned and why it can change" },
             ", and ",
@@ -804,8 +804,8 @@ export const chaptersB: ChapterSet = {
       kicker: "Read before buying",
       title: "Owners want the specifics before they pick a plan",
       body: [
-        "Picture an owner with twelve employees comparing retirement plans: does the state mandate one, what is the cost per person, which credits apply to a new plan, how does it connect to payroll? Brimvale's guides answer with worked examples, dates and limits stated plainly.",
-        "Then they travel: accountants, bookkeepers and payroll providers forward them to owners who already lean on them, and a guide that arrives that way carries trust an ad can't buy.",
+        "Picture an owner with twelve employees comparing retirement plans: does the state mandate one, what is the cost per person, which credits apply to a new plan, how does it connect to payroll? Brimvale’s guides answer with worked examples, dates and limits stated plainly.",
+        "Then they travel: accountants, bookkeepers and payroll providers forward them to owners who already lean on them, and a guide that arrives that way carries trust an ad can’t buy.",
       ],
       visual: {
         type: "query",
@@ -820,7 +820,7 @@ export const chaptersB: ChapterSet = {
           },
           {
             title: "Retirement plan credits for small employers",
-            text: "The official rules, in the tax agency's own words.",
+            text: "The official rules, in the tax agency’s own words.",
             source: "tax agency",
           },
           {
@@ -835,7 +835,7 @@ export const chaptersB: ChapterSet = {
       kicker: "Rules for marketing",
       title: "When an educational article counts as an advertisement",
       body: [
-        "If the firm is a registered investment adviser, the SEC's Marketing Rule governs its advertisements, testimonials, endorsements and performance figures included, and an article that promotes the adviser's services may be one. Broker-dealers follow FINRA Rule 2210, under which a registered principal signs off many retail communications before they run.",
+        "If the firm is a registered investment adviser, the SEC’s Marketing Rule governs its advertisements, testimonials, endorsements and performance figures included, and an article that promotes the adviser’s services may be one. Broker-dealers follow FINRA Rule 2210, under which a registered principal signs off many retail communications before they run.",
         "Lenders and payment firms answer to the rules on unfair, deceptive or abusive practices. Whatever the regime, a record of what ran and who approved it is kept.",
       ],
       visual: {
@@ -923,7 +923,7 @@ export const chaptersB: ChapterSet = {
       visual: {
         type: "rulebook",
         title: "Launch check · Penmoss ads, third quarter",
-        source: "Google's and Meta's financial services policies",
+        source: "Google’s and Meta’s financial services policies",
         rules: [
           {
             rule: "Advertiser verification",
@@ -942,7 +942,7 @@ export const chaptersB: ChapterSet = {
           },
           {
             rule: "Campaign in an unlicensed market",
-            detail: "Penmoss isn't licensed there, so nothing serves.",
+            detail: "Penmoss isn’t licensed there, so nothing serves.",
             stamp: "not-allowed",
           },
         ],
@@ -950,9 +950,9 @@ export const chaptersB: ChapterSet = {
     },
     {
       kicker: "Approved claims",
-      title: "A claims library so tests don't queue for review",
+      title: "A claims library so tests don’t queue for review",
       body: [
-        "Claims about rates, fees, rewards, approval or deposit protection come under financial promotion and consumer protection rules, which generally ask for messages that are clear, fair and weighed against their risks. Penmoss's compliance team approves every claim.",
+        "Claims about rates, fees, rewards, approval or deposit protection come under financial promotion and consumer protection rules, which generally ask for messages that are clear, fair and weighed against their risks. Penmoss’s compliance team approves every claim.",
         "To keep testing moving, cleared headlines, benefit lines and disclaimers sit in one library creative can combine freely, and review is booked into the testing calendar, so a new variant needs a lighter look instead of a fresh queue.",
       ],
       visual: {
@@ -975,7 +975,7 @@ export const chaptersB: ChapterSet = {
           },
           {
             from: "Creative lead",
-            text: "One new line: “Get paid two days early.” It isn't in the library yet.",
+            text: "One new line: “Get paid two days early.” It isn’t in the library yet.",
             tag: "New claim",
             tone: "info",
             when: "Tue 2:05 PM",
@@ -1023,7 +1023,7 @@ export const chaptersB: ChapterSet = {
       kicker: "Rate and terms",
       title: "A rate never appears without its name and date",
       body: [
-        "Renwyck's disclosures were designed into the layout from the start, not left for a footer. A savings rate is called the APY, says it can change and carries its conditions; a card rate is called the APR, shows whether it varies and links the full terms table.",
+        "Renwyck’s disclosures were designed into the layout from the start, not left for a footer. A savings rate is called the APY, says it can change and carries its conditions; a card rate is called the APR, shows whether it varies and links the full terms table.",
         "Those lines must be clear and conspicuous, so faint gray microcopy is out, and a single component reading one dated rate table keeps every page consistent.",
       ],
       visual: {
@@ -1034,7 +1034,7 @@ export const chaptersB: ChapterSet = {
           { name: "Name", line: "APY for savings, APR for the card", tag: "Named" },
           { name: "Variability", line: "“Variable” beside any rate that can change", tag: "Notice" },
           { name: "As-of date", line: "The date the rate was set, beside the figure", tag: "Dated" },
-          { name: "Terms", line: "The card's full terms table, one tap away", tag: "Linked" },
+          { name: "Terms", line: "The card’s full terms table, one tap away", tag: "Linked" },
           { name: "Contrast", line: "Disclosure text dark enough to pass AA", tag: "Conspicuous" },
         ],
       },
@@ -1043,8 +1043,8 @@ export const chaptersB: ChapterSet = {
       kicker: "Not a bank",
       title: "Savings carries Member\u00a0FDIC; the card stays apart",
       body: [
-        "Renwyck isn't a bank, and the pages need to say so where it matters. Savings names Pindrel Bank as the institution holding the money and carries “Member FDIC”; the card, which deposit insurance doesn't cover, stays visibly apart from that line.",
-        "The FDIC holds the fintech itself to its rules against misrepresenting deposit insurance, and the partner bank's program agreement usually fixes the wording and requires the bank's review before launch.",
+        "Renwyck isn’t a bank, and the pages need to say so where it matters. Savings names Pindrel Bank as the institution holding the money and carries “Member FDIC”; the card, which deposit insurance doesn’t cover, stays visibly apart from that line.",
+        "The FDIC holds the fintech itself to its rules against misrepresenting deposit insurance, and the partner bank’s program agreement usually fixes the wording and requires the bank’s review before launch.",
       ],
       visual: {
         type: "compare",
@@ -1069,7 +1069,7 @@ export const chaptersB: ChapterSet = {
             " Rewards sit apart from both.",
           ],
         },
-        note: "Wording from the bank's program agreement; placement approved by its compliance team.",
+        note: "Wording from the bank’s program agreement; placement approved by its compliance team.",
       },
     },
     {

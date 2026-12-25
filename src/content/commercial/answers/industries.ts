@@ -10,7 +10,7 @@ export const industryAnswers: AnswerPage[] = [
       "Lawyers get clients through referrals from past clients and other attorneys, and through search, maps and ads. How the mix changes by practice and career stage.",
     primaryQuery: "how do lawyers get clients",
     secondaryQueries: ["how do law firms get clients", "how do new lawyers get clients", "how do personal injury lawyers get clients"],
-    updated: "2026-09-30",
+    updated: "2026-12-24",
     shortAnswer:
       "Lawyers get clients mainly through referrals, from former clients, other attorneys and professionals such as accountants, and by being found online when someone searches for a lawyer nearby. The mix depends on the practice area: injury and criminal defense lean on search, maps and advertising because clients need help fast, while estate, business and family work lean more on reputation and referral networks.",
     keyPoints: [
@@ -30,7 +30,7 @@ export const industryAnswers: AnswerPage[] = [
           columns: ["Source", "How it works", "Suits"],
           rows: [
             ["Former clients", "Repeat matters and word of mouth from people you have represented", "Almost every practice; strongest in business, estate and real estate work"],
-            ["Other lawyers", "Conflicts, overflow and matters outside another firm's practice, sometimes with a fee division the rules allow", "Specialists, personal injury, appeals"],
+            ["Other lawyers", "Conflicts, overflow and matters outside another firm’s practice, sometimes with a fee division the rules allow", "Specialists, personal injury, appeals"],
             ["Professional referrers", "Accountants, financial advisors, therapists and bankers who meet people with legal problems first", "Estate planning, family, business, bankruptcy"],
             ["Search and maps", "A Google Business Profile, practice-area pages and reviews, found by people searching nearby", "Injury, criminal defense, family, immigration"],
             ["Paid advertising", "Search ads, Local Services Ads, TV, radio and billboards", "High-value practices in competitive markets"],
@@ -42,14 +42,14 @@ export const industryAnswers: AnswerPage[] = [
       {
         heading: "How do new lawyers get clients?",
         body: [
-          "Without a reputation or a network, a new lawyer's first clients usually come from places where work is handed out rather than won. That buys courtroom experience and income while slower channels mature.",
-          "Narrow the practice early. 'Wills and guardianship for young families in one county' is far easier to be referred for, and to rank for, than 'general practice'.",
+          "Without a reputation or a network, a new lawyer’s first clients usually come from places where work is handed out rather than won. That buys courtroom experience and income while slower channels mature.",
+          "Narrow the practice early. “Wills and guardianship for young families in one county” is far easier to be referred for, and to rank for, than “general practice”.",
         ],
         list: [
-          "Join the court-appointment lists in your county and your bar's lawyer referral panel.",
+          "Join the court-appointment lists in your county and your bar’s lawyer referral panel.",
           "Tell every lawyer you know which matters you take; established attorneys need somewhere to send small or conflicted cases.",
           "Build a complete Google Business Profile and a site with one clear page per practice area.",
-          "Ask satisfied clients for reviews, within what your state's rules allow.",
+          "Ask every client for a review when a matter closes, within what your state’s rules allow.",
           "Go where referrers gather: bar sections, chambers of commerce, accountant and realtor groups.",
         ],
       },
@@ -68,7 +68,7 @@ export const industryAnswers: AnswerPage[] = [
       },
       {
         q: "Can lawyers pay for client referrals?",
-        a: "Generally not to non-lawyers. State rules, most modeled on ABA Model Rule 7.2, bar giving anything of value for a recommendation, with exceptions such as reasonable advertising costs and fees to qualified lawyer referral services. Check your own state's version before signing up for any pay-per-lead arrangement.",
+        a: "Generally not to non-lawyers. State rules, most modeled on ABA Model Rule 7.2, bar giving anything of value for a recommendation, with exceptions such as reasonable advertising costs and fees to qualified lawyer referral services. Check your own state’s version before signing up for any pay-per-lead arrangement.",
       },
       {
         q: "How long does it take a new firm to get steady clients?",
@@ -94,7 +94,7 @@ export const industryAnswers: AnswerPage[] = [
       "Dentists get new patients from local search and maps, patient word of mouth, insurance directories and specialist referrals. What works, and how to set a budget.",
     primaryQuery: "how do dentists get patients",
     secondaryQueries: ["how do dentists get new patients", "how much does dental marketing cost"],
-    updated: "2026-09-30",
+    updated: "2026-12-24",
     shortAnswer:
       "Dentists get new patients mostly from people searching nearby on Google and Maps, word of mouth from existing patients, and insurance network directories. Which matters most depends on the practice: an in-network general office lives on proximity, reviews and plan listings; a fee-for-service or cosmetic practice depends more on search, reputation and financing; specialists depend on referrals from general dentists.",
     keyPoints: [
@@ -109,7 +109,7 @@ export const industryAnswers: AnswerPage[] = [
         heading: "Where do new dental patients come from?",
         body: [
           "New patients are not one audience. Someone who just moved and needs a cleaning, someone with a toothache tonight and someone researching implants find a dentist in different ways, and a practice needs an answer for each.",
-          "For an in-network general office, the insurer's directory and the map results do much of the work. A fee-for-service office has to replace the directory with its website and reputation.",
+          "For an in-network general office, the insurer’s directory and the map results do much of the work. A fee-for-service office has to replace the directory with its website and reputation.",
         ],
         table: {
           caption: "How different patients choose a dentist",
@@ -117,9 +117,9 @@ export const industryAnswers: AnswerPage[] = [
           rows: [
             ["New to the area", "Near home or work, takes their plan, good reviews", "Google Maps, insurer directory, neighbors"],
             ["Dental emergency", "Can be seen today", "Maps, search ads, the first few practices that answer"],
-            ["Switching dentists", "Unhappy with hours, cost or care at their current office", "Friends' recommendations, reviews, social media"],
+            ["Switching dentists", "Unhappy with hours, cost or care at their current office", "Friends’ recommendations, reviews, social media"],
             ["Elective or cosmetic", "Trust, visible results, cost and financing", "Search, procedure pages, reviews, consented before-and-after photos"],
-            ["Needs a specialist", "Their general dentist's recommendation", "A referral from the dentist's office"],
+            ["Needs a specialist", "Their general dentist’s recommendation", "A referral from the dentist’s office"],
           ],
         },
       },
@@ -131,10 +131,10 @@ export const industryAnswers: AnswerPage[] = [
         list: [
           "Answer the phone live over lunch and early evening, when working adults call.",
           "Offer online booking for new-patient visits, not only for existing patients.",
-          "Ask for reviews after appointments that went well, the same way every time.",
-          "Keep Business Profile hours, services and accepted plans current.",
+          "Ask every patient for a review after the visit, the same way every time.",
+          "Keep your Business Profile hours and services current, and list accepted plans on your website.",
           "Ask how each new patient heard of you at check-in and compare it with call tracking.",
-          "Make it easy for patients to refer family, and check state board rules before offering any reward.",
+          "Make it easy for patients to refer family, and check state law, board rules and the federal kickback statute before offering any reward.",
         ],
       },
       {
@@ -156,7 +156,7 @@ export const industryAnswers: AnswerPage[] = [
       },
       {
         q: "Should a dentist join insurance networks to get patients?",
-        a: "A network puts you in front of the plan's members at the fees the plan sets. Whether that pays depends on your costs, your open chair time and the local mix of insured and self-pay patients. Leaving a network means replacing that flow with marketing and referrals.",
+        a: "A network puts you in front of the plan’s members at the fees the plan sets. Whether that pays depends on your costs, your open chair time and the local mix of insured and self-pay patients. Leaving a network means replacing that flow with marketing and referrals.",
       },
       {
         q: "How do dental specialists get referrals?",
@@ -199,7 +199,7 @@ export const industryAnswers: AnswerPage[] = [
           columns: ["Source", "What it costs", "How soon it closes", "Best for"],
           rows: [
             ["Sphere and past clients", "Time and small mailing costs", "Months to years, then steady", "Every agent"],
-            ["Open houses", "Time, signs, refreshments", "Weeks to months", "New agents, often hosting a colleague's listing"],
+            ["Open houses", "Time, signs, refreshments", "Weeks to months", "New agents, often hosting a colleague’s listing"],
             ["Portals and bought leads", "Monthly fees or a referral fee at closing", "Weeks, at low conversion", "Agents with strong follow-up"],
             ["Expireds and FSBOs", "Data service plus calling time", "Weeks", "Agents comfortable with rejection"],
             ["Neighborhood farming", "Mail, door-knocking, local sponsorships", "Many months before it pays", "Agents committed to one area"],
@@ -211,14 +211,14 @@ export const industryAnswers: AnswerPage[] = [
       {
         heading: "How do new real estate agents get leads?",
         body: [
-          "A new agent's main asset is time. The first year usually rests on effort rather than money, and on borrowing someone else's inventory or leads until your own exist.",
+          "A new agent’s main asset is time. The first year usually rests on effort rather than money, and on borrowing someone else’s inventory or leads until your own exist.",
           "What to avoid is buying portal leads before you have a follow-up routine. Paying for inquiries and letting them go cold is the quickest way to burn through first-year savings.",
         ],
         list: [
           "List everyone you know and tell each of them, personally, that you are now licensed.",
           "Host open houses for busy agents in your brokerage; every visitor is a buyer or a future seller.",
           "Take floor time or join brokerage lead programs, accepting the split they require.",
-          "Join a team as a buyer's agent to learn with a steady supply of leads.",
+          "Join a team as a buyer’s agent to learn with a steady supply of leads.",
           "Pick one neighborhood or buyer type and become the obvious specialist.",
         ],
       },
@@ -264,7 +264,7 @@ export const industryAnswers: AnswerPage[] = [
       "Contractors get leads from referrals, search and maps, lead marketplaces and, for commercial work, bid lists and plan rooms. How each works and what it costs.",
     primaryQuery: "how do contractors get leads",
     secondaryQueries: ["how do general contractors get leads", "how to get construction leads"],
-    updated: "2026-09-30",
+    updated: "2026-12-24",
     shortAnswer:
       "Contractors get leads from referrals and repeat customers, relationships with architects, designers and real estate agents, Google search and Maps, and lead marketplaces. For commercial and public work, leads come from bid invitations, plan rooms and procurement portals. Residential remodelers rely more on reviews, portfolios and search; general contractors on larger projects rely on relationships, prequalification and bidding.",
     keyPoints: [
@@ -311,7 +311,7 @@ export const industryAnswers: AnswerPage[] = [
       {
         heading: "How do you know which leads are worth the money?",
         body: [
-          "Track every lead to a signed contract and compare cost per signed job with the gross profit on that job. Take a remodeler who buys 30 marketplace leads a month at $60 each, spends $1,800 and signs two kitchens. Cost per signed job is $900. If each kitchen carries $15,000 of gross profit, that works; if the same spend mostly bought small repair inquiries that never signed, it didn't.",
+          "Track every lead to a signed contract and compare cost per signed job with the gross profit on that job. Take a remodeler who buys 30 marketplace leads a month at $60 each, spends $1,800 and signs two kitchens. Cost per signed job is $900. If each kitchen carries $15,000 of gross profit, that works; if the same spend mostly bought small repair inquiries that never signed, it didn’t.",
           "For shared residential leads, response speed decides most of the outcome, because the homeowner is hearing from several contractors at once. For commercial bids, watch the hit rate: how many bids you submit for each project won, and whether you keep pricing jobs you had little chance of winning.",
         ],
       },
@@ -327,7 +327,7 @@ export const industryAnswers: AnswerPage[] = [
       },
       {
         q: "How can a small contractor get leads without spending much?",
-        a: "Ask every satisfied client for a review and a referral, photograph each finished project, keep your Business Profile complete and active, and stay in touch with the designers, realtors and suppliers who meet homeowners first.",
+        a: "Ask every client for a review and a referral, photograph each finished project, keep your Business Profile complete and active, and stay in touch with the designers, realtors and suppliers who meet homeowners first.",
       },
       {
         q: "How do subcontractors get work from general contractors?",
@@ -350,14 +350,14 @@ export const industryAnswers: AnswerPage[] = [
       "Financial advisors get clients through referrals, CPAs and estate attorneys, a clear niche, seminars and content. How new advisors start, and the rules that apply.",
     primaryQuery: "how do financial advisors get clients",
     secondaryQueries: ["how do new financial advisors get clients", "how do financial advisors find clients"],
-    updated: "2026-09-30",
+    updated: "2026-12-24",
     shortAnswer:
       "Financial advisors get clients mostly through referrals from existing clients and from professionals such as CPAs and estate attorneys, then through niche marketing, seminars, online content and advisor-matching services. What works depends on stage: new advisors start with their personal network and steady prospecting, while established practices grow by specializing and asking satisfied clients for specific introductions.",
     keyPoints: [
       "Client referrals remain the main source for most practices, and they arrive more often when advisors ask for them directly.",
       "Accountants and estate attorneys meet people at money moments, which makes them the strongest professional referrers.",
       "A narrow niche, such as a profession, an employer or a life event, makes both marketing and referrals easier.",
-      "Adviser marketing falls under the SEC Marketing Rule; broker-dealer communications fall under FINRA rules.",
+      "SEC-registered advisers follow the SEC Marketing Rule, state-registered advisers their own state’s rule, and broker-dealers FINRA’s communications rules.",
       "Trust builds over several contacts, so new advisors need a prospecting routine and patience.",
     ],
     sections: [
@@ -396,8 +396,8 @@ export const industryAnswers: AnswerPage[] = [
       {
         heading: "What makes clients refer an advisor?",
         body: [
-          "Many satisfied clients never refer anyone, usually because nobody asked or they aren't sure whom you help. Make the offer concrete: 'If a colleague is weighing early retirement, I'm glad to give them a second opinion.' A specific offer is easy to pass on; a general request for referrals isn't.",
-          "Life events create the openings. A client's sister inherits, a coworker is offered a buyout, a friend sells a company. Regular, useful contact means your name is the one that comes up when it happens.",
+          "Many satisfied clients never refer anyone, usually because nobody asked or they aren’t sure whom you help. Make the offer concrete: “If a colleague is weighing early retirement, I’m glad to give them a second opinion.” A specific offer is easy to pass on; a general request for referrals isn’t.",
+          "Life events create the openings. A client’s sister inherits, a coworker is offered a buyout, a friend sells a company. Regular, useful contact means your name is the one that comes up when it happens.",
         ],
       },
     ],
@@ -408,7 +408,7 @@ export const industryAnswers: AnswerPage[] = [
       },
       {
         q: "Can financial advisors use testimonials?",
-        a: "Registered investment advisers can under the SEC Marketing Rule, provided they meet its disclosure and oversight conditions and have written agreements with paid promoters. Brokerage representatives follow FINRA's communications rules. Your compliance department has the final say.",
+        a: "SEC-registered advisers can under the SEC Marketing Rule, provided they meet its disclosure and oversight conditions and have a written agreement with anyone paid more than $1,000 in twelve months for a testimonial. State-registered advisers follow their own state’s rule, and some states may still restrict testimonials. Brokerage representatives follow FINRA’s communications rules. Your compliance department has the final say.",
       },
       {
         q: "Do seminars still work for financial advisors?",
@@ -440,7 +440,7 @@ export const industryAnswers: AnswerPage[] = [
     keyPoints: [
       "Competition sets the price: injury and criminal defense in big cities demand far more work than niche or rural practices.",
       "Most law firm SEO is sold as a monthly retainer; audits and site rebuilds are usually separate projects.",
-      "Work backward from signed-case value to what you can afford, not forward from an agency's package list.",
+      "Work backward from signed-case value to what you can afford, not forward from an agency’s package list.",
       "Be wary of anyone who promises rankings or insists on a long contract before showing any work.",
       "Organic results build over many months, so budget for a year before judging.",
     ],
@@ -494,7 +494,7 @@ export const industryAnswers: AnswerPage[] = [
       },
       {
         q: "Should I trust an agency that guarantees first-page rankings?",
-        a: "No. Nobody controls Google's results, and promises like that often come with tactics that put the site at risk. Ask instead how they will report progress toward signed cases.",
+        a: "No. Nobody controls Google’s results, and promises like that often come with tactics that put the site at risk. Ask instead how they will report progress toward signed cases.",
       },
       {
         q: "Can a law firm do its own SEO?",

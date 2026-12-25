@@ -10,10 +10,10 @@ import { allEntries, published } from "@/seo/registry";
 import { textOf, wordCount } from "@/seo/quality";
 import { pageMetadata } from "@/seo/site";
 
-const description = "Practical guides to SEO, migrations, attribution, landing pages and choosing an agency — written by the people who do the work, with no filler.";
-const lead = "Explanations of the mechanics behind modern marketing — what to do, in what order, and why — so you can make better decisions whether or not you work with us.";
+const description = "Practical guides to SEO, migrations, attribution, landing pages and choosing an agency, written by the people who do the work.";
+const lead = "What to do, in what order, and why, so you can make better decisions whether or not you work with us.";
 
-export const metadata: Metadata = pageMetadata({ title: "Guides", description, path: "/guides" });
+export const metadata: Metadata = pageMetadata({ title: "Guides to SEO, Landing Pages and Attribution", description, path: "/guides" });
 
 const LEVELS = [
   { level: "Foundational", note: "Where to start: the decisions that shape everything after them." },
@@ -48,8 +48,7 @@ export default function GuidesHub() {
       <JsonLd data={breadcrumbLd([{ name: "Home", path: "/" }, { name: "Guides", path: "/guides" }])} />
       <Masthead
         trail={[{ name: "Home", path: "/" }, { name: "Guides" }]}
-        kicker={[<b key="k">Guides</b>]}
-        title="Know how it actually works."
+        title="Guides to SEO, landing pages, attribution and choosing an agency"
         dek={lead}
         meta={[`${guides.length} guides`, ...(updated ? [`Updated ${fmtDate(updated)}`] : [])]}
         figure={<Contents title="In the guides" groups={groups.map((g) => ({ title: g.title, items: g.items.map((i) => ({ href: i.href, title: i.title, meta: `${i.minutes} min` })) }))} />}
