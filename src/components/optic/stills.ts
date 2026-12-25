@@ -39,7 +39,7 @@ const SERIES: Record<string, Omit<Photograph, "still">> = {
   },
   "cro-crowd": {
     light: "morning",
-    alt: "Hundreds of small white wooden pegs in low morning sun, seen from above: they stream toward a narrow gate and jam before a low step with a peach edge; only a few stand beyond it.",
+    alt: "Hundreds of small wooden pegs in low morning sun, jammed before a low step with a peach edge that reads “Shipping $5.00”. One stands in the narrow gate marked “Checkout”; only three are through.",
   },
   "email-letters": {
     light: "morning",
