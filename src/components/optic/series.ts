@@ -13,6 +13,8 @@ export type Photograph = {
   drop?: number;
   /** Hundredths of the tall frame that are bare above the object: on a phone the words stand on them, and the object begins where they end. */
   rise?: number;
+  /** The same picture out of focus, wide and tall, a few hundred bytes each: it stands there until the picture arrives. */
+  soft?: [string, string];
 };
 
 export const SERIES: Record<string, Omit<Photograph, "still">> = {

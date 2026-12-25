@@ -1,6 +1,7 @@
 import { existsSync } from "node:fs";
 import path from "node:path";
 import { SERIES, type Photograph } from "./series";
+import { SOFT } from "./soft";
 
 export type { Photograph };
 
@@ -8,7 +9,7 @@ export type { Photograph };
 const taken = (id: string) => ["wide", "tall"].every((frame) => existsSync(path.join(/* turbopackIgnore: true */ process.cwd(), "public/optic/still", `${id}-${frame}.avif`)));
 
 /** A picture of the series, once it is taken and described. "states" are the further frames a page lays over it. */
-export const photograph = (id: string | undefined, ...states: string[]): Photograph | undefined => (id && SERIES[id] && [id, ...states.map((x) => `${id}-${x}`)].every(taken) ? { still: id, ...SERIES[id] } : undefined);
+export const photograph = (id: string | undefined, ...states: string[]): Photograph | undefined => (id && SERIES[id] && [id, ...states.map((x) => `${id}-${x}`)].every(taken) ? { still: id, soft: SOFT[id], ...SERIES[id] } : undefined);
 
 /** The object of a comparison, an alternative, a situation or a solution: each page has its own. */
 export const decisionStill = (kind: "compare" | "alternatives" | "case" | "solution", slug: string) => photograph(`${kind}-${slug}`);

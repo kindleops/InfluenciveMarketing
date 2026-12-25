@@ -27,13 +27,16 @@ type PictureProps = {
   className?: string;
   /** Below this width the tall frame is used. */
   tall?: string;
+  /** The picture out of focus, wide and tall: it stands there until the picture arrives. */
+  soft?: [string, string];
 };
 
 /** The photograph alone, in its two frames. */
-export function Still({ still, alt, first, className, tall = "(max-width: 69.9375em)" }: PictureProps) {
+export function Still({ still, alt, first, className, tall = "(max-width: 69.9375em)", soft }: PictureProps) {
   const at = (frame: string, type: string) => `/optic/still/${still}-${frame}.${type}`;
+  const early = (code: string) => `url(data:image/webp;base64,${code})`;
   return (
-    <picture className={className}>
+    <picture className={className} style={soft ? ({ "--soft-wide": early(soft[0]), "--soft-tall": early(soft[1]) } as CSSProperties) : undefined}>
       <source media={tall} type="image/avif" srcSet={at("tall", "avif")} width={1000} height={1200} />
       <source media={tall} type="image/webp" srcSet={at("tall", "webp")} width={1000} height={1200} />
       <source type="image/avif" srcSet={at("wide", "avif")} width={2000} height={1200} />
@@ -53,6 +56,7 @@ type OpeningProps = {
   drop?: number;
   /** Hundredths of the tall frame that are bare above the object. */
   rise?: number;
+  soft?: [string, string];
   /** Where the words stand beside the object. */
   place?: "middle" | "low" | "high";
   id?: string;
@@ -73,11 +77,11 @@ type OpeningProps = {
   className?: string;
 };
 
-export function Opening({ still, alt, light = "night", shift, drop, rise = 14, place = "middle", id = "page-title", title, measure = 11, long, lead, trail, href, action = "Start a project", aside, note, over, className }: OpeningProps) {
+export function Opening({ still, alt, soft, light = "night", shift, drop, rise = 14, place = "middle", id = "page-title", title, measure = 11, long, lead, trail, href, action = "Start a project", aside, note, over, className }: OpeningProps) {
   return (
     <section className={`${o.room} ${s.opening}${className ? ` ${className}` : ""}`} data-ground={light === "morning" ? "porcelain" : "void"} data-light={light} data-place={place} data-daylight={light === "morning" ? "" : undefined} aria-labelledby={id}>
       <div className={s.scene} style={{ "--shift": shift ? `${shift}%` : undefined, "--drop": drop ? `${drop}%` : undefined, "--rise": rise } as CSSProperties}>
-        <Still still={still} alt={alt} first className={s.still} />
+        <Still still={still} alt={alt} soft={soft} first className={s.still} />
         {over}
       </div>
       <div className={`${o.wrap} ${s.words}`}>

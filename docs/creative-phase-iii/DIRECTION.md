@@ -80,6 +80,8 @@ A page opens on one object: the thing its headline is about, taken literally. A 
 - **The words never touch the object.** `shift` and `drop` in `optic/series.ts` move one picture to the right or down on a wide screen; `measure` on the opening breaks its title. A tablet and a phone on their side set the tall frame beside the words.
 - **On a phone the object comes up to the words.** `rise` in `optic/series.ts` says how much of the tall frame is bare above the object. The words stand on that part, the object begins right under them, and it is on the first screen.
 - The services menu shows a small cut of the same picture for each name (`public/optic/menu`, `layout/MenuPeek.tsx`).
+- **It comes into focus.** `optic/soft.ts` holds every picture out of focus, a few hundred bytes each. It is written into the page and stands there until the photograph arrives, so nobody waits in front of an empty ground. A new picture needs its soft one.
+- A shared link shows the same object with the logo in its quiet corner (`public/optic/share`, `src/seo/share.ts`).
 - Files are `public/optic/still/<id>-wide` (2000 x 1200) and `<id>-tall` (1000 x 1200, with a camera of its own), 30 to 75 KB. `optic/series.ts` says what each one shows and which studio it was shot in. A page asks `photograph(id)` for it and hands it to `Opening`.
 - **Places are not in the series.** A market page shows its own city from the air at dusk, drawn from public survey data (`optic/market`).
 
