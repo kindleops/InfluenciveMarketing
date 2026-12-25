@@ -151,7 +151,7 @@ export function FlowAct({ beat }: Stage) {
             </div>
           </div>
         </div>
-        <aside className={s.panel} aria-label="The selected step">
+        <div role="group" className={s.panel} aria-label="The selected step">
           {picked === "email" ? (
             <div className={s.mail} key="e">
               <div className={s.inbox}>
@@ -160,7 +160,7 @@ export function FlowAct({ beat }: Stage) {
                 <span className={s.preview}>{FLOW.email.preview}</span>
               </div>
               <div className={s.letter}>
-                <p className={s.logo}>HALVORNE</p>
+                <p className={s.logo}>Merrivane</p>
                 <Tin />
                 <p className={s.headline}>Running low on Earl Grey?</p>
                 <p className={s.copy}>Your last tin should be nearly done. The same blend is ready, with your address and card filled in.</p>
@@ -180,7 +180,7 @@ export function FlowAct({ beat }: Stage) {
               <p>{beat >= 2 ? "At day 21, four in five buyers have yet to reorder. At day 24, as the split shows, it was two in three." : "On day 24, a third of buyers have already reordered."}</p>
             </div>
           )}
-        </aside>
+        </div>
       </div>
     </div>
   );

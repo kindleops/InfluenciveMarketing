@@ -1,5 +1,4 @@
-import env from "../../material/environments.module.css";
-import { Gradient } from "../../gradient/Gradient";
+import o from "@/components/optic/optic.module.css";
 import { TESTS_BY_PAGE } from "./data";
 import { Stage } from "./Stage";
 import ecommerce from "./stills/ecommerce.webp";
@@ -28,21 +27,18 @@ type Props = {
 export function Crowd({ industry, identity }: Props) {
   const own = TESTS_BY_PAGE[industry];
   if (!own) return null;
-  const test = { ...own, mark: identity?.mark ?? own.mark, name: identity?.name ?? own.name, color: identity?.color ?? own.color };
+  const test = { ...own, name: identity?.name ?? own.name };
   return (
-    <section id="tool" className={`${env.nightfall} ${s.root}`} aria-labelledby="tool-title">
-      <Gradient seed={0.62} className={s.sky} flip>
-        <span className={s.dim} aria-hidden="true" />
-        <div className={s.room}>
-          <header className={s.intro}>
-            <h2 id="tool-title" className={s.h2}>
-              How big a crowd <em>would convince you?</em>
-            </h2>
-            <p className={s.lead}>{test.lead}</p>
-          </header>
-          <Stage test={test} titleId="tool-title" still={STILL[industry]} />
-        </div>
-      </Gradient>
+    <section id="tool" className={`${o.room} ${s.root}`} data-ground="void" aria-labelledby="tool-title">
+      <div className={o.wrap}>
+        <header className={s.intro}>
+          <h2 id="tool-title" className={o.headline}>
+            How big a crowd would convince you?
+          </h2>
+          <p className={o.lede}>{test.lead}</p>
+        </header>
+        <Stage test={test} titleId="tool-title" still={STILL[industry]} />
+      </div>
     </section>
   );
 }

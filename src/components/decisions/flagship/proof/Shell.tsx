@@ -1,59 +1,55 @@
 import type { ReactNode } from "react";
-import { Mark } from "@/components/growth/Mark";
-import type { Area } from "@/components/growth/Scope";
-import { Page } from "@/components/kit/Kit";
 import { FilmOpening } from "@/components/optic/FilmOpening";
+import type { Ground } from "@/components/optic/Optic";
 import { ServicePage } from "@/components/optic/ServicePage";
 import { startHref } from "@/components/optic/service";
-import s from "./shell.module.css";
 
 /*
  * What the conversion, email and analytics pages share: the film on the first
- * screen, then the page's own instrument and its own account of the work
- * (children), and the lower page every service has (optic/ServicePage).
+ * screen, then the page's own rooms (children), and the lower page every
+ * service has (optic/ServicePage).
  */
-type Props = {
+
+/** One part of the work: what it is for, what it includes, and the products it is done in. */
+export type Area = { title: string; text: string; items: string[]; tools: string[] };
+
+export type Definition = {
   slug: string;
-  /** One sentence, no period. */
-  title: string | readonly string[];
+  /** One sentence, no period, two lines at 1440. */
+  title: string;
   lead: string;
   film: ReactNode;
+  /** The link beside "Start a project", to the instrument. */
   toolLink: string;
+  areas: Area[];
+  notFor: ReactNode[];
   close: { title: string; lead: string };
-  children: ReactNode;
 };
 
 const PARTNER = [{ label: "How to choose the right partner", href: "/guides/how-to-choose-a-marketing-agency" }];
 
-export function Shell({ slug, title, lead, film, toolLink, close, children }: Props) {
-  const start = startHref(slug, true);
+export function Shell({ of, asks, children }: { of: Definition; /** The ground of the questions: never the one above them. */ asks?: Ground; children: ReactNode }) {
+  const start = startHref(of.slug, true);
   return (
     <ServicePage
-      slug={slug}
+      slug={of.slug}
       start={start}
       reading={PARTNER}
-      close={close}
+      close={of.close}
+      asks={asks}
       opening={
-        <FilmOpening title={title} lead={lead} aside={{ label: toolLink, href: "#tool" }} href={start}>
-          {film}
+        <FilmOpening title={of.title} lead={of.lead} aside={{ label: of.toolLink, href: "#tool" }} href={start}>
+          {of.film}
         </FilmOpening>
       }
     >
-      <Page>{children}</Page>
+      {children}
     </ServicePage>
   );
 }
 
-/** The products an area of the work runs in, by mark and name. */
-export function Tools({ area }: { area: Area }) {
-  return (
-    <span className={s.tools}>
-      {area.tools.map((t) => (
-        <span key={t.name}>
-          <Mark name={t.mark} size={15} label={t.name} />
-          <span>{t.name}</span>
-        </span>
-      ))}
-    </span>
-  );
-}
+/** "Device QA" keeps its capitals inside a sentence, "Event tracking" does not. */
+const inside = (t: string) => (/^[A-Z][a-z]/.test(t) ? t[0].toLowerCase() + t.slice(1) : t);
+
+/** What an area includes, as one line of a sentence. */
+export const list = (items: string[]) => items.map((t, i) => (i ? inside(t) : t)).join(", ");

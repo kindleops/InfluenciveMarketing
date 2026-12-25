@@ -2,6 +2,10 @@
 
 import { useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
 import Link from "next/link";
+import c from "@/components/optic/controls.module.css";
+import { Slider } from "@/components/optic/controls";
+import o from "@/components/optic/optic.module.css";
+import { Button } from "@/components/ui/Button";
 import { ALL, CAUSES, CHANNELS, CLICK, MODELS, NONE, SYSTEMS, WINDOWS, agreed, bench, changes, clock, credit, date, ledger, shares, visits, whole, type Cause, type Change, type Model, type On, type System } from "./model";
 import { FACE, OUT, PANES, START, THICK, TOP, across, beam, colours, haze, inside, settle, spread } from "./light";
 import type { Ledger } from "./shops";
@@ -137,21 +141,21 @@ export function Bench({ l, guide }: { l: Ledger; guide?: { href: string; label: 
   const under = settle(tall, [82, 68, 54, 74, 56], 22);
   // One of them, followed: three visits, so the models have something to disagree about.
   const long = kept.filter((x) => visits(x).length === 3);
-  const o = long[nth % Math.max(1, long.length)];
+  const sale = long[nth % Math.max(1, long.length)];
 
   return (
-    <div className={s.stage} style={{ "--brand": l.color } as CSSProperties} data-live="">
-      <div className={s.bar}>
+    <div className={s.stage}>
+      <header className={`${o.wrap} ${s.intro}`}>
+        <h2 id="tool-title" className={o.headline}>
+          Which of the three numbers is true?
+        </h2>
+        <p className={o.lede}>{l.lead}</p>
         <p className={s.site}>
-          <span className={s.logo} aria-hidden="true">
-            {l.mark}
-          </span>
-          <span className={s.name}>{l.name}</span> <span className={s.example}>Example business, simulated orders</span>
+          <b>{l.name}</b> <span>Example business, simulated orders</span>
         </p>
         <div className={s.acts}>
-          <button
-            type="button"
-            className={s.second}
+          <Button
+            variant="secondary"
             onClick={() => {
               if (playing) return touch();
               touched.current = true;
@@ -161,21 +165,21 @@ export function Bench({ l, guide }: { l: Ledger; guide?: { href: string; label: 
             }}
           >
             {playing ? "Pause" : "Settle them one by one"}
-          </button>
-          <button
-            type="button"
-            className={s.second}
+          </Button>
+          <Button
+            variant="secondary"
             onClick={() => {
               touch();
               setOn(b.met ? NONE : ALL);
             }}
           >
             {b.met ? "Take them all out" : "Put them all in"}
-          </button>
+          </Button>
         </div>
-      </div>
+      </header>
 
-      <p className={s.answer} aria-live={playing ? "off" : "polite"}>
+      <div className={o.wrap}>
+      <p className={`${o.title} ${s.answer}`} aria-live={playing ? "off" : "polite"}>
         {b.met ? (
           <>
             All three say {n0(ends[0])}. <em>Another {n0(b.unknown)} nobody can place.</em>
@@ -187,7 +191,7 @@ export function Bench({ l, guide }: { l: Ledger; guide?: { href: string; label: 
         )}
       </p>
 
-      <div className={s.bench} ref={box}>
+      <div className={s.bench} ref={box} data-live="">
         <ul className={s.sources} role="list">
           {SYSTEMS.map((x, i) => (
             <li key={x} data-system={x} style={{ "--y": pct(names[i]) } as CSSProperties}>
@@ -298,10 +302,14 @@ export function Bench({ l, guide }: { l: Ledger; guide?: { href: string; label: 
         )}
       </div>
 
+      </div>
+
       <div className={s.desk}>
-        <div className={s.why}>
-          <h3 className={s.h3}>{PANE[pane]}</h3>
-          <p className={s.say}>{why(pane, l, window_)}</p>
+        <div className={`${o.wrap} ${s.night}`}>
+          <div className={s.why}>
+            <h3 className={o.sub}>{PANE[pane]}</h3>
+            <p className={s.say}>{why(pane, l, window_)}</p>
+          </div>
           <ul className={s.records} role="list" aria-label="Orders it changes">
             {examples(moved).map((x) => (
               <li key={`${x.o.id}-${x.system}`}>
@@ -319,84 +327,100 @@ export function Bench({ l, guide }: { l: Ledger; guide?: { href: string; label: 
               </li>
             ))}
           </ul>
-        </div>
-        <div className={s.how}>
-          <h3 className={s.h3}>How far back counts?</h3>
-          <label className={s.slide}>
-            <span>
-              Days from click to order <b>{window_}</b>
-            </span>
-            <input
-              type="range"
+          <div className={s.how}>
+            <Slider
+              label="Days from click to order"
+              value={window_}
               min={WINDOWS[0]}
               max={WINDOWS[1]}
-              value={window_}
-              style={{ "--at": `${(100 * (window_ - WINDOWS[0])) / (WINDOWS[1] - WINDOWS[0])}%` } as CSSProperties}
-              onChange={(e) => {
+              onChange={(v) => {
                 touch();
                 // The window is this pane's setting: moving it puts the pane in, or nothing would answer.
                 setPane("click");
                 setOn((x) => ({ ...x, click: true }));
-                setWindow(+e.target.value);
+                setWindow(v);
               }}
             />
-          </label>
-          <p className={s.say}>Longer finds more orders and proves less. <span className={s.more}>No pane settles the {n0(b.unknown)} who said no to tracking, and none should.</span></p>
+            <p className={`${s.say} ${s.more}`}>Longer finds more orders and proves less. No pane settles the {n0(b.unknown)} who said no to tracking, and none should.</p>
+          </div>
         </div>
-        <div className={s.who}>
-          <fieldset className={s.models} data-idle={!b.met || undefined}>
-            <legend className={s.h3}>Who gets the credit?</legend>
-            {MODELS.map((m) => (
-              <label key={m.key}>
-                <input
-                  type="radio"
-                  name="prism-model"
-                  checked={model === m.key}
-                  // With a pane out there is nothing to split, so choosing puts them in; also for the one already chosen.
-                  onClick={() => {
-                    if (b.met) return;
-                    touch();
-                    setOn(ALL);
-                  }}
-                  onChange={() => {
-                    touch();
-                    setModel(m.key);
-                  }}
-                />
-                <span>{m.label}</span>
-              </label>
-            ))}
-          </fieldset>
-          {o && (
-            <div className={s.one}>
-              <p>
-                <span>
-                  Order {l.prefix}
-                  {o.id}, {usd(o.value)}
-                </span>
-                {long.length > 1 && (
-                  <button
-                    type="button"
-                    onClick={() => {
-                      touch();
-                      setNth(nth + 1);
-                    }}
-                  >
-                    Another
-                  </button>
-                )}
-              </p>
-              <ol role="list">
-                {visits(o).map((v, i) => (
-                  <li key={i} data-ch={v.ch}>
-                    <span>{CHANNELS.find((c) => c.key === v.ch)!.label}</span>
-                    <span>{ago(v.before)}</span>
-                    <b>{usd(Math.round(shares(visits(o).map((t) => t.before), model)[i] * o.value))}</b>
-                  </li>
+        <div className={`${o.room} ${s.paper}`} data-ground="porcelain">
+          <div className={`${o.wrap} ${s.ledger}`}>
+            <fieldset className={s.models}>
+              <legend className={o.headline}>Who gets the credit?</legend>
+              <div className={`${c.segments} ${s.segments}`} style={{ "--n": MODELS.length, "--at": MODELS.findIndex((m) => m.key === model) } as CSSProperties}>
+                {MODELS.map((m) => (
+                  <label key={m.key} className={c.segment}>
+                    <input
+                      type="radio"
+                      name="prism-model"
+                      checked={model === m.key}
+                      // With a pane out there is nothing to split, so choosing puts them in; also for the one already chosen.
+                      onClick={() => {
+                        if (b.met) return;
+                        touch();
+                        setOn(ALL);
+                      }}
+                      onChange={() => {
+                        touch();
+                        setModel(m.key);
+                      }}
+                    />
+                    <span>{m.label}</span>
+                  </label>
                 ))}
-              </ol>
-            </div>
-          )}
+              </div>
+            </fieldset>
+            <table className={s.split}>
+              <caption>{`The ${n0(kept.length)} orders all three can agree on, by channel`}</caption>
+              <tbody>
+                {CHANNELS.map((ch) => (
+                  <tr key={ch.key}>
+                    <th scope="row">{ch.label}</th>
+                    <td>
+                      <i style={{ "--w": Math.max(0, split[ch.key]) / Math.max(1, kept.length) } as CSSProperties} />
+                    </td>
+                    <td>{n0(shown[ch.key])}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+            {sale && (
+              <div className={s.one}>
+                <p>
+                  <span>
+                    Order {l.prefix}
+                    {sale.id}, {usd(sale.value)}
+                  </span>
+                  {long.length > 1 && (
+                    <button
+                      type="button"
+                      className={o.link}
+                      onClick={() => {
+                        touch();
+                        setNth(nth + 1);
+                      }}
+                    >
+                      Another
+                    </button>
+                  )}
+                </p>
+                <ol role="list">
+                  {visits(sale).map((v, i) => (
+                    <li key={i}>
+                      <span>{CHANNELS.find((x) => x.key === v.ch)!.label}</span>
+                      <span>{ago(v.before)}</span>
+                      <b>{usd(Math.round(shares(visits(sale).map((x) => x.before), model)[i] * sale.value))}</b>
+                    </li>
+                  ))}
+                </ol>
+              </div>
+            )}
+            <p className={`${o.fine} ${s.foot}`}>
+              An invented shop and simulated orders; no partnership with the products named is implied. No model is the truth: a holdout test, where one group sees no ads, measures what ads cause.{" "}
+              {guide && <Link href={guide.href}>{guide.label}</Link>}
+            </p>
+          </div>
         </div>
         {/* The bench in one line, docked at the foot of a phone's screen while the choices under it are used. All of it is said above. */}
         <div className={s.dock} aria-hidden="true">
@@ -419,10 +443,6 @@ export function Bench({ l, guide }: { l: Ledger; guide?: { href: string; label: 
           )}
         </div>
       </div>
-      <p className={s.foot}>
-        An invented shop and simulated orders; no partnership with the products named is implied. No model is the truth: a holdout test, where one group sees no ads, measures what ads cause.{" "}
-        {guide && <Link href={guide.href}>{guide.label}</Link>}
-      </p>
     </div>
   );
 }

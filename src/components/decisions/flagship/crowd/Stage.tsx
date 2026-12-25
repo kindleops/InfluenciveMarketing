@@ -1,6 +1,10 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties, type PointerEvent as RPointerEvent } from "react";
+import c from "@/components/optic/controls.module.css";
+import { Slider } from "@/components/optic/controls";
+import o from "@/components/optic/optic.module.css";
+import { Button } from "@/components/ui/Button";
 import { disc, paint, perMark, places, spread, type Disc, type Mark } from "./draw";
 import type { Test } from "./data";
 import { MAX_WEEKS, early, firstCall, lead, read, run, size, tally, thousand, type Plan, type Reading, type Rule, type Truth } from "./model";
@@ -295,21 +299,18 @@ export function Stage({ test, titleId, still }: { test: Test; titleId: string; s
   const many = plan.versions > 2;
 
   return (
-    <div className={s.stage} data-view={view} data-live={live ? "" : undefined} data-playing={playing ? "" : undefined} style={{ "--brand": test.color } as CSSProperties}>
+    <div className={s.stage} data-view={view} data-live={live ? "" : undefined} data-playing={playing ? "" : undefined} >
       <div className={s.bar}>
         <p className={s.site}>
-          <span className={s.logo} aria-hidden="true">
-            {test.mark}
-          </span>
-          <span className={s.name}>{test.name}</span>
-          <span className={s.example}>Example business, simulated visitors</span>
+          <b>{test.name}</b> <span>Example business, simulated visitors</span>
         </p>
-        <div className={s.switch} role="group" aria-label="How much to look at">
-          <button type="button" aria-pressed={view === "one"} onClick={() => (touch(), setView("one"))}>
+        <div className={`${c.segments} ${s.switch}`} role="group" aria-label="How much to look at" style={{ "--n": 2, "--at": view === "one" ? 0 : 1 } as CSSProperties}>
+          <button type="button" className={c.segment} aria-pressed={view === "one"} onClick={() => (touch(), setView("one"))}>
             One test
           </button>
           <button
             type="button"
+            className={c.segment}
             aria-pressed={view === "many"}
             disabled={z.long}
             onClick={() => {
@@ -326,12 +327,12 @@ export function Stage({ test, titleId, still }: { test: Test; titleId: string; s
       <div className={s.left}>
         {view === "one" ? (
           <>
-            <h3 className={s.h3}>How long does the test need?</h3>
+            <h3 className={o.sub}>How long does the test need?</h3>
             <div className={s.fields}>
-              <Slide label={`${cap(test.thing.many)} per 1,000 visitors`} value={plan.rate} min={5} max={200} step={1} show={String(plan.rate)} on={setP("rate")} />
-              <Slide label="Smallest change worth shipping" value={plan.lift} min={1} max={40} step={0.5} show={`+${plan.lift}`} on={setP("lift")} />
-              <Slide label="Visitors a day" value={plan.daily} min={100} max={20000} step={100} show={n0(plan.daily)} on={setP("daily")} />
-              <Slide label="Versions, with the original" value={plan.versions} min={2} max={4} step={1} show={String(plan.versions)} on={setP("versions")} />
+              <Slider label={`${cap(test.thing.many)} per 1,000 visitors`} value={plan.rate} min={5} max={200} step={1} format={String} onChange={setP("rate")} />
+              <Slider label="Smallest change worth shipping" value={plan.lift} min={1} max={40} step={0.5} format={(v) => `+${v}`} onChange={setP("lift")} />
+              <Slider label="Visitors a day" value={plan.daily} min={100} max={20000} step={100} format={n0} onChange={setP("daily")} />
+              <Slider label="Versions, with the original" value={plan.versions} min={2} max={4} step={1} format={String} onChange={setP("versions")} />
             </div>
             {/* On a phone this answer stays at the foot of the screen while the sliders above it are used. */}
             <div className={s.dock}>
@@ -343,27 +344,27 @@ export function Stage({ test, titleId, still }: { test: Test; titleId: string; s
                 {z.long ? "Don’t test it" : top ? signed(top.gap) : "0"} <span>{z.long ? "" : `day ${day}`}</span>
               </p>
             </div>
-            <p className={s.small}>
+            <p className={`${o.small} ${s.small}`}>
               Enough to catch a change of {plan.lift} in 1,000 eight times in ten, and be fooled by nothing one time in twenty.{unit > 1 && !z.long ? ` One light is ${unit} visitors.` : ""}
             </p>
           </>
         ) : (
           <>
-            <fieldset className={s.rules}>
-              <legend className={s.h3}>When do you look?</legend>
+            <fieldset className={`${c.choices} ${s.rules}`}>
+              <legend className={o.sub}>When do you look?</legend>
               {RULES.map((r) => (
-                <label key={r.key}>
+                <label key={r.key} className={c.choice}>
                   <input type="radio" name="crowd-rule" checked={rule === r.key} onChange={() => (touch(), setRule(r.key))} />
                   <span>{r.label}</span>
                   <b>{tallies ? tallies[r.key].wins : ""}</b>
                 </label>
               ))}
-              <p className={s.small}>Tests called a winner, in 1,000.</p>
+              <p className={`${o.small} ${s.small}`}>Tests called a winner, in 1,000.</p>
             </fieldset>
-            <fieldset className={s.truth}>
-              <legend className={s.h3}>What is the change really worth?</legend>
+            <fieldset className={`${c.choices} ${s.truth}`}>
+              <legend className={o.sub}>What is the change really worth?</legend>
               {(["nothing", "worth"] as const).map((k) => (
-                <label key={k}>
+                <label key={k} className={c.choice}>
                   <input type="radio" name="crowd-truth" checked={truth === k} onChange={() => (touch(), setTruth(k))} />
                   <span>{k === "nothing" ? "Nothing" : `+${plan.lift} in 1,000`}</span>
                 </label>
@@ -417,7 +418,7 @@ export function Stage({ test, titleId, still }: { test: Test; titleId: string; s
           <div className={s.days}>
             <button
               type="button"
-              className={s.play}
+              className={`${o.transport} ${s.play}`}
               disabled={z.long}
               aria-label={playing ? "Pause" : over ? "Play the test again" : "Play"}
               onClick={() => {
@@ -433,24 +434,26 @@ export function Stage({ test, titleId, still }: { test: Test; titleId: string; s
                 {playing ? <path d="M4 2.5v9M10 2.5v9" stroke="currentColor" strokeWidth="2" strokeLinecap="round" /> : <path d="M3.5 1.8v10.4L12 7z" fill="currentColor" />}
               </svg>
             </button>
-            <input
-              type="range"
-              aria-label="Day of the test"
-              aria-valuetext={`Day ${day} of ${z.runDays}`}
-              min={0}
-              max={z.runDays}
-              step={1}
-              value={Math.min(day, z.runDays)}
-              disabled={z.long}
-              style={{ "--at": `${(100 * Math.min(day, z.runDays)) / z.runDays}%`, "--weeks": z.weeks } as CSSProperties}
-              onChange={(e) => {
-                touch();
-                setPlaying(false);
-                g.current.goal = g.current.day = +e.target.value;
-                setShipped(null);
-                setDay(+e.target.value);
-              }}
-            />
+            <div className={c.slider}>
+              <input
+                type="range"
+                aria-label="Day of the test"
+                aria-valuetext={`Day ${day} of ${z.runDays}`}
+                min={0}
+                max={z.runDays}
+                step={1}
+                value={Math.min(day, z.runDays)}
+                disabled={z.long}
+                style={{ "--p": Math.min(day, z.runDays) / z.runDays } as CSSProperties}
+                onChange={(e) => {
+                  touch();
+                  setPlaying(false);
+                  g.current.goal = g.current.day = +e.target.value;
+                  setShipped(null);
+                  setDay(+e.target.value);
+                }}
+              />
+            </div>
             <span className={s.dayNo}>{z.long ? "Not run" : `Day ${day} of ${z.runDays}`}</span>
           </div>
         ) : (
@@ -471,9 +474,9 @@ export function Stage({ test, titleId, still }: { test: Test; titleId: string; s
         ) : view === "one" && one && rest ? (
           <div className={s.verdict}>
             {test.early && (
-              <div className={`${s.switch} ${s.count}`} role="group" aria-label="What to count">
+              <div className={`${c.segments} ${s.switch} ${s.count}`} role="group" aria-label="What to count" style={{ "--n": 2, "--at": step === "last" ? 0 : 1 } as CSSProperties}>
                 {(["last", "first"] as const).map((k) => (
-                  <button key={k} type="button" aria-pressed={step === k} onClick={() => (touch(), setStep(k))}>
+                  <button key={k} type="button" className={c.segment} aria-pressed={step === k} onClick={() => (touch(), setStep(k))}>
                     {cap(k === "last" ? test.thing.many : test.early!.many)}
                   </button>
                 ))}
@@ -490,9 +493,7 @@ export function Stage({ test, titleId, still }: { test: Test; titleId: string; s
             <div className={s.acts}>
               {shipped == null && !over && day > 0 && !(playing && !fresh) && (
                 <>
-                  <button
-                    type="button"
-                    className={s.primary}
+                  <Button
                     disabled={playing}
                     onClick={() => {
                       touch();
@@ -501,16 +502,14 @@ export function Stage({ test, titleId, still }: { test: Test; titleId: string; s
                     }}
                   >
                     {top?.call === "loss" ? "Drop it" : "Ship it"}
-                  </button>
-                  <button type="button" className={s.second} disabled={playing} onClick={() => (touch(), go(day, z.runDays, REST))}>
+                  </Button>
+                  <Button variant="secondary" disabled={playing} onClick={() => (touch(), go(day, z.runDays, REST))}>
                     Let it finish
-                  </button>
+                  </Button>
                 </>
               )}
               {over && !playing && (
-                <button type="button" className={s.primary} onClick={() => (touch(), setView("many"), show())}>
-                  Run it a thousand times
-                </button>
+                <Button onClick={() => (touch(), setView("many"), show())}>Run it a thousand times</Button>
               )}
             </div>
           </div>
@@ -530,9 +529,8 @@ export function Stage({ test, titleId, still }: { test: Test; titleId: string; s
                   : `They stop on their best day, so they claim +${t.claimed.toFixed(1)} on average. The change is worth +${plan.lift}.`}
             </p>
             <div className={s.acts}>
-              <button
-                type="button"
-                className={s.second}
+              <Button
+                variant="secondary"
                 onClick={() => {
                   const w = t.ends.filter((e) => e.call === "win" && e.no !== no);
                   if (w.length) choose(w[(no * 7) % w.length].no);
@@ -540,12 +538,12 @@ export function Stage({ test, titleId, still }: { test: Test; titleId: string; s
                 }}
               >
                 Open one of the {t.wins}
-              </button>
+              </Button>
             </div>
           </div>
         ) : null}
       </div>
-      <p className={s.foot} id={`${titleId}-note`}>
+      <p className={`${o.fine} ${s.foot}`} id={`${titleId}-note`}>
         An invented business and simulated visitors. Every draw is worked out on this page.
         {test.note ? ` ${test.note}` : ""}
       </p>
@@ -620,14 +618,3 @@ function Range({ x, scale, label }: { x: Reading | null; scale: number; label: s
   );
 }
 
-function Slide({ label, value, min, max, step, show, on }: { label: string; value: number; min: number; max: number; step: number; show: string; on: (n: number) => void }) {
-  return (
-    <label className={s.slide}>
-      <span>
-        {label}
-        <b>{show}</b>
-      </span>
-      <input type="range" min={min} max={max} step={step} value={value} style={{ "--at": `${(100 * (value - min)) / (max - min)}%` } as CSSProperties} onChange={(e) => on(+e.target.value)} />
-    </label>
-  );
-}

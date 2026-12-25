@@ -61,7 +61,7 @@ export function ExperimentAct({ beat }: Stage) {
             </div>
           </div>
         </section>
-        <aside className={s.settings} aria-label="Test settings">
+        <div role="group" className={s.settings} aria-label="Test settings">
           <div className={s.row}>
             <p className={s.label}>Traffic</p>
             <span className={s.split} role="img" aria-label="Split evenly between control and variation B">
@@ -100,7 +100,7 @@ export function ExperimentAct({ beat }: Stage) {
           <span className={s.start} data-on={running ? "" : undefined} data-cue="ex-start">
             {running ? "Started" : "Start test"}
           </span>
-        </aside>
+        </div>
       </div>
     </div>
   );

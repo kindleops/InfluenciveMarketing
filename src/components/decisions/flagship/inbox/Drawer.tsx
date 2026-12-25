@@ -2,6 +2,9 @@
 
 import { memo, useEffect, useMemo, useRef, useState, type CSSProperties, type MouseEvent } from "react";
 import Link from "next/link";
+import k from "@/components/optic/controls.module.css";
+import { Slider, Switch } from "@/components/optic/controls";
+import page from "@/components/optic/optic.module.css";
 import { BULK, DAYS, FIRSTS, FOUND, LIMIT, OURS, PACES, READERS, date, done, fixes, month, year, type Choices, type Mail, type Outcome, type Setup } from "./model";
 import type { Letter, Year } from "./types";
 import s from "./inbox.module.css";
@@ -149,19 +152,16 @@ export function Drawer({ y, guide }: { y: Year; guide?: { href: string; label: s
   const tag = front && (front.fate === "spam" ? "In spam" : front.fate === "opened" ? (front.kind === "need" ? `Opened. ${y.she} ${y.did}.` : "Opened") : "Not opened");
 
   return (
-    <div className={s.stage} style={{ "--brand": y.color } as CSSProperties} data-live="">
+    <div className={s.stage} data-live="">
       <div className={s.bar}>
         <p className={s.site}>
-          <span className={s.logo} aria-hidden="true">
-            {y.mark}
-          </span>
-          <span className={s.name}>{y.name}</span> <span className={s.example}>Example business, simulated reader</span>
+          <b>{y.name}</b> <span>Example business, simulated reader</span>
         </p>
-        <div className={s.switch} role="group" aria-label="What is sent">
-          <button type="button" aria-pressed={same(c, FOUND)} onClick={() => set({ ...FOUND, daily: c.daily })}>
+        <div className={`${k.segments} ${s.switch}`} role="group" aria-label="What is sent" data-own={!same(c, FOUND) && !same(c, OURS) ? "" : undefined} style={{ "--n": 2, "--at": same(c, OURS) ? 1 : 0 } as CSSProperties}>
+          <button type="button" className={k.segment} aria-pressed={same(c, FOUND)} onClick={() => set({ ...FOUND, daily: c.daily })}>
             As we found it
           </button>
-          <button type="button" aria-pressed={same(c, OURS)} onClick={() => set({ ...OURS, daily: c.daily })}>
+          <button type="button" className={k.segment} aria-pressed={same(c, OURS)} onClick={() => set({ ...OURS, daily: c.daily })}>
             As we would send it
           </button>
         </div>
@@ -169,7 +169,7 @@ export function Drawer({ y, guide }: { y: Year; guide?: { href: string; label: s
 
       <div className={s.hall}>
         <div className={s.sum}>
-          <p className={s.big}>
+          <p className={`${page.title} ${s.big}`}>
             {o.door === "refused" ? (
               <>
                 Nothing arrives. <em>Unsigned mail is turned away.</em>
@@ -236,7 +236,7 @@ export function Drawer({ y, guide }: { y: Year; guide?: { href: string; label: s
       <div className={s.time}>
         <button
           type="button"
-          className={s.play}
+          className={`${page.transport} ${s.play}`}
           aria-label={playing ? "Pause" : "Play the year"}
           onClick={() => {
             touched.current = true;
@@ -255,6 +255,7 @@ export function Drawer({ y, guide }: { y: Year; guide?: { href: string; label: s
               return <i key={n.day} style={{ left: `${(100 * n.day) / END}%` }} data-how={got && !n.anyway ? "letter" : n.anyway ? "anyway" : "missed"} data-due={n.day <= day || undefined} />;
             })}
           </span>
+          <div className={k.slider}>
           <input
             type="range"
             min={0}
@@ -262,12 +263,13 @@ export function Drawer({ y, guide }: { y: Year; guide?: { href: string; label: s
             value={day}
             aria-label="Day of the year"
             aria-valuetext={now}
-            style={{ "--at": `${(100 * day) / END}%` } as CSSProperties}
+            style={{ "--p": day / END } as CSSProperties}
             onChange={(e) => {
               touch();
               setDay(+e.target.value);
             }}
           />
+          </div>
           <span className={s.months} aria-hidden="true">
             {FIRSTS.map((d, i) => (
               <span key={d} style={{ left: `${(100 * d) / END}%` }}>
@@ -297,49 +299,42 @@ export function Drawer({ y, guide }: { y: Year; guide?: { href: string; label: s
 
       <div className={s.panel}>
         <fieldset className={s.group}>
-          <legend className={s.h3}>What do you send?</legend>
-          <label className={s.slide}>
-            <span>
-              Campaigns <b>{PACES[c.pace].label}</b>
-            </span>
-            <input type="range" min={0} max={PACES.length - 1} value={c.pace} aria-valuetext={PACES[c.pace].label} style={{ "--at": `${(100 * c.pace) / (PACES.length - 1)}%` } as CSSProperties} onChange={(e) => set({ pace: +e.target.value })} />
-          </label>
+          <legend className={`${page.sub} ${s.h3}`}>What do you send?</legend>
+          <Slider label="Campaigns" value={c.pace} min={0} max={PACES.length - 1} format={(v) => PACES[v].label} onChange={(v) => set({ pace: v })} />
           <Toggle label={y.say.aimed} on={c.aimed} set={(v) => set({ aimed: v })} />
           <Toggle label={y.say.need} on={c.need} set={(v) => set({ need: v })} />
           <Toggle label={`Stop when ${she} stops opening`} on={c.stop} set={(v) => set({ stop: v })} />
         </fieldset>
-        <fieldset className={s.group}>
-          <legend className={s.h3}>Will Gmail and Yahoo accept your mail?</legend>
-          <label className={s.slide}>
-            <span>
-              Messages a day to Gmail <b>{n0(c.daily)}</b>
-            </span>
-            <input type="range" min={0} max={VOLUMES.length - 1} value={Math.max(0, VOLUMES.indexOf(c.daily))} aria-valuetext={n0(c.daily)} style={{ "--at": `${(100 * VOLUMES.indexOf(c.daily)) / (VOLUMES.length - 1)}%` } as CSSProperties} onChange={(e) => set({ daily: VOLUMES[+e.target.value] })} />
-          </label>
-          <div className={s.checks}>
-            {CHECKS.map((k) => (
-              <Toggle key={k.key} label={k.label} on={c.on[k.key]} set={(v) => set({ on: { ...c.on, [k.key]: v } })} />
-            ))}
-          </div>
-          <div className={s.verdict} aria-live="polite">
-            <p>
-              <b>{verdict}</b> {why}
+        {/* The counter: what is sent from, in daylight. */}
+        <div className={`${page.room} ${s.counter}`} data-ground="porcelain">
+          <fieldset className={`${page.wrap} ${s.form}`}>
+            <legend className={page.headline}>Will Gmail and Yahoo accept your mail?</legend>
+            <div className={s.checks}>
+              <Slider label="Messages a day to Gmail" value={Math.max(0, VOLUMES.indexOf(c.daily))} min={0} max={VOLUMES.length - 1} format={(v) => n0(VOLUMES[v])} onChange={(v) => set({ daily: VOLUMES[v] })} />
+              {CHECKS.map((x) => (
+                <Toggle key={x.key} label={x.label} on={c.on[x.key]} set={(v) => set({ on: { ...c.on, [x.key]: v } })} />
+              ))}
+            </div>
+            <div className={s.verdict} aria-live="polite">
+              <p>
+                <b>{verdict}</b> {why}
+              </p>
+              {list.length > 0 && (
+                <ol role="list">
+                  {list.map((f) => (
+                    <li key={f}>{f}</li>
+                  ))}
+                </ol>
+              )}
+            </div>
+            <p className={`${page.fine} ${s.foot}`}>
+              An invented business and a simple model of its readers. The sender rules are the ones Gmail and Yahoo publish. In life a provider turns against a sender by degrees, not on one day.{" "}
+              {guide && <Link href={guide.href}>{guide.label}</Link>}
             </p>
-            {list.length > 0 && (
-              <ol>
-                {list.map((f) => (
-                  <li key={f}>{f}</li>
-                ))}
-              </ol>
-            )}
-          </div>
-        </fieldset>
+          </fieldset>
+        </div>
         <YearStrip o={o} day={day} line={o.door === "refused" ? "Nothing arrives." : `${n0(come.length)} ${come.length === 1 ? "letter" : "letters"}, ${n0(opened)} opened`} now={now} inbox={inbox.length} spam={spam} />
       </div>
-      <p className={s.foot}>
-        An invented business and simulated readers. The sender rules are Gmail’s and Yahoo’s published ones; how readers tire is a simple model. In life a provider turns against a sender by degrees, not on one day.{" "}
-        {guide && <Link href={guide.href}>{guide.label}</Link>}
-      </p>
     </div>
   );
 }
@@ -399,10 +394,9 @@ const Slip = memo(function Slip({ letter, day, k, lane, room, fate, z, front }: 
 
 function Toggle({ label, on, set }: { label: string; on: boolean; set: (v: boolean) => void }) {
   return (
-    <label className={s.toggle}>
-      <input type="checkbox" role="switch" checked={on} onChange={(e) => set(e.target.checked)} />
-      <span>{label}</span>
-    </label>
+    <Switch checked={on} onChange={(e) => set(e.target.checked)}>
+      {label}
+    </Switch>
   );
 }
 

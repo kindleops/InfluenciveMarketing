@@ -30,7 +30,7 @@ export function HeatmapAct({ beat }: Stage) {
   const found = FINDINGS.filter((f) => beat >= f.at);
   return (
     <div className={s.app}>
-      <aside className={s.side} aria-label="Heatmap settings and findings" data-map={beat >= 1 ? map : undefined}>
+      <div role="group" className={s.side} aria-label="Heatmap settings and findings" data-map={beat >= 1 ? map : undefined}>
         <header className={s.head}>
           <Mark name="hotjar" size={20} />
           <b>Heatmaps</b>
@@ -72,7 +72,7 @@ export function HeatmapAct({ beat }: Stage) {
             </li>
           ))}
         </ol>
-      </aside>
+      </div>
       <div className={s.stage}>
         <div className={s.box} ref={fit}>
         <div className={s.shot} aria-hidden="true" data-focus={beat >= 1 ? "" : undefined}>

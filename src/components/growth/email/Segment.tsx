@@ -57,7 +57,7 @@ export function SegmentAct({ beat }: Stage) {
             </span>
           )}
         </section>
-        <aside className={s.side} aria-label="Estimated size">
+        <div role="group" className={s.side} aria-label="Estimated size">
           <p className={s.head}>Estimated size</p>
           <p className={s.count}>
             <Count value={count} format={n} />
@@ -76,7 +76,7 @@ export function SegmentAct({ beat }: Stage) {
               </li>
             ))}
           </ul>
-        </aside>
+        </div>
       </div>
     </div>
   );

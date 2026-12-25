@@ -1,77 +1,73 @@
 import Link from "next/link";
 import { CRO } from "@/components/growth/cro/definition";
-import type { Area } from "@/components/growth/Scope";
-import env from "../../material/environments.module.css";
-import { Shell, Tools } from "../proof/Shell";
+import { Room } from "@/components/optic/Optic";
+import o from "@/components/optic/optic.module.css";
+import { Plate } from "../proof/Plate";
+import { Shell, list } from "../proof/Shell";
 import { Crowd } from "./Crowd";
 import s from "./page.module.css";
 
 /*
- * /services/cro. The film, the crowd, and then the part a testing tool never
- * shows: most of the work is finding out why, and what it finds goes one of
- * two ways. The six areas are the page's own (growth/cro/definition.tsx), set
- * on that fork instead of in a table.
+ * /services/cro. The film; the step a crowd trips on, photographed, which is
+ * the research; the crowd itself; and then the part a testing tool never
+ * shows: what the research finds goes one of two ways. The six areas are the
+ * page's own (growth/cro/definition.tsx), set on that fork.
  */
-const area = (title: string) => CRO.scope.areas.find((a) => a.title === title)!;
-
-function Piece({ a }: { a: Area }) {
-  return (
-    <li>
-      <h4>{a.title}</h4>
-      <p>{a.text}</p>
-      <p className={s.items}>{a.items.join(" · ")}</p>
-      <Tools area={a} />
-    </li>
-  );
-}
+const area = (title: string) => CRO.areas.find((a) => a.title === title)!;
+const WAYS = [
+  { title: "If it is plainly broken, fix it", areas: ["Forms and checkout", "Landing pages"] },
+  { title: "If it could go either way, test it", areas: ["Test design", "Builds", "Analysis"] },
+];
 
 export function CroPage() {
   const research = area("Research");
   return (
-    <Shell slug="cro" title={CRO.title} lead={CRO.lead} film={CRO.film} toolLink={CRO.toolLink} close={CRO.close}>
+    <Shell of={CRO}>
+      <Plate id="research-title" still="cro-crowd" light="morning" title="Find the step they trip on">
+        <p className={o.lede}>{research.text}</p>
+        <p className={o.small}>
+          {list(research.items)}, in {research.tools.join(" and ")}.
+        </p>
+      </Plate>
       <Crowd industry="service" />
-      <section className={`${env.porcelain} ${s.fork}`} id="scope" aria-labelledby="scope-title">
-        <div className={s.wrap}>
-          <div className={s.first}>
-            <h2 id="scope-title">
-              Find out why first. <em>Not everything needs a test.</em>
-            </h2>
-            <div>
-              <p className={s.why}>{research.text}</p>
-              <p className={s.items}>{research.items.join(" · ")}</p>
-              <Tools area={research} />
-            </div>
-          </div>
+      <Room ground="porcelain" id="scope" aria-labelledby="scope-title">
+        <div className={o.wrap}>
+          <h2 id="scope-title" className={o.headline}>
+            Not everything needs a test
+          </h2>
           <div className={s.ways}>
-            <div className={s.way}>
-              <h3>If it is plainly broken, fix it.</h3>
-              <ul role="list">
-                <Piece a={area("Forms and checkout")} />
-                <Piece a={area("Landing pages")} />
-              </ul>
-            </div>
-            <div className={s.way} data-test="">
-              <h3>If it could go either way, test it.</h3>
-              <ul role="list">
-                <Piece a={area("Test design")} />
-                <Piece a={area("Builds")} />
-                <Piece a={area("Analysis")} />
-              </ul>
-            </div>
+            {WAYS.map((w) => (
+              <div key={w.title}>
+                <h3 className={o.headline}>{w.title}</h3>
+                <ul role="list">
+                  {w.areas.map(area).map((a) => (
+                    <li key={a.title}>
+                      <h4 className={o.sub}>{a.title}</h4>
+                      <div>
+                        <p className={o.body}>{a.text}</p>
+                        <p className={o.small}>
+                          {list(a.items)}. <span>{a.tools.join(", ")}</span>
+                        </p>
+                      </div>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
           </div>
           <div className={s.fit}>
-            <h3>Not the right fit if you want</h3>
-            <ul role="list">
+            <h3 className={o.sub}>Not the right fit if you want</h3>
+            <ul role="list" className={o.body}>
               {CRO.notFor.map((n, i) => (
                 <li key={i}>{n}</li>
               ))}
+              <li>
+                <Link href="/guides/landing-page-optimization">How we decide what is worth testing</Link>
+              </li>
             </ul>
-            <p>
-              <Link href="/guides/landing-page-optimization">How we decide what is worth testing</Link>
-            </p>
           </div>
         </div>
-      </section>
+      </Room>
     </Shell>
   );
 }

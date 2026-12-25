@@ -65,8 +65,6 @@
   color: var(--e-ink-2);
   font-size: 12px;
   font-weight: 600;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
 }
 .hypothesis {
   margin: 0 0 14px;
