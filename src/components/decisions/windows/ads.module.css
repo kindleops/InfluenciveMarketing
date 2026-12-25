@@ -357,6 +357,21 @@ table.table tr[data-off] td {
     display: none;
   }
 }
+/* With the text at one and a half times its size or more, the table has the window to itself, so its last column is read. */
+@container scene (min-width: 601px) and (max-width: 37rem) {
+  .body {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .side,
+  .filter {
+    display: none;
+  }
+  .table th {
+    line-height: 1.2;
+    vertical-align: bottom;
+    white-space: normal;
+  }
+}
 @container scene (max-width: 600px) {
   .body {
     grid-template-columns: minmax(0, 1fr);

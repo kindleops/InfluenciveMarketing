@@ -14,8 +14,8 @@
   --pace-d: 0.8;
   /* How much larger than itself the software is drawn. */
   --z: 1.25;
-  /* Heights are in rem: a reader's larger text makes the software taller instead of cutting it. */
-  --st-h: 28.25rem;
+  /* A film is as tall as what it shows (heights.ts): one height for all its scenes. In rem: a reader's larger text makes the software taller instead of cutting it. */
+  --st-h: var(--fit-wide, 28.25rem);
   /* The card beside a window, as a share of the scene, and the sky between them. */
   --st-aside: min(30%, 16.875rem);
   --st-gap: 14px;
@@ -46,7 +46,7 @@
 /* A narrower window takes more lines for the same words, so it is a little taller. */
 @media (min-width: 721px) and (max-width: 1179px) {
   .stage {
-    --st-h: 30.75rem;
+    --st-h: var(--fit-small, 30.75rem);
   }
 }
 /* Here a card stands under the window's corner, and both need their height. */
@@ -55,11 +55,9 @@
     --st-h: 35rem;
   }
 }
-/* An upright tablet has the height for the whole of a window. */
-@media (min-width: 721px) and (max-width: 979px) and (min-height: 1000px) {
-  .stage,
-  .stage:has(.view[data-aside]) {
-    --st-h: 37.25rem;
+@media (min-width: 721px) and (max-width: 979px) {
+  .stage[data-fit][data-fit] {
+    --st-h: var(--fit-tablet);
   }
 }
 /* In a hand the film is most of a screen: a chart keeps its height, a list its rows. */
@@ -514,7 +512,15 @@
     margin: 12px 14px 0;
   }
 }
+@media (max-width: 720px) {
+  .stage[data-fit][data-fit] {
+    --st-h: var(--fit-hand);
+  }
+}
 @media (max-width: 360px) {
+  .stage[data-fit][data-fit] {
+    --st-h: var(--fit-narrow);
+  }
   .stage:has([data-comments]) {
     --st-h: 40rem;
   }

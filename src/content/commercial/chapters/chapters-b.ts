@@ -130,7 +130,7 @@ export const chaptersB: ChapterSet = {
       title: "Seller budget kept away from cheap buyer forms",
       body: [
         "Buyer searches come in volume, often a year or more before anyone moves, and the portals are bidding on every one. People asking what their house would sell for, or who should list it, are far fewer, and each is worth more.",
-        "Halsetter runs the two as separate campaigns, each with its own budget, landing pages and follow-up, so a flood of low-cost buyer form fills never quietly spends the money set aside for sellers.",
+        "Halsetter runs the two as separate campaigns, each with its own budget, landing pages and follow-up, so a flood of low-cost buyer form fills never spends the money set aside for sellers.",
       ],
       visual: {
         type: "route",
@@ -387,7 +387,7 @@ export const chaptersB: ChapterSet = {
       kicker: "Every send",
       title: "Opt-outs, addresses and authentication under every email",
       body: [
-        "CAN-SPAM requires an opt-out that works and is honored within ten business days, a real postal address and honest subject lines, and responsibility stays with the brokerage when an agent or a vendor does the sending. Gmail and Yahoo expect bulk senders to authenticate the domain and offer one-click unsubscribe.",
+        "CAN-SPAM requires an opt-out that works and is honored within ten business days, a real postal address and truthful subject lines, and responsibility stays with the brokerage when an agent or a vendor does the sending. Gmail and Yahoo expect bulk senders to authenticate the domain and offer one-click unsubscribe.",
         "Virginia’s license law wants the brokerage named, and listing copy inside an email gets the same fair housing read as an ad.",
       ],
       visual: {
@@ -999,13 +999,13 @@ export const chaptersB: ChapterSet = {
       ],
       visual: {
         type: "ledger",
-        title: "Example week · product events and ad platforms",
+        title: "Twelve weeks · product events and ad platforms",
         columns: ["Product", "Platforms"],
         rows: [
           { item: "Sign-ups", left: "1,920", right: "Not sent" },
           { item: "Identity verified", left: "1,480", right: "1,480" },
-          { item: "First deposit", left: "1,020", right: "1,020" },
-          { item: "First transaction", left: "812", right: "812" },
+          { item: "First deposit", left: "1,210", right: "1,210" },
+          { item: "First transaction", left: "922", right: "922" },
           {
             item: "Deposit amount",
             left: "Kept",

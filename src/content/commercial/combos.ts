@@ -101,7 +101,7 @@ export const comboPages: ComboPage[] = [
     primaryQuery: "healthcare seo agency",
     updated: "2026-12-25",
     lead:
-      "Patients search in two modes: trying to understand a symptom, and trying to find someone nearby who treats it. Healthcare SEO has to serve both, under a stricter standard of accuracy than almost any other field.",
+      "Patients search in two modes: trying to understand a symptom, and trying to find someone nearby who treats it. Healthcare SEO has to serve both searches, under a stricter standard of accuracy than almost any other field.",
     angle: [
       "Google’s search quality guidelines group health with finance and safety as “Your Money or Your Life” topics, where poor information can cause real harm, and they put heavy weight on demonstrated expertise. For a practice or health system, that translates into medical content written or reviewed by named clinicians, credentials visible on the page, a date of last clinical review, and no claim the organization couldn’t stand behind in an exam room.",
       "The searches that fill appointment books are usually local: “pediatric dentist near me”, “orthopedic urgent care”, a physician’s name. Those are won with location and provider pages, a well-maintained Google Business Profile for each site, consistent directory listings and reviews. Measurement carries its own constraint. HIPAA limits what health information can flow to analytics and ad platforms, so tracking has to be designed with the privacy team before a single tag goes live.",
@@ -413,7 +413,7 @@ export const comboPages: ComboPage[] = [
       "A store rarely loses sales in one place. Shoppers slip away on the product page, in the cart, at a delivery charge revealed too late and in a checkout that asks for too much. Each leak needs evidence before it gets a fix.",
     angle: [
       "Stores generate an unusual amount of behavioral data: product views, add-to-carts, each checkout step, every payment attempt. That makes it possible to pin down where shoppers drop, split by device and traffic source, before deciding what to change. And because the value sits in a few templates (product, collection, cart and checkout), one validated improvement applies across the entire catalog at once.",
-      "Two constraints shape the program. Traffic: many stores don’t have enough orders to detect small changes with statistical confidence in a reasonable window, so tests need to be bolder, run on high-traffic templates, or target an earlier step like add-to-cart. Platform: hosted checkouts limit what can be edited, which moves effort to the pages before them. On Shopify, checkout changes go through its extensibility tools rather than free-form code. And conversion rate is never the goal by itself; a discount pop-up can raise it while quietly eroding margin.",
+      "Two constraints shape the program. Traffic: many stores don’t have enough orders to detect small changes with statistical confidence in a reasonable window, so tests need to be bolder, run on high-traffic templates, or target an earlier step like add-to-cart. Platform: hosted checkouts limit what can be edited, which moves effort to the pages before them. On Shopify, checkout changes go through its extensibility tools rather than free-form code. And conversion rate is never the goal by itself; a discount pop-up can raise it while eroding margin.",
     ],
     priorities: [
       { title: "Funnel diagnosis by device and source", detail: "Step-by-step drop-off from analytics, session recordings and short on-site surveys, starting with mobile, where drop-off often looks different from desktop’s." },
@@ -449,7 +449,7 @@ export const comboPages: ComboPage[] = [
     primaryQuery: "ecommerce email marketing agency",
     updated: "2026-09-29",
     lead:
-      "Email is the channel a store owns outright, with no auction deciding who sees the message. Most of its revenue comes from automated flows triggered by what shoppers do, sent to a list kept healthy enough to reach the inbox.",
+      "Email is the channel a store owns outright, with no auction deciding who sees the message. Much of a store’s email revenue comes from automated flows triggered by what shoppers do, sent to a list kept healthy enough to reach the inbox.",
     angle: [
       "Flows do the steady work: welcome series, browse and cart abandonment, post-purchase, replenishment for products that run out, and win-back for customers who have gone quiet. They depend on product, order and customer data synced from Shopify or another platform into a tool like Klaviyo. The quality of that sync decides how specific each message can be, down to the right product, timing and next recommendation.",
       "Reaching the inbox is now a requirement, not a nice-to-have. Gmail and Yahoo expect bulk senders to authenticate their domains with SPF, DKIM and DMARC, offer one-click unsubscribe and keep spam complaints low. Blasting discount campaigns to the entire list every few days pushes complaints up and teaches customers to wait for a code. Segmenting by engagement and purchase behavior protects sender reputation and margin at the same time.",

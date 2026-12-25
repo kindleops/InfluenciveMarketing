@@ -5,13 +5,13 @@ import o from "@/components/optic/optic.module.css";
 import type { Photograph } from "@/components/optic/stills";
 import { Button } from "@/components/ui/Button";
 import s from "./page.module.css";
-import { keepWhole } from "./words";
+import { inTwo, keepWhole } from "./words";
 
 /*
  * The decision pages' opening: one sentence, a short paragraph and the way
  * in, beside a photograph of the page's object; then the film, in the next
- * room, on a plain ground. A page whose photograph is still to come opens on
- * the film itself, standing in the evening sky.
+ * room, on a plain ground, with the rest of a paragraph that ran long. A page whose photograph is still to come opens on
+ * the film itself.
  */
 
 export function Hero({
@@ -22,6 +22,7 @@ export function Hero({
   secondary,
   photo,
   film,
+  business,
   ground,
   children,
   id = "hero-title",
@@ -35,13 +36,16 @@ export function Hero({
   photo?: Photograph;
   /** What the film shows: the heading of its room. */
   film: string;
+  /** The invented business it is set at. */
+  business?: string;
   /** The film's own ground after a photograph: never the one of the room that follows it. */
   ground?: Ground;
   children: ReactNode;
   id?: string;
 }) {
   const trail = [{ name: "Home", path: "/" }, ...crumbs];
-  if (photo)
+  if (photo) {
+    const { first, rest } = inTwo(lead);
     return (
       <>
         <Opening
@@ -51,17 +55,18 @@ export function Hero({
           title={keepWhole(title)}
           long={title.length > 40}
           measure={13}
-          lead={lead}
+          lead={first}
           trail={trail}
           href={primary.href}
           action={primary.label}
           aside={secondary}
         />
-        <Film id={`${id}-film`} title={film} ground={ground}>
+        <Film id={`${id}-film`} title={film} lead={rest} business={business} ground={ground}>
           {children}
         </Film>
       </>
     );
+  }
   return (
     <section className={s.hero} aria-labelledby={id}>
       <div className={`${o.wrap} ${s.words}`}>
@@ -82,46 +87,33 @@ export function Hero({
                 </a>
               )}
             </div>
+            <p className={`${o.fine} ${s.note}`}>{said(business)}</p>
           </div>
         </div>
       </div>
-      <Scene>{children}</Scene>
+      <div className={s.scene}>{children}</div>
     </section>
   );
 }
 
 /** The film in the room after the opening, on a plain ground: what it shows, what it is, and the software itself down to the room's end. */
-export function Film({ id, title, ground = "void", children }: { id: string; title: string; ground?: Ground; children: ReactNode }) {
+export function Film({ id, title, lead, business, ground = "void", children }: { id: string; title: string; lead?: string; business?: string; ground?: Ground; children: ReactNode }) {
   return (
     <section className={`${o.room} ${s.film}`} data-ground={ground} aria-labelledby={id}>
       <div className={`${o.wrap} ${s.filmHead}`}>
         <h2 id={id} className={o.headline}>
           {keepWhole(title)}
         </h2>
-        <p className={`${o.fine} ${s.filmNote}`}>{NOTE}</p>
+        {lead && <p className={o.lede}>{lead}</p>}
+        <p className={o.small}>{said(business)}</p>
       </div>
       {children}
     </section>
   );
 }
 
-/* Every film is set at an invented business, and some show real software: said once, in view, at each. */
-const NOTE = "Example business, simulated data. Products named are illustrative; no integration, partnership or endorsement is implied.";
-
-/** The sky, the film standing in it, and the line that says what it is. */
-function Scene({ children }: { children: ReactNode }) {
-  return (
-    <>
-      <div className={s.scene}>
-        <div className={s.sky} aria-hidden="true" />
-        {children}
-      </div>
-      <div className={s.shore}>
-        <p className={`${o.wrap} ${s.note}`}>{NOTE}</p>
-      </div>
-    </>
-  );
-}
+/** Every film is set at an invented business, and some show real software: said once on the page, in view, here. */
+const said = (business?: string) => `${business ? `${business} is invented, and so are the figures on this page.` : "The businesses and figures in this demonstration are invented."} Product names belong to their owners.`;
 
 /**
  * How long a headline is, measured by the wider of its two lines when it is

@@ -67,42 +67,44 @@ export function Builder({
           </ul>
         </div>
         <div className={s.stageArea}>
-          <div className={phoneAt ? `${s.page} ${s.toPhone}` : s.page} style={{ ["--b" as string]: page.brand.color, ["--bi" as string]: page.brand.ink ?? "#fff", ...(phoneAt ? at(phoneAt, 620) : {}) }}>
-            <div className={s.pNav}>
-              <b>{page.brand.name}</b>
-              <span className={s.pLinks}>
-                {page.nav.map((n) => (
-                  <span key={n}>{n}</span>
-                ))}
-              </span>
-              <span className={s.pBtn}>{page.cta}</span>
-            </div>
-            <div className={s.pHero}>
-              <div>
-                <p className={s.pH1}>{page.h1}</p>
-                <p className={s.pSub}>{page.sub}</p>
-                <span className={s.pBtnBig}>{page.cta}</span>
+          <div className={phoneAt ? `${s.page} ${s.toPhone}` : s.page} style={{ ["--b" as string]: page.brand.color, ["--bi" as string]: page.brand.ink ?? "#fff", ...(phoneAt ? at(phoneAt, 760) : {}) }}>
+            <div className={s.sheet}>
+              <div className={s.pNav}>
+                <b>{page.brand.name}</b>
+                <span className={s.pLinks}>
+                  {page.nav.map((n) => (
+                    <span key={n}>{n}</span>
+                  ))}
+                </span>
+                <span className={s.pBtn}>{page.cta}</span>
               </div>
-              <div className={s.pVisual}>{page.visual}</div>
-            </div>
-            <div className={s.pBlocks}>
-              {page.blocks.map((b) => (
-                <div key={b.title}>
-                  <b>{b.title}</b>
-                  <span>{b.body}</span>
+              <div className={s.pHero}>
+                <div>
+                  <p className={s.pH1}>{page.h1}</p>
+                  <p className={s.pSub}>{page.sub}</p>
+                  <span className={s.pBtnBig}>{page.cta}</span>
                 </div>
-              ))}
-            </div>
-            <div className={`${s.pAdded} ${m.drop}`} style={at(drag.at, 420)}>
-              <p className={s.pAddedTitle}>{page.added.title}</p>
-              <div className={s.pCells}>
-                {page.added.cells.map((c, i) => (
-                  <div key={`${c.k} ${i}`} data-feature={i === 1 ? "" : undefined}>
-                    <span>{c.k}</span>
-                    <b>{c.v}</b>
-                    {c.note && <small>{c.note}</small>}
+                <div className={s.pVisual}>{page.visual}</div>
+              </div>
+              <div className={s.pBlocks}>
+                {page.blocks.map((b) => (
+                  <div key={b.title}>
+                    <b>{b.title}</b>
+                    <span>{b.body}</span>
                   </div>
                 ))}
+              </div>
+              <div className={`${s.pAdded} ${m.drop}`} style={at(drag.at, 420)}>
+                <p className={s.pAddedTitle}>{page.added.title}</p>
+                <div className={s.pCells}>
+                  {page.added.cells.map((c, i) => (
+                    <div key={`${c.k} ${i}`} data-feature={i === 1 ? "" : undefined}>
+                      <span>{c.k}</span>
+                      <b>{c.v}</b>
+                      {c.note && <small>{c.note}</small>}
+                    </div>
+                  ))}
+                </div>
               </div>
             </div>
           </div>

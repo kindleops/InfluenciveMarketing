@@ -25,7 +25,7 @@ export const useCasePages: UseCasePage[] = [
       lead: "A launch should show who wants the product, and why. We plan the positioning, assets, channels and measurement so you keep learning after the first week.",
     },
     situation: {
-      heading: "Most launches are planned around a date, not a question.",
+      heading: "Most launches are planned around a date.",
       body: [
         "The typical launch is built backward from a calendar. A page gets designed, an announcement email gets scheduled, ads are booked for the morning, and the team posts everywhere at once. The energy goes into making the day look busy. A week later the spike has faded, and nobody can say whether the product found its audience or simply had a loud morning.",
         "A launch is better understood as a sequence of questions. Who is this for? What problem do they already believe they have? What are they using instead today? What would make them try something new now, and what do they need to see before they commit? The plan should be designed to answer those quickly, with messaging tested before the date, channels chosen for where the buyer is, and tracking in place before the first visitor arrives.",
@@ -114,7 +114,7 @@ export const useCasePages: UseCasePage[] = [
       },
       {
         q: "Do you guarantee launch results?",
-        a: "No. Nobody can promise how a market will respond to a new product. We commit to a clear plan, fast measurement and honest reads on what the data says, so you can make good decisions quickly.",
+        a: "No. Nobody can promise how a market will respond to a new product. We commit to a clear plan, fast measurement and a plain account of what the data says, so you can make good decisions quickly.",
       },
     ],
     related: {
@@ -146,7 +146,7 @@ export const useCasePages: UseCasePage[] = [
       lead: "New platforms, redesigns and domain moves ask search engines to relearn your site. We map every URL, check the new build first, and watch it closely after launch.",
     },
     situation: {
-      heading: "A migration is an SEO event, whether you plan it as one or not.",
+      heading: "Every migration is an SEO event.",
       body: [
         "Moving to a new CMS, redesigning templates, merging domains or changing URL structure all ask search engines to rediscover and re-evaluate the site. Every URL that changes has to be matched to its new home. The signals attached to the old page, such as relevance, history and links from other sites, have to be passed on. And the new templates have to render content that search engines can actually read. When those steps are skipped, organic traffic can fall sharply and take months to come back, if it comes back at all.",
         "Most migration losses trace to a short list of causes: redirects that were never mapped or all point to the homepage, content cut or thinned during the redesign, noindex tags and robots rules from staging carried into production, internal links still pointing at old URLs, and JavaScript rendering that hides content from crawlers. Every one of them is preventable, and every one is far cheaper to catch before launch than after.",
@@ -162,7 +162,7 @@ export const useCasePages: UseCasePage[] = [
       {
         title: "Content lost in the redesign",
         detail:
-          "New designs often trim copy, merge pages or drop sections that were quietly earning search traffic. Headings, body copy and internal links on high-traffic pages should be compared old against new before anything ships.",
+          "New designs often trim copy, merge pages or drop sections that were earning search traffic. Headings, body copy and internal links on high-traffic pages should be compared old against new before anything ships.",
       },
       {
         title: "Staging settings shipped to production",
@@ -383,7 +383,7 @@ export const useCasePages: UseCasePage[] = [
       lead: "There are only a few possible causes, and each leaves its own mark in the data. We work through them in order, then fix the one that did it.",
     },
     situation: {
-      heading: "Diagnose first. Most damage comes from fixing the wrong thing.",
+      heading: "Most damage comes from fixing the wrong thing.",
       body: [
         "When organic traffic falls, the instinct is to act: rewrite content, change title tags, prune pages, disavow links. Acting before diagnosing usually makes things worse. The changes pile on top of an unknown cause, and it becomes harder to tell what’s happening or whether anything you did helped.",
         "The possible causes are few, and they look different in the data. A tracking change shows up in analytics but not in Search Console. A technical regression tends to hit specific templates or directories from a specific date that lines up with a release. An algorithm update usually coincides with a confirmed update window and affects page types unevenly. Seasonality repeats in the same weeks of previous years. And a change in the search results themselves, whether more ads, AI-generated answers or new result features, can cut clicks while rankings hold steady.",
@@ -431,7 +431,7 @@ export const useCasePages: UseCasePage[] = [
       {
         title: "Test the hypotheses",
         detail:
-          "Crawl affected sections for status codes, noindex tags, canonicals, rendering and internal links; inspect sample URLs in Search Console. Review the current results for lost queries: who ranks now, and which features appeared. For quality-related declines, compare affected pages honestly with what now ranks.",
+          "Crawl affected sections for status codes, noindex tags, canonicals, rendering and internal links; inspect sample URLs in Search Console. Review the current results for lost queries: who ranks now, and which features appeared. For quality-related declines, compare affected pages with what now ranks.",
       },
       {
         title: "Fix, annotate and monitor",
@@ -500,7 +500,7 @@ export const useCasePages: UseCasePage[] = [
       lead: "New capital raises expectations overnight. We settle positioning and measurement first and test channels one by one, so the money goes to what has been shown to work.",
     },
     situation: {
-      heading: "Capital changes the question from “does it work” to “does it repeat.”",
+      heading: "After the raise, growth has to repeat.",
       body: [
         "A funding round resets expectations for marketing almost immediately. The plan presented to investors assumes a growth rate that the founder-led motion of referrals, the founders’ network and early outbound probably can’t deliver on its own. There’s pressure to hire quickly, spend quickly and show a pipeline curve that matches the deck.",
         "The teams that use the capital well tend to do a few unglamorous things first. They sharpen positioning so it holds up with buyers who have never heard of the company or met the founders. They build measurement that connects spend to pipeline and revenue before scaling spend. They run structured channel tests to find what’s repeatable, rather than committing a year of budget to one bet. And they shape the team around what the tests reveal, instead of hiring a full department on day one.",
@@ -533,7 +533,7 @@ export const useCasePages: UseCasePage[] = [
       {
         title: "Weeks 1–4: Positioning and baseline",
         detail:
-          "Interview recent customers and lost deals, sharpen the category and core message, and audit the website, CRM and analytics. The output is a positioning framework and an honest map of what’s measurable today.",
+          "Interview recent customers and lost deals, sharpen the category and core message, and audit the website, CRM and analytics. The output is a positioning framework and a map of what’s measurable today.",
       },
       {
         title: "Weeks 3–8: Measurement foundation",
@@ -618,7 +618,7 @@ export const useCasePages: UseCasePage[] = [
       lead: "Your team knows things no outside partner can. We add the specialists and hours it is missing, work in its tools, and leave it able to carry on without us.",
     },
     situation: {
-      heading: "Your team knows the business. It can’t cover every specialty.",
+      heading: "No small team can cover every specialty.",
       body: [
         "In-house marketing teams carry knowledge no agency can replicate: the product, the customers, the history of what’s been tried and the internal relationships that get things done. What they rarely have is depth in every specialty the plan now demands, from technical SEO and paid media at scale to marketing automation, analytics engineering, brand and web design. And few have the capacity to take on a major project while keeping day-to-day programs running.",
         "The usual answer is hiring, which is slow and hard to justify for skills needed part of the time. The usual alternative, handing a channel to an agency, often creates a parallel team with its own reporting, its own priorities and knowledge that leaves when the contract ends.",

@@ -23,7 +23,7 @@ export default function UseCasesHub() {
       hour="daybreak"
       demo={USE_CASES_HUB}
       still={(path) => `case-${path.split("/").pop()}`}
-      close={{ title: "In the middle of one of these now?", body: "Tell us where things stand and what has to happen first.", href: "/start?from=/use-cases" }}
+      close={{ title: "Tell us where things stand", body: "What has happened, what has to happen first, and by when.", href: "/start?from=/use-cases" }}
     />
   );
 }

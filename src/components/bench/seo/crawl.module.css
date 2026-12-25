@@ -447,3 +447,26 @@
     animation: none;
   }
 }
+
+/* A contrast theme takes the colors away, so each state has a shape: a ring is read, the highlight is a problem, a solid dot is fixed. */
+@media (forced-colors: active) {
+  .dot,
+  .legend li::before {
+    box-sizing: border-box;
+    border: 2px solid CanvasText;
+    background: Canvas;
+    box-shadow: none;
+    forced-color-adjust: none;
+  }
+  .node[data-state="issue"] .dot,
+  .legend li[data-k="issue"]::before {
+    border-color: Highlight;
+    background: Highlight;
+    box-shadow: none;
+  }
+  .node[data-state="fixed"] .dot,
+  .legend li[data-k="fixed"]::before {
+    background: CanvasText;
+    box-shadow: none;
+  }
+}

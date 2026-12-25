@@ -3,10 +3,11 @@ import { notFound } from "next/navigation";
 import { Chapters } from "@/components/decisions/chapters/Chapters";
 import { COMBO_DEMOS } from "@/components/decisions/defs/combos";
 import { Flagship } from "@/components/decisions/flagship/Flagship";
-import { groundAfter, hourOf } from "@/components/decisions/material/direction";
+import { groundsOf, hourOf } from "@/components/decisions/material/direction";
 import { Hero } from "@/components/decisions/page/Hero";
-import { Asks, Block, Lists } from "@/components/decisions/page/Lower";
+import { Asks, Pair } from "@/components/decisions/page/Lower";
 import { Kept, Page } from "@/components/decisions/page/Page";
+import { HEIGHTS } from "@/components/decisions/stage/heights";
 import { Stage } from "@/components/decisions/stage/Stage";
 import { Close } from "@/components/optic/Optic";
 import { INDUSTRY_STILL, photograph } from "@/components/optic/stills";
@@ -35,10 +36,10 @@ import { pageMetadata } from "@/seo/site";
  *      short film in the software it is done in, set at a fictional
  *      business in the industry (components/decisions/defs/combos). The
  *      service sets the hour of the sky it stands in.
- *   2. The service's own instrument, where there is one, set at that business.
- *   3. Why the service changes here: three chapters, each with its picture
+ *   2. Why the service changes here: three chapters, each with its picture
  *      (content/commercial/chapters), and what gets measured.
- *   4. Where we start and what goes wrong, side by side.
+ *   3. The service's own instrument, where there is one, set at that business.
+ *   4. Where we start, and the mistakes we see.
  *   5. Questions, every page this one leads on to, and the close.
  *
  * Kept from the page this replaces: metadata and canonical, the Service,
@@ -103,8 +104,8 @@ export default async function ComboLanding({ params }: Props) {
   const industryWord = sentence(ind.name);
   const serviceWord = sentence(service.name, true);
   const chapters = CHAPTERS[`${c.service}/${c.industry}`];
-  // The rooms below take turns, starting from the ground the instrument ends on.
-  const [first, second] = groundAfter(c.service);
+  // The rooms take turns with the grounds the instrument begins and ends on.
+  const ground = groundsOf(c.service);
   const angleTitle = `What changes about ${SERVICE_IN_WORDS[c.service] ?? sentence(service.name)} for ${INDUSTRY_IN_WORDS[c.industry] ?? industryWord}`;
   const close = comboClose(c.service, c.industry);
 
@@ -129,15 +130,26 @@ export default async function ComboLanding({ params }: Props) {
           primary={{ label: "Start a project", href: start }}
           secondary={{ label: "Where we start", href: "#priorities" }}
           photo={photograph(INDUSTRY_STILL[c.industry])}
-          ground="porcelain"
+          business={demo.identity?.name}
+          ground={ground.film}
         >
           <Stage
             id="demo"
             scenes={demo.scenes}
             identity={demo.identity}
             label={demo.label}
+            fit={HEIGHTS[path]}
           />
         </Hero>
+
+        <Chapters
+          id="angle"
+          ground={ground.angle}
+          title={angleTitle}
+          prose={c.angle}
+          chapters={chapters}
+          measures={c.measures}
+        />
 
         <Kept>
           <Flagship
@@ -147,30 +159,15 @@ export default async function ComboLanding({ params }: Props) {
           />
         </Kept>
 
-        <Chapters
-          id="angle"
-          ground={first}
-          title={angleTitle}
-          prose={c.angle}
-          chapters={chapters}
-          measures={c.measures}
+        <Pair
+          id="priorities"
+          ground={ground.after}
+          main={{ title: "Where we start", items: c.priorities }}
+          side={{ title: "Mistakes we see", items: c.pitfalls }}
         />
 
-        <Block
-          id="priorities"
-          ground={second}
-          title="First steps and common mistakes"
-        >
-          <Lists
-            lists={[
-              { title: "Where we start", items: c.priorities },
-              { title: "What goes wrong", items: c.pitfalls },
-            ]}
-          />
-        </Block>
-
         <Asks
-          ground={first}
+          ground={ground.last}
           faqs={c.faqs}
           groups={[
             {

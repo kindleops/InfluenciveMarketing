@@ -280,7 +280,7 @@ export const solutionPages: SolutionPage[] = [
       },
       {
         q: "What do you need from our sales team?",
-        a: "Agreement on what a good lead looks like, honest feedback on the leads they get and reliable CRM updates. A short, regular review between marketing and sales does more for lead quality than any single campaign change.",
+        a: "Agreement on what a good lead looks like, frank feedback on the leads they get and reliable CRM updates. A short, regular review between marketing and sales does more for lead quality than any single campaign change.",
       },
       {
         q: "Should we gate our content?",
@@ -410,7 +410,7 @@ export const solutionPages: SolutionPage[] = [
       lead: "We combine clean tracking, CRM data and controlled tests, and turn them into decisions about where the next dollar goes.",
     },
     outcome:
-      "A measurement setup the leadership team trusts: consistent tracking across site, product and CRM; an attribution view that fits your sales motion; periodic incrementality tests that check what the model claims; and a regular review where budget moves on the evidence. Marketing, sales and finance look at the same numbers and argue about strategy instead of data. Where the numbers are uncertain, the reporting says so rather than hiding it.",
+      "A measurement setup the leadership team trusts. It has consistent tracking across site, product and CRM, an attribution view that fits your sales motion, periodic incrementality tests that check what the model claims, and a regular review where budget moves on the evidence. Marketing, sales and finance look at the same numbers and argue about strategy instead of data. Where the numbers are uncertain, the reporting says so rather than hiding it.",
     signs: [
       "Ad platforms together claim more conversions than you actually had",
       "Finance doesn’t trust marketing’s numbers, and budget meetings stall on them",

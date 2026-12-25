@@ -22,7 +22,7 @@ export default function AlternativesHub() {
       entries={entries}
       demo={ALTERNATIVES_HUB}
       still={(path) => `alternatives-${path.split("/").pop()}`}
-      close={{ title: "Not sure which route fits?", body: "Tell us what you have today and what isn’t working, and we’ll say which route we’d take in your position, even when it isn’t us.", href: "/start?need=unsure&from=/alternatives", cta: "Get a straight answer" }}
+      close={{ title: "Tell us what isn’t working today", body: "We’ll say which route we’d take in your position, even when it isn’t us.", href: "/start?need=unsure&from=/alternatives", cta: "Get a straight answer" }}
     />
   );
 }

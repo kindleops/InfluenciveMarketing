@@ -65,7 +65,7 @@ export const chaptersC: ChapterSet = {
       title: "Influence that a last-click report never sees",
       body: [
         "A controller reads three guides over a month, forwards one to the operations manager, and books a demo from a branded search. Last-click analytics credits the search, and the content looks idle.",
-        "The honest measures follow the path instead: pipeline from opportunities whose contacts read a guide before the first call, a free-text “How did you hear about us?” field on the demo form, and how often reps send a piece inside an open deal.",
+        "Better measures follow the path instead: pipeline from opportunities whose contacts read a guide before the first call, a free-text “How did you hear about us?” field on the demo form, and how often reps send a piece inside an open deal.",
       ],
       visual: {
         type: "journey",
@@ -641,7 +641,7 @@ export const chaptersC: ChapterSet = {
       title: "What Google and Meta let a clinic’s ads do",
       body: [
         "Both major platforms treat health as sensitive. Google’s personalized advertising policy bars targeting or remarketing based on health conditions, and some services, addiction treatment among them, need LegitScript certification before ads run. Meta forbids ads that assert or imply the viewer has a condition.",
-        "Since early 2025 Meta has also stopped many health advertisers from optimizing toward leads and purchases. What remains is search intent, location, schedule and honest creative, which for most clinics is plenty.",
+        "Since early 2025 Meta has also stopped many health advertisers from optimizing toward leads and purchases. What remains is search intent, location, schedule and accurate creative, which for most clinics is plenty.",
       ],
       visual: {
         type: "rulebook",

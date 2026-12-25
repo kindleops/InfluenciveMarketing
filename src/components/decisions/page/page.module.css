@@ -1,9 +1,8 @@
 /*
  * The decision pages: the family's scale and its three hours of light, and
- * the opening (Hero.tsx). The words on the dark, the sky beginning under
- * them, and the page's film standing in that sky at the page's full width
- * with its foot on the horizon. The film's own styles are in
- * ../stage/stage.module.css, the lower page's in ./lower.module.css.
+ * the opening (Hero.tsx): the words, and the page's film under them at the
+ * page's full width, its foot cut by the room's end. The film's own styles
+ * are in ../stage/stage.module.css, the lower page's in ./lower.module.css.
  */
 
 /* ---- The family ---------------------------------------------------------- */
@@ -186,69 +185,30 @@
 .opening.opening h1 {
   --t-display: min(clamp(2.5rem, 1.1rem + 3.3vw, 4.875rem), 13.2vw);
 }
+@media (min-width: 70em) and (max-width: 80em) {
+  .opening.opening h1 {
+    --t-display: 4.5vw;
+  }
+}
 /* The film's own room: a plain ground, and the software cut by its end. */
 .film.film {
   padding-bottom: 0;
   overflow: clip;
 }
 .filmHead {
-  display: grid;
-  gap: 1rem var(--gap);
   margin-bottom: clamp(2rem, 1.4rem + 2.2vw, 3.5rem);
 }
-.filmNote {
-  max-width: 34em;
-}
-@media (min-width: 60em) {
-  .filmHead {
-    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-    align-items: end;
-  }
-  .filmNote {
-    margin-bottom: 0.5rem;
-  }
+.filmHead p {
+  margin-top: 0.9rem;
+  text-wrap: pretty;
 }
 
-/* ---- The film, and the sky it stands in ---------------------------------- */
+/* ---- The film where there is no photograph yet ---------------------------- */
 .scene {
-  position: relative;
   margin-top: clamp(1.75rem, 1.2rem + 1.4vw, 2.75rem);
 }
-.sky {
-  position: absolute;
-  inset: -13rem 0 0;
-  z-index: -1;
-  overflow: hidden;
-  pointer-events: none;
-  background:
-    radial-gradient(74% var(--sun-h) at var(--sun) 100% in oklab, rgb(var(--sky-4)) 0%, rgb(var(--sky-3) / 0.94) 24%, rgb(var(--sky-3) / 0) 100%),
-    linear-gradient(180deg in oklab, var(--ground) 0%, rgb(var(--sky-0)) 20%, rgb(var(--sky-1)) 38%, rgb(var(--sky-2)) var(--mid), rgb(var(--sky-5)) 100%);
-}
-@supports not (background: linear-gradient(in oklab, #000, #fff)) {
-  .sky {
-    background:
-      radial-gradient(74% var(--sun-h) at var(--sun) 100%, rgb(var(--sky-4)) 0%, rgb(var(--sky-3) / 0.94) 24%, rgb(var(--sky-3) / 0) 100%),
-      linear-gradient(180deg, var(--ground) 0%, rgb(var(--sky-0)) 20%, rgb(var(--sky-1)) 38%, rgb(var(--sky-2)) var(--mid), rgb(var(--sky-5)) 100%);
-  }
-}
-.sky::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  opacity: 0.13;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.95' numOctaves='2' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 1.6 -0.92'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-}
-
-/* ---- The ground in front ------------------------------------------------- */
-.shore {
-  position: relative;
-  padding-block: 1.5rem clamp(3.5rem, 2.5rem + 3vw, 5.5rem);
-  background: linear-gradient(180deg in oklab, color-mix(in oklab, rgb(var(--sky-2)) 26%, #0a0910) 0%, color-mix(in oklab, rgb(var(--sky-1)) 12%, #0a0910) 3.5rem, var(--ground) 11rem);
-}
 .note {
-  color: var(--ink-3);
-  font-size: var(--t-fine);
-  line-height: 1.5;
+  margin-top: 1rem;
 }
 
 /* In a hand the way in stays on one line, and nothing stands far from the film. */

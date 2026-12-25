@@ -60,7 +60,7 @@ export const chaptersA: ChapterSet = {
       kicker: "Stock that moves",
       title: "Sold-out and discontinued, decided in advance",
       body: [
-        "A store’s catalog never holds still. Pans sell out before the holidays, colors get retired, new sizes arrive as variants. Dealing with each change by hand means a page that ranked quietly vanishes the week its product runs out.",
+        "A store’s catalog never holds still. Pans sell out before the holidays, colors get retired, new sizes arrive as variants. Dealing with each change by hand means a page that ranked vanishes the week its product runs out.",
         "So the rules come first. A sold-out product keeps its page, with a restock date and similar items beside it. A discontinued one redirects to the closest match still for sale. And manufacturer text is replaced with original detail, which gives each product page a reason to rank.",
       ],
       visual: {
@@ -198,7 +198,7 @@ export const chaptersA: ChapterSet = {
       title: "A test plan signed before the first visitor arrives",
       body: [
         "Many stores lack the orders to detect a small change in a sensible time. So tests are bolder, run on the busiest templates or measure an earlier step such as add-to-cart, and the sample size comes from real traffic before launch.",
-        "Results are read on revenue per visitor and margin, through full weekly cycles. A discount pop-up can lift conversion rate while quietly cutting profit on every order.",
+        "Results are read on revenue per visitor and margin, through full weekly cycles. A discount pop-up can lift conversion rate while cutting profit on every order.",
       ],
       visual: {
         type: "annotate",
@@ -499,10 +499,10 @@ export const chaptersA: ChapterSet = {
       },
     },
     {
-      kicker: "Three honest jobs",
+      kicker: "Three jobs",
       title: "From organic test to paid ad, counted in orders",
       body: [
-        "Organic reach rises and falls without warning, so a store’s own posts do three jobs honestly: test which creative makes people stop scrolling, stay close to repeat buyers, and hand the winners to paid social as Meta partnership ads or TikTok Spark Ads.",
+        "Organic reach rises and falls without warning, so a store’s own posts do three jobs: test which creative makes people stop scrolling, stay close to repeat buyers, and hand the winners to paid social as Meta partnership ads or TikTok Spark Ads.",
         "The scorecard is the store’s own: orders from tagged links, purchases inside TikTok Shop, creator codes redeemed, and buyers who answer the post-purchase survey with “I saw it on social”.",
       ],
       visual: {

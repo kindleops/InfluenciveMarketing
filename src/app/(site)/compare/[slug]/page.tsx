@@ -7,6 +7,7 @@ import { Asks, Block, Lists, Passage, Table } from "@/components/decisions/page/
 import { Page } from "@/components/decisions/page/Page";
 import { PaidModel } from "@/components/decisions/page/PaidModel";
 import lower from "@/components/decisions/page/lower.module.css";
+import { HEIGHTS } from "@/components/decisions/stage/heights";
 import { Stage } from "@/components/decisions/stage/Stage";
 import { Whole } from "@/components/decisions/page/words";
 import { Close } from "@/components/optic/Optic";
@@ -78,8 +79,8 @@ export default async function ComparePage({ params }: Props) {
       <JsonLd data={articleLd({ title: p.metaTitle, description: p.metaDescription, path, published: p.updated, updated: p.updated })} />
       <JsonLd data={breadcrumbLd([{ name: "Home", path: "/" }, ...trail])} />
       <Page hour="nightfall">
-        <Hero crumbs={trail} title={p.hero.title} lead={p.hero.lead} primary={{ label: "See the comparison", href: "#compare" }} secondary={{ label: "Skip to our view", href: "#verdict" }} film={demo.film} photo={decisionStill("compare", p.slug)}>
-          <Stage id="demo" scenes={demo.scenes} label={demo.label} />
+        <Hero crumbs={trail} title={p.hero.title} lead={p.hero.lead} primary={{ label: "See the comparison", href: "#compare" }} secondary={{ label: "Our view", href: "#verdict" }} film={demo.film} photo={decisionStill("compare", p.slug)}>
+          <Stage id="demo" scenes={demo.scenes} label={demo.label} fit={HEIGHTS[path]} />
         </Hero>
 
         <Block id="compare" ground="porcelain" title={<><Whole>{upperFirst(inSentence(a.name))}</Whole> and <Whole>{inSentence(b.name)},</Whole> criterion by criterion</>}>
@@ -124,7 +125,7 @@ export default async function ComparePage({ params }: Props) {
           ]}
         />
 
-        <Close title="Still weighing it up?" lead="Tell us about the business and what you’re deciding between. We’ll give you our honest read, including when the answer isn’t us." href={start} action="Get a straight answer" />
+        <Close title="Tell us what you’re deciding between" lead="We’ll tell you what we would choose in your position, including when the answer isn’t us." href={start} action="Get a straight answer" />
       </Page>
     </>
   );

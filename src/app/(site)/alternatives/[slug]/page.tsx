@@ -6,6 +6,7 @@ import { Hero } from "@/components/decisions/page/Hero";
 import { Asks, Block, Passage, Rows, Table, unstopped } from "@/components/decisions/page/Lower";
 import { Page } from "@/components/decisions/page/Page";
 import lower from "@/components/decisions/page/lower.module.css";
+import { HEIGHTS } from "@/components/decisions/stage/heights";
 import { Stage } from "@/components/decisions/stage/Stage";
 import { Close } from "@/components/optic/Optic";
 import o from "@/components/optic/optic.module.css";
@@ -62,7 +63,7 @@ export default async function AlternativesPage({ params }: Props) {
       <JsonLd data={breadcrumbLd([{ name: "Home", path: "/" }, ...trail])} />
       <Page>
         <Hero crumbs={trail} title={p.hero.title} lead={p.hero.lead} primary={{ label: "See options", href: "#options" }} secondary={{ label: "How to decide", href: "#decide" }} film={demo.film} photo={decisionStill("alternatives", p.slug)}>
-          <Stage id="demo" scenes={demo.scenes} label={demo.label} />
+          <Stage id="demo" scenes={demo.scenes} label={demo.label} fit={HEIGHTS[path]} />
         </Hero>
 
         <Block id="replacing" ground="porcelain" title={unstopped(p.replacing.heading)}>
@@ -92,7 +93,7 @@ export default async function AlternativesPage({ params }: Props) {
           ]}
         />
 
-        <Close title="Not sure which route fits?" lead="Tell us what you have today and what isn’t working. We’ll tell you which route we’d take in your position, even when it isn’t us." href={start} action="Get a straight answer" />
+        <Close title="Tell us what isn’t working today" lead="We’ll tell you which route we’d take in your position, even when it isn’t us." href={start} action="Get a straight answer" />
       </Page>
     </>
   );

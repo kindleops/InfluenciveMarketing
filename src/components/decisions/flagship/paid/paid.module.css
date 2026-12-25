@@ -112,6 +112,18 @@
 .terms {
   color: inherit;
 }
+/* From week to week the sentence runs to one line, two or three. An unseen copy of the longest one holds the place. */
+.now {
+  display: grid;
+}
+.now > *,
+.now::after {
+  grid-area: 1 / 1;
+}
+.now::after {
+  content: attr(data-longest) "\a0\a0" / "";
+  visibility: hidden;
+}
 .drive {
   display: flex;
   justify-content: flex-end;
@@ -156,7 +168,7 @@
   align-self: center;
 }
 /* In a reader's larger text it takes a second line before it leaves a phone's screen. */
-@media (max-width: 760px) {
+@media (max-width: 47.5em) {
   .watch {
     max-width: 100%;
     padding-block: 6px;
@@ -926,17 +938,24 @@
 
 /* ---- The ledger and the weave --------------------------------------------------------------------- */
 
+/* The room above the first week. A length, so the script that draws the cloth reads it in pixels at any size of text. */
+@property --season-lead {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 64px;
+}
+
 .ledger,
 .river {
   --tall: 512px;
-  --lead: 64px;
+  --season-lead: max(64px, 4rem);
   --least-thread: 44px;
 }
 .ledger {
   grid-area: ledger;
 }
 .ledgerHead {
-  height: var(--lead);
+  height: var(--season-lead);
   display: flex;
   align-items: flex-end;
   justify-content: space-between;
@@ -1058,7 +1077,7 @@
 .river {
   grid-area: river;
   position: relative;
-  height: calc(var(--lead) + var(--tall));
+  height: calc(var(--season-lead) + var(--tall));
   margin-right: calc(-1 * var(--bleed));
 }
 .weave {
@@ -1221,7 +1240,7 @@
 .river::before {
   content: "";
   position: absolute;
-  inset: var(--lead) 0 auto;
+  inset: var(--season-lead) 0 auto;
   height: var(--tall);
 }
 .keyMark[data-open] {
@@ -1231,7 +1250,7 @@
 
 /* ---- Tablet -------------------------------------------------------------------------------------------------- */
 
-@media (max-width: 1100px) {
+@media (max-width: 68.75em) {
   .root {
     --wall: 700px;
   }
@@ -1241,7 +1260,7 @@
   }
   .ledger,
   .river {
-    --lead: 88px;
+    --season-lead: max(88px, 5.5rem);
   }
   .ledgerHead {
     display: block;
@@ -1275,7 +1294,7 @@
 
 /* ---- Phone: the wall stands on its side; the threads run down beside the ledger ------------------------------------ */
 
-@media (max-width: 760px) {
+@media (max-width: 47.5em) {
   .site {
     flex-wrap: wrap;
   }
@@ -1297,10 +1316,6 @@
   }
   .verdict {
     min-height: 4.2em;
-  }
-  /* Its longest sentence runs to three lines: the wall below stays where it is from week to week. */
-  .week {
-    min-height: calc(1.5rem + 2 * 1.2em);
   }
   .drive > button {
     width: 100%;
@@ -1434,7 +1449,7 @@
   .ledger,
   .river {
     --tall: 256px;
-    --lead: 84px;
+    --season-lead: max(84px, 5.25rem);
     --least-thread: 12px;
   }
   .ledgerHead {
@@ -1474,7 +1489,31 @@
   }
 }
 /* The last four weeks, and the rest when asked for; with no script, all of them. */
-@media (max-width: 760px) and (scripting: enabled) {
+/* Text at one and a half times its size or more on a phone: the ledger takes the whole width, its rows as tall as their words. */
+@media (max-width: 18em) {
+  .loom {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "wall" "desk" "ledger" "more";
+  }
+  .river {
+    display: none;
+  }
+  .ledger,
+  .ledgerHead,
+  .weeks,
+  .weeks li,
+  .weeks button {
+    height: auto;
+  }
+  .weeks {
+    background: none;
+  }
+  .weeks button {
+    padding: 0.5rem 0;
+    border-top: 1px solid var(--a-line);
+  }
+}
+@media (max-width: 47.5em) and (scripting: enabled) {
   .ledger,
   .river {
     --fold: 4;
@@ -1490,7 +1529,7 @@
   }
   .river:has(> svg) {
     height: auto;
-    min-height: calc(var(--lead) + var(--tall));
+    min-height: calc(var(--season-lead) + var(--tall));
   }
   .more {
     grid-area: more;
@@ -1498,7 +1537,7 @@
     margin-top: 14px;
   }
 }
-@media (max-width: 760px) and (scripting: none) {
+@media (max-width: 47.5em) and (scripting: none) {
   .ledger,
   .river {
     --tall: 768px;

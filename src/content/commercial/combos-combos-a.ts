@@ -97,7 +97,7 @@ export const combosA: ComboPage[] = [
     lead:
       "A patient choosing a dentist for a cleaning looks at the map. A patient weighing implants or aligners reads the website, often for weeks, and compares several practices before asking for a consult.",
     angle: [
-      "Dental SEO earns most where the decision is long and the fee is high. Implants, full-arch cases, clear aligners, veneers, sleep apnea appliances and sedation are researched in depth: what the visits involve, how long healing takes, what changes the cost, whether insurance pays anything. A procedure page that answers those questions honestly, reviewed by the dentist who does the work, keeps a patient reading on the practice’s own site instead of a national publisher’s.",
+      "Dental SEO earns most where the decision is long and the fee is high. Implants, full-arch cases, clear aligners, veneers, sleep apnea appliances and sedation are researched in depth: what the visits involve, how long healing takes, what changes the cost, whether insurance pays anything. A procedure page that answers those questions plainly, reviewed by the dentist who does the work, keeps a patient reading on the practice’s own site instead of a national publisher’s.",
       "Dental advertising has its own rules. Many state dental boards limit the word “specialist” to dentists trained in one of the twelve specialties recognized by the National Commission on Recognition of Dental Specialties and Certifying Boards, and implant dentistry and cosmetic dentistry are not among them. Boards differ, so a general dentist who places implants says exactly that and checks the state’s rule before using the word. Claims such as “painless” have to be true and provable under the FTC Act, and before-and-after photos need the patient’s written HIPAA authorization.",
       "Measurement carries the same care. Online scheduling and contact forms are where advertising pixels most easily pick up health information, so the tracking is designed with the practice’s privacy officer before conversions are counted.",
     ],
@@ -157,7 +157,7 @@ export const combosA: ComboPage[] = [
       },
       {
         q: "Can we show before-and-after photos?",
-        a: "With the patient’s written authorization under HIPAA, and with captions that describe the case honestly. Photos should be the practice’s own work; borrowed or retouched images can breach both board rules and the FTC’s standard for truthful advertising.",
+        a: "With the patient’s written authorization under HIPAA, and with captions that describe the case accurately. Photos should be the practice’s own work; borrowed or retouched images can breach both board rules and the FTC’s standard for truthful advertising.",
       },
       {
         q: "Do our dentists need to write the pages?",

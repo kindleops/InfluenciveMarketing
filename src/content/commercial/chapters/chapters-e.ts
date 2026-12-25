@@ -585,7 +585,7 @@ export const chaptersE: ChapterSet = {
       },
     },
     {
-      kicker: "Honest praise",
+      kicker: "Earned praise",
       title: "Creator visits and reviews that hold up",
       body: [
         "Hosting a food creator for free is a material connection under the FTC’s Endorsement Guides, so their post must say so plainly, and Instagram’s paid partnership label puts that disclosure on screen.",

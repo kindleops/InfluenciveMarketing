@@ -307,7 +307,7 @@ export const combosD: ComboPage[] = [
     faqs: [
       {
         q: "Can we post patient before-and-after photos?",
-        a: "Yes, with the patient’s written HIPAA authorization for marketing that names social media, kept on file, and captions that describe the treatment honestly. Your state dental board may add rules on advertising results, and the photos should be your own work.",
+        a: "Yes, with the patient’s written HIPAA authorization for marketing that names social media, kept on file, and captions that describe the treatment accurately. Your state dental board may add rules on advertising results, and the photos should be your own work.",
       },
       {
         q: "How should we reply to a negative review?",

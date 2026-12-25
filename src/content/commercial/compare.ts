@@ -301,7 +301,7 @@ export const comparePages: ComparePage[] = [
     faqs: [
       {
         q: "Can a full-service agency really be good at everything?",
-        a: "Rarely equally. Ask to meet the person who leads each discipline you’d use, look at recent work in each one, and ask which parts are subcontracted. The honest ones will tell you where they’re strongest.",
+        a: "Rarely equally. Ask to meet the person who leads each discipline you’d use, look at recent work in each one, and ask which parts are subcontracted. The good ones will tell you where they’re strongest.",
       },
       {
         q: "How do we stop several specialist agencies from double-counting results?",
@@ -363,7 +363,7 @@ export const comparePages: ComparePage[] = [
       { criterion: "Cost predictability", a: "Predictable per month; the total depends on how long it runs", b: "Predictable for the whole job, as long as the scope holds" },
       { criterion: "Changing priorities", a: "Easy: priorities can shift within the agreed capacity", b: "Harder: a new idea usually means new scope and a new estimate" },
       { criterion: "Fit for compounding work", a: "Strong: continuity lets testing and optimization build on themselves", b: "Weak: the work stops at handoff, and so does the learning" },
-      { criterion: "Fit for work with a finish line", a: "Can drift; without milestones a retainer quietly becomes maintenance", b: "Strong: clear deliverables and a date to hold everyone to" },
+      { criterion: "Fit for work with a finish line", a: "Can drift; without milestones a retainer becomes maintenance", b: "Strong: clear deliverables and a date to hold everyone to" },
       { criterion: "Commitment", a: "Ongoing, usually with a notice period", b: "Ends at delivery; continuing is a fresh decision" },
       { criterion: "Risk of paying for idle time", a: "Real when priorities are unclear or approvals are slow", b: "Low: you pay for what’s delivered" },
     ],
@@ -481,7 +481,7 @@ export const comparePages: ComparePage[] = [
       },
       {
         q: "How do a fractional CMO and an agency work together?",
-        a: "The CMO sets goals, budget and the scorecard; the agency proposes how to hit them and does the work. A regular cadence of planning and reporting keeps both honest. It works best when the CMO is involved in choosing the agency and the agency knows who has final say.",
+        a: "The CMO sets goals, budget and the scorecard; the agency proposes how to hit them and does the work. A regular cadence of planning and reporting keeps both accountable. It works best when the CMO is involved in choosing the agency and the agency knows who has final say.",
       },
       {
         q: "When should we replace a fractional CMO with a full-time hire?",

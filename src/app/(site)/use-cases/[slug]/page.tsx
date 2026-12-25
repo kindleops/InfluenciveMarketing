@@ -2,9 +2,11 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { USE_CASE_DEMOS } from "@/components/decisions/defs/use-cases";
 import { Checklist } from "@/components/decisions/page/Checklist";
+import { CASE_HEADS } from "@/components/decisions/page/heads";
 import { Hero } from "@/components/decisions/page/Hero";
-import { Asks, Block, Lists, Passage, unstopped } from "@/components/decisions/page/Lower";
+import { Asks, Block, Pair, Passage, unstopped } from "@/components/decisions/page/Lower";
 import { Page } from "@/components/decisions/page/Page";
+import { HEIGHTS } from "@/components/decisions/stage/heights";
 import { Stage } from "@/components/decisions/stage/Stage";
 import { Close } from "@/components/optic/Optic";
 import { decisionStill } from "@/components/optic/stills";
@@ -49,6 +51,7 @@ export default async function UseCaseLanding({ params }: Props) {
   if (!p) notFound();
   const demo = USE_CASE_DEMOS[p.slug];
   if (!demo) throw new Error(`No demonstration for /use-cases/${p.slug}`);
+  const heads = CASE_HEADS[p.slug] ?? { plan: "How we would run it", checklist: "What to have in place" };
   const path = `/use-cases/${p.slug}`;
   const trail = [
     { name: "Use cases", path: "/use-cases" },
@@ -62,24 +65,17 @@ export default async function UseCaseLanding({ params }: Props) {
       <JsonLd data={serviceLd({ name: p.name, description: p.metaDescription, path, serviceType: p.name })} />
       <JsonLd data={breadcrumbLd([{ name: "Home", path: "/" }, ...trail])} />
       <Page hour="daybreak">
-        <Hero crumbs={trail} title={p.hero.title} lead={p.hero.lead} primary={{ label: "Start a project", href: start }} secondary={{ label: "The checklist", href: "#checklist" }} film={demo.film} photo={decisionStill("case", p.slug)}>
-          <Stage id="demo" scenes={demo.scenes} identity={demo.identity} label={demo.label} />
+        <Hero crumbs={trail} title={p.hero.title} lead={p.hero.lead} primary={{ label: "Start a project", href: start }} secondary={{ label: "The checklist", href: "#checklist" }} film={demo.film} business={demo.identity?.name} photo={decisionStill("case", p.slug)}>
+          <Stage id="demo" scenes={demo.scenes} identity={demo.identity} label={demo.label} fit={HEIGHTS[path]} />
         </Hero>
 
         <Block id="situation" ground="porcelain" beside title={unstopped(p.situation.heading)}>
           <Passage text={p.situation.body} />
         </Block>
 
-        <Block id="plan" ground="void" title="Common mistakes, and our plan">
-          <Lists
-            lists={[
-              { title: "What goes wrong", items: p.risks },
-              { title: "How we’d run it", items: p.plan.map((x) => ({ ...x, title: untimed(x.title) })) },
-            ]}
-          />
-        </Block>
+        <Pair id="plan" ground="void" turn main={{ title: heads.plan, items: p.plan.map((x) => ({ ...x, title: untimed(x.title) })) }} side={{ title: "What goes wrong", items: p.risks }} />
 
-        <Block id="checklist" ground="porcelain" title="What done looks like">
+        <Block id="checklist" ground="porcelain" title={heads.checklist}>
           <Checklist items={p.checklist} storageKey={`use-case:${p.slug}`} done="done" wide />
         </Block>
 
@@ -92,7 +88,7 @@ export default async function UseCaseLanding({ params }: Props) {
           ]}
         />
 
-        <Close title="In the middle of this now?" lead="Tell us where things stand. A person will read it and reply with what they’d do first." href={start} />
+        <Close title="Tell us where things stand" lead="A person will read it and reply with what they’d do first." href={start} />
       </Page>
     </>
   );

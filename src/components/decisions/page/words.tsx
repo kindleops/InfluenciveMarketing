@@ -15,6 +15,15 @@ export function sentence(t: string): ReactNode {
   );
 }
 
+/**
+ * A long first paragraph in two: what the opening says beside its picture
+ * (whole sentences, fifty letters or more), and what is read with the film.
+ */
+export function inTwo(text: string, most = 200): { first: string; rest?: string } {
+  const end = text.length > most ? text.slice(50).search(/(?<!\b(?:vs|U\.S|Dr|Mr|St|Co|Inc))[.?!] (?=[A-Z“])/) : -1;
+  return end < 0 ? { first: text } : { first: text.slice(0, 51 + end), rest: text.slice(52 + end) };
+}
+
 /** Keeps hyphenated words (multi-location) from breaking at the hyphen; the text is unchanged. */
 export function keepWhole(t: string): ReactNode {
   return t.split(/(\S+-\S+)/).map((part, i) =>

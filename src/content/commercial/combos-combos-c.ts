@@ -16,7 +16,7 @@ export const combosC: ComboPage[] = [
     primaryQuery: "healthcare website design",
     updated: "2026-12-24",
     lead:
-      "Patients choosing a specialist check three things on the website: whether the doctor takes their insurance, whether they are seeing new patients, and how soon. A healthcare site that answers those from live data gets the appointment.",
+      "Patients choosing a specialist check three things on the website: whether the doctor takes their insurance, whether they are seeing new patients, and how soon. A healthcare site that answers all three from live data gets the appointment.",
     angle: [
       "The provider directory is the center of a medical group’s site and the hardest part to keep true. Physicians join and leave, close their panels to new patients, add a clinic day at a second location or stop taking a plan, and a directory typed by hand falls behind within months. Built from the same provider records the group keeps for credentialing and scheduling, each profile shows board certification, the conditions and procedures the physician treats, the locations and days they see patients, the plans accepted and whether they are taking new patients, and it changes when the record changes. Search engines read those profiles too, with Physician markup tied to each location.",
       "A health website also carries duties a retail site does not. HHS’s Section 504 rule makes WCAG 2.1 AA the standard for the websites and apps of providers that receive HHS funding, Medicaid included; HHS moved the compliance dates back in 2026, which buys time rather than an exemption. The Section 1557 rule asks covered providers to post a notice that free language assistance is available, in English and in at least the fifteen languages most spoken in their state, the website included. And HHS’s guidance on tracking technologies still covers patient portals and the forms patients fill in, where a tag can tell an ad platform what was entered. A federal court in 2024 vacated the part about visits to public condition pages, though state health privacy laws and the FTC look at the same data. Scheduling, forms and portal links are built with the privacy officer, and patient PDFs give way to accessible pages and forms.",
@@ -95,7 +95,7 @@ export const combosC: ComboPage[] = [
     primaryQuery: "contractor website design",
     updated: "2026-12-18",
     lead:
-      "A homeowner with a leaking roof or a dead furnace looks at two or three contractors’ websites on a phone, often standing in the problem. The one that shows its license, its real work and a way to book in a minute gets the job.",
+      "A homeowner with a leaking roof or a dead furnace looks at two or three contractors’ websites on a phone, often standing in the problem. The contractor whose site shows a license, real work and a way to book in a minute gets the job.",
     angle: [
       "Home service sites are judged in seconds on a phone. The visitor wants the trade and the town confirmed, a number they can tap, a sign the company is licensed and insured, photographs of real jobs rather than stock, and either a price range or a clear way to get one. Behind that, the site’s structure decides what the business gets more of: a page for each job worth chasing (roof replacement, storm repair, gutters, skylights) and a page for each town a crew actually works in, with jobs done there, instead of one services page that lists everything.",
       "Licensing rules reach the website. California requires a contractor’s license number in all advertising, and its contractors board counts websites and online listings as advertising; Florida and other states set similar rules for licensed trades. Warranty claims have to match the written warranty, and financing offers have to carry the lender’s terms. The site also has to hand work to the field: online booking that writes into ServiceTitan, Jobber or Housecall Pro with the job type, the address and the homeowner’s photos, so nobody in the office retypes web forms into the schedule.",
@@ -126,7 +126,7 @@ export const combosC: ComboPage[] = [
       {
         title: "Stock photos of someone else’s roof",
         detail:
-          "Homeowners notice, and so do review sites. Photos from your own jobs, with your trucks and crews in the shot, persuade more and are the honest choice.",
+          "Homeowners notice, and so do review sites. Photos from your own jobs, with your trucks and crews in the shot, persuade more, and they show the work you did.",
       },
       {
         title: "A form that emails the office",
@@ -253,7 +253,7 @@ export const combosC: ComboPage[] = [
     primaryQuery: "healthcare ppc",
     updated: "2026-12-24",
     lead:
-      "Healthcare ads run under rules most advertisers never meet: no audiences built on health, no patient details in conversions, and no copy that implies the viewer is ill. What is left is search intent, each clinic’s location and capacity, and honest creative.",
+      "Healthcare ads run under rules most advertisers never meet: no audiences built on health, no patient details in conversions, and no copy that implies the viewer is ill. What is left is search intent, each clinic’s location and capacity, and creative that claims only what is true.",
     angle: [
       "Both major platforms treat health as sensitive. Google’s personalized advertising policy bars targeting or remarketing on the basis of health conditions, so a list of people who read the knee pain page can’t be used, and some services, addiction treatment among them, need LegitScript certification before ads run at all. Meta’s advertising standards forbid ads that assert or imply a viewer has a medical condition, and since early 2025 Meta has stopped many health advertisers from optimizing toward lower-funnel events such as leads and purchases. What remains is search intent, location, schedule and creative, which for most clinics is a great deal.",
       "Measurement is designed before the campaigns. HHS has warned providers that pixels on scheduling pages and portals can send protected health information to ad platforms, and although a federal court vacated part of that guidance in 2024, what a patient types into a booking or check-in form is still protected. The setup we propose, for your counsel to approve, is a server-side event saying a check-in or appointment happened, keyed to the ad click and carrying no reason for the visit, through vendors that sign a business associate agreement where one is required.",

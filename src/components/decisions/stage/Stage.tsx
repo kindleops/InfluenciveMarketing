@@ -1,6 +1,7 @@
 "use client";
 
 import { createContext, useCallback, useContext, useEffect, useId, useRef, useState, type CSSProperties, type KeyboardEvent, type ReactNode } from "react";
+import type { Fit } from "./heights";
 import s from "./stage.module.css";
 
 /*
@@ -72,6 +73,8 @@ function settle(stage: Element) {
   }
 }
 
+const FITS = ["wide", "small", "tablet", "hand", "narrow"] as const;
+
 type Ctx = { active: string; run: boolean; still: boolean; token: number; rest: boolean };
 const StageContext = createContext<Ctx>({ active: "", run: false, still: true, token: 0, rest: false });
 export const useStage = () => useContext(StageContext);
@@ -81,6 +84,7 @@ export function Stage({
   scenes,
   identity,
   label,
+  fit,
 }: {
   id: string;
   scenes: StageScene[];
@@ -88,6 +92,8 @@ export function Stage({
   identity?: { mark: string; name: string; line?: string; color?: string };
   /** The region's name for assistive technology. */
   label: string;
+  /** How tall the film is at five widths, measured on its own scenes (heights.ts). */
+  fit?: Fit;
 }) {
   const [index, setIndex] = useState(0);
   const [playing, setPlaying] = useState(false);
@@ -248,6 +254,8 @@ export function Stage({
         data-still={still ? "" : undefined}
         data-started={seen ? "" : undefined}
         data-bare={identity ? undefined : ""}
+        data-fit={fit ? "" : undefined}
+        style={fit && (Object.fromEntries(FITS.map((k, i) => [`--fit-${k}`, `${fit[i] / 16}rem`])) as CSSProperties)}
       >
         <div className={s.bar}>
           {identity && (

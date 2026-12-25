@@ -2,13 +2,14 @@ import type { Chapter } from "@/content/commercial/chapters/types";
 import { Room, type Ground } from "@/components/optic/Optic";
 import o from "@/components/optic/optic.module.css";
 import { Passage } from "../page/Lower";
+import { Tuck } from "../page/Tuck";
 import { Drawing } from "./Drawings";
 import { InView } from "./InView";
 import s from "./chapters.module.css";
 
 /*
- * Why a service changes in an industry: a title, three chapters, then what
- * gets measured. Content: src/content/commercial/chapters; a page without
+ * Why a service changes in an industry: a quiet line that says so, three
+ * chapters under headings of their own, then what gets measured. Content: src/content/commercial/chapters; a page without
  * chapters makes the same case in prose.
  *
  * The three chapters are set in three ways: the drawing to the right of its
@@ -22,7 +23,7 @@ export function Chapters({ id, title, ground, prose, chapters, measures }: { id:
   return (
     <Room id={id} ground={ground} aria-labelledby={`${id}-title`}>
       <div className={o.wrap}>
-        <h2 id={`${id}-title`} className={`${o.headline} ${s.title}`}>
+        <h2 id={`${id}-title`} className={chapters ? o.lede : o.headline}>
           {title}
         </h2>
         {chapters ? (
@@ -31,7 +32,7 @@ export function Chapters({ id, title, ground, prose, chapters, measures }: { id:
               {chapters.map((c, k) => (
                 <li key={c.title} className={s.chapter} data-visual={c.visual.type} data-place={PLACE[k % 3]}>
                   <div className={s.text}>
-                    <h3 className={o.title}>{c.title}</h3>
+                    <h3 className={o.headline}>{c.title}</h3>
                     <div>
                       {c.body.map((p, i) => (
                         <p key={p.slice(0, 40)} className={o.body}>
@@ -47,7 +48,6 @@ export function Chapters({ id, title, ground, prose, chapters, measures }: { id:
                 </li>
               ))}
             </ol>
-            <p className={`${o.fine} ${s.stated}`}>The drawings are examples, made for an invented business.</p>
           </>
         ) : (
           <div className={s.chapters}>
@@ -55,12 +55,13 @@ export function Chapters({ id, title, ground, prose, chapters, measures }: { id:
           </div>
         )}
         <div className={s.measures}>
-          <h3 className={o.title}>What we measure</h3>
-          <ul role="list">
-            {measures.map((m) => (
-              <li key={m}>{m}</li>
-            ))}
-          </ul>
+          <Tuck id={`${id}-measures`} title="What we measure" className={o.title}>
+            <ul role="list">
+              {measures.map((m) => (
+                <li key={m}>{m}</li>
+              ))}
+            </ul>
+          </Tuck>
         </div>
       </div>
     </Room>

@@ -10,6 +10,8 @@ import s from "./lower.module.css";
  */
 export function Checklist({ items, storageKey, label, done, wide }: { items: string[]; storageKey: string; label?: string; done: string; wide?: boolean }) {
   const [ticked, setTicked] = useState<boolean[]>(() => items.map(() => false));
+  // In a hand the list begins with four lines; the rest come on request.
+  const [all, setAll] = useState(items.length < 6);
   useEffect(() => {
     try {
       const saved = JSON.parse(localStorage.getItem(`decisions:${storageKey}`) ?? "null");
@@ -35,7 +37,7 @@ export function Checklist({ items, storageKey, label, done, wide }: { items: str
           {ticked.filter(Boolean).length} of {items.length} {done}
         </p>
       </div>
-      <ul role="list" data-wide={wide ? "" : undefined}>
+      <ul role="list" data-wide={wide ? "" : undefined} data-short={all ? undefined : ""}>
         {items.map((it, i) => (
           <li key={it}>
             <label>
@@ -48,6 +50,19 @@ export function Checklist({ items, storageKey, label, done, wide }: { items: str
           </li>
         ))}
       </ul>
+      {!all && (
+        <button
+          type="button"
+          className={s.showAll}
+          onClick={(e) => {
+            const fifth = e.currentTarget.parentElement?.querySelectorAll("input")[4];
+            setAll(true);
+            requestAnimationFrame(() => fifth?.focus());
+          }}
+        >
+          Show all {items.length}
+        </button>
+      )}
     </div>
   );
 }

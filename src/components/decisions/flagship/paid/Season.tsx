@@ -31,6 +31,15 @@ const toMoves = (d: Draft): Move[] => [
 
 const num = ["none", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve"];
 const plural = (n: number, u: Account["unit"]) => `${n.toLocaleString("en-US")} ${n === 1 ? u.one : u.many}`;
+const budgeted = (a: Account, room: number) => `${money(a.budget)} to spend. Room for ${plural(room, a.unit)}.`;
+/** About how wide a line runs, in letters: enough to find the widest of twelve. */
+const wide = (line: string) => [...line].reduce((n, c) => n + (/[iljtfr1.,:;’ ]/.test(c) ? 0.5 : /[mwMW]/.test(c) ? 1.5 : 1), 0);
+/** What the week brings: said by the account, or read off its demand against the week before. */
+const moodOf = (a: Account, w: number) => {
+  const { brings, demand } = a.weeks[w];
+  const before = w > 0 ? a.weeks[w - 1].demand : demand;
+  return brings ?? (demand > before + 0.03 ? "Demand is rising" : demand < before - 0.03 ? "Demand is easing" : "A steady week");
+};
 const cap1 = (t: string) => t[0].toUpperCase() + t.slice(1);
 
 /** What a Monday's moves amounted to, for the visitor's own weeks. */
@@ -118,7 +127,7 @@ export function Season({ a, who }: { a: Account; who: { mark: string; name: stri
     if (!el) return;
     const read = () => {
       const cs = getComputedStyle(el);
-      setSize({ w: Math.max(80, Math.round(el.getBoundingClientRect().width)), tall: parseFloat(cs.getPropertyValue("--tall")) || 528, least: parseFloat(cs.getPropertyValue("--least-thread")) || 44, lead: parseFloat(cs.getPropertyValue("--lead")) || 64, fold: parseInt(cs.getPropertyValue("--fold")) || 0 });
+      setSize({ w: Math.max(80, Math.round(el.getBoundingClientRect().width)), tall: parseFloat(cs.getPropertyValue("--tall")) || 528, least: parseFloat(cs.getPropertyValue("--least-thread")) || 44, lead: parseFloat(cs.getPropertyValue("--season-lead")) || 64, fold: parseInt(cs.getPropertyValue("--fold")) || 0 });
     };
     read();
     const ro = new ResizeObserver(read);
@@ -244,7 +253,7 @@ export function Season({ a, who }: { a: Account; who: { mark: string; name: stri
     if (!box || !seg) return;
     e.preventDefault();
     take();
-    const tall = matchMedia("(max-width: 760px)").matches;
+    const tall = matchMedia("(max-width: 47.5em)").matches;
     const least = parseFloat(getComputedStyle(wall.current!).getPropertyValue("--least"));
     const n = a.lines.length + 1;
     const per = a.budget / ((tall ? box.height : box.width) - least * n);
@@ -282,9 +291,9 @@ export function Season({ a, who }: { a: Account; who: { mark: string; name: stri
   const folded = size.fold > 0 && !all;
   const drawn = folded ? rows.slice(0, size.fold) : rows;
   const count = folded ? size.fold : Math.max(YOURS, rows.length);
-  const before = shownWeek > 0 ? a.weeks[shownWeek - 1].demand : wk.demand;
-  const mood = wk.brings ?? (wk.demand > before + 0.03 ? "Demand is rising" : wk.demand < before - 0.03 ? "Demand is easing" : "A steady week");
+  const mood = moodOf(a, shownWeek);
   const room = roomIn(a, shownWeek);
+  const longest = useMemo(() => a.weeks.map((_, w) => `${moodOf(a, w)}. ${budgeted(a, roomIn(a, w))}`).reduce((x, y) => (wide(y) > wide(x) ? y : x)), [a]);
   const hint = done ? "Four weeks run. Every one of them can be opened below." : "The house ran the first eight weeks. Move the money, or run it as it stands.";
   const n = a.lines.length + 1;
 
@@ -303,9 +312,11 @@ export function Season({ a, who }: { a: Account; who: { mark: string; name: stri
               <span className={s.count}>
                 Week {shownWeek + 1} of {WEEKS}, {wk.on}
               </span>
-              <span className={s.mood}>{mood}.</span>{" "}
-              <span className={s.terms}>
-                {past != null || done ? `${money(shown.spent)} spent, ${plural(shown.booked, a.unit)}.` : `${money(a.budget)} to spend. Room for ${plural(room, a.unit)}.`}
+              <span className={s.now} data-longest={longest}>
+                <span>
+                  <span className={s.mood}>{mood}.</span>{" "}
+                  <span className={s.terms}>{past != null || done ? `${money(shown.spent)} spent, ${plural(shown.booked, a.unit)}.` : budgeted(a, room)}</span>
+                </span>
               </span>
             </h3>
             <div className={s.drive}>

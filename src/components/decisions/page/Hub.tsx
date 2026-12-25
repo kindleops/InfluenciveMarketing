@@ -6,6 +6,7 @@ import { breadcrumbLd, collectionLd } from "@/seo/jsonld";
 import type { Entry } from "@/seo/registry";
 import type { Demo } from "../defs/types";
 import type { Hour } from "../material/direction";
+import { HEIGHTS } from "../stage/heights";
 import { Stage } from "../stage/Stage";
 import { Film, Hero } from "./Hero";
 import { Block, Index } from "./Lower";
@@ -49,7 +50,7 @@ export function DecisionsHub({
     const photo = photograph(still(x.href));
     return photo ? [{ ...x, ...photo }] : [];
   });
-  const stage = <Stage id="demo" scenes={demo.scenes} label={demo.label} />;
+  const stage = <Stage id="demo" scenes={demo.scenes} label={demo.label} fit={HEIGHTS[path]} />;
   return (
     <>
       <JsonLd data={collectionLd({ name, description: lead, path, items: entries.map((e) => ({ name: e.title, path: e.path })) })} />

@@ -6,7 +6,7 @@ import { pageMetadata } from "@/seo/site";
 
 export const metadata: Metadata = pageMetadata({
   title: "Compare",
-  description: "Honest comparisons of the choices behind marketing investment: SEO or PPC, agency or in-house, freelancers, specialists, retainers and fractional leaders.",
+  description: "Comparisons of the choices behind marketing investment: SEO or PPC, agency or in-house, freelancers, specialists, retainers and fractional leaders.",
   path: "/compare",
 });
 
@@ -23,7 +23,7 @@ export default function CompareHub() {
       hour="nightfall"
       demo={COMPARE_HUB}
       still={(path) => `compare-${path.split("/").pop()}`}
-      close={{ title: "Still weighing it up?", body: "Tell us what you’re deciding between and what matters most to you. The honest answer is sometimes not an agency.", href: "/start?need=unsure&from=/compare", cta: "Get a straight answer" }}
+      close={{ title: "Tell us what you’re deciding between", body: "And what matters most to you. The answer is sometimes not an agency.", href: "/start?need=unsure&from=/compare", cta: "Get a straight answer" }}
     />
   );
 }

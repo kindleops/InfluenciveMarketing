@@ -26,6 +26,12 @@ export const hourOf = (service: string): Hour => HOURS[service] ?? "dusk";
 
 /** Services whose own instrument ends in a light room, so the room after it is dark. */
 const LIGHT = new Set(["content-marketing", "email-marketing", "marketing-analytics", "marketing-automation"]);
+/** Services whose instrument begins in a light room, so the chapters before it are dark. */
+const DAY = new Set(["content-marketing"]);
 
-/** The two grounds the rooms under the instrument take in turn. */
-export const groundAfter = (service: string): [Ground, Ground] => (LIGHT.has(service) ? ["void", "porcelain"] : ["porcelain", "void"]);
+/** The grounds of a service-by-industry page, in the order of its rooms: the film, the chapters, the instrument (its own), then what follows. */
+export const groundsOf = (service: string): Record<"film" | "angle" | "after" | "last", Ground> => {
+  const [film, angle]: [Ground, Ground] = DAY.has(service) ? ["porcelain", "void"] : ["void", "porcelain"];
+  const [after, last]: [Ground, Ground] = LIGHT.has(service) ? ["void", "porcelain"] : ["porcelain", "void"];
+  return { film, angle, after, last };
+};

@@ -5,6 +5,7 @@ import o from "@/components/optic/optic.module.css";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { faqLd } from "@/seo/jsonld";
 import s from "./lower.module.css";
+import { Tuck } from "./Tuck";
 import { keepWhole } from "./words";
 
 /*
@@ -46,7 +47,7 @@ export function Passage({ text }: { text: string[] }) {
   const rest = [text[0].slice(first.length).trim(), ...text.slice(1)].filter(Boolean);
   return (
     <div className={s.passage}>
-      <p className={first.length > 90 ? s.opens : o.title}>{first}</p>
+      <p className={first.length > 90 ? s.opens : o.title}>{first.length > 90 ? first : unstopped(first)}</p>
       <div>
         {rest.map((p) => (
           <p key={p.slice(0, 40)} className={o.body}>
@@ -58,10 +59,11 @@ export function Passage({ text }: { text: string[] }) {
   );
 }
 
+type Plain = { title: string; items: string[] };
 export type List = { title: string; items: (string | { title: string; detail: string })[] };
 
 /** Two lists that belong together, both open and each under its own name: side by side at a desk, one after the other in a hand. */
-export function Lists({ lists }: { lists: [List, List] }) {
+export function Lists({ lists }: { lists: [Plain, Plain] }) {
   return (
     <div className={s.lists}>
       {lists.map((l) => (
@@ -74,16 +76,69 @@ export function Lists({ lists }: { lists: [List, List] }) {
   );
 }
 
-/** A list in rows: a line each, or a name and its explanation. */
-export function Rows({ items }: { items: List["items"] }) {
+/**
+ * Two lists of unequal weight: the main one, its names in large type, and
+ * beside it a smaller one. Each has a heading of its own, so the room needs
+ * none over them. In a hand the smaller waits behind its heading, and so
+ * does the main one where it only counts things off (`brief`).
+ */
+export function Pair({ id, ground, main, side, turn, brief }: { id: string; ground: Ground; main: List; side: List; /** The smaller list stands to the left. */ turn?: boolean; brief?: boolean }) {
+  const rows = <Rows items={main.items} large />;
   return (
-    <ul className={s.rows} role="list">
+    <Room id={id} ground={ground} aria-labelledby={`${id}-main-title`}>
+      <div className={`${o.wrap} ${s.pair}`} data-turn={turn ? "" : undefined}>
+        {brief ? (
+          <Tuck id={`${id}-main`} title={main.title} level="h2" className={o.headline}>
+            {rows}
+          </Tuck>
+        ) : (
+          <div>
+            <h2 id={`${id}-main-title`} className={o.headline}>
+              {main.title}
+            </h2>
+            {rows}
+          </div>
+        )}
+        <div className={s.second}>
+          <Tuck id={`${id}-side`} title={side.title} level="h2" className={o.title}>
+            <Rows items={side.items} />
+          </Tuck>
+        </div>
+      </div>
+    </Room>
+  );
+}
+
+/** A statement in the page's largest text, under the quiet line that asks for it, and the reasoning that follows. */
+export function Statement({ id, ask, text, children }: { id: string; ask: string; text: string; children?: ReactNode }) {
+  const first = firstSentence(text);
+  const rest = text.slice(first.length).trim();
+  return (
+    <div className={s.statement}>
+      <h2 id={`${id}-title`} className={o.lede}>
+        {ask}
+      </h2>
+      <p className={o.headline} data-long={first.length > 110 ? "" : undefined}>
+        {unstopped(first)}
+      </p>
+      <div>
+        {rest && <p className={o.lede}>{rest}</p>}
+        {children}
+      </div>
+    </div>
+  );
+}
+
+/** A list in rows: a line each, or a name and its explanation. */
+export function Rows({ items, large }: { items: List["items"]; large?: boolean }) {
+  return (
+    <ul className={s.rows} data-large={large ? "" : undefined} role="list">
       {items.map((it) =>
         typeof it === "string" ? (
           <li key={it}>{it}</li>
         ) : (
           <li key={it.title}>
-            <h4 className={o.sub}>{it.title}</h4>
+            <h3 className={large ? o.title : o.sub}>{it.title}</h3>
             <p className={o.body}>{it.detail}</p>
           </li>
         ),

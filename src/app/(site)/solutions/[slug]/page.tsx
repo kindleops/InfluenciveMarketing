@@ -2,12 +2,14 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { SOLUTION_DEMOS } from "@/components/decisions/defs/solutions";
 import { Checklist } from "@/components/decisions/page/Checklist";
+import { SOLUTION_PLAN } from "@/components/decisions/page/heads";
 import { Hero } from "@/components/decisions/page/Hero";
-import { Asks, Block, Lists, Passage, Steps } from "@/components/decisions/page/Lower";
+import { Asks, Block, Pair, Statement, Steps } from "@/components/decisions/page/Lower";
 import { Page } from "@/components/decisions/page/Page";
-import lower from "@/components/decisions/page/lower.module.css";
+import { HEIGHTS } from "@/components/decisions/stage/heights";
 import { Stage } from "@/components/decisions/stage/Stage";
-import { Close } from "@/components/optic/Optic";
+import { Close, Room } from "@/components/optic/Optic";
+import o from "@/components/optic/optic.module.css";
 import { decisionStill } from "@/components/optic/stills";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { breadcrumbLd, serviceLd } from "@/seo/jsonld";
@@ -20,7 +22,7 @@ import { pageMetadata } from "@/seo/site";
  *   1. The opening: the outcome, and the work as a short film in the tools
  *      it happens in, set at a fictional business
  *      (components/decisions/defs/solutions).
- *   2. The outcome, beside the signs a reader can tick.
+ *   2. The outcome in one large sentence, and the signs a reader can tick.
  *   3. The plan, every step open.
  *   4. What is delivered and what is tracked; questions; the close.
  *
@@ -60,29 +62,23 @@ export default async function SolutionLanding({ params }: Props) {
       <JsonLd data={serviceLd({ name: p.name, description: p.metaDescription, path, serviceType: p.name })} />
       <JsonLd data={breadcrumbLd([{ name: "Home", path: "/" }, ...trail])} />
       <Page>
-        <Hero crumbs={trail} title={p.hero.title} lead={p.hero.lead} primary={{ label: "Start a project", href: start }} secondary={{ label: "See the plan", href: "#plan" }} film={demo.film} photo={decisionStill("solution", p.slug)}>
-          <Stage id="demo" scenes={demo.scenes} identity={demo.identity} label={demo.label} />
+        <Hero crumbs={trail} title={p.hero.title} lead={p.hero.lead} primary={{ label: "Start a project", href: start }} secondary={{ label: "See the plan", href: "#plan" }} film={demo.film} business={demo.identity?.name} photo={decisionStill("solution", p.slug)}>
+          <Stage id="demo" scenes={demo.scenes} identity={demo.identity} label={demo.label} fit={HEIGHTS[path]} />
         </Hero>
 
-        <Block id="outcome" ground="porcelain" title="What changes when it&rsquo;s done">
-          <div className={lower.lists}>
-            <Passage text={[p.outcome]} />
-            <Checklist items={p.signs} storageKey={`solution-signs:${p.slug}`} label="Signs you need this" done="apply to you" />
+        <Room id="outcome" ground="porcelain" aria-labelledby="outcome-title">
+          <div className={o.wrap}>
+            <Statement id="outcome" ask="What changes when it’s done" text={p.outcome}>
+              <Checklist items={p.signs} storageKey={`solution-signs:${p.slug}`} label="Signs you need this" done="apply to you" />
+            </Statement>
           </div>
-        </Block>
+        </Room>
 
-        <Block id="plan" ground="void" beside title="How we get from here to there">
+        <Block id="plan" ground="void" beside title={SOLUTION_PLAN[p.slug] ?? "How we would do it"}>
           <Steps steps={p.plan} />
         </Block>
 
-        <Block id="deliverables" ground="porcelain" title="What you get, and what we track">
-          <Lists
-            lists={[
-              { title: "Deliverables", items: p.deliverables },
-              { title: "Measures", items: p.measures },
-            ]}
-          />
-        </Block>
+        <Pair id="deliverables" ground="porcelain" main={{ title: "What you get", items: p.deliverables }} side={{ title: "What we track", items: p.measures }} brief />
 
         <Asks
           ground="void"
@@ -93,7 +89,7 @@ export default async function SolutionLanding({ params }: Props) {
           ]}
         />
 
-        <Close title="Tell us what’s in the way." lead="A person reads every brief and replies with a view on where to start, before anyone talks scope." href={start} />
+        <Close title="Tell us what’s in the way" lead="A person reads every brief and replies with a view on where to start, before anyone talks scope." href={start} />
       </Page>
     </>
   );

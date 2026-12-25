@@ -2,7 +2,7 @@ import type { AlternativePage } from "./types";
 
 /**
  * Alternatives pages. Each lists realistic options — including ones that
- * aren't us — with honest tradeoffs. None of them claims we're the right
+ * aren't us — with its tradeoffs. None of them claims we're the right
  * answer for everyone, because we aren't.
  */
 export const alternativePages: AlternativePage[] = [
@@ -78,7 +78,7 @@ export const alternativePages: AlternativePage[] = [
     ],
     howToDecide: [
       "Start from the constraint. If nobody knows what to do, you need judgment first, from a senior hire or a fractional leader. If you know what to do but can’t get it done, you need capacity.",
-      "Be honest about duration. Work that fills a full week indefinitely usually justifies a hire. Work that comes in projects or bursts usually doesn’t.",
+      "Look at the duration. Work that fills a full week indefinitely usually justifies a hire. Work that comes in projects or bursts usually doesn’t.",
       "Count the coordination cost. The cheapest option per hour is often the most expensive in management time.",
       "Keep ownership inside. Whatever you choose, someone internal should own the goals, and your company should own the accounts, data and creative files.",
       "Pick the option that makes the next step easier. Most companies move through several of these models, so choose one that documents its work and hands over cleanly.",
@@ -243,7 +243,7 @@ export const alternativePages: AlternativePage[] = [
       lead: "Website builders are the right tool for many businesses. When the site’s job outgrows them there are several ways forward, from using the builder better to a custom build.",
     },
     replacing: {
-      heading: "Builders are good at what they’re for. The limits show as the job grows.",
+      heading: "A builder’s limits show as the job grows.",
       body: [
         "Hosted, drag-and-drop website builders solve a real problem. They let a small team publish a professional-looking site quickly, without developers, hosting decisions or ongoing maintenance. For many businesses they remain the right choice, and moving off one is not automatically an upgrade.",
         "The friction appears as the site’s job gets bigger. Marketing wants landing pages assembled from reusable components rather than duplicated one-offs. SEO needs control over templates, URLs, structured data or performance that the builder doesn’t expose. Sales needs forms connected properly to the CRM. Content grows past what page-by-page editing handles well, or several people need to publish with roles and approvals. And the design starts to look like the template it came from.",
@@ -338,7 +338,7 @@ export const alternativePages: AlternativePage[] = [
     name: "Alternatives to Freelance Marketplaces",
     metaTitle: "Alternatives to Freelance Marketplaces for Marketing",
     metaDescription:
-      "Looking beyond freelance marketplaces? Compare direct freelancers, vetted networks, specialist agencies, studios and in-house hires, with honest tradeoffs.",
+      "Looking beyond freelance marketplaces? Compare direct freelancers, vetted networks, specialist agencies, studios and in-house hires, with the tradeoffs of each.",
     primaryQuery: "alternatives to freelance marketplaces",
     secondaryQueries: [
       "freelance marketplace alternatives",
@@ -352,7 +352,7 @@ export const alternativePages: AlternativePage[] = [
       lead: "Marketplaces make it quick to find people. Getting steady quality and work that fits together is harder, and each alternative gives something up.",
     },
     replacing: {
-      heading: "Marketplaces make hiring fast. Managing the work is another matter.",
+      heading: "You still manage everyone you hire.",
       body: [
         "Freelance marketplaces give you fast access to a very large pool of talent, flexible terms and clear pricing. They can work very well for a well-defined task with a clear brief, such as a logo refresh, a batch of product descriptions or a one-off landing page. There’s no reason to replace them for that.",
         "The problems usually appear as the work gets bigger or more connected. Vetting takes time, and profiles and ratings don’t always predict how someone performs on your project. Good freelancers get booked up or move on, taking context with them. Then there is the marketing program assembled from several independent contractors, with a designer here, a copywriter there and someone running ads. It needs a person to set direction, write briefs, connect the pieces and check the quality. On a marketplace, that person is you.",

@@ -140,7 +140,7 @@ export default function ServicesPage() {
           />
         </Room>
 
-        <Close title="Not sure which piece you need?" lead="Tell us what you are building or trying to change. We reply with where we would start." href="/start?from=/services" sun={62} />
+        <Close title="Tell us what you want to change" lead="A product, a process, or how people find you. We reply with where we would start." href="/start?from=/services" sun={62} />
       </Optic>
     </>
   );
