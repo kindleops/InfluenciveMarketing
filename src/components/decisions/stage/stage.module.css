@@ -14,9 +14,11 @@
   --pace-d: 0.8;
   /* How much larger than itself the software is drawn. */
   --z: 1.25;
-  --st-h: 452px;
-  /* The card beside a window, as a share of the scene. */
-  --st-aside: min(30%, 270px);
+  /* Heights are in rem: a reader's larger text makes the software taller instead of cutting it. */
+  --st-h: 28.25rem;
+  /* The card beside a window, as a share of the scene, and the sky between them. */
+  --st-aside: min(30%, 16.875rem);
+  --st-gap: 14px;
   /* How far the window in front stands from the one behind it. */
   --step: 14px;
   position: relative;
@@ -39,26 +41,32 @@
 @media (max-width: 979px) {
   .stage {
     --z: 1.08;
-    --st-aside: 264px;
   }
 }
 /* A narrower window takes more lines for the same words, so it is a little taller. */
 @media (min-width: 721px) and (max-width: 1179px) {
   .stage {
-    --st-h: 492px;
+    --st-h: 30.75rem;
+  }
+}
+/* Here a card stands under the window's corner, and both need their height. */
+@media (min-width: 721px) and (max-width: 979px) {
+  .stage:has(.view[data-aside]) {
+    --st-h: 35rem;
   }
 }
 /* An upright tablet has the height for the whole of a window. */
 @media (min-width: 721px) and (max-width: 979px) and (min-height: 1000px) {
-  .stage {
-    --st-h: 596px;
+  .stage,
+  .stage:has(.view[data-aside]) {
+    --st-h: 37.25rem;
   }
 }
 /* In a hand the film is most of a screen: a chart keeps its height, a list its rows. */
 @media (max-width: 720px) {
   .stage {
     --z: 1.1;
-    --st-h: 560px;
+    --st-h: 35rem;
     --step: 0px;
   }
 }
@@ -170,11 +178,24 @@
 .play:hover {
   background: rgb(246 244 255 / 0.24);
 }
+/* Without script the film is its first scene, finished: the names say what it holds, and nothing offers to play. */
+@media (scripting: none) {
+  .play {
+    display: none;
+  }
+  .tab {
+    pointer-events: none;
+  }
+}
 
 /* ---- The software -------------------------------------------------------- */
 .screen {
   width: min(100% - 2 * var(--edge), var(--wide));
   margin-inline: auto;
+  cursor: pointer;
+}
+.stage[data-still] .screen {
+  cursor: auto;
 }
 .canvas {
   zoom: var(--z);
@@ -194,7 +215,7 @@
 .panel:not([data-on]) {
   visibility: hidden;
 }
-/* A new window comes up from behind the horizon, in front of the last one. */
+/* A new window comes up from behind the horizon, in front of the last one, and is solid from its first moment. */
 .panel[data-on] .view[data-arrives] {
   animation: arrive 700ms cubic-bezier(0.16, 1, 0.3, 1) both;
 }
@@ -203,7 +224,7 @@
     opacity: 0;
     transform: translateY(72px);
   }
-  30% {
+  8% {
     opacity: 1;
   }
 }
@@ -222,18 +243,20 @@
     0 0 0 1px rgb(12 12 30 / 0.16),
     0 2px 5px rgb(8 8 24 / 0.2),
     0 26px 60px -24px rgb(8 8 24 / 0.6);
+  /* Cuts nothing here, shadows included. The window behind is drawn in from this (below). */
+  clip-path: inset(-6rem);
 }
-/* A second app from the same workflow, nearer to us, on the same ground. */
+/* A second app from the same workflow: it begins level with the window, so both are on the first screen, and hangs free in the sky. */
 .aside {
   position: absolute;
+  top: 0;
   right: 0;
-  bottom: 0;
   z-index: 4;
   width: var(--st-aside);
   max-height: calc(100% - 30px);
   container: scene / inline-size;
   overflow: hidden;
-  border-radius: 12px 12px 0 0;
+  border-radius: 12px;
   background: #fff;
   color: #17191d;
   box-shadow:
@@ -243,9 +266,10 @@
 }
 .view[data-aside] .main {
   /* The window ends before the card: its last column is where the answers are, so nothing sits on it. */
-  right: calc(var(--st-aside) + 14px);
+  right: calc(var(--st-aside) + var(--st-gap));
 }
-.panel[data-on] .aside {
+/* The opening scene is standing there whole, its card too; every later card comes in after its window. */
+.panel[data-on] .view[data-arrives] .aside {
   animation: lift calc(560ms * var(--pace-d)) var(--st-ease) calc(var(--aside-at, 900ms) * var(--pace)) both;
 }
 .panel:not([data-run]) .aside {
@@ -260,8 +284,15 @@
 /*
  * Depth: from the second scene on, the app the work came from stays behind
  * the one it was handed to, a step back and a little darker, so each scene
- * is a small skyline rather than one pane.
+ * is a small skyline rather than one pane. A window that steps back keeps
+ * its size: it is moved, scaled and cut, never laid out again.
  */
+.panel[data-stacked] :is(.main, .aside) {
+  top: var(--step);
+}
+.panel[data-stacked] .main {
+  left: var(--step);
+}
 .panel[data-behind] {
   visibility: visible;
 }
@@ -272,30 +303,38 @@
   animation: none !important;
 }
 .panel[data-behind] .aside {
-  display: none;
+  visibility: hidden;
 }
 .panel[data-behind] .main {
-  right: 0;
-  bottom: -14px;
   scale: 0.985;
   transform-origin: 0 0;
   filter: brightness(0.9);
+  /* Its foot still reaches the horizon, a step back though it is. */
+  box-shadow: 0 14px 0 #fff;
   transition:
+    translate 560ms var(--st-ease),
     scale 560ms var(--st-ease),
-    filter 560ms var(--st-ease);
+    filter 560ms var(--st-ease),
+    clip-path 560ms var(--st-ease);
+}
+.panel[data-behind][data-stacked] .main {
+  translate: calc(-1 * var(--step)) calc(-1 * var(--step));
 }
 /* Only its edge shows, so its words leave: half a line of text is noise. */
 .panel[data-behind] .main > * {
   opacity: 0;
   transition: opacity 420ms var(--st-ease) 160ms;
 }
-/* With a card on the right, the window behind stops where the one in front does. */
-.canvas:has(.panel[data-on] .view[data-aside]) .panel[data-behind] .main {
-  right: calc(var(--st-aside) + 14px);
+/* A card takes room from the window in front, so the one behind draws in on that side and is never seen past it. */
+@media (min-width: 980px) {
+  .canvas:has(.panel[data-on] .view[data-aside]) .panel[data-behind] .view:not([data-aside]) .main {
+    clip-path: inset(0 calc(var(--st-aside) + var(--st-gap)) -14px 0 round 12px 12px 0 0);
+  }
 }
-.panel[data-stacked] .main {
-  top: var(--step);
-  left: var(--step);
+@media (max-width: 979px) {
+  .canvas:has(.panel[data-on] .view[data-aside]) .panel[data-behind] .main {
+    clip-path: inset(0 0 28% 0 round 12px);
+  }
 }
 
 /*
@@ -307,6 +346,12 @@
 .stage:not([data-started]) .view *::before,
 .stage:not([data-started]) .view *::after,
 .stage:not([data-started]) .view {
+  animation: none !important;
+}
+/* A scene chosen again is as it ended: standing behind another took its motion away, and that must not begin anew. */
+.panel[data-rest] .view *,
+.panel[data-rest] .view *::before,
+.panel[data-rest] .view *::after {
   animation: none !important;
 }
 /* Waits on its first frame until the film reaches it. */
@@ -361,14 +406,15 @@
     animation: none !important;
     transition: none !important;
   }
-  .panel[data-on] .view[data-arrives] {
+  .panel[data-on] .view[data-arrives],
+  .panel[data-on] .view[data-arrives] .aside {
     animation: none;
+  }
+  .panel[data-behind] .main {
+    transition: none;
   }
   .cursor {
     display: none;
-  }
-  .panel[data-on] .aside {
-    animation: none;
   }
 }
 
@@ -381,6 +427,33 @@
 @media (max-width: 979px) {
   .tabCaption {
     display: none;
+  }
+  /*
+   * No room beside the window: it keeps the whole width, and the card stands
+   * on the horizon in front of its lower corner, clear of the window's rows.
+   */
+  .view[data-aside] {
+    display: grid;
+    grid-template-rows: minmax(0, 1fr) auto;
+  }
+  .view[data-aside] .main {
+    position: relative;
+    inset: auto;
+    margin: var(--at-top, 0) 0 0 var(--at-left, 0);
+    border-radius: 12px;
+  }
+  .panel[data-stacked] .view[data-aside] {
+    --at-top: var(--step);
+    --at-left: var(--step);
+  }
+  .view[data-aside] .aside {
+    position: relative;
+    inset: auto;
+    justify-self: end;
+    width: min(100% - 40px, 20rem);
+    max-height: none;
+    margin: -44px 20px 0 0;
+    border-radius: 12px 12px 0 0;
   }
 }
 @media (max-width: 720px) {
@@ -427,40 +500,28 @@
     visibility: hidden;
   }
   /*
-   * A phone has no room beside the window, so the card sits under it and the
-   * window takes the rest. A film with a card (or a document whose comments
-   * sit under its page) is that much taller, in every scene, so nothing moves
-   * as it plays.
+   * On a phone the card stands under the window, not on it. A film with a
+   * card (or a document whose comments sit under its page) is that much
+   * taller, in every scene, so nothing moves as it plays.
    */
   .stage:has([data-comments]) {
-    --st-h: 580px;
+    --st-h: 36.25rem;
   }
   .stage:has(.view[data-aside]) {
-    --st-h: 640px;
-  }
-  .view[data-aside] {
-    display: grid;
-    grid-template-rows: minmax(0, 1fr) auto;
-  }
-  .view[data-aside] .main,
-  .panel[data-stacked] .view[data-aside] .main {
-    position: relative;
-    inset: auto;
+    --st-h: 40rem;
   }
   .view[data-aside] .aside {
-    position: relative;
-    inset: auto;
+    justify-self: stretch;
     width: auto;
-    max-height: none;
     margin: 12px 14px 0;
   }
 }
 @media (max-width: 360px) {
   .stage:has([data-comments]) {
-    --st-h: 640px;
+    --st-h: 40rem;
   }
   .stage:has(.view[data-aside]) {
-    --st-h: 680px;
+    --st-h: 42.5rem;
   }
   /* Four scene names still read whole on the narrowest phones. */
   .tabLabel {

@@ -14,26 +14,14 @@ import s from "./lower.module.css";
  * (./Checklist.tsx) and the paid search model need script.
  */
 
-/**
- * A room: its heading, then what it says. `beside` keeps the heading in a
- * column of its own while the text goes by. A title in two parts belongs to
- * two lists (Lists): at a desk it is one sentence that runs over both, each
- * part standing on its own list.
- */
-export function Block({ id, title, lead, ground, beside, children }: { id: string; title: ReactNode | [string, string]; lead?: string; ground: Ground; beside?: boolean; children: ReactNode }) {
-  const over = isPair(title);
+/** A room: its heading, then what it says. `beside` keeps the heading in a column of its own while the text goes by. */
+export function Block({ id, title, lead, ground, beside, children }: { id: string; title: ReactNode; lead?: string; ground: Ground; beside?: boolean; children: ReactNode }) {
   return (
     <Room id={id} ground={ground} aria-labelledby={`${id}-title`}>
-      <div className={`${o.wrap} ${s.block}`} data-beside={beside ? "" : undefined} data-over={over ? "" : undefined}>
+      <div className={`${o.wrap} ${s.block}`} data-beside={beside ? "" : undefined}>
         <header className={s.head}>
           <h2 id={`${id}-title`} className={o.headline}>
-            {over ? (
-              <>
-                <span>{title[0]}</span> <span>{title[1]}</span>
-              </>
-            ) : (
-              title
-            )}
+            {title}
           </h2>
           {lead && <p className={o.lede}>{lead}</p>}
         </header>
@@ -42,8 +30,6 @@ export function Block({ id, title, lead, ground, beside, children }: { id: strin
     </Room>
   );
 }
-
-const isPair = (t: ReactNode | [string, string]): t is [string, string] => Array.isArray(t) && t.length === 2 && t.every((x) => typeof x === "string");
 
 /** A heading from the content, without the full stop it was written with. */
 export const unstopped = (t: string) => t.replace(/\.(?=['’]?$)/, "");
@@ -74,7 +60,7 @@ export function Passage({ text }: { text: string[] }) {
 
 export type List = { title: string; items: (string | { title: string; detail: string })[] };
 
-/** Two lists that belong together, both open: side by side at a desk, one after the other in a hand. */
+/** Two lists that belong together, both open and each under its own name: side by side at a desk, one after the other in a hand. */
 export function Lists({ lists }: { lists: [List, List] }) {
   return (
     <div className={s.lists}>
@@ -123,7 +109,8 @@ export function Steps({ steps }: { steps: { title: string; detail: string }[] })
 /**
  * A table of words: a row's name, then its two sides. In a hand the sides
  * stay beside each other under the row's name, or, where the text is long
- * (`stack`), follow each other with their column named.
+ * (`stack`), follow each other. There every cell names its column, because
+ * the names at the head are out of sight after a row or two.
  */
 export function Table({ columns, rows, stack }: { columns: { name: string; text?: string }[]; rows: { name: string; cells: string[] }[]; stack?: boolean }) {
   return (
@@ -144,6 +131,7 @@ export function Table({ columns, rows, stack }: { columns: { name: string; text?
             <td role="cell" />
             {columns.map((c) => (
               <td key={c.name} role="cell">
+                <span className={s.col}>{c.name}</span>
                 {c.text}
               </td>
             ))}
@@ -156,7 +144,7 @@ export function Table({ columns, rows, stack }: { columns: { name: string; text?
             </th>
             {r.cells.map((c, i) => (
               <td key={columns[i].name} role="cell">
-                {stack && <span className={s.col}>{columns[i].name}</span>}
+                <span className={s.col}>{columns[i].name}</span>
                 {c}
               </td>
             ))}

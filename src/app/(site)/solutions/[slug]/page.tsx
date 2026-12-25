@@ -74,7 +74,7 @@ export default async function SolutionLanding({ params }: Props) {
           <Steps steps={p.plan} />
         </Block>
 
-        <Block id="deliverables" ground="porcelain" title={["What you get,", "and what we track"]}>
+        <Block id="deliverables" ground="porcelain" title="What you get, and what we track">
           <Lists
             lists={[
               { title: "Deliverables", items: p.deliverables },

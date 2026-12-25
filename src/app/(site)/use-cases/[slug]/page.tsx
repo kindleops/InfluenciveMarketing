@@ -18,7 +18,7 @@ import { pageMetadata } from "@/seo/site";
  *   1. The opening: the moment, and the work as a short film set at a
  *      fictional business in that moment (components/decisions/defs/use-cases).
  *   2. The situation.
- *   3. What goes wrong and how we'd run it, side by side.
+ *   3. The common mistakes and our plan, side by side.
  *   4. The checklist; questions; the close.
  *
  * Kept from the page this replaces: metadata and canonical, the Service,
@@ -69,7 +69,7 @@ export default async function UseCaseLanding({ params }: Props) {
           <Passage text={p.situation.body} />
         </Block>
 
-        <Block id="plan" ground="void" title={["What goes wrong,", "and how we’d run it"]}>
+        <Block id="plan" ground="void" title="Common mistakes, and our plan">
           <Lists
             lists={[
               { title: "What goes wrong", items: p.risks },

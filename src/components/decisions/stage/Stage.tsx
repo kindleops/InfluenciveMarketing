@@ -14,12 +14,11 @@ import s from "./stage.module.css";
  * Every scene is rendered on the server (its words are in the HTML); the
  * inactive ones are hidden. A scene's motion is CSS timed by --at delays
  * (industry-hub/motion.module.css), paused on its first frame until the
- * stage is on screen (data-run). The film plays once, scene after scene,
+ * software is on screen (data-run). The film plays once, scene after scene,
  * then rests on its last scene with a replay control; choosing a scene
  * plays that scene and rests, and choosing one already played brings it
- * back as it ended rather than rebuilding it. A cursor walks each scene's cues (data-cue,
- * data-at) so the clicking is visible. Interactive scenes (data-live) take
- * the visitor's own clicks once they have played. With reduced motion
+ * back as it ended rather than rebuilding it. A cursor walks each scene's
+ * cues (data-cue, data-at) so the clicking is visible. With reduced motion
  * nothing plays: each scene shows its finished state.
  */
 
@@ -51,8 +50,15 @@ export interface StageScene {
 export const PACE = 0.62;
 export const PACE_D = 0.8;
 
-/** How much of the stage has to be in view for the film to run. */
-const THIRD = 0.35;
+/**
+ * How much of the software is in view, as a share of what the screen could
+ * show of it: enough for the film to begin by itself (a phone's first screen
+ * holds only the window's top, so there it waits for the reader), and enough
+ * for a film that has begun to go on.
+ */
+const BEGIN = 0.45;
+const GO_ON = 0.2;
+const STEPS = Array.from({ length: 21 }, (_, i) => i / 20);
 
 /**
  * Brings the running scene to its end. Not only what still moves: the site
@@ -93,7 +99,7 @@ export function Stage({
   // Scenes that have played through once: chosen again, they come back as they ended instead of rebuilding.
   const [played, setPlayed] = useState<number[]>([]);
   const [rest, setRest] = useState(false);
-  const root = useRef<HTMLDivElement>(null);
+  const screen = useRef<HTMLDivElement>(null);
   const bars = useRef<(HTMLSpanElement | null)[]>([]);
   const tabs = useRef<(HTMLButtonElement | null)[]>([]);
   const elapsed = useRef(0);
@@ -115,23 +121,25 @@ export function Stage({
     };
   }, []);
 
-  // Plays once when a third of it is in view. Out of view its clock holds, and
-  // the scene it had begun stands finished.
+  // Plays once when the software can be seen: its own height counts, not the
+  // names over it. Out of view its clock holds, and the scene it had begun
+  // stands finished.
   useEffect(() => {
-    const el = root.current;
+    const el = screen.current;
     if (!el) return;
     const io = new IntersectionObserver(
       (entries) => {
         const e = entries[entries.length - 1];
-        const there = e.intersectionRatio >= THIRD;
-        away.current = !there;
-        if (there && !seen) {
+        const most = Math.min(e.boundingClientRect.height, e.rootBounds?.height ?? window.innerHeight);
+        const share = most > 0 ? e.intersectionRect.height / most : 0;
+        away.current = share < GO_ON;
+        if (share >= BEGIN && !seen) {
           setSeen(true);
           if (!touched.current && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) setPlaying(true);
         }
         if (!e.isIntersecting) settle(el);
       },
-      { threshold: [0, THIRD] },
+      { threshold: STEPS },
     );
     io.observe(el);
     return () => io.disconnect();
@@ -172,8 +180,14 @@ export function Stage({
     return () => cancelAnimationFrame(frame);
   }, [playing, still, index, until, scenes, show]);
 
-  const choose = (i: number) => {
+  // A visitor who asks for the film gets it at once, however much of it is in view.
+  const act = () => {
     touched.current = true;
+    setSeen(true);
+  };
+
+  const choose = (i: number) => {
+    act();
     if (played.includes(i) && !still) {
       // Back to a scene already seen: it returns in its finished state, with its bar full.
       setPlaying(false);
@@ -188,7 +202,7 @@ export function Stage({
   };
 
   const toggle = () => {
-    touched.current = true;
+    act();
     if (playing) return setPlaying(false);
     if (index === scenes.length - 1) {
       setPlayed([]);
@@ -199,6 +213,12 @@ export function Stage({
     }
     setUntil(scenes.length - 1);
     setPlaying(true);
+  };
+
+  // As on any video, a press on the picture does what its button does (a keyboard has the button).
+  const press = () => {
+    // The press that ends a selection of text is not meant for the film.
+    if (!window.getSelection()?.toString()) toggle();
   };
 
   const onKey = (e: KeyboardEvent<HTMLDivElement>) => {
@@ -219,7 +239,6 @@ export function Stage({
   return (
     <StageContext.Provider value={ctx}>
       <div
-        ref={root}
         id={id}
         className={s.stage}
         role="region"
@@ -284,7 +303,7 @@ export function Stage({
           )}
         </div>
 
-        <div className={s.screen}>
+        <div ref={screen} className={s.screen} onClick={still ? undefined : press}>
           <div className={s.canvas}>
             {scenes.map((sc, i) => {
               const on = i === index;
@@ -298,7 +317,7 @@ export function Stage({
                   data-scene={sc.key}
                   data-on={on ? "" : undefined}
                   data-behind={i === index - 1 ? "" : undefined}
-                  data-stacked={on && index > 0 ? "" : undefined}
+                  data-stacked={i > 0 ? "" : undefined}
                   data-run={on && run && playing ? "" : undefined}
                   data-rest={on && rest ? "" : undefined}
                   aria-hidden={!on || undefined}

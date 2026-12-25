@@ -13,9 +13,11 @@
  */
 :root .page {
   /* The title and the page's last word are one size, by the title's length:
-     two lines at a desk, so the film starts at one height on every page. */
-  --t-display: clamp(2.5rem, 1.6rem + 3.1vw, 4.375rem);
-  --t-headline: clamp(2rem, 1.35rem + 1.9vw, 3.125rem);
+     two lines at a desk, so the film starts at one height on every page. The
+     second value speaks on a phone set to much larger text: a title grows as
+     far as its longest words still fit. */
+  --t-display: min(clamp(2.5rem, 1.6rem + 3.1vw, 4.375rem), 13.2vw);
+  --t-headline: min(clamp(2rem, 1.35rem + 1.9vw, 3.125rem), 10.7vw);
   --room: clamp(4rem, 2.7rem + 4.9vw, 7.75rem);
   /* How far down the opening's sky the lavender lies, and where the warm light stands. */
   --mid: 62%;
@@ -23,10 +25,10 @@
   --sun-h: 46%;
 }
 :root .page:has(h1[data-length="short"]) {
-  --t-display: clamp(2.875rem, 1.75rem + 3.6vw, 5rem);
+  --t-display: min(clamp(2.875rem, 1.75rem + 3.6vw, 5rem), 13.2vw);
 }
 :root .page:has(h1[data-length="long"]) {
-  --t-display: clamp(2.25rem, 1.65rem + 2vw, 3.5rem);
+  --t-display: min(clamp(2.25rem, 1.65rem + 2vw, 3.5rem), 13.2vw);
 }
 /* The hours: the same six lights in another balance. Dusk is the system's own. */
 .page.dusk {
@@ -65,10 +67,16 @@
   color: inherit;
 }
 
-/* The last word takes the height it needs and no more. */
+/* The last word takes the height it needs and no more; in a hand that is the height of its words, with the sky under them. */
 :root .page [data-page-close] {
   min-height: min(38rem, 84svh);
   padding-block: clamp(4.5rem, 3rem + 5.6vw, 8.5rem) clamp(10rem, 7rem + 9vw, 15rem);
+}
+@media (max-width: 720px) {
+  :root .page [data-page-close] {
+    min-height: 0;
+    padding-block: 4rem 8.5rem;
+  }
 }
 
 /* ---- The opening ---------------------------------------------------------- */
@@ -86,22 +94,24 @@
  * What stands in for Inter until it arrives. The site's own stand-in is
  * measured for text; Inter's Display cut is about a tenth narrower, so a
  * title used to take another line and drop when the font came. These two are
- * measured at the opening's sizes, and its lines break in the same places.
+ * measured on this family's titles and paragraphs at ten widths, and nearly
+ * all of their lines break in the same places. (Liberation Sans is the same
+ * width as Arial, letter for letter, where there is no Arial.)
  */
 @font-face {
   font-family: "decision title stand-in";
-  src: local("Arial");
-  size-adjust: 97.9%;
-  ascent-override: 98.95%;
-  descent-override: 24.64%;
+  src: local("Arial"), local("Liberation Sans");
+  size-adjust: 98.5%;
+  ascent-override: 98.35%;
+  descent-override: 24.49%;
   line-gap-override: 0%;
 }
 @font-face {
   font-family: "decision lead stand-in";
-  src: local("Arial");
-  size-adjust: 104.8%;
-  ascent-override: 92.44%;
-  descent-override: 23.02%;
+  src: local("Arial"), local("Liberation Sans");
+  size-adjust: 105.2%;
+  ascent-override: 92.09%;
+  descent-override: 22.93%;
   line-gap-override: 0%;
 }
 
@@ -112,6 +122,7 @@
 }
 .head {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 1.5rem var(--gap);
   margin-top: 0.5rem;
 }
@@ -139,11 +150,13 @@
   letter-spacing: -0.026em;
   text-wrap: balance;
 }
+.way {
+  font-family: sans, "decision lead stand-in", var(--font-sans);
+}
 .lead {
   max-width: 31em;
   margin: 0;
   color: var(--ink-2);
-  font-family: sans, "decision lead stand-in", var(--font-sans);
   font-size: clamp(1.0625rem, 1.03rem + 0.12vw, 1.1875rem);
   line-height: 1.5;
   letter-spacing: -0.012em;
@@ -152,10 +165,21 @@
 .way > div {
   margin-top: 1.375rem;
 }
+/* In a reader's larger text a button takes a second line before it leaves the screen. */
+.hero .way a:first-child {
+  height: auto;
+  min-height: 46px;
+  padding-block: 0.5em;
+  white-space: normal;
+}
+/* The headline and the paragraph begin together: the tops of their first capitals stand on one line. */
 @media (min-width: 1000px) {
   .head {
     grid-template-columns: minmax(0, 13fr) minmax(0, 11fr);
-    align-items: end;
+    align-items: start;
+  }
+  .lead {
+    margin-top: calc(0.142 * var(--t-display) - 0.387em);
   }
 }
 @media (min-width: 1400px) {
@@ -163,8 +187,11 @@
     grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
   }
 }
+/* A phrase kept together moves to the next line as one; only where a line is shorter than the phrase does it break. */
 .whole {
-  white-space: nowrap;
+  display: inline-block;
+  max-width: 100%;
+  text-decoration: inherit;
 }
 
 /* ---- The film, and the sky it stands in ---------------------------------- */
@@ -217,6 +244,9 @@
   .way > div {
     column-gap: 0.875rem;
     margin-top: 1.25rem;
+  }
+  .hero .way a:not(:first-child) {
+    font-size: var(--t-small);
   }
   .scene {
     margin-top: 1.5rem;

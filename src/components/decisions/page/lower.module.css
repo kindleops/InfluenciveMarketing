@@ -30,31 +30,6 @@
   }
 }
 
-@media (min-width: 860px) {
-  /* One sentence over two lists: each part on its own column, so the lists need no title of their own to the eye. */
-  .block[data-over] .head h2 {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    column-gap: clamp(3rem, 6vw, 6.5rem);
-    align-items: end;
-    max-width: none;
-  }
-  .block[data-over] .body {
-    margin-top: 0;
-  }
-  .block[data-over] .lists h3 {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip-path: inset(50%);
-    white-space: nowrap;
-  }
-  .block[data-over] .rows {
-    margin-top: clamp(1.75rem, 1.4rem + 1.2vw, 2.75rem);
-  }
-}
-
 /* ---- A passage ------------------------------------------------------------ */
 .passage > p {
   max-width: 24em;
@@ -201,6 +176,7 @@
   letter-spacing: -0.006em;
   text-wrap: pretty;
 }
+/* A cell's column, named in the cell itself: only where the head row can't be (below). */
 .col {
   display: none;
 }
@@ -321,27 +297,45 @@
 
 /* ---- In a hand ------------------------------------------------------------- */
 @media (max-width: 719px) {
-  /* The row's name goes over its two sides, which stay beside each other. */
+  /* The row's name goes over its two sides, which stay beside each other, each under its column's name. */
   .table,
-  .table :is(thead, tbody) {
+  .table tbody {
     display: block;
   }
+  .table thead {
+    display: none;
+  }
+  .table .col {
+    display: block;
+    color: var(--ink);
+    font-weight: 530;
+  }
+  /* The two names end on one line, however many lines each of them takes. */
+  .table tbody tr[data-summary] td:not(:first-child) {
+    display: grid;
+    grid-row: span 2;
+    grid-template-rows: subgrid;
+  }
+  .table tbody tr[data-summary] .col {
+    align-self: end;
+    font-size: var(--t-title);
+    font-weight: 510;
+    line-height: 1.12;
+    letter-spacing: -0.028em;
+  }
+  /* Two sides beside each other for as long as both have room for their words. */
   .table tr {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), 1fr));
     gap: 0.35rem 1.25rem;
     padding-block: 1rem;
   }
   .table :is(th, td),
-  .table thead th,
   .table tbody tr[data-summary] td {
     padding: 0;
   }
   .table tr > td:first-child {
     display: none;
-  }
-  .table thead tr {
-    padding-block: 0 0.75rem;
   }
   .table tbody th {
     grid-column: 1 / -1;
@@ -353,10 +347,7 @@
   .table tbody tr[data-summary] {
     padding-block: 0 1.75rem;
   }
-  /* Long text needs the whole width: its column is named beside it instead. */
-  .table[data-stack] thead {
-    display: none;
-  }
+  /* Long text needs the whole width. */
   .table[data-stack] tr {
     grid-template-columns: minmax(0, 1fr);
     gap: 0.9rem;
@@ -371,10 +362,5 @@
     font-weight: 510;
     line-height: 1.12;
     letter-spacing: -0.028em;
-  }
-  .table[data-stack] .col {
-    display: block;
-    color: var(--ink);
-    font-weight: 530;
   }
 }

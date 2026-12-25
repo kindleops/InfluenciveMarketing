@@ -155,7 +155,7 @@ export default async function ComboLanding({ params }: Props) {
         <Block
           id="priorities"
           ground={second}
-          title={["First steps", "and common mistakes"]}
+          title="First steps and common mistakes"
         >
           <Lists
             lists={[
