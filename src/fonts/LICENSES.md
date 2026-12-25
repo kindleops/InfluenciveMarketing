@@ -16,3 +16,8 @@ modification. Modified versions may not use a Reserved Font Name.
 | `geist-mono-var.woff2` | Geist Mono | Vercel |
 
 Latin subsets come from the Fontsource packages of the same families.
+
+The two Inter files are changed in one place: their tabular feature (`tnum`)
+covers the digits, plus and minus only. As published it also widens the hyphen,
+the space, the comma and the period, which loosens every word that stands
+beside a number.
