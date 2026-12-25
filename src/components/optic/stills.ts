@@ -6,7 +6,13 @@ import path from "node:path";
  * a visitor who cannot see it, and the studio it was shot in, which decides
  * the ground and the ink of the words beside it (Opening.tsx).
  */
-export type Photograph = { still: string; alt: string; light: "night" | "morning" };
+export type Photograph = {
+  still: string;
+  alt: string;
+  light: "night" | "morning";
+  /** How far the picture stands to the right on a wide screen, in hundredths of its width: some objects reach far into the words' place. */
+  shift?: number;
+};
 
 const SERIES: Record<string, Omit<Photograph, "still">> = {
   "fintech-dial": {
@@ -17,9 +23,25 @@ const SERIES: Record<string, Omit<Photograph, "still">> = {
     light: "night",
     alt: "An open library card drawer in oak with a brass label holder; among many plain cards one stands up, reading “roof inspection aurora co”, with a peach tab that says Aurora.",
   },
+  "local-town": {
+    light: "night",
+    alt: "An architect's model of a neighborhood at dusk, in pale plaster: blocks, streets and small trees, and on one corner a shop window lit peach, its light falling on the street.",
+  },
+  "paid-lightbox": {
+    light: "night",
+    alt: "A lit poster box on a quiet wet street at blue hour: a green speckled enamel pot, The five quart stockpot, Kestova Outfitters, $68, ships free. Its light lies on the pavement.",
+  },
   "analytics-prism": {
     light: "night",
     alt: "A solid glass prism on black stone: a thin white beam enters it and leaves as five bands of blue, lavender and peach light, each falling on one line of a printed ledger.",
+  },
+  "cro-crowd": {
+    light: "morning",
+    alt: "Hundreds of small white wooden pegs in low morning sun, seen from above: they stream toward a narrow gate and jam before a low step with a peach edge; only a few stand beyond it.",
+  },
+  "email-letters": {
+    light: "morning",
+    alt: "A tall, slightly uneven stack of unopened white envelopes in morning light, and in front of it a single open one with a peach lining and the first line of its letter showing.",
   },
   "web-app-dock": {
     light: "night",
@@ -35,7 +57,18 @@ const SERIES: Record<string, Omit<Photograph, "still">> = {
   },
   "agent-badge": {
     light: "night",
+    shift: 5,
     alt: "A clear badge on a lavender lanyard, as an employee would wear it: Support agent, Quarrow Outfitters. Decides alone: refunds up to $150. On a peach strip, asks a person first: refunds over $150.",
+  },
+  "workflow-tube": {
+    light: "morning",
+    shift: 3.5,
+    alt: "The brass mouth of a pneumatic post tube. In the clear tube behind it a capsule arrives with a bill from Colby Supply, four igniters and a blower motor, and a peach slip that says: Pay $564. The plate below reads Accounting.",
+  },
+  "custom-ai-binders": {
+    light: "night",
+    shift: 5,
+    alt: "A shelf of company binders, among them a user guide, a service manual and an employee handbook. A peach tab stands up out of the service manual: page 41.",
   },
   "automate-cards": {
     light: "night",
@@ -48,6 +81,18 @@ const SERIES: Record<string, Omit<Photograph, "still">> = {
   "build-joint": {
     light: "night",
     alt: "Three machined parts of a joint a moment before they close, each with its name engraved: Interface in steel, API in pale oak, Data in steel. Warm light stands in the gap between the first two.",
+  },
+  "content-manuscript": {
+    light: "morning",
+    alt: "Heavy manuscript pages in low morning sun: an article titled “How long does a commercial roof actually last?” with an editor’s pencil corrections, one sentence underlined in peach, the pencil lying beside it.",
+  },
+  "social-contacts": {
+    light: "night",
+    alt: "A glowing light table in a dark studio, covered with strips of film and contact sheets; some frames are circled in red grease pencil, and a loupe magnifies one of them.",
+  },
+  "automation-pigeonholes": {
+    light: "morning",
+    alt: "A porcelain-white cabinet of pigeonholes, each with an engraved brass name plate and a few cards in it; one card sticks out in peach.",
   },
 };
 

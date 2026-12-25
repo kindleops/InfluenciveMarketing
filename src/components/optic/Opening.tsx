@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import type { CSSProperties, ReactNode } from "react";
 import { Button } from "@/components/ui/Button";
 import { Crumbs } from "./Optic";
 import o from "./optic.module.css";
@@ -47,6 +47,8 @@ type OpeningProps = {
   alt: string;
   /** The studio the picture was shot in: it decides the ground and the ink. */
   light?: "night" | "morning";
+  /** Hundredths of the picture's width it stands further to the right on a wide screen. */
+  shift?: number;
   /** Where the words stand beside the object. */
   place?: "middle" | "low" | "high";
   id?: string;
@@ -65,10 +67,10 @@ type OpeningProps = {
   className?: string;
 };
 
-export function Opening({ still, alt, light = "night", place = "middle", id = "page-title", title, measure = 11, lead, trail, href, action = "Start a project", aside, note, over, className }: OpeningProps) {
+export function Opening({ still, alt, light = "night", shift, place = "middle", id = "page-title", title, measure = 11, lead, trail, href, action = "Start a project", aside, note, over, className }: OpeningProps) {
   return (
     <section className={`${o.room} ${s.opening}${className ? ` ${className}` : ""}`} data-ground={light === "morning" ? "porcelain" : "void"} data-light={light} data-place={place} data-daylight={light === "morning" ? "" : undefined} aria-labelledby={id}>
-      <div className={s.scene}>
+      <div className={s.scene} style={shift ? ({ "--shift": `${shift}%` } as CSSProperties) : undefined}>
         <Still still={still} alt={alt} first className={s.still} />
         {over}
       </div>

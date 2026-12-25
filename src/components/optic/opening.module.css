@@ -94,6 +94,9 @@
     background: linear-gradient(rgb(var(--shade) / 0.94), rgb(var(--shade) / 0.8) 30%, rgb(var(--shade) / 0.3) 66%, transparent);
     pointer-events: none;
   }
+  .scene > * {
+    translate: var(--shift, 0) 0;
+  }
   /* On a wide screen the picture begins where the words do, so its quiet part stays under them; its own ground carries on to the left. */
   .still {
     position: absolute;
