@@ -4,11 +4,11 @@ import { Paid } from "@/components/decisions/flagship/paid/Paid";
 import { BidCeiling } from "./BidCeiling";
 import { PaidFilm } from "./PaidFilm";
 
-/* /services/paid-media: the definition the growth page template renders. */
+/* /services/paid-media: what the growth page renders. */
 
 export const PAID: GrowthDef = {
   slug: "paid-media",
-  title: ["Paid media that answers", "to revenue."],
+  title: ["Paid media that answers", "to revenue"],
   lead: "We run search, social and shopping as one budget, and move spend toward what your own sales confirm.",
   film: <PaidFilm id="demo" />,
   feature: <Paid industry="service" />,
@@ -19,9 +19,14 @@ export const PAID: GrowthDef = {
     note: "Auction prices decide whether you win the click. This says where to stop.",
     node: <BidCeiling guide="/research/paid-search-economics-high-ticket-services" />,
   },
+  scene: {
+    still: "paid-lightbox",
+    title: "One poster, many auctions",
+    lead: "The same offer runs in search, in a feed and on a shopping page, and each place sells its space by auction. One budget decides where it is worth the price.",
+  },
   scope: {
     title: "What the work covers",
-    layout: "cards",
+    set: "pairs",
     lead: "Six areas, one budget. Ad platforms grade their own homework, so each is judged on your orders.",
     areas: [
       { title: "Search", text: "Brand, non-brand and competitor terms, judged apart.", tools: [{ mark: "ads", name: "Google Ads" }], items: ["Search terms", "Bidding", "Negative keywords"] },
@@ -40,5 +45,5 @@ export const PAID: GrowthDef = {
       Customers who find you without paying for each click. That is <Link href="/services/seo">SEO</Link>.
     </>,
   ],
-  close: { title: "Show us the account.", lead: "Tell us what you spend and what it has to return. We reply with where we would start." },
+  close: { title: "Show us the account", lead: "Tell us what you spend and what it has to return. We reply with where we would start." },
 };

@@ -8,8 +8,7 @@ import type { OrganicSite } from "./types";
 export const roofing: OrganicSite = {
   host: "pellmoraroofing.example",
   outcome: "a booked inspection",
-  intro:
-    "The roofing site from the film above, opened up. Take it through the nine stages yourself: what a crawler finds, which searches each page should answer, how the pages connect, how an estimator corrects the cost guide, and which search a booked inspection began with.",
+  intro: "Take the roofing site from the film through the nine stages yourself, and find the search a booked inspection began with.",
   pages: {
     home: { path: "/", title: "Pellmora Roofing: Denver, Aurora and Lakewood" },
     p1: { path: "/hail-damage", title: "Hail damage roof repair in Denver" },

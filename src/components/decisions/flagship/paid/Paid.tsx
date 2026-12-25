@@ -1,5 +1,6 @@
 import type { CSSProperties } from "react";
-import env from "../../material/environments.module.css";
+import { Room } from "@/components/optic/Optic";
+import o from "@/components/optic/optic.module.css";
 import { ACCOUNTS } from "./accounts";
 import { FACES } from "./fonts";
 import { Season } from "./Season";
@@ -24,20 +25,20 @@ export function Paid({ industry, identity }: Props) {
   const a = ACCOUNTS[industry];
   if (!a) return null;
   const who = { mark: identity?.mark ?? a.mark, name: identity?.name ?? a.name, color: identity?.color ?? a.color };
+  // Under the film the words stand in daylight; on an industry page the ground around them is the night's.
+  const day = industry === "service";
   return (
-    <section id="season" className={`${env.daybreak} ${s.root}`} style={{ ...FACES, "--brand": a.color } as CSSProperties} data-voice={a.voice} aria-labelledby="season-title">
-      <Season
-        a={a}
-        who={who}
-        intro={
-          <header className={s.intro}>
-            <h2 id="season-title" className={s.h2}>
-              Run the season. <em>The last four weeks are yours.</em>
-            </h2>
-            <p className={s.lead}>{a.lead}</p>
-          </header>
-        }
-      />
+    <section id="season" className={s.root} style={{ ...FACES, "--brand": a.color } as CSSProperties} data-voice={a.voice} aria-labelledby="season-title">
+      <Room as="header" ground={day ? "porcelain" : "void"} tight>
+        <div className={`${o.wrap} ${s.intro}`}>
+          <h2 id="season-title" className={o.headline}>
+            Run the season
+            <span className="sr-only">. The last four weeks are yours.</span>
+          </h2>
+          <p className={day ? o.lede : o.body}>{a.lead}</p>
+        </div>
+      </Room>
+      <Season a={a} who={who} />
     </section>
   );
 }

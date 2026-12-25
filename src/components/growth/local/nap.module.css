@@ -1,155 +1,145 @@
-/* The listing check: two listings side by side as forms, then a verdict per
-   field. Status by word and color together, never color alone. */
-.cols {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  border-bottom: 1px solid rgb(21 22 26 / 0.11);
+/* "Do your listings agree?" (NapCheck.tsx): two index cards on the page's
+   porcelain, and what differs marked by hand on the second. */
+.check {
+  --hand: #c8552a;
+  margin-top: clamp(2.25rem, 1.6rem + 2.4vw, 3.75rem);
 }
-.col {
+.cards {
   display: grid;
-  gap: 10px;
+  gap: 1.25rem;
+}
+.card {
   min-width: 0;
   margin: 0;
-  padding: 14px 20px 18px;
+  padding: 0 clamp(1.25rem, 0.8rem + 1.8vw, 2.5rem) clamp(1.5rem, 1rem + 1.6vw, 2.5rem);
   border: 0;
+  border-radius: var(--r-paper);
+  background: linear-gradient(176deg, #fff, #faf9fc);
+  box-shadow:
+    0 1px 1px rgb(20 20 50 / 0.12),
+    0 10px 20px -12px rgb(34 34 78 / 0.28),
+    0 44px 70px -44px rgb(34 34 78 / 0.45);
 }
-.col + .col {
-  border-left: 1px solid rgb(21 22 26 / 0.11);
-}
-.legend {
+/* The card's red line, as index cards have it. */
+.card legend {
   float: left;
-  width: 100%;
-  margin-bottom: 4px;
-  padding: 0;
-  font-size: 0.875rem;
-  font-weight: 600;
-  color: #15161a;
+  width: calc(100% + 2 * clamp(1.25rem, 0.8rem + 1.8vw, 2.5rem));
+  margin: 0 calc(-1 * clamp(1.25rem, 0.8rem + 1.8vw, 2.5rem)) 1.5rem;
+  padding: 1.25rem clamp(1.25rem, 0.8rem + 1.8vw, 2.5rem) 0.875rem;
+  border-bottom: 1.5px solid rgb(232 150 118);
+  font-size: var(--t-sub);
+  font-weight: 530;
+  letter-spacing: -0.02em;
 }
-.input {
-  display: grid;
-  gap: 4px;
+.line {
+  position: relative;
   clear: both;
 }
-.input span {
-  font-size: 0.8125rem;
-  color: #5f6167;
+.line + .line {
+  margin-top: 1.125rem;
 }
-.input input,
-.input textarea {
-  min-width: 0;
-  height: 44px;
-  padding: 0 12px;
-  border: 1px solid rgb(21 22 26 / 0.18);
-  border-radius: 8px;
-  background: #fff;
-  font: inherit;
-  font-size: 0.9375rem;
-  color: #15161a;
-  transition:
-    border-color 160ms ease,
-    box-shadow 160ms ease;
+.check .line :is(input, textarea) {
+  font-size: clamp(1.125rem, 0.95rem + 0.75vw, 1.625rem);
+  letter-spacing: -0.026em;
 }
-/* As tall as the address it holds, two lines at the least. */
-.input textarea {
-  height: auto;
-  min-height: calc(2lh + 20px);
-  padding: 9px 12px;
-  line-height: 1.45;
-  resize: none;
-  field-sizing: content;
+.ring,
+.under {
+  position: absolute;
+  pointer-events: none;
+  overflow: visible;
+  fill: none;
+  stroke: var(--hand);
+  stroke-linecap: round;
 }
-.input input:focus,
-.input textarea:focus {
-  outline: none;
-  border-color: #2f45c8;
-  box-shadow: 0 0 0 3px rgb(47 69 200 / 0.15);
+/* Drawn when it becomes true. */
+.ring,
+.under {
+  animation: hand 520ms cubic-bezier(0.5, 0, 0.3, 1);
+}
+@keyframes hand {
+  from {
+    clip-path: inset(-6px 100% -6px -6px);
+  }
+  to {
+    clip-path: inset(-6px);
+  }
+}
+.ring {
+  left: -0.9rem;
+  bottom: -0.1rem;
+  width: calc(var(--len) * clamp(0.62rem, 0.52rem + 0.43vw, 0.9rem) + 1.8rem);
+  max-width: calc(100% + 1.8rem);
+  height: 3.75rem;
+}
+.under {
+  left: 0;
+  bottom: 0.4rem;
+  width: calc(var(--len) * clamp(0.56rem, 0.47rem + 0.38vw, 0.81rem));
+  max-width: 100%;
+  height: 0.5rem;
+}
+.ring path,
+.under path {
+  stroke-width: 2.25;
+  vector-effect: non-scaling-stroke;
+}
+.ring path {
+  stroke-width: 2.75;
 }
 .result {
-  padding: 16px 20px 20px;
-}
-.verdict {
-  font-size: 1.0625rem;
-  font-weight: 600;
-  color: #15161a;
-}
-.verdict[data-tone="diff"] {
-  color: #a8380d;
-}
-.rows {
   display: grid;
-  margin: 10px 0 0;
-  padding: 0;
-  list-style: none;
+  gap: 1.5rem;
+  margin-top: clamp(1.75rem, 1.2rem + 2vw, 3rem);
 }
-.row {
+.read ul {
+  margin-top: 1rem;
+}
+.read li {
   display: grid;
-  grid-template-columns: 84px 190px minmax(0, 1fr);
-  gap: 4px 16px;
-  align-items: baseline;
-  padding: 10px 0;
-  border-top: 1px solid rgb(21 22 26 / 0.11);
-  font-size: 0.875rem;
-}
-.field {
-  font-weight: 600;
-  color: #15161a;
-}
-.label {
-  font-weight: 600;
-}
-.row[data-tone="same"] .label {
-  color: #1f6b3a;
-}
-.row[data-tone="styled"] .label {
-  color: #2f45c8;
-}
-.row[data-tone="diff"] .label {
-  color: #a8380d;
-}
-.row[data-tone="empty"] .label {
-  color: #5f6167;
-}
-.why {
+  grid-template-columns: 5.5rem minmax(0, 1fr);
+  gap: 1rem;
+  padding-block: 0.8rem;
+  border-top: 1px solid var(--line);
+  color: var(--ink-2);
+  font-size: var(--t-body);
   line-height: 1.5;
-  color: #3a3c42;
 }
-@media (max-width: 760px) {
-  .cols {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  .col {
-    gap: 8px;
-    padding: 10px 16px 12px;
-  }
-  .input {
-    grid-template-columns: 72px minmax(0, 1fr);
-    align-items: center;
-    gap: 8px;
-  }
-  .col + .col {
-    border-left: 0;
-    border-top: 1px solid rgb(21 22 26 / 0.11);
-  }
-  .result {
-    padding: 14px 16px 16px;
-  }
-  .row {
-    grid-template-columns: 70px minmax(0, 1fr);
-  }
-  .why {
-    grid-column: 1 / -1;
+.name {
+  color: var(--ink);
+}
+.read b {
+  color: var(--ink);
+  font-weight: 540;
+}
+.read li[data-tone="diff"] b {
+  color: #a13a0c;
+}
+.result button {
+  min-width: 44px;
+  min-height: 44px;
+}
+@media (min-width: 48em) {
+  .cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(1.25rem, 2.2vw, 2rem);
   }
 }
-/* The narrowest phones: the label above, so the names fit too. */
-@media (max-width: 384px) {
-  .input {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 4px;
+@media (min-width: 60em) {
+  .read {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: 0 clamp(2.5rem, 6vw, 6.5rem);
+  }
+  .read > p {
+    max-width: 14ch;
+  }
+  .read ul {
+    margin-top: 0;
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .input input,
-  .input textarea {
-    transition: none;
+  .ring,
+  .under {
+    animation: none;
   }
 }

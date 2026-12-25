@@ -1,0 +1,56 @@
+/* The discipline's photograph, edge to edge (Scene.tsx). */
+.scene {
+  overflow: clip;
+}
+.still img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.words {
+  position: relative;
+}
+.words h2 {
+  max-width: 10ch;
+}
+.words p {
+  margin-top: 1.5rem;
+  max-width: 17em;
+}
+@media (min-width: 70em) {
+  .still img {
+    height: min(100svh, 60vw);
+    min-height: 44rem;
+    object-fit: cover;
+  }
+  .words {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .words[data-low] {
+    justify-content: flex-end;
+    padding-bottom: clamp(3.5rem, 6vw, 6.5rem);
+  }
+}
+/* The tall picture is quiet at its head: the words run into it. */
+@media (max-width: 69.9375em) {
+  .scene {
+    display: grid;
+  }
+  .words {
+    z-index: 1;
+    grid-row: 1;
+    padding-top: var(--room);
+  }
+  .words h2 {
+    max-width: 12ch;
+  }
+  .still {
+    margin-top: -14vw;
+    -webkit-mask: linear-gradient(180deg, transparent, #000 24%);
+    mask: linear-gradient(180deg, transparent, #000 24%);
+  }
+}

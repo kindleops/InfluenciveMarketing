@@ -16,7 +16,7 @@ export function SeoClose({ href }: { href: string }) {
       <Sky sun={74} />
       <div className={`${o.wrap} ${s.grid}`}>
         <div>
-          <h2 id="close-title" className={`${o.title} ${s.title}`}>
+          <h2 id="close-title" className={`${o.title} ${s.title}`} aria-label="Find out what is holding your site back.">
             Find out what is holding your site back
           </h2>
           <p className={`${o.lede} ${s.lead}`}>Tell us about the site. We reply with where we would start.</p>

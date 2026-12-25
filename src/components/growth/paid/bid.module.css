@@ -1,64 +1,105 @@
-/* The bid ceiling's one drawing: a customer's year of orders as a bar,
-   split into what the goods cost, what ads can take and what is kept. */
-.split {
+/* "What can you pay for a click?" (BidCeiling.tsx): one large sum on
+   porcelain, the beads that change it, and the sum written out. */
+.sum {
   display: grid;
-  gap: 8px;
-  padding: 14px 0 4px;
-  border-top: 1px solid rgb(21 22 26 / 0.11);
+  gap: 2.5rem clamp(2.5rem, 6vw, 6.5rem);
+  margin-top: clamp(2.25rem, 1.6rem + 2.4vw, 4rem);
 }
-.splitHead {
+.answer {
+  min-width: 0;
+}
+.figure {
+  margin: 0.05em 0 0 -0.045em;
+  font-size: min(clamp(6rem, 1rem + 17.5vw, 17.5rem), 29vw);
+  font-weight: 440;
+  letter-spacing: -0.07em;
+  line-height: 0.92;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.sentence {
+  min-height: 5.6em;
+  margin-top: 1.5rem;
+  max-width: 27em;
+  color: var(--ink-2);
+  font-size: var(--t-lede);
+  line-height: 1.42;
+  letter-spacing: -0.014em;
+  font-variant-numeric: tabular-nums;
+  text-wrap: pretty;
+}
+.sentence b {
+  color: var(--ink);
+  font-weight: 540;
+}
+.numbers {
+  display: grid;
+  gap: 0.5rem;
+  align-content: start;
+}
+.numbers button {
+  min-width: 44px;
+}
+.numbers button,
+.numbers p {
+  min-height: 44px;
+  line-height: 44px;
+}
+.paper {
+  margin: 0;
+}
+.paper > div {
   display: flex;
+  align-items: baseline;
   justify-content: space-between;
-  font-size: 0.8125rem;
-  color: #5f6167;
+  gap: 1.5rem;
+  padding-block: 0.5rem;
 }
-.splitHead b {
-  color: #15161a;
-  font-weight: 600;
+.paper > div:last-child {
+  margin-top: 0.375rem;
+  padding-top: 0.875rem;
+  border-top: 1px solid var(--ink);
 }
-.track {
-  display: flex;
-  gap: 2px;
-  height: 18px;
-  border-radius: 4px;
-  overflow: hidden;
+.paper dt {
+  color: var(--ink-2);
+  font-size: var(--t-body);
 }
-.track span {
-  flex-basis: 0;
-  min-width: 2px;
-  transition: flex-grow 260ms cubic-bezier(0.2, 0.7, 0.2, 1);
+.paper dd {
+  margin: 0;
+  font-size: 1.375rem;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
 }
-.track [data-k="cost"],
-.legend [data-k="cost"] i {
-  background: #b4b4b9;
+.paper > div:last-child :is(dt, dd) {
+  color: var(--ink);
+  font-weight: 540;
 }
-.track [data-k="ads"],
-.legend [data-k="ads"] i {
-  background: #2f45c8;
-}
-.track [data-k="keep"],
-.legend [data-k="keep"] i {
-  background: #15161a;
-}
-.legend {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 4px 16px;
-  font-size: 0.8125rem;
-  color: #3a3c42;
-}
-.legend span {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-}
-.legend i {
-  width: 10px;
-  height: 10px;
-  border-radius: 2px;
-}
-@media (prefers-reduced-motion: reduce) {
-  .track span {
-    transition: none;
+@media (min-width: 60em) {
+  .sum {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  }
+  .sentence {
+    min-height: 4.3em;
+  }
+  /* The sum runs along one line, the last term standing for the rest. */
+  .paper {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0 clamp(1.5rem, 3vw, 3rem);
+  }
+  .paper > div,
+  .paper > div:last-child {
+    display: block;
+    margin: 0;
+    padding: 1rem 0 0;
+    border-top: 1px solid var(--line);
+  }
+  .paper > div:last-child {
+    border-top-color: var(--ink);
+  }
+  .paper dd {
+    margin-top: 0.25rem;
+    font-size: 2rem;
   }
 }

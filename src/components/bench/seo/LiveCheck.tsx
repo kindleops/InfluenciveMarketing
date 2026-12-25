@@ -2,26 +2,29 @@
 
 import Link from "next/link";
 import { useEffect, useId, useState, type CSSProperties, type FormEvent } from "react";
+import { Field, Segments } from "@/components/optic/controls";
+import { Room } from "@/components/optic/Optic";
+import o from "@/components/optic/optic.module.css";
 import { Button } from "@/components/ui/Button";
 import type { CheckEvent, LiveCheckResult } from "@/server/seo-live-check";
 import type { AuditRead } from "@/server/audit";
 import s from "./livecheck.module.css";
 
 /*
- * "Check your own site": the same workspace, pointed at the visitor's own
- * address. A real check runs through /api/seo-check (the public, read-only
- * audit): each of robots.txt, the homepage and the sitemap is shown as it is
- * read, then the findings by area with their severity and evidence, what
- * passed, and what a public read cannot see. Nothing is invented: a figure
- * the check did not observe is not shown. The frame grows with the result
- * (no scroll inside the page's scroll), and the count of findings is the
- * sum of the counts by severity, notes included.
+ * "Check your own site": a form at a front desk. A real check runs through
+ * /api/seo-check (the public, read-only audit): each of robots.txt, the
+ * homepage and the sitemap is shown as it is read, then the findings by area
+ * with their severity and evidence, what passed, and what a public read
+ * cannot see. Nothing is invented: a figure the check did not observe is not
+ * shown. The desk grows with the result (no scroll inside the page's scroll),
+ * and the count of findings is the sum of the counts by severity, notes
+ * included.
  *
- * When the check is off (SEO_LIVE_CHECK), or before the page knows, the
- * console offers the check by way of /start instead. That is also what the
- * server HTML carries, so the section works without script. Before a check has
- * run, the frame says what each file tells us and what is looked for in each
- * area (src/server/audit-findings.ts), so it is worth reading as it stands.
+ * When the check is off (SEO_LIVE_CHECK), or before the page knows, the desk
+ * offers the check by way of /start instead. That is also what the server HTML
+ * carries, so the section works without script. Before a check has run, it
+ * says what each file tells us and what is looked for in each area
+ * (src/server/audit-findings.ts), so it is worth reading as it stands.
  */
 
 type Phase = "idle" | "running" | "done";
@@ -49,7 +52,7 @@ export function LiveCheck({ start }: { start: string }) {
   const [result, setResult] = useState<LiveCheckResult | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [view, setView] = useState<"findings" | "passed" | "unknown">("findings");
-  const fieldId = useId();
+  const panel = useId();
 
   useEffect(() => {
     let gone = false;
@@ -111,177 +114,175 @@ export function LiveCheck({ start }: { start: string }) {
   const fresh = phase === "idle" && Object.keys(reads).length === 0;
 
   return (
-    <div className={s.frame} data-live={live ? "" : undefined} data-phase={phase} data-testid="live-check">
-      <div className={s.bar}>
+    <Room ground="porcelain" tight id="check" aria-labelledby="check-title">
+      <div className={`${o.wrap} ${s.desk}`} data-live={live ? "" : undefined} data-phase={phase} data-testid="live-check">
+        <h2 id="check-title" className={o.headline} aria-label="Check your own site.">
+          Check your own site
+        </h2>
         {live ? (
+          <>
+          <p className={`${o.lede} ${s.lead}`}>A real check reads your robots.txt, homepage and sitemap the way a search engine does, and says what it finds, area by area.</p>
           <form className={s.form} onSubmit={run} noValidate>
-            <label htmlFor={fieldId} className={s.label}>
-              Website address
-            </label>
-            <div className={s.field}>
-              <svg width="15" height="15" viewBox="0 0 15 15" aria-hidden="true">
-                <circle cx="7.5" cy="7.5" r="6" fill="none" stroke="currentColor" strokeWidth="1.2" />
-                <path d="M1.5 7.5h12M7.5 1.5c-2.2 2.4-2.2 9.6 0 12M7.5 1.5c2.2 2.4 2.2 9.6 0 12" fill="none" stroke="currentColor" strokeWidth="1.2" />
-              </svg>
-              <input
-                id={fieldId}
-                type="text"
-                inputMode="url"
-                autoComplete="url"
-                autoCapitalize="off"
-                spellCheck={false}
-                placeholder="yourcompany.com"
-                value={url}
-                maxLength={300}
-                onChange={(e) => setUrl(e.target.value)}
-                className={s.input}
-                required
-              />
-            </div>
-            <button type="submit" className={s.run} disabled={phase === "running" || !url.trim()}>
+            <Field label="Website address" large bad={!!error}>
+              {(id) => (
+                <input
+                  id={id}
+                  type="text"
+                  inputMode="url"
+                  autoComplete="url"
+                  autoCapitalize="off"
+                  spellCheck={false}
+                  placeholder="yourcompany.com"
+                  value={url}
+                  maxLength={300}
+                  onChange={(e) => setUrl(e.target.value)}
+                  required
+                />
+              )}
+            </Field>
+            <Button type="submit" size="lg" disabled={phase === "running" || !url.trim()}>
               {phase === "running" ? "Checking" : "Run the check"}
-            </button>
+            </Button>
           </form>
+          </>
         ) : (
           <div className={s.offer}>
             <p>We read your robots.txt, homepage and sitemap and walk you through what we find.</p>
-            <Button href={start} arrow>
+            <Button href={start} size="lg" arrow>
               Check your site
             </Button>
           </div>
         )}
-      </div>
 
-      <div className={s.body}>
-        <ol className={s.reads} role="list" aria-label="What was read">
-          {FILES.map(({ file, label, tells }) => {
-            const r = reads[file];
-            const state = r ? (r.ok ? "ok" : "miss") : phase === "running" ? "reading" : "idle";
-            return (
-              <li key={file} className={s.read} data-state={state}>
-                <span className={s.readName}>{label}</span>
-                <span className={s.readValue}>{fresh ? tells : describe(file, r, result, phase)}</span>
-                {r && <span className={s.readMs}>{r.ms} ms</span>}
-              </li>
-            );
-          })}
-          {fresh && (
-            <li className={s.unread}>
-              Not read yet.{live && " Nothing you type is stored."}
-            </li>
-          )}
-          {result && (
-            <li className={s.summary}>
-              <span className={s.readName}>{result.site}</span>
-              <span className={s.readValue}>
-                Read {new Date(result.checkedAt).toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" })}. Nothing was stored.
-              </span>
-            </li>
-          )}
-        </ol>
-
-        <div className={s.out} aria-live="polite" aria-busy={phase === "running"}>
-          {error && (
-            <p className={s.error} role="alert">
-              {error}
-            </p>
-          )}
-          {!result && !error && (
-            <div className={s.empty}>
-              <p className={s.emptyHead}>{phase === "running" ? "Reading the site" : "What we look for"}</p>
-              <ul role="list" className={s.looks}>
-                {AREAS.map(({ area, looks }, i) => (
-                  <li key={area} style={{ "--i": i } as CSSProperties}>
-                    <span className={s.look}>{area}</span>
-                    <span>{looks}</span>
+        <div className={s.body}>
+          <div className={s.side}>
+            <ol className={s.reads} role="list" aria-label="What was read">
+              {FILES.map(({ file, label, tells }) => {
+                const r = reads[file];
+                const state = r ? (r.ok ? "ok" : "miss") : phase === "running" ? "reading" : "idle";
+                return (
+                  <li key={file} className={s.read} data-state={state}>
+                    <span className={s.readName}>{label}</span>
+                    <span className={s.readValue}>{fresh ? tells : describe(file, r, result, phase)}</span>
+                    {r && <span className={s.readMs}>{r.ms} ms</span>}
                   </li>
-                ))}
-              </ul>
-              <p className={s.emptyNote}>Every finding comes with its severity and the evidence for it, next to what passed and what a public read cannot see.</p>
-            </div>
-          )}
-          {result && (
-            <>
-              <div className={s.tally}>
-                <div className={s.views} role="tablist" aria-label="Results">
-                  {(
-                    [
-                      ["findings", `Findings ${findings.length}`],
-                      ["passed", `Passed ${result.passed.length}`],
-                      ["unknown", `Unknown ${result.unknown.length}`],
-                    ] as const
-                  ).map(([k, l]) => (
-                    <button key={k} type="button" role="tab" aria-selected={view === k} className={s.view} onClick={() => setView(k)}>
-                      {l}
-                    </button>
+                );
+              })}
+              {fresh && <li className={s.unread}>Not read yet.{live && " Nothing you type is stored."}</li>}
+              {result && (
+                <li className={s.read}>
+                  <span className={s.readName}>{result.site}</span>
+                  <span className={s.readValue}>
+                    Read {new Date(result.checkedAt).toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" })}. Nothing was stored.
+                  </span>
+                </li>
+              )}
+            </ol>
+            <p className={o.small}>It only reads: nothing on your site changes. Rankings, traffic and AI citations need access we only get with you.</p>
+          </div>
+
+          <div className={s.out} aria-live="polite" aria-busy={phase === "running"}>
+            {error && (
+              <p className={s.error} role="alert">
+                {error}
+              </p>
+            )}
+            {!result && !error && (
+              <>
+                <h3 className={s.outHead}>{phase === "running" ? "Reading the site" : "What we look for"}</h3>
+                <ul role="list" className={s.looks}>
+                  {AREAS.map(({ area, looks }, i) => (
+                    <li key={area} style={{ "--i": i } as CSSProperties}>
+                      <span className={s.look}>{area}</span>
+                      <span>{looks}</span>
+                    </li>
                   ))}
+                </ul>
+                <p className={o.small}>Every finding comes with its severity and the evidence for it, next to what passed and what a public read cannot see.</p>
+              </>
+            )}
+            {result && (
+              <>
+                <div className={s.tally}>
+                  <Segments
+                    label="Results"
+                    tabs={`${panel}-r`}
+                    value={view}
+                    onChange={setView}
+                    options={[
+                      { key: "findings", label: `Findings ${findings.length}` },
+                      { key: "passed", label: `Passed ${result.passed.length}` },
+                      { key: "unknown", label: `Unknown ${result.unknown.length}` },
+                    ]}
+                  />
+                  <p className={s.counts}>
+                    {(["high", "medium", "low", "info"] as const)
+                      .filter((k) => k !== "info" || counts.info > 0)
+                      .map((k) => (
+                        <span key={k} data-sev={counts[k] > 0 ? k : undefined}>
+                          {counts[k]} {k === "info" ? (counts.info === 1 ? "note" : "notes") : SEVERITY[k].toLowerCase()}
+                        </span>
+                      ))}
+                  </p>
                 </div>
-                <p className={s.counts}>
-                  {(["high", "medium", "low", "info"] as const)
-                    .filter((k) => k !== "info" || counts.info > 0)
-                    .map((k) => (
-                      <span key={k} data-sev={counts[k] > 0 ? k : undefined}>
-                        {counts[k]} {k === "info" ? (counts.info === 1 ? "note" : "notes") : SEVERITY[k].toLowerCase()}
-                      </span>
-                    ))}
-                </p>
-              </div>
-              {result.blocked && <p className={s.blocked}>{result.blocked}</p>}
-              {view === "findings" &&
-                (findings.length ? (
-                  areas.map((a) => (
-                    <section key={a} className={s.area} aria-label={a}>
-                      <h4 className={s.areaHead}>{a}</h4>
-                      <ul role="list">
-                        {findings
-                          .filter((f) => f.area === a)
-                          .map((f) => (
-                            <li key={f.id} className={s.finding}>
-                              <span className={s.sev} data-sev={f.severity}>
-                                {SEVERITY[f.severity]}
-                              </span>
-                              <div className={s.fText}>
-                                <p className={s.fTitle}>{f.title}</p>
-                                <code className={s.fEvidence}>{f.evidence}</code>
-                                <p className={s.fAction}>{f.action}</p>
-                              </div>
-                            </li>
-                          ))}
-                      </ul>
-                    </section>
-                  ))
-                ) : (
-                  <p className={s.clean}>Nothing to flag on what a public read can see.</p>
-                ))}
-              {view === "passed" && (
-                <ul role="list" className={s.list}>
+                {result.blocked && <p className={s.blocked}>{result.blocked}</p>}
+                <div role="tabpanel" id={`${panel}-r-findings`} aria-labelledby={`${panel}-r-findings-tab`} hidden={view !== "findings"}>
+                  {findings.length ? (
+                    areas.map((a) => (
+                      <section key={a} className={s.area} aria-label={a}>
+                        <h4 className={s.areaHead}>{a}</h4>
+                        <ul role="list">
+                          {findings
+                            .filter((f) => f.area === a)
+                            .map((f) => (
+                              <li key={f.id} className={s.finding}>
+                                <span className={s.sev} data-sev={f.severity}>
+                                  {SEVERITY[f.severity]}
+                                </span>
+                                <div>
+                                  <p className={s.fTitle}>{f.title}</p>
+                                  <code className={s.fEvidence}>{f.evidence}</code>
+                                  <p className={s.fAction}>{f.action}</p>
+                                </div>
+                              </li>
+                            ))}
+                        </ul>
+                      </section>
+                    ))
+                  ) : (
+                    <p className={s.blocked}>Nothing to flag on what a public read can see.</p>
+                  )}
+                </div>
+                <div role="tabpanel" id={`${panel}-r-passed`} aria-labelledby={`${panel}-r-passed-tab`} hidden={view !== "passed"}>
+                  <ul role="list" className={s.list}>
                   {result.passed.map((p) => (
                     <li key={`${p.area}-${p.check}`}>
-                      <span className={s.pass}>{p.check}</span>
+                      <span>{p.check}</span>
                       <span className={s.listNote}>
                         {p.area} · {p.evidence}
                       </span>
                     </li>
                   ))}
-                </ul>
-              )}
-              {view === "unknown" && (
-                <ul role="list" className={s.list}>
-                  {result.unknown.map((u) => (
-                    <li key={u}>
-                      <span>{u}</span>
-                    </li>
-                  ))}
-                  <li className={s.next}>
-                    <Link href={start}>Go through it with us</Link>
-                  </li>
-                </ul>
-              )}
-            </>
-          )}
+                  </ul>
+                </div>
+                <div role="tabpanel" id={`${panel}-r-unknown`} aria-labelledby={`${panel}-r-unknown-tab`} hidden={view !== "unknown"}>
+                  <ul role="list" className={s.list}>
+                    {result.unknown.map((u) => (
+                      <li key={u}>{u}</li>
+                    ))}
+                  </ul>
+                  <p className={s.next}>
+                    <Link href={start} className={o.link}>
+                      Go through it with us
+                    </Link>
+                  </p>
+                </div>
+              </>
+            )}
+          </div>
         </div>
       </div>
-    </div>
+    </Room>
   );
 }
 

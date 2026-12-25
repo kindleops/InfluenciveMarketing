@@ -5,7 +5,7 @@ import { LocalFilm } from "./LocalFilm";
 import { ACCOUNT } from "./model";
 import { NapCheck } from "./NapCheck";
 
-/* /services/local-seo: the definition the growth page template renders. */
+/* /services/local-seo: what the growth page renders. */
 
 export const LOCAL: GrowthDef = {
   slug: "local-seo",
@@ -20,9 +20,14 @@ export const LOCAL: GrowthDef = {
     note: "Directories copy each other, so one wrong listing spreads.",
     node: <NapCheck />,
   },
+  scene: {
+    still: "local-town",
+    title: "Be the lit window on the street",
+    lead: "When someone nearby searches, the map shows a short list. We work on what puts you there, and on what makes people pick you.",
+  },
   scope: {
     title: "What the work covers",
-    layout: "split",
+    set: "beside",
     lead: "Six areas, for one location or a hundred, held to one standard.",
     areas: [
       { title: "Business Profile", text: "The listing searchers see first, complete and current.", tools: [{ mark: "google", name: "Business Profile" }], items: ["Categories", "Services", "Photos"] },
@@ -40,5 +45,5 @@ export const LOCAL: GrowthDef = {
       Search traffic for an online-only brand. That is <Link href="/services/seo">SEO</Link>.
     </>,
   ],
-  close: { title: "Show up where your customers are standing.", lead: "Tell us your locations and the services that matter most. We reply with where we would start." },
+  close: { title: "Show up where your customers are standing", lead: "Tell us your locations and the services that matter most. We reply with where we would start." },
 };

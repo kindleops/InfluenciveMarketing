@@ -1,67 +1,47 @@
-"use client";
-
-import { useEffect, useRef, useState } from "react";
-import { reduced } from "@/components/bench/seo/motion";
-import { Mark, type MarkName } from "./Mark";
-import s from "./page.module.css";
+import type { ReactNode } from "react";
+import { Room } from "@/components/optic/Optic";
+import o from "@/components/optic/optic.module.css";
+import type { MarkName } from "./Mark";
+import s from "./scope.module.css";
 
 export type Area = { title: string; text: string; tools: { mark: MarkName; name: string }[]; items: string[] };
 
 /*
- * What an engagement covers, on one light sheet: an area to a row, what it
- * is for, the tools it runs in (their marks, named for screen readers),
- * and what it includes. The rows settle in once as the sheet comes into
- * view; a row lifts under the pointer.
+ * What an engagement covers: the name of each area large, what it is for,
+ * what it includes and the tools it runs in, all as words; and who the work is
+ * not for. "beside" keeps the heading beside a ruled list; "pairs" sets the
+ * areas two to a row under it.
  */
-export function Scope({ areas }: { areas: Area[] }) {
-  const sheet = useRef<HTMLDivElement>(null);
-  const [reveal, setReveal] = useState<"" | "waiting" | "seen">("");
-  useEffect(() => {
-    const el = sheet.current;
-    if (!el || reduced() || el.getBoundingClientRect().top < window.innerHeight) return;
-    let done = 0;
-    const raf = requestAnimationFrame(() => setReveal("waiting"));
-    const io = new IntersectionObserver(
-      ([e]) => {
-        if (!e?.isIntersecting) return;
-        io.disconnect();
-        setReveal("seen");
-        done = window.setTimeout(() => setReveal(""), 900);
-      },
-      { threshold: 0.2 },
-    );
-    io.observe(el);
-    return () => {
-      cancelAnimationFrame(raf);
-      io.disconnect();
-      window.clearTimeout(done);
-    };
-  }, []);
+export function Scope({ ground, title, lead, areas, notFor, set }: { ground: "void" | "porcelain"; title: string; lead: string; areas: Area[]; notFor: ReactNode[]; set: "beside" | "pairs" }) {
   return (
-    <div ref={sheet} className={s.sheet} data-reveal={reveal ? "" : undefined} data-seen={reveal === "seen" ? "" : undefined}>
-      <p className={s.sheetHead} aria-hidden="true">
-        <span>Area</span>
-        <span>What it is for</span>
-        <span>Where it runs</span>
-        <span>What it includes</span>
-      </p>
-      <ul className={s.areas} role="list">
-        {areas.map((a) => (
-          <li key={a.title} className={s.area}>
-            <h3 className={s.areaTitle}>{a.title}</h3>
-            <p className={s.areaText}>{a.text}</p>
-            <p className={s.areaTools}>
-              {a.tools.map((t) => (
-                <span key={t.name} className={s.tool} title={t.name}>
-                  <Mark name={t.mark} size={15} label={t.name} />
-                  <span>{t.name}</span>
-                </span>
-              ))}
-            </p>
-            <p className={s.areaList}>{a.items.join("\u00a0· ")}</p>
-          </li>
-        ))}
-      </ul>
-    </div>
+    <Room ground={ground} tight id="scope" aria-labelledby="scope-title">
+      <div className={`${o.wrap} ${s.scope}`} data-set={set}>
+        <header className={s.head}>
+          <h2 id="scope-title" className={o.headline}>
+            {title}
+          </h2>
+          <p className={o.lede}>{lead}</p>
+        </header>
+        <ul className={s.areas} role="list">
+          {areas.map((a) => (
+            <li key={a.title}>
+              <h3>{a.title}</h3>
+              <p className={s.text}>{a.text}</p>
+              <p className={s.items}>
+                {a.items.join(", ")}. In {a.tools.map((t) => t.name).join(" and ").replace(/ and (?=.* and )/g, ", ")}.
+              </p>
+            </li>
+          ))}
+        </ul>
+        <div className={s.fit}>
+          <h3 className={o.sub}>Not the right fit if you want</h3>
+          <ul role="list">
+            {notFor.map((n, i) => (
+              <li key={i}>{n}</li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </Room>
   );
 }

@@ -1,15 +1,14 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useId, useRef, useState, type ReactNode, type SyntheticEvent } from "react";
+import { useId, useState, type ReactNode, type SyntheticEvent } from "react";
 import s from "./lower.module.css";
 
 /*
- * What /services/seo, the articles, the answers and the cities share: the
- * questions, which can be searched (a match is marked, as a results page
- * marks it), and, for /services/seo, what an engagement covers as six rows on
- * one sheet of the workspace's paper. Every question and answer is in the
- * server HTML; the search only hides what does not match.
+ * The questions of /services/seo, the articles, the answers and the cities,
+ * which can be searched: a match is marked, as a results page marks it. Every
+ * question and answer is in the server HTML; the search only hides what does
+ * not match.
  */
 
 const reduced = () => typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -71,84 +70,6 @@ export function Queries({ faqs, ask }: { faqs: { q: string; a: string }[]; ask: 
             No question matches that. <Link href={ask}>Ask us yours</Link>.
           </p>
         )}
-      </div>
-    </div>
-  );
-}
-
-const AREAS = [
-  { id: "technical", title: "Technical", text: "What lets a search engine reach, read and trust every page.", items: ["Crawling and indexing", "Redirects and status codes", "Page speed", "Structured data"] },
-  { id: "architecture", title: "Architecture", text: "How the pages link, so the ones that matter are found and understood.", items: ["Internal links", "URL structure", "Canonicals", "Orphaned pages"] },
-  { id: "content", title: "Content", text: "Pages that answer what buyers search for, clearly enough to be quoted.", items: ["Query research", "Page briefs", "Rewrites", "Answers AI can cite"] },
-  { id: "local", title: "Local", text: "Where you work, stated the same way everywhere a search engine looks.", items: ["Business profile", "Location pages", "Listings", "Review markup"] },
-  { id: "authority", title: "Authority", text: "Mentions and links from sites your buyers already read.", items: ["Digital PR", "Partner links", "Unlinked mentions", "Lost links reclaimed"] },
-  { id: "measurement", title: "Measurement", text: "Positions, citations and inquiries, read together in one place.", items: ["Rank tracking", "AI answer citations", "Search Console", "Analytics"] },
-];
-
-/**
- * What an engagement covers, set as one sheet of the workspace's paper: a
- * ruled table, an area to a row (what it is for, then what it includes), and
- * who does the work along its foot. The rows settle in as it comes into view.
- */
-export function Scope() {
-  const sheet = useRef<HTMLDivElement>(null);
-  const [reveal, setReveal] = useState<"" | "waiting" | "seen">("");
-  useEffect(() => {
-    const el = sheet.current;
-    if (!el || reduced() || el.getBoundingClientRect().top < window.innerHeight) return;
-    let done = 0;
-    const raf = requestAnimationFrame(() => setReveal("waiting"));
-    const io = new IntersectionObserver(
-      ([e]) => {
-        if (!e?.isIntersecting) return;
-        io.disconnect();
-        setReveal("seen");
-        // Once settled, the rows answer the pointer without the reveal's stagger.
-        done = window.setTimeout(() => setReveal(""), 900);
-      },
-      { threshold: 0.2 },
-    );
-    io.observe(el);
-    return () => {
-      cancelAnimationFrame(raf);
-      io.disconnect();
-      window.clearTimeout(done);
-    };
-  }, []);
-  return (
-    <div ref={sheet} className={s.sheet} data-reveal={reveal ? "" : undefined} data-seen={reveal === "seen" ? "" : undefined}>
-      <p className={s.sheetHead} aria-hidden="true">
-        <span>Area</span>
-        <span>What it is for</span>
-        <span>What it includes</span>
-      </p>
-      <ul className={s.areas} role="list">
-        {AREAS.map((a) => (
-          <li key={a.id} className={s.area}>
-            <h3 className={s.areaTitle}>{a.title}</h3>
-            <p className={s.areaText}>{a.text}</p>
-            <p className={s.areaList}>{a.items.join("\u00a0· ")}</p>
-          </li>
-        ))}
-      </ul>
-      <p className={s.sheetFoot}>An SEO lead runs each engagement, with a technical specialist, a content strategist and writers who know your field.</p>
-    </div>
-  );
-}
-
-/** Under the sheet: who the work is not for. */
-export function Fit() {
-  return (
-    <div className={s.scopeFoot}>
-      <div className={s.fit}>
-        <h3 className={s.fitTitle}>Not the right fit if you want</h3>
-        <ul className={s.fitList} role="list">
-          <li>Promised rankings, or a set number of links.</li>
-          <li>
-            Traffic next week. That is <Link href="/services/paid-media">paid media</Link>.
-          </li>
-          <li>Results without changes to your templates or hosting.</li>
-        </ul>
       </div>
     </div>
   );

@@ -71,7 +71,7 @@ export const BEATS: Beat[] = [
     name: "Crawl",
     title: "Read the site the way a crawler does",
     line: () =>
-      "A crawler starts at the home page and follows every internal link, recording each URL’s status, how many clicks deep it sits and what it says about itself. Anything a link never reaches is found only through the sitemap, if at all.",
+      "A crawler starts at the home page and follows every link, noting each page’s status, its depth and what it says about itself. What no link reaches is found through the sitemap, if at all.",
     ms: 8200,
   },
   {
@@ -79,7 +79,7 @@ export const BEATS: Beat[] = [
     name: "Intent",
     title: "Group the searches by what the searcher wants",
     line: () =>
-      "The same pages, regrouped around the searches they answer: questions, comparisons, decisions and the business’s own name. Each group gets one page that answers it best, so two pages never compete for the same search.",
+      "The same pages, regrouped around the searches they answer. Each group gets the page that answers it best, so two pages never compete for one search.",
     ms: 7000,
   },
   {
@@ -87,7 +87,7 @@ export const BEATS: Beat[] = [
     name: "Architecture",
     title: "Pillars, the pages under them, and a path to each",
     line: () =>
-      "Each service becomes a pillar page with the questions under it, and every page sits within three clicks of the home page. Shared pages, such as the bio, the cost page and the booking page, are reached from all of them.",
+      "Each service becomes a pillar page with the questions under it, every page within three clicks of the home page. Shared pages, such as the bio, cost and booking, are reached from all of them.",
     ms: 6000,
   },
   {
@@ -95,7 +95,7 @@ export const BEATS: Beat[] = [
     name: "Links",
     title: "Weigh the internal links and rescue the orphans",
     line: () =>
-      "Links carry both crawlers and readers. The audit counts the links into each page, finds a valuable page nothing links to, a dead link and an old URL still linked through a redirect, then fixes all three.",
+      "Links carry crawlers and readers. The audit finds a valuable page nothing links to, a dead link and an old URL still linked through a redirect, then fixes all three.",
     ms: 7000,
   },
   {
@@ -111,7 +111,7 @@ export const BEATS: Beat[] = [
     name: "Index & vitals",
     title: "What is indexed, and how fast it loads",
     line: () =>
-      "Every URL ends up indexed, excluded on purpose or needing attention. Loading speed, responsiveness and layout stability are measured on the template every page of a type shares, so one fix reaches all of them.",
+      "Every URL is indexed, excluded on purpose or in need of attention. Speed is measured on the template that pages of a type share, so one fix reaches all of them.",
     ms: 7000,
   },
   {

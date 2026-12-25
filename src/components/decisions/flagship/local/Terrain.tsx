@@ -420,13 +420,12 @@ export function Terrain({ uid }: { uid: string }) {
             y={d.at.y}
             fontSize="17"
             fontWeight="600"
-            letterSpacing="4.4"
             fill={d.park ? "#56664a" : C.ink}
             stroke={d.park ? C.park : "#efebe2"}
             strokeWidth="4"
             strokeLinejoin="round"
           >
-            {d.name.toUpperCase()}
+            {d.name}
           </text>
         ))}
         <text fontSize="16" fontStyle="italic" fontWeight="500" letterSpacing="2" fill="#4f6f76">

@@ -399,4 +399,7 @@
   .added {
     animation: none;
   }
+  .update {
+    transition: none;
+  }
 }

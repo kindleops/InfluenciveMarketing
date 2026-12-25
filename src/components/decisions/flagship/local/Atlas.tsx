@@ -936,17 +936,6 @@ export function Atlas({
         <div className={s.haze} />
       </div>
 
-      {/* The section's words, set in the sky. */}
-      <header className={s.head}>
-        <h2 id={`${uid}-title`} className={s.title} data-occ="">
-          {data.title[0]} <em>{data.title[1]}</em>
-        </h2>
-        <div data-occ="">
-          <p className={s.intro}>{data.intro}</p>
-          <p className={s.honest}>{data.label}</p>
-        </div>
-      </header>
-
       <div className={s.sheet} data-occ="" ref={sheetRef}>
         {/* Controls */}
         <LiquidGlass className={`${s.glass} ${s.console}`} contentClassName={s.consoleIn} bevel={12} scale={30} data-occ="" data-edge="">
@@ -959,14 +948,10 @@ export function Atlas({
                       you({ kw: i });
                       reveal();
                     }} />
-                  <span className={s.kwQ}>
-                    <Icon name="search" size={13} />
-                    {k.q}
-                  </span>
+                  <span className={s.kwQ}>{k.q}</span>
                   <span className={s.kwTag}>{k.tag}</span>
                 </label>
               ))}
-              <span className={s.kwThumb} style={{ "--i": kw } as CSSProperties} aria-hidden="true" />
             </div>
           </fieldset>
 
@@ -1061,9 +1046,7 @@ export function Atlas({
                 onClick={() => goStep(i)}
                 onKeyDown={(e) => onTabKey(e, i)}
               >
-                <span className={s.tabNum} aria-hidden="true">
-                  {String(i + 1).padStart(2, "0")}
-                </span>
+                <span className={s.stop} aria-hidden="true" />
                 {t}
               </button>
             ))}
@@ -1205,7 +1188,7 @@ export function Atlas({
                   <span className={s.packPos}>{i + 1}</span>
                   <span className={s.packName}>{resultName(l)}</span>
                   <span className={s.packMeta}>{mi(dist(searcher, l.at))} away</span>
-                  {l.id === "own" && <span className={s.chip}>Example</span>}
+                  {l.id === "own" && <span className={s.said}>Example</span>}
                 </li>
               ))}
             </ol>
@@ -1215,7 +1198,7 @@ export function Atlas({
           <div role="tabpanel" id={`${uid}-p2`} aria-labelledby={`${uid}-t2`} hidden={step !== 2} className={s.panel}>
             <p className={s.pHead}>
               <span>Business Profile</span>
-              <span className={s.chip}>Example</span>
+              <span className={s.said}>Example</span>
             </p>
             <p className={s.bizName}>{data.journey.profile.name}</p>
             <p className={s.bizMeta}>
@@ -1248,7 +1231,7 @@ export function Atlas({
           <div role="tabpanel" id={`${uid}-p3`} aria-labelledby={`${uid}-t3`} hidden={step !== 3} className={s.panel}>
             <p className={s.pHead}>
               <span>Reviews · reply</span>
-              <span className={s.chip}>Example</span>
+              <span className={s.said}>Example</span>
             </p>
             <blockquote className={s.review}>
               <p className={s.reviewWho}>
@@ -1277,7 +1260,7 @@ export function Atlas({
           <div role="tabpanel" id={`${uid}-p4`} aria-labelledby={`${uid}-t4`} hidden={step !== 4} className={s.panel}>
             <p className={s.pHead}>
               <span>{data.journey.call.title}</span>
-              <span className={s.chip}>Example</span>
+              <span className={s.said}>Example</span>
             </p>
             <div className={s.callHead}>
               <span className={s.callIcon} aria-hidden="true">
@@ -1314,7 +1297,7 @@ export function Atlas({
           <div role="tabpanel" id={`${uid}-p5`} aria-labelledby={`${uid}-t5`} hidden={step !== 5} className={s.panel}>
             <p className={s.pHead}>
               <span>{data.journey.booked.title}</span>
-              <span className={s.chip}>Example</span>
+              <span className={s.said}>Example</span>
             </p>
             <dl className={s.rows}>{rowsTo(data.journey.booked.rows)}</dl>
             <ol className={s.trail} aria-label="How this booking was found">

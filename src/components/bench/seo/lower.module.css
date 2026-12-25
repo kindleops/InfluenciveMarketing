@@ -1,14 +1,4 @@
-/*
- * The /services/seo lower run on the dark ground: what the work covers, on a
- * sheet of the workspace's paper; the questions as a query console in the
- * same material; the onward links as one compact band; and the close.
- * Values from docs/creative/VISUAL-SYSTEM.md.
- */
-.wrap {
-  max-width: calc(var(--container) + 2 * var(--gutter));
-  margin: 0 auto;
-  padding: 0 var(--k-gutter);
-}
+/* The questions, which can be searched (Lower.tsx). */
 
 /* Ruled rows on whatever ground the page has: every tone here is the page's own ink, thinned. */
 .console {
@@ -119,43 +109,6 @@
   text-decoration-color: var(--q-3);
 }
 
-/* ---- under the scope sheet: who this is not for ------------------------ */
-.fit {
-  padding-top: 2px;
-}
-.fitTitle {
-  font-size: 1rem;
-  font-weight: 560;
-  letter-spacing: -0.01em;
-  line-height: 1.4;
-  color: var(--k-ink);
-}
-.fitList {
-  margin: 10px 0 0;
-  padding: 0;
-  list-style: none;
-}
-.fitList li {
-  padding: 10px 0;
-  border-top: 1px solid var(--k-line);
-  font-size: 0.9375rem;
-  line-height: 1.5;
-  color: var(--k-ink-2);
-}
-.fitList a {
-  color: var(--k-ink);
-  text-decoration: underline;
-  text-decoration-color: rgb(244 245 247 / 0.28);
-  text-underline-offset: 4px;
-}
-.fitList a:hover {
-  text-decoration-color: currentColor;
-}
-.fitList a:focus-visible {
-  outline: 2px solid var(--brand-bright);
-  outline-offset: 3px;
-  border-radius: 8px;
-}
 @media (max-width: 640px) {
   .q p {
     padding-right: 1.5rem;
@@ -169,177 +122,21 @@
   }
 }
 
-/* ---- what the work covers: six areas on one sheet ----------------------- */
-.scope {
-  padding: clamp(72px, 9vw, 128px) 0 clamp(56px, 7vw, 96px);
-}
-.scope[data-light] {
-  --lx: 30%;
-  --ly: 30%;
-  --la: 0.1;
-}
-.scopeHead {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 440px);
-  gap: 16px 56px;
-  align-items: end;
-}
-.scopeTitle {
-  font-size: clamp(1.625rem, 1.2rem + 1.7vw, 2.5rem);
-  font-weight: 560;
-  letter-spacing: -0.03em;
-  line-height: 1.08;
-  text-wrap: balance;
-  color: var(--k-ink);
-}
-.scopeLead {
-  font-size: 1.0625rem;
-  line-height: 1.55;
-  color: var(--k-ink-2);
-  text-wrap: pretty;
-}
-/* The sheet: the workspace's paper, lit from the same side, its depth its
-   own shadow. A ruled table, an area to a row. */
-.sheetStage {
-  margin-top: clamp(32px, 4vw, 48px);
-}
-.sheet {
-  --row: minmax(0, 168px) minmax(0, 1fr) minmax(0, 1.15fr);
-  border-radius: 14px;
-  background: linear-gradient(158deg, #f9f9fb 0%, #f1f1f4 38%, #e5e5ea 100%);
-  color: #15161a;
-  box-shadow:
-    inset 0 1px 0 rgb(255 255 255 / 0.8),
-    inset 1px 0 0 rgb(255 255 255 / 0.35),
-    0 1px 1px rgb(0 0 0 / 0.35),
-    0 24px 60px -28px rgb(0 0 0 / 0.6),
-    28px 48px 90px -44px rgb(0 0 0 / 0.7);
-}
-.sheetHead {
-  display: grid;
-  grid-template-columns: var(--row);
-  gap: 32px;
-  padding: 16px 32px 12px;
-  border-bottom: 1px solid rgb(21 22 26 / 0.13);
-  font-size: 0.75rem;
-  font-weight: 560;
-  letter-spacing: 0.02em;
-  color: #5f6167;
-}
-.areas.areas {
-  margin: 0;
-  padding: 0;
-}
-.area {
-  display: grid;
-  grid-template-columns: var(--row);
-  gap: 4px 32px;
-  align-items: baseline;
-  padding: 18px 32px;
-  border-bottom: 1px solid rgb(21 22 26 / 0.07);
-  transition: background-color 200ms cubic-bezier(0.2, 0.7, 0.2, 1);
-}
-.areaTitle {
-  font-size: 1.0625rem;
-  font-weight: 600;
-  letter-spacing: -0.01em;
-}
-.areaText {
-  font-size: 0.9375rem;
-  line-height: 1.5;
-  color: #3a3c42;
-  text-wrap: pretty;
-}
-.areaList {
-  font-size: 0.9375rem;
-  line-height: 1.5;
-  color: #5f6167;
-  text-wrap: pretty;
-}
-.sheetFoot {
-  padding: 16px 32px 18px;
-  font-size: 0.875rem;
-  line-height: 1.5;
-  color: #5f6167;
-}
-@media (hover: hover) {
-  .area:hover {
-    background: rgb(255 255 255 / 0.45);
+/* The index stands beside its name, its longer lists in two columns. */
+@media (min-width: 60em) {
+  .index > div > div {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 10fr);
+    gap: 0 clamp(1.5rem, 3vw, 3rem);
   }
-  .area:hover .areaTitle {
-    color: #2f45c8;
+  .index div:has(> nav) {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 5fr) minmax(0, 4fr);
   }
-}
-/* The rows settle in one after another as the sheet comes into view. */
-.sheet[data-reveal] .area {
-  opacity: 0;
-  transform: translateY(8px);
-  transition:
-    opacity 420ms cubic-bezier(0.2, 0.7, 0.2, 1),
-    transform 420ms cubic-bezier(0.2, 0.7, 0.2, 1),
-    background-color 200ms cubic-bezier(0.2, 0.7, 0.2, 1);
-}
-.sheet[data-reveal][data-seen] .area {
-  opacity: 1;
-  transform: none;
-}
-.sheet[data-reveal][data-seen] .area:nth-child(2) { transition-delay: 50ms; }
-.sheet[data-reveal][data-seen] .area:nth-child(3) { transition-delay: 100ms; }
-.sheet[data-reveal][data-seen] .area:nth-child(4) { transition-delay: 150ms; }
-.sheet[data-reveal][data-seen] .area:nth-child(5) { transition-delay: 200ms; }
-.sheet[data-reveal][data-seen] .area:nth-child(6) { transition-delay: 250ms; }
-
-/* Under the sheet: who the work is not for. */
-.scopeFoot {
-  max-width: 560px;
-  margin-top: clamp(40px, 5vw, 64px);
-}
-
-@media (max-width: 1023px) {
-  .scopeHead {
-    grid-template-columns: minmax(0, 1fr);
+  .index nav:not(:last-child) ul {
+    columns: 2;
+    column-gap: 1.5rem;
   }
-  .sheet {
-    --row: minmax(0, 140px) minmax(0, 1fr) minmax(0, 1fr);
-  }
-  .sheetHead,
-  .area {
-    column-gap: 24px;
-    padding-inline: 24px;
-  }
-  .sheetFoot {
-    padding-inline: 24px;
-  }
-}
-/* Phone: an area to a line and what it includes under it; the sentence is
-   the desktop's, the list says the same in fewer lines. */
-@media (max-width: 640px) {
-  .scope {
-    padding: 64px 0 48px;
-  }
-  .sheetHead,
-  .areaText {
-    display: none;
-  }
-  .area {
-    grid-template-columns: minmax(0, 1fr);
-    padding: 13px 18px 14px;
-  }
-  .areaTitle {
-    font-size: 1rem;
-  }
-  .areaList {
-    font-size: 0.875rem;
-    line-height: 1.45;
-  }
-  .sheetFoot {
-    padding: 13px 18px 15px;
-    font-size: 0.8125rem;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .area,
-  .sheet[data-reveal] .area {
-    transition: none;
+  .index nav li {
+    break-inside: avoid;
   }
 }

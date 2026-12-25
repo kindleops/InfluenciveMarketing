@@ -1,7 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties, type PointerEvent as RPointerEvent, type ReactNode } from "react";
-import { Gradient } from "../../gradient/Gradient";
+import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties, type PointerEvent as RPointerEvent } from "react";
 import { STEADY, WEEKS, YOURS, first, house, measure, money, roomIn, season, stepOf, total, turn, untouched, upTo, type LineResult, type LineState, type WeekResult } from "./model";
 import { Poster, seen } from "./Poster";
 import type { Account, Line, Move, Term } from "./types";
@@ -54,7 +53,7 @@ function said(a: Account, before: Record<string, LineState>, moves: Move[]): str
   return `You: ${out[0]}${out.length > 1 ? `, and ${num[out.length - 1]} more` : ""}`;
 }
 
-export function Season({ a, who, intro }: { a: Account; who: { mark: string; name: string; color: string }; intro: ReactNode }) {
+export function Season({ a, who }: { a: Account; who: { mark: string; name: string; color: string } }) {
   const [cur, setCur] = useState(YOURS);
   const [mine, setMine] = useState<Move[][]>([]);
   const [draft, setDraft] = useState<Draft>(EMPTY);
@@ -290,9 +289,6 @@ export function Season({ a, who, intro }: { a: Account; who: { mark: string; nam
   const n = a.lines.length + 1;
 
   return (
-    <Gradient seed={0.34} className={s.sky} bevel={20} bend={56} cap={0.62} flip>
-      <span className={s.dim} aria-hidden="true" />
-      {intro}
       <div ref={root} className={s.stage} data-live={live ? "" : undefined} data-auto={auto || undefined}>
         <div className={s.room}>
           <div className={s.head}>
@@ -513,7 +509,7 @@ export function Season({ a, who, intro }: { a: Account; who: { mark: string; nam
                 })}
               </ol>
             </div>
-            <div ref={river} className={s.river}>
+            <div ref={river} className={s.river} style={{ "--rows": count } as CSSProperties}>
               <Weave a={a} top={shown} rows={drawn} w={size.w} least={size.least} pitch={(all && size.fold ? size.tall * 3 : size.tall) / count} lead={size.lead} picked={pick} claims={claims} marked={drawn.some((x) => x.week === past) ? past : null} />
             </div>
             <button type="button" className={`${s.quiet} ${s.more}`} data-gone={rows.length > 4 ? undefined : ""} aria-expanded={all} aria-controls="season-weeks" onClick={() => setAll((v) => !v)}>
@@ -554,7 +550,6 @@ export function Season({ a, who, intro }: { a: Account; who: { mark: string; nam
           </div>
         </div>
       </div>
-    </Gradient>
   );
 }
 
@@ -617,12 +612,13 @@ function Desk({ a, l, r, was, last, free, draft, step, full, claims, onNudge, on
             </ul>
           </li>
         ) : null}
-        {!l.terms && last ? (
-          <li>
+        {/* Before the first week there is nothing to say here, and the place is kept. */}
+        {!l.terms ? (
+          <li data-none={last ? undefined : ""} aria-hidden={last ? undefined : true}>
             <h4>Last week</h4>
             <p>
-              {last.spend ? `${cap1(plural(last.booked, a.unit))} for ${money(last.spend)}.` : "Off."}
-              {last.booked && last.spend ? ` About ${money(last.spend / last.booked)} each.` : ""}
+              {last?.spend ? `${cap1(plural(last.booked, a.unit))} for ${money(last.spend)}.` : "Off."}
+              {last?.booked && last.spend ? ` About ${money(last.spend / last.booked)} each.` : ""}
             </p>
           </li>
         ) : null}

@@ -6,7 +6,8 @@
 }
 .grid {
   display: grid;
-  flex: 1;
+  flex: none;
+  width: min(100% - 2 * var(--edge), var(--wide));
   grid-template-columns: minmax(0, 1fr) auto;
   gap: 2rem 4.5rem;
   align-items: end;

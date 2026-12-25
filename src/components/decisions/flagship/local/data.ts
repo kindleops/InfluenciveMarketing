@@ -63,9 +63,9 @@ const LABEL = "Example on an invented map · simulated rankings, not a forecast"
 export const ATLAS: Record<string, AtlasData> = {
   /* /services/local-seo itself: the plumbing and air conditioning company of the page's film. */
   service: {
-    title: ["Where you show up", "depends on the street."],
+    title: ["Where you show up", "depends on the street"],
     intro:
-      "The map ranks you again for every search and every block. Choose a search, a shop and a service area, compare the companies around you, then follow one homeowner from the map to a booked repair.",
+      "The map ranks you again for every search and every block. Choose a search, then follow one homeowner from the map to a booked repair.",
     label: LABEL,
     own: { name: "Tervale Plumbing & Air", short: "Tervale", mark: "T", p: [[2.0, 1.7, 1.8, 1.6], [1.8, 1.7, 1.5, 1.5]] },
     keywords: [
@@ -133,7 +133,7 @@ export const ATLAS: Record<string, AtlasData> = {
   },
 
   "dental-medical-practices": {
-    title: ["A different map", "from every patient’s front door."],
+    title: ["A different map", "from every patient’s front door"],
     intro:
       "Map results are not one ranking. They change with the search, the street it is typed on and the practices nearby. Choose a search, an office and a catchment, compare the practices around you, then follow one patient from the map to the chair.",
     label: LABEL,
@@ -203,7 +203,7 @@ export const ATLAS: Record<string, AtlasData> = {
   },
 
   "law-firms": {
-    title: ["The shortlist is drawn", "a few blocks at a time."],
+    title: ["The shortlist is drawn", "a few blocks at a time"],
     intro:
       "Someone who needs a lawyer this week searches a practice area and a town, then calls from the map. Choose a search, an office and a reach, compare the firms around you, then follow one inquiry from the map to a consultation.",
     label: LABEL,
@@ -274,7 +274,7 @@ export const ATLAS: Record<string, AtlasData> = {
   },
 
   "home-services": {
-    title: ["The service area you draw,", "and the one the map gives you."],
+    title: ["The service area you draw,", "and the one the map gives you"],
     intro:
       "A service-area business ranks most strongly near the base it hides. Choose a trade search, a yard and a service area, compare the contractors around you, then follow one homeowner from the map to a booked inspection.",
     label: LABEL,
@@ -344,7 +344,7 @@ export const ATLAS: Record<string, AtlasData> = {
   },
 
   "real-estate": {
-    title: ["Every office has a map.", "Sellers search from theirs."],
+    title: ["Every office has a map", "and sellers search from theirs"],
     intro:
       "A brokerage ranks office by office, and agents rank under their own licensed names. Choose a search, an office and a market radius, compare the brokerages around you, then follow one seller from the map to a listing appointment.",
     label: LABEL,
@@ -414,7 +414,7 @@ export const ATLAS: Record<string, AtlasData> = {
   },
 
   "multi-location": {
-    title: ["Three shops in one market,", "each ranked on its own streets."],
+    title: ["Three shops in one market,", "each ranked on its own streets"],
     intro:
       "A chain’s visibility is never one number; each location wins or loses its own few miles. Choose a search, a shop and a market radius, compare the competitors around it, then follow one driver from the map to a booked bay.",
     label: "Example chain on an invented map · simulated rankings, not a forecast",

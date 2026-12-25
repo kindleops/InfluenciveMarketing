@@ -4,7 +4,7 @@ import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties, 
 import { Gradient } from "../../gradient/Gradient";
 import { LiquidGlass } from "../../chapters/LiquidGlass";
 import glass from "../../material/glass.module.css";
-import { Choice } from "./Choice";
+import { Segments } from "@/components/optic/controls";
 import { Engine, edgesFor } from "./engine";
 import { BEATS, NODES, SLOTS, crawlOrder, kindOf, layoutFor, linksOf, marksFor, ringsFor, type BeatKey, type Mode, type NodeId } from "./model";
 import {
@@ -347,7 +347,6 @@ export function Instrument({ site, identity, id }: { site: OrganicSite; identity
       role="region"
     >
       <Gradient seed={0.21} className={s.field} cap={0.3} bend={34} bevel={14}>
-        <div aria-hidden="true" className={s.grid} />
         <div aria-hidden="true" className={s.shade} />
 
         <div className={s.bar}>
@@ -361,15 +360,14 @@ export function Instrument({ site, identity, id }: { site: OrganicSite; identity
               <span className={s.named}>{site.named} are named as examples only. No integration, partnership or endorsement is implied.</span>
             ) : null}
           </div>
-          <Choice
+          <Segments
             label="Site state"
-            variant="segmented"
             className={s.state}
-            value={st.fixed ? 1 : 0}
-            onChange={(k) => act.set({ fixed: k === 1 })}
+            value={st.fixed ? "after" : "before"}
+            onChange={(k) => act.set({ fixed: k === "after" })}
             options={[
-              { key: 0, label: "Before" },
-              { key: 1, label: "After the work" },
+              { key: "before", label: "Before" },
+              { key: "after", label: "After the work" },
             ]}
           />
         </div>
@@ -502,9 +500,6 @@ export function Instrument({ site, identity, id }: { site: OrganicSite; identity
             {BEATS.map((b, i) => (
               <div key={b.key} id={`${id}-panel-${i}`} role="tabpanel" aria-labelledby={`${id}-tab-${i}`} hidden={i !== st.beat} className={s.panel}>
                 <header className={s.pHead}>
-                  <p className={s.pNum}>
-                    <span>{String(i + 1).padStart(2, "0")}</span> {b.name}
-                  </p>
                   <h3 className={s.pTitle}>{b.title}</h3>
                   <p className={s.pLine}>{b.line(site)}</p>
                 </header>
@@ -526,11 +521,14 @@ export function Instrument({ site, identity, id }: { site: OrganicSite; identity
               </svg>
             )}
           </button>
-          {/* On a phone the stages are numbers; the current one is named here, beside the run's control. */}
-          <p className={s.now} aria-hidden="true">
-            <span>{String(st.beat + 1).padStart(2, "0")}</span> {beat.name}
-          </p>
-          <div ref={tablist} role="tablist" aria-label="Stages of the work" className={s.tabs} onKeyDown={onTabKey}>
+          <div ref={tablist} role="tablist" aria-label="Stages of the work" className={s.tabs} style={{ "--i": st.beat, "--ms": `${beat.ms}ms` } as CSSProperties} onKeyDown={onTabKey}>
+            {/* The line the stages stand on: lit as far as the run has come, with the bead at its end. */}
+            <span className={s.track} aria-hidden="true">
+              <span className={s.done} />
+              <span className={s.run}>
+                <span key={`${beat.key}-${manual || ended}`} className={s.travel} />
+              </span>
+            </span>
             {BEATS.map((b, i) => (
               <button
                 key={b.key}
@@ -544,10 +542,6 @@ export function Instrument({ site, identity, id }: { site: OrganicSite; identity
                 data-past={i < st.beat ? "" : undefined}
                 onClick={() => goBeat(i)}
               >
-                <span className={s.tabBar} aria-hidden="true">
-                  {i === st.beat ? <span key={`${i}-${manual}`} className={s.tabFill} style={{ ["--ms" as string]: `${b.ms}ms` }} /> : null}
-                </span>
-                <span className={s.tabNum}>{String(i + 1).padStart(2, "0")}</span>
                 <span className={s.tabName}>{b.name}</span>
               </button>
             ))}

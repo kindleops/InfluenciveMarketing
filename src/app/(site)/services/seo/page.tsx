@@ -2,16 +2,17 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Console } from "@/components/bench/seo/Console";
 import { LiveCheck } from "@/components/bench/seo/LiveCheck";
-import { Fit, Queries, Scope } from "@/components/bench/seo/Lower";
+import { Covers } from "@/components/bench/seo/Covers";
+import { Queries } from "@/components/bench/seo/Lower";
+import lower from "@/components/bench/seo/lower.module.css";
 import { SeoClose } from "@/components/bench/seo/Close";
 import { SITE } from "@/components/bench/seo/model";
-import lower from "@/components/bench/seo/lower.module.css";
-import check from "@/components/bench/seo/livecheck.module.css";
 import { SearchEngineering } from "@/components/decisions/flagship/organic/SearchEngineering";
-import { Page } from "@/components/kit/Kit";
+import { Scene } from "@/components/growth/Scene";
 import { FilmOpening } from "@/components/optic/FilmOpening";
 import { Onward, Optic, Room } from "@/components/optic/Optic";
 import o from "@/components/optic/optic.module.css";
+import { photograph } from "@/components/optic/stills";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { DISCIPLINE_NEED } from "@/seo/accents";
 import { breadcrumbLd, faqLd, serviceLd } from "@/seo/jsonld";
@@ -29,7 +30,8 @@ import { pageMetadata } from "@/seo/site";
  *   - "Check your own site": the same workspace pointed at the visitor's own
  *     address, running the public read-only audit live (SEO_LIVE_CHECK;
  *     off, it offers the check by way of /start);
- *   - what the work covers, six areas on one sheet, with who it is not for;
+ *   - the photograph of the discipline: a drawer of cards, one of them pulled;
+ *   - what the work covers, six ruled areas, with who it is not for;
  *   - the questions, which can be searched;
  *   - the onward links;
  *   - the close.
@@ -85,37 +87,13 @@ export default function SeoServicePage() {
           <Console id="demo-aeo" />
         </FilmOpening>
 
-        <Page>
-          <SearchEngineering service={SLUG} industry="service" identity={{ mark: SITE.initial, name: SITE.name, color: "#2f45c8" }} />
+        <SearchEngineering service={SLUG} industry="service" identity={{ mark: SITE.initial, name: SITE.name, color: "#2f45c8" }} />
 
-          <section className={check.section} id="check" aria-labelledby="check-title" data-light="cobalt" data-light-at="right">
-            <div className={check.wrap}>
-              <div className={check.copy}>
-                <h2 id="check-title" className={check.h2}>
-                  Check your own site.
-                </h2>
-                <p className={check.lead}>A real check reads your robots.txt, homepage and sitemap the way a search engine does, and says what it finds, area by area.</p>
-                <p className={check.note}>It only reads: nothing on your site changes. Rankings, traffic and AI citations need access we only get with you.</p>
-              </div>
-              <LiveCheck start={start} />
-            </div>
-          </section>
+        <LiveCheck start={start} />
 
-          <section className={lower.scope} id="scope" aria-labelledby="scope-title" data-light="silver" data-light-at="left">
-            <div className={lower.wrap}>
-              <div className={lower.scopeHead}>
-                <h2 id="scope-title" className={lower.scopeTitle}>
-                  What the work covers
-                </h2>
-                <p className={lower.scopeLead}>Six areas, taken in the order your site needs them. The workspace above is where we run and report all six.</p>
-              </div>
-              <div className={lower.sheetStage}>
-                <Scope />
-              </div>
-              <Fit />
-            </div>
-          </section>
-        </Page>
+        <Scene photo={photograph("seo-drawer")} id="drawer-title" title="A search pulls one card from the drawer" lead="We work on yours being that card: pages that answer what buyers search for, clearly enough to be quoted." />
+
+        <Covers />
 
         <Room id="faq" aria-labelledby="faq-title">
           <div className={`${o.wrap} ${o.grid}`}>
@@ -130,7 +108,7 @@ export default function SeoServicePage() {
           </div>
         </Room>
 
-        <Room id="more" tight aria-labelledby="more-title" style={{ paddingTop: 0 }}>
+        <Room id="more" tight className={lower.index} aria-labelledby="more-title" style={{ paddingTop: 0 }}>
           <Onward
             groups={[
               { label: "By industry", links: industries },

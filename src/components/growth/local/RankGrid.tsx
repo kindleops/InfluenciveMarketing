@@ -101,7 +101,7 @@ export function RankGridAct({ beat, setBeat }: Stage) {
           </span>
         </div>
 
-        <aside className={s.side} aria-label="Summary">
+        <div className={s.side} role="group" aria-label="Summary">
           <div className={s.stats}>
             <span>
               <small>In the top 3</small>
@@ -132,7 +132,7 @@ export function RankGridAct({ beat, setBeat }: Stage) {
             ))}
           </ol>
           {OUR_PACK[snap] === null && <p className={s.below}>{ACCOUNT.name} is below the top three here.</p>}
-        </aside>
+        </div>
       </div>
     </div>
   );

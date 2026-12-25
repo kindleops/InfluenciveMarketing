@@ -7,7 +7,7 @@ export const KESTOVA: Account = {
   color: "#2c5d57",
   voice: "grotesk",
   what: "enamel camp cookware",
-  lead: "Twelve weeks of advertising for a small cookware store, drawn as money. Each ad is as big as its share of the week’s budget. Drag the seams, retire what is tired, strike what never sells, then run the week.",
+  lead: "Twelve weeks of advertising for a small cookware store. Each ad is as big as its share of the week’s budget. Drag the seams, strike what never sells, then run the last four weeks yourself.",
   budget: 6000,
   unit: { one: "order", many: "orders" },
   dot: 5,

@@ -1,6 +1,7 @@
 "use client";
 
 import type { ReactNode } from "react";
+import { Segments } from "@/components/optic/controls";
 import { Choice } from "./Choice";
 import { LANES, MEMBERS, SLOTS, TREE, crawlOrder, indexOf, linksOf, statusOf, type NodeId } from "./model";
 import type { Block, OrganicSite, Run, Slot } from "./types";
@@ -21,7 +22,7 @@ export type Act = {
 
 type P = { site: OrganicSite; st: St; act: Act };
 
-/* ---- 01 Crawl -------------------------------------------------------------- */
+/* ---- Crawl -------------------------------------------------------------- */
 
 export function CrawlPanel({ site, st, act }: P) {
   const order = crawlOrder(st.fixed);
@@ -29,12 +30,12 @@ export function CrawlPanel({ site, st, act }: P) {
   const n = (f: (id: Slot) => boolean) => reached.filter((o) => f(o.id)).length;
   const code = (id: Slot) => statusOf(id, site, st.fixed).code;
   const stats = [
-    { k: "URLs", v: reached.length },
-    { k: "200", v: n((id) => code(id) === "200") },
-    { k: "3xx", v: n((id) => code(id) === "301") },
-    { k: "4xx", v: n((id) => code(id) === "404") },
-    { k: "Blocked", v: n((id) => code(id) === "—") },
-    { k: "Max depth", v: Math.max(0, ...reached.map((o) => o.depth ?? 0)) },
+    { k: "URLs found", v: reached.length },
+    { k: "open", v: n((id) => code(id) === "200") },
+    { k: "redirected", v: n((id) => code(id) === "301") },
+    { k: "missing", v: n((id) => code(id) === "404") },
+    { k: "blocked", v: n((id) => code(id) === "—") },
+    { k: "clicks deep", v: Math.max(0, ...reached.map((o) => o.depth ?? 0)) },
   ];
   const log = reached.slice(-6);
   return (
@@ -75,20 +76,18 @@ export function CrawlPanel({ site, st, act }: P) {
           </svg>
           Replay the crawl
         </button>
-        <span className={s.quiet}>{st.fixed ? "After the work" : "Before the work"}</span>
       </div>
     </>
   );
 }
 
-/* ---- 02 Intent ------------------------------------------------------------- */
+/* ---- Intent ------------------------------------------------------------- */
 
 export function IntentPanel({ site, st, act }: P) {
   const c = site.clusters[st.cluster];
   return (
     <>
       <Choice
-        grid
         label="Search intent groups"
         value={st.cluster}
         onChange={(k) => act.set({ cluster: k })}
@@ -96,7 +95,7 @@ export function IntentPanel({ site, st, act }: P) {
           key: i,
           label: g.label,
           sub: g.intent,
-          aside: <span className={s.count} data-q={i}>{MEMBERS[i].length}</span>,
+          aside: MEMBERS[i].length === 1 ? "1 page" : `${MEMBERS[i].length} pages`,
         }))}
       />
       <div className={s.sub}>
@@ -116,7 +115,7 @@ export function IntentPanel({ site, st, act }: P) {
   );
 }
 
-/* ---- 03 Architecture ------------------------------------------------------- */
+/* ---- Architecture ------------------------------------------------------- */
 
 export function ArchPanel({ site, st, act }: P) {
   const kids = (p: Slot) => TREE.filter(([a]) => a === p).map(([, b]) => b);
@@ -168,7 +167,7 @@ export function ArchPanel({ site, st, act }: P) {
   );
 }
 
-/* ---- 04 Links -------------------------------------------------------------- */
+/* ---- Links -------------------------------------------------------------- */
 
 export function LinksPanel({ site, st, act }: P) {
   const sel = (st.selected && SLOTS.includes(st.selected as Slot) ? st.selected : "p1") as Slot;
@@ -232,7 +231,7 @@ export function LinksPanel({ site, st, act }: P) {
   );
 }
 
-/* ---- 05 Schema ------------------------------------------------------------- */
+/* ---- Schema ------------------------------------------------------------- */
 
 export function SchemaPanel({ site, st }: P) {
   const lines = site.schema.lines.filter((l) => !(st.fixed && l.bad && l.bad.fixed === null));
@@ -273,7 +272,7 @@ export function SchemaPanel({ site, st }: P) {
   );
 }
 
-/* ---- 06 Index & vitals ----------------------------------------------------- */
+/* ---- Index & vitals ----------------------------------------------------- */
 
 const VITALS = [
   { k: "LCP", name: "Largest contentful paint", good: 2.5, poor: 4, max: 5, unit: "s", fmt: (v: number) => v.toFixed(1) },
@@ -328,7 +327,7 @@ export function IndexPanel({ site, st }: P) {
   );
 }
 
-/* ---- 07 Result ------------------------------------------------------------- */
+/* ---- Result ------------------------------------------------------------- */
 
 export function ResultPanel({ site, st, act }: P) {
   const r = site.serp[st.query];
@@ -413,7 +412,7 @@ export function SerpCard({ site, st, identity }: P & { identity: Identity }) {
   );
 }
 
-/* ---- 08 Revision ----------------------------------------------------------- */
+/* ---- Revision ----------------------------------------------------------- */
 
 export const VERSIONS = ["Draft", "In review", "Published"] as const;
 
@@ -421,22 +420,8 @@ export function RevisionPanel({ site, st, act }: P) {
   const signed = st.version === 2;
   return (
     <>
-      <Choice
-        label="Version of the page"
-        variant="segmented"
-        value={st.version}
-        onChange={(k) => act.set({ version: k })}
-        options={VERSIONS.map((v, i) => ({ key: i, label: v }))}
-      />
+      <Segments wide label="Version of the page" value={VERSIONS[st.version]} onChange={(k) => act.set({ version: VERSIONS.indexOf(k) as St["version"] })} options={VERSIONS.map((v) => ({ key: v, label: v }))} />
       <div className={s.signoff} data-on={signed ? "" : undefined}>
-        <span className={s.avatar} aria-hidden="true">
-          {site.revision.reviewer
-            .split(" ")
-            .map((w) => w[0])
-            .join("")
-            .slice(0, 2)
-            .toUpperCase()}
-        </span>
         <span>
           <span className={s.signWho}>{site.revision.reviewer}</span>
           <span className={s.quiet}>Reviewer</span>
@@ -500,7 +485,7 @@ export function PaperDoc({ site, st }: P) {
         {site.revision.doc.map((b: Block, i) => {
           if (b.kind === "meta") return null;
           const note = v === 1 ? notes.findIndex((n) => n.at === i) : -1;
-          const Tag = b.kind === "h1" ? "h4" : b.kind === "h2" ? "h5" : "p";
+          const Tag = b.kind === "h1" ? "h3" : b.kind === "h2" ? "h4" : "p";
           return (
             <Tag key={i} className={s[`d_${b.kind}`]}>
               {runs(b.runs, v)}
@@ -526,7 +511,7 @@ export function PaperDoc({ site, st }: P) {
   );
 }
 
-/* ---- 09 Attribution -------------------------------------------------------- */
+/* ---- Attribution -------------------------------------------------------- */
 
 export function AttributionPanel({ site, st, act }: P) {
   const a = site.attribution;
