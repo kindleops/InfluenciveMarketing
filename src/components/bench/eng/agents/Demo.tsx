@@ -197,6 +197,9 @@ function Trace({ beat, seek }: { beat: number; seek: Seek }) {
           ))}
         </ol>
         <div className={s.detail} aria-live="off">
+          <p className={s.detailHead}>
+            <b>{sel.name}</b> <span>{sel.kind === "person" ? "Human approval" : sel.kind === "tool" ? "Tool call" : "Model call"}</span>
+          </p>
           <dl className={s.io}>
             {sel.io.map(([k, v]) => (
               <div key={k}>
@@ -232,7 +235,7 @@ function Guard({ beat }: { beat: number }) {
             <span>refunds.draft</span> {usd(1240)}
           </li>
           <li data-on={checked >= GATES.length ? "" : undefined} data-denied="">
-            <span>refunds.issue</span> Refused, over $500
+            <span>refunds.issue</span> denied · over $500
           </li>
         </ol>
       </div>

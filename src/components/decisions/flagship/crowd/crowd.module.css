@@ -74,7 +74,7 @@
 .right {
   grid-area: right;
 }
-.small {
+.small.small {
   margin-top: 0.6rem;
   color: var(--ink-3);
   text-wrap: pretty;

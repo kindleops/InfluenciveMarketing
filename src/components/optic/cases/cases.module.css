@@ -4,8 +4,10 @@
  */
 
 /* ---- A capture, cut to what matters ------------------------------------------ */
-.cut {
+:where(.cut) {
   position: relative;
+}
+.cut {
   overflow: hidden;
   aspect-ratio: var(--ww) / var(--wh);
 }

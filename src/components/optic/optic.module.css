@@ -99,17 +99,25 @@
 }
 
 /* ---- Rooms --------------------------------------------------------------- */
-.room {
+/*
+ * Files arrive in a different order from one build to the next. What a page
+ * may set for itself (a room's padding, the measure of a text, how a pair of
+ * links stands) is therefore given here without weight: one class of the
+ * page's own always wins.
+ */
+:where(.room) {
   position: relative;
   isolation: isolate;
   padding-block: var(--room);
+}
+.room {
   background: var(--ground);
   color: var(--ink);
 }
-.room[data-tight] {
+:where(.room[data-tight]) {
   padding-block: var(--room-tight);
 }
-.room[data-bleed] {
+:where(.room[data-bleed]) {
   padding-block: 0;
 }
 .room[data-ground="porcelain"],
@@ -163,7 +171,6 @@
 .headline,
 .title,
 .sub {
-  margin: 0;
   color: var(--ink);
   font-family: var(--font-display);
   font-optical-sizing: auto;
@@ -200,9 +207,13 @@
   letter-spacing: -0.017em;
   font-family: var(--font-sans);
 }
-.lede {
+:where(.lede) {
   max-width: 24em;
-  margin: 0;
+}
+:where(.body) {
+  max-width: 62ch;
+}
+.lede {
   color: var(--ink-2);
   font-size: var(--t-lede);
   line-height: 1.46;
@@ -210,8 +221,6 @@
   text-wrap: pretty;
 }
 .body {
-  max-width: 62ch;
-  margin: 0;
   color: var(--ink-2);
   font-size: var(--t-body);
   line-height: 1.6;
@@ -219,13 +228,11 @@
   text-wrap: pretty;
 }
 .small {
-  margin: 0;
   color: var(--ink-2);
   font-size: var(--t-small);
   line-height: 1.5;
 }
 .fine {
-  margin: 0;
   color: var(--ink-3);
   font-size: var(--t-fine);
   line-height: 1.5;
@@ -256,7 +263,7 @@
 .link:active {
   opacity: 0.62;
 }
-.actions {
+:where(.actions) {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -264,7 +271,7 @@
 }
 /* In a hand the pair stays on one row, up to fifteen letters in the second link. */
 @media (max-width: 30em) {
-  .actions {
+  :where(.actions) {
     column-gap: 1.375rem;
   }
 }

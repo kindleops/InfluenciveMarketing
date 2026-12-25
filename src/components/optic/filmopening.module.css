@@ -43,7 +43,7 @@
   .title[data-parts="3"] > span {
     white-space: nowrap;
   }
-  .lead {
+  .lead.lead {
     grid-area: lead;
     align-self: end;
     padding-top: 0.35rem;

@@ -198,7 +198,7 @@
   .onward nav {
     grid-column: 1 / 6;
   }
-  .onward ul {
+  .onward.onward ul {
     columns: 2;
     column-gap: var(--gap);
   }

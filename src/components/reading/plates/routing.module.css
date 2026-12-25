@@ -47,7 +47,7 @@
     opacity 260ms var(--p-ease) 760ms,
     transform 260ms var(--p-ease) 760ms;
 }
-.ownerState .oA {
+.ownerState .oA.oA {
   color: var(--p-ink-3);
 }
 [data-phase="a"] .oB,

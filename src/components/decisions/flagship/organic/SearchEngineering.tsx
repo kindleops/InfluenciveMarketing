@@ -33,7 +33,7 @@ export function SearchEngineering({ industry, identity }: Props) {
   const day = industry === "service";
   const title = `From the first crawl to ${site.outcome}`;
   return (
-    <section id={id} className={`${env.index} ${s.root}`} aria-labelledby={`${id}-title`}>
+    <section id={id} className={`${env.index} ${s.root}`} aria-label={`${title}.`}>
       <Room as="header" ground={day ? "porcelain" : "void"} tight className={s.head}>
         <div className={`${o.wrap} ${s.intro}`}>
           <h2 id={`${id}-title`} className={o.headline}>

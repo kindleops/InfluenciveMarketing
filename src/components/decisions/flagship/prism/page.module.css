@@ -21,7 +21,7 @@
   margin-top: 0.2rem;
   color: var(--ink-3);
 }
-.tools {
+.tools.tools {
   color: var(--ink);
 }
 .no {

@@ -18,7 +18,7 @@ export const INSTRUMENT: Record<string, { anchor: string; title: string }> = {
   "local-seo": { anchor: "local-intelligence", title: "Where you show up depends on the street." },
   "marketing-analytics": { anchor: "tool", title: "Which of the three numbers is true?" },
   "marketing-automation": { anchor: "demo", title: "Last month, twice" },
-  "paid-media": { anchor: "season", title: "Run the season. The last four weeks are yours." },
+  "paid-media": { anchor: "season", title: "Plan the last four weeks of holiday ads" },
   seo: { anchor: "search-engineering", title: "From the first crawl to a booked inspection." },
   "social-media": { anchor: "demo", title: "The contact sheet from one day" },
   "web-app-development": { anchor: "record", title: "Four screens on one record" },

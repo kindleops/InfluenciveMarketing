@@ -12,7 +12,7 @@
   gap: 2rem 4.5rem;
   align-items: end;
 }
-.title {
+.title.title {
   max-width: 16ch;
   font-size: clamp(1.75rem, 1.2rem + 1.7vw, 2.5rem);
   text-wrap: balance;

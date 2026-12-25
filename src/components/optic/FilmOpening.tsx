@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import { Fragment, type ReactNode } from "react";
 import { Button } from "@/components/ui/Button";
 import { Crumbs } from "./Optic";
 import { Stage } from "./Stage";
@@ -41,10 +41,10 @@ export function FilmOpening({ id = "page-title", title, lead, trail, href, actio
         )}
         <h1 id={id} className={`${o.headline} ${s.title}`} data-parts={[title].flat().length}>
           {[title].flat().map((part, i) => (
-            <span key={part}>
+            <Fragment key={part}>
               {i > 0 && " "}
-              {part}
-            </span>
+              <span>{part}</span>
+            </Fragment>
           ))}
         </h1>
         <p className={`${o.lede} ${s.lead}`}>{lead}</p>

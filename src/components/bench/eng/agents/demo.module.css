@@ -161,6 +161,21 @@
   padding-top: 14px;
   border-top: 1px solid var(--f-line);
 }
+.detailHead {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  margin-bottom: 8px;
+  font-size: 1.0625rem;
+}
+.detailHead b {
+  font-weight: 540;
+}
+.detailHead span {
+  color: var(--f-ink-3);
+  font-size: 0.9375rem;
+}
 .io {
   display: grid;
   grid-template-columns: repeat(3, auto);

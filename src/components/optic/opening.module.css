@@ -46,7 +46,7 @@
 .actions {
   margin-top: clamp(1.6rem, 1.2rem + 1.2vw, 2.5rem);
 }
-.note {
+.note.note {
   color: var(--ink-3);
 }
 

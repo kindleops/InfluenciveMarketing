@@ -1,5 +1,5 @@
 /* The services as one table on porcelain (Services.tsx). */
-.rhythm {
+.rhythm.rhythm {
   max-width: 30em;
   margin-bottom: var(--room-tight);
   text-wrap: pretty;

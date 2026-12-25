@@ -118,7 +118,7 @@
   font-size: var(--t-body, 1.0625rem);
   letter-spacing: -0.01em;
 }
-.slider output {
+:where(.slider) output {
   color: var(--ink);
   font-size: var(--t-title, 1.75rem);
   font-weight: 510;
@@ -126,7 +126,7 @@
   line-height: 1.1;
   font-variant-numeric: tabular-nums;
 }
-.slider input {
+:where(.slider) input {
   -webkit-appearance: none;
   appearance: none;
   grid-column: 1 / -1;

@@ -8,7 +8,7 @@ import { PaidFilm } from "./PaidFilm";
 
 export const PAID: GrowthDef = {
   slug: "paid-media",
-  title: ["Paid media that answers", "to revenue"],
+  title: ["Paid media that answers", "to revenue."],
   lead: "We run search, social and shopping as one budget, and move spend toward what your own sales confirm.",
   film: <PaidFilm id="demo" />,
   feature: <Paid industry="service" />,

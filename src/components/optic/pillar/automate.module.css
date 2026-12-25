@@ -194,7 +194,7 @@
     grid-column: 1 / 5;
     max-width: 12em;
   }
-  .together p {
+  .together.together p {
     grid-column: 5 / -1;
     margin-top: 0;
   }

@@ -53,12 +53,12 @@
   color: var(--ctl-bead-ink);
 }
 /* The visitor's own mix is neither of the two: the bead leaves the groove. */
-.switch::before {
+.switch.switch::before {
   transition:
     transform 620ms var(--e-spring),
     opacity 220ms var(--e-fade);
 }
-.switch[data-own]::before {
+.switch.switch[data-own]::before {
   opacity: 0;
 }
 @media (min-width: 53.75em) {
@@ -786,7 +786,7 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .stage *,
-  .switch::before {
+  .switch.switch::before {
     transition: none;
   }
 }

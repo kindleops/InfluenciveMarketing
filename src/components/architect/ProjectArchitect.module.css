@@ -93,7 +93,7 @@
 }
 
 /* The drawing: only where there is room for it beside the question. */
-.sketch {
+.sketch.sketch {
   display: none;
 }
 @media (min-width: 62em) {
@@ -101,7 +101,7 @@
     grid-template-columns: minmax(0, 6fr) minmax(0, 6fr);
     column-gap: clamp(3.5rem, 6vw, 7rem);
   }
-  .sketch {
+  .sketch.sketch {
     position: sticky;
     top: calc(var(--header-h) + 1.25rem);
     align-self: start;
