@@ -236,15 +236,56 @@
   gap: 5px;
 }
 
+/*
+ * At a desk the story stands in two columns: what came in, over the record it
+ * leaves; beside them the run, over the person who signs it off.
+ */
+@container scene (min-width: 861px) {
+  .body {
+    grid-template-columns: minmax(0, 0.82fr) minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr) auto;
+  }
+  .right {
+    display: contents;
+  }
+  .steps {
+    grid-area: 1 / 2 / span 2;
+  }
+  .record {
+    grid-area: 2 / 1 / span 2;
+  }
+  .approve {
+    grid-area: 3 / 2;
+  }
+  .fields > div {
+    grid-template-columns: 132px minmax(0, 1fr);
+  }
+  /* The steps share the height, so the line that joins them runs its length. */
+  .list {
+    display: grid;
+    flex: 1;
+    grid-auto-rows: minmax(min-content, 1fr);
+    min-height: 0;
+  }
+}
 @container scene (max-width: 860px) {
   .body {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr);
   }
   .trigger {
     grid-column: 1 / -1;
   }
   .tLines {
     display: none;
+  }
+}
+/* An upright tablet has the height for what came in: it stands on a line under its name. */
+@container scene (min-width: 601px) and (max-width: 860px) and (min-height: 540px) {
+  .tLines {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 20px;
   }
 }
 @container scene (max-width: 600px) {

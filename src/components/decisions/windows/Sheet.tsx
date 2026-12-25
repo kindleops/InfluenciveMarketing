@@ -166,9 +166,9 @@ export function Sheet({
               ))}
             </div>
           )}
-          {/* A tall phone window has room under a short sheet: its empty rows carry on. */}
-          {Array.from({ length: 8 }, (_, i) => (
-            <div key={`e-${i}`} className={`${s.row} ${s.empty}`} aria-hidden="true">
+          {/* A sheet does not end at its last figure: its empty rows carry on to the tabs. */}
+          {Array.from({ length: 12 }, (_, i) => (
+            <div key={`e-${i}`} className={s.row} aria-hidden="true">
               <span className={s.rn}>{rows.length + (total ? 3 : 2) + i}</span>
               {head.map((_, ci) => (
                 <span key={ci} className={s.slot} data-wide={hide.has(ci) ? "" : undefined} />

@@ -337,6 +337,12 @@
     display: none;
   }
 }
+/* An upright tablet shows the whole profile under its review. */
+@container scene (min-width: 601px) and (max-width: 760px) and (min-height: 540px) {
+  .profile .pRow:nth-child(n + 4) {
+    display: grid;
+  }
+}
 @container scene (max-width: 380px) {
   .cell {
     --dot: min(27px, 100%);

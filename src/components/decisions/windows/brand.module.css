@@ -162,6 +162,12 @@
   flex: none;
 }
 
+/* The applied wordmark never shows cut: the header's nav lines give way to it. */
+@container scene (max-width: 800px) {
+  .navs {
+    display: none;
+  }
+}
 @container scene (max-width: 600px) {
   .body {
     grid-template-columns: minmax(0, 1fr);
@@ -179,12 +185,8 @@
   .markIn {
     font-size: 1.5rem;
   }
-  /* The applied wordmark never shows cut: smaller, and the header's nav lines give way. */
   .word {
     font-size: 0.8125rem;
     overflow: visible;
-  }
-  .navs {
-    display: none;
   }
 }

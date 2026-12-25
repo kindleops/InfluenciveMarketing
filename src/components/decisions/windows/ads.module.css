@@ -90,28 +90,25 @@
   from { left: 14px; }
   to { left: 2px; }
 }
+/* Names and goals wrap before a column is lost: the last figure always stands in its card. */
 .name {
   display: block;
-  font-weight: 560;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
   max-width: 230px;
+  font-weight: 560;
+  line-height: 1.3;
 }
 .type {
   display: block;
   font-size: 0.75rem;
+  line-height: 1.35;
   color: var(--soft);
-  white-space: nowrap;
 }
 .goalCell {
   max-width: 220px;
 }
 .goal {
   display: block;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  line-height: 1.3;
 }
 .edit {
   position: relative;
@@ -120,9 +117,7 @@
 }
 .edit > span {
   grid-area: 1 / 1;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  line-height: 1.3;
 }
 .editTo {
   font-weight: 600;
@@ -248,6 +243,7 @@
 }
 .fFoot {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 8px;
@@ -256,10 +252,9 @@
   font-size: 0.75rem;
 }
 .fFoot span:first-child {
+  flex: 1 1 7rem;
   color: var(--soft);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  line-height: 1.3;
 }
 .fCta {
   flex: none;
@@ -280,19 +275,19 @@
   padding: 0;
   list-style: none;
 }
+/* A long answer takes a line of its own; it never lies over its question. */
 .list li {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
+  gap: 4px 8px;
   padding: 7px 0;
   border-top: 1px solid var(--line-2);
 }
-.list li span:first-child {
-  min-width: 0;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+.list li > span:first-child {
+  flex: 1 1 4.5rem;
+  line-height: 1.3;
 }
 .list li > *:last-child {
   display: grid;
@@ -313,7 +308,55 @@
     padding-inline: 6px;
   }
 }
-@container scene (max-width: 760px) {
+/* Where names take two lines the rows stand closer, so the note under them is whole. */
+@container scene (min-width: 761px) and (max-width: 1000px) {
+  .tools {
+    padding-block: 7px;
+  }
+  .table th {
+    padding-block: 5px;
+  }
+  .table td {
+    padding-block: 6px;
+  }
+  .note {
+    margin-block: 6px 10px;
+    padding-block: 6px;
+  }
+}
+/* Narrower still, a tool bar with no figure in it goes first. */
+@container scene (min-width: 761px) and (max-width: 960px) {
+  .tools:not(:has(.total)) {
+    display: none;
+  }
+}
+/* On an upright tablet the panel is narrow and the headings wrap, so all six columns stay. */
+@container scene (min-width: 601px) and (max-width: 760px) {
+  .body {
+    grid-template-columns: minmax(0, 1fr) 196px;
+    gap: 10px;
+    padding: 10px;
+  }
+  .table th {
+    line-height: 1.3;
+    vertical-align: bottom;
+    white-space: normal;
+  }
+  .name {
+    max-width: 150px;
+  }
+  .type {
+    max-width: 150px;
+  }
+  .goalCell {
+    max-width: 110px;
+  }
+  .filter,
+  .tools:not(:has(.total)) {
+    display: none;
+  }
+}
+@container scene (max-width: 600px) {
   .body {
     grid-template-columns: minmax(0, 1fr);
     grid-template-rows: auto minmax(0, 1fr);
@@ -325,6 +368,9 @@
   }
   .side > :nth-child(n + 2) {
     display: none;
+  }
+  .list li {
+    padding-block: 5px;
   }
   .filter,
   .tools > :first-child {

@@ -8,6 +8,7 @@
   border-radius: 8px;
   color: var(--ink);
   font-size: 0.75rem;
+  white-space: nowrap;
 }
 .body {
   display: grid;
@@ -162,10 +163,8 @@
   overflow: hidden;
 }
 .rowLabel {
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  max-width: 170px;
+  max-width: 200px;
+  line-height: 1.3;
 }
 
 @container scene (max-width: 760px) {
@@ -201,7 +200,10 @@
   }
   .rowLabel {
     width: 100%;
-    max-width: 0;
+    max-width: none;
+  }
+  .title {
+    white-space: normal;
   }
 }
 @container scene (max-width: 660px) {

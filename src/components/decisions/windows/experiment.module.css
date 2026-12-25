@@ -64,9 +64,7 @@
   background: var(--warn-bg);
 }
 .sLabel {
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  line-height: 1.3;
 }
 .bars {
   display: grid;
@@ -185,10 +183,8 @@
 }
 .rName {
   font-size: 0.75rem;
+  line-height: 1.3;
   color: var(--soft);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
 }
 .rTrack {
   position: relative;

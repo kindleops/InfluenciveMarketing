@@ -54,6 +54,7 @@
 }
 .avatar {
   display: grid;
+  flex: none;
   place-items: center;
   width: 40px;
   height: 40px;
@@ -186,6 +187,7 @@
 }
 .itemText {
   display: flex;
+  flex: 1 1 auto;
   flex-direction: column;
   gap: 2px;
   min-width: 0;

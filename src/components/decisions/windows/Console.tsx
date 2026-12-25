@@ -146,7 +146,7 @@ function Performance(p: Extract<Parameters<typeof Console>[0], { mode: "performa
         </div>
         {p.rows.map((r) => (
           <div key={r.label} className={`${s.row} ${r.at ? m.rise : ""}`} style={r.at ? at(r.at) : undefined} role="row">
-            <span role="cell" className={w.ellipsis}>
+            <span role="cell" className={s.what}>
               {r.label}
             </span>
             <span role="cell" className={s.num}>
@@ -211,7 +211,7 @@ function Indexing(p: Extract<Parameters<typeof Console>[0], { mode: "indexing" }
         </div>
         {p.reasons.map((r) => (
           <div key={r.reason} className={s.row} data-r="" role="row">
-            <span role="cell" className={w.ellipsis}>
+            <span role="cell" className={s.what}>
               {r.reason}
             </span>
             <span role="cell" className={`${s.soft} ${s.impr}`}>

@@ -75,6 +75,10 @@
   padding: 12px 16px;
   overflow: hidden;
 }
+/* A short conversation starts at the top of its channel; a long one ends at its last message. */
+.msgs > :last-child {
+  margin-bottom: auto;
+}
 .msg {
   display: flex;
   gap: 10px;
@@ -220,9 +224,7 @@
 }
 .qSubject {
   font-weight: 600;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  line-height: 1.3;
 }
 .qMeta {
   display: flex;
@@ -544,8 +546,8 @@
     padding: 10px 12px;
     gap: 10px;
   }
-  .msgs > :last-child {
-    margin-bottom: auto;
+  .draft {
+    white-space: normal;
   }
   .conv {
     padding: 10px 12px;

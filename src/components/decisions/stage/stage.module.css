@@ -42,6 +42,12 @@
     --st-aside: 264px;
   }
 }
+/* An upright tablet has the height for the whole of a window. */
+@media (min-width: 721px) and (max-width: 979px) and (min-height: 1000px) {
+  .stage {
+    --st-h: 580px;
+  }
+}
 @media (max-width: 720px) {
   .stage {
     --z: 1.1;

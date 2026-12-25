@@ -125,12 +125,13 @@
   display: grid;
   gap: 2px;
 }
+/* A subject is read whole: a long one takes a second line. */
 .pMeta p {
   display: flex;
   gap: 8px;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+}
+.pMeta b {
+  min-width: 0;
 }
 .pMeta span {
   flex: none;
@@ -169,6 +170,17 @@
   font-weight: 600;
 }
 
+/* Beside a card the two messages are narrow: their kind is written on them, so the icons give their room to the words. */
+@container scene (max-width: 900px) {
+  .branches .nIcon {
+    display: none;
+  }
+}
+@container scene (min-width: 661px) and (max-width: 900px) {
+  .edge {
+    height: 10px;
+  }
+}
 @container scene (max-width: 660px) {
   .body {
     grid-template-columns: minmax(0, 1fr);
