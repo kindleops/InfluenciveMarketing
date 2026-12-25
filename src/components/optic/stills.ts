@@ -12,6 +12,8 @@ export type Photograph = {
   light: "night" | "morning";
   /** How far the picture stands to the right on a wide screen, in hundredths of its width: some objects reach far into the words' place. */
   shift?: number;
+  /** Hundredths of its height it stands lower there, so its first line clears the menu. */
+  drop?: number;
 };
 
 const SERIES: Record<string, Omit<Photograph, "still">> = {
@@ -97,6 +99,7 @@ const SERIES: Record<string, Omit<Photograph, "still">> = {
   "content-manuscript": {
     light: "morning",
     alt: "Heavy manuscript pages in low morning sun: an article titled “How long does a commercial roof actually last?” with an editor’s pencil corrections, one sentence underlined in peach, the pencil lying beside it.",
+    drop: 7,
   },
   "social-contacts": {
     light: "night",
