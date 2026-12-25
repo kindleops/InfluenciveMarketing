@@ -6,10 +6,10 @@ export const solutionPages: SolutionPage[] = [
     name: "Website Redesign",
     metaTitle: "Website Redesign Agency That Protects Traffic & Leads",
     metaDescription:
-      "A website redesign planned around search, conversion and content operations, so the new site launches without losing traffic and improves after launch.",
+      "A website redesign planned around search, conversion and content operations, with a plan to protect the traffic you already have through launch and after.",
     primaryQuery: "website redesign agency",
     secondaryQueries: ["website redesign services", "website redesign company", "b2b website redesign", "redesign website without losing seo"],
-    updated: "2026-09-29",
+    updated: "2026-12-25",
     hero: {
       eyebrow: "Website Redesign",
       title: ["A new site should do more", "than look newer."],
@@ -17,7 +17,7 @@ export const solutionPages: SolutionPage[] = [
         "Most redesigns change the surface and keep the problems. We start from what the site needs to do for buyers, for search and for the team that runs it, and design from there. The migration is planned long before launch day.",
     },
     outcome:
-      "A site that explains your business to the people you want, converts the traffic it already gets and keeps the search visibility you’ve earned. Your own team can update it without a developer ticket for every change. The redesign is judged after launch on qualified conversions and organic performance against the old site, not on how the homepage looked in the final review. Behind it sits a design system and a set of templates that let the site keep improving, so the next redesign is a long way off.",
+      "A site that explains your business to the people you want and converts the traffic it already gets, launched with a plan to keep the search visibility you’ve earned. Your own team can update it without a developer ticket for every change. The redesign is judged after launch on qualified conversions and organic performance against the old site, not on how the homepage looked in the final review. Behind it sits a design system and a set of templates that let the site keep improving, so the next redesign is a long way off.",
     signs: [
       "Your positioning has changed and the site still describes the company you used to be",
       "Sales avoids sending prospects to the website",
@@ -78,7 +78,7 @@ export const solutionPages: SolutionPage[] = [
       },
       {
         q: "Will we lose search rankings when we redesign?",
-        a: "Some fluctuation after a significant change is normal. The causes of lasting losses, such as missing redirects, removed content, broken internal linking and blocked crawling, are preventable with a careful migration plan. That’s why the plan is part of the project from the first week. We don’t guarantee rankings, but we plan and monitor to protect them.",
+        a: "Some fluctuation after a significant change is normal. The usual causes of lasting losses, such as missing redirects, removed content, broken internal linking and blocked crawling, can be prevented with a careful migration plan. That’s why the plan is part of the project from the first week. We don’t guarantee rankings, but we plan and monitor to protect them.",
       },
       {
         q: "Do we need to change CMS?",
@@ -109,7 +109,7 @@ export const solutionPages: SolutionPage[] = [
       "Rebranding built on positioning first: strategy, naming where needed, identity and a rollout that carries the new brand across site, product, sales and search.",
     primaryQuery: "rebranding agency",
     secondaryQueries: ["rebranding services", "brand refresh agency", "corporate rebrand", "b2b rebranding agency"],
-    updated: "2026-09-29",
+    updated: "2026-12-25",
     hero: {
       eyebrow: "Rebrand",
       title: ["Change what people understand,", "as well as what they see."],
@@ -117,7 +117,7 @@ export const solutionPages: SolutionPage[] = [
         "A rebrand works when it resolves a real mismatch between what the company has become and how it’s perceived. We start with positioning, design an identity that expresses it, and plan the rollout so the change lands everywhere at once.",
     },
     outcome:
-      "A brand that says clearly who you serve, what you do differently and why it matters, in a verbal and visual identity your teams can apply without guessing. It launches in a coordinated rollout across the website, product, sales material and channels, with the recognition and search equity you’ve already built carried forward rather than thrown away. Internally, people can explain the company the same way, which is often the change customers notice first.",
+      "A brand that says clearly who you serve, what you do differently and why it matters, in a verbal and visual identity your teams can apply without guessing. It launches in a coordinated rollout across the website, product, sales material and channels, with the recognition and search equity you’ve already built carried forward rather than thrown away. Internally, people can explain the company the same way, and customers hear one story whoever they talk to.",
     signs: [
       "The company has moved upmarket, into new markets or into new products, and the brand still reflects the old business",
       "A merger or acquisition has left two identities competing for attention",
@@ -206,10 +206,10 @@ export const solutionPages: SolutionPage[] = [
     name: "Lead Generation",
     metaTitle: "B2B Lead Generation Agency for Qualified Pipeline",
     metaDescription:
-      "B2B lead generation measured on qualified pipeline: search, paid, content and conversion paths built around your ideal customer, with fast sales follow-up.",
+      "B2B lead generation measured on qualified pipeline: search, paid, content and conversion paths built around your ideal customer, with fast routing to sales.",
     primaryQuery: "b2b lead generation agency",
     secondaryQueries: ["b2b lead generation services", "b2b demand generation agency", "lead generation company", "b2b pipeline generation"],
-    updated: "2026-09-29",
+    updated: "2026-12-25",
     hero: {
       eyebrow: "Lead Generation",
       title: ["Fewer leads that go nowhere.", "More that become pipeline."],
@@ -312,7 +312,7 @@ export const solutionPages: SolutionPage[] = [
       "Lower customer acquisition cost by fixing measurement, conversion and channel mix together, which improves efficiency without cutting what creates demand.",
     primaryQuery: "reduce customer acquisition cost",
     secondaryQueries: ["how to lower cac", "lower customer acquisition cost", "reduce cac", "improve marketing efficiency"],
-    updated: "2026-09-29",
+    updated: "2026-12-25",
     hero: {
       eyebrow: "Lower Acquisition Cost",
       title: ["Spend less per customer.", "Without starving growth."],
@@ -389,7 +389,7 @@ export const solutionPages: SolutionPage[] = [
       },
       {
         q: "Do we need incrementality tests?",
-        a: "If spend on a channel is meaningful, then yes, at least periodically. Holdouts and geo tests are the most direct way to see what spend actually causes, and they change budget decisions more often than any attribution model does.",
+        a: "If spend on a channel is meaningful, then yes, at least periodically. Holdouts and geo tests are the most direct way to see what spend actually causes, which no attribution model can show on its own.",
       },
       {
         q: "Does lowering acquisition cost mean spending less?",
@@ -409,10 +409,10 @@ export const solutionPages: SolutionPage[] = [
     name: "Marketing Attribution",
     metaTitle: "Marketing Attribution Services You Can Make Decisions On",
     metaDescription:
-      "Marketing attribution built from clean tracking, CRM data and incrementality tests, so budget decisions rest on evidence your finance team will accept too.",
+      "Marketing attribution built from clean tracking, CRM data and incrementality tests, so budget decisions rest on evidence your finance team can check.",
     primaryQuery: "marketing attribution services",
     secondaryQueries: ["marketing attribution consultant", "multi-touch attribution services", "attribution modeling", "marketing measurement agency"],
-    updated: "2026-09-29",
+    updated: "2026-12-25",
     hero: {
       eyebrow: "Marketing Attribution",
       title: ["Know what’s working.", "Well enough to move budget."],

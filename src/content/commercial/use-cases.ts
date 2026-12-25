@@ -133,7 +133,7 @@ export const useCasePages: UseCasePage[] = [
     name: "Website Migration",
     metaTitle: "Website Migration SEO: Replatform Without Losing Traffic",
     metaDescription:
-      "Redirect mapping, pre- and post-launch crawls and monitoring for replatforms, redesigns and domain moves, so organic traffic survives the migration.",
+      "Redirect mapping, pre- and post-launch crawls and monitoring for replatforms, redesigns and domain moves, planned to carry your organic traffic across.",
     primaryQuery: "website migration seo",
     secondaryQueries: [
       "seo migration",
@@ -142,7 +142,7 @@ export const useCasePages: UseCasePage[] = [
       "domain migration seo",
       "site migration redirect mapping",
     ],
-    updated: "2026-09-29",
+    updated: "2026-12-25",
     hero: {
       eyebrow: "Use case",
       title: ["Change the site.", "Keep the traffic."],

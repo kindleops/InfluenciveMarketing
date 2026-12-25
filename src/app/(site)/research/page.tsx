@@ -18,7 +18,7 @@ import h from "@/components/reading/hub.module.css";
 
 const reports = [...published.research].sort((a, b) => b.number - a.number);
 const description =
-  "Reports on how growth works: the economics, the systems and the decisions behind them. Every piece states what it rests on; nothing is invented to fill a chart.";
+  "Reports on how growth works: the economics, the systems and the decisions behind them. Each one states what it rests on and marks example figures as examples.";
 
 export const metadata: Metadata = pageMetadata({
   title: "Research",

@@ -13,12 +13,12 @@ export const guides: Guide[] = [
     topic: "organic",
     level: "Intermediate",
     published: "2026-09-29",
-    updated: "2026-12-24",
+    updated: "2026-12-25",
     body: [
       { type: "p", text: "An audit tool will happily give you hundreds of warnings for any site. Very few of them matter. The point of a technical audit is to answer three questions in order: can search engines find the pages you care about, can they understand them, and is anything causing them to distrust or ignore what they find? Everything else is housekeeping." },
       { type: "callout", title: "What you'll need", text: "A crawler (any desktop or cloud crawler that can render JavaScript), access to Google Search Console, your XML sitemaps and, if you can get them, a few weeks of server logs. Logs show what search engines actually request, which is often very different from what you assume." },
       { type: "h2", text: "1. Start with what search engines see, not what the crawler sees" },
-      { type: "p", text: "Open Search Console's page indexing report before you crawl anything. It tells you how many URLs Google knows about and how many it chose to index. More usefully, it gives Google's reasons for leaving pages out. Patterns there usually point straight to the biggest problems: large numbers of pages 'crawled but not indexed' suggest quality or duplication issues; 'discovered but not crawled' suggests crawl budget or internal linking problems on a large site." },
+      { type: "p", text: "Open Search Console's page indexing report before you crawl anything. It tells you how many URLs Google knows about and how many it chose to index. More usefully, it gives Google's reasons for leaving pages out. Patterns there usually point straight to the biggest problems: large numbers of pages under 'Crawled - currently not indexed' suggest quality or duplication issues; 'Discovered - currently not indexed' suggests crawl budget or internal linking problems on a large site." },
       { type: "p", text: "Compare that with your sitemap. If the sitemap lists many URLs that aren't indexed, either the sitemap is wrong (it includes redirects, non-canonical or blocked URLs) or those pages aren't good enough to index. Both are worth knowing." },
       { type: "h2", text: "2. Crawl the site the way a search engine would" },
       { type: "p", text: "Run a full crawl with JavaScript rendering on, starting from the home page, and a second crawl from the sitemap. Then compare the two sets of URLs:" },
@@ -62,7 +62,7 @@ export const guides: Guide[] = [
     faqs: [
       { q: "How often should we run a technical SEO audit?", a: "A full audit once a year, or before and after any migration or redesign. In between, monitor indexation, crawl errors and Core Web Vitals continuously so problems are caught when they appear rather than a year later." },
       { q: "Can we do this ourselves?", a: "Yes, if someone on the team can read crawl data and change templates. Running the tools is the easy part. The hard part is deciding what matters and getting fixes prioritized against other work." },
-      { q: "What's the most common serious issue you find?", a: "Indexation controls that contradict each other, with canonicals, noindex, robots rules and sitemaps saying different things about the same pages. It's usually the result of several changes made by different people over time." },
+      { q: "Which serious issue should we look for first?", a: "Indexation controls that contradict each other, with canonicals, noindex, robots rules and sitemaps saying different things about the same pages. It tends to build up as different people change different things over time." },
     ],
     related: {
       services: ["seo"],
@@ -83,7 +83,7 @@ export const guides: Guide[] = [
     topic: "organic",
     level: "Intermediate",
     published: "2026-09-29",
-    updated: "2026-09-29",
+    updated: "2026-12-25",
     body: [
       { type: "p", text: "A migration is any change that alters something search engines rely on to find and rank your pages: a new domain, a new CMS or ecommerce platform, a restructured URL scheme, a move from a subdomain to a subfolder, or a redesign that merges and removes content. Search engines have spent years learning where your pages live and what they're worth. A migration asks them to relearn it. The risk is proportional to how much you change at once and how carefully you tell them what moved where." },
       { type: "callout", title: "Change as little as you can at once", text: "If the platform move, the URL restructure and the content rewrite can ship separately, ship them separately. When everything changes on the same day and traffic falls, there's no way to tell which change caused it and no clean way to roll back one of them." },
@@ -97,7 +97,7 @@ export const guides: Guide[] = [
         ["Protocol or subdomain move", "HTTPS, or subdomain to subfolder", "Duplicate versions left live and mixed signals about which is canonical"],
       ] },
       { type: "h2", text: "Before: benchmark everything you might lose" },
-      { type: "p", text: "You can't diagnose a post-launch drop without a clear picture of what the site looked like before. Capture it while the old site still exists, because once it's gone, the data is gone too." },
+      { type: "p", text: "You can't diagnose a post-launch drop without a clear picture of what the site looked like before. Capture it while the old site still exists, because its pages, sitemaps and server logs go when it does." },
       { type: "checklist", items: [
         "A full crawl of the current site, saved and exported: every URL, status code, title, meta description, canonical, H1 and internal link count.",
         "Search Console performance data by page and by query, exported for as long a period as it holds (currently up to sixteen months).",
@@ -119,7 +119,7 @@ export const guides: Guide[] = [
       ] },
       { type: "h2", text: "Staging: where the noindex trap is set" },
       { type: "p", text: "Staging sites need to stay out of search results, and the way teams usually achieve that causes a large share of migration disasters. A noindex tag or a blanket robots.txt disallow is added to staging, and then copied to production at launch. The new site goes live telling search engines to ignore it." },
-      { type: "p", text: "The safer approach is to protect staging with authentication (a password or an IP allowlist). Then search engines can't reach it at all, and nothing about indexing needs to change at launch. Note that a robots.txt disallow on its own doesn't reliably keep a staging site out of the index if anything links to it; it only stops crawling." },
+      { type: "p", text: "The safer approach is to protect staging with a password or an IP allowlist. Then search engines can't reach it at all, and nothing about indexing needs to change at launch. Note that a robots.txt disallow on its own doesn't reliably keep a staging site out of the index if anything links to it; it only stops crawling." },
       { type: "p", text: "Before launch, check the staging build against the benchmark crawl:" },
       { type: "checklist", items: [
         "No noindex in meta robots tags or X-Robots-Tag headers on pages meant to be indexed.",
@@ -147,7 +147,7 @@ export const guides: Guide[] = [
       { type: "table", caption: "What to watch after launch", columns: ["Signal", "Where to look", "What a problem looks like"], rows: [
         ["Errors on old URLs", "Search Console, server logs", "Rising 404s on URLs the redirect map missed"],
         ["Indexation of new URLs", "Page indexing report, sitemap reports", "New URLs stuck as discovered or crawled but not indexed"],
-        ["Old URLs lingering", "URL Inspection, site searches", "Old URLs still showing weeks later (check that the redirects return 301 or 308)"],
+        ["Old URLs lingering", "URL Inspection, site searches", "Old URLs that don't return a 301 or 308 redirect (ones that do can keep showing for months, which is normal)"],
         ["Clicks by page group", "Search Console performance", "A decline concentrated in one template or section"],
         ["Priority rankings", "Rank tracking", "Specific pages losing positions they held before"],
         ["Organic conversions", "Analytics", "Traffic holds but conversions fall, usually because of tracking or UX, not SEO"],
@@ -186,7 +186,7 @@ export const guides: Guide[] = [
     topic: "transformation",
     level: "Foundational",
     published: "2026-09-29",
-    updated: "2026-09-29",
+    updated: "2026-12-25",
     body: [
       { type: "p", text: "Most agency relationships that go wrong don't fail because the agency was incompetent. They fail on fit: the company needed strategy and hired execution, needed one channel fixed and hired a generalist, or expected a partner and got a vendor. Those mismatches are visible before signing if you know where to look. This guide is about looking." },
       { type: "callout", title: "A note on where this comes from", text: "We sell this kind of work, so read this with that in mind. We've tried to write the guide we'd want a friend to read, including the parts that might lead you to hire someone else or no agency at all." },
@@ -232,7 +232,7 @@ export const guides: Guide[] = [
       ] },
       { type: "h2", text: "Red flags" },
       { type: "list", items: [
-        "Guarantees. Nobody controls search algorithms, ad auctions or buyer behavior. An agency that guarantees rankings, lead volume or return on ad spend is either taking on risk it can't manage or planning to meet the guarantee with cheap leads and irrelevant keywords that won't help you.",
+        "Guarantees. No agency controls search algorithms, ad auctions or buyer behavior. One that guarantees rankings, lead volume or return on ad spend is either taking on risk it can't manage or planning to meet the guarantee with cheap leads and irrelevant keywords that won't help you.",
         "Opaque reporting. Dashboards full of impressions and engagement with nothing tied to revenue, reports that can't be reconciled with your own analytics, or no direct access to the platforms where your money is spent.",
         "Lock-in. Ad accounts created in the agency's name, websites built on a proprietary platform only they can edit, a domain registered to them, or long minimum terms with no exit if the work isn't delivering.",
         "Senior pitch, junior delivery. The strategist who impressed you disappears after the contract is signed.",
@@ -281,7 +281,7 @@ export const guides: Guide[] = [
     topic: "intelligence",
     level: "Intermediate",
     published: "2026-09-29",
-    updated: "2026-09-29",
+    updated: "2026-12-25",
     body: [
       { type: "p", text: "An attribution model answers a narrow question: of the touchpoints we can see before a conversion, which get the credit? It doesn't tell us what would have happened if we hadn't spent this money, which is the question most budget decisions depend on. That second question is about causality, and no amount of reweighting click paths can answer it. Most attribution mistakes come from using the first kind of answer for the second kind of decision." },
       { type: "h2", text: "What every click-based model shares" },
@@ -316,7 +316,7 @@ export const guides: Guide[] = [
       { type: "h2", text: "Beyond click paths: marketing mix modeling and incrementality" },
       { type: "p", text: "Two approaches step outside the click path entirely. They're slower and more demanding than attribution, but they get closer to the causal question." },
       { type: "h3", text: "Marketing mix modeling" },
-      { type: "p", text: "Marketing mix modeling (MMM) is a statistical model built on aggregate data over time: weekly spend by channel alongside sales or leads, with factors like seasonality, pricing, promotions and the wider economy. Because it doesn't depend on user-level tracking, it can include TV, radio, out-of-home and other channels that never produce a click, and it's unaffected by cookie and consent gaps. It can also estimate the point of diminishing returns, where more spend in a channel stops paying back. The trade-offs: it needs a meaningful history of data, it needs spend to have varied over that history, and it answers strategic budget questions better than week-to-week ones. Open-source frameworks from both Google and Meta have made it more accessible, but building a trustworthy model still takes statistical care." },
+      { type: "p", text: "Marketing mix modeling (MMM) is a statistical model built on aggregate data over time: weekly spend by channel alongside sales or leads, with factors like seasonality, pricing, promotions and the wider economy. Because it doesn't depend on user-level tracking, it can include TV, radio, out-of-home and other channels that never produce a click, and cookie and consent gaps don't affect it as long as the sales or lead figures come from your own records. It can also estimate where each extra dollar in a channel starts to bring back less, and where it stops paying for itself. The trade-offs: it needs a meaningful history of data, it needs spend to have varied over that history, and it answers strategic budget questions better than week-to-week ones. Open-source frameworks have made it more accessible, but building a trustworthy model still takes statistical care." },
       { type: "h3", text: "Incrementality testing" },
       { type: "p", text: "An incrementality test measures causal impact directly by withholding marketing from a comparable group. Common designs include audience holdouts, where a random portion of the target audience isn't shown ads; geographic tests, where spend is switched on or off in matched regions; and platform conversion lift studies. The difference in outcomes between the exposed and unexposed groups is the lift the marketing actually caused. The cost is the conversions you may lose in the holdout, and each test answers a question about one channel or tactic at one point in time." },
       { type: "table", caption: "Three ways to understand what marketing contributes", columns: ["Approach", "Question it answers", "What it needs", "Weakness"], rows: [
@@ -344,8 +344,8 @@ export const guides: Guide[] = [
     faqs: [
       { q: "What's the best attribution model?", a: "There isn't one. Each model reflects different assumptions, and the right one depends on your sales cycle, data volume and the decision you're making. Most teams are best served by one consistent operating model plus periodic incrementality tests to check its biggest blind spots." },
       { q: "Is last-click attribution useless?", a: "No. It's consistent and easy to act on, and for short purchase cycles it's a reasonable baseline. The danger is using it to judge upper-funnel channels, which it systematically undervalues." },
-      { q: "Do we need marketing mix modeling?", a: "Only when spend is spread across so many channels, especially offline ones, that attribution can't see the whole picture, and you have enough history for a model to learn from. For smaller or mostly digital programs, attribution plus lift tests is usually sufficient." },
-      { q: "How do privacy changes affect attribution?", a: "They reduce the share of journeys that can be tracked end to end, which makes click-based models less complete. That's one reason aggregate methods like mix modeling and experiments like holdout tests have become more widely used. Neither depends on tracking individuals." },
+      { q: "Do we need marketing mix modeling?", a: "Only when spend is spread across so many channels, especially offline ones, that attribution can't see the whole picture, and you have enough history for a model to learn from. For mostly digital programs, attribution is usually enough, with lift tests where there's the budget and volume to run them." },
+      { q: "How do privacy changes affect attribution?", a: "They reduce the share of journeys that can be tracked end to end, which makes click-based models less complete. That's one reason aggregate methods like mix modeling and experiments like holdout tests have become more widely used. Mix models and geographic tests don't depend on tracking individuals at all." },
     ],
     related: {
       services: ["marketing-analytics", "paid-media"],
@@ -367,7 +367,7 @@ export const guides: Guide[] = [
     topic: "web",
     level: "Foundational",
     published: "2026-09-29",
-    updated: "2026-09-29",
+    updated: "2026-12-25",
     body: [
       { type: "p", text: "A landing page has one job: turn a specific kind of visitor into a specific next step. The visitor arrives with an expectation set elsewhere, by an ad, an email, a search result or a social post. Optimization is mostly the work of closing two gaps: the gap between what they were promised and what they find, and the gap between wanting to act and being able to act easily. Get those right before you touch button colors." },
       { type: "h2", text: "Start with message match" },
@@ -403,7 +403,7 @@ export const guides: Guide[] = [
       ] },
       { type: "p", text: "Test on a mid-range phone over a mobile connection, not the office laptop. That's where most paid social traffic, and a large share of search traffic, will experience the page." },
       { type: "h2", text: "Design for the phone first" },
-      { type: "p", text: "Landing pages are usually designed on large monitors and visited on phones. That gap shows up in predictable ways: headlines that wrap into five lines, a call to action pushed far below the first screen, tap targets too small or too close together, and pop-ups that cover the page with a close button that's hard to hit. Review every page on a real phone before launch. Check that the offer and the primary action are visible without scrolling, that a sticky call to action doesn't hide content, and that phone numbers are tappable for audiences who would rather call than fill in a form." },
+      { type: "p", text: "Landing pages are usually designed on large monitors and visited on phones. That gap shows up in predictable ways: headlines that wrap into five lines, a call to action pushed far below the first screen, tap targets too small or too close together, and pop-ups that cover the page with a close button that's hard to hit. Review every page on a real phone before launch. Check that the offer and the primary action are visible without scrolling, that a sticky call to action doesn't hide content, and that phone numbers are tappable for audiences who would rather call than fill out a form." },
       { type: "h2", text: "Forms: ask only for what you'll use" },
       { type: "p", text: "Every form field is a small cost to the visitor. Fields that qualify leads or route them correctly are worth it, while others exist because someone once thought the data might be useful. Review each field against what actually happens with it." },
       { type: "list", items: [

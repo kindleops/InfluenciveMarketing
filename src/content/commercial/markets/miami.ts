@@ -12,7 +12,7 @@ export const miami: LocationPage = {
     "spanish language marketing agency miami",
     "fort lauderdale marketing agency",
   ],
-  updated: "2026-12-24",
+  updated: "2026-12-25",
   city: "Miami",
   region: "Florida",
   regionCode: "FL",
@@ -119,7 +119,7 @@ export const miami: LocationPage = {
   faqs: [
     {
       q: "Is Spanish-language advertising in Miami cheaper than English?",
-      a: "Sometimes, but not reliably. In some categories fewer advertisers bid on Spanish terms, so clicks cost less; in legal, immigration and real estate, the Spanish auction is just as contested. The bigger gain is usually conversion. A prospect who searched in Spanish and lands on a page written in Spanish, with someone who answers in Spanish, is far more likely to become a client. We run the two languages as separate campaigns so their costs and results can be compared directly.",
+      a: "Sometimes, but not reliably. Where fewer advertisers bid on Spanish terms, clicks can cost less, but that differs by category and changes over time. The bigger gain is usually conversion, when a prospect who searched in Spanish lands on a page written in Spanish and reaches someone who answers in Spanish. We run the two languages as separate campaigns so their costs and results can be compared directly.",
     },
     {
       q: "Can you market to buyers in Latin America?",
@@ -127,7 +127,7 @@ export const miami: LocationPage = {
     },
     {
       q: "Do you handle luxury real estate marketing?",
-      a: "Yes, including development launches, listing campaigns and brand work for brokerages. We pay attention to photography, site speed and licensing disclosures, which carry more weight in this category than anywhere else.",
+      a: "Yes, including development launches, listing campaigns and brand work for brokerages. We pay particular attention to photography, site speed and licensing disclosures, which all carry weight in this category.",
     },
   ],
   related: {

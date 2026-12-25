@@ -12,7 +12,7 @@ export const sanDiego: LocationPage = {
     "san diego healthcare marketing agency",
     "san diego digital marketing",
   ],
-  updated: "2026-09-29",
+  updated: "2026-12-25",
   city: "San Diego",
   region: "California",
   regionCode: "CA",
@@ -30,7 +30,7 @@ export const sanDiego: LocationPage = {
     heading: "A research town with a coastline.",
     body: [
       "The region’s anchors are familiar. A dense life sciences cluster around Torrey Pines and Sorrento Valley draws on UC San Diego and the research institutes on the mesa. A large Navy and Marine Corps presence supports shipbuilders, defense contractors and engineering firms. A wireless and telecom base grew up around Qualcomm, and a visitor economy fills hotels from the Gaslamp Quarter to Coronado.",
-      "Each of those sells differently. Life sciences companies market to scientists, procurement and investors, with regulatory review on every word. Defense and engineering firms win through relationships, capability statements and contract vehicles more than ads. Hospitality is seasonal and ruthlessly price-compared. Health care, from hospital systems and specialty clinics to dental and aesthetics, fights for patients who search close to home and read reviews carefully.",
+      "Each of those sells differently. Life sciences companies market to scientists, procurement and investors, and their medical claims go through regulatory review. Defense and engineering firms win through relationships, capability statements and contract vehicles more than ads. Hospitality is seasonal and ruthlessly price-compared. Health care, from hospital systems and specialty clinics to dental and aesthetics, fights for patients who search close to home and read reviews carefully.",
       "The cross-border economy with Tijuana and a large bilingual population add one more layer, especially for consumer health and home services in the South Bay.",
     ],
   },

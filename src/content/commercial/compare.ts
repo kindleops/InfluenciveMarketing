@@ -9,7 +9,7 @@ export const comparePages: ComparePage[] = [
       "How SEO and pay-per-click compare on speed, cost, control and durability, how to decide which to fund first, and how to run both without wasting budget.",
     primaryQuery: "seo vs ppc",
     secondaryQueries: ["seo or ppc", "seo vs paid search", "organic vs paid search", "should i invest in seo or ppc"],
-    updated: "2026-12-24",
+    updated: "2026-12-25",
     hero: {
       eyebrow: "Compare",
       title: ["SEO vs. PPC.", "Speed or compounding."],
@@ -56,7 +56,7 @@ export const comparePages: ComparePage[] = [
     faqs: [
       {
         q: "Is SEO cheaper than PPC?",
-        a: "Per visit, usually yes once it’s working, because you aren’t paying for each click. But SEO has real costs in content, development and time, and they come before the traffic does. Over a short horizon PPC is often cheaper per result; over a long one SEO usually is.",
+        a: "Per visit, usually yes once it’s working, because you aren’t paying for each click. But SEO has real costs in content, development and time, and they come before the traffic does. Over a short horizon PPC is often cheaper per result; over a long one SEO can be.",
       },
       {
         q: "Does running PPC help SEO rankings?",

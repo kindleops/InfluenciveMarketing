@@ -12,7 +12,7 @@ export const seattle: LocationPage = {
     "bellevue marketing agency",
     "puget sound marketing agency",
   ],
-  updated: "2026-12-24",
+  updated: "2026-12-25",
   city: "Seattle",
   region: "Washington",
   regionCode: "WA",
@@ -78,7 +78,7 @@ export const seattle: LocationPage = {
     {
       title: "My Health My Data Act",
       detail:
-        "Washington’s law defines consumer health data far more broadly than HIPAA. It can include information that merely suggests a health condition, such as browsing a treatment page or buying certain products. Collecting or sharing it needs specific consent, selling it needs a signed authorization, and consumers can sue under the state Consumer Protection Act. That reaches straight into ad pixels and audience building.",
+        "Washington’s law defines consumer health data far more broadly than HIPAA. It can include information that merely suggests a health condition, such as browsing a treatment page or buying certain products. Collecting or sharing it needs specific consent unless it’s necessary to provide what the person asked for, selling it needs a signed authorization, and consumers can sue under the state Consumer Protection Act. That reaches straight into ad pixels and audience building.",
     },
     {
       title: "No geofencing around care",

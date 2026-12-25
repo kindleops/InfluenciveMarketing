@@ -285,10 +285,10 @@ export const servicePages: ServicePage[] = [
     discipline: "web",
     metaTitle: "Web Design Agency for Fast, Conversion-Ready Sites",
     metaDescription:
-      "Marketing sites designed and engineered together, with a CMS your team can run, performance that passes Core Web Vitals, and pages built to convert visitors.",
+      "Marketing sites designed and engineered together, with a CMS your team can run, performance built to pass Core Web Vitals, and pages made to convert visitors.",
     primaryQuery: "web design agency",
     secondaryQueries: ["website design agency", "web development agency", "web design company", "marketing website agency", "website design and development"],
-    updated: "2026-09-29",
+    updated: "2026-12-25",
     hero: {
       eyebrow: "Web Design & Development",
       title: ["A site your team can edit", "without a developer"],
@@ -954,15 +954,15 @@ export const servicePages: ServicePage[] = [
     discipline: "growth",
     metaTitle: "Email Marketing Agency for Lifecycle & Retention",
     metaDescription:
-      "Lifecycle flows, segmentation, deliverability and testing, with SPF, DKIM and DMARC set up properly so the email you send reaches the inbox.",
+      "Lifecycle flows, segmentation, deliverability and testing, with SPF, DKIM and DMARC set up properly so the email you send can reach the inbox.",
     primaryQuery: "email marketing agency",
     secondaryQueries: ["lifecycle marketing agency", "email marketing services", "klaviyo agency", "retention marketing agency", "email deliverability consultant"],
-    updated: "2026-09-29",
+    updated: "2026-12-25",
     hero: {
       eyebrow: "Email & Lifecycle",
       title: ["The right message at the right moment.", "Written for the person reading it."],
       lead:
-        "We build lifecycle programs that respond when customers sign up, activate, buy or lapse. They run on sending infrastructure that mailbox providers trust, and we test them so they keep improving long after launch.",
+        "We build lifecycle programs that respond when customers sign up, activate, buy or lapse. They run on sending infrastructure that mailbox providers trust, and we keep testing them after launch.",
     },
     problem: {
       heading: "Batch-and-blast is a deliverability problem in waiting.",

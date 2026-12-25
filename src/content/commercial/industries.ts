@@ -199,7 +199,7 @@ export const industryPages: IndustryPage[] = [
       "Patient acquisition through local search, reviews and paid media for practices, clinics and health services, with tracking built around HIPAA limits on ad data.",
     primaryQuery: "healthcare marketing agency",
     secondaryQueries: ["medical practice marketing", "healthcare digital marketing agency", "patient acquisition marketing", "clinic marketing agency"],
-    updated: "2026-09-29",
+    updated: "2026-12-25",
     hero: {
       eyebrow: "Healthcare",
       title: ["More patients, found locally.", "Without leaking their data."],
@@ -209,7 +209,7 @@ export const industryPages: IndustryPage[] = [
     context: {
       heading: "Patient acquisition runs through search, maps and trust",
       body: [
-        "Most people choosing a provider start by searching for a service or symptom plus a place, either a neighborhood or just “near me.” What they see first is a map listing, a star rating and a handful of reviews. Practices that win this moment usually do it with an accurate Google Business Profile, a steady flow of genuine reviews and location pages that answer basic questions, rather than with bigger ad budgets.",
+        "Many people choosing a provider search for a service or symptom plus a place, either a neighborhood or just “near me.” What they often see first is a map listing, a star rating and a handful of reviews. Practices that win this moment usually do it with an accurate Google Business Profile, a steady flow of genuine reviews and location pages that answer basic questions, rather than with bigger ad budgets.",
         "The complication is data. Under HIPAA, information that links a person to a health condition, a provider or an appointment can be protected health information, and standard tracking pixels, session recordings and ad-platform conversion tags can pass exactly that kind of information to third parties. Regulators have issued guidance on tracking technologies and the rules continue to be tested, so this is an area to settle with your privacy officer or counsel rather than assume. The ad platforms add their own limits on health-related targeting and on certain services.",
         "So the work has two halves: make the practice easy to find, choose and book, and measure that without exposing patient information. That means involving your compliance team from the start and deciding what is tracked, where and through which tools before a campaign launches.",
       ],
@@ -228,7 +228,7 @@ export const industryPages: IndustryPage[] = [
       {
         title: "Reviews left to chance",
         detail:
-          "Satisfied patients rarely review unprompted. Without a consistent request process, ratings end up reflecting the few who were unhappy. And replies must never confirm that someone is a patient.",
+          "Satisfied patients often don’t think to leave a review. Without a consistent request process, a few unhappy ones can weigh heavily. And replies must never confirm that someone is a patient.",
       },
       {
         title: "A booking path that stalls",
@@ -270,7 +270,7 @@ export const industryPages: IndustryPage[] = [
       },
       {
         q: "How do we get more reviews without breaking rules?",
-        a: "Ask every patient consistently, through a channel that doesn’t reveal their condition, and don’t offer incentives. When replying, never confirm the reviewer is a patient or discuss their care. Doing so is one of the most common and avoidable mistakes in healthcare marketing.",
+        a: "Ask every patient consistently, through a channel that doesn’t reveal their condition, and don’t offer incentives. When replying, never confirm the reviewer is a patient or discuss their care. Doing so is a common and avoidable mistake in healthcare marketing.",
       },
       {
         q: "Do you work with multi-location groups?",
@@ -293,7 +293,7 @@ export const industryPages: IndustryPage[] = [
       "Marketing for law, accounting, consulting and advisory firms: expertise-led content, partner visibility and referral pipelines that bring in the right work.",
     primaryQuery: "professional services marketing agency",
     secondaryQueries: ["accounting firm marketing", "consulting firm marketing agency", "b2b professional services marketing"],
-    updated: "2026-09-29",
+    updated: "2026-12-25",
     hero: {
       eyebrow: "Professional services",
       title: ["Expertise is the product.", "Make it visible."],
@@ -305,7 +305,7 @@ export const industryPages: IndustryPage[] = [
       body: [
         "Most professional services firms grow through relationships: a past client, a peer at another firm, a banker or in-house counsel who says “talk to them.” That doesn’t make marketing irrelevant, but it does change its job. The person who was referred still searches the firm’s name, reads the partner’s profile and looks for evidence that the firm has handled problems like theirs. If what they find is thin or generic, the referral cools.",
         "The second job is reaching clients before a referral happens. People looking for specialist advice search for their problem, such as a regulation, a transaction type, a dispute or a tax question, rather than a firm name. Firms that publish clear, practical thinking on those problems get found by people who don’t know them yet, and give referrers something worth forwarding.",
-        "Both depend on getting expertise out of busy partners without taking billable time they don’t have. And in regulated professions, advertising has its own rules: bar associations, accounting bodies and other regulators set standards on claims, testimonials and solicitation that vary by jurisdiction. We plan with those rules in view and recommend that your ethics or compliance contact reviews what goes out.",
+        "Both depend on getting expertise out of busy partners without taking billable time they don’t have. And in regulated professions, advertising has its own rules: bar associations, accounting bodies and other regulators set standards on claims, testimonials and solicitation that vary by jurisdiction. We plan with those rules in view and recommend that your ethics or compliance contact review what goes out.",
       ],
     },
     challenges: [
@@ -322,7 +322,7 @@ export const industryPages: IndustryPage[] = [
       {
         title: "Referral sources that go quiet unnoticed",
         detail:
-          "Most firms can’t say which relationships send work or how often. Without regular, useful contact those relationships fade, and nobody notices until the pipeline thins.",
+          "Many firms can’t say which relationships send work or how often. Without regular, useful contact those relationships fade, and nobody notices until the pipeline thins.",
       },
       {
         title: "A website organized around the firm, not the client",
@@ -339,7 +339,7 @@ export const industryPages: IndustryPage[] = [
     ],
     metrics: [
       { title: "Qualified inquiries by practice area", detail: "New matter or engagement conversations tagged by source and practice, so effort follows the work the firm wants." },
-      { title: "Referral source activity", detail: "Most firms never measure this pipeline: which relationships send work, how often and what kind." },
+      { title: "Referral source activity", detail: "Many firms never measure this pipeline: which relationships send work, how often and what kind." },
       { title: "Inquiries from profiles and published thinking", detail: "Contact that starts on a partner profile or an article, showing which people and topics draw clients in." },
       { title: "Search visibility for priority issues", detail: "Presence for the problems and matter types the firm has chosen to be known for." },
     ],
@@ -352,7 +352,7 @@ export const industryPages: IndustryPage[] = [
     faqs: [
       {
         q: "Does marketing matter for a firm that grows by referral?",
-        a: "Yes. It makes referrals convert more often, and it brings in more of them. Referred clients check the firm and partner online before they call, and referrers pass on names more readily when they have something useful to forward.",
+        a: "Yes. It can make referrals convert more often and bring in more of them. Referred clients check the firm and partner online before they call, and referrers pass on names more readily when they have something useful to forward.",
       },
       {
         q: "How much partner time does this take?",
@@ -386,7 +386,7 @@ export const industryPages: IndustryPage[] = [
       "Local SEO, Google Business Profile, Local Services Ads and call tracking for trades and home services, built to win the job before a competitor calls back.",
     primaryQuery: "home services marketing agency",
     secondaryQueries: ["home service marketing", "contractor marketing agency", "hvac marketing agency", "plumbing marketing agency", "local services ads management"],
-    updated: "2026-12-24",
+    updated: "2026-12-25",
     hero: {
       eyebrow: "Home services",
       title: ["Win the call.", "Then win the job."],
@@ -397,7 +397,7 @@ export const industryPages: IndustryPage[] = [
       heading: "Most jobs are decided in the first few minutes",
       body: [
         "When a water heater fails or the air conditioning stops, the homeowner searches, scans the map results and calls two or three businesses. The ones that answer, give a clear next step and turn up when promised get the job. Marketing that stops at the click misses where the money is actually won or lost.",
-        "Local visibility is its own discipline. Map rankings lean heavily on the Google Business Profile: primary category, services, service area, reviews, photos and how actively it’s maintained. Service and area pages on the website count too. For many trades, Local Services Ads sit above everything else in the results, charge per lead rather than per click, require Google’s background and license screening, and reward businesses that respond quickly and keep their services and areas exact. Google is moving them into Performance Max campaigns on a schedule that runs into 2027, still billed by the lead.",
+        "Local visibility is its own discipline. Map rankings depend on how near the business is and lean heavily on the Google Business Profile: primary category, services and reviews. Service and area pages on the website count too. For many trades, Local Services Ads sit above everything else in the results, charge per lead rather than per click, may require background, license and insurance checks, and reward businesses that respond quickly and keep their services and areas exact. Google is moving them into Performance Max campaigns on a schedule that runs into 2027, still billed by the lead.",
         "Then there is the calendar. Demand swings with weather and season, from heating in winter to cooling and roofing in summer and gutters in the fall. A good plan shifts budget and messaging ahead of those swings, and uses slower months to sell maintenance plans, replacements and planned projects.",
       ],
     },
@@ -410,7 +410,7 @@ export const industryPages: IndustryPage[] = [
       {
         title: "A Business Profile set up once and forgotten",
         detail:
-          "The wrong primary category, missing services, stale photos and slow review replies all weaken map visibility, often more than anything on the website does.",
+          "The wrong primary category, missing services and a thin set of reviews can all weaken map visibility, sometimes more than anything on the website does.",
       },
       {
         title: "Paying for leads that were never real",

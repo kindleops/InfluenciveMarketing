@@ -12,7 +12,7 @@ export const denver: LocationPage = {
     "boulder marketing agency",
     "colorado marketing agency",
   ],
-  updated: "2026-12-24",
+  updated: "2026-12-25",
   city: "Denver",
   region: "Colorado",
   regionCode: "CO",
@@ -38,7 +38,7 @@ export const denver: LocationPage = {
     {
       title: "Outdoor and lifestyle brands win on expertise",
       detail:
-        "Consumer brands with Colorado roots earn search with gear guides, use-case content and candid fit advice that show real knowledge, and lose it with generic listicles. Organic and email tend to carry more of the load than in pure performance categories.",
+        "Consumer brands with Colorado roots earn search with gear guides, use-case content and candid fit advice that show real knowledge, and lose it with generic listicles. Organic search and email can carry much of the load here.",
     },
     {
       title: "Growth is suburban, north and south",

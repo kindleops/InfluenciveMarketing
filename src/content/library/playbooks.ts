@@ -4,7 +4,7 @@ export const playbooks: Playbook[] = [
   {
     slug: "creative-testing-system",
     title: "Building a creative testing system for paid social",
-    dek: "With targeting increasingly automated, creative is the main lever left on paid social. This is how we run a system that produces, tests and retires ads on a steady cadence, with the decision rules written before the results come in.",
+    dek: "With targeting increasingly automated, creative carries more of the work on paid social. This is how we run a system that produces, tests and retires ads on a steady cadence, with the decision rules written before the results come in.",
     metaTitle: "Creative Testing Framework for Paid Social Ads",
     metaDescription:
       "A creative testing framework for paid social: hypotheses, test structure, decision rules written in advance, a weekly cadence and a library of what works.",
@@ -12,7 +12,7 @@ export const playbooks: Playbook[] = [
     secondaryQueries: ["ad creative testing", "meta creative testing strategy", "paid social creative testing", "how to test ad creative", "facebook ad creative testing"],
     topic: "growth",
     published: "2026-09-29",
-    updated: "2026-09-29",
+    updated: "2026-12-25",
     atAGlance: {
       time: "Two to three weeks to set up, then a weekly cycle",
       team: "Paid social lead, creative strategist, designer or video editor, analyst part-time",
@@ -20,7 +20,7 @@ export const playbooks: Playbook[] = [
       output: "A steady flow of tested ads, a documented library of what works and why, and agreed rules for scaling, iterating and retiring creative.",
     },
     body: [
-      { type: "p", text: "On Meta, TikTok and similar platforms, broad targeting and automated delivery now decide most of who sees an ad. What the advertiser still controls is the ad itself. The creative does double duty, persuading the viewer and signaling to the delivery system who the ad is for. That makes the volume, variety and quality of creative the main driver of performance. Most teams know this and respond by making more ads. Without a system, that produces a lot of ads and very little learning." },
+      { type: "p", text: "On Meta, TikTok and similar platforms, broad targeting and automated delivery now decide most of who sees an ad. The advertiser still sets the budget, the conversion event, the offer and the ad itself. The ad does double duty, persuading the viewer and signaling to the delivery system who it is for, so the volume, variety and quality of creative matter more than they used to. A common response is to make more ads. Without a system, that produces a lot of ads and very little learning." },
       { type: "p", text: "A creative testing system fixes that. It turns creative production into a loop: form a hypothesis, make ads that test it, judge them against rules set in advance, record what was learned, and feed that into the next brief." },
       { type: "h2", text: "Set up the system (weeks one to three)" },
       { type: "steps", items: [
@@ -57,7 +57,7 @@ export const playbooks: Playbook[] = [
         "A dedicated testing campaign, with new ads launched into their own ad sets and winners graduated into scaling campaigns. Cleaner reads, but results can differ once an ad moves to a new campaign with a different audience and budget.",
         "Testing inside live campaigns, adding new ads alongside established ones. Closer to real conditions, but the delivery system tends to favor ads with existing history, so new ads may get little spend.",
       ] },
-      { type: "p", text: "Platform A/B test tools split audiences cleanly and are worth using for major questions, such as whether a new concept beats the current best performer. They cost more time and budget per answer, so reserve them for decisions that matter." },
+      { type: "p", text: "Platform A/B test tools keep the test groups apart and are worth using for major questions, such as whether a new concept beats the current best performer. Within each group the platform still picks who sees the ad, so read the result as the ad and its audience together. These tests cost more time and budget per answer, so reserve them for decisions that matter." },
       { type: "callout", title: "Uneven spend isn't a verdict", text: "When several ads share an ad set, the platform will push most of the budget to one or two of them quickly. An ad that received almost no spend hasn't lost; it's untested. Either retest it in a cleaner setup or record it as inconclusive, but don't file it as a failure." },
       { type: "h2", text: "Decision rules, written before launch" },
       { type: "p", text: "The point of pre-agreed rules is to stop the team rereading results until they say what someone hoped. Set the thresholds relative to your own target cost per result, and write them in the tracker header so nobody has to remember them." },
@@ -127,7 +127,7 @@ export const playbooks: Playbook[] = [
     secondaryQueries: ["lead response time", "inbound lead routing", "lead routing rules", "how to respond to leads faster", "lead follow up process"],
     topic: "automation",
     published: "2026-09-29",
-    updated: "2026-09-29",
+    updated: "2026-12-25",
     atAGlance: {
       time: "Two to four weeks to implement, then a monthly review",
       team: "Marketing operations or RevOps owner, sales or front-desk lead, CRM administrator",
@@ -135,7 +135,7 @@ export const playbooks: Playbook[] = [
       output: "Every inbound lead reaches a named owner automatically, gets a first response inside an agreed window, and follows a defined cadence. Response time is reported every week.",
     },
     body: [
-      { type: "p", text: "Someone who fills in a form is at a peak of intent. They've just decided to act, and they're often contacting more than one company. Whoever responds first with something useful has an advantage that's hard to recover later. Nobody disputes this, yet in most organizations inbound leads still wait hours or days for a response." },
+      { type: "p", text: "Someone who fills out a form is at a peak of intent. They've just decided to act, and they're often contacting more than one company. Whoever responds first with something useful has an advantage that's hard to recover later. Nobody disputes this, yet inbound leads often still wait hours or days for a response." },
       { type: "p", text: "The cause is rarely lazy salespeople. It's process: leads landing in a shared inbox nobody watches, routing rules that don't cover every case, owners on vacation with no fallback, forms that submit after hours and sit until morning. Speed to lead is an operations problem, and this is how we fix it." },
       { type: "callout", title: "An auto-reply isn't a response", text: "An automated 'thanks, we'll be in touch' email confirms receipt; it doesn't move anything forward. Count the first response as the first human contact, or the first genuinely useful next step, such as a booking link that lets the lead schedule a call immediately." },
       { type: "h2", text: "Phase one: map every way leads arrive (week one)" },
@@ -169,9 +169,9 @@ export const playbooks: Playbook[] = [
         { title: "Build a fallback for every rule", detail: "If an owner doesn't act within the target window, or is marked out of office, the lead reassigns automatically and a manager is notified." },
         { title: "Notify people where they work", detail: "Use push notifications to phones, team chat or text messages rather than just an email that sits among hundreds. Include the lead's details and a one-tap way to call." },
       ] },
-      { type: "callout", title: "The lead nobody owns", text: "Every routing system eventually meets a lead that matches no rule. It comes from a new country, leaves a field blank or asks for a service you don't sell. Build a catch-all queue with a named owner, and check it daily. Unmatched leads are where most of the silent losses happen." },
+      { type: "callout", title: "The lead nobody owns", text: "Every routing system eventually meets a lead that matches no rule. It comes from a new country, leaves a field blank or asks for a service you don't sell. Build a catch-all queue with a named owner, and check it daily. Unmatched leads are easy to lose without anyone noticing." },
       { type: "h2", text: "Phase four: first response and follow-up cadence (week three)" },
-      { type: "p", text: "The first response should reference what the person asked for, propose a specific next step, and make it easy to say yes by offering times or a booking link. For demo and consultation requests, putting a scheduling step directly after the form removes the back-and-forth entirely." },
+      { type: "p", text: "The first response should reference what the person asked for, propose a specific next step, and make it easy to say yes by offering times or a booking link. For demo and consultation requests, putting a scheduling step directly after the form removes most of the back-and-forth." },
       { type: "p", text: "Most leads aren't reached on the first attempt. A defined follow-up cadence stops good leads from being abandoned after one unanswered call:" },
       { type: "table", caption: "A follow-up cadence for high-intent leads", columns: ["Touch", "Timing", "Channel", "Purpose"], rows: [
         ["First", "Immediately", "Phone, then email", "Respond while intent is high; offer a time"],
@@ -208,7 +208,7 @@ export const playbooks: Playbook[] = [
       ] },
       { type: "h2", text: "Pitfalls to avoid" },
       { type: "list", items: [
-        "Over-qualifying on the form to cut volume, and losing good leads who won't fill in a long form.",
+        "Over-qualifying on the form to cut volume, and losing good leads who won't fill out a long form.",
         "Round-robin that keeps assigning leads to people who are out of the office.",
         "Measuring the average response time and missing the long tail of leads that waited days.",
         "Counting auto-replies as responses, so reports look good while leads go cold.",

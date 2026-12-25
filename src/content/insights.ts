@@ -62,7 +62,7 @@ export const insights: Insight[] = [
       { type: "h2", text: "Guardrails are the design" },
       { type: "p", text: "Reliable AI systems are mostly not model work. They are evaluation sets, human checkpoints, audit logs, clear escalation paths and interfaces that make it obvious when to trust an output. That is design and engineering discipline, applied to a new kind of component." },
       { type: "quote", text: "The goal is not to replace judgment. It is to stop spending judgment on work that does not need it." },
-      { type: "p", text: "Measured this way, the returns are concrete: faster speed-to-lead, fewer manual handoffs, hours returned to the team every week. None of it requires a moonshot. It requires treating AI as deliberately as you would treat any other piece of critical infrastructure." },
+      { type: "p", text: "Run that way, AI can be judged like any other system: how fast a lead gets an answer, how many handoffs are still manual, how many hours the team gets back. None of it requires a moonshot. It requires treating AI as deliberately as you would treat any other piece of critical infrastructure." },
     ],
   },
   {
@@ -83,7 +83,7 @@ export const insights: Insight[] = [
         "Performance decides how much of your paid traffic survives the first second.",
       ] },
       { type: "h2", text: "Beautiful is the baseline" },
-      { type: "p", text: "None of this is an argument against craft. Premium design changes how a company is perceived before a word is read, and that perception shows up in pricing power and win rates. But beauty is the baseline. The requirement is a site engineered to be operated: measured, extended and improved every week by the team that owns it." },
+      { type: "p", text: "None of this is an argument against craft. Premium design changes how a company is perceived before a word is read. But beauty is the baseline. The requirement is a site engineered to be operated: measured, extended and improved every week by the team that owns it." },
       { type: "quote", text: "Every interaction should move the business forward." },
     ],
   },

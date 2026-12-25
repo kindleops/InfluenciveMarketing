@@ -12,7 +12,7 @@ export const sanFrancisco: LocationPage = {
     "silicon valley marketing agency",
     "san francisco saas marketing",
   ],
-  updated: "2026-12-24",
+  updated: "2026-12-25",
   city: "San Francisco Bay Area",
   region: "California",
   regionCode: "CA",
@@ -38,7 +38,7 @@ export const sanFrancisco: LocationPage = {
     {
       title: "Research happens before any conversation",
       detail:
-        "Technical buyers read documentation, pricing pages, changelogs and community threads long before they fill in a form. Pages that answer implementation and security questions directly do more work than another gated ebook.",
+        "Technical buyers read documentation, pricing pages, changelogs and community threads long before they fill out a form. Pages that answer implementation and security questions directly do more work than another gated ebook.",
     },
     {
       title: "AI assistants sit inside the buying journey",
@@ -53,7 +53,7 @@ export const sanFrancisco: LocationPage = {
     {
       title: "Account-based paid social for enterprise",
       detail:
-        "For large deals, LinkedIn campaigns aimed at named accounts and roles usually matter more than broad search, but they only pay off when CRM data shows which of those accounts progressed.",
+        "For large deals, LinkedIn campaigns aimed at named accounts and roles often matter more than broad search. CRM data shows which of those accounts progressed, and so whether the campaigns paid off.",
     },
   ],
   sectors: [

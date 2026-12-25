@@ -17,7 +17,7 @@ export const saasHomepages: Research = {
   ],
   topic: "web",
   published: "2026-09-29",
-  updated: "2026-09-29",
+  updated: "2026-12-25",
   format: "analysis",
   number: 1,
   keyPoints: [
@@ -30,7 +30,7 @@ export const saasHomepages: Research = {
     "An analysis drawn from how B2B software buying decisions are actually made and from patterns anyone can see on public homepages. It is not a survey and contains no client data.",
   reviewed: false,
   body: [
-    { type: "p", text: "Most B2B SaaS teams judge their homepage by the demo requests it produces. That measures the last step of a process the homepage mostly loses earlier. By the time a buyer fills in a form, the real decision has already been made: whether you are on the list at all." },
+    { type: "p", text: "Most B2B SaaS teams judge their homepage by the demo requests it produces. That measures the last step of a process the homepage mostly loses earlier. By the time a buyer fills out a form, the real decision has already been made: whether you are on the list at all." },
     { type: "p", text: "The buyers who never reach the form don't show up in any report. They skim the headline, fail to find a price, and open the next tab. This report is about them." },
 
     { type: "h2", text: "The shortlist is decided before anyone books a demo" },

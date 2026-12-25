@@ -12,7 +12,7 @@ export const losAngeles: LocationPage = {
     "los angeles ppc agency",
     "los angeles growth marketing agency",
   ],
-  updated: "2026-12-24",
+  updated: "2026-12-25",
   city: "Los Angeles",
   region: "California",
   regionCode: "CA",
@@ -24,7 +24,7 @@ export const losAngeles: LocationPage = {
     eyebrow: "Los Angeles · California",
     title: ["Los Angeles marketing for buyers", "who see through advertising"],
     lead:
-      "Angelenos grew up next to the entertainment business, and they notice when marketing is performing instead of informing. For Los Angeles companies, we build the search, paid media and site work that turns a crowded, creative market into qualified demand. The creative has to hold its own in the feed, and the numbers have to hold up afterward.",
+      "Angelenos live next to the entertainment business, and they notice when marketing is performing instead of informing. For Los Angeles companies, we build the search, paid media and site work that turns a crowded, creative market into qualified demand. The creative has to hold its own in the feed, and the numbers have to hold up afterward.",
   },
   market: {
     heading: "Several economies sharing one sprawling map.",
@@ -111,7 +111,7 @@ export const losAngeles: LocationPage = {
   howWeWork: {
     heading: "An engagement paced like a production calendar.",
     body: [
-      "Los Angeles businesses tend to run on launches, drops and shoot days, so the engagement is planned the same way. Working hours sit inside the Pacific workday. A weekly working session walks through what’s live, what’s being tested and what the next creative batch needs, and a written update lands every Friday with spend, results and the one or two calls we need you to make. Launch dates are set against your content calendar, product drops and production schedule rather than the other way round.",
+      "Los Angeles businesses tend to run on launches, drops and shoot days, so the engagement is planned the same way. Working hours sit inside the Pacific workday. A weekly working session walks through what’s live, what’s being tested and what the next creative batch needs, and a written update lands every Friday with spend, results and the one or two calls we need you to make. Launch dates are set against your content calendar, product drops and production schedule rather than the other way around.",
       "Approvals flow through one named owner on your side, often a founder, brand lead or marketing director. There is a clear line between what we adjust on our own and what needs your sign-off. We handle things like bids, budget shifts between ad sets and retiring tired creative ourselves. New claims, pricing and anything a medical or real estate board would read go to that owner first. We slot in beside your in-house designers, creators and editors, write the briefs they shoot from and send performance back to them. Monthly reviews look at contribution by channel and neighborhood; quarterly reviews reset budget, offers and the creative themes worth another season.",
     ],
   },
