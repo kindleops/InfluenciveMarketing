@@ -7,12 +7,13 @@ import { SCREENS } from "@/content/flow-screens";
 import type { Flow, FlowSystem, StepKind } from "@/content/flows";
 import { LOGOS } from "@/content/logos";
 import { Director, scriptMs } from "./Director";
+import { PLAY_FLOW_EVENT } from "./play";
 import { ScreenWindow } from "./Screens";
 import { SlackMark } from "./SlackMark";
 import s from "./route.module.css";
 
 /*
- * The homepage's flows. The tools a flow runs through stand side by side, at
+ * Flows at work, on the homepage and on /automations. The tools a flow runs through stand side by side, at
  * a size you can read, and the camera walks along them as the work moves:
  * the tool it has reached is lit and worked by a cursor, the one before it
  * stays as it was left, the next one waits in the dark. Under the screens
@@ -20,7 +21,8 @@ import s from "./route.module.css";
  *
  * It plays while it is on screen, one flow after another, each of them once,
  * and rests on the last. A flow chosen by hand plays and stays. A step can be
- * chosen at any time. Without motion every flow shows its finished run. Every
+ * chosen at any time, and another part of the page can ask for a flow by its
+ * id (./play). Without motion every flow shows its finished run. Every
  * value is an example.
  */
 
@@ -114,7 +116,11 @@ const Done = (
   </svg>
 );
 
-export function FlowRoute({ flows, label }: { flows: Flow[]; label: string }) {
+/**
+ * `log`: whether the call behind the step on stage is written out under the route.
+ * `opens`: it stands on the first screen of a page, so it is served on its first step and the camera does not have to run back to begin.
+ */
+export function FlowRoute({ flows, label, log: logged = true, opens = false, className }: { flows: Flow[]; label: string; log?: boolean; opens?: boolean; className?: string }) {
   const root = useRef<HTMLDivElement>(null);
   const bar = useRef<HTMLDivElement>(null);
   useScrollEdges(bar);
@@ -122,7 +128,7 @@ export function FlowRoute({ flows, label }: { flows: Flow[]; label: string }) {
   // Served, and without motion: the whole run, complete.
   const [step, setStep] = useState(flows[0].steps.length);
   const [still, setStill] = useState(true);
-  const [pick, setPick] = useState<number | null>(null);
+  const [pick, setPick] = useState<number | null>(opens ? 0 : null);
   const [playing, setPlaying] = useState(true);
   const [visible, setVisible] = useState(false);
   const [begun, setBegun] = useState(false);
@@ -188,6 +194,14 @@ export function FlowRoute({ flows, label }: { flows: Flow[]; label: string }) {
     },
     [still, flows],
   );
+  useEffect(() => {
+    const asked = (e: Event) => {
+      const i = flows.findIndex((x) => x.id === (e as CustomEvent<string>).detail);
+      if (i >= 0) choose(i);
+    };
+    window.addEventListener(PLAY_FLOW_EVENT, asked);
+    return () => window.removeEventListener(PLAY_FLOW_EVENT, asked);
+  }, [flows, choose]);
   const jump = (i: number) => {
     if (i < 0 || i >= n) return;
     setHand(true);
@@ -219,7 +233,7 @@ export function FlowRoute({ flows, label }: { flows: Flow[]; label: string }) {
   const line = (i: number) => (flow.steps[i].kind === "human" && !still && i >= at && !(done && i === at) ? "Waiting for approval" : flow.steps[i].says);
 
   return (
-    <div ref={root} className={s.theater} data-still={still || undefined} data-done={done || undefined} data-hand={hand || undefined}>
+    <div ref={root} className={className ? `${s.theater} ${className}` : s.theater} data-still={still || undefined} data-done={done || undefined} data-hand={hand || undefined}>
       <div className={`${o.wrap} ${s.top}`}>
         <div ref={bar} className={s.scenes} role="group" aria-label={label}>
           {flows.map((x, i) => (
@@ -341,18 +355,20 @@ export function FlowRoute({ flows, label }: { flows: Flow[]; label: string }) {
         <p className={s.words}>
           <span>{flow.summary}</span> {flow.person}
         </p>
-        <div className={s.log} aria-hidden="true">
-          <ol className={o.code}>
-            {log.map((l) => (
-              <li key={l.key} data-kind={l.kind}>
-                <span>{stamp(l.t)}</span>
-                <span>{l.name.toLowerCase()}</span>
-                <span>{l.action}</span>
-                <span>{l.says}</span>
-              </li>
-            ))}
-          </ol>
-        </div>
+        {logged && (
+          <div className={s.log} aria-hidden="true">
+            <ol className={o.code}>
+              {log.map((l) => (
+                <li key={l.key} data-kind={l.kind}>
+                  <span>{stamp(l.t)}</span>
+                  <span>{l.name.toLowerCase()}</span>
+                  <span>{l.action}</span>
+                  <span>{l.says}</span>
+                </li>
+              ))}
+            </ol>
+          </div>
+        )}
       </div>
     </div>
   );

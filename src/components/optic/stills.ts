@@ -41,9 +41,17 @@ const SERIES: Record<string, Omit<Photograph, "still">> = {
     light: "night",
     alt: "A chain of punched pattern cards from a loom, laced together with cord and running over a wooden roller. Each card carries a step: Agent, Check. The one in peach has no holes and reads: A person signs, nothing is sent before.",
   },
+  "reading-booklets": {
+    light: "morning",
+    alt: "Slim stapled booklets in low morning sun, some standing with their corners slightly open, some fanned out on porcelain, their covers in indigo, lavender, porcelain and black with one in peach, each carrying the title of a report, guide or playbook.",
+  },
   "grow-lens": {
     light: "night",
     alt: "The lens of a lighthouse, close: rings of cut glass in a brass frame, violet at the rim and warm where the lamp stands behind them.",
+  },
+  "managed-watchclock": {
+    light: "night",
+    alt: "A night watchman’s clock: a heavy round recorder in steel with a leather strap and the station key in its lock. Behind the glass a paper dial names the stations of the round, with a small punched mark at each hour; the last one is peach.",
   },
   "build-joint": {
     light: "night",

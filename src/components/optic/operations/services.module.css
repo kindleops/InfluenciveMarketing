@@ -1,0 +1,151 @@
+/* The services as one table on porcelain (Services.tsx). */
+.group {
+  scroll-margin-top: calc(var(--header-h) + 2rem);
+}
+.group + .group {
+  margin-top: var(--room);
+}
+.group header {
+  display: grid;
+  gap: 1rem var(--gap);
+}
+.heads {
+  display: none;
+}
+.service {
+  border-top: 1px solid var(--line);
+  scroll-margin-top: calc(var(--header-h) + 1rem);
+}
+.name {
+  position: relative;
+}
+.name p {
+  max-width: 26em;
+  margin-top: 0.5rem;
+}
+/* A word where it is information: every other service is simply available. */
+.name .terms {
+  color: #8d4527;
+  font-size: var(--t-body);
+  line-height: 1.5;
+}
+.name button {
+  display: none;
+}
+.more {
+  margin: 0;
+}
+.more dd {
+  margin: 0;
+  color: var(--ink-2);
+  font-size: var(--t-body);
+  line-height: 1.5;
+  letter-spacing: -0.006em;
+  text-wrap: pretty;
+}
+.more dd + dd {
+  margin-top: 0.3rem;
+}
+
+/* ---- Wide: four columns under one line of heads --------------------------------- */
+@media (min-width: 60em) {
+  .group header {
+    grid-template-columns: minmax(0, 8fr) minmax(0, 4fr);
+    align-items: end;
+  }
+  .heads,
+  .service {
+    display: grid;
+    grid-template-columns:
+      minmax(0, 40fr) minmax(0, 27fr) minmax(0, 16fr)
+      minmax(0, 32fr);
+    column-gap: clamp(1.5rem, 2.6vw, 3rem);
+  }
+  .heads {
+    margin: clamp(2.5rem, 4vw, 4rem) 0 0.9rem;
+    color: var(--ink-3);
+    font-size: var(--t-small);
+  }
+  .heads span:first-child {
+    grid-column: 2;
+  }
+  .service {
+    padding-block: clamp(1.6rem, 2vw, 2.25rem) clamp(1.8rem, 2.4vw, 2.6rem);
+  }
+  .more {
+    display: contents;
+  }
+  .more > div {
+    padding-top: 0.45rem;
+  }
+  .more dt {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+}
+
+/* ---- Narrow: the name and its sentence, the rest under them ------------------------ */
+@media (max-width: 59.9375em) {
+  .group header {
+    margin-bottom: 2rem;
+  }
+  .service {
+    padding-block: 1.35rem 1.5rem;
+  }
+  .more {
+    display: grid;
+    gap: 1.1rem;
+    margin-top: 1.25rem;
+  }
+  .more dt {
+    margin-bottom: 0.2rem;
+    color: var(--ink);
+    font-size: var(--t-body);
+    font-weight: 540;
+    letter-spacing: -0.012em;
+  }
+  .group:last-child .service:last-child {
+    border-bottom: 1px solid var(--line);
+  }
+}
+@media (min-width: 40.0625em) and (max-width: 59.9375em) {
+  .more {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 3fr) minmax(0, 6fr);
+  }
+}
+@media (max-width: 40em) {
+  .name :is(h3, p) {
+    padding-right: 2.5rem;
+  }
+}
+@media (max-width: 40em) and (scripting: enabled) {
+  /* The whole line is the button. */
+  .name button {
+    position: absolute;
+    inset: -1.35rem 0 -1.5rem;
+    display: flex;
+    align-items: flex-start;
+    justify-content: flex-end;
+    padding-top: 1.85rem;
+  }
+  .name svg {
+    width: 14px;
+    height: 14px;
+    color: var(--ink-3);
+    transition: transform var(--m-interface) var(--e-settle);
+  }
+  .service:is([data-open="true"], :target:not([data-open="false"])) .name svg {
+    transform: rotate(45deg);
+  }
+  .service:not([data-open="true"], :target:not([data-open="false"])) .more {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .name svg {
+    transition: none;
+  }
+}

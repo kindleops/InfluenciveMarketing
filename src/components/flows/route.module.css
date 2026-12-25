@@ -1,5 +1,5 @@
 /*
- * The homepage's flows: real tools side by side at reading size, on the bare
+ * Flows at work: real tools side by side at reading size, on the bare
  * ground, with the route under them. No frame round the frames.
  */
 .theater {
@@ -91,7 +91,7 @@
   overflow: clip;
 }
 .reel {
-  --w: min(1120px, 80cqw);
+  --w: var(--tool, min(1120px, 80cqw));
   position: relative;
   height: var(--screen);
   transform: translateX(calc(var(--at) * -1 * (var(--w) + var(--between))));
