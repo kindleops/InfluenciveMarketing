@@ -8,7 +8,7 @@
 .root {
   --w-ease: cubic-bezier(0.3, 0.9, 0.2, 1);
   --w-peach: #ffd2b4;
-  --side: max(var(--k-gutter, 24px), calc((100vw - 1328px) / 2));
+  --side: max(var(--k-gutter, 24px), calc((100vw - var(--k-wide, 1328px)) / 2));
   position: relative;
   isolation: isolate;
   padding: clamp(64px, 5.4vw, 84px) 0 clamp(48px, 5vw, 80px);
@@ -63,10 +63,7 @@
 .label {
   margin: 0;
   color: var(--env-ink);
-  font-family: var(--font-mono);
-  font-size: 11px;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  font-size: 0.8125rem;
 }
 
 .wall {
@@ -478,7 +475,7 @@
   color-scheme: light;
   position: absolute;
   z-index: 4;
-  left: max(24px, calc((100cqw - 1320px) / 2));
+  left: max(var(--k-gutter, 24px), calc((100cqw - var(--k-wide, 1320px)) / 2));
   top: 50%;
   width: 384px;
   max-height: calc(100% - 28px);

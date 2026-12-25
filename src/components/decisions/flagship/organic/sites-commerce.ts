@@ -10,12 +10,12 @@ export const ecommerce: OrganicSite = {
   host: "brenninglusk.example",
   outcome: "a paid order",
   intro:
-    "An example store's site, followed through the work: how a crawler reads a catalog that filters into thousands of addresses, how collections and guides are matched to what cooks search, how a buying guide is checked by the test kitchen, and how an order is traced to the search that started it.",
+    "An example store’s site, followed through the work: how a crawler reads a catalog that filters into thousands of addresses, how collections and guides are matched to what cooks search, how a buying guide is checked by the test kitchen, and how an order is traced to the search that started it.",
   pages: {
     home: { path: "/", title: "Brenning & Lusk: carbon steel, cast iron and knives" },
     p1: { path: "/collections/skillets", title: "Carbon Steel Skillets: 8, 10 and 12 inch" },
     p2: { path: "/collections/dutch-ovens", title: "Dutch Ovens: enameled and bare cast iron" },
-    p3: { path: "/collections/knives", title: "Kitchen Knives: chef's, paring and bread" },
+    p3: { path: "/collections/knives", title: "Kitchen Knives: chef’s, paring and bread" },
     c11: { path: "/guides/carbon-vs-cast-iron", title: "Carbon steel or cast iron: which pan to buy" },
     c12: { path: "/guides/seasoning", title: "How to season a carbon steel pan" },
     c13: { path: "/guides/carbon-steel-induction", title: "Carbon steel on induction cooktops" },
@@ -38,7 +38,7 @@ export const ecommerce: OrganicSite = {
   },
   issues: {
     dup: "One of thousands of filter combinations, canonical to the collection.",
-    redirect: "A collection's old address, still linked from a journal post.",
+    redirect: "A collection’s old address, still linked from a journal post.",
     gone: "A discontinued product, deleted but still linked from the journal.",
     blocked: "Store search results, kept out of the crawl on purpose.",
     orphan: "The woks collection: in the sitemap, but no menu or page links to it.",
@@ -52,7 +52,7 @@ export const ecommerce: OrganicSite = {
   ],
   conflict: {
     query: "how to season a carbon steel pan",
-    fix: "The journal post now tells one cook's first month with the pan and links to the guide, which answers the question.",
+    fix: "The journal post now tells one cook’s first month with the pan and links to the guide, which answers the question.",
   },
   schema: {
     page: "book",
@@ -109,7 +109,7 @@ export const ecommerce: OrganicSite = {
         kind: "p",
         runs: [
           {
-            del: "The only non-toxic, chemical-free pan you'll ever need.",
+            del: "The only non-toxic, chemical-free pan you’ll ever need.",
             ins: "Bare carbon steel with no nonstick coating, seasoned with vegetable oil. It heats faster than cast iron and weighs about half as much.",
           },
         ],
@@ -121,12 +121,12 @@ export const ecommerce: OrganicSite = {
       { kind: "p", runs: ["Dry it on the stove and wipe on a little oil. ", { ins: "Acidic sauces can strip new seasoning; wait a few weeks before cooking tomatoes." }] },
     ],
     comments: [
-      { at: 2, text: "“Non-toxic” and “chemical-free” are claims we can't support. Say what the pan is made of." },
+      { at: 2, text: "“Non-toxic” and “chemical-free” are claims we can’t support. Say what the pan is made of." },
       { at: 7, text: "We tested this. New seasoning comes off with tomato sauce. Warn people." },
     ],
     checks: [
       { label: "Material claims supported", detail: "What it is made of, not what it is free of" },
-      { label: "Comparison tested", detail: "Weights and heating from the test kitchen's notes" },
+      { label: "Comparison tested", detail: "Weights and heating from the test kitchen’s notes" },
       { label: "Care advice added", detail: "What strips new seasoning" },
       { label: "Reviewer and date shown", detail: "On the page and in its structured data" },
     ],
@@ -136,7 +136,7 @@ export const ecommerce: OrganicSite = {
     conversion: "Order paid",
     via: "book",
     counted: "A paid order, its product and the page that started the visit.",
-    kept: "Names, addresses and card details stay in the store's checkout.",
+    kept: "Names, addresses and card details stay in the store’s checkout.",
     paths: [
       { cluster: 2, landing: "p1", count: 31 },
       { cluster: 0, landing: "c12", count: 9 },
@@ -150,7 +150,7 @@ export const saas: OrganicSite = {
   outcome: "a demo request",
   named: "QuickBooks and NetSuite",
   intro:
-    "An example software company's site, followed through the work: how a crawler reads its product, integration and docs pages, how they are matched to what finance teams search, how an integration page is reviewed by the engineer who owns it, and how a demo request is traced to the search that started it.",
+    "An example software company’s site, followed through the work: how a crawler reads its product, integration and docs pages, how they are matched to what finance teams search, how an integration page is reviewed by the engineer who owns it, and how a demo request is traced to the search that started it.",
   pages: {
     home: { path: "/", title: "Tallyroot: invoice approvals for finance teams" },
     p1: { path: "/integrations/quickbooks", title: "QuickBooks invoice approvals: what syncs and how" },
@@ -178,7 +178,7 @@ export const saas: OrganicSite = {
   },
   issues: {
     dup: "A referral link, canonical to the integration page.",
-    redirect: "The integration's old address, still linked from a blog post.",
+    redirect: "The integration’s old address, still linked from a blog post.",
     gone: "A past beta announcement, deleted but still linked from the blog.",
     blocked: "The signed-in app, kept out of the crawl on purpose.",
     orphan: "The NetSuite page: in the sitemap, but nothing links to it.",
@@ -257,10 +257,10 @@ export const saas: OrganicSite = {
       { kind: "li", runs: ["Approved bills, with the approver and date in the memo"] },
       { kind: "li", runs: ["Payment status, ", { flag: "once QuickBooks records the payment" }] },
       { kind: "h2", runs: ["Setup"] },
-      { kind: "p", runs: ["Connecting takes an admin's QuickBooks sign-in. ", { ins: "Approval rules already in QuickBooks are not imported; they are set up again here." }] },
+      { kind: "p", runs: ["Connecting takes an admin’s QuickBooks sign-in. ", { ins: "Approval rules already in QuickBooks are not imported; they are set up again here." }] },
     ],
     comments: [
-      { at: 2, text: "Desktop doesn't sync and nothing is real-time. Say so before a prospect finds out in the demo." },
+      { at: 2, text: "Desktop doesn’t sync and nothing is real-time. Say so before a prospect finds out in the demo." },
       { at: 7, text: "This is the first question in every setup call. Put it on the page." },
     ],
     checks: [
@@ -288,10 +288,10 @@ export const realEstate: OrganicSite = {
   host: "wickbury.example",
   outcome: "a listing appointment",
   intro:
-    "An example brokerage's site, followed through the work: how a crawler reads a site where thousands of listing pages come and go, how community and seller pages are matched to what people search, how a community page is reviewed for fair housing by the managing broker, and how a listing appointment is traced to the search that started it.",
+    "An example brokerage’s site, followed through the work: how a crawler reads a site where thousands of listing pages come and go, how community and seller pages are matched to what people search, how a community page is reviewed for fair housing by the managing broker, and how a listing appointment is traced to the search that started it.",
   pages: {
     home: { path: "/", title: "Wickbury Realty: buying and selling in Boise" },
-    p1: { path: "/communities/north-end", title: "Boise's North End: homes, history and getting around" },
+    p1: { path: "/communities/north-end", title: "Boise’s North End: homes, history and getting around" },
     p2: { path: "/sell", title: "Selling a home in Boise" },
     p3: { path: "/buy", title: "Buying a home in Boise" },
     c11: { path: "/communities/north-or-east-end", title: "North End or East End: two neighborhoods compared" },
@@ -372,7 +372,7 @@ export const realEstate: OrganicSite = {
       cluster: 1,
       page: "c11",
       title: "North End or East End: two neighborhoods compared",
-      snippet: "Home ages and styles, lot sizes, walking distance to downtown and the foothills, and what each neighborhood's housing stock is like.",
+      snippet: "Home ages and styles, lot sizes, walking distance to downtown and the foothills, and what each neighborhood’s housing stock is like.",
     },
   ],
   revision: {
@@ -380,7 +380,7 @@ export const realEstate: OrganicSite = {
     reviewer: "Managing broker",
     doc: [
       { kind: "meta", runs: ["Community page · /communities/north-end"] },
-      { kind: "h1", runs: ["Boise's North End"] },
+      { kind: "h1", runs: ["Boise’s North End"] },
       {
         kind: "p",
         runs: [
@@ -392,7 +392,7 @@ export const realEstate: OrganicSite = {
       },
       { kind: "h2", runs: ["Homes"] },
       { kind: "li", runs: ["Bungalows, cottages and a few larger Victorian homes on narrow lots"] },
-      { kind: "li", runs: ["Schools: ", { flag: "linked to the district's own boundary lookup" }] },
+      { kind: "li", runs: ["Schools: ", { flag: "linked to the district’s own boundary lookup" }] },
       { kind: "h2", runs: ["Listings"] },
       { kind: "p", runs: ["Listings come from the regional MLS. ", { ins: "Each one names its listing brokerage." }] },
     ],
@@ -402,7 +402,7 @@ export const realEstate: OrganicSite = {
     ],
     checks: [
       { label: "Place, not people", detail: "Homes and amenities, not who suits the area" },
-      { label: "Schools sourced", detail: "The district's own lookup, not a rating" },
+      { label: "Schools sourced", detail: "The district’s own lookup, not a rating" },
       { label: "Listing brokerage shown", detail: "On every listing from the feed" },
       { label: "Reviewer and date shown", detail: "On the page and in its structured data" },
     ],
@@ -412,7 +412,7 @@ export const realEstate: OrganicSite = {
     conversion: "Listing appointment set",
     via: "book",
     counted: "A listing appointment, matched to the valuation request and the page that started it.",
-    kept: "The seller's address and plans stay in the brokerage's CRM.",
+    kept: "The seller’s address and plans stay in the brokerage’s CRM.",
     paths: [
       { cluster: 2, landing: "p2", count: 6 },
       { cluster: 0, landing: "c12", count: 2 },
@@ -425,7 +425,7 @@ export const hospitality: OrganicSite = {
   host: "evenhallow.example",
   outcome: "a direct booking",
   intro:
-    "An example inn's site, followed through the work: how a crawler reads it and its separate booking engine, how its pages are matched to what couples and travelers search, how the rates page is reviewed so the first price shown is the full one, and how a direct booking is traced to the search that started it.",
+    "An example inn’s site, followed through the work: how a crawler reads it and its separate booking engine, how its pages are matched to what couples and travelers search, how the rates page is reviewed so the first price shown is the full one, and how a direct booking is traced to the search that started it.",
   pages: {
     home: { path: "/", title: "Evenhallow Inn: 22 rooms in Healdsburg" },
     p1: { path: "/weddings", title: "Weddings at Evenhallow: the olive garden, the barn and all 22 rooms" },
@@ -448,14 +448,14 @@ export const hospitality: OrganicSite = {
     dup: { path: "/rooms?arrive=2026-10-02", title: "Rooms, with dates in the address" },
     redirect: { path: "/wedding-venue", title: "The old weddings page" },
     gone: { path: "/events/harvest-dinner-2025", title: "A past harvest dinner" },
-    blocked: { path: "/booking/", title: "The booking engine's pages" },
+    blocked: { path: "/booking/", title: "The booking engine’s pages" },
     orphan: { path: "/weddings/elopements", title: "Small weddings and elopements" },
   },
   issues: {
     dup: "A date-filled room view, canonical to the rooms page.",
-    redirect: "The weddings page's old address, still linked from the journal.",
+    redirect: "The weddings page’s old address, still linked from the journal.",
     gone: "A past dinner, deleted but still linked from the journal.",
-    blocked: "The booking engine's pages, kept out of the crawl on purpose.",
+    blocked: "The booking engine’s pages, kept out of the crawl on purpose.",
     orphan: "The elopements page: in the sitemap, but nothing links to it.",
     tag: "A thin tag archive, kept out of the index with noindex.",
   },
@@ -467,7 +467,7 @@ export const hospitality: OrganicSite = {
   ],
   conflict: {
     query: "outdoor wedding rain plan",
-    fix: "The journal post now tells one wedding's story and links to the rain plan page, which answers the question.",
+    fix: "The journal post now tells one wedding’s story and links to the rain plan page, which answers the question.",
   },
   schema: {
     page: "p2",
@@ -490,7 +490,7 @@ export const hospitality: OrganicSite = {
     lcp: [4.6, 2.4],
     inp: [300, 140],
     cls: [0.22, 0.03],
-    fixes: ["Gallery's first photo preloaded, the rest load as they near the screen", "Booking widget loads on the first tap", "Space reserved for the date picker"],
+    fixes: ["Gallery’s first photo preloaded, the rest load as they near the screen", "Booking widget loads on the first tap", "Space reserved for the date picker"],
   },
   serp: [
     {
@@ -541,14 +541,14 @@ export const hospitality: OrganicSite = {
       { label: "Total price first", detail: "Mandatory fee included in the rate shown" },
       { label: "Taxes named", detail: "Stated as added at booking" },
       { label: "One price everywhere", detail: "Site, booking engine and email agree" },
-      { label: "Reviewer and date logged", detail: "In the site's change log" },
+      { label: "Reviewer and date logged", detail: "In the site’s change log" },
     ],
     signed: "Reviewed by the general manager · Oct 30, 2026",
   },
   attribution: {
     conversion: "Stay booked direct",
     via: "book",
-    counted: "A completed booking on the inn's engine, joined to the page that started the visit across the booking domain.",
+    counted: "A completed booking on the inn’s engine, joined to the page that started the visit across the booking domain.",
     kept: "Guest names, card details and special requests stay in the booking engine.",
     paths: [
       { cluster: 2, landing: "p1", count: 4 },
@@ -562,7 +562,7 @@ export const homeServices: OrganicSite = {
   host: "dunmarra.example",
   outcome: "a booked job",
   intro:
-    "An example plumbing company's site, followed through the work: how a crawler reads its service and town pages, how they are matched to what homeowners search, how a cost page is reviewed by the master plumber, and how a booked job is traced to the search that started it.",
+    "An example plumbing company’s site, followed through the work: how a crawler reads its service and town pages, how they are matched to what homeowners search, how a cost page is reviewed by the master plumber, and how a booked job is traced to the search that started it.",
   pages: {
     home: { path: "/", title: "Dunmarra Plumbing: Mesa, Chandler and Gilbert" },
     p1: { path: "/water-heaters", title: "Water heater repair and replacement in the East Valley" },
@@ -659,7 +659,7 @@ export const homeServices: OrganicSite = {
         kind: "p",
         runs: [
           {
-            del: "Lowest prices in the Valley, installed in an hour or it's free.",
+            del: "Lowest prices in the Valley, installed in an hour or it’s free.",
             ins: "Every replacement is quoted on site before work starts. A like-for-like tank swap usually takes two to four hours.",
           },
         ],
@@ -671,8 +671,8 @@ export const homeServices: OrganicSite = {
       { kind: "p", runs: ["A replacement may need a city permit. ", { ins: "Where it does, we pull it and the city inspects the work." }] },
     ],
     comments: [
-      { at: 2, text: "We can't back “lowest prices” or promise an hour. Say how quoting works." },
-      { at: 7, text: "Mention permits. It's why our quotes differ from a handyman's." },
+      { at: 2, text: "We can’t back “lowest prices” or promise an hour. Say how quoting works." },
+      { at: 7, text: "Mention permits. It’s why our quotes differ from a handyman’s." },
     ],
     checks: [
       { label: "No unsupported price claims", detail: "How quoting works, instead" },

@@ -12,9 +12,8 @@ import s from "./organic.module.css";
  *
  * Its own environment (Index, material/environments.module.css): deep ink
  * and a precise, cool light, glass only where a tool sits over the graph,
- * and paper for the page under review. The section opens on an editorial
- * spread (a specification column and the statement), then the instrument
- * runs full bleed.
+ * and paper for the page under review. The section opens on the statement
+ * and what is followed, side by side; then the instrument runs full bleed.
  */
 type Props = {
   service: string;
@@ -31,29 +30,12 @@ export function SearchEngineering({ industry, identity }: Props) {
   return (
     <section id={id} className={`${env.index} ${s.root}`} aria-labelledby={`${id}-title`}>
       <div className={s.intro}>
-        <dl className={s.spec}>
-          <div>
-            <dt>Discipline</dt>
-            <dd>Search engineering</dd>
-          </div>
-          <div>
-            <dt>Example site</dt>
-            <dd>{site.host}</dd>
-          </div>
-          <div>
-            <dt>Stages</dt>
-            <dd>Crawl to attribution, nine</dd>
-          </div>
-          <div>
-            <dt>Data</dt>
-            <dd>Simulated, not a forecast</dd>
-          </div>
-        </dl>
-        <div className={s.lede}>
-          <h2 id={`${id}-title`} className={s.h2}>
-            From the first crawl to {site.outcome}.
-          </h2>
+        <h2 id={`${id}-title`} className={s.h2}>
+          From the first crawl to {site.outcome}.
+        </h2>
+        <div>
           <p className={s.introP}>{site.intro}</p>
+          <p className={s.honest}>Simulated, not a forecast</p>
         </div>
       </div>
       <Instrument site={site} identity={who} id={id} />

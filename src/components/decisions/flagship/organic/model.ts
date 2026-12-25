@@ -71,7 +71,7 @@ export const BEATS: Beat[] = [
     name: "Crawl",
     title: "Read the site the way a crawler does",
     line: () =>
-      "A crawler starts at the home page and follows every internal link, recording each URL's status, how many clicks deep it sits and what it says about itself. Anything a link never reaches is found only through the sitemap, if at all.",
+      "A crawler starts at the home page and follows every internal link, recording each URL’s status, how many clicks deep it sits and what it says about itself. Anything a link never reaches is found only through the sitemap, if at all.",
     ms: 8200,
   },
   {
@@ -79,7 +79,7 @@ export const BEATS: Beat[] = [
     name: "Intent",
     title: "Group the searches by what the searcher wants",
     line: () =>
-      "The same pages, regrouped around the searches they answer: questions, comparisons, decisions and the business's own name. Each group gets one page that answers it best, so two pages never compete for the same search.",
+      "The same pages, regrouped around the searches they answer: questions, comparisons, decisions and the business’s own name. Each group gets one page that answers it best, so two pages never compete for the same search.",
     ms: 7000,
   },
   {

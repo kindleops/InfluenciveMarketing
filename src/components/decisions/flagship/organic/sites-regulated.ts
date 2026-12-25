@@ -10,7 +10,7 @@ export const law: OrganicSite = {
   host: "redlowelaw.example",
   outcome: "a signed matter",
   intro:
-    "An example firm's site, followed through the work: how a crawler reads it, how its pages are matched to what parents and spouses search, how the custody page is reviewed by the partner responsible for it, and how a signed matter is traced to the search that started it without the facts of the case.",
+    "An example firm’s site, followed through the work: how a crawler reads it, how its pages are matched to what parents and spouses search, how the custody page is reviewed by the partner responsible for it, and how a signed matter is traced to the search that started it without the facts of the case.",
   pages: {
     home: { path: "/", title: "Redlowe Family Law: custody, divorce and support in Pittsburgh" },
     p1: { path: "/child-custody", title: "Child custody in Pennsylvania: how courts decide" },
@@ -38,7 +38,7 @@ export const law: OrganicSite = {
   },
   issues: {
     dup: "A print view, canonical to the custody page.",
-    redirect: "The custody page's old address, still linked from a blog post.",
+    redirect: "The custody page’s old address, still linked from a blog post.",
     gone: "An old court notice, deleted but still linked from the blog.",
     blocked: "The client portal, kept out of the crawl on purpose.",
     orphan: "The grandparents page: in the sitemap, but nothing links to it.",
@@ -93,7 +93,7 @@ export const law: OrganicSite = {
       cluster: 0,
       page: "c12",
       title: "How custody is decided in Pennsylvania",
-      snippet: "Courts decide on the child's best interest, weighing factors set out in state law. Each one explained in plain terms, with what it means for you.",
+      snippet: "Courts decide on the child’s best interest, weighing factors set out in state law. Each one explained in plain terms, with what it means for you.",
     },
     {
       cluster: 1,
@@ -112,20 +112,20 @@ export const law: OrganicSite = {
         kind: "p",
         runs: [
           {
-            del: "Pittsburgh's top custody lawyers win for fathers and mothers alike.",
-            ins: "A court decides custody on the child's best interest, weighing the factors in 23 Pa.C.S. § 5328.",
+            del: "Pittsburgh’s top custody lawyers win for fathers and mothers alike.",
+            ins: "A court decides custody on the child’s best interest, weighing the factors in 23 Pa.C.S. § 5328.",
           },
         ],
       },
       { kind: "h2", runs: ["What the court weighs"] },
       { kind: "li", runs: ["Which parent is more likely to encourage contact with the other"] },
-      { kind: "li", runs: ["The child's well-reasoned preference, ", { flag: "based on maturity and judgment" }] },
+      { kind: "li", runs: ["The child’s well-reasoned preference, ", { flag: "based on maturity and judgment" }] },
       { kind: "h2", runs: ["What we can tell you"] },
       { kind: "p", runs: ["Every case turns on its facts. ", { ins: "This page is general information, not legal advice, and reading it does not make you a client." }] },
     ],
     comments: [
       { at: 2, text: "No “top” and no talk of winning. The rules on lawyer advertising apply to the website too." },
-      { at: 7, text: "Add the disclaimer. People read this page before they've spoken to us." },
+      { at: 7, text: "Add the disclaimer. People read this page before they’ve spoken to us." },
     ],
     checks: [
       { label: "No outcome claims", detail: "Nothing about winning or results" },
@@ -152,7 +152,7 @@ export const professional: OrganicSite = {
   host: "braskweller.example",
   outcome: "a new engagement",
   intro:
-    "An example accounting firm's site, followed through the work: how a crawler reads it, how its pages are matched to what property owners and controllers search, how the cost segregation page is reviewed by the partner who signs the studies, and how an engagement is traced to the search that started it.",
+    "An example accounting firm’s site, followed through the work: how a crawler reads it, how its pages are matched to what property owners and controllers search, how the cost segregation page is reviewed by the partner who signs the studies, and how an engagement is traced to the search that started it.",
   pages: {
     home: { path: "/", title: "Brask & Weller CPAs: tax, audit and advisory" },
     p1: { path: "/services/cost-segregation", title: "Cost segregation studies for commercial property" },
@@ -180,7 +180,7 @@ export const professional: OrganicSite = {
   },
   issues: {
     dup: "A newsletter link, canonical to the cost segregation page.",
-    redirect: "The page's old short address, still linked from an insight.",
+    redirect: "The page’s old short address, still linked from an insight.",
     gone: "Past filing deadlines, deleted but still linked from the insights.",
     blocked: "The client file exchange, kept out of the crawl on purpose.",
     orphan: "The short-term rentals page: in the sitemap, but nothing links to it.",
@@ -235,13 +235,13 @@ export const professional: OrganicSite = {
       cluster: 0,
       page: "c12",
       title: "How cost segregation works",
-      snippet: "A study sorts a building's costs into shorter recovery periods, which can bring depreciation forward. What qualifies, and what recapture means later.",
+      snippet: "A study sorts a building’s costs into shorter recovery periods, which can bring depreciation forward. What qualifies, and what recapture means later.",
     },
     {
       cluster: 1,
       page: "c11",
       title: "What a cost segregation study costs",
-      snippet: "Fees depend on the property's size, type and records. When a study's cost outweighs its benefit, and how a scoping call works.",
+      snippet: "Fees depend on the property’s size, type and records. When a study’s cost outweighs its benefit, and how a scoping call works.",
     },
   ],
   revision: {
@@ -255,7 +255,7 @@ export const professional: OrganicSite = {
         runs: [
           {
             del: "Slash your tax bill with a cost segregation study.",
-            ins: "A study separates a building's costs into parts with shorter recovery periods, which can move depreciation earlier.",
+            ins: "A study separates a building’s costs into parts with shorter recovery periods, which can move depreciation earlier.",
           },
         ],
       },
@@ -266,7 +266,7 @@ export const professional: OrganicSite = {
       { kind: "p", runs: ["A study changes timing, not the total. ", { ins: "Depreciation taken can be recaptured when the property is sold." }] },
     ],
     comments: [
-      { at: 2, text: "It defers tax, it doesn't slash it. Say what it actually does." },
+      { at: 2, text: "It defers tax, it doesn’t slash it. Say what it actually does." },
       { at: 7, text: "Recapture comes up in every engagement. Put it on the page." },
     ],
     checks: [
@@ -281,7 +281,7 @@ export const professional: OrganicSite = {
     conversion: "Engagement signed",
     via: "book",
     counted: "A signed engagement letter, matched to the inquiry and the page that started it.",
-    kept: "Financial records and property details stay in the firm's own systems.",
+    kept: "Financial records and property details stay in the firm’s own systems.",
     paths: [
       { cluster: 2, landing: "p1", count: 4 },
       { cluster: 0, landing: "c12", count: 3 },
@@ -294,7 +294,7 @@ export const fintech: OrganicSite = {
   host: "yardlow.example",
   outcome: "a funded account",
   intro:
-    "An example savings app's site, followed through the work: how a crawler reads it, how its pages are matched to what savers search, how the explainer pages are reviewed by compliance before they publish, and how a funded account is traced to the search that started it.",
+    "An example savings app’s site, followed through the work: how a crawler reads it, how its pages are matched to what savers search, how the explainer pages are reviewed by compliance before they publish, and how a funded account is traced to the search that started it.",
   pages: {
     home: { path: "/", title: "Yardlow: a savings account in an app" },
     p1: { path: "/savings", title: "High-yield savings: how the account works" },
@@ -407,10 +407,10 @@ export const fintech: OrganicSite = {
       { kind: "li", runs: ["Savings rates are variable and may change after the account is opened"] },
       { kind: "li", runs: ["The current APY, ", { flag: "with the date it was last updated" }, ", is on the rates page"] },
       { kind: "h2", runs: ["Insurance"] },
-      { kind: "p", runs: ["Deposit insurance covers the partner bank's failure. ", { ins: "It does not cover the failure of Yardlow itself." }] },
+      { kind: "p", runs: ["Deposit insurance covers the partner bank’s failure. ", { ins: "It does not cover the failure of Yardlow itself." }] },
     ],
     comments: [
-      { at: 2, text: "We're not the bank, and a variable rate can't be locked in. Fix both." },
+      { at: 2, text: "We’re not the bank, and a variable rate can’t be locked in. Fix both." },
       { at: 7, text: "Say what insurance does not cover. Regulators look for exactly this." },
     ],
     checks: [

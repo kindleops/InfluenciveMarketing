@@ -938,18 +938,12 @@ export function Atlas({
 
       {/* The section's words, set in the sky. */}
       <header className={s.head}>
-        <p className={s.kicker} data-occ="">
-          {data.kicker}
-        </p>
         <h2 id={`${uid}-title`} className={s.title} data-occ="">
           {data.title[0]} <em>{data.title[1]}</em>
         </h2>
-        <div className={s.side} data-occ="">
+        <div data-occ="">
           <p className={s.intro}>{data.intro}</p>
-          <p className={s.honest}>
-            <span className={s.honestDot} aria-hidden="true" />
-            {data.label}
-          </p>
+          <p className={s.honest}>{data.label}</p>
         </div>
       </header>
 
