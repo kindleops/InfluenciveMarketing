@@ -25,7 +25,7 @@ const SERIES: Record<string, Omit<Photograph, "still">> = {
   },
   "local-town": {
     light: "night",
-    alt: "An architect's model of a neighborhood at dusk, in pale plaster: blocks, streets and small trees, and on one corner a shop window lit peach, its light falling on the street.",
+    alt: "An architect’s model of a street corner at night, in pale plaster, its base engraved “Larkfield 1:200”. Only the corner shop, Tervale Plumbing & Air, is lit, and its warm light falls on the street.",
   },
   "paid-lightbox": {
     light: "night",
