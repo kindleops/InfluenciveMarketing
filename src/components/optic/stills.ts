@@ -212,6 +212,7 @@ const SERIES: Record<string, Omit<Photograph, "still">> = {
   "multi-location-street": {
     light: "night",
     alt: "A model street of identical small shops in pale plaster at night, numbered No. 1 to No. 6, each on a plinth engraved with its street. Warm light stands in every window but one: No. 5, Pier Ave, is dark.",
+    shift: 4,
   },
   "real-estate-house": {
     light: "morning",
