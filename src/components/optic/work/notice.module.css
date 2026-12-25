@@ -2,7 +2,9 @@
 .date {
   margin: clamp(2rem, 1rem + 3.6vw, 4rem) 0 0 -0.03em;
   color: #fff;
-  font-size: min(var(--t-monument), 12.9vw);
+  font-size: calc(min(var(--t-monument), 12.9vw) * var(--loose, 1));
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
   font-weight: 460;
   line-height: 0.95;
   letter-spacing: -0.056em;
@@ -94,7 +96,7 @@
   display: none;
 }
 /* The first of March stands close to the last day: its name waits for a wide scale. */
-@media (max-width: 1279px) {
+@media (max-width: 79.9375em) {
   .third {
     display: none;
   }
@@ -109,9 +111,9 @@ p.verdict > span {
   display: block;
   font-variant-numeric: tabular-nums;
 }
-@media (max-width: 859px) {
+@media (max-width: 53.6875em) {
   .date {
-    font-size: 17.6vw;
+    font-size: calc(17.6vw * var(--loose, 1));
     line-height: 0.92;
   }
   .short {
@@ -129,7 +131,7 @@ p.verdict > span {
   }
 }
 /* In the hand the first sentence always has one line and the second at most two, so nothing moves. */
-@media (max-width: 599px) {
+@media (max-width: 37.4375em) {
   p.verdict {
     min-height: 4.05em;
     font-size: min(var(--t-sub), 4.25vw);

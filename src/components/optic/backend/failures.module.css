@@ -71,7 +71,7 @@
     opacity var(--m-transform) var(--e-fade),
     visibility 0s;
 }
-@media (min-width: 980px) {
+@media (min-width: 61.25em) {
   .act {
     grid-template-columns: minmax(0, 57fr) minmax(0, 43fr);
     padding-right: max(var(--edge), calc((100vw - var(--wide)) / 2));
@@ -94,6 +94,11 @@
     0 2px 4px rgb(20 20 50 / 0.18),
     0 34px 60px -28px rgb(20 20 50 / 0.42),
     0 90px 120px -70px rgb(20 20 50 / 0.5);
+}
+@media (max-width: 23.4375em) {
+  .source {
+    --size: 0.74rem;
+  }
 }
 .file {
   display: flex;
@@ -139,7 +144,9 @@
   font-size: var(--size);
   line-height: var(--row);
   letter-spacing: -0.01em;
-  white-space: pre;
+  /* Every line fits, down to a phone of 360; in type a reader has made larger it wraps, as an editor would. */
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
 }
 .lines li:not([data-off]) code {
   min-height: var(--row);
@@ -189,7 +196,7 @@
   align-content: center;
   padding-inline: var(--edge);
 }
-@media (min-width: 980px) {
+@media (min-width: 61.25em) {
   .outcome {
     padding-inline: 0;
   }
@@ -379,7 +386,7 @@
 }
 
 /* On a phone: what happened, then the lines that did it, then the words. */
-@media (max-width: 979px) {
+@media (max-width: 61.1875em) {
   .act {
     gap: 0;
     align-content: start;
@@ -431,7 +438,7 @@
   }
 }
 /* A tablet has room for the words beside the picture. */
-@media (min-width: 600px) and (max-width: 979px) {
+@media (min-width: 37.5em) and (max-width: 61.1875em) {
   .act {
     grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
     grid-template-rows: auto auto 1fr auto;

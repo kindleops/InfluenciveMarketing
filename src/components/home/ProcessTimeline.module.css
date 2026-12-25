@@ -8,7 +8,7 @@
   border-bottom: 1px solid var(--border-subtle);
   scroll-margin-top: calc(var(--header-h) + 1rem);
 }
-@media (min-width: 900px) {
+@media (min-width: 56.25em) {
   .stage {
     grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
   }

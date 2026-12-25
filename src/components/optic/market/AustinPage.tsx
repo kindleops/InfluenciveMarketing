@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { Button } from "@/components/ui/Button";
 import { austin as p } from "@/content/commercial/markets/austin";
@@ -67,9 +66,9 @@ export function AustinPage() {
             <Button href="/start" size="lg" arrow>
               Start a project
             </Button>
-            <Link className={o.link} href="#game">
+            <a className={o.link} href="#game">
               Where are your buyers?
-            </Link>
+            </a>
           </div>
         </Flight>
         <Reading title={p.market.heading} paragraphs={p.market.body.slice(0, 2)} notes={[p.landscape[3], p.landscape[1]]} city={p.city} />

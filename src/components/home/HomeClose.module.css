@@ -141,7 +141,7 @@ div.ask::before {
 .foot p {
   max-width: 30ch;
 }
-@media (min-width: 640px) {
+@media (min-width: 40em) {
   .choices {
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }

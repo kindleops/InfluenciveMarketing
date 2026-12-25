@@ -70,14 +70,19 @@
 .question {
   margin-top: 0.6rem !important;
   color: #0c0c13;
-  font-size: min(var(--t-title), (100cqw - var(--x0) * 2 - var(--tab) * 3) / 10.8);
+  font-size: calc(min(var(--t-title), (100cqw - var(--x0) * 2 - var(--tab) * 3) / 10.8) * var(--loose, 1));
   font-weight: 480;
   line-height: 1.08;
   letter-spacing: -0.044em;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
 }
 .question span {
   display: block;
   white-space: nowrap;
+}
+:global([data-spaced]) .question span {
+  white-space: normal;
 }
 .steps {
   grid-column: 1 / -1;
@@ -161,7 +166,7 @@
 }
 
 /* ---- Narrower: complaint and step share a column, the record stays beside them ---- */
-@media (max-width: 1199px) {
+@media (max-width: 74.9375em) {
   .table {
     --side: clamp(16.5rem, 34cqw, 24rem);
     --gutter: clamp(2.5rem, 5cqw, 4rem);
@@ -211,7 +216,7 @@
 }
 
 /* ---- A phone: the record lies at the head of the table, and each step writes its line under itself ---- */
-@media (max-width: 699px) {
+@media (max-width: 43.6875em) {
   .table,
   .end {
     --pad: 0.75rem;
@@ -240,7 +245,7 @@
   }
   .question {
     margin-top: 0.3rem !important;
-    font-size: 1.625rem;
+    font-size: calc(min(1.625rem, 7.2vw) * var(--loose, 1));
   }
   .steps {
     margin-top: 1.5rem;
@@ -300,7 +305,7 @@
     background: CanvasText;
   }
 }
-@media (forced-colors: active) and (max-width: 699px) {
+@media (forced-colors: active) and (max-width: 43.6875em) {
   .asked,
   .entry {
     outline: 1px solid;

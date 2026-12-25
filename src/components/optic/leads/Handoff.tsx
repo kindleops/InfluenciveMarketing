@@ -47,7 +47,7 @@ const HAND = [hand.a, hand.b, hand.c, hand.d];
 
 export function Handoff({ children }: { children: ReactNode }) {
   /* A laptop's first screen holds the whole question before anyone scrolls. A phone waits for it to come up. */
-  const phone = useMediaQuery("(max-width: 699px)");
+  const phone = useMediaQuery("(max-width: 43.6875em)");
   const film = useFilm("handoff", ACTS, { between: 760, starts: phone ? 0.55 : 0.4 });
   const at = ACTS[film.act].key;
   const on = (n: number) => (film.beat >= n ? "" : undefined);

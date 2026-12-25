@@ -68,7 +68,7 @@
   --r: 56px;
 }
 /* On these phones two names would fill the strip exactly and hide that there are five. */
-@media (min-width: 380px) and (max-width: 429px) {
+@media (min-width: 23.75em) and (max-width: 26.8125em) {
   .scenes {
     gap: 1rem;
   }
@@ -329,14 +329,14 @@
 .log li[data-kind="human"] > :last-child {
   color: var(--person);
 }
-@media (min-width: 1000px) {
+@media (min-width: 62.5em) {
   .foot {
     grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
   }
 }
 
 /* ---- The phone: one tool, six keys, one line ---------------------------------- */
-@media (max-width: 720px) {
+@media (max-width: 45em) {
   .theater {
     --screen: 432px;
     --between: 12px;
@@ -397,7 +397,7 @@
     display: none;
   }
 }
-@media (min-width: 721px) and (max-width: 999px) {
+@media (min-width: 45.0625em) and (max-width: 62.4375em) {
   .reel {
     --w: 86cqw;
   }

@@ -389,7 +389,7 @@
   text-wrap: balance;
 }
 
-@media (min-width: 700px) {
+@media (min-width: 43.75em) {
   .formula dl > div,
   .plan li {
     grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
@@ -411,7 +411,7 @@
     padding-left: 0;
   }
 }
-@media (min-width: 760px) {
+@media (min-width: 47.5em) {
   .report {
     --lines: [page-start text-start] minmax(0, 33rem) [text-end] minmax(0, 1fr) [page-end];
   }
@@ -428,7 +428,7 @@
     grid-column: text-start / page-end;
   }
 }
-@media (min-width: 900px) {
+@media (min-width: 56.25em) {
   .head {
     grid-template-columns: repeat(12, minmax(0, 1fr));
     row-gap: clamp(3rem, 2rem + 3vw, 5rem);
@@ -510,7 +510,7 @@
   }
 }
 /* From here there are margins, and the wide parts hang on the text's own lines. */
-@media (min-width: 1000px) {
+@media (min-width: 62.5em) {
   .report {
     --lines: [page-start] minmax(0, 5fr) [text-start] minmax(0, 33rem) [text-end] minmax(0, 4fr) [page-end];
   }
@@ -530,7 +530,7 @@
     grid-template-columns: calc((100% - 33rem) * 5 / 9) repeat(3, minmax(0, 1fr));
   }
 }
-@media (min-width: 1200px) {
+@media (min-width: 75em) {
   .formula dl > div {
     align-items: baseline;
   }
@@ -564,7 +564,7 @@
   }
 }
 /* The larger title would break the longest of them: it takes the gap, and the words beside it step back. */
-@media (min-width: 1480px) {
+@media (min-width: 92.5em) {
   .plan strong {
     padding-right: 0;
   }
@@ -574,7 +574,7 @@
 }
 
 /* A phone reads a row of the table as one record, its labels run in. */
-@media (max-width: 899px) {
+@media (max-width: 56.1875em) {
   .tiers thead {
     position: absolute;
     width: 1px;

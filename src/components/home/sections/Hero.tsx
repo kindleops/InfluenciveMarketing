@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { IntelligenceEngine } from "../IntelligenceEngine";
+import { Spacing } from "@/components/optic/Spacing";
 import { GlowFrame } from "@/components/premium/Premium";
 import { Button, Arrow } from "@/components/ui/Button";
 import { BrandLogo } from "@/components/ui/BrandLogo";
@@ -49,6 +50,7 @@ export function Hero() {
             See what we build
           </Button>
         </div>
+        <Spacing />
       </div>
 
       <figure className={`container ${s.stage}`}>

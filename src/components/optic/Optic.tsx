@@ -3,6 +3,7 @@ import type { CSSProperties, ElementType, HTMLAttributes, ReactNode } from "reac
 import { Button } from "@/components/ui/Button";
 import { Fold } from "./Fold";
 import { Plus } from "./Plus";
+import { Spacing } from "./Spacing";
 import o from "./optic.module.css";
 
 /*
@@ -25,6 +26,7 @@ export function Optic({ children, className, style }: { children: ReactNode; cla
   return (
     <div className={cx(o.page, className)} style={style}>
       {children}
+      <Spacing />
     </div>
   );
 }

@@ -12,6 +12,7 @@
   /* From the window, not from this grid's own column, which is where it is used. */
   --left: max(var(--edge), (100vw - var(--wide)) / 2);
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: clamp(1.75rem, 1.2rem + 2.4vw, 3.5rem) clamp(1.5rem, 3vw, 3.5rem);
   margin-top: clamp(1.25rem, 0.9rem + 1.5vw, 2.5rem);
 }
@@ -474,12 +475,12 @@
   font-size: var(--t-small);
 }
 
-@media (min-width: 600px) {
+@media (min-width: 37.5em) {
   .caps {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
-@media (min-width: 960px) {
+@media (min-width: 60em) {
   .moment {
     grid-template-columns: minmax(0, calc(50% + 1.5rem)) minmax(0, 1fr);
   }
@@ -490,12 +491,12 @@
     grid-template-columns: minmax(0, 5fr) minmax(0, 8fr);
   }
 }
-@media (min-width: 1200px) {
+@media (min-width: 75em) {
   .caps {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
-@media (max-width: 959px) {
+@media (max-width: 59.9375em) {
   .words {
     padding-right: var(--edge);
   }
@@ -503,9 +504,11 @@
     margin-left: var(--left);
   }
 }
-@media (max-width: 560px) {
+@media (max-width: 35em) {
   .words button {
-    font-size: 19.5vw;
+    font-size: calc(19.5vw * var(--loose, 1));
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
     line-height: 0.98;
   }
   .scene {

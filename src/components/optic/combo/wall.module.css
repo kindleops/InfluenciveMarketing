@@ -7,7 +7,7 @@
   margin-inline: var(--side);
 }
 /* It turns at its comma. */
-@media (min-width: 700px) {
+@media (min-width: 43.75em) {
   .root h2 span {
     display: block;
   }
@@ -48,7 +48,7 @@
   border-radius: calc(4px / var(--k));
 }
 /* In the weight view a bar lies between a page and its name: where the rows are close, the name has a slimmer slip. */
-@media (max-width: 1439px) {
+@media (max-width: 89.9375em) {
   .root [data-lens="weight"] [data-kind] > span:last-child:not(:first-child) {
     top: calc(100% + 5.5px / var(--k));
   }
@@ -61,7 +61,7 @@
  * What the wall says for itself has the width up to its controls, and breaks into
  * even lines where it needs two. The way back stands under it on the same edge.
  */
-@media (min-width: 1101px) {
+@media (min-width: 68.8125em) {
   .root [data-view] :has(> [data-testid="said"]) {
     padding-right: 0;
   }
@@ -82,7 +82,7 @@
   text-wrap: pretty;
 }
 /* The five requests begin level: who asks and the day on one line, or, where that is too narrow, on two in every card. */
-@media (min-width: 1101px) and (max-width: 1365px) {
+@media (min-width: 68.8125em) and (max-width: 85.3125em) {
   .root [data-testid="requests"] button {
     padding-inline: 14px;
   }
@@ -90,14 +90,14 @@
     gap: 8px;
   }
 }
-@media (min-width: 1101px) and (max-width: 1279px) {
+@media (min-width: 68.8125em) and (max-width: 79.9375em) {
   .root [data-testid="requests"] button > :first-child {
     flex-direction: column;
     gap: 0;
   }
 }
 /* On a small laptop the requests follow the wall as closely as they do on a larger one. */
-@media (min-width: 1101px) and (max-width: 1439px) {
+@media (min-width: 68.8125em) and (max-width: 89.9375em) {
   .root [data-view="wall"] [data-testid="wall"] {
     height: calc(var(--head) + var(--k) * 3520px + 102px);
   }
@@ -107,7 +107,7 @@
   margin: 1.5rem var(--side) 0 !important;
   color: rgb(244 245 247 / 0.86) !important;
 }
-@media (max-width: 699px) {
+@media (max-width: 43.6875em) {
   .root.root {
     padding-block: 3.25rem 1.75rem;
   }
@@ -171,7 +171,7 @@
   box-shadow: inset 0 0 0 calc(var(--rim) / var(--k)) #ffd2b4;
 }
 /* The large page is drawn at twice its size. */
-@media (min-width: 700px) {
+@media (min-width: 43.75em) {
   .root.root [data-view] [data-sheet="home"]:has(> button:active) > :first-child {
     --rim: 1.45px;
     translate: 1.55% 1.55%;
@@ -185,12 +185,12 @@
 .onward {
   margin-top: clamp(2.75rem, 1.8rem + 3.4vw, 4.75rem);
 }
-@media (max-width: 699px) {
+@media (max-width: 43.6875em) {
   .onward a {
     min-width: 44px;
   }
 }
-@media (min-width: 1000px) {
+@media (min-width: 62.5em) {
   /* On the questions' own columns. */
   .onward div:has(> nav) {
     grid-template-columns: repeat(12, minmax(0, 1fr));

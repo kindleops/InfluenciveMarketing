@@ -34,7 +34,7 @@ const at = ([x, y]: [number, number], k: string) => ({ [`--${k}x`]: `${x}%`, [`-
 const DIR = "/optic/austin";
 /* The wide sheet in two sizes, and how wide it is printed (day.module.css, --w). */
 const sheet = (ext: string) => `${DIR}/day-wide-1200.${ext} 1200w, ${DIR}/day-wide.${ext} 1800w`;
-const SIZES = "(min-width: 1200px) min(62vw, 74rem), 100vw";
+const SIZES = "(min-width: 75em) min(62vw, 74rem), 100vw";
 
 export function Reading({ title, paragraphs, notes, city }: { title: string; paragraphs: string[]; notes: [Note, Note]; city: string }) {
   return (
@@ -59,8 +59,8 @@ export function Reading({ title, paragraphs, notes, city }: { title: string; par
         <div className={d.land}>
           <Later>
             <picture>
-              <source media="(max-width: 699px)" type="image/avif" srcSet={`${DIR}/day-tall.avif`} />
-              <source media="(max-width: 699px)" type="image/webp" srcSet={`${DIR}/day-tall.webp`} />
+              <source media="(max-width: 43.6875em)" type="image/avif" srcSet={`${DIR}/day-tall.avif`} />
+              <source media="(max-width: 43.6875em)" type="image/webp" srcSet={`${DIR}/day-tall.webp`} />
               <source type="image/avif" srcSet={sheet("avif")} sizes={SIZES} />
               <img
                 src={`${DIR}/day-wide-1200.webp`}

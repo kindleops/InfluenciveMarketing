@@ -4,8 +4,8 @@
  * morning is asked for early, after everything else, so that a jump to the
  * end of the page finds it there.
  */
-const PHONE = "(max-width: 699px)";
-const UPRIGHT = "(max-width: 1099px), (max-aspect-ratio: 4/3)";
+const PHONE = "(max-width: 43.6875em)";
+const UPRIGHT = "(max-width: 68.6875em), (max-aspect-ratio: 4/3)";
 const at = (name: string) => `/optic/law-firms/${name}`;
 
 export function Light({ hour, className, first }: { hour: "night" | "morning"; className: string; first?: boolean }) {

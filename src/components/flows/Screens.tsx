@@ -37,7 +37,7 @@ const LOOK: Record<string, Look> = {
   Snowflake: { url: "app.snowflake.com/worksheets", accent: "#1a8fd6" },
   Mailchimp: { url: "us1.admin.mailchimp.com/campaigns", accent: "#007c89" },
   Calendly: { url: "calendly.com/app/scheduled_events", accent: "#006bff" },
-  Twilio: { url: "console.twilio.com/messaging/conversations", accent: "#f22f46" },
+  Twilio: { url: "console.twilio.com/messaging/conversations", accent: "#df2b40" },
 };
 
 /** Report pages, for dashboards drawn in an app whose usual URL is a record. */

@@ -38,5 +38,14 @@ export const INDUSTRY_WORDS: Record<string, string> = {
   "hospitality-luxury": "hotel|restaurant|resort|travel",
 };
 
+/** What each of our own products is called by people who do not know its name. */
+export const WORK_WORDS: Record<string, string> = {
+  signpro: "sign pro|e-signature|esignature|electronic signature|digital signature|signature|e-sign|contract signing|sign documents|sign a contract|agreement software|contracts",
+  agntei: "ai workforce|ai agents|agent platform|agent orchestration|agents",
+  biluxr: "concierge|membership|member app|luxury",
+  reivesti: "real estate investing|real estate platform|rentals|property marketplace|investment platform",
+  "this-website": "this site|website",
+};
+
 /** For an answer whose question is about money. */
 export const COST_WORDS = "price|prices|pricing|budget|fees|rates";

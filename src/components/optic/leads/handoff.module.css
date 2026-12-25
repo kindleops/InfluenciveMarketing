@@ -118,6 +118,12 @@
   font-size: calc((100cqw - var(--x0) * 2) / 18.72);
   white-space: nowrap;
 }
+:global([data-spaced]) .head .title {
+  white-space: normal;
+}
+:global([data-spaced]) .stage {
+  --loose: 0.66;
+}
 .head .lead {
   max-width: 27.5em;
   font-size: clamp(1.125rem, 0.45rem + 0.82cqw, 1.375rem);
@@ -255,7 +261,9 @@
   z-index: 4;
   margin: 0;
   color: #0c0c13;
-  font-size: var(--fs);
+  font-size: calc(var(--fs) * var(--loose, 1));
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
   font-weight: 480;
   line-height: 1.06;
   letter-spacing: -0.046em;
@@ -624,7 +632,7 @@
   letter-spacing: -0.012em;
 }
 /* The message stands on two lines and stops short of its button, so on the narrowest of the wide screens it gives up a point. */
-@media (min-width: 1200px) {
+@media (min-width: 75em) {
   .under {
     font-size: min(1.25rem, (var(--press-x) - var(--x0) - 1.5rem) / 29.5);
   }
@@ -763,19 +771,19 @@
   text-wrap: balance;
 }
 /* A wide form says who is asking above its first field; a narrow one leaves that to the note. */
-@media (min-width: 1200px) {
+@media (min-width: 75em) {
   .note span {
     display: none;
   }
 }
-@media (max-width: 1199px) {
+@media (max-width: 74.9375em) {
   .asked .who {
     display: none;
   }
 }
 
 /* A short wide screen still holds every act whole. */
-@media (min-width: 1200px) and (max-height: 830px) {
+@media (min-width: 75em) and (max-height: 51.875em) {
   .masthead {
     padding-top: 4.5rem;
     padding-bottom: 2.75rem;
@@ -825,7 +833,7 @@
 }
 
 /* ---- A tablet: the question the width of the screen, what is known below it ---- */
-@media (max-width: 1199px) {
+@media (max-width: 74.9375em) {
   .head {
     grid-template-columns: minmax(0, 1fr) auto;
     column-gap: 2.5rem;
@@ -939,7 +947,7 @@
     --w: 100cqw;
   }
 }
-@media (max-width: 1023px) {
+@media (max-width: 63.9375em) {
   .head {
     grid-template-columns: minmax(0, 1fr);
     row-gap: 1.4rem;
@@ -947,7 +955,7 @@
 }
 
 /* ---- A phone: the question fills the middle, the software changes above and below ---- */
-@media (max-width: 699px) {
+@media (max-width: 43.6875em) {
   .masthead {
     padding: 5rem 0 4.5rem;
   }
@@ -1012,6 +1020,10 @@
   .fields dt {
     font-size: var(--t-fine);
   }
+  .fields {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
   .fields dd {
     font-size: min(1rem, 4cqw);
     line-height: 1.5rem;
@@ -1028,7 +1040,7 @@
     align-items: flex-start;
     justify-content: center;
     gap: 0;
-    font-size: var(--t-small);
+    font-size: min(var(--t-small), 4.7vw);
   }
   .who {
     top: 5.35rem;
@@ -1071,13 +1083,13 @@
     font-size: var(--t-small);
   }
 }
-@media (max-width: 420px) {
+@media (max-width: 26.25em) {
   .title > span > span {
     display: block;
   }
 }
 /* A narrow phone sets the message on four lines and the last fact on two: a little more table for both. */
-@media (max-width: 383px) {
+@media (max-width: 23.9375em) {
   .stage {
     --fact: 4.1rem;
     --foot: calc(var(--sy) + var(--sh) + 12.75rem);

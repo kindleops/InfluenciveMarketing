@@ -1244,13 +1244,13 @@
   }
 }
 /* On a phone the line about what happened stands under the wall, so the light ends before it. */
-@media (max-width: 699px) {
+@media (max-width: 43.6875em) {
   .light {
     -webkit-mask: linear-gradient(180deg, transparent, rgb(0 0 0 / 0.62) 90px, #000 420px, #000 760px, transparent 1000px);
     mask: linear-gradient(180deg, transparent, rgb(0 0 0 / 0.62) 90px, #000 420px, #000 760px, transparent 1000px);
   }
 }
-@media (max-width: 1100px) {
+@media (max-width: 68.75em) {
   .intro {
     grid-template-columns: 1fr;
   }
@@ -1285,7 +1285,7 @@
 }
 
 /* On a phone the requests lie edge to edge, and their round corners cut off what is outside: the ring is inside. */
-@media (max-width: 699px) {
+@media (max-width: 43.6875em) {
   .root .asks button:focus-visible {
     border-radius: 5px;
     outline: 2px solid #2b1710;

@@ -232,7 +232,7 @@
   --header-h: 72px;
 }
 
-@media (max-width: 720px) {
+@media (max-width: 45em) {
   :root {
     --header-h: 64px;
     --fs-body: 1rem;

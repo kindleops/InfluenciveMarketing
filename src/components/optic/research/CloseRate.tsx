@@ -64,7 +64,8 @@ export function CloseRate({ figure: { title, caption, figure }, children }: Prop
     if (e.button) return;
     e.currentTarget.setPointerCapture(e.pointerId);
     held.current = { x: e.clientX, moved: false, grip: onGrip(e) };
-    if (!onGrip(e)) slide("won", rateAt(e.clientX), true);
+    /* A finger that lands here may only want to read on: it chooses by a tap or by moving sideways. */
+    if (!onGrip(e) && e.pointerType !== "touch") slide("won", rateAt(e.clientX), true);
   };
   const move = (e: PointerEvent<HTMLDivElement>) => {
     const h = held.current;
@@ -73,10 +74,13 @@ export function CloseRate({ figure: { title, caption, figure }, children }: Prop
     h.moved = true;
     slide("won", rateAt(e.clientX), true);
   };
-  const up = () => {
-    /* Pressed and not dragged: the number itself is wanted. */
-    if (held.current?.grip && !held.current.moved) area.current!.querySelector("input")?.select();
+  const up = (e: PointerEvent<HTMLDivElement>) => {
+    const h = held.current;
     held.current = null;
+    if (!h || h.moved) return;
+    /* Pressed and not dragged: on the number, the number itself is wanted. */
+    if (h.grip) area.current!.querySelector("input")?.select();
+    else if (e.pointerType === "touch") slide("won", rateAt(e.clientX), true);
   };
 
   const same = v.deal === DEFAULTS.deal && v.margin === DEFAULTS.margin && v.allowance === DEFAULTS.allowance && v.qualified === DEFAULTS.qualified && v.conversion === DEFAULTS.conversion;

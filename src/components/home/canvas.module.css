@@ -10,7 +10,7 @@
 .statement h2 {
   max-width: 12em;
 }
-@media (min-width: 1100px) {
+@media (min-width: 68.75em) {
   .statement {
     grid-template-columns: minmax(0, 8.4fr) minmax(0, 3.6fr);
   }
@@ -765,14 +765,14 @@
 }
 
 /* ---- Narrower screens: the tray wraps ---------------------------------- */
-@media (max-width: 1100px) {
+@media (max-width: 68.75em) {
   .runs {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
 /* ---- Too narrow for the board: the steps as a list, the step in focus opened beside or below it -------- */
-@media (max-width: 1179px) {
+@media (max-width: 73.6875em) {
   .switch button {
     min-height: 44px;
   }
@@ -907,7 +907,7 @@
 }
 
 /* A tablet has room for both: the steps on the left, the open one beside them. */
-@media (min-width: 721px) and (max-width: 1179px) {
+@media (min-width: 45.0625em) and (max-width: 73.6875em) {
   .canvas {
     display: grid;
     grid-template: auto 1fr / minmax(0, 1fr) minmax(0, 1.3fr);
@@ -946,7 +946,7 @@
   }
 }
 
-@media (max-width: 720px) {
+@media (max-width: 45em) {
   .toolbar {
     padding: 10px 12px;
   }

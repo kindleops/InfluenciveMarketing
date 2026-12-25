@@ -12,7 +12,7 @@
 .head p {
   max-width: 38ch;
 }
-@media (min-width: 860px) {
+@media (min-width: 53.75em) {
   .head {
     grid-template-columns: minmax(0, 8fr) minmax(0, 4fr);
     align-items: end;

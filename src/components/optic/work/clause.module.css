@@ -72,7 +72,7 @@
   opacity: 0.9;
 }
 
-@media (min-width: 1000px) {
+@media (min-width: 62.5em) {
   .layout {
     display: grid;
     grid-template-columns: var(--side) minmax(0, 4.2fr) minmax(0, 7.8fr) var(--side);
@@ -141,7 +141,7 @@
   }
 }
 /* In the hand: the page of the contract runs on under the findings, as it does in the product's own bottom sheet. */
-@media (max-width: 999px) {
+@media (max-width: 62.4375em) {
   .head {
     width: calc(100% - 2 * var(--edge));
     margin-inline: auto;
@@ -191,6 +191,9 @@
   }
 }
 @media (forced-colors: active) {
+  .mark:not([data-on]) {
+    color: CanvasText;
+  }
   .mark[data-on] {
     forced-color-adjust: none;
     background: Highlight;

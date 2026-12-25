@@ -4,6 +4,9 @@
  * Laid out on 1000 units, or on 390 by the container queries at the end.
  */
 .page {
+  /* A picture of a page: a phone's own text size control leaves it as it was drawn. */
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
   container-type: inline-size;
   display: flex;
   flex-direction: column;

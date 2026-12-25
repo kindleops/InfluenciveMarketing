@@ -48,8 +48,8 @@ export function Button(props: AsLink | AsButton) {
 
   if ("href" in rest && rest.href !== undefined) {
     const { href, ...anchor } = rest as AsLink;
-    const external = /^(https?:|mailto:|tel:)/.test(href);
-    if (external) {
+    /* Not the router's: other sites, and a place on this page, where the browser itself knows the way back. */
+    if (/^(https?:|mailto:|tel:|#)/.test(href)) {
       return (
         <a href={href} className={cls} {...data} {...anchor}>
           <Inner arrow={arrow}>{children}</Inner>

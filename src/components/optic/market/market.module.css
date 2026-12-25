@@ -89,7 +89,7 @@ p.area {
 }
 
 /* A page of law with its margin: the text of the law stands beside what it changes. */
-@media (min-width: 1000px) {
+@media (min-width: 62.5em) {
   .law,
   .rules section {
     display: grid;
@@ -122,7 +122,7 @@ p.area {
     margin-left: calc(5 / 12 * (100% + var(--gap)));
   }
 }
-@media (min-width: 860px) {
+@media (min-width: 53.75em) {
   /* One pitch for every row, whatever its note runs to. */
   .sectors {
     grid-auto-rows: 1fr;
@@ -138,7 +138,7 @@ p.area {
     grid-column: 6 / 12;
   }
 }
-@media (max-width: 859px), (pointer: coarse) {
+@media (max-width: 53.6875em), (pointer: coarse) {
   /* Every line of the sentence holds links, so its lines stand a finger apart. */
   ul.services {
     line-height: max(1.16em, 2.75rem);

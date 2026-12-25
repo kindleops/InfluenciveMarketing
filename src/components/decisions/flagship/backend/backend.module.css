@@ -853,7 +853,7 @@
 }
 
 /* ---- Tablet --------------------------------------------------------------------- */
-@media (max-width: 1180px) {
+@media (max-width: 73.75em) {
   .wrap {
     --head: 300px;
     --gap: 24px;
@@ -871,7 +871,7 @@
     justify-items: start;
   }
 }
-@media (max-width: 860px) {
+@media (max-width: 53.75em) {
   .clock {
     left: auto;
     right: 6px;
@@ -964,7 +964,7 @@
     display: block;
   }
 }
-@media (max-width: 640px) {
+@media (max-width: 40em) {
   .recorder {
     padding: 72px 0 56px;
   }

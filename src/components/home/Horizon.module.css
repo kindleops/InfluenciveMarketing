@@ -126,7 +126,7 @@
   color: transparent;
 }
 
-@media (max-width: 699px) {
+@media (max-width: 43.6875em) {
   .horizon {
     height: 170svh;
   }

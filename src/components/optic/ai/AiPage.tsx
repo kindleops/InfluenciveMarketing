@@ -34,8 +34,8 @@ const AREAS = [
 function Rest() {
   return (
     <picture className={s.rest}>
-      <source media="(max-width: 699px)" type="image/avif" srcSet="/optic/ai/rest-tall.avif" />
-      <source media="(max-width: 699px)" type="image/webp" srcSet="/optic/ai/rest-tall.webp" />
+      <source media="(max-width: 43.6875em)" type="image/avif" srcSet="/optic/ai/rest-tall.avif" />
+      <source media="(max-width: 43.6875em)" type="image/webp" srcSet="/optic/ai/rest-tall.webp" />
       <source type="image/avif" srcSet="/optic/ai/rest-wide.avif" />
       <img
         src="/optic/ai/rest-wide.webp"

@@ -19,7 +19,7 @@
   position: relative;
 }
 .stage {
-  --F: min(calc(100cqw / max(var(--w1), var(--w2), var(--w3), var(--w4))), 44svh);
+  --F: calc(min(100cqw / max(var(--w1), var(--w2), var(--w3), var(--w4)), 44svh) * var(--loose, 1));
   position: relative;
   padding-block: 0.35rem 2.25rem;
 }
@@ -27,7 +27,7 @@
 h1.heading {
   margin-top: 0.1rem;
   max-width: 9em;
-  font-size: min(var(--t-display), (100vw - 2 * var(--edge)) / 8.5);
+  font-size: calc(min(var(--t-display), (100vw - 2 * var(--edge)) / 8.5) * var(--loose, 1));
 }
 h1.heading span {
   white-space: nowrap;
@@ -50,6 +50,8 @@ h1.heading span {
   margin: 0;
   color: var(--ink);
   font-size: var(--F);
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
   font-weight: 460;
   font-variant-numeric: tabular-nums;
   line-height: 0.74;
@@ -100,6 +102,19 @@ label.lit {
   letter-spacing: inherit;
 }
 
+/* With a reader's own letter spacing the boxes are as wide as what is in them turns out to be. */
+:global([data-spaced]) .big {
+  width: calc(var(--n) * 1.34em + var(--lean));
+  height: auto;
+  margin-block: 0;
+}
+:global([data-spaced]) label.lit {
+  width: auto;
+}
+:global([data-spaced]) .field.field {
+  width: calc(var(--n) * 1.4em + 0.12em);
+}
+
 /* ---- The words ------------------------------------------------------------ */
 .name,
 .step,
@@ -117,6 +132,12 @@ label.lit {
   margin: 0;
   color: var(--ink);
   letter-spacing: -0.012em;
+}
+/* The rows of the staircase have a fixed height, so their words keep their size with them. */
+.name,
+.step {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
 }
 /* One line says that the figures move; when one has, the same place takes it back. */
 .hint {
@@ -147,7 +168,8 @@ label.lit {
 
 /* ---- A phone: the staircase at the width of the screen ------------------- */
 .stage {
-  --P: calc(0.74 * var(--F) + 46px);
+  --row: max(46px, 4.5rem - 26px); /* the words between two figures: more air for larger type */
+  --P: calc(0.74 * var(--F) + var(--row));
 }
 /* As high as it will be before its rows have arrived, so nothing under them moves. */
 .links {
@@ -156,7 +178,7 @@ label.lit {
 .link {
   position: relative;
   display: grid;
-  grid-template: 46px auto / minmax(0, 1fr) auto;
+  grid-template: minmax(var(--row), auto) auto / minmax(0, 1fr) auto;
   align-items: center;
   column-gap: 0.75rem;
 }
@@ -166,7 +188,7 @@ label.lit {
 }
 .step {
   min-width: 8.1em;
-  min-height: 46px;
+  min-height: var(--row);
   color: var(--ink-2);
   font-size: var(--t-small);
   font-variant-numeric: tabular-nums;
@@ -216,7 +238,7 @@ label.lit {
 }
 
 /* The longest name keeps to its line on the narrowest phones: first "every" goes, then a size. */
-@media (max-width: 374px) {
+@media (max-width: 23.375em) {
   .step {
     min-width: 5.2em;
   }
@@ -224,7 +246,7 @@ label.lit {
     display: none;
   }
 }
-@media (max-width: 339px) {
+@media (max-width: 21.1875em) {
   .name {
     font-size: var(--t-fine);
   }
@@ -236,7 +258,7 @@ label.lit {
  * and the name of the next amount. Every distance is a share of the pitch,
  * so the words that clear each other at one height clear at all of them.
  */
-@media (min-width: 700px) and (min-height: 560px) {
+@media (min-width: 43.75em) and (min-height: 35em) {
   .stage {
     --drop: calc(0.305 * var(--P)); /* a figure's baseline to the first rate's */
     --under: calc(0.122 * var(--P)); /* a rate's baseline to its line */
@@ -285,8 +307,10 @@ label.lit {
     font-size: var(--words);
     letter-spacing: -0.012em;
   }
+  /* Over the row that follows, which would otherwise take every press meant for these lines. */
   .rates {
     top: calc(100% + var(--drop) - var(--base));
+    z-index: 1;
   }
   .rate {
     position: relative;
@@ -383,6 +407,15 @@ label.lit {
   .whole .track {
     top: calc(-1 * var(--hit));
   }
+  /* A line held in place while the figures shrank slides, once let go, to where it now belongs. */
+  .rate,
+  .whole {
+    transition: translate var(--m-interface) var(--e-settle);
+  }
+  .rate:has(.track:active),
+  .whole:has(.track:active) {
+    transition: none;
+  }
 
   /* In reach: the dot opens under the pointer, and under the figure it makes. */
   .rate[data-held] i,
@@ -398,7 +431,7 @@ label.lit {
       0 0 0 5px var(--focus);
   }
 }
-@media (min-width: 700px) and (min-height: 560px) and (hover: hover) {
+@media (min-width: 43.75em) and (min-height: 35em) and (hover: hover) {
   .rate:hover i,
   .whole:hover i,
   .link:has(.big:hover) .whole i,
@@ -407,7 +440,7 @@ label.lit {
     transform: scale(1.12);
   }
 }
-@media (min-width: 700px) and (min-height: 560px) and (pointer: coarse) {
+@media (min-width: 43.75em) and (min-height: 35em) and (pointer: coarse) {
   .stage {
     --hit: 12px;
     --hit-under: 28px;
@@ -415,7 +448,7 @@ label.lit {
 }
 
 /* With room for it, "in" goes with what it introduces. */
-@media (min-width: 700px) and (min-height: 560px) {
+@media (min-width: 43.75em) and (min-height: 35em) {
   h1.heading span:nth-of-type(2)::after {
     content: "\a";
     white-space: pre;
@@ -423,11 +456,11 @@ label.lit {
 }
 
 /* ---- A tablet: a ledger ---------------------------------------------------- */
-@media (min-width: 700px) and (max-width: 999px) and (min-height: 560px) {
+@media (min-width: 43.75em) and (max-width: 62.4375em) and (min-height: 35em) {
   .stage {
     --words: var(--t-body);
     --track: 11.25rem;
-    --P: clamp(118px, min((100svh - var(--header-h) - 2 * var(--t-display) - 11rem) / 5, 20.6cqw), 176px);
+    --P: clamp(7.375rem, min((100svh - var(--header-h) - 2 * var(--t-display) - 11rem) / 5, 20.6cqw), 11rem);
     --F: min(0.97 * var(--P), (100cqw - 13.4rem) / max(var(--w1), var(--w2)), (100cqw - 17rem) / var(--w3), (100cqw - 19rem) / var(--w4));
     padding-block: 0.5rem 3.5rem;
   }
@@ -452,11 +485,11 @@ label.lit {
 }
 
 /* ---- Wide: the title stands in the steps ---------------------------------- */
-@media (min-width: 1000px) and (min-height: 560px) {
+@media (min-width: 62.5em) and (min-height: 35em) {
   .stage {
     --words: var(--t-body);
     --track: 15rem;
-    --P: clamp(104px, min((100svh - var(--header-h) - 4.9rem) / 5, 11.8cqw), 186px);
+    --P: clamp(6.5rem, min((100svh - var(--header-h) - 4.9rem) / 5, 11.8cqw), 11.625rem);
     /* The title's first line, 6.23em, ends clear of the longest rate beside it, 13.5 of its own ems; its third, 5.51em, of the last one, 16.8. */
     --clear: 3.75rem;
     --T: min(0.587 * var(--P), (100cqw - var(--clear) - 13.5 * var(--words) - 3.03 * var(--P)) / 6.23, var(--t-display));
@@ -521,10 +554,68 @@ label.lit {
     left: auto;
   }
 }
-@media (min-width: 1000px) and (max-width: 1239px), (min-width: 1000px) and (max-height: 799px) {
+@media (min-width: 62.5em) and (max-width: 77.4375em), (min-width: 62.5em) and (max-height: 49.9375em) {
   .stage {
     --words: var(--t-small);
     --track: 12.5rem;
+  }
+}
+
+/* ---- A reader's own spacing ----------------------------------------------- */
+/* The staircase counts on the height of its lines, so it is laid flat: the title, then every amount in a row of its own. */
+@media (min-width: 43.75em) and (min-height: 35em) {
+  :global([data-spaced]) .stage {
+    --F: calc(min(15cqw, 20svh) * var(--loose));
+    display: block;
+  }
+  :global([data-spaced]) h1.heading {
+    max-width: 14em;
+    margin: 0.4rem 0 1.5rem;
+    font-size: calc(var(--t-display) * var(--loose));
+  }
+  :global([data-spaced]) h1.heading span {
+    white-space: normal;
+  }
+  :global([data-spaced]) .hint {
+    position: static;
+  }
+  :global([data-spaced]) .link.link {
+    display: grid;
+    grid-template: auto auto / minmax(0, 1fr) auto;
+    align-items: center;
+    column-gap: 2rem;
+    height: auto;
+    padding-block: 0.9rem;
+    border-top: 1px solid var(--line);
+  }
+  :global([data-spaced]) .link :is(.figure, .name, .rates, .whole) {
+    position: static;
+    grid-column: 1;
+    width: auto;
+    max-width: none;
+    text-align: left;
+  }
+  :global([data-spaced]) .link .figure {
+    grid-area: 1 / 2 / span 2;
+  }
+  :global([data-spaced]) .rate {
+    height: auto;
+    padding-bottom: 2rem;
+  }
+  :global([data-spaced]) .rate p {
+    height: auto;
+    text-align: left;
+  }
+  :global([data-spaced]) .link .track {
+    position: absolute;
+    top: auto;
+    bottom: calc(0.7rem - var(--hit-under));
+    left: 0;
+    right: auto;
+  }
+  :global([data-spaced]) .link .whole {
+    position: relative;
+    height: 2.5rem;
   }
 }
 

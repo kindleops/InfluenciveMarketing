@@ -1,5 +1,5 @@
 import type { Hit } from "@/components/search/match";
-import { COST_WORDS, INDUSTRY_WORDS, SERVICE_WORDS } from "@/components/search/words";
+import { COST_WORDS, INDUSTRY_WORDS, SERVICE_WORDS, WORK_WORDS } from "@/components/search/words";
 import { allEntries, KIND_LABEL, type Entry } from "@/seo/registry";
 
 /* The site-search index, built once at build time: every published page's
@@ -48,6 +48,7 @@ function otherWords(e: Entry) {
   const named =
     e.kind === "service" ? SERVICE_WORDS[e.slug]
     : e.kind === "industry" ? INDUSTRY_WORDS[e.slug]
+    : e.kind === "work" ? WORK_WORDS[e.slug]
     : e.kind === "combo" ? `${SERVICE_WORDS[service] ?? ""} ${INDUSTRY_WORDS[industry] ?? ""}`.replaceAll("|", " ")
     : undefined;
   const cost = e.kind === "answer" && /\b(cost|charge|spend)\b/i.test(e.title) ? COST_WORDS : undefined;

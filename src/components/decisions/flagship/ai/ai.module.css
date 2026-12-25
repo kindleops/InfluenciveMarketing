@@ -584,6 +584,8 @@
 /* ---- The work: scraps of paper ---------------------------------------------- */
 
 .scrap {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
   --tone: var(--p-ink-2);
   position: relative;
   display: flex;
@@ -638,11 +640,12 @@
 .scrap[data-kind="photo"] {
   background: linear-gradient(150deg, #fdf3ea, #e9dff0);
 }
+/* A card in the field has its place and its height in the drawing: past a point its type stops growing with the browser's. Open, it is read at any size. */
 .scrapTop {
   display: flex;
   align-items: center;
   gap: 6px;
-  font-size: 0.8125rem;
+  font-size: min(0.8125rem, 14px);
   line-height: 1;
   color: var(--p-ink-2);
 }
@@ -657,7 +660,7 @@
 }
 .scrapTitle {
   margin-top: 7px;
-  font-size: 1.0625rem;
+  font-size: min(1.0625rem, 18px);
   font-weight: 530;
   line-height: 1.16;
   letter-spacing: -0.018em;
@@ -673,7 +676,7 @@
   display: flex;
   align-items: center;
   gap: 7px;
-  font-size: 0.8125rem;
+  font-size: min(0.8125rem, 14px);
   font-weight: 540;
   line-height: 1;
   white-space: nowrap;
@@ -1235,7 +1238,7 @@
 
 /* ---- Tablet ------------------------------------------------------------------------ */
 
-@media (max-width: 1100px) {
+@media (max-width: 68.75em) {
   .day {
     --says-h: calc(3.96 * var(--says));
     --sw: 212px;
@@ -1280,7 +1283,7 @@
   }
   .bandRow .scrapTitle,
   .ruleCol .scrapTitle {
-    font-size: 1rem;
+    font-size: min(1rem, 17px);
   }
   .bandRow {
     gap: 14px;
@@ -1321,7 +1324,7 @@
     gap: 12px;
   }
 }
-@media (max-width: 860px) {
+@media (max-width: 53.75em) {
   .intro {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -1349,7 +1352,7 @@
 }
 
 /* On a tablet the name and the clock do not fit side by side: the clock takes the line below. */
-@media (min-width: 701px) and (max-width: 1100px) {
+@media (min-width: 43.8125em) and (max-width: 68.75em) {
   .site,
   .clock {
     grid-area: 1 / 1 / 2 / -1;
@@ -1370,7 +1373,7 @@
 
 /* ---- Phone: a taller field, so every scrap keeps its title; the glass lights the ones it covers ---- */
 
-@media (max-width: 700px) {
+@media (max-width: 43.75em) {
   .motif {
     display: none;
   }
@@ -1481,12 +1484,12 @@
   .ruleCol .scrapTitle {
     -webkit-line-clamp: 3;
     margin-top: 5px;
-    font-size: 0.875rem;
+    font-size: min(0.875rem, 15px);
     letter-spacing: -0.015em;
   }
   .scrapTop,
   .state {
-    font-size: 0.75rem;
+    font-size: min(0.75rem, 13px);
   }
   /* In the field a scrap is its title and how it ended; what kind it is, a mark in the corner. */
   .field .scrap {
@@ -1494,7 +1497,7 @@
   }
   .field .scrapTitle {
     margin: 0;
-    font-size: 0.875rem;
+    font-size: min(0.875rem, 15px);
     line-height: 1.16;
     letter-spacing: -0.02em;
   }
@@ -1602,7 +1605,7 @@
 }
 
 /* The narrowest phones: what no setting changes stands in rows, one to a line. */
-@media (max-width: 360px) {
+@media (max-width: 22.5em) {
   /* The longest sentences take a sixth line here. */
   .day {
     --says-h: calc(7.92 * var(--says));

@@ -662,7 +662,7 @@ function verdict(b: Identity, shape: Shape, rule: Rule): string {
 }
 
 /** Where the applications stand in one row that slides (brand.module.css asks the same). */
-const RAIL = "(max-width: 640px), (max-width: 960px) and (max-height: 480px)";
+const RAIL = "(max-width: 40em), (max-width: 60em) and (max-height: 30em)";
 
 function Work({ b, p, uid }: Props) {
   const ref = useRef<HTMLDivElement>(null);

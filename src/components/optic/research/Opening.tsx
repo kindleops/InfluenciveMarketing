@@ -97,8 +97,14 @@ export function Opening({ children }: { children: ReactNode }) {
     return MAKES[i].reduce((n, k) => n * (rate(k) / 100), whole[LINKS[i - 1].key]);
   };
   const rest = LINKS.map((l, i) => (i === 0 ? `$${raw.deal}` : money(l.key, whole[l.key])));
-  /* The figures keep one size, set by the longest of them, and each its own final width. */
-  const widths = Object.fromEntries(rest.map((t, i) => [`--w${i + 1}`, ems(t).toFixed(3)])) as CSSProperties;
+  /*
+   * The figures keep one size, set by the longest of them, and each its own
+   * final width. While a line is held they may have to shrink; they grow
+   * again only once it is let go, so nothing runs into the hand.
+   */
+  const [least, setLeast] = useState<readonly number[] | null>(null);
+  const hold = (held: boolean) => setLeast(held ? rest.map(ems) : null);
+  const widths = Object.fromEntries(rest.map((t, i) => [`--w${i + 1}`, Math.max(ems(t), least?.[i] ?? 0).toFixed(3)])) as CSSProperties;
 
   const show = (i: number, el: HTMLElement) => {
     take();
@@ -178,7 +184,7 @@ export function Opening({ children }: { children: ReactNode }) {
                     </p>
                     {i === 0 && (
                       <div className={s.whole}>
-                        <Track k="deal" take={take} className={s.track} />
+                        <Track k="deal" take={take} hold={hold} className={s.track} />
                       </div>
                     )}
                     {next && (
@@ -186,7 +192,7 @@ export function Opening({ children }: { children: ReactNode }) {
                         {next.map((k) => (
                           <div key={k} className={s.rate} data-held={hand && k === MOVED ? "" : undefined}>
                             <Sentence k={k} id={`${uid}-${k}`} count={moving(k) ? Math.round(rate(k)) : undefined} take={take} className={s.field} numClass={s.num} />
-                            <Track k={k} at={running ? rate(k) : undefined} take={take} className={s.track} />
+                            <Track k={k} at={running ? rate(k) : undefined} take={take} hold={hold} className={s.track} />
                           </div>
                         ))}
                       </div>

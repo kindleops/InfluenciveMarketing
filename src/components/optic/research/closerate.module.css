@@ -99,6 +99,8 @@ div.room {
   margin-right: -0.058em;
   color: var(--ink);
   font-size: calc(var(--amount) * min(1, var(--room) / var(--n)));
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
   font-weight: 460;
   font-variant-numeric: tabular-nums;
   line-height: 0.74;
@@ -229,18 +231,18 @@ div.room {
 }
 
 /* The slope's low end leaves room, so the words come down into it. */
-@media (min-width: 860px) {
+@media (min-width: 53.75em) {
   .area {
     margin-top: calc(var(--amount) * -0.25);
   }
 }
 /* As far as the slope lets them: the amount climbs beside the words, never into them. */
-@media (min-width: 1200px) {
+@media (min-width: 75em) {
   .area {
     margin-top: max(-9.5rem, 4.5rem - 14.9vw);
   }
 }
-@media (max-width: 859px) {
+@media (max-width: 53.6875em) {
   .spread {
     --H: 58vw;
     --amount: clamp(2.9rem, 14vw, 7rem);
@@ -252,7 +254,7 @@ div.room {
   }
 }
 /* On a phone the wall is a little lower, so the amount at its very top still stops short of the words. */
-@media (max-width: 599px) {
+@media (max-width: 37.4375em) {
   .spread {
     --H: calc(58vw - 2rem);
     --rise: 0.58;
@@ -268,7 +270,7 @@ div.room {
 .marks i {
   display: none;
 }
-@media (max-width: 859px) {
+@media (max-width: 53.6875em) {
   .marks {
     display: grid;
     grid-template-columns: repeat(5, minmax(0, 1fr));
@@ -295,7 +297,7 @@ div.room {
   }
 }
 /* A label with no room beside its neighbours is still there to be heard. */
-@media (max-width: 859px) {
+@media (max-width: 53.6875em) {
   .marks span {
     position: absolute;
     width: 1px;
@@ -305,7 +307,7 @@ div.room {
   }
 }
 /* Five names in a row that is not yet long enough for them take a second line. */
-@media (min-width: 860px) and (max-width: 1319px) {
+@media (min-width: 53.75em) and (max-width: 82.4375em) {
   .marks {
     height: 8rem;
   }
@@ -313,7 +315,7 @@ div.room {
     max-width: 4.5rem;
   }
 }
-@media (min-width: 860px) {
+@media (min-width: 53.75em) {
   .marks[data-full="100"] span {
     position: absolute;
     width: 1px;

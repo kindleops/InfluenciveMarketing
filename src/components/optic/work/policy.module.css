@@ -1,7 +1,7 @@
 .root {
   position: relative;
 }
-@media (min-width: 860px) {
+@media (min-width: 53.75em) {
   .root h2 {
     padding-right: 4.5rem;
   }
@@ -35,24 +35,24 @@
   margin: clamp(1.75rem, 1rem + 2vw, 3rem) 0 0 max(var(--edge), (100% - var(--wide)) / 2);
 }
 /* A mark needs whole pixels, so the pitch grows in steps: half a pixel only where the screen has one. */
-@media (min-width: 1280px) and (min-resolution: 2dppx) {
+@media (min-width: 80em) and (min-resolution: 2dppx) {
   .drawing {
     --pitch: 2.5px;
   }
 }
-@media (min-width: 1440px) {
+@media (min-width: 90em) {
   .drawing {
     --pitch: 3px;
   }
 }
 /* Here 1,419 pixels are wider than the column, and it runs from wall to wall. */
-@media (min-width: 1440px) and (max-width: 1539px) {
+@media (min-width: 90em) and (max-width: 96.1875em) {
   .drawing {
     margin-inline: auto;
   }
 }
 /* In the hand it is eleven rows of forty-three. */
-@media (max-width: 999px) {
+@media (max-width: 62.4375em) {
   .drawing {
     --across: 43;
     --pitch: 8px;
@@ -71,7 +71,7 @@
     }
   }
 }
-@media (min-width: 600px) and (max-width: 999px) {
+@media (min-width: 37.5em) and (max-width: 62.4375em) {
   .drawing {
     --row: 1.15rem;
     --cells: 7rem;
@@ -162,7 +162,7 @@
   background: var(--cell);
   transition: background-color 300ms var(--e-fade);
 }
-@media (min-width: 1000px) {
+@media (min-width: 62.5em) {
   .tables i[data-hit="own"][data-in="desk"] {
     background: var(--ink-line);
   }
@@ -170,7 +170,7 @@
     background: var(--mark);
   }
 }
-@media (max-width: 999px) {
+@media (max-width: 62.4375em) {
   .tables i[data-hit="own"][data-in="hand"] {
     background: var(--ink-line);
   }
@@ -227,7 +227,7 @@
 .plan {
   padding-bottom: 4rem;
 }
-@media (max-width: 999px) {
+@media (max-width: 62.4375em) {
   .askers b,
   .below b {
     font-size: var(--t-small);
@@ -261,19 +261,19 @@
   }
 }
 /* Up to here its label would run past the column, so it stands on the other side of the line. */
-@media (max-width: 1139px) {
+@media (max-width: 71.1875em) {
   .below {
     right: calc(100% - var(--sys) + 12px);
     left: auto;
     text-align: right;
   }
 }
-@media (max-width: 859px) {
+@media (max-width: 53.6875em) {
   .root .transport {
     inset: auto auto 0.1rem var(--edge);
   }
 }
-@media (max-width: 374px) {
+@media (max-width: 23.375em) {
   .drawing {
     --in: 9.75rem;
   }

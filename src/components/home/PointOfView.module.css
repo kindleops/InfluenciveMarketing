@@ -13,7 +13,7 @@
   padding-block: var(--space-7);
   border-bottom: 1px solid var(--border-hairline);
 }
-@media (min-width: 900px) {
+@media (min-width: 56.25em) {
   .principles {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }

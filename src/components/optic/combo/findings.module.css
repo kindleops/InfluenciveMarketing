@@ -29,7 +29,7 @@
 .whole {
   white-space: nowrap;
 }
-@media (min-width: 700px) {
+@media (min-width: 43.75em) {
   .turn {
     display: inline-block;
   }
@@ -159,7 +159,7 @@
  * A phone keeps the finding, the object and its control. What the reviewers
  * said is in the paragraphs already, so their notes stay on wider screens.
  */
-@media (max-width: 699px) {
+@media (max-width: 43.6875em) {
   .angle {
     --room-tight: 3rem;
   }
@@ -190,7 +190,7 @@
     padding-block: 2.5rem var(--room-tight);
   }
 }
-@media (max-width: 559px) {
+@media (max-width: 34.9375em) {
   .one {
     padding-bottom: 0;
   }
@@ -217,7 +217,7 @@
   }
 }
 
-@media (min-width: 860px) {
+@media (min-width: 53.75em) {
   .two .said,
   .measures {
     display: grid;
@@ -267,7 +267,7 @@
 }
 
 /* The form's sheet hangs from the top of the room; the finding stands beside it, its first line on the line of the form's own title. */
-@media (min-width: 1180px) {
+@media (min-width: 73.75em) {
   .one {
     display: grid;
     grid-template-columns: calc(var(--left) + 45rem) minmax(0, 1fr);

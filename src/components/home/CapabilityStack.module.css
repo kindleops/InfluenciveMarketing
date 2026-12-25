@@ -3,7 +3,7 @@
   gap: var(--space-7);
   margin-top: var(--space-9);
 }
-@media (min-width: 1000px) {
+@media (min-width: 62.5em) {
   .stack {
     grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
     gap: clamp(2rem, 1rem + 3vw, 5rem);
@@ -186,7 +186,7 @@
   gap: var(--space-6);
   margin-top: var(--space-4);
 }
-@media (min-width: 1280px) {
+@media (min-width: 80em) {
   .caps {
     grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
   }
@@ -235,7 +235,7 @@
 .inline {
   display: none;
 }
-@media (max-width: 999px) {
+@media (max-width: 62.4375em) {
   .panel {
     display: none;
   }
@@ -310,7 +310,7 @@
     visibility: visible;
   }
 }
-@media (scripting: none) and (max-width: 999px) {
+@media (scripting: none) and (max-width: 62.4375em) {
   .question {
     display: block;
     text-align: left;
@@ -322,7 +322,7 @@
       ". count";
   }
 }
-@media (scripting: none) and (min-width: 1000px) {
+@media (scripting: none) and (min-width: 62.5em) {
   .inlineInner,
   .row[data-active] .inlineInner {
     grid-template-columns: repeat(3, minmax(0, 1fr));

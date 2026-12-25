@@ -181,7 +181,7 @@
   margin-top: 0.4rem;
 }
 
-@media (min-width: 860px) {
+@media (min-width: 53.75em) {
   .worth {
     grid-template: auto 1fr / minmax(0, 5fr) minmax(0, 1fr) minmax(0, 6fr);
   }

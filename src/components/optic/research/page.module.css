@@ -44,7 +44,7 @@
   align-items: center;
   min-height: 44px;
 }
-@media (min-width: 860px) {
+@media (min-width: 53.75em) {
   .next a {
     grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
     align-items: baseline;
@@ -87,17 +87,17 @@
 .page [data-page-close] h2 {
   font-size: min(1.25rem + 4.4vw, (100vw - 2 * var(--edge)) / 8.75);
 }
-@media (min-width: 700px) {
+@media (min-width: 43.75em) {
   .page [data-page-close] h2 {
     font-size: 6.4vw;
   }
 }
-@media (min-width: 1000px) {
+@media (min-width: 62.5em) {
   .page [data-page-close] h2 {
     font-size: min(6vw - 0.6rem, 5rem);
   }
 }
-@media (max-width: 699px) {
+@media (max-width: 43.6875em) {
   .page [data-page-close] {
     min-height: 0;
     padding-block: 4.5rem 8.5rem;

@@ -23,6 +23,8 @@
   align-items: baseline;
   color: rgb(240 240 248 / 0.56);
   font-size: var(--f);
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
   line-height: 1.6;
   white-space: nowrap;
 }
@@ -55,6 +57,12 @@
 [data-failed] :is(.status, .path, .id) {
   color: #fff;
 }
+:global([data-spaced]) .call {
+  white-space: normal;
+}
+:global([data-spaced]) .id {
+  overflow-wrap: anywhere;
+}
 p.says {
   max-width: 34em;
   margin: clamp(1.1rem, 0.8rem + 0.8vw, 1.6rem) 0 0 calc(7.35 * var(--f));
@@ -63,7 +71,7 @@ p.says a {
   white-space: nowrap;
 }
 /* In the hand: a line for the call before and after, and the failed one whole, its request ID too. */
-@media (max-width: 859px) {
+@media (max-width: 53.6875em) {
   .log {
     --f: min(0.9375rem, 4vw);
   }
@@ -108,7 +116,7 @@ p.says a {
   }
 }
 /* A tablet has the room to read it from further away. */
-@media (min-width: 600px) and (max-width: 859px) {
+@media (min-width: 37.5em) and (max-width: 53.6875em) {
   .log {
     --f: 1.25rem;
   }

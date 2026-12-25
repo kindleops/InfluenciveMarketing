@@ -261,7 +261,7 @@
   align-items: start;
   padding: clamp(56px, 5.6vw, 88px) 0 clamp(80px, 9vw, 136px);
 }
-@media (min-width: 1181px) and (min-height: 760px) {
+@media (min-width: 73.8125em) and (min-height: 47.5em) {
   .say,
   .beside {
     position: sticky;
@@ -1206,7 +1206,7 @@
 .room :is(button, label, input, h3) {
   scroll-margin-block: 96px 88px;
 }
-@media (max-height: 480px) {
+@media (max-height: 30em) {
   .docket {
     position: relative;
   }
@@ -1273,14 +1273,14 @@
 }
 
 /* A low window: the things on the stage keep some air above and below. */
-@media (min-width: 901px) and (max-height: 819px) {
+@media (min-width: 56.3125em) and (max-height: 51.1875em) {
   .world {
     --k: 0.88;
   }
 }
 
 /* ---- Tablet ------------------------------------------------------------------------------ */
-@media (max-width: 1180px) {
+@media (max-width: 73.75em) {
   .head {
     grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
   }
@@ -1349,7 +1349,7 @@
     justify-self: start;
   }
 }
-@media (max-width: 900px) {
+@media (max-width: 56.25em) {
   .head {
     grid-template-columns: 1fr;
   }
@@ -1423,14 +1423,14 @@
 }
 
 /* ---- Phone --------------------------------------------------------------------------------- */
-@media (max-width: 640px) {
+@media (max-width: 40em) {
   .sheets {
     grid-template-columns: 1fr;
     gap: 12px;
   }
   .sheet {
     aspect-ratio: auto;
-    height: 148px;
+    height: 9.25rem;
   }
   .sheet[data-on] {
     transform: none;
@@ -1478,8 +1478,12 @@
   }
   .legend .choice {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     width: 100%;
+  }
+  .legend .choice span {
+    text-align: center;
+    white-space: normal;
   }
   /* The card comes round again as the second stop of the ruler. */
   .beside.beside {
@@ -1644,7 +1648,7 @@
 }
 
 /* The narrowest phones: the tray holds the longest three words, and the longest answer has a fifth line. */
-@media (max-width: 374px) {
+@media (max-width: 23.375em) {
   .docketIn {
     gap: 8px;
     width: calc(100% - 16px);
@@ -1656,7 +1660,7 @@
     width: 34px;
   }
 }
-@media (max-width: 349px) {
+@media (max-width: 21.8125em) {
   .verdictLine {
     min-height: 7.7em;
   }
@@ -1668,7 +1672,7 @@
  * part of the drawing that stands in the middle, --zoom how near it comes.
  * The question is the same as in Studio.tsx.
  */
-@media (max-width: 640px), (max-width: 960px) and (max-height: 480px) {
+@media (max-width: 40em), (max-width: 60em) and (max-height: 30em) {
   .work {
     --pic: 100vw;
   }
@@ -1734,7 +1738,7 @@
   }
 }
 /* On its side it shows each of them whole. */
-@media (max-width: 960px) and (max-height: 480px) {
+@media (max-width: 60em) and (max-height: 30em) {
   .work {
     --pic: 64svh;
   }
@@ -1745,7 +1749,7 @@
 }
 
 /* The same table, set closer: space only. Every control keeps its place, its size and its words. */
-@media (max-width: 719px) {
+@media (max-width: 44.9375em) {
   .open {
     padding: 56px 0 44px;
   }

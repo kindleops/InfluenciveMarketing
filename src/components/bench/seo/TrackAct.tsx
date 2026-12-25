@@ -1,6 +1,6 @@
 "use client";
 
-import { useId, useState, type PointerEvent } from "react";
+import { useId, useState, type CSSProperties, type PointerEvent } from "react";
 import { EVENTS, KEYWORDS, MONTHS, MONTHS_FULL, TRACKED, top10, top3 } from "./model";
 import s from "./track.module.css";
 
@@ -19,6 +19,7 @@ import s from "./track.module.css";
 const MAX = 40;
 const X = (i: number) => (i / 11) * 100;
 const Y = (v: number) => 100 - (v / MAX) * 100;
+const place = (x: number, y: number) => ({ "--x": x, "--y": y }) as CSSProperties;
 const line = (f: (m: number) => number) => MONTHS.map((_, i) => `${i ? "L" : "M"}${X(i).toFixed(2)} ${Y(f(i)).toFixed(2)}`).join("");
 const TOP3 = line(top3);
 const TOP10 = line(top10);
@@ -81,7 +82,7 @@ export function TrackAct({ month, onMonth }: { month: number; onMonth: (m: numbe
               <path d={TOP3} className={s.three} />
             </svg>
           </div>
-          <span className={s.key} style={{ top: `${Y(top10(month))}%`, left: `${X(month)}%` }} data-end={month > 8 ? "" : undefined}>
+          <span className={s.key} style={place(X(month), Y(top10(month)))} data-end={month > 8 ? "" : undefined}>
             Top 10
           </span>
           {EVENTS.filter((e) => e.month <= month).map((e) => (
@@ -89,9 +90,9 @@ export function TrackAct({ month, onMonth }: { month: number; onMonth: (m: numbe
               <span>{e.label}</span>
             </span>
           ))}
-          <span className={s.cursor} style={{ left: `${X(m)}%` }}>
-            <span className={s.cursorDot} style={{ top: `${Y(top3(m))}%` }} />
-            <span className={s.bubble} style={{ top: `${Y(top3(m))}%` }} data-right={m > 5 ? "" : undefined}>
+          <span className={s.cursor} style={place(X(m), Y(top3(m)))}>
+            <span className={s.cursorDot} />
+            <span className={s.bubble} data-right={m > 5 ? "" : undefined}>
               {MONTHS[m]} · {top3(m)} in the top 3<span className={s.bubbleMore}> · {top10(m)} in the top 10</span>
             </span>
           </span>

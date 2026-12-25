@@ -10,7 +10,7 @@ import { useEffect } from "react";
  */
 export function FooterFolds() {
   useEffect(() => {
-    const wide = window.matchMedia("(min-width: 720px)");
+    const wide = window.matchMedia("(min-width: 45em)");
     const set = () => document.querySelectorAll<HTMLDetailsElement>("[data-footer-fold]").forEach((el) => (el.open = wide.matches));
     // A group opened on a phone before this ran stays open.
     if (wide.matches) set();

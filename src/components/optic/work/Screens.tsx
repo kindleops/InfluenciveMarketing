@@ -33,7 +33,7 @@ export type Step = {
   low?: boolean;
 };
 
-const HAND = "(max-width: 599px)";
+const HAND = "(max-width: 37.4375em)";
 const slug = (t: string) => t.toLowerCase();
 const Arrow = ({ back }: { back?: boolean }) => (
   <svg viewBox="0 0 14 14" aria-hidden="true">

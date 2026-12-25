@@ -45,8 +45,10 @@
 }
 
 /* ---- the year --------------------------------------------------------- */
+/* A size container: what follows the month is moved by transform, in shares of the chart, so the year plays without shifting anything. */
 .chart {
   position: relative;
+  container-type: size;
   flex: 1;
   min-height: 0;
   margin: 18px 0 12px 26px;
@@ -90,13 +92,15 @@
 }
 .key {
   position: absolute;
+  left: 0;
+  top: 0;
   font-size: 12px;
   color: var(--c-ink-3);
   white-space: nowrap;
-  transform: translate(8px, -130%);
+  transform: translate(calc(var(--x) * 1cqw + 8px), calc(var(--y) * 1cqh - 130%));
 }
 .key[data-end] {
-  transform: translate(calc(-100% - 8px), -130%);
+  transform: translate(calc(var(--x) * 1cqw - 100% - 8px), calc(var(--y) * 1cqh - 130%));
 }
 .event {
   position: absolute;
@@ -124,15 +128,19 @@
 }
 .cursor {
   position: absolute;
+  left: 0;
   top: 0;
   bottom: 0;
   width: 0;
+  transform: translateX(calc(var(--x) * 1cqw));
   border-left: 1px solid rgb(21 22 26 / 0.18);
   pointer-events: none;
 }
 .cursorDot {
   position: absolute;
   left: -5.5px;
+  top: 0;
+  transform: translateY(calc(var(--y) * 1cqh));
   width: 11px;
   height: 11px;
   margin-top: -5.5px;
@@ -143,17 +151,18 @@
 .bubble {
   position: absolute;
   left: 0;
+  top: 0;
   padding: 5px 10px;
   border-radius: 8px;
   background: var(--c-chrome);
   color: #eef0f4;
   font-size: 12px;
   white-space: nowrap;
-  transform: translate(14px, -50%);
+  transform: translate(14px, calc(var(--y) * 1cqh - 50%));
   box-shadow: 0 10px 24px -12px rgb(0 0 0 / 0.6);
 }
 .bubble[data-right] {
-  transform: translate(calc(-100% - 14px), -50%);
+  transform: translate(calc(-100% - 14px), calc(var(--y) * 1cqh - 50%));
 }
 
 /* ---- the month axis, a slider ----------------------------------------- */

@@ -16,8 +16,8 @@ import { BUTTON } from "./ring";
 const DIR = "/optic/signpro";
 const Photo = ({ name, className, eager }: { name: string; className?: string; eager?: boolean }) => (
   <picture>
-    <source media="(max-width: 859px)" type="image/avif" srcSet={`${DIR}/desk-tall${name}.avif`} />
-    <source media="(max-width: 859px)" type="image/webp" srcSet={`${DIR}/desk-tall${name}.webp`} />
+    <source media="(max-width: 53.6875em)" type="image/avif" srcSet={`${DIR}/desk-tall${name}.avif`} />
+    <source media="(max-width: 53.6875em)" type="image/webp" srcSet={`${DIR}/desk-tall${name}.webp`} />
     <source type="image/avif" srcSet={`${DIR}/desk-wide${name}.avif`} />
     {/* A plain img: the two passes lie over each other pixel for pixel, and a resized one would not line up. */}
     <img src={`${DIR}/desk-wide${name}.webp`} alt="" className={className} decoding="async" fetchPriority={eager ? "high" : "auto"} draggable={false} />

@@ -127,7 +127,7 @@
 }
 
 /* ---- A phone: a note, the land, a note ---------------------------------------- */
-@media (max-width: 699px) {
+@media (max-width: 43.6875em) {
   .market {
     /* The city and South Congress, on a phone's sheet. */
     --cx: 53.4%;
@@ -229,7 +229,7 @@
 }
 
 /* ---- Wider: one sheet, the notes on the open plain east of the city ------------ */
-@media (min-width: 700px) {
+@media (min-width: 43.75em) {
   .market {
     /* The sheet's width, and where the city falls on this page. */
     --w: 100cqw;
@@ -353,7 +353,7 @@
 }
 
 /* A tablet on its side: the heading beside the essay, the sheet below both. */
-@media (min-width: 1000px) and (max-width: 1199px) {
+@media (min-width: 62.5em) and (max-width: 74.9375em) {
   .essay {
     display: grid;
     grid-template-columns: repeat(12, minmax(0, 1fr));
@@ -368,7 +368,7 @@
 }
 
 /* Beside the essay: the sheet runs from edge to edge of the section, and thins out where the words begin. */
-@media (min-width: 1200px) {
+@media (min-width: 75em) {
   .market {
     --w: clamp(71cqh, 62cqw, 74rem);
     --left: max(var(--edge), (100cqw - var(--wide)) / 2);

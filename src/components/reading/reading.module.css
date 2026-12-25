@@ -162,6 +162,9 @@
   display: inline;
   white-space: nowrap;
 }
+:global([data-spaced]) .unbroken.unbroken {
+  white-space: normal;
+}
 .h1[data-size="long"] {
   max-width: 24ch;
   font-size: clamp(2rem, 1.5rem + 1.8vw, 3.125rem);

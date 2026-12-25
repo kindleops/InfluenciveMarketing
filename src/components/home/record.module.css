@@ -248,7 +248,7 @@
 }
 
 /* ---- The phone: the sheet cut into its parts ------------------------------- */
-@media (max-width: 699px) {
+@media (max-width: 43.6875em) {
   .record:not([data-open]) [data-later] {
     display: none;
   }
@@ -278,7 +278,7 @@
     transform: rotate(45deg);
   }
 }
-@media (max-width: 699px) and (scripting: none) {
+@media (max-width: 43.6875em) and (scripting: none) {
   .record:not([data-open]) [data-later] {
     display: grid;
   }
@@ -286,7 +286,7 @@
     display: none;
   }
 }
-@media (max-width: 899px) {
+@media (max-width: 56.1875em) {
   .head {
     padding-bottom: 1.1rem;
   }
@@ -314,7 +314,7 @@
     padding-bottom: 0;
   }
 }
-@media (max-width: 599px) {
+@media (max-width: 37.4375em) {
   .trace,
   .cases {
     font-size: 0.875rem;
@@ -343,7 +343,7 @@
 }
 
 /* ---- The desk: one sheet, and its margin ----------------------------------- */
-@media (min-width: 900px) {
+@media (min-width: 56.25em) {
   .room[data-ground] {
     --note: clamp(16rem, 27vw, 23.5rem);
     --gutter: clamp(1.75rem, 3.4vw, 3.5rem);
@@ -435,7 +435,7 @@
     background: rgb(17 17 34 / 0.28);
   }
 }
-@media (min-width: 900px) and (hover: hover) {
+@media (min-width: 56.25em) and (hover: hover) {
   .mark {
     transition: --strength 1ms;
   }

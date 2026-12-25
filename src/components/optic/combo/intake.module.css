@@ -198,7 +198,7 @@
  * are read there, large, between the ink: they are not printed twice. The
  * facts are the ones the visitor wrote on the form a thumb's length above.
  */
-@media (max-width: 699px) {
+@media (max-width: 43.6875em) {
   .record {
     display: contents;
   }
@@ -259,7 +259,7 @@
   }
 }
 /* A tablet shows those letters and the ones on either side. */
-@media (min-width: 700px) and (max-width: 1179px) {
+@media (min-width: 43.75em) and (max-width: 73.6875em) {
   .verdict {
     min-height: 7.6rem;
   }
@@ -271,7 +271,7 @@
     display: none;
   }
 }
-@media (min-width: 700px) {
+@media (min-width: 43.75em) {
   .desk {
     margin-left: var(--left);
     padding: 2.5rem 0 0 2.75rem;
@@ -282,7 +282,7 @@
     padding-right: 2.75rem;
   }
 }
-@media (min-width: 1180px) {
+@media (min-width: 73.75em) {
   .verdict {
     min-height: 7.9rem;
   }
@@ -299,7 +299,7 @@
 }
 
 /* Three columns would be too narrow for a name and its answer: the middle one stays shut unless it is needed. */
-@media (min-width: 1180px) and (max-width: 1439px) {
+@media (min-width: 73.75em) and (max-width: 89.9375em) {
   .columns ul:nth-child(2):not(:has(.filed)) {
     display: none;
   }

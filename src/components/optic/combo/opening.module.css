@@ -36,9 +36,12 @@
 .words > * {
   pointer-events: auto;
 }
+:global([data-spaced]) .place.place {
+  --loose: 0.68;
+}
 .words h1 {
   margin-top: 0.12em;
-  font-size: var(--head);
+  font-size: calc(var(--head) * var(--loose, 1));
 }
 /* Three lines at every size, whichever font is there to draw them. */
 .words h1 span {
@@ -191,6 +194,8 @@
 }
 /* In the open corner of the page: clear of the question beside it. */
 .note {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
   position: absolute;
   top: 748px;
   left: 1232px;
@@ -321,7 +326,7 @@ a.note:active {
 }
 
 /* ---- Upright: the words, then the pages under them ------------------------- */
-@media (max-width: 1099px), (max-aspect-ratio: 4/3) {
+@media (max-width: 68.6875em), (max-aspect-ratio: 4/3) {
   .place.place {
     --head: min(1rem + 8vw, 6.75rem);
     --fit-w: 100vw;
@@ -416,7 +421,7 @@ a.note:active {
   }
 }
 /* A phone on its side: the whole headline, and the start of what follows it. */
-@media (min-width: 700px) and (max-width: 1099px) and (max-height: 500px) {
+@media (min-width: 43.75em) and (max-width: 68.6875em) and (max-height: 31.25em) {
   .place.place {
     --head: 3.4rem;
   }
@@ -424,7 +429,7 @@ a.note:active {
     padding-top: 5.5rem;
   }
 }
-@media (max-width: 699px) {
+@media (max-width: 43.6875em) {
   .place.place {
     --head: min(2.625rem, (100vw - 2 * var(--edge)) / 7.9);
     --k: tan(atan2(var(--fit-w), 390px));
@@ -514,7 +519,7 @@ a.note:active {
 }
 
 /* Under this width one more word would fit in one font and not in the other. */
-@media (max-width: 383px) {
+@media (max-width: 23.9375em) {
   .words .lede {
     max-width: 18.2em;
   }

@@ -58,7 +58,7 @@
   margin-top: 0.12em;
 }
 .copy p {
-  max-width: 21em;
+  max-width: min(21em, max(37vw, 462px));
   margin-top: clamp(1.1rem, 0.9rem + 0.8vw, 1.75rem);
 }
 .copy > div {
@@ -95,7 +95,7 @@
   color: var(--ink);
   font-weight: 540;
 }
-@media (min-width: 860px) {
+@media (min-width: 53.75em) {
   .hero {
     /* On a small window the glass stands further out of the frame, clear of the words. */
     --over: clamp(0px, (1240px - 100vw) * 0.65, 150px);
@@ -156,7 +156,7 @@
     clip-path: inset(50%);
   }
 }
-@media (max-width: 859px) {
+@media (max-width: 53.6875em) {
   .hero {
     padding-bottom: 1.75rem;
   }

@@ -54,8 +54,8 @@ const PLAN = "The plan of one mission: two tasks start first, fixing the focus o
 function Dawn() {
   return (
     <picture className={s.dawn}>
-      <source media="(max-width: 859px)" type="image/avif" srcSet="/optic/signpro/dawn-tall.avif" />
-      <source media="(max-width: 859px)" type="image/webp" srcSet="/optic/signpro/dawn-tall.webp" />
+      <source media="(max-width: 53.6875em)" type="image/avif" srcSet="/optic/signpro/dawn-tall.avif" />
+      <source media="(max-width: 53.6875em)" type="image/webp" srcSet="/optic/signpro/dawn-tall.webp" />
       <source type="image/avif" srcSet="/optic/signpro/dawn-wide.avif" />
       <img
         src="/optic/signpro/dawn-wide.webp"

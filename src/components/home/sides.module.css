@@ -411,7 +411,7 @@ p.note {
 }
 
 /* ---- Side by side ------------------------------------------------------------------ */
-@media (min-width: 980px) {
+@media (min-width: 61.25em) {
   .sides {
     --mid: clamp(1.75rem, 2.9vw, 3.25rem);
     display: grid;
@@ -450,7 +450,7 @@ p.note {
 }
 
 /* ---- One side at a time -------------------------------------------------------------- */
-@media (max-width: 979px) {
+@media (max-width: 61.1875em) {
   .sides {
     transition: background var(--m-interface) var(--e-fade);
   }
@@ -494,7 +494,7 @@ p.note {
     box-shadow: 0 1px 2px rgb(24 24 60 / 0.16);
   }
 }
-@media (max-width: 520px) {
+@media (max-width: 32.5em) {
   .bar {
     flex-wrap: wrap;
     gap: 0.6rem;

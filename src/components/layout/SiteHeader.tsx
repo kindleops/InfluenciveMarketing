@@ -152,7 +152,7 @@ export function SiteHeader() {
       if ((e.target as Element).closest?.("a")?.pathname === window.location.pathname) close();
     };
     // A tablet turned on its side gets the wide bar, which has no menu.
-    const wide = window.matchMedia("(min-width: 1081px)");
+    const wide = window.matchMedia("(min-width: 67.5625em)");
     window.addEventListener("keydown", onKey);
     window.addEventListener("click", onClick);
     wide.addEventListener("change", close);

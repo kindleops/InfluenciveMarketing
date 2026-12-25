@@ -15,9 +15,9 @@ export type Spot = { layer: string; wide: Mark; tall: Mark };
 /** Rows for the names, in the last of the sky, clear of the site's header and of the title. */
 const A = "max(11.6%, 6.4rem)";
 const B = "max(13.9%, 7.7rem)";
-const T1 = "calc(39.4% - 2 * max(1.1rem, 2%))";
-const T2 = "calc(39.4% - max(1.1rem, 2%))";
-const T3 = "39.4%";
+const T1 = "calc(37.4% - 2 * max(1.1rem, 2%))";
+const T2 = "calc(37.4% - max(1.1rem, 2%))";
+const T3 = "37.4%";
 
 export const SPOTS: Record<string, Spot> = {
   Austin: { layer: "austin", wide: { x: 83.8, y: 42.2, at: B }, tall: { x: 60.5, y: 59, at: T2 } },

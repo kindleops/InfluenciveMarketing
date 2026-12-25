@@ -313,6 +313,7 @@
 }
 .panels {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   align-items: end;
   overflow: hidden;
   overflow: clip;
@@ -364,6 +365,9 @@
 }
 .whole {
   white-space: nowrap;
+}
+:global([data-spaced]) .panel :is(.whole, .tie) {
+  white-space: normal;
 }
 .value {
   position: relative;
@@ -448,14 +452,14 @@ p.quiet {
 }
 
 /* Where a finger reads: the lines are as far apart as it is wide, and each value fills its own and no other. */
-@media (max-width: 999px) {
+@media (max-width: 62.4375em) {
   .panel > p:first-child {
     line-height: 1.32;
   }
 }
 
 /* ---- A tablet ------------------------------------------------------------ */
-@media (min-width: 600px) {
+@media (min-width: 37.5em) {
   .open > * {
     --u: calc((100cqw - 2 * var(--l)) / 672);
     --px: calc(var(--l) - 56 * var(--u));
@@ -480,7 +484,7 @@ p.quiet {
 }
 
 /* ---- A desk: the paper stays while the title, then the film, pass over it. */
-@media (min-width: 1000px) {
+@media (min-width: 62.5em) {
   .open {
     --screen: max(100svh, 600px);
     grid-template: var(--screen) var(--screen) / minmax(0, 1fr);
@@ -532,7 +536,7 @@ p.quiet {
   .copy h1 {
     max-width: 6.6em;
     /* The words end where the paper begins, however wide the screen. */
-    font-size: min(var(--t-display), 6rem);
+    font-size: calc(min(var(--t-display), 6rem) * var(--loose, 1));
   }
   .copy p {
     max-width: 33ch;
@@ -610,7 +614,7 @@ p.quiet {
     animation: none;
   }
 }
-@media (prefers-reduced-motion: reduce) and (min-width: 1000px) {
+@media (prefers-reduced-motion: reduce) and (min-width: 62.5em) {
   /* The finished picture: the camera has drawn back, and the glass lies on the price. */
   .open > * {
     --close: 1;
@@ -639,7 +643,7 @@ p.quiet {
   }
 }
 /* Beside the paper there are words, so there the desk gives way to the system's ground. */
-@media (forced-colors: active) and (min-width: 1000px) {
+@media (forced-colors: active) and (min-width: 62.5em) {
   .wood,
   .lamp {
     visibility: hidden;
@@ -674,7 +678,7 @@ p.quiet {
     visibility: visible;
   }
 }
-@media (scripting: none) and (min-width: 1000px) {
+@media (scripting: none) and (min-width: 62.5em) {
   .open {
     grid-template-rows: var(--screen) auto;
   }

@@ -16,7 +16,7 @@
   line-height: 1.6;
   text-wrap: pretty;
 }
-@media (min-width: 860px) {
+@media (min-width: 53.75em) {
   .no {
     display: grid;
     grid-column: 1 / -1 !important;
@@ -57,7 +57,7 @@
   object-fit: cover;
   object-position: 50% 0;
 }
-@media (max-width: 699px) {
+@media (max-width: 43.6875em) {
   .end.end {
     --shown: 71.72vw;
     --desk: calc(var(--shown) - 18.1vw);

@@ -27,7 +27,8 @@
   margin: 0.05em 0 0 -0.035em;
 }
 .copy h1 + p {
-  max-width: 27ch;
+  /* In ems: a ch is wider in the stand-in font, and the lines must break alike in both. */
+  max-width: 17em;
   /* From the foot of the title's g, which hangs far below its line. */
   margin-top: clamp(1.6rem, 1.15rem + 2vw, 3.4rem);
 }
@@ -121,14 +122,14 @@
   display: none;
 }
 
-@media (min-width: 860px) and (max-width: 1239px) {
+@media (min-width: 53.75em) and (max-width: 77.4375em) {
   .frame {
     --from: 0.6;
   }
 }
 
 /* A phone gets its own photograph: the title in the dark above, the phone in the hand below. */
-@media (max-width: 859px) {
+@media (max-width: 53.6875em) {
   .hero {
     display: block;
     min-height: 0;
@@ -176,7 +177,7 @@
   }
 }
 /* In the reader's own colors the photograph keeps the dark it fades into. */
-@media (min-width: 860px) and (forced-colors: active) {
+@media (min-width: 53.75em) and (forced-colors: active) {
   .picture {
     background: #03040a;
     forced-color-adjust: none;

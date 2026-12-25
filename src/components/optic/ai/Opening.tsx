@@ -66,7 +66,7 @@ const TITLE: Shot = { fan: "closed", title: true, path: [{ to: PRICE, ms: 1300 }
 
 /* ---- The pictures -------------------------------------------------------- */
 const DIR = "/optic/ai";
-const NARROW = "(max-width: 999px)";
+const NARROW = "(max-width: 62.4375em)";
 const PAPERS = [
   {
     key: "slip",

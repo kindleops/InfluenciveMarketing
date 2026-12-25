@@ -14,7 +14,7 @@ div.page {
   max-width: 34em;
 }
 /* Browsers balance six lines at most; in the hand this has more. */
-@media (max-width: 599px) {
+@media (max-width: 37.4375em) {
   .what p:first-child {
     text-wrap: pretty;
   }
@@ -206,7 +206,7 @@ div.page .end {
   object-position: 50% 0;
 }
 
-@media (min-width: 860px) {
+@media (min-width: 53.75em) {
   .refusal,
   .count {
     grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
@@ -229,12 +229,12 @@ div.page .end {
   }
 }
 /* Two by two where two of the longest names fit beside each other. */
-@media (min-width: 600px) and (max-width: 859px), (min-width: 1200px) {
+@media (min-width: 37.5em) and (max-width: 53.6875em), (min-width: 75em) {
   .services ul {
     grid-template-columns: repeat(2, max-content);
   }
 }
-@media (max-width: 859px) {
+@media (max-width: 53.6875em) {
   div.page {
     --room-tight: 3.4rem;
   }

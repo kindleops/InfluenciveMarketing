@@ -274,7 +274,7 @@ export function Wall({ site }: { site: Site }) {
   useEffect(() => {
     const el = stage.current;
     if (!el || tour === "off" || tour === "held") return;
-    if (matchMedia("(prefers-reduced-motion: reduce), (max-width: 699px)").matches) return;
+    if (matchMedia("(prefers-reduced-motion: reduce), (max-width: 43.6875em)").matches) return;
     if (tour === "wait") {
       const io = new IntersectionObserver(([e]) => e?.isIntersecting && setTour((t) => (t === "wait" ? "on" : t)), { threshold: 0.6 });
       io.observe(el);

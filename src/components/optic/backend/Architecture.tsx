@@ -29,8 +29,8 @@ const LAYERS = [
 const DIR = "/optic/backend";
 const Shot = ({ name, className, eager, on, style }: { name: string; className?: string; eager?: boolean; on?: boolean; style?: CSSProperties }) => (
   <picture>
-    <source media="(max-width: 859px)" type="image/avif" srcSet={`${DIR}/tall-${name}.avif`} />
-    <source media="(max-width: 859px)" type="image/webp" srcSet={`${DIR}/tall-${name}.webp`} />
+    <source media="(max-width: 53.6875em)" type="image/avif" srcSet={`${DIR}/tall-${name}.avif`} />
+    <source media="(max-width: 53.6875em)" type="image/webp" srcSet={`${DIR}/tall-${name}.webp`} />
     <source type="image/avif" srcSet={`${DIR}/wide-${name}.avif`} />
     {/* A plain img: the light passes are laid over each other pixel for pixel, and a resized one would not line up. */}
     <img src={`${DIR}/wide-${name}.webp`} alt="" className={className} data-on={on ? "" : undefined} style={style} decoding="async" fetchPriority={eager ? "high" : "auto"} draggable={false} />

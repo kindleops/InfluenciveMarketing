@@ -174,7 +174,7 @@ p.says [data-on] {
   opacity: 1;
   transition: opacity var(--m-interface) var(--e-fade);
 }
-@media (min-width: 860px) {
+@media (min-width: 53.75em) {
   .foot {
     grid-template-columns: minmax(0, 8fr) minmax(0, 3fr);
     align-items: baseline;
@@ -182,23 +182,23 @@ p.says [data-on] {
   }
 }
 /* Room for the longest answer at each width, so nothing below moves when the hour does. */
-@media (max-width: 1329px) {
+@media (max-width: 83.0625em) {
   p.says {
     min-height: 3.36em;
   }
 }
-@media (max-width: 859px) {
+@media (max-width: 53.6875em) {
   .above {
     display: none;
   }
 }
-@media (min-width: 810px) and (max-width: 859px) {
+@media (min-width: 50.625em) and (max-width: 53.6875em) {
   p.says {
     min-height: 2.24em;
   }
 }
 /* In the hand it is set like the verdict under the date: what happened on one line, what came of it on two at most. */
-@media (max-width: 599px) {
+@media (max-width: 37.4375em) {
   p.says {
     min-height: 4.05em;
     font-size: min(var(--t-sub), 4.25vw);

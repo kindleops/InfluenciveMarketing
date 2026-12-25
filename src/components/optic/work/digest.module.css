@@ -31,14 +31,14 @@
   letter-spacing: -0.008em;
   overflow-wrap: anywhere;
 }
-@media (max-width: 859px) {
+@media (max-width: 53.6875em) {
   .grow textarea,
   .grow::after {
     font-size: var(--t-title);
   }
 }
 /* In the hand it grows with the screen, so it breaks in the same three places on every phone. */
-@media (max-width: 479px) {
+@media (max-width: 29.9375em) {
   .grow textarea,
   .grow::after {
     font-size: 6.15vw;
@@ -169,7 +169,7 @@ p.count {
   line-height: 1.55;
   overflow-wrap: anywhere;
 }
-@media (min-width: 860px) {
+@media (min-width: 53.75em) {
   .head {
     grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
     align-items: end;
@@ -178,7 +178,7 @@ p.count {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
-@media (max-width: 859px) {
+@media (max-width: 53.6875em) {
   /* The sentence above has said it, and nobody checks a digest by eye in the hand. */
   .record {
     display: none;
@@ -192,7 +192,7 @@ p.count {
     margin-top: 0.25rem;
   }
 }
-@media (max-width: 599px) {
+@media (max-width: 37.4375em) {
   .wall {
     grid-template-columns: repeat(8, minmax(0, 1fr));
     font-size: 20.4cqw;
