@@ -62,7 +62,7 @@
 }
 .head {
   padding: 14px 22px 0;
-  font-size: 0.75rem;
+  font-size: 0.8125rem;
   color: var(--n-soft);
 }
 .head > span:last-child { text-align: right; }
@@ -84,7 +84,7 @@
   min-height: 0;
 }
 .name { display: grid; font-size: 0.875rem; }
-.name small { font-size: 0.75rem; color: var(--n-soft); }
+.name small { font-size: 0.8125rem; color: var(--n-soft); }
 /* One stacked bar: each channel a share of the region's bookings; net of costs, the cost goes hatched. */
 .track {
   display: flex;
@@ -130,7 +130,7 @@
 .note { display: grid; flex: 1; font-size: 0.8125rem; line-height: 1.5; color: var(--n-ink); }
 .note > *,
 .value > * { grid-area: 1 / 1; }
-.updated { font-size: 0.75rem; color: var(--n-soft); white-space: nowrap; }
+.updated { font-size: 0.8125rem; color: var(--n-soft); white-space: nowrap; }
 
 @container moment (max-height: 500px) and (min-width: 601px) {
   .rows { gap: 12px; padding: 12px 22px; }
@@ -139,7 +139,7 @@
 
 @container moment (max-width: 600px) {
   .top { flex-wrap: wrap; padding: 12px; gap: 4px 10px; }
-  .scope { order: 3; flex-basis: 100%; font-size: 0.75rem; }
+  .scope { order: 3; flex-basis: 100%; font-size: 0.8125rem; }
   .head { grid-template-columns: minmax(0, 1fr); padding: 10px 12px 0; }
   .head > span:first-child,
   .head > span:last-child { display: none; }
@@ -150,7 +150,7 @@
   .track { grid-column: 1 / -1; grid-row: 2; height: 16px; }
   .value { grid-row: 1; grid-column: 2; font-size: 0.8125rem; }
   .foot { padding: 10px 12px 12px; }
-  .note { font-size: 0.75rem; }
+  .note { font-size: 0.8125rem; }
   .updated { display: none; }
 }
 

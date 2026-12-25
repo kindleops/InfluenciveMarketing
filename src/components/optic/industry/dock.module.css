@@ -1,0 +1,85 @@
+/* The dock of an industry page (Dock.tsx): obsidian on either ground. A phone has its menu, and keeps its screen. */
+.dock {
+  display: none;
+}
+@media (min-width: 48em) {
+  .dock {
+    position: fixed;
+    inset: auto 0 1.25rem;
+    z-index: 40;
+    display: flex;
+    width: max-content;
+    max-width: calc(100% - 2 * var(--edge));
+    margin-inline: auto;
+    padding: 5px 5px 5px 0.6rem;
+    border-radius: 999px;
+    background: linear-gradient(168deg, #23232e, #121218 60%);
+    color: #f4f4f7;
+    --focus: rgb(222 212 252);
+    box-shadow:
+      inset 0 1px 0 rgb(222 212 252 / 0.2),
+      0 1px 2px rgb(0 0 0 / 0.4),
+      0 18px 40px -16px rgb(8 8 24 / 0.75);
+    visibility: hidden;
+    transform: translateY(calc(100% + 1.5rem));
+    transition:
+      transform var(--m-interface) var(--e-settle),
+      visibility 0s var(--m-interface);
+  }
+  .dock[data-shown] {
+    visibility: visible;
+    transform: none;
+    transition-delay: 0s;
+  }
+  .dock ul {
+    display: flex;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .dock a {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    padding-inline: 0.85rem;
+    border-radius: 999px;
+    color: rgb(240 240 248 / 0.66);
+    font-size: var(--t-small);
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+    transition: color var(--m-micro) var(--e-fade);
+  }
+  .dock a:is(:hover, [aria-current]) {
+    color: #fff;
+  }
+  .dock > a {
+    margin-left: 0.6rem;
+    padding-inline: 1.15rem;
+    background: radial-gradient(
+      120% 120% at 32% 14%,
+      #fff 8%,
+      #f4f2f7 44%,
+      #d3cfde
+    );
+    color: #0b0b10;
+    font-weight: 520;
+  }
+  .dock > a:hover {
+    color: #0b0b10;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dock {
+    transition: none;
+  }
+}
+@media print {
+  .dock {
+    display: none;
+  }
+}
+@media (forced-colors: active) {
+  .dock {
+    border: 1px solid CanvasText;
+  }
+}

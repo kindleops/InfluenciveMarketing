@@ -1,0 +1,155 @@
+/*
+ * A sentence under review (Claim.tsx), set in the face of the company whose
+ * advertisement it is. Both wordings of a line stand in one cell, so nothing
+ * below it moves when it is replaced.
+ */
+.claim {
+  --pencil: rgb(190 84 52);
+  min-width: 0;
+  padding: clamp(1.75rem, 0.8rem + 3.2vw, 4rem)
+    clamp(1.25rem, 0.2rem + 4vw, 4.25rem) clamp(1.75rem, 1rem + 2.4vw, 3.25rem);
+  border-radius: var(--r-paper);
+  background: linear-gradient(158deg, #fff, #fff 42%, #f7f6fb);
+  box-shadow:
+    0 1px 2px rgb(30 30 70 / 0.14),
+    0 26px 50px -28px rgb(30 30 70 / 0.34),
+    0 80px 130px -70px rgb(30 30 70 / 0.5);
+}
+.first,
+.line button {
+  margin: 0;
+  color: var(--ink);
+  font-family: var(--font-newsreader), serif;
+  font-size: clamp(1.2rem, 6.3vw, 1.2rem + 3.8vw);
+  font-weight: 420;
+  line-height: 1.08;
+  letter-spacing: -0.034em;
+  text-align: left;
+  white-space: nowrap;
+}
+.line button {
+  display: grid;
+  width: 100%;
+  cursor: pointer;
+}
+.draft,
+.holds {
+  grid-area: 1 / 1;
+  transition:
+    opacity 320ms var(--e-fade),
+    transform 640ms var(--e-settle);
+}
+/* The pencil: one stroke through the words, however many lines they take. */
+.draft > span {
+  background: linear-gradient(var(--pencil), var(--pencil)) 0 58% / 0 0.055em
+    no-repeat;
+  transition: background-size 620ms var(--e-camera);
+}
+.line[data-said="struck"] .draft > span,
+.line[data-said="holds"] .draft > span {
+  background-size: 100% 0.055em;
+}
+.line[data-said="holds"] .draft {
+  opacity: 0;
+  transform: translateY(-0.3em);
+}
+.holds {
+  opacity: 0;
+  transform: translateY(0.3em);
+}
+.line[data-said="holds"] .holds {
+  opacity: 1;
+  transform: none;
+}
+.why {
+  margin: 0;
+  color: var(--ink-2);
+  font-size: var(--t-body);
+  line-height: 1.5;
+  letter-spacing: -0.006em;
+  text-wrap: pretty;
+}
+.foot ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.foot li {
+  color: var(--ink-2);
+  font-size: var(--t-small);
+  line-height: 1.5;
+  opacity: 0;
+  transition: opacity 500ms var(--e-fade) 260ms;
+}
+.foot li[data-on] {
+  opacity: 1;
+}
+.keys > p {
+  max-width: 13em;
+  min-height: 2.24em;
+}
+.keys > div {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 1.1rem;
+}
+
+@media (min-width: 60em) {
+  .first {
+    padding-bottom: 0.14em;
+  }
+  .line {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 19rem);
+    align-items: center;
+    column-gap: clamp(2rem, 4vw, 5rem);
+    min-height: clamp(6rem, 13svh, 7.75rem);
+    border-top: 1px solid var(--line);
+  }
+  .line button {
+    align-content: center;
+    min-height: clamp(6rem, 13svh, 7.75rem);
+  }
+  .foot {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 26rem);
+    align-items: start;
+    column-gap: clamp(2rem, 4vw, 5rem);
+    padding-top: 1.75rem;
+    border-top: 1px solid var(--ink);
+  }
+  .foot ul {
+    max-width: 36rem;
+  }
+  .foot li + li {
+    margin-top: 0.3rem;
+  }
+}
+@media (max-width: 59.9375em) {
+  .line button {
+    padding-block: 0.12em;
+    min-height: 44px;
+  }
+  .why {
+    padding-block: 0.25rem 1.35rem;
+  }
+  .foot {
+    display: flex;
+    flex-direction: column-reverse;
+    gap: 1.5rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--ink);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .draft,
+  .draft > span,
+  .holds,
+  .foot li {
+    transition: none;
+  }
+}
+.keys button {
+  flex: none;
+}

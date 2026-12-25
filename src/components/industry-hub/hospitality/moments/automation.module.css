@@ -52,7 +52,7 @@
   rotate: -1.2deg;
 }
 .docTitle { font-family: var(--hub-serif), serif; font-size: 1.375rem; }
-.docSub { font-size: 0.75rem; color: var(--w-soft); }
+.docSub { font-size: 0.8125rem; color: var(--w-soft); }
 .docLines { margin-top: 10px; }
 .docLines > div {
   display: flex;
@@ -60,7 +60,7 @@
   gap: 12px;
   padding: 6px 0;
   border-top: 1px solid var(--w-line);
-  font-size: 0.75rem;
+  font-size: 0.8125rem;
 }
 .docLines dd { font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
 
@@ -108,11 +108,11 @@
   padding: 1px 7px;
   border-radius: 5px;
   background: #eef0f3;
-  font-size: 0.75rem;
+  font-size: 0.8125rem;
   font-weight: 500;
   color: var(--w-soft);
 }
-.detail { font-size: 0.75rem; color: var(--w-soft); }
+.detail { font-size: 0.8125rem; color: var(--w-soft); }
 .gate {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
@@ -121,7 +121,7 @@
   margin-top: 6px;
   padding: 8px 8px 8px 10px;
   border-radius: 8px;
-  background: #fbf4e4;
+  background: #f3f3f8;
   border: 1px solid #ecd9a8;
 }
 .gateText { grid-area: 1 / 1; font-size: 0.8125rem; color: #6a4b10; }
@@ -136,13 +136,13 @@
   border-radius: 7px;
   background: #191c20;
   color: #fff;
-  font-size: 0.75rem;
+  font-size: 0.8125rem;
   font-weight: 600;
 }
 
 @container moment (max-width: 600px) {
   .top { padding: 11px 12px 10px; flex-direction: column; gap: 0; }
-  .flow { font-size: 0.75rem; }
+  .flow { font-size: 0.8125rem; }
   .body { grid-template-columns: minmax(0, 1fr); }
   .mail { display: none; }
   .steps { padding: 12px; }
@@ -151,7 +151,7 @@
 
 @container moment (max-width: 340px) {
   .flow { display: none; }
-  .detail { font-size: 0.75rem; }
+  .detail { font-size: 0.8125rem; }
   .step:nth-child(2) .detail, .step:nth-child(4) .detail { display: none; }
   .step { padding-bottom: 9px; }
   .gate { padding: 6px 8px; }

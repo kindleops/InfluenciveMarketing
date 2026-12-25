@@ -63,7 +63,7 @@
   display: flex;
   justify-content: space-between;
   gap: 12px;
-  font-size: 0.75rem;
+  font-size: 0.8125rem;
   font-weight: 600;
   color: var(--a-soft);
 }
@@ -93,7 +93,7 @@
 .audiences li[data-on] .check { background: var(--a-blue); border-color: var(--a-blue); }
 .audiences li[data-on] .check svg { opacity: 1; }
 .audName { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.audNote { font-size: 0.75rem; color: var(--a-soft); white-space: nowrap; }
+.audNote { font-size: 0.8125rem; color: var(--a-soft); white-space: nowrap; }
 
 .budgets { min-height: 0; overflow: hidden; }
 .table {
@@ -105,7 +105,7 @@
 }
 .table td { padding: 5px 0; border-top: 1px solid #f0f1f4; }
 .table tr:first-child td { border-top: 0; }
-.table td:nth-child(2) { color: var(--a-soft); font-size: 0.75rem; }
+.table td:nth-child(2) { color: var(--a-soft); font-size: 0.8125rem; }
 .table td:last-child { text-align: right; font-weight: 600; }
 .edit { padding: 2px 6px; margin-right: -6px; border-radius: 5px; border: 1px solid var(--a-blue); background: #eef3ff; }
 
@@ -131,7 +131,7 @@
 }
 .adHead > span:last-child { display: flex; flex-direction: column; line-height: 1.2; }
 .adHead b { font-size: 0.8125rem; font-weight: 600; }
-.adHead small { font-size: 0.75rem; color: var(--a-soft); }
+.adHead small { font-size: 0.8125rem; color: var(--a-soft); }
 .adImage {
   position: relative;
   aspect-ratio: 16 / 9;
@@ -149,7 +149,7 @@
 .adCopy {
   display: grid;
   padding: 9px 12px 4px;
-  font-size: 0.75rem;
+  font-size: 0.8125rem;
   line-height: 1.45;
 }
 .adCopy > * { grid-area: 1 / 1; }
@@ -163,7 +163,7 @@
   padding: 7px 7px 7px 10px;
   border-radius: 8px;
   background: #f3f4f6;
-  font-size: 0.75rem;
+  font-size: 0.8125rem;
   color: var(--a-soft);
 }
 .adBtn {
@@ -232,7 +232,7 @@
   .ad { flex: 1; min-width: 0; }
   .adImage { aspect-ratio: 5 / 2; }
   .adHead { padding: 7px 10px; }
-  .adCopy { font-size: 0.75rem; padding: 7px 10px 2px; }
+  .adCopy { font-size: 0.8125rem; padding: 7px 10px 2px; }
   .adCta { margin: 4px 10px 10px; }
   .thumbs { --t-w: 52px; grid-template-columns: var(--t-w); grid-auto-rows: 44px; }
   .ring { left: -3px; top: calc(44px + 8px - 3px); width: calc(var(--t-w) + 6px); animation-name: ringDown; }
@@ -240,6 +240,10 @@
 }
 @keyframes ringDown {
   from { translate: 0 -52px; }
+}
+
+@container moment (min-width: 520px) and (max-width: 600px) {
+  .adImage { aspect-ratio: 3 / 1; }
 }
 
 @container moment (max-width: 340px) {

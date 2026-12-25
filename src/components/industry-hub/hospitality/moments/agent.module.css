@@ -1,6 +1,6 @@
 /* The front desk's inbox: a calm dark interface, warm brass for what needs a person. */
 .app {
-  --g-ink: #eceae6;
+  --g-ink: #e9e9ee;
   --g-soft: #a7a49d;
   --g-line: rgb(255 255 255 / 0.08);
   --g-brass: #d9b779;
@@ -17,7 +17,7 @@
   border-right: 1px solid var(--g-line);
   background: #121417;
 }
-.railHead { padding: 0 8px 10px; font-size: 0.75rem; font-weight: 600; color: var(--g-soft); }
+.railHead { padding: 0 8px 10px; font-size: 0.8125rem; font-weight: 600; color: var(--g-soft); }
 .threads { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
 .threads li {
   display: flex;
@@ -25,7 +25,7 @@
   gap: 2px;
   padding: 9px 10px;
   border-radius: 8px;
-  font-size: 0.75rem;
+  font-size: 0.8125rem;
   color: var(--g-soft);
 }
 .threads li b { font-size: 0.8125rem; font-weight: 600; color: var(--g-ink); }
@@ -46,12 +46,12 @@
 }
 .head > span:first-child { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
 .head b { font-size: 0.875rem; font-weight: 600; }
-.head small { font-size: 0.75rem; color: var(--g-soft); }
+.head small { font-size: 0.8125rem; color: var(--g-soft); }
 .channel {
   padding: 3px 9px;
   border-radius: 999px;
   border: 1px solid var(--g-line);
-  font-size: 0.75rem;
+  font-size: 0.8125rem;
   color: var(--g-soft);
 }
 
@@ -81,11 +81,11 @@
   display: flex;
   align-items: flex-start;
   gap: 8px;
-  font-size: 0.75rem;
+  font-size: 0.8125rem;
   color: var(--g-ink);
 }
 .check svg { flex: none; margin-top: 1px; color: #8fc4a4; }
-.check small { display: block; color: var(--g-soft); font-size: 0.75rem; }
+.check small { display: block; color: var(--g-soft); font-size: 0.8125rem; }
 
 .reply {
   position: relative;
@@ -93,7 +93,7 @@
   max-width: 82%;
   padding: 10px 13px 8px;
   border-radius: 14px 14px 4px 14px;
-  background: #e9e2d3;
+  background: #e1e1e6;
   color: #1d1c19;
   font-size: 0.8125rem;
   line-height: 1.45;
@@ -137,7 +137,7 @@
   height: 32px;
   padding: 0 14px;
   border-radius: 8px;
-  font-size: 0.75rem;
+  font-size: 0.8125rem;
   font-weight: 600;
   white-space: nowrap;
 }
@@ -148,11 +148,11 @@
   .app { grid-template-columns: minmax(0, 1fr); }
   .rail { display: none; }
   .head { padding: 10px 12px; }
-  .head small { font-size: 0.75rem; }
+  .head small { font-size: 0.8125rem; }
   .party { display: none; }
   .channel { display: none; }
   .messages { padding: 10px 12px; gap: 8px; }
-  .guest, .reply { max-width: 92%; font-size: 0.75rem; }
+  .guest, .reply { max-width: 92%; font-size: 0.8125rem; }
   .check small { display: none; }
   .work .check:nth-child(2) { display: none; }
   .approve { margin: 0 10px 10px; padding: 8px 8px 8px 10px; }
@@ -166,11 +166,15 @@
   .work .check:nth-child(2),
   .work .check:nth-child(3) { display: none; }
   .messages { gap: 6px; }
-  .why { font-size: 0.75rem; }
+  .why { font-size: 0.8125rem; }
 }
 
 /* A short frame (a tablet, a narrow desktop column): the checks keep their headline. */
 @container moment (max-height: 500px) and (min-width: 601px) {
   .check small { display: none; }
   .messages { gap: 10px; padding-top: 12px; padding-bottom: 12px; }
+}
+/* Narrow and short at once: one check fewer. */
+@container moment (max-height: 500px) and (min-width: 601px) and (max-width: 720px) {
+  .work .check:nth-child(2) { display: none; }
 }

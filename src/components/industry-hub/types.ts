@@ -42,9 +42,9 @@ export interface HubOfferGroup {
 export interface IndustryHub {
   /** Industry slug, as in src/content/commercial/industries.ts. */
   industry: string;
-  /** The one label above the h1. */
+  /** The industry's name, for the chooser's label. */
   label: string;
-  /** The h1 in two tones: the first line bright, the second quieter. At most eight words. */
+  /** The h1, in the two lines it is set in. At most eight words. */
   title: [string, string];
   /** At most 24 words: what the company does for this industry, plainly. */
   lead: string;
@@ -58,12 +58,6 @@ export interface IndustryHub {
   offer: { title: string; lead: string; groups: HubOfferGroup[] };
   /** The page's close. */
   close: { title: string; body: string };
-  /**
-   * Optional picture of the room the hero stands in (a dark, rendered interior
-   * with its light falling across it), set behind the stage. Without one the
-   * hero has the drawn window light.
-   */
-  backdrop?: string;
   /** Optional class for the page (e.g. a font variable the moments use). */
   className?: string;
 }

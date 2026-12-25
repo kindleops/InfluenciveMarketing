@@ -29,17 +29,6 @@ const HEROES: Record<HeroId, ComponentType<{ data: HeroData }>> = {
   "service-email-marketing": dynamic(() => import("./routes/service-email-marketing")),
   "service-social-media": dynamic(() => import("./routes/service-social-media")),
   "service-marketing-automation": dynamic(() => import("./routes/service-marketing-automation")),
-  "industry-real-estate": dynamic(() => import("./routes/industry-real-estate")),
-  "industry-professional-services": dynamic(() => import("./routes/industry-professional-services")),
-  "industry-home-services": dynamic(() => import("./routes/industry-home-services")),
-  "industry-b2b-saas": dynamic(() => import("./routes/industry-b2b-saas")),
-  "industry-ecommerce": dynamic(() => import("./routes/industry-ecommerce")),
-  "industry-hospitality-luxury": dynamic(() => import("./routes/industry-hospitality-luxury")),
-  "industry-healthcare": dynamic(() => import("./routes/industry-healthcare")),
-  "industry-fintech": dynamic(() => import("./routes/industry-fintech")),
-  "industry-law-firms": dynamic(() => import("./routes/industry-law-firms")),
-  "industry-dental-medical-practices": dynamic(() => import("./routes/industry-dental-medical-practices")),
-  "industry-multi-location": dynamic(() => import("./routes/industry-multi-location")),
 };
 
 export function RouteHero({ id, data }: { id: HeroId; data: HeroData }) {

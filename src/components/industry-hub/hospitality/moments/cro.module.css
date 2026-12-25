@@ -50,14 +50,14 @@
   min-width: 0;
 }
 .variant[data-lead] { border-color: #cfc5f5; box-shadow: 0 0 0 1px #cfc5f5; }
-.vName { font-size: 0.75rem; font-weight: 600; color: var(--c-soft); }
+.vName { font-size: 0.8125rem; font-weight: 600; color: var(--c-soft); }
 .variant[data-lead] .vName { color: var(--c-lead); }
 
 /* The booking panel as each visitor saw it. */
 .mock {
   padding: 12px 14px;
   border-radius: 8px;
-  background: #f7f3ea;
+  background: #f2f2f7;
   color: #1d2420;
 }
 .mockRoom { font-family: var(--hub-serif), serif; font-size: 1.125rem; }
@@ -73,7 +73,7 @@
   border-radius: 6px;
   background: #24392f;
   color: #fff;
-  font-size: 0.75rem;
+  font-size: 0.8125rem;
   font-weight: 500;
 }
 
@@ -87,7 +87,7 @@
   min-height: 0;
   overflow: hidden;
 }
-.planHead { font-size: 0.75rem; font-weight: 600; color: var(--c-soft); }
+.planHead { font-size: 0.8125rem; font-weight: 600; color: var(--c-soft); }
 .planList { display: grid; gap: 0; margin-top: 6px; }
 .planList > div { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 12px; padding: 8px 0; border-top: 1px solid #eef0f3; }
 .planList > div:first-child { border-top: 0; }
@@ -143,21 +143,26 @@
   .mock { padding: 8px 10px; }
   .mockRoom { font-size: 0.9375rem; }
   .mockPrice b { font-size: 1.125rem; }
-  .mockFine { font-size: 0.75rem; }
-  .mockBtn { height: 26px; font-size: 0.75rem; }
+  .mockFine { font-size: 0.8125rem; }
+  .mockBtn { height: 26px; font-size: 0.8125rem; }
   .plan { padding: 8px 12px; }
   .planHead { display: none; }
   .planList > div:first-child, .planList > div:nth-child(3), .planList > div:nth-child(4) { display: none; }
   .planList > div { grid-template-columns: 80px minmax(0, 1fr); padding: 6px 0; }
   .result { margin: 0 10px; padding: 8px 8px 8px 12px; gap: 8px; }
-  .resultText { font-size: 0.75rem; }
-  .ship > span { height: 32px; padding: 0 10px; font-size: 0.75rem; }
+  .resultText { font-size: 0.8125rem; }
+  .ship > span { height: 32px; padding: 0 10px; font-size: 0.8125rem; }
 }
 
 @container moment (max-width: 340px) {
   .vName { display: none; }
   .seg > span:first-child { display: none; }
   .mockRoom { font-size: 0.8125rem; }
-  .mockPrice { font-size: 0.75rem; }
+  .mockPrice { font-size: 0.8125rem; }
   .mockPrice b { font-size: 1rem; }
+}
+/* Between a phone and a laptop the plan's column is narrow: the choice of hotels takes a line of its own. */
+@container moment (min-width: 601px) and (max-width: 720px) {
+  .planList > div { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+  .planList > div:nth-child(4) { display: none; }
 }
