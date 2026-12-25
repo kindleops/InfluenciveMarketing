@@ -1,0 +1,503 @@
+/* The month's dial and what stands beside it (Round.tsx). */
+.round {
+  --peach: rgb(var(--sky-4));
+  position: relative;
+  display: grid;
+}
+.cycle {
+  display: grid;
+  gap: 1rem;
+}
+.cycle .phases button {
+  padding-inline: 0.25rem;
+}
+.cycle p {
+  min-height: 6.4em;
+}
+.cycle p span {
+  color: var(--ink);
+}
+
+/* ---- The dial -------------------------------------------------------------- */
+.dial {
+  container-type: inline-size;
+  position: relative;
+  align-self: start;
+  justify-self: center;
+  width: 100%;
+  max-width: 37rem;
+  aspect-ratio: 1;
+}
+/* The plate the rings are cut into: lit from the upper left, like everything here. */
+.dial::before {
+  content: "";
+  position: absolute;
+  inset: -1.5%;
+  border-radius: 50%;
+  background: radial-gradient(78% 78% at 26% 14%, #1f2030, #12121a 52%, #0b0b10);
+  box-shadow:
+    inset 0 1px 0 rgb(222 212 252 / 0.2),
+    inset 0 -1px 0 rgb(244 176 148 / 0.14),
+    0 40px 80px -40px #000;
+}
+.face {
+  position: relative;
+  display: block;
+  width: 100%;
+  overflow: visible;
+}
+.face text {
+  fill: var(--ink-2);
+  font-family: var(--font-sans);
+  font-size: 11.5px;
+  letter-spacing: -0.01em;
+}
+.tick {
+  stroke: rgb(240 240 255 / 0.2);
+  stroke-width: 1;
+}
+.tick[data-past] {
+  stroke: rgb(240 240 255 / 0.62);
+}
+.face .day {
+  fill: var(--ink-3);
+  font-variant-numeric: tabular-nums;
+}
+.face .day[data-now] {
+  fill: var(--peach);
+  font-weight: 560;
+}
+.groove,
+.past {
+  fill: none;
+  stroke-linecap: round;
+}
+.groove {
+  stroke: rgb(0 0 0 / 0.55);
+  stroke-width: 7;
+}
+.past {
+  stroke: rgb(196 196 236 / 0.3);
+  stroke-width: 1.5;
+  transition: stroke var(--m-interface) var(--e-fade);
+}
+.ring text {
+  transition: fill var(--m-interface) var(--e-fade);
+}
+.ring[data-on] .past {
+  stroke: rgb(190 194 255);
+  stroke-width: 3;
+}
+.ring[data-on] text {
+  fill: var(--ink);
+  font-weight: 560;
+}
+.event {
+  fill: rgb(214 214 240 / 0.62);
+  transition:
+    r 420ms var(--e-spring),
+    fill var(--m-interface) var(--e-fade);
+}
+.event[data-planned] {
+  fill: #101018;
+  stroke: rgb(214 214 240 / 0.5);
+  stroke-width: 1.2;
+}
+.event[data-lit] {
+  fill: #fff;
+  stroke: #12121a;
+  stroke-width: 2.5;
+}
+.event[data-lit][data-planned] {
+  fill: #12121a;
+  stroke: #fff;
+  stroke-width: 1.8;
+}
+.hand line {
+  stroke: var(--peach);
+  stroke-width: 1.5;
+}
+.hand circle {
+  fill: var(--peach);
+}
+.hub {
+  position: absolute;
+  inset: 50% auto auto 50%;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  width: 25cqw;
+  height: 25cqw;
+  margin: -12.5cqw 0 0 -12.5cqw;
+  border-radius: 50%;
+  background: radial-gradient(120% 120% at 30% 12%, #34354a, #181822 58%, #0e0e14);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.18),
+    0 10px 24px -8px #000;
+  transition: scale 420ms var(--e-spring);
+}
+.hub:active {
+  scale: 0.97;
+}
+.hub b {
+  font-size: max(2rem, 9cqw);
+  font-weight: 480;
+  letter-spacing: -0.05em;
+  line-height: 0.95;
+}
+.hub span {
+  color: var(--ink-2);
+  font-size: 0.8125rem;
+}
+@container (max-width: 25rem) {
+  .face text {
+    font-size: 17.5px;
+  }
+  .hub span {
+    font-size: 0.75rem;
+    letter-spacing: -0.02em;
+  }
+}
+/* Seen for the first time, the hand comes round to today and the days light as it passes. */
+@media (prefers-reduced-motion: no-preference) {
+  .dial[data-seen] .hand {
+    animation: turn 2.2s var(--e-camera) both;
+  }
+  .dial[data-seen] .past {
+    stroke-dasharray: 1;
+    animation: draw 2.2s var(--e-camera) both;
+  }
+  .dial[data-seen] .event:not([data-planned]) {
+    animation: light 360ms calc(500ms + var(--day) * 100ms) var(--e-fade) backwards;
+  }
+}
+@keyframes turn {
+  from {
+    transform: rotate(-148deg);
+  }
+}
+@keyframes draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+@keyframes light {
+  from {
+    opacity: 0;
+  }
+}
+
+/* ---- What is looked after ---------------------------------------------------- */
+.stations {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.station {
+  border-top: 1px solid var(--line);
+}
+.station button {
+  position: relative;
+}
+/* The chosen line is lit, like a field in use. */
+.station button::before {
+  content: "";
+  position: absolute;
+  inset: -1.5px 0 auto;
+  height: 2px;
+  background: linear-gradient(90deg, rgb(222 212 252), rgb(246 244 255) 62%, var(--peach));
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  transition: transform var(--m-transform) var(--e-settle);
+}
+.station[data-chosen] button::before {
+  transform: none;
+}
+.station button {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  width: 100%;
+  padding-block: 0.8rem;
+  text-align: left;
+  color: var(--ink-3);
+  transition: color var(--m-micro) var(--e-fade);
+}
+.station button span:first-child {
+  font-size: var(--t-body);
+  font-weight: 510;
+  letter-spacing: -0.015em;
+}
+.station button span:last-child {
+  flex: none;
+  color: var(--ink-3);
+  font-size: var(--t-small);
+}
+/* What the chosen part of the cycle touches stands forward. */
+.station[data-in] button {
+  color: rgb(240 240 248 / 0.82);
+}
+.station button:hover,
+.station[data-chosen] button {
+  color: var(--ink);
+}
+.station[data-chosen] button span:last-child {
+  color: var(--ink-2);
+}
+.found {
+  display: grid;
+  grid-template-rows: 0fr;
+  visibility: hidden;
+  transition:
+    grid-template-rows var(--m-interface) var(--e-settle),
+    visibility 0s var(--m-interface);
+}
+.station[data-chosen] .found {
+  grid-template-rows: 1fr;
+  visibility: visible;
+  transition-delay: 0s;
+}
+.found > div {
+  display: grid;
+  gap: 1.25rem;
+  min-height: 0;
+  overflow: hidden;
+}
+.found > div > :first-child {
+  margin-top: 0.35rem;
+}
+.found > div > :last-child {
+  margin-bottom: 1.75rem;
+}
+
+.lines {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.lines li {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-block: 0.45rem;
+  font-size: var(--t-small);
+  line-height: 1.4;
+}
+.lines span {
+  color: var(--ink-2);
+}
+.lines b {
+  font-weight: 510;
+  text-align: right;
+}
+.lines [data-person] b {
+  color: var(--peach);
+}
+.amount p,
+.days p {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  margin: 0;
+  font-size: var(--t-small);
+}
+.amount span,
+.days span {
+  color: var(--ink-2);
+}
+.amount b,
+.days b {
+  font-weight: 510;
+}
+.amount div {
+  position: relative;
+  height: 8px;
+  margin-top: 0.6rem;
+  border-radius: 4px;
+  background: linear-gradient(180deg, rgb(150 150 190 / 0.1), rgb(196 196 236 / 0.19));
+  box-shadow: inset 0 2px 4px rgb(0 0 0 / 0.8);
+}
+.amount i {
+  position: absolute;
+  inset: 2px auto 2px 2px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, rgb(104 114 214 / 0.6), rgb(214 208 255));
+}
+.amount em {
+  position: absolute;
+  inset: -5px auto;
+  width: 2px;
+  border-radius: 1px;
+  background: var(--peach);
+}
+.days div {
+  display: grid;
+  grid-template-columns: repeat(14, minmax(0, 1fr));
+  gap: 5px;
+  align-items: end;
+  height: 22px;
+  margin-top: 0.4rem;
+}
+.days i {
+  height: 9px;
+  border-radius: 2px;
+  background: rgb(196 196 236 / 0.34);
+}
+.days i[data-x] {
+  height: 20px;
+  background: rgb(190 194 255);
+}
+.days i[data-x="d"] {
+  background: var(--peach);
+}
+.log {
+  display: grid;
+  gap: 0.6rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: var(--ink-2);
+  font-size: var(--t-small);
+  line-height: 1.45;
+}
+.log li {
+  display: grid;
+  grid-template-columns: 4.25rem minmax(0, 1fr);
+}
+.log span {
+  color: var(--ink-3);
+  font-variant-numeric: tabular-nums;
+}
+.whole {
+  max-height: 25rem;
+  padding-bottom: 2rem;
+  -webkit-mask-image: linear-gradient(#000 calc(100% - 2.5rem), transparent);
+  mask-image: linear-gradient(#000 calc(100% - 2.5rem), transparent);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: rgb(196 196 236 / 0.3) transparent;
+}
+.whole li {
+  grid-template-columns: 7.25rem minmax(0, 1fr);
+}
+.why {
+  margin: 0;
+  font-size: var(--t-body);
+  line-height: 1.5;
+  letter-spacing: -0.01em;
+  text-wrap: pretty;
+}
+.by {
+  margin: 0;
+  color: var(--ink-3);
+  font-size: var(--t-small);
+  line-height: 1.7;
+}
+.by a {
+  color: var(--ink);
+}
+.terms {
+  max-width: 60em;
+}
+
+/* ---- A phone: the dial first, then its cycle, then the list that opens in place -- */
+@media (max-width: 69.9375em) {
+  .bench {
+    display: contents;
+  }
+  .dial {
+    order: 1;
+    margin-block: 1.75rem;
+  }
+  .cycle {
+    order: 2;
+  }
+  .head {
+    order: 0;
+  }
+  .stations {
+    order: 3;
+    margin-top: 1rem;
+  }
+  .terms {
+    order: 4;
+    margin-top: 1.5rem;
+  }
+}
+@media (max-width: 40em) {
+  .dial {
+    width: calc(100% + 1.25rem);
+    margin-inline: -0.625rem;
+  }
+}
+
+/* ---- A wide screen: list, dial and reading side by side --------------------------- */
+@media (min-width: 70em) {
+  .round {
+    --gutter-in: clamp(1.75rem, 3vw, 3.5rem);
+    --reading: calc((100% - 2 * var(--gutter-in)) * 0.31);
+    grid-template:
+      "head cycle" auto "bench bench" auto "terms terms" auto / minmax(0, 1fr)
+      var(--reading);
+    column-gap: var(--gutter-in);
+  }
+  .bench {
+    grid-column: 1 / -1;
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 27fr) minmax(0, 42fr) var(--reading);
+    column-gap: var(--gutter-in);
+    align-items: center;
+    margin-top: 1rem;
+  }
+  .dial {
+    grid-area: 1 / 2;
+  }
+  .stations {
+    grid-area: 1 / 1;
+  }
+  .station:last-child {
+    border-bottom: 1px solid var(--line);
+  }
+  /* What was found stands on the other side of the dial. */
+  .found {
+    display: grid;
+    grid-template-rows: none;
+    align-content: center;
+    position: absolute;
+    inset: 0 0 0 auto;
+    width: var(--reading);
+    opacity: 0;
+    transition: opacity var(--m-interface) var(--e-fade);
+  }
+  .station[data-chosen] .found {
+    grid-template-rows: none;
+    opacity: 1;
+  }
+  .found > div {
+    gap: 1.5rem;
+    overflow: visible;
+  }
+  .found > div > :first-child {
+    margin-top: 0;
+  }
+  .found > div > :last-child {
+    margin-bottom: 0;
+  }
+  .terms {
+    grid-column: 1 / -1;
+    margin-top: 2.5rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .found,
+  .event,
+  .past,
+  .station button::before {
+    transition: none !important;
+  }
+}

@@ -1,0 +1,65 @@
+/* /managed-services: its opening before the photograph is there, and its four rules. */
+.opening {
+  padding-block: calc(var(--header-h) + clamp(0.5rem, 2vw, 2.5rem)) 0;
+}
+.opening h1 {
+  max-width: 13ch;
+  margin-top: 0.12em;
+}
+.opening p {
+  margin-top: clamp(1rem, 0.8rem + 0.9vw, 1.75rem);
+}
+.opening .actions {
+  margin-top: clamp(1.4rem, 1.2rem + 1.2vw, 2.5rem);
+}
+@media (min-width: 60em) {
+  .opening > div {
+    display: grid;
+    grid-template: "trail trail" auto "title lead" 1fr "title actions" auto / minmax(0, 7fr) minmax(0, 5fr);
+    column-gap: clamp(2.5rem, 5vw, 6rem);
+  }
+  .opening nav {
+    grid-area: trail;
+  }
+  .opening h1 {
+    grid-area: title;
+  }
+  .opening p {
+    grid-area: lead;
+    align-self: end;
+  }
+  .opening .actions {
+    grid-area: actions;
+    margin-top: 1.4rem;
+  }
+}
+.round {
+  padding-block: var(--room-tight);
+}
+.rules {
+  display: grid;
+  gap: clamp(2rem, 4vw, 3.5rem);
+}
+.rules ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.rules li {
+  max-width: 27em;
+  padding-block: clamp(1.15rem, 0.9rem + 1vw, 1.9rem);
+  border-top: 1px solid var(--line);
+  text-wrap: pretty;
+}
+.rules li:last-child {
+  padding-bottom: 0;
+}
+@media (min-width: 60em) {
+  .rules {
+    grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
+    justify-content: space-between;
+  }
+  .rules li {
+    max-width: none;
+  }
+}

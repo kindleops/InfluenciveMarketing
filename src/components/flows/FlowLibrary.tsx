@@ -2,26 +2,37 @@
 
 import { useEffect, useId, useMemo, useRef, useState, type CSSProperties } from "react";
 import Link from "next/link";
+import { Select } from "@/components/optic/controls";
+import o from "@/components/optic/optic.module.css";
+import { Plus } from "@/components/optic/Plus";
 import { BrandLogo } from "@/components/ui/BrandLogo";
-import { DEPARTMENTS, stackOf, type Flow } from "@/content/flows";
+import { Button } from "@/components/ui/Button";
+import { DEPARTMENTS, stackOf, type Flow, type FlowSystem } from "@/content/flows";
 import { PLAY_FLOW_EVENT } from "./play";
 import s from "./library.module.css";
 
 /*
- * Every example flow as a card: the chain of tools, the problem it answers,
- * what it does, where a person decides. Filters narrow the list by
- * department, industry, objective, tool and challenge; the choice is kept
- * in the query string (?department=finance) so a filtered view can be shared.
+ * Every example flow as a line of a list: its name, the tools it runs
+ * through, the problem it answers and where a person signs. A line opens in
+ * place to the whole run, step by step. Filters narrow the list by
+ * department, industry, objective, tool and challenge; the choice is kept in
+ * the query string (?department=finance) so a filtered view can be shared.
  * The server renders the full list; filters apply once the page is live.
- * On a phone each card folds its steps behind a button, so fifteen cards can
- * be scanned; without scripting they all stand open.
+ * On a phone a closed line is only the name and its tools; without scripting
+ * they all stand open.
  */
 
 const KEYS = ["department", "industry", "objective", "stack", "challenge"] as const;
 type Key = (typeof KEYS)[number];
 type Filters = Record<Key, string>;
 
-const EMPTY: Filters = { department: "", industry: "", objective: "", stack: "", challenge: "" };
+const EMPTY: Filters = {
+  department: "",
+  industry: "",
+  objective: "",
+  stack: "",
+  challenge: "",
+};
 
 const LABEL: Record<Key, string> = {
   department: "Department",
@@ -70,6 +81,16 @@ function optionsFor(flows: Flow[], k: Key): string[] {
   return all.sort((a, b) => a.localeCompare(b));
 }
 
+/** A tool of a flow: its own mark in the ink of the page, and its name. Typeform's mark is its name, too fine to read at this size. */
+function Tool({ sys }: { sys: FlowSystem }) {
+  return (
+    <>
+      {sys.logo && sys.logo !== "typeform" && <BrandLogo slug={sys.logo} size={15} />}
+      {sys.name}
+    </>
+  );
+}
+
 const plural = (n: number) => `${n} example${n === 1 ? "" : "s"}`;
 
 export function FlowLibrary({ flows, theaterId = "theater" }: { flows: Flow[]; theaterId?: string }) {
@@ -107,133 +128,126 @@ export function FlowLibrary({ flows, theaterId = "theater" }: { flows: Flow[]; t
   const shown = flows.filter((f) => passes(f, filters));
   const active = KEYS.filter((k) => filters[k]).length;
   const count = (k: Key, v: string) => flows.filter((f) => passes(f, filters, k) && valuesOf(f, k).includes(v)).length;
+  const turn = (id: string) => setUnfolded((u) => (u.includes(id) ? u.filter((x) => x !== id) : [...u, id]));
   const set = (k: Key, v: string) => setFilters((cur) => ({ ...cur, [k]: v }));
 
   return (
     <div className={s.library}>
       <div className={s.filters} role="search" aria-label="Filter the automation examples">
-        <fieldset className={s.depts}>
-          <legend className={s.legend}>{LABEL.department}</legend>
-          <div className={s.chips}>
-            <button type="button" className={s.chip} aria-pressed={!filters.department} onClick={() => set("department", "")}>
+        <fieldset className={s.teams}>
+          <legend>{LABEL.department}</legend>
+          <div>
+            <button type="button" aria-pressed={!filters.department} onClick={() => set("department", "")}>
               {ANY.department}
             </button>
             {options.department.map((d) => (
-              <button
-                key={d}
-                type="button"
-                className={s.chip}
-                aria-pressed={filters.department === slug(d)}
-                onClick={() => set("department", filters.department === slug(d) ? "" : slug(d))}
-              >
+              <button key={d} type="button" aria-label={`${d}, ${plural(count("department", d))}`} aria-pressed={filters.department === slug(d)} onClick={() => set("department", filters.department === slug(d) ? "" : slug(d))}>
                 {d}
-                <span className={s.chipCount} aria-hidden="true">
-                  {count("department", d)}
-                </span>
-                <span className="sr-only">, {plural(count("department", d))}</span>
               </button>
             ))}
           </div>
         </fieldset>
-
         <div className={s.selects}>
           {(["industry", "objective", "stack", "challenge"] as const).map((k) => (
-            <div key={k} className={s.field}>
-              <label htmlFor={`${uid}-${k}`} className={s.legend}>
-                {LABEL[k]}
-              </label>
-              <select id={`${uid}-${k}`} className={s.select} value={filters[k]} onChange={(e) => set(k, e.target.value)} data-set={filters[k] ? "" : undefined}>
-                <option value="">{ANY[k]}</option>
-                {options[k].map((v) => (
-                  <option key={v} value={slug(v)}>
-                    {k === "challenge" ? `“${v}”` : v} ({count(k, v)})
-                  </option>
-                ))}
-              </select>
-            </div>
+            <Select
+              key={k}
+              label={LABEL[k]}
+              value={filters[k]}
+              onChange={(v) => set(k, v)}
+              options={[
+                { key: "", label: ANY[k] },
+                ...options[k].map((v) => ({
+                  key: slug(v),
+                  label: `${k === "challenge" ? `“${v}”` : v} (${count(k, v)})`,
+                })),
+              ]}
+            />
           ))}
-        </div>
-
-        <div className={s.bar}>
-          <p className={s.count} role="status" aria-live="polite" aria-atomic="true">
-            {active ? `${plural(shown.length)} of ${flows.length}` : plural(shown.length)}
-          </p>
-          <button type="button" className={s.clear} onClick={() => setFilters(EMPTY)} disabled={!active}>
-            Clear filters
-          </button>
         </div>
       </div>
 
-      <ul className={s.grid} role="list" data-stagger="">
+      <div className={s.found}>
+        <p role="status" aria-live="polite" aria-atomic="true">
+          {active ? `${plural(shown.length)} of ${flows.length}` : plural(shown.length)}
+        </p>
+        {active > 0 && (
+          <button type="button" className={o.link} onClick={() => setFilters(EMPTY)}>
+            Clear filters
+          </button>
+        )}
+      </div>
+
+      <ul className={s.list} role="list">
         {shown.map((f) => {
-          const chain = f.steps.filter((st, i, a) => a.findIndex((x) => x.sys.name === st.sys.name) === i);
+          const open = unfolded.includes(f.id);
           return (
-            <li key={f.id} id={`flow-${f.id}`} className={s.card} data-pointer-light="" data-unfolded={unfolded.includes(f.id) ? "" : undefined}>
-              <p className={s.team}>{f.department}</p>
-              <h3>{f.title}</h3>
-              <ol className={s.chain} aria-label={`Tools: ${chain.map((c) => c.sys.name).join(", ")}`}>
-                {chain.map((st, i) => (
-                  <li key={st.sys.name} style={{ "--i": i } as CSSProperties} data-ai={st.sys.mono === "AI" || undefined}>
-                    <span className={s.mark} aria-hidden="true">
-                      {st.sys.logo ? <BrandLogo slug={st.sys.logo} size={16} /> : <b>{st.sys.mono}</b>}
-                    </span>
-                    <span className={s.tip}>{st.sys.name}</span>
-                  </li>
-                ))}
-              </ol>
-              <p className={s.challenge}>
-                <span>The problem</span>“{f.challenge}”
-              </p>
-              <p className={s.summary}>{f.summary}</p>
-              <button
-                type="button"
-                className={s.fold}
-                aria-expanded={unfolded.includes(f.id)}
-                aria-controls={`${uid}-${f.id}`}
-                onClick={() => setUnfolded((u) => (u.includes(f.id) ? u.filter((x) => x !== f.id) : [...u, f.id]))}
-              >
-                {f.steps.length} steps, and where a person decides<span className="sr-only">: {f.title}</span>
-                <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true">
-                  <path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" />
-                </svg>
-              </button>
-              <div className={s.more} id={`${uid}-${f.id}`}>
-              <ol className={s.steps}>
-                {f.steps.map((st, i) => (
-                  <li key={i} data-kind={st.kind}>
-                    <span>{st.sys.name}</span>
-                    {st.says}
-                  </li>
-                ))}
-              </ol>
-              <p className={s.person}>
-                <i aria-hidden="true" />
-                {f.person}
-              </p>
-              <dl className={s.facets}>
-                <div>
-                  <dt>Objective</dt>
-                  <dd>{f.objective}</dd>
-                </div>
-                <div>
-                  <dt>Suits</dt>
-                  <dd>{f.industries.join(", ")}</dd>
-                </div>
-              </dl>
+            <li key={f.id} id={`flow-${f.id}`} className={s.flow} data-open={open ? "" : undefined}>
+              <div className={s.head}>
+                <h3 className={o.title}>{f.title}</h3>
+                <ul className={s.tools} role="list" aria-label="Tools it runs through">
+                  {stackOf(f).map((sys) => (
+                    <li key={sys.name}>
+                      <Tool sys={sys} />
+                    </li>
+                  ))}
+                </ul>
+                <button type="button" className={s.fold} aria-expanded={open} aria-controls={`${uid}-${f.id}`} onClick={() => turn(f.id)}>
+                  {f.steps.length} steps, and where a person decides
+                  <span className="sr-only">
+                    <span>: {f.title}</span>
+                  </span>
+                  <Plus />
+                </button>
               </div>
-              <div className={s.ctas}>
-                <Link className={s.cta} href={`/start?need=automation&flow=${f.id}`}>
-                  Build a workflow like this<span className="sr-only">: {f.title}</span>
-                  <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true">
-                    <path d="M2.5 6h7M6.5 3l3 3-3 3" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" />
-                  </svg>
-                </Link>
-                <a className={s.watch} href={`#${theaterId}`} onClick={() => window.dispatchEvent(new CustomEvent(PLAY_FLOW_EVENT, { detail: f.id }))}>
-                  <svg width="10" height="10" viewBox="0 0 12 12" aria-hidden="true">
-                    <path d="M3 1.8v8.4a.6.6 0 0 0 .9.5l6.6-4.2a.6.6 0 0 0 0-1L3.9 1.3a.6.6 0 0 0-.9.5Z" fill="currentColor" />
-                  </svg>
-                  Watch it run<span className="sr-only">: {f.title}</span>
+              <div className={s.why}>
+                <p className={o.sub}>“{f.challenge}”</p>
+                <p className={s.person}>{f.person}</p>
+              </div>
+              <div className={s.acts}>
+                <a href={`#${theaterId}`} className={o.link} onClick={() => window.dispatchEvent(new CustomEvent(PLAY_FLOW_EVENT, { detail: f.id }))}>
+                  Watch it run
+                  <span className="sr-only">
+                    <span>: {f.title}</span>
+                  </span>
                 </a>
+                <Link className={o.link} href={`/start?need=automation&flow=${f.id}`}>
+                  Build a workflow like this
+                  <span className="sr-only">
+                    <span>: {f.title}</span>
+                  </span>
+                </Link>
+                <button type="button" className={s.opener} aria-expanded={open} aria-controls={`${uid}-${f.id}`} aria-label={`The whole run: ${f.title}`} onClick={() => turn(f.id)}>
+                  <Plus />
+                </button>
+              </div>
+              <div className={s.run} id={`${uid}-${f.id}`}>
+                <div>
+                  <p className={o.lede}>{f.summary}</p>
+                  <ol className={s.steps} role="list" style={{ "--n": f.steps.length } as CSSProperties}>
+                    {f.steps.map((st, i) => (
+                      <li key={i} data-kind={st.kind}>
+                        <span>
+                          <Tool sys={st.sys} />
+                        </span>
+                        {st.says}
+                      </li>
+                    ))}
+                  </ol>
+                  <dl className={s.facts}>
+                    <div>
+                      <dt>Department</dt>
+                      <dd>{f.department}</dd>
+                    </div>
+                    <div>
+                      <dt>Objective</dt>
+                      <dd>{f.objective}</dd>
+                    </div>
+                    <div>
+                      <dt>Suits</dt>
+                      <dd>{f.industries.join(", ")}</dd>
+                    </div>
+                  </dl>
+                </div>
               </div>
             </li>
           );
@@ -242,15 +256,15 @@ export function FlowLibrary({ flows, theaterId = "theater" }: { flows: Flow[]; t
 
       {shown.length === 0 && (
         <div className={s.empty}>
-          <p className={s.emptyTitle}>No example matches all of those yet.</p>
-          <p>Loosen a filter, or tell us about the workflow you have in mind and we will sketch how it could run.</p>
-          <div className={s.ctas}>
-            <button type="button" className={s.watch} onClick={() => setFilters(EMPTY)}>
+          <p className={o.title}>No example matches all of those yet.</p>
+          <p className={o.body}>Loosen a filter, or tell us about the workflow you have in mind and we will sketch how it could run.</p>
+          <div className={o.actions}>
+            <Button href="/start?need=automation" arrow>
+              Describe your workflow
+            </Button>
+            <button type="button" className={o.link} onClick={() => setFilters(EMPTY)}>
               Clear filters
             </button>
-            <Link className={s.cta} href="/start?need=automation">
-              Describe your workflow
-            </Link>
           </div>
         </div>
       )}
