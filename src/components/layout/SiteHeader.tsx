@@ -11,6 +11,7 @@ import { getLenis } from "@/components/system/SmoothScroll";
 import { openSearch } from "@/components/search/CommandPalette";
 import { useAppleKeys } from "@/components/search/shortcut";
 import { openConsultant } from "@/components/consultant/ConsultantHost";
+import { MenuPeek } from "./MenuPeek";
 import styles from "./SiteHeader.module.css";
 
 function PersonIcon() {
@@ -35,6 +36,8 @@ export function SiteHeader() {
   // panel is open.
   const [megaAt, setMegaAt] = useState({ pointer: false, focus: false });
   const megaOpen = (megaAt.pointer || megaAt.focus) && !megaOff;
+  // The photograph beside the names: of the one pointed at last, first of the page on screen. Nothing is fetched before the panel is wanted.
+  const [peek, setPeek] = useState<string>();
   const windowLeft = useRef(false);
   const [hl, setHl] = useState<{ x: number; w: number; on: boolean }>({ x: 0, w: 0, on: false });
   const appleKeys = useAppleKeys();
@@ -45,10 +48,21 @@ export function SiteHeader() {
   const toggleRef = useRef<HTMLButtonElement>(null);
 
   // Material elevates after the first scroll; bar yields on scroll-down and
-  // returns on scroll-up so it never competes with content.
+  // returns on scroll-up so it never competes with content. Where it would
+  // land on a control of the page (a switch at the top of an instrument that
+  // fills the screen), it waits until the reader really goes back up.
   useEffect(() => {
     let last = window.scrollY;
+    let up = 0;
     let raf = 0;
+    const inUse = () =>
+      [0.3, 0.4, 0.5, 0.6, 0.7].some((x) =>
+        [28, 58].some((y) =>
+          document
+            .elementFromPoint(window.innerWidth * x, y)
+            ?.closest("main :is(button, input, select, label, [role=tab], [role=radio], [role=slider])"),
+        ),
+      );
     const onScroll = () => {
       if (raf) return;
       raf = requestAnimationFrame(() => {
@@ -57,7 +71,9 @@ export function SiteHeader() {
         setScrolled(y > 16);
         const delta = y - last;
         if (Math.abs(delta) > 6) {
-          setHidden(delta > 0 && y > 480);
+          up = delta < 0 ? up - delta : 0;
+          if (delta > 0 || y <= 480) setHidden(delta > 0 && y > 480);
+          else if (up > 260 || !inUse()) setHidden(false);
           last = y;
         }
       });
@@ -176,6 +192,18 @@ export function SiteHeader() {
 
   const isActive = (href: string) => pathname === href || pathname.startsWith(href + "/");
 
+  const first = () => {
+    const item = megaRef.current;
+    const bar = item?.closest(`.${styles.bar}`)?.getBoundingClientRect();
+    const list = listRef.current?.getBoundingClientRect();
+    if (item && bar && list) {
+      item.style.setProperty("--mega-x", `${bar.left - list.left}px`);
+      item.style.setProperty("--mega-w", `${bar.width}px`);
+      item.style.setProperty("--mega-shift", "0px");
+    }
+    setPeek((p) => p ?? (servicesMenu.flatMap((g) => g.items).find((x) => isActive(x.href)) ?? servicesMenu[0].items[0]).still);
+  };
+
   const flyout = {
     ref: megaRef,
     "data-off": megaOff || undefined,
@@ -183,6 +211,7 @@ export function SiteHeader() {
       if (e.pointerType === "touch") return;
       setMegaAt((v) => ({ ...v, pointer: true }));
       setMegaOff(false);
+      first();
     },
     onPointerLeave: () => setMegaAt((v) => ({ ...v, pointer: false })),
     onFocus: (e: React.FocusEvent<HTMLLIElement>) => {
@@ -192,6 +221,7 @@ export function SiteHeader() {
       if (back || e.currentTarget.contains(e.relatedTarget as Node)) return;
       setMegaAt((v) => ({ ...v, focus: true }));
       setMegaOff(false);
+      first();
     },
     onBlur: (e: React.FocusEvent<HTMLLIElement>) => {
       windowLeft.current = e.target === document.activeElement;
@@ -268,9 +298,14 @@ export function SiteHeader() {
                             <ul role="list">
                               {g.items.map((x) => (
                                 <li key={x.href}>
-                                  <Link href={x.href} className={styles.megaLink}>
-                                    <b>{x.label}</b>
-                                    {x.description && <span>{x.description}</span>}
+                                  <Link
+                                    href={x.href}
+                                    className={styles.megaLink}
+                                    aria-current={pathname === x.href ? "page" : undefined}
+                                    onPointerEnter={() => setPeek(x.still)}
+                                    onFocus={() => setPeek(x.still)}
+                                  >
+                                    {x.label}
                                   </Link>
                                 </li>
                               ))}
@@ -284,6 +319,7 @@ export function SiteHeader() {
                           <path d="M2 6h8M6.5 2.5 10 6 6.5 9.5" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" />
                         </svg>
                       </Link>
+                      {peek && <MenuPeek still={peek} />}
                     </div>
                   )}
                 </li>

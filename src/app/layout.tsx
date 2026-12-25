@@ -5,14 +5,17 @@ import { brand } from "@/config/brand";
 import "./globals.css";
 
 /* Inter, variable with an optical-size axis: text sizes get the text cut,
-   display sizes the tighter Display cut, automatically. */
+   display sizes the tighter Display cut, automatically. The stand-ins that
+   hold its place while it loads are in styles/base.css, one for each cut;
+   tokens.css calls the family by the name of this constant, "sans". */
 const sans = localFont({
   src: "../fonts/inter-latin-var.woff2",
   style: "normal",
   weight: "100 900",
   variable: "--font-inter",
   display: "swap",
-  fallback: ["ui-sans-serif", "system-ui", "-apple-system", "Segoe UI", "sans-serif"],
+  adjustFontFallback: false,
+  fallback: ["Text stand-in", "ui-sans-serif", "system-ui", "-apple-system", "Segoe UI", "sans-serif"],
 });
 
 /* Its italic, 80 KB for a handful of words: the same family, fetched only by

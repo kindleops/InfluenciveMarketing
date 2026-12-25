@@ -608,10 +608,10 @@
 .mega {
   position: absolute;
   top: calc(100% + 10px);
-  left: 50%;
-  width: min(1080px, calc(100vw - 2 * var(--gutter)));
-  translate: -50% 6px;
-  padding: 14px;
+  /* As wide as the bar and on its edges; the script says where that is. */
+  left: var(--mega-x, 50%);
+  width: var(--mega-w, min(1240px, calc(100vw - 2 * var(--gutter))));
+  translate: var(--mega-shift, -50%) 6px;
   border-radius: 24px;
   background: linear-gradient(160deg, rgb(40 40 58 / 0.94), rgb(16 16 24 / 0.95) 44%, rgb(12 12 18 / 0.96));
   -webkit-backdrop-filter: blur(28px) saturate(170%);
@@ -636,24 +636,25 @@
 .hasMenu:focus-within .mega {
   opacity: 1;
   visibility: visible;
-  translate: -50% 0;
+  translate: var(--mega-shift, -50%) 0;
   transition-delay: 60ms, 60ms, 0s;
 }
+/* Names only, on four even columns, and at the right the object that opens the page pointed at. */
 .megaInner {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 4px;
+  grid-template-columns: repeat(4, minmax(0, auto));
+  justify-content: space-between;
+  padding: 28px 20px 16px;
 }
 .megaCol {
-  padding: 12px 8px 8px;
-  border-radius: 14px;
+  min-width: 0;
 }
 .megaTitle {
   display: block;
   width: fit-content;
-  padding: 0 10px 8px;
+  padding: 0 12px 10px;
   transition: color 160ms;
-  font-size: 0.875rem;
+  font-size: 0.9375rem;
   color: var(--text-muted);
 }
 .megaTitle:hover,
@@ -662,57 +663,116 @@
 }
 .megaCol ul {
   display: grid;
-  gap: 1px;
   margin: 0;
   padding: 0;
   list-style: none;
 }
 .megaLink {
-  display: grid;
-  gap: 2px;
-  padding: 8px 10px;
+  display: flex;
+  align-items: center;
+  min-height: 38px;
+  padding: 0 12px;
   border-radius: 10px;
+  color: var(--text-primary);
+  font-size: 1.0625rem;
+  font-weight: 490;
+  letter-spacing: -0.018em;
+  white-space: nowrap;
   transition: background 160ms;
 }
 .megaLink:hover,
 .megaLink:focus-visible {
-  background: rgb(255 255 255 / 0.07);
+  background: rgb(255 255 255 / 0.08);
 }
-.megaLink b {
-  font-size: 0.9375rem;
-  font-weight: 520;
-  letter-spacing: -0.014em;
-  color: var(--text-primary);
+.megaLink:active {
+  background: rgb(255 255 255 / 0.14);
 }
-.megaLink span {
-  font-size: 0.8125rem;
-  line-height: 1.38;
-  color: var(--text-muted);
+/* The page on screen carries the dot its name has in the bar. */
+.megaLink[aria-current]::after {
+  content: "";
+  width: 4px;
+  height: 4px;
+  margin-left: 9px;
+  border-radius: 50%;
+  background: currentColor;
 }
 .megaFoot {
   display: flex;
   align-items: center;
-  justify-content: flex-end;
-  gap: 6px;
-  margin-top: 4px;
-  padding: 10px 14px 6px;
-  border-top: 1px solid var(--border-hairline);
-  font-size: 0.875rem;
+  gap: 8px;
+  width: fit-content;
+  min-height: 44px;
+  margin: 0 20px 14px;
+  padding: 0 12px;
+  font-size: 0.9375rem;
   color: var(--text-secondary);
+}
+.megaFoot svg {
+  transition: translate 240ms var(--ease-out);
 }
 .megaFoot:hover {
   color: var(--text-primary);
 }
+.megaFoot:hover svg {
+  translate: 3px 0;
+}
+.peek {
+  position: absolute;
+  inset: 0 0 0 auto;
+  width: 330px;
+  border-radius: 0 24px 24px 0;
+  overflow: hidden;
+  background: #0b0b11;
+  pointer-events: none;
+}
+.peek picture {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 360ms var(--ease-out);
+}
+.peek img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  scale: 1.05;
+  transition: scale 1100ms var(--ease-out);
+}
+.peek [data-show] {
+  z-index: 1;
+  opacity: 1;
+}
+.peek [data-show="now"] {
+  z-index: 2;
+}
+.peek [data-show] img {
+  scale: 1;
+}
+/* Room for the picture from a wide laptop up. */
+@media (min-width: 75em) {
+  .megaInner,
+  .megaFoot {
+    margin-right: 346px;
+  }
+}
+@media (max-width: 74.9375em) {
+  .peek {
+    display: none;
+  }
+}
 @media (prefers-reduced-motion: reduce) {
   .mega,
-  .chev {
+  .chev,
+  .megaFoot svg,
+  .peek picture,
+  .peek img {
     transition: none;
   }
 }
 .hasMenu[data-off] .mega {
   opacity: 0;
   visibility: hidden;
-  translate: -50% 6px;
+  translate: var(--mega-shift, -50%) 6px;
   transition-delay: 0s;
 }
 .hasMenu[data-off] .chev {
@@ -765,8 +825,14 @@
 
 /* Forced colors take the glass away: the bar stands on the page's own ground, and the logo takes the text color. */
 @media (forced-colors: active) {
-  .bar {
+  .bar,
+  .mega {
     background: Canvas;
+  }
+  .mega {
+    border: 1px solid CanvasText;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
   }
   .brand svg {
     color: CanvasText;

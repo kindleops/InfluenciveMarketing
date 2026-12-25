@@ -33,6 +33,26 @@ html.lenis body {
   overflow: clip;
 }
 
+/* What stands in the page until Inter has arrived: Arial, set to Inter's
+   width and height, so no line breaks anew when the letters change. Measured
+   on the 256 titles of the site; the text cut runs wider than the Display cut. */
+@font-face {
+  font-family: "Text stand-in";
+  src: local("Arial");
+  size-adjust: 105%;
+  ascent-override: 92.26%;
+  descent-override: 22.98%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Display stand-in";
+  src: local("Arial");
+  size-adjust: 99%;
+  ascent-override: 97.85%;
+  descent-override: 24.37%;
+  line-gap-override: 0%;
+}
+
 body {
   min-height: 100svh;
   background: var(--color-background);
@@ -248,7 +268,7 @@ html {
    it carries no second color. */
 .t-head,
 .t-statement {
-  font-family: var(--font-sans);
+  font-family: var(--font-display);
   font-optical-sizing: auto;
   color: var(--text-primary);
   text-wrap: balance;

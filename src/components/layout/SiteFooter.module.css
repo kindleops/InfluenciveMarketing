@@ -208,18 +208,19 @@
     outline-offset: 2px;
     border-radius: 6px;
   }
-  .fold {
-    interpolate-size: allow-keywords;
-  }
   .fold::details-content {
-    height: 0;
-    overflow: clip;
+    display: grid;
+    grid-template-rows: minmax(0, 0fr);
+    overflow-y: clip;
     transition:
-      height var(--dur-ui) var(--ease-out),
+      grid-template-rows var(--dur-ui) var(--ease-out),
       content-visibility var(--dur-ui) allow-discrete;
   }
   .fold[open]::details-content {
-    height: auto;
+    grid-template-rows: minmax(0, 1fr);
+  }
+  .fold > ul {
+    min-height: 0;
   }
   .col ul {
     grid-template-columns: repeat(auto-fill, minmax(9rem, 1fr));

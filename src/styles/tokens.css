@@ -57,6 +57,8 @@
 
   /* ---- Typography ----------------------------------------------------- */
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  /* From about 28px up the Display cut, narrower than the text cut: its own stand-in keeps a title on the lines it will have. */
+  --font-display: "sans", "Display stand-in", var(--font-sans);
   --font-mono: var(--font-geist-mono), ui-monospace, "SF Mono", Menlo, monospace;
   --font-serif: var(--font-editorial), "Iowan Old Style", "Times New Roman", serif;
   /* Long-form reading and report titles in the research publication. */

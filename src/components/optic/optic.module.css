@@ -165,7 +165,7 @@
 .sub {
   margin: 0;
   color: var(--ink);
-  font-family: var(--font-sans);
+  font-family: var(--font-display);
   font-optical-sizing: auto;
   text-wrap: balance;
 }
@@ -198,6 +198,7 @@
   font-weight: 530;
   line-height: 1.3;
   letter-spacing: -0.017em;
+  font-family: var(--font-sans);
 }
 .lede {
   max-width: 24em;
@@ -500,7 +501,11 @@
 @media (max-width: 43.6875em) and (scripting: enabled) {
   .areas > li:has(> .areaButton) {
     display: grid;
+    grid-template-rows: auto minmax(0, 1fr);
     padding-block: 0;
+  }
+  .areas > li:has(> .areaButton):not([data-open]) {
+    grid-template-rows: auto minmax(0, 0fr);
   }
   .areas > li:has(> .areaButton) > h3 {
     display: flex;
@@ -527,18 +532,38 @@
   .areas > li[data-open] > .areaButton svg {
     transform: rotate(45deg);
   }
+  .areaButton:active svg {
+    color: var(--ink);
+  }
   .areas > li:has(> .areaButton) > p {
+    min-height: 0;
+    overflow-y: clip;
     margin-top: 0;
     padding-bottom: 1.4rem;
   }
   .areas > li:has(> .areaButton):not([data-open]) > p {
-    display: none;
+    padding-bottom: 0;
+    visibility: hidden;
+  }
+}
+@media (max-width: 43.6875em) and (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  .areas > li:has(> .areaButton) {
+    transition: grid-template-rows var(--m-interface) var(--e-settle);
+  }
+  .areas > li:has(> .areaButton) > p {
+    transition: padding-bottom var(--m-interface) var(--e-settle);
+  }
+  .areas > li:has(> .areaButton):not([data-open]) > p {
+    transition:
+      padding-bottom var(--m-interface) var(--e-settle),
+      visibility 0s linear var(--m-interface);
   }
 }
 
 /* ---- Questions ----------------------------------------------------------- */
 .ask {
   border-top: 1px solid var(--line);
+  transition: border-color var(--m-micro) var(--e-fade);
 }
 .ask:last-child {
   border-bottom: 1px solid var(--line);
@@ -566,10 +591,24 @@
   width: 14px;
   height: 14px;
   color: var(--ink-3);
-  transition: transform var(--m-interface) var(--e-settle);
+  transition:
+    transform var(--m-interface) var(--e-settle),
+    color var(--m-micro) var(--e-fade);
 }
 .ask[open] summary svg {
   transform: rotate(45deg);
+}
+/* The row answers a hand before it opens: its line and its sign step forward. */
+@media (hover: hover) {
+  .ask:has(> summary:hover) {
+    border-top-color: color-mix(in oklab, var(--ink) 52%, transparent);
+  }
+  .ask summary:hover svg {
+    color: var(--ink);
+  }
+}
+.ask summary:active {
+  opacity: 0.68;
 }
 .ask p {
   max-width: 62ch;
@@ -578,6 +617,25 @@
   color: var(--ink-2);
   font-size: var(--t-body);
   line-height: 1.6;
+}
+/* An answer comes out from under its question, and what stands below makes room for it. */
+.ask::details-content {
+  display: grid;
+  grid-template-rows: minmax(0, 0fr);
+  overflow-y: clip;
+}
+.ask[open]::details-content {
+  grid-template-rows: minmax(0, 1fr);
+}
+.ask > p {
+  min-height: 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ask::details-content {
+    transition:
+      grid-template-rows var(--m-interface) var(--e-settle),
+      content-visibility var(--m-interface) allow-discrete;
+  }
 }
 .asks {
   grid-column: 6 / -1;
@@ -624,8 +682,31 @@
   .fold[data-open="true"] .foldHead svg {
     transform: rotate(45deg);
   }
-  .fold:not([data-open="true"]) .foldBody {
-    display: none;
+  .foldHead > button:active svg {
+    color: var(--ink);
+  }
+  .foldBody {
+    display: grid;
+    grid-template-rows: minmax(0, 1fr);
+  }
+  .foldBody > div {
+    min-width: 0;
+    min-height: 0;
+    overflow-y: clip;
+  }
+  .fold:not([data-open="true"]) > .foldBody {
+    grid-template-rows: minmax(0, 0fr);
+    visibility: hidden;
+  }
+}
+@media (max-width: 43.6875em) and (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  .foldBody {
+    transition: grid-template-rows var(--m-interface) var(--e-settle);
+  }
+  .fold:not([data-open="true"]) > .foldBody {
+    transition:
+      grid-template-rows var(--m-interface) var(--e-settle),
+      visibility 0s linear var(--m-interface);
   }
 }
 
@@ -839,6 +920,7 @@
   }
 }
 @media (prefers-reduced-motion: reduce) {
+  .ask,
   .ask summary svg,
   .foldHead svg,
   .link,

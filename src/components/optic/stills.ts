@@ -254,6 +254,17 @@ const SERIES: Record<string, Omit<Photograph, "still">> = {
     rise: 22,
     shift: 4,
   },
+  "home-services-copper": {
+    alt: "A copper pipe turns a corner into a brass valve whose steel lever is engraved “Water heater”; below the fresh solder hangs one drop of water with peach light in it.",
+    light: "night",
+    rise: 29,
+  },
+  "saas-key": {
+    alt: "The left end of a dark keyboard, seen very close: among satin black keys one wide key glows peach from within, engraved with the word “Release”.",
+    light: "night",
+    rise: 23,
+    shift: 10,
+  },
   "ecommerce-vase": {
     light: "morning",
     alt: "A hand-thrown vase in blue-green glaze over bare clay, with a peach tag that reads Tide. Behind it stands the open carton it ships in, and the Hollowfield packing slip: Tide vase, $68.00.",

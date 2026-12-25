@@ -209,7 +209,8 @@ export function CommandPalette() {
                   aria-selected={i === active}
                   data-i={i}
                   className={s.row}
-                  onMouseEnter={() => setActive(i)}
+                  // A list that opens under a resting mouse is not being pointed at.
+                  onPointerMove={(e) => (e.movementX || e.movementY) && i !== active && setActive(i)}
                   onClick={() => go(h)}
                 >
                   {i === active && <motion.span layoutId="palette-lens" className={s.lens} transition={{ type: "spring", stiffness: 500, damping: 38 }} />}

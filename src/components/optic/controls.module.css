@@ -53,7 +53,13 @@
   background: var(--ctl-bead);
   box-shadow: var(--ctl-seat);
   transform: translateX(calc(var(--at) * 100%));
-  transition: transform 620ms var(--e-spring, cubic-bezier(0.3, 1.3, 0.5, 1));
+  transition:
+    transform 620ms var(--e-spring, cubic-bezier(0.3, 1.3, 0.5, 1)),
+    scale 150ms var(--e-fade, ease);
+}
+/* A press reaches the bead before the word is chosen. */
+.segments:has(.segment:active)::before {
+  scale: 0.975;
 }
 .segments[data-wide] {
   display: grid;
@@ -69,12 +75,35 @@
   white-space: nowrap;
   transition: color 220ms var(--e-fade, ease);
 }
-.segment:hover {
+.segment:hover,
+.segment:active {
   color: var(--ink);
 }
 .segment[aria-checked="true"],
 .segment[aria-selected="true"] {
   color: var(--ctl-bead-ink);
+}
+
+/* With text twice its size on a phone the words stand under each other, and the bead moves down the list. */
+@media (max-width: 18em) {
+  .segments {
+    grid-template-columns: minmax(0, 1fr);
+    grid-auto-rows: 1fr;
+    width: 100%;
+    border-radius: 26px;
+  }
+  .segments::before {
+    inset: 4px 4px auto;
+    width: auto;
+    height: calc((100% - 8px) / var(--n));
+    border-radius: 22px;
+    transform: translateY(calc(var(--at) * 100%));
+  }
+  .segment {
+    padding-block: 0.6em;
+    line-height: 1.25;
+    white-space: normal;
+  }
 }
 
 /* ---- Slider --------------------------------------------------------------- */
@@ -148,8 +177,21 @@
   border-radius: 50%;
   background: var(--ctl-bead);
   box-shadow: var(--ctl-seat);
+  transition: scale 420ms var(--e-spring, ease);
+}
+/* The bead rises a little toward the pointer, and comes up fully when it is taken. */
+@media (hover: hover) {
+  .slider input:hover::-webkit-slider-thumb {
+    scale: 1.07;
+  }
+  .slider input:hover::-moz-range-thumb {
+    scale: 1.07;
+  }
 }
 .slider input:active::-webkit-slider-thumb {
+  scale: 1.14;
+}
+.slider input:active::-moz-range-thumb {
   scale: 1.14;
 }
 .slider input:focus-visible {
@@ -230,6 +272,13 @@
 }
 .choice input[type="checkbox"]::before {
   border-radius: 5px;
+}
+/* Before it is chosen, a glimpse of the bead that would drop in. */
+@media (hover: hover) {
+  .choice:hover input:not(:checked)::before {
+    opacity: 0.32;
+    scale: 0.5;
+  }
 }
 .choice input:checked::before {
   opacity: 1;
@@ -368,7 +417,17 @@
   border-radius: 50%;
   background: var(--ctl-bead);
   box-shadow: var(--ctl-seat);
-  transition: transform 520ms var(--e-spring, ease);
+  transition:
+    transform 520ms var(--e-spring, ease),
+    scale 150ms var(--e-fade, ease);
+}
+@media (hover: hover) {
+  .switch:hover input::before {
+    opacity: 0.3;
+  }
+}
+.switch:active input::after {
+  scale: 0.94;
 }
 .switch input:checked::before {
   opacity: 0.85;
@@ -414,6 +473,12 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .slider input::-webkit-slider-thumb {
+    transition: none;
+  }
+  .slider input::-moz-range-thumb {
+    transition: none;
+  }
   .segments::before,
   .choice input::before,
   .field::after,

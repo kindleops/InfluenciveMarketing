@@ -10,52 +10,52 @@ export const primaryNav: NavItem[] = [
   { label: "About", href: "/about", description: "Who we are" },
 ];
 
-/** The Services flyout: the three pillars, in the order they stack. */
-export const servicesMenu: { title: string; href: string; items: NavItem[] }[] = [
+/** The Services flyout: the three pillars, in the order they stack, and the systems made of them. `still` is the object that opens the page (public/optic/menu). */
+export const servicesMenu: { title: string; href: string; items: (NavItem & { still: string })[] }[] = [
   {
     title: "Build",
     href: "/build",
     items: [
-      { label: "Web app development", href: "/services/web-app-development", description: "SaaS products, portals, internal tools" },
-      { label: "Front-end development", href: "/services/frontend-development", description: "React and Next.js interfaces" },
-      { label: "Back-end & APIs", href: "/services/backend-development", description: "APIs, data, jobs and integrations" },
-      { label: "Web design", href: "/services/web-design", description: "Marketing sites that convert" },
-      { label: "Branding", href: "/services/branding", description: "Identity systems that hold up in use" },
+      { label: "Web app development", href: "/services/web-app-development", still: "web-app-dock" },
+      { label: "Front-end development", href: "/services/frontend-development", still: "frontend-button" },
+      { label: "Back-end & APIs", href: "/services/backend-development", still: "backend-glass" },
+      { label: "Web design", href: "/services/web-design", still: "web-design-caret" },
+      { label: "Branding", href: "/services/branding", still: "branding-funnel" },
     ],
   },
   {
     title: "Automate",
     href: "/automate",
     items: [
-      { label: "AI automation", href: "/services/ai-automation", description: "Agents and workflows across the business" },
-      { label: "AI agent development", href: "/services/ai-agent-development", description: "Agents that use your tools, with guardrails" },
-      { label: "Workflow automation", href: "/services/workflow-automation", description: "n8n, Make or custom code, monitored" },
-      { label: "Custom AI & LLM apps", href: "/services/custom-ai-development", description: "Retrieval, chat and AI features" },
-      { label: "Automation examples", href: "/automations", description: "Real tools, flows played end to end" },
+      { label: "AI automation", href: "/services/ai-automation", still: "ai-invoice" },
+      { label: "AI agent development", href: "/services/ai-agent-development", still: "agent-badge" },
+      { label: "Workflow automation", href: "/services/workflow-automation", still: "workflow-tube" },
+      { label: "Custom AI & LLM apps", href: "/services/custom-ai-development", still: "custom-ai-binders" },
+      { label: "Automation examples", href: "/automations", still: "automate-cards" },
     ],
   },
   {
     title: "Grow",
     href: "/grow",
     items: [
-      { label: "SEO", href: "/services/seo" },
-      { label: "Local SEO", href: "/services/local-seo" },
-      { label: "Paid media", href: "/services/paid-media" },
-      { label: "Conversion optimization", href: "/services/cro" },
-      { label: "Marketing automation", href: "/services/marketing-automation" },
-      { label: "Email marketing", href: "/services/email-marketing" },
-      { label: "Social media", href: "/services/social-media" },
-      { label: "Content marketing", href: "/services/content-marketing" },
-      { label: "Marketing analytics", href: "/services/marketing-analytics" },
+      { label: "SEO", href: "/services/seo", still: "seo-drawer" },
+      { label: "Local SEO", href: "/services/local-seo", still: "local-town" },
+      { label: "Paid media", href: "/services/paid-media", still: "paid-lightbox" },
+      { label: "Conversion optimization", href: "/services/cro", still: "cro-crowd" },
+      { label: "Marketing automation", href: "/services/marketing-automation", still: "automation-pigeonholes" },
+      { label: "Email marketing", href: "/services/email-marketing", still: "email-letters" },
+      { label: "Social media", href: "/services/social-media", still: "social-contacts" },
+      { label: "Content marketing", href: "/services/content-marketing", still: "content-manuscript" },
+      { label: "Marketing analytics", href: "/services/marketing-analytics", still: "analytics-prism" },
     ],
   },
   {
     title: "Systems",
     href: "/solutions",
     items: [
-      { label: "Business systems", href: "/solutions", description: "Complete systems from inquiry to reporting" },
-      { label: "Managed services", href: "/managed-services", description: "Monitored, maintained, improved every month" },
-      { label: "Project Architect", href: "/architect", description: "Scope a project in a few questions" },
+      { label: "Business systems", href: "/solutions", still: "build-joint" },
+      { label: "Managed services", href: "/managed-services", still: "managed-watchclock" },
+      { label: "Project Architect", href: "/architect", still: "architect-cyanotype" },
     ],
   },
 ];

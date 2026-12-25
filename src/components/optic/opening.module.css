@@ -18,7 +18,9 @@
   overflow: hidden;
 }
 .still,
+/* A picture that does not arrive leaves an empty ground, not a line of its description across the screen. */
 .still img {
+  color: transparent;
   display: block;
   width: 100%;
   height: 100%;

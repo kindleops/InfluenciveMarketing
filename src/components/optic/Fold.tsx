@@ -54,7 +54,7 @@ export function Fold({ id, title, className = "", section = "", bare, children }
         dangerouslySetInnerHTML={{ __html: arrive(id) }}
       />
       <div id={`${id}-body`} className={o.foldBody}>
-        {children}
+        <div>{children}</div>
       </div>
     </Tag>
   );
