@@ -187,3 +187,17 @@
     display: block;
   }
 }
+/* On a tablet a path and what it led to share a line. */
+@container scene (min-width: 400px) and (max-width: 660px) and (min-height: 540px) {
+  .paths li {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 4px 10px;
+  }
+  .paths li:last-child {
+    padding-bottom: 0;
+    border-bottom: 0;
+  }
+}

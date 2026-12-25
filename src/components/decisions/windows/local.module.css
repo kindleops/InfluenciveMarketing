@@ -339,6 +339,9 @@
 }
 /* An upright tablet shows the whole profile under its review. */
 @container scene (min-width: 601px) and (max-width: 760px) and (min-height: 540px) {
+  .pRow {
+    padding-block: 7px;
+  }
   .profile .pRow:nth-child(n + 4) {
     display: grid;
   }

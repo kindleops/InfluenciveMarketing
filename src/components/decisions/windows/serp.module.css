@@ -136,7 +136,7 @@
 }
 .results li[data-target] .result {
   box-shadow: inset 2px 0 0 #1a3fb0;
-  padding-left: 12px;
+  padding-left: 14px;
   margin-left: -14px;
 }
 .up {
@@ -263,11 +263,13 @@
 .trFacts {
   margin: 6px 0 0;
 }
+/* A long address takes a line of its own under its name. */
 .trFacts > div {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
+  gap: 2px 8px;
   padding: 7px 0 0;
   margin-top: 7px;
   border-top: 1px solid #ecebe7;
@@ -277,7 +279,7 @@
   color: var(--soft);
 }
 .trFacts dd {
-  margin: 0;
+  margin: 0 0 0 auto;
   display: grid;
   justify-items: end;
   min-width: 0;
@@ -286,7 +288,6 @@
   grid-area: 1 / 1;
 }
 .trFacts code {
-  max-width: 150px;
   font-family: var(--font-mono);
   font-size: 0.75rem;
   line-height: 1.35;
@@ -294,6 +295,16 @@
   text-align: right;
 }
 
+/* A page without the tracker is one column of results, and it stands in the middle of its window. */
+@container scene (min-width: 761px) {
+  .app:not(:has(.tracker)) :is(.top, .body) {
+    grid-template-columns: minmax(0, 1fr);
+    padding-inline: calc(50% - 300px);
+  }
+  .app:not(:has(.tracker)) .query {
+    max-width: none;
+  }
+}
 @container scene (max-width: 640px) {
   /* A row holds the site, a title and one line of snippet whole: the rows
      clip (the climb moves them by --rowh), so nothing may run past one. */

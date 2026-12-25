@@ -42,10 +42,16 @@
     --st-aside: 264px;
   }
 }
+/* A narrower window takes more lines for the same words, so it is a little taller. */
+@media (min-width: 721px) and (max-width: 1179px) {
+  .stage {
+    --st-h: 492px;
+  }
+}
 /* An upright tablet has the height for the whole of a window. */
 @media (min-width: 721px) and (max-width: 979px) and (min-height: 1000px) {
   .stage {
-    --st-h: 580px;
+    --st-h: 596px;
   }
 }
 @media (max-width: 720px) {

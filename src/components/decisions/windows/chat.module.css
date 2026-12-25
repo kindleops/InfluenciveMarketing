@@ -28,12 +28,12 @@
   padding: 4px 8px;
   font-size: 0.75rem;
 }
+/* A long channel name goes on under its first letter. */
 .chan {
-  padding: 4px 8px;
+  padding: 4px 8px 4px 19px;
   border-radius: 6px;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  line-height: 1.35;
+  text-indent: -11px;
 }
 .chan[data-on] {
   background: #1164a3;

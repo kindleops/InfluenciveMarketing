@@ -250,6 +250,18 @@
     border-top: 1px solid #ebebeb;
     border-right: 0;
   }
+  .kpis {
+    flex: none;
+  }
+  /* The list runs on past the foot of the window, as a long page does. */
+  .cards {
+    grid-auto-rows: max-content;
+    gap: 8px;
+  }
+  .card {
+    gap: 6px;
+    padding-block: 10px;
+  }
   .card[data-list] {
     display: flex;
   }

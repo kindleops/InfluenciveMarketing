@@ -56,7 +56,12 @@
   font-weight: 400;
   color: var(--soft);
 }
+/* The steps share the height, so the line that joins them runs its length. */
 .list {
+  display: grid;
+  flex: 1;
+  grid-auto-rows: minmax(min-content, 1fr);
+  min-height: 0;
   margin: 0;
   padding: 4px 0;
   list-style: none;
@@ -259,13 +264,6 @@
   }
   .fields > div {
     grid-template-columns: 132px minmax(0, 1fr);
-  }
-  /* The steps share the height, so the line that joins them runs its length. */
-  .list {
-    display: grid;
-    flex: 1;
-    grid-auto-rows: minmax(min-content, 1fr);
-    min-height: 0;
   }
 }
 @container scene (max-width: 860px) {
