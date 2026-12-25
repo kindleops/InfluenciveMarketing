@@ -38,7 +38,7 @@ export function Hero({
         <Crumbs trail={[{ name: "Home", path: "/" }, ...crumbs]} />
         <div className={s.head}>
           <h1 id={id} className={s.h1} data-length={lengthOf(whole ? title[0] : title.join(" "))}>
-            <span className={s.line}>{keepWhole(title[0])}</span> <span className={whole ? s.deck : s.line}>{title[1]}</span>
+            <span className={s.line}>{whole ? sentence(title[0]) : keepWhole(title[0])}</span> <span className={whole ? s.deck : s.line}>{sentence(title[1])}</span>
           </h1>
           <div className={s.way}>
             <p className={s.lead}>{lead}</p>
@@ -79,6 +79,20 @@ function lengthOf(t: string): "short" | "mid" | "long" {
   const words = t.split(" ");
   const widest = Math.min(...words.slice(1).map((_, i) => Math.max(words.slice(0, i + 1).join(" ").length, words.slice(i + 1).join(" ").length)));
   return widest <= 23 ? "mid" : "long";
+}
+
+/** The line break ends a headline for the eye; the period is there for speech and for a copy of the text. */
+function sentence(t: string): ReactNode {
+  const words = t.trim();
+  if (!words.endsWith(".") || words.endsWith("..")) return keepWhole(t);
+  return (
+    <>
+      {keepWhole(words.slice(0, -1))}
+      <span className="sr-only">
+        <span>.</span>
+      </span>
+    </>
+  );
 }
 
 /** Keeps hyphenated words (multi-location) from breaking at the hyphen; the text is unchanged. */
