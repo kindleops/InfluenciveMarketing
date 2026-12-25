@@ -98,6 +98,8 @@
 }
 /* The industry's photograph, at the head of the offer: beside the words where there is room, under them on a phone. */
 .lit {
+  /* The picture lies behind the words and before the room's own ground. */
+  isolation: isolate;
   overflow: clip;
 }
 .key {
