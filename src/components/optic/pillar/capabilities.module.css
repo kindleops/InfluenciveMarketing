@@ -1,4 +1,4 @@
-/* The twelve, as a table: a name large enough to read across the room, and what is in it. */
+/* The title is a question in quotation marks, a little smaller than other titles; the close keeps to it. */
 .way h1,
 .close h2 {
   font-size: min(calc(clamp(2.75rem, 1.4rem + 4vw, 5.75rem) * var(--loose, 1)), 13.2vw);
@@ -9,6 +9,7 @@
     display: none;
   }
 }
+/* The twelve, as a table: a name large enough to read across the room, and what is in it. */
 .table {
   margin: clamp(1.75rem, 1.2rem + 2vw, 3rem) 0 0;
   padding: 0;
