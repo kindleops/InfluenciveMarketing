@@ -80,11 +80,17 @@
     position: absolute;
     inset: 0;
   }
-  /* Past the width of the picture it keeps to the right, and its own ground carries on to the left. */
+  /* On a wide screen the picture begins where the words do, so its quiet part stays under them; its own ground carries on to the left. */
   .still {
     position: absolute;
-    inset: 0 0 0 auto;
-    width: min(100%, 132rem);
+    inset: 0 0 0 max(0px, (100% - var(--wide)) / 2 - var(--edge));
+  }
+  .still,
+  .still img {
+    width: auto;
+  }
+  .still img {
+    min-width: 100%;
   }
   .still img {
     object-position: 100% 50%;
@@ -102,8 +108,12 @@
     justify-content: flex-start;
     padding-top: calc(var(--header-h) + clamp(2.5rem, 9vh, 6rem));
   }
+  /* The quiet part of the picture is 38 of its 100 parts wide. */
   .words > * {
-    max-width: 40vw;
+    max-width: min(36vw, 40rem);
+  }
+  .words > .lead {
+    max-width: min(29vw, 21em);
   }
   .note {
     position: absolute;

@@ -1,7 +1,8 @@
 import Link from "next/link";
 import { CustomAiDemo } from "@/components/bench/eng/custom-ai/Demo";
 import env from "../../material/environments.module.css";
-import { Shell } from "../minds/Shell";
+import { Page } from "@/components/kit/Kit";
+import { DisciplinePage } from "@/components/optic/DisciplinePage";
 import { CustomAi } from "./CustomAi";
 import s from "./page.module.css";
 
@@ -25,53 +26,56 @@ const DEPENDS: Part[] = [
 
 export function CustomAiPage() {
   return (
-    <Shell
+    <DisciplinePage
       slug="custom-ai-development"
       h1="Models built on your data and tested before launch"
       lead="Assistants and search that answer from your own documents, respect who may read what, and are scored on your own questions before anyone depends on them."
       aside={{ label: "Try the access rules", href: "#access" }}
+      watch={{ title: "An answer, and the page it came from", lead: "A technician asks in plain words. The reply cites the manual, and the same questions are scored before every release." }}
       demo={<CustomAiDemo />}
       close={{ title: "What do people keep asking?", lead: "Tell us where the answers live. We reply with how we would ground and test it." }}
     >
-      <CustomAi />
-      <section className={`${env.nightfall} ${s.work}`} id="scope" aria-labelledby="scope-title">
-        <div className={s.wrap}>
-          <h2 id="scope-title">
-            Three parts are in every build. <em>Three depend on yours.</em>
-          </h2>
-          <ul className={s.always} role="list">
-            {ALWAYS.map((p) => (
-              <li key={p.title}>
-                <h3>{p.title}</h3>
-                <p>{p.text}</p>
-                <p className={s.items}>{p.items}</p>
-              </li>
-            ))}
-          </ul>
-          <ul className={s.depends} role="list">
-            {DEPENDS.map((p) => (
-              <li key={p.title}>
-                <h3>{p.title}</h3>
-                <p>{p.text}</p>
-                <p className={s.items}>{p.items}</p>
-              </li>
-            ))}
-          </ul>
-          <div className={s.end}>
-            <p className={s.order}>Retrieval and prompting first. Fine-tuning only where a test set shows it earns its cost.</p>
-            <div>
-              <h3>Not the right fit if you want</h3>
-              <ul role="list">
-                <li>A model that is right every time with no review.</li>
-                <li>Source documents that are missing, contradictory or badly out of date.</li>
-                <li>
-                  An agent that takes actions in your systems. That is <Link href="/services/ai-agent-development">agent development</Link>.
+      <Page>
+        <CustomAi />
+        <section className={`${env.nightfall} ${s.work}`} id="scope" aria-labelledby="scope-title">
+          <div className={s.wrap}>
+            <h2 id="scope-title">
+              Three parts are in every build. <em>Three depend on yours.</em>
+            </h2>
+            <ul className={s.always} role="list">
+              {ALWAYS.map((p) => (
+                <li key={p.title}>
+                  <h3>{p.title}</h3>
+                  <p>{p.text}</p>
+                  <p className={s.items}>{p.items}</p>
                 </li>
-              </ul>
+              ))}
+            </ul>
+            <ul className={s.depends} role="list">
+              {DEPENDS.map((p) => (
+                <li key={p.title}>
+                  <h3>{p.title}</h3>
+                  <p>{p.text}</p>
+                  <p className={s.items}>{p.items}</p>
+                </li>
+              ))}
+            </ul>
+            <div className={s.end}>
+              <p className={s.order}>Retrieval and prompting first. Fine-tuning only where a test set shows it earns its cost.</p>
+              <div>
+                <h3>Not the right fit if you want</h3>
+                <ul role="list">
+                  <li>A model that is right every time with no review.</li>
+                  <li>Source documents that are missing, contradictory or badly out of date.</li>
+                  <li>
+                    An agent that takes actions in your systems. That is <Link href="/services/ai-agent-development">agent development</Link>.
+                  </li>
+                </ul>
+              </div>
             </div>
           </div>
-        </div>
-      </section>
-    </Shell>
+        </section>
+      </Page>
+    </DisciplinePage>
   );
 }
