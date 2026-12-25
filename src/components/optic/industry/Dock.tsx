@@ -6,8 +6,11 @@ import d from "./dock.module.css";
 /*
  * The parts of a long page and the way to start, on one dark strip at the
  * foot of a wide screen. It comes once the opening is behind the reader and
- * leaves for the instrument (whose controls are down there) and the close.
+ * steps aside for whatever is worked by hand down there: the instruments, the
+ * price sheet, folds, questions and links, the footer, and the keyboard.
  */
+const IN_THE_WAY = "[data-instrument], [data-demo], [data-page-close], details, #model, #faq, #questions, #related";
+
 export function Dock({ parts, href }: { parts: { id: string; label: string }[]; href: string }) {
   const root = useRef<HTMLElement>(null);
   const [at, setAt] = useState<string>();
@@ -21,7 +24,15 @@ export function Dock({ parts, href }: { parts: { id: string; label: string }[]; 
     const opening = page.querySelector("section");
     const inTheWay = new Set<Element>();
     let past = false;
-    const tell = () => setShown(past && !inTheWay.size);
+    let keyboard = false;
+    const tell = () => setShown(past && !keyboard && !inTheWay.size);
+    const focus = () => {
+      const f = document.activeElement;
+      keyboard = !!f && page.contains(f) && !root.current?.contains(f) && f.matches(":focus-visible");
+      tell();
+    };
+    page.addEventListener("focusin", focus);
+    page.addEventListener("focusout", focus);
     const top = new IntersectionObserver(([e]) => {
       past = !e.isIntersecting && e.boundingClientRect.top < 0;
       tell();
@@ -34,8 +45,13 @@ export function Dock({ parts, href }: { parts: { id: string; label: string }[]; 
       },
       { rootMargin: "-82% 0px 0px 0px" },
     );
-    page.querySelectorAll("[data-instrument], [data-demo], [data-page-close]").forEach((e) => foot.observe(e));
-    return () => [reading, top, foot].forEach((x) => x.disconnect());
+    page.querySelectorAll(IN_THE_WAY).forEach((e) => foot.observe(e));
+    document.querySelectorAll("footer").forEach((e) => !page.contains(e) && foot.observe(e));
+    return () => {
+      [reading, top, foot].forEach((x) => x.disconnect());
+      page.removeEventListener("focusin", focus);
+      page.removeEventListener("focusout", focus);
+    };
   }, [parts]);
 
   return (

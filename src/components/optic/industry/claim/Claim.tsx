@@ -46,7 +46,7 @@ const ACT: Act[] = [
 type Wording = "draft" | "holds";
 
 export function Claim() {
-  const film = useFilm("claim", ACT, { opening: "finished", starts: 0.5 });
+  const film = useFilm("claim-film", ACT, { opening: "finished", starts: 0.5 });
   const [hand, setHand] = useState<Wording[]>();
   const said = (i: number): Wording | "struck" =>
     !film.playing && hand

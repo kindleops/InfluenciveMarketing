@@ -140,27 +140,33 @@ export const SERIES: Record<string, Omit<Photograph, "still">> = {
   },
   "compare-agency-vs-freelancers": {
     light: "night",
-    alt: "",
+    alt: "A copper knife switch on a porcelain base, its handle upright between two brass plates engraved “Agency” and “Freelancers”.",
+    rise: 13,
   },
   "compare-agency-vs-in-house": {
     light: "night",
-    alt: "",
+    alt: "A copper knife switch on a porcelain base, its handle upright between two brass plates engraved “Agency” and “In-house”.",
+    rise: 12,
   },
   "compare-fractional-cmo-vs-agency": {
     light: "night",
-    alt: "",
+    alt: "A copper knife switch on a porcelain base, its handle upright between two brass plates engraved “Fractional CMO” and “Agency”.",
+    rise: 14,
   },
   "compare-full-service-vs-specialist-agency": {
     light: "night",
-    alt: "",
+    alt: "A copper knife switch on a porcelain base, its handle upright between two brass plates engraved “Full-service” and “Specialist”.",
+    rise: 23,
   },
   "compare-retainer-vs-project": {
     light: "night",
-    alt: "",
+    alt: "A copper knife switch on a porcelain base, its handle upright between two brass plates engraved “Retainer” and “Project”.",
+    rise: 13,
   },
   "compare-seo-vs-ppc": {
     light: "night",
-    alt: "",
+    alt: "A copper knife switch on a porcelain base, its handle upright between two brass plates engraved “SEO” and “PPC”.",
+    rise: 14,
   },
   "alternatives-diy-website-builders": {
     light: "night",

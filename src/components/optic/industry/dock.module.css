@@ -82,5 +82,11 @@
 @media (forced-colors: active) {
   .dock {
     border: 1px solid CanvasText;
+    background: Canvas;
+  }
+  .dock > a {
+    border: 1px solid ButtonText;
+    background: ButtonFace;
+    color: ButtonText;
   }
 }
