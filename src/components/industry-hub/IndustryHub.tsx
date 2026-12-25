@@ -2,8 +2,10 @@ import Link from "next/link";
 import type { CSSProperties } from "react";
 import { FilmOpening } from "@/components/optic/FilmOpening";
 import { Close, Onward, Optic, Questions, Room } from "@/components/optic/Optic";
+import { Still } from "@/components/optic/Opening";
 import { Dock } from "@/components/optic/industry/Dock";
 import o from "@/components/optic/optic.module.css";
+import { INDUSTRY_STILL, photograph } from "@/components/optic/stills";
 import { fullOffer, serviceLink } from "./links";
 import { OfferCard, type OfferWhere } from "./OfferCard";
 import { ServiceMap } from "./ServiceMap";
@@ -17,9 +19,10 @@ import s from "./hub.module.css";
  *     a business of the industry.
  *  2. How the services connect, through the industry's own artefact at life
  *     size.
- *  3. The offer as an index in large type: every published service under the
- *     stage of the customer's year it serves, each linking on and pointing
- *     back to the moment of the map that shows it (./OfferCard.tsx).
+ *  3. The offer, headed by the industry's photograph: an index in large type,
+ *     every published service under the stage of the customer's year it
+ *     serves, each linking on and pointing back to the moment of the map
+ *     that shows it (./OfferCard.tsx).
  *  4. Questions, the links the page owes, and the close.
  *
  * Everything industry-specific comes from the definition (./types.ts).
@@ -47,6 +50,7 @@ export function IndustryHubPage({ def, path, faqs, onward }: Props) {
     view: mo.view,
     links: mo.services.map((svc) => serviceLink(svc, def.industry)).map((l) => ({ href: l.href, name: l.name })),
   }));
+  const photo = photograph(INDUSTRY_STILL[def.industry]);
   const offer = fullOffer(def.offer.groups, def.industry);
   // Which moment of the map shows each service, for the way back to it from the offer.
   const where: OfferWhere = Object.fromEntries(def.moments.flatMap((mo) => mo.services.map((svc) => [svc, { id: mo.id, label: mo.label }])));
@@ -70,7 +74,7 @@ export function IndustryHubPage({ def, path, faqs, onward }: Props) {
         </div>
       </Room>
 
-      <Room id="offer" tight aria-labelledby="offer-title">
+      <Room id="offer" tight className={photo ? s.lit : undefined} aria-labelledby="offer-title">
         <div className={o.wrap}>
           <OfferCard where={where}>
             <header className={s.head}>
@@ -78,6 +82,7 @@ export function IndustryHubPage({ def, path, faqs, onward }: Props) {
                 {def.offer.title}
               </h2>
               <p className={o.lede}>{def.offer.lead}</p>
+              {photo && <Still still={photo.still} alt={photo.alt} className={s.key} />}
             </header>
             {offer.map((g, i) => (
               <div key={g.title} className={s.group} style={{ "--i": i } as CSSProperties}>
