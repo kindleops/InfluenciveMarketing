@@ -55,8 +55,8 @@ type OpeningProps = {
   place?: "middle" | "low" | "high";
   id?: string;
   title: ReactNode;
-  /** How long a line of the title may get, in ch. */
-  measure?: number;
+  /** How long a line of the title may get, in ch: everywhere, or upright and then beside the picture. */
+  measure?: number | [number, number];
   lead: ReactNode;
   trail?: { name: string; path: string }[];
   href: string;
@@ -78,7 +78,7 @@ export function Opening({ still, alt, light = "night", shift, drop, place = "mid
       </div>
       <div className={`${o.wrap} ${s.words}`}>
         {trail && <Crumbs trail={trail} />}
-        <h1 id={id} className={`${o.display} ${s.title}`} style={{ maxWidth: `${measure}ch` }}>
+        <h1 id={id} className={`${o.display} ${s.title}`} style={{ "--measure": `${[measure].flat()[0]}ch`, "--beside": `${[measure].flat().at(-1)}ch` } as CSSProperties}>
           {title}
         </h1>
         <p className={`${o.lede} ${s.lead}`}>{lead}</p>

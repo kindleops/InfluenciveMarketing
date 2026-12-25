@@ -323,7 +323,7 @@ export const PILLAR_PAGES: Record<PillarId, PillarPageCopy> = {
       "/services/seo": "When buyers know your name but can’t find you by what you sell, in search results or in AI answers.",
       "/services/paid-media": "When you need demand now and want spend you can trace through to revenue.",
       "/services/cro": "When traffic arrives but too little of it turns into leads or sales.",
-      "/services/marketing-automation": "When leads and customers need timely follow-up that nobody has time to send by hand.",
+      "/services/marketing-automation": "When leads need a quick reply and nobody has time to write each one.",
       "/services/marketing-analytics": "When the numbers disagree with each other and nobody trusts the dashboard.",
       "/services/local-seo": "When customers find you by searching nearby and then visit a physical location.",
     },

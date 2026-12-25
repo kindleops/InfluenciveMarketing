@@ -85,7 +85,7 @@ export function AutomationPage() {
       close={{ title: "What happened to last month’s inquiries?", lead: "Tell us which rules you have and where inquiries go missing. We reply with what we would try first, and what we would leave alone." }}
       opening={
         photo ? (
-          <Opening {...way} {...photo} />
+          <Opening {...way} {...photo} measure={[11, 10]} />
         ) : (
           <FilmOpening {...way} light="morning" stage={false} className={s.opening}>
             <div className={s.month} role="img" aria-label="One month of inquiries at an invented company, drawn as bars from a line down the middle: to the left how long each one waited under today’s rules, to the right under new ones, where most of the bars are shorter.">

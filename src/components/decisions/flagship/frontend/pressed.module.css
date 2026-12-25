@@ -106,6 +106,12 @@
   font-size: var(--t-small);
   line-height: 1.5;
 }
+@media (min-width: 43.75em) {
+  .state {
+    right: var(--edge);
+    left: auto;
+  }
+}
 @media (min-width: 70em) {
   .over {
     left: max(0px, (100% - var(--wide)) / 2 - var(--edge));
@@ -132,8 +138,6 @@
   }
   .state {
     bottom: 6%;
-    right: var(--edge);
-    left: auto;
   }
 }
 @media (scripting: none) {

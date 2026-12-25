@@ -107,7 +107,8 @@ const SERIES: Record<string, Omit<Photograph, "still">> = {
   },
   "automation-pigeonholes": {
     light: "morning",
-    alt: "A porcelain-white cabinet of pigeonholes, each with an engraved brass name plate and a few cards in it; one card sticks out in peach.",
+    alt: "A white lacquered cabinet of pigeonholes with engraved brass name plates, in morning sun. From the one marked Dayton rep hangs a peach card: two scissor lifts, Thursday, for a roofing crew in Dayton.",
+    shift: 3,
   },
   "compare-agency-vs-freelancers": {
     light: "night",

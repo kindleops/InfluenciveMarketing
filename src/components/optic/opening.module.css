@@ -33,6 +33,7 @@
 }
 .title {
   margin-top: 0.12em;
+  max-width: var(--measure);
 }
 .lead {
   margin-top: clamp(1.1rem, 0.8rem + 0.9vw, 1.75rem);
@@ -73,6 +74,9 @@
 
 /* ---- The whole screen ---------------------------------------------------- */
 @media (min-width: 70em) {
+  .title {
+    max-width: var(--beside);
+  }
   .opening {
     min-height: clamp(41rem, 100svh, 66rem);
   }
@@ -168,7 +172,7 @@
 /* An upright tablet has the width for a larger title than a phone's. */
 @media (min-width: 43.75em) and (max-width: 69.9375em) {
   .title {
-    max-width: 14ch !important;
+    max-width: 14ch;
   }
   .scene {
     aspect-ratio: 1 / 1;
@@ -182,6 +186,9 @@
   .words {
     grid-area: 1 / 1;
     padding-block: calc(var(--header-h) + 0.5rem) 2rem;
+  }
+  .words > .title {
+    font-size: min(5.4vw, 2.75rem);
   }
   .scene {
     grid-area: 1 / 2;
@@ -206,7 +213,7 @@
     padding-bottom: 3rem;
   }
   .words > .title {
-    max-width: 45vw !important;
+    max-width: 45vw;
   }
   .words > .lead {
     max-width: min(38vw, 21em);
