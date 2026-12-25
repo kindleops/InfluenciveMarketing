@@ -1,0 +1,108 @@
+/* What a click may cost (Worth.tsx): one sum, and the beads that move it. */
+.worth {
+  display: grid;
+  gap: clamp(1.75rem, 1.2rem + 2vw, 3rem) clamp(2.5rem, 6vw, 6.5rem);
+}
+.say p {
+  margin-top: 1rem;
+}
+.sum p {
+  color: var(--ink-2);
+}
+.sum output {
+  display: block;
+  margin-top: 0.1em;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.beads {
+  display: grid;
+  gap: 0.35rem;
+}
+.chain {
+  margin: 0;
+}
+.chain > div {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding-block: 0.7rem;
+  border-top: 1px solid var(--line);
+}
+.chain dt {
+  color: var(--ink-2);
+  font-size: var(--t-body);
+}
+.chain dd {
+  margin: 0;
+  font-size: var(--t-sub);
+  font-weight: 530;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+}
+.note {
+  max-width: 40em;
+  text-wrap: pretty;
+}
+@media (min-width: 60em) {
+  .worth {
+    grid-template: "say beads" auto "sum beads" 1fr "chain note" auto / minmax(
+        0,
+        7fr
+      ) minmax(0, 5fr);
+  }
+  .say {
+    grid-area: say;
+  }
+  .say h2 {
+    max-width: 10em;
+  }
+  .sum {
+    grid-area: sum;
+    align-self: end;
+  }
+  .sum output {
+    --t-monument: clamp(7rem, 15vw, 15rem);
+  }
+  .sum output[data-long] {
+    --t-monument: clamp(5rem, 11vw, 11rem);
+  }
+  .beads {
+    grid-area: beads;
+    align-self: end;
+  }
+  .chain {
+    grid-area: chain;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--gap);
+  }
+  .note {
+    grid-area: note;
+    padding-top: 0.75rem;
+  }
+}
+/* On a phone the sum stays under the menu while the beads below it move. */
+@media (max-width: 59.9375em) {
+  .sum {
+    position: sticky;
+    top: calc(var(--header-h) - 0.25rem);
+    z-index: 2;
+    margin-inline: calc(var(--edge) * -1);
+    padding: 0.5rem var(--edge) 0.6rem;
+    background: linear-gradient(var(--ground) 86%, transparent);
+  }
+  .sum output {
+    --t-monument: clamp(4.25rem, 20vw, 9rem);
+  }
+  .sum output[data-long] {
+    --t-monument: clamp(3.5rem, 16vw, 8rem);
+  }
+}
+@media (max-width: 59.9375em) and (max-height: 36em) {
+  .sum {
+    position: static;
+    padding-top: 0;
+  }
+}

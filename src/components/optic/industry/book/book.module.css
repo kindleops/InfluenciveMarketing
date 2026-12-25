@@ -1,0 +1,280 @@
+/*
+ * The week of one chair (Book.tsx), printed on a sheet. Everything on it is
+ * placed by three numbers: --d the day, --at the half hour it begins, --len
+ * how many it takes. On a phone the whole week stays in view and only the
+ * cases keep their words, which are told under the sheet.
+ */
+.book {
+  min-width: 0;
+}
+.sheet {
+  --row: clamp(1.45rem, 2.95svh, 1.95rem);
+  --ink: #111118;
+  --ink-2: rgb(17 17 24 / 0.72);
+  --ink-3: rgb(17 17 24 / 0.64);
+  display: grid;
+  grid-template: ". days" auto "hours page" auto / 4.25rem minmax(0, 1fr);
+  min-width: 0;
+  padding: clamp(1rem, 0.6rem + 1vw, 1.75rem)
+    clamp(0.75rem, 0.2rem + 1.6vw, 2.25rem) clamp(1rem, 0.6rem + 1vw, 1.75rem)
+    clamp(0.75rem, 0.3rem + 1.4vw, 2rem);
+  border-radius: var(--r-paper);
+  background: linear-gradient(158deg, #fff, #fdfcff 46%, #f1eff8);
+  color: var(--ink);
+  box-shadow:
+    0 1px 2px rgb(10 10 34 / 0.3),
+    0 24px 46px -22px rgb(10 10 34 / 0.5),
+    0 70px 110px -60px rgb(10 10 34 / 0.55);
+}
+.days {
+  grid-area: days;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  margin: 0;
+  padding: 0 0 0.8rem;
+  list-style: none;
+  font-size: var(--t-sub);
+  font-weight: 530;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+.days li {
+  padding-left: 0.7rem;
+}
+.days span:last-child {
+  display: none;
+}
+.hours {
+  grid-area: hours;
+  display: grid;
+  grid-auto-rows: calc(var(--row) * 2);
+  color: var(--ink-3);
+  font-size: var(--t-small);
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  letter-spacing: -0.01em;
+}
+.hours span {
+  margin-top: -0.4em;
+}
+.page {
+  grid-area: page;
+  position: relative;
+  height: calc(var(--row) * 18);
+  border-bottom: 1px solid rgb(17 17 34 / 0.2);
+  background:
+    linear-gradient(90deg, rgb(17 17 34 / 0.2) 0 1px, transparent 1px) 0 0 / 20%
+      100%,
+    linear-gradient(rgb(17 17 34 / 0.16) 0 1px, transparent 1px) 0 0 / 100%
+      calc(var(--row) * 2),
+    linear-gradient(rgb(17 17 34 / 0.06) 0 1px, transparent 1px) 0 var(--row) /
+      100% calc(var(--row) * 2);
+}
+.page ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.visit,
+.open,
+.case {
+  position: absolute;
+  top: calc(var(--at) * var(--row) + 2px);
+  left: calc(var(--d) * 20% + 4px);
+  width: calc(20% - 7px);
+  height: calc(var(--len) * var(--row) - 3px);
+}
+.visit,
+.open {
+  display: flex;
+  padding: 0.32rem 0.6rem;
+  border-radius: 3px;
+  background: #e9e7f3;
+  color: var(--ink-3);
+  font-size: var(--t-small);
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+}
+.open {
+  background: linear-gradient(165deg, rgb(252 222 200), rgb(246 190 162));
+  color: #5a2f1c;
+  animation: open 700ms var(--e-fade);
+}
+@keyframes open {
+  from {
+    opacity: 0;
+  }
+}
+.case {
+  clip-path: inset(0 0 100% 0 round 3px);
+  visibility: hidden;
+  transition: visibility 0s 700ms;
+}
+.case[data-in] {
+  clip-path: inset(0 0 0 0 round 3px);
+  visibility: visible;
+  transition:
+    clip-path 900ms var(--e-settle),
+    visibility 0s;
+}
+.case[data-in]:has(:focus-visible) {
+  clip-path: none;
+}
+.case button {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.2rem;
+  width: 100%;
+  height: 100%;
+  padding: 0.6rem 0.75rem;
+  border-radius: 3px;
+  background: linear-gradient(165deg, rgb(86 98 200), rgb(58 70 166));
+  color: #fff;
+  text-align: left;
+  font-size: var(--t-small);
+  line-height: 1.2;
+  letter-spacing: -0.012em;
+  cursor: pointer;
+  transition: background-color 300ms var(--e-fade);
+}
+.case b {
+  font-size: var(--t-body);
+  font-weight: 540;
+  letter-spacing: -0.022em;
+}
+.case button > span:nth-child(2) {
+  display: none;
+}
+.case button > span:last-child {
+  color: rgb(255 255 255 / 0.86);
+}
+.case button:hover {
+  background: linear-gradient(165deg, rgb(70 82 186), rgb(46 56 146));
+}
+.case button[aria-pressed="true"] {
+  background: linear-gradient(165deg, #2b2b38, #111118 70%);
+}
+
+/* ---- Under the sheet ------------------------------------------------------- */
+.under {
+  position: relative;
+  display: grid;
+  margin-top: 1.75rem;
+}
+.keys {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+}
+.keys button {
+  flex: none;
+}
+.told p:last-child {
+  margin-top: 0.3rem;
+  max-width: 22em;
+}
+@media (min-width: 60em) {
+  .under {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    align-items: start;
+    column-gap: 2rem;
+    min-height: 7.25rem;
+  }
+  p.note {
+    margin-top: -2.6rem;
+    max-width: 30em;
+  }
+}
+@media (max-width: 59.9375em) {
+  .under {
+    gap: 1.25rem;
+    margin-top: 1.25rem;
+  }
+  .told {
+    order: -1;
+    min-height: 6.6rem;
+  }
+  p.note {
+    margin-top: 1.1rem;
+  }
+}
+@media (max-width: 43.6875em) {
+  .sheet {
+    --row: 1.3rem;
+    grid-template-columns: 2.6rem minmax(0, 1fr);
+    padding: 0.9rem 0.6rem 0.9rem 0.75rem;
+  }
+  .days {
+    font-size: var(--t-small);
+    padding-bottom: 0.55rem;
+  }
+  .days li {
+    padding-left: 0.3rem;
+  }
+  .days span:first-child {
+    display: none;
+  }
+  .days span:last-child {
+    display: inline;
+  }
+  .hours {
+    font-size: var(--t-fine);
+  }
+  .visit,
+  .open,
+  .case {
+    left: calc(var(--d) * 20% + 2px);
+    width: calc(20% - 3px);
+  }
+  .visit > span {
+    display: none;
+  }
+  .open {
+    padding: 0.4rem 0.35rem;
+    font-size: var(--t-fine);
+  }
+  .case button {
+    padding: 0.45rem 0.4rem;
+  }
+  .case b,
+  .case button > span:last-child {
+    display: none;
+  }
+  .case button > span:nth-child(2) {
+    display: block;
+    font-size: var(--t-small);
+    font-weight: 540;
+  }
+  .keys > :first-child {
+    flex: 1;
+  }
+}
+@media (max-width: 23em) {
+  .case button {
+    padding-inline: 0.2rem;
+    letter-spacing: -0.03em;
+  }
+}
+@media (max-width: 26em) {
+  .keys :global([role="radio"]) {
+    padding-inline: 0.4em;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .case,
+  .case[data-in] {
+    transition: none;
+  }
+  .open {
+    animation: none;
+  }
+}
+@media (forced-colors: active) {
+  .sheet,
+  .visit,
+  .open,
+  .case button {
+    forced-color-adjust: none;
+  }
+}

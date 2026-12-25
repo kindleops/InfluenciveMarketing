@@ -1,0 +1,227 @@
+/*
+ * A booking request and its copy (Request.tsx). Two sheets on the page's own
+ * ground: the front desk's lies on top, the copy slides out from under it, to
+ * the right on a wide screen and downwards on a phone.
+ */
+.request {
+  min-width: 0;
+}
+.desk {
+  display: grid;
+}
+.sheet {
+  --ink: #111118;
+  --ink-2: rgb(17 17 24 / 0.7);
+  --line: rgb(17 17 34 / 0.14);
+  position: relative;
+  min-width: 0;
+  padding: clamp(1.25rem, 0.7rem + 1.7vw, 2.5rem)
+    clamp(1.15rem, 0.4rem + 2vw, 2.75rem)
+    clamp(0.75rem, 0.4rem + 1.2vw, 1.75rem);
+  border-radius: var(--r-paper);
+  background: linear-gradient(158deg, #fff, #fdfcff 46%, #f1eff8);
+  color: var(--ink);
+  box-shadow:
+    0 1px 2px rgb(10 10 34 / 0.3),
+    0 24px 46px -22px rgb(10 10 34 / 0.5),
+    0 70px 110px -60px rgb(10 10 34 / 0.55);
+}
+/* On top of its copy, and read before it. */
+.desks {
+  z-index: 1;
+}
+.copy {
+  background: linear-gradient(158deg, #eae8f6, #e4e1f3 58%, #e9dfeb);
+}
+.sheet > p {
+  margin: 0 0 clamp(0.5rem, 1.2vw, 1.1rem);
+  font-size: var(--t-sub);
+  font-weight: 530;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+}
+.sheet dl {
+  margin: 0;
+}
+.sheet dl > div {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 7fr);
+  align-items: center;
+  gap: 1rem;
+  border-top: 1px solid var(--line);
+}
+.sheet dt {
+  color: var(--ink-2);
+  font-size: var(--t-small);
+  letter-spacing: -0.008em;
+}
+.sheet dd {
+  margin: 0;
+  font-weight: 490;
+  white-space: nowrap;
+}
+.told[data-part] {
+  --from: 0;
+}
+.told {
+  position: relative;
+  isolation: isolate;
+  display: inline-block;
+}
+.told::before,
+.told::after {
+  content: "";
+  position: absolute;
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  transition: transform 460ms var(--e-camera);
+}
+/* The marker lies under the words, the ink over them. */
+.told::before {
+  z-index: -1;
+  inset: 0.16em -0.14em 0.04em var(--from, -0.14em);
+  border-radius: 2px 5px 3px 6px;
+  background: linear-gradient(
+    90deg,
+    rgb(244 176 148 / 0.95),
+    rgb(250 200 170 / 0.9)
+  );
+}
+.told::after {
+  inset: 0.08em -0.08em 0;
+  border-radius: 2px;
+  background: #111118;
+}
+.told[data-as="marker"]::before,
+.told[data-as="ink"]::after {
+  transform: none;
+}
+
+/* ---- Under the sheets ------------------------------------------------------ */
+.under {
+  position: relative;
+  z-index: 2;
+  display: grid;
+}
+.keys {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+}
+.keys button {
+  flex: none;
+}
+.says {
+  text-wrap: balance;
+}
+
+@media (min-width: 60em) {
+  .desk {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    padding-bottom: 1.75rem;
+  }
+  .desk > * {
+    grid-row: 1;
+  }
+  .desks {
+    grid-column: 1;
+    margin-right: -0.75rem;
+  }
+  .copy {
+    grid-column: 2;
+    top: 1.75rem;
+    padding-left: clamp(2.25rem, 1.4rem + 2vw, 3.5rem);
+    transform: translateX(-88%);
+    transition: transform 1000ms var(--e-settle);
+  }
+  .desk[data-out] .copy {
+    transform: none;
+  }
+  .sheet dl > div {
+    min-height: clamp(3.5rem, 7.4svh, 4.6rem);
+  }
+  .sheet dd {
+    font-size: clamp(1.5rem, 0.6rem + 1.55vw, 2.125rem);
+    letter-spacing: -0.032em;
+  }
+  .under {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+    margin-top: 1.75rem;
+  }
+  .says {
+    max-width: 17em;
+    padding: 0.35rem 0 0 clamp(2.25rem, 1.4rem + 2vw, 3.5rem);
+  }
+  p.note {
+    max-width: 38em;
+    margin-top: -1.1rem;
+  }
+}
+@media (max-width: 59.9375em) {
+  .copy {
+    margin: -0.5rem 0.6rem 0;
+    transform: translateY(-72%);
+    transition: transform 1000ms var(--e-settle);
+  }
+  .desk[data-out] .copy {
+    transform: none;
+  }
+  .copy {
+    padding-top: 1.75rem;
+  }
+  .sheet dl > div {
+    grid-template-columns: minmax(0, 11fr) minmax(0, 17fr);
+    gap: 0.75rem;
+    min-height: 2.6rem;
+  }
+  .sheet dt {
+    font-size: 0.875rem;
+  }
+  .sheet dd {
+    font-size: 1.125rem;
+    letter-spacing: -0.02em;
+  }
+  .under {
+    gap: 1.1rem;
+    margin-top: 1.75rem;
+  }
+  .says {
+    order: -1;
+    min-height: 3.4em;
+    max-width: 18em;
+  }
+  p.note {
+    margin-top: 1.1rem;
+  }
+}
+@media (max-width: 40em) {
+  .keys > :first-child {
+    flex: 1;
+  }
+}
+@media (max-width: 26em) {
+  .keys :global([role="radio"]) {
+    padding-inline: 0.5em;
+  }
+  .copy {
+    padding-inline: 0.9rem;
+  }
+  .sheet dd {
+    font-size: 1.0625rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .copy,
+  .told::before,
+  .told::after {
+    transition: none;
+  }
+}
+@media (forced-colors: active) {
+  .told::before,
+  .told::after,
+  .sheet {
+    forced-color-adjust: none;
+  }
+}

@@ -74,7 +74,7 @@
   display: flex;
   align-items: center;
   gap: 6px;
-  font-size: 0.75rem;
+  font-size: 0.8125rem;
   font-weight: 600;
   color: #3b3f9f;
 }
@@ -90,7 +90,7 @@
   margin-left: 6px;
   padding: 1px 8px;
   border-radius: 999px;
-  font-size: 0.75rem;
+  font-size: 0.8125rem;
   font-weight: 500;
   vertical-align: 1px;
 }
@@ -98,7 +98,7 @@
 .citeQuiet { background: #eef0f3; color: #3d434c; }
 
 .result { margin-top: 16px; }
-.url { font-size: 0.75rem; color: var(--q-soft); }
+.url { font-size: 0.8125rem; color: var(--q-soft); }
 .resultTitle {
   margin-top: 2px;
   font-size: 1.0625rem;
@@ -154,7 +154,7 @@
 }
 .place[data-on] { background: #f4f7fd; border-color: #cddaf6; }
 .placeName { font-size: 0.875rem; font-weight: 600; }
-.placeMeta { font-size: 0.75rem; color: var(--q-soft); }
+.placeMeta { font-size: 0.8125rem; color: var(--q-soft); }
 .placeActions { display: flex; gap: 8px; margin-top: 6px; }
 .placeBtn > span,
 .placeBtn:not(:has(span)) {
@@ -165,7 +165,7 @@
   border-radius: 999px;
   border: 1px solid #c7d2ea;
   color: var(--q-link);
-  font-size: 0.75rem;
+  font-size: 0.8125rem;
   font-weight: 500;
   background: #fff;
 }
@@ -191,7 +191,7 @@
 @container moment (max-width: 340px) {
   .tabs { display: none; }
   .bar { padding-bottom: 10px; }
-  .answerText { font-size: 0.75rem; }
+  .answerText { font-size: 0.8125rem; }
   .map { height: 56px; }
   .placeMeta { display: none; }
 }

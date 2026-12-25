@@ -1,0 +1,154 @@
+/* The industries hub: a wall of prints (Gallery.tsx), then the same eleven as a ruled list. */
+.opening {
+  padding-block: calc(var(--header-h) + clamp(0.5rem, 0.2rem + 1vw, 1.5rem))
+    clamp(2.5rem, 2rem + 3vw, 5rem);
+}
+.say {
+  display: grid;
+  gap: 0.9rem 3rem;
+}
+@media (min-width: 60em) {
+  .say {
+    grid-template-columns: minmax(0, 9fr) minmax(0, 4fr);
+    justify-content: space-between;
+    align-items: end;
+  }
+  .say h1 {
+    max-width: 11em;
+  }
+  .say nav {
+    grid-column: 1 / -1;
+  }
+  .say p {
+    padding-bottom: 0.35rem;
+  }
+}
+/* No picture is hung yet: the words have the first screen, the list follows. */
+.opening[data-bare] {
+  padding-bottom: clamp(3.5rem, 2rem + 6vw, 8rem);
+}
+
+.gallery {
+  position: relative;
+  margin-top: clamp(1.5rem, 1rem + 2vw, 3rem);
+}
+.gallery .row {
+  --side: max(var(--edge), (100% - var(--wide)) / 2);
+  display: flex;
+  gap: clamp(0.9rem, 0.5rem + 1.6vw, 2rem);
+  margin: 0;
+  padding: 0 var(--side) 1.5rem;
+  list-style: none;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x proximity;
+  scroll-padding-inline: var(--side);
+  scrollbar-width: none;
+}
+.row::-webkit-scrollbar {
+  display: none;
+}
+.row li {
+  flex: none;
+  scroll-snap-align: start;
+}
+.row a {
+  display: block;
+  width: clamp(16.5rem, 11rem + 17vw, 27rem);
+}
+.print {
+  display: block;
+  overflow: hidden;
+  aspect-ratio: 5 / 6;
+  border-radius: 3px;
+  background: #e4e2ee;
+  box-shadow:
+    0 0 0 1px rgb(30 28 70 / 0.05),
+    0 1px 2px rgb(30 28 70 / 0.16),
+    0 22px 34px -22px rgb(40 38 96 / 0.5);
+}
+.print img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 1200ms var(--e-settle);
+}
+.row a:hover .print img {
+  transform: scale(1.03);
+}
+.name {
+  display: block;
+  margin-top: 1.1rem;
+  font-size: clamp(1.5rem, 1.2rem + 1vw, 2.125rem);
+  font-weight: 490;
+  line-height: 1.05;
+  letter-spacing: -0.036em;
+}
+.keys {
+  display: none;
+}
+@media (min-width: 60em) and (hover: hover) {
+  .keys {
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.5rem;
+    margin-top: 0.25rem;
+  }
+  .keys button:disabled {
+    opacity: 0.35;
+  }
+}
+@media (scripting: none) {
+  .keys {
+    display: none;
+  }
+}
+
+.index h2 + p {
+  margin-top: 1rem;
+  margin-bottom: clamp(1.75rem, 1.2rem + 2.4vw, 3.5rem);
+}
+.index ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.index a {
+  display: grid;
+  gap: 0.35rem clamp(2.5rem, 6vw, 6.5rem);
+  padding-block: clamp(1.15rem, 0.9rem + 0.9vw, 1.75rem);
+  border-top: 1px solid var(--line);
+}
+.index b {
+  font-size: var(--t-title);
+  font-weight: 490;
+  line-height: 1.12;
+  letter-spacing: -0.032em;
+}
+.index span {
+  max-width: 34em;
+  color: var(--ink-2);
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+.index a > * {
+  transition: color var(--m-micro) var(--e-fade);
+}
+.index ul:hover a:not(:hover) b {
+  color: var(--ink-3);
+}
+.index a:hover span {
+  color: var(--ink);
+}
+@media (min-width: 53.75em) {
+  .index a {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    align-items: baseline;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .print img {
+    transition: none;
+  }
+}

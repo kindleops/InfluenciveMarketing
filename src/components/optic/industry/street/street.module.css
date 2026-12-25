@@ -1,0 +1,280 @@
+/*
+ * Eight fronts under one sky (Street.tsx). The scene runs from edge to edge;
+ * its colors come from the hour (./shops.ts). On a phone the street is walked
+ * along with a finger.
+ */
+.street {
+  min-width: 0;
+}
+.scene {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  background: linear-gradient(
+    180deg in oklab,
+    var(--top),
+    var(--mid) 46%,
+    var(--low) 92%
+  );
+}
+/* The pavement. */
+.scene::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  z-index: -1;
+  height: 5.5rem;
+  background: linear-gradient(
+    180deg,
+    var(--shade),
+    var(--walk) 16%,
+    var(--walk)
+  );
+}
+.row {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.door {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  width: 100%;
+  color: var(--over);
+  cursor: pointer;
+}
+.door:focus-visible {
+  outline-offset: -4px;
+}
+.front {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+.glass {
+  fill: #11111f;
+}
+.lamp {
+  opacity: 0;
+  transition: opacity 420ms var(--e-fade);
+}
+.inside {
+  color: #5c3524;
+  fill: #5c3524;
+  opacity: 0.22;
+  transition: opacity 420ms var(--e-fade);
+}
+.door[data-lit] .lamp {
+  opacity: 1;
+}
+.door[data-lit] .inside {
+  opacity: 0.86;
+}
+.sign {
+  fill: #f6f3ff;
+  font-family: var(--font-newsreader), serif;
+  font-size: 21px;
+  font-weight: 560;
+  letter-spacing: 0.01em;
+}
+/* What falls out of the window onto the pavement. */
+.door::after {
+  content: "";
+  position: absolute;
+  inset: auto -12% -0.4rem;
+  height: 5.8rem;
+  z-index: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    50% 100% at 46% 0%,
+    rgb(252 200 148 / 0.62),
+    rgb(238 156 102 / 0.16) 56%,
+    transparent 74%
+  );
+  opacity: 0;
+  transition: opacity 420ms var(--e-fade);
+}
+.door[data-lit]::after {
+  opacity: 1;
+}
+.says {
+  display: grid;
+  align-items: center;
+  height: 2.6rem;
+}
+.says > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.45rem 0.8rem 0.45rem 0.65rem;
+  border-radius: 999px;
+  font-size: var(--t-small);
+  font-weight: 540;
+  line-height: 1.2;
+  letter-spacing: -0.012em;
+  transition: background 300ms var(--e-fade);
+}
+.says svg {
+  width: 13px;
+  height: 17px;
+  fill: currentColor;
+}
+.says circle {
+  fill: var(--mid);
+}
+.door[data-wrong] .says > span {
+  background: rgb(250 190 160);
+  color: #2a1520;
+}
+.door[data-wrong] .says circle {
+  fill: rgb(250 190 160);
+}
+.name {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  height: 5rem;
+  color: #fff;
+  font-size: var(--t-body);
+  font-weight: 500;
+  letter-spacing: -0.014em;
+  text-shadow: 0 1px 3px rgb(10 10 34 / 0.7);
+}
+/* The door whose particulars are read below. */
+.name::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: 1.35rem;
+  left: 0;
+  height: 2px;
+  background: #fff;
+  transform: scaleX(0);
+  transition: transform 420ms var(--e-settle);
+}
+.door[aria-pressed="true"] .name::after {
+  transform: none;
+}
+
+.hour,
+.about {
+  min-width: 0;
+}
+.now {
+  margin: 0;
+}
+.now b {
+  font-size: clamp(4rem, 2rem + 6vw, 8.5rem);
+  font-weight: 460;
+  line-height: 0.92;
+  letter-spacing: -0.058em;
+}
+.hour > .now + p {
+  max-width: 15em;
+  min-height: 2.24em;
+  margin-top: 0.9rem;
+}
+.dial {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 1.25rem;
+  margin-block: 1.25rem 0.75rem;
+}
+/* The hour is already the largest thing here. */
+.dial output {
+  position: absolute;
+  clip-path: inset(50%);
+}
+.about > p {
+  min-height: 3.2em;
+  margin-top: 0.6rem;
+}
+.layers {
+  display: grid;
+  gap: 1.75rem clamp(1.5rem, 3vw, 3.5rem);
+  margin-top: 1.5rem;
+}
+.layers ul {
+  margin: 0.5rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+.layers li {
+  padding-block: 0.62rem;
+  border-top: 1px solid var(--line);
+  color: var(--ink-2);
+  font-size: var(--t-body);
+  line-height: 1.4;
+}
+
+@media (min-width: 60em) {
+  .scene {
+    padding: clamp(2.25rem, 6svh, 4.5rem) clamp(0px, 1.5vw, 2rem) 0;
+  }
+  .under {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    column-gap: clamp(3rem, 7vw, 8rem);
+    padding-top: clamp(2.25rem, 1.6rem + 2vw, 3.75rem);
+  }
+  .layers {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 59.9375em) {
+  .row {
+    display: flex;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+  }
+  .row::-webkit-scrollbar {
+    display: none;
+  }
+  .scene {
+    padding-top: 1.25rem;
+  }
+  .row li {
+    flex: none;
+    width: clamp(9.5rem, 41vw, 13rem);
+  }
+  .under {
+    display: grid;
+    gap: 2.5rem;
+    padding-top: 1.5rem;
+  }
+}
+@media (min-width: 40em) and (max-width: 59.9375em) {
+  .layers {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 39.9375em) {
+  .layers {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 1.25rem;
+  }
+  .layers li {
+    font-size: var(--t-small);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lamp,
+  .inside,
+  .name::after,
+  .door::after,
+  .says > span {
+    transition: none;
+  }
+}
+@media (forced-colors: active) {
+  .scene {
+    forced-color-adjust: none;
+  }
+}

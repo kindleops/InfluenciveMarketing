@@ -1,0 +1,5 @@
+/* A scene that runs from edge to edge, inside an opening that keeps to the page's margins (Piece.tsx). */
+.wide {
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
+}

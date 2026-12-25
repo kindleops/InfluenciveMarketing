@@ -1,950 +1,408 @@
 "use client";
 
-import { useEffect, useRef, useState, type CSSProperties, type KeyboardEvent, type ReactNode } from "react";
-import { useSimulation, type Step } from "@/components/demo/sim";
+import { Fragment, useState, type CSSProperties, type ReactNode } from "react";
+import { Choice, Segments } from "@/components/optic/controls";
+import c from "@/components/optic/controls.module.css";
+import { useFilm, type Act } from "@/components/optic/film";
+import o from "@/components/optic/optic.module.css";
+import { HERO_SERIFS } from "@/components/pages/fonts";
+import { Button } from "@/components/ui/Button";
+import { derive, GLAZES, LOC, STOCK, usd, type Config, type Glaze, type Order } from "./commerce";
 import s from "./commerce.module.css";
 
 /*
- * Commerce, connected. A storefront on paper and the machinery behind it on
- * slate: one order from a fictional homewares brand travels through payment,
- * stock, fulfilment, a return and the next message, and the merchandiser's
- * numbers are computed from the same example orders. Deterministic; every
- * figure is derived from the data at the bottom of this file.
+ * One order of an invented homewares shop, followed through every system it
+ * touches. The visitor chooses the vase; from there each step lays the thing
+ * that system makes of it on the table: the receipt, the shelf, the carton,
+ * the label, the letter that comes back, and at the end what the order left.
+ * Everything is worked out from the choice (./commerce.ts).
  */
 
-type Glaze = "OAT" | "SLT" | "EMB";
-type Loc = 0 | 1;
-type Config = { glaze: Glaze; qty: 1 | 2 | 3; ship: "standard" | "express" };
+const STEPS = ["Shop", "Payment", "Stock", "Packing", "Carrier", "Return", "Refund", "Message", "Margin"];
+const LAST = STEPS.length - 1;
+const ACT: Act[] = [{ key: "order", label: "One order", beats: LAST, delay: (b) => (b === 0 ? 3600 : 4200) }];
+const cap = (t: string) => t.charAt(0).toUpperCase() + t.slice(1);
+const pounds = (grams: number) => `${(grams / 453.6).toFixed(1)} lb`;
+const units = (n: number, name: string) => `${n === 1 ? "one" : "two"} ${name}${n > 1 ? "s" : ""}`;
 
-/* ---- Money and the order ---------------------------------------------- */
+export function Experience() {
+  const film = useFilm("order", ACT, { starts: 0.45 });
+  const [cfg, setCfg] = useState<Config>({ glaze: "tide", qty: 1, ship: "standard" });
+  const order = derive(cfg);
+  const at = film.beat;
+  const change = (patch: Partial<Config>) => {
+    film.seek(0);
+    setCfg((x) => ({ ...x, ...patch }));
+  };
+  const replay = () => (film.still ? film.seek(0) : film.run(0, 0, LAST));
+  const state = (i: number) => (i === at ? "now" : i < at ? "past" : "next");
 
-const usd = (cents: number) => {
-  const neg = cents < 0;
-  const [i, d] = (Math.abs(cents) / 100).toFixed(2).split(".");
-  return `${neg ? "−" : ""}$${i.replace(/\B(?=(\d{3})+(?!\d))/g, ",")}.${d}`;
-};
-const taxOf = (cents: number) => Math.round(cents * TAX);
+  return (
+    <div {...film.rootProps} className={s.order} style={{ ...HERO_SERIFS, "--at": at } as CSSProperties} data-glaze={cfg.glaze} data-demo="" aria-label="One order of an invented shop, followed through every system">
+      <div className={s.table} aria-hidden="true">
+        {THINGS.map((Thing, i) => (
+          <div key={STEPS[i]} className={s.thing} data-state={state(i)} data-thing={STEPS[i].toLowerCase()}>
+            <Thing order={order} />
+          </div>
+        ))}
+      </div>
 
-function derive(c: Config) {
-  const mug = `TIDE-${c.glaze}`;
-  const lines = [
-    { sku: mug, name: `Tide mug · ${GLAZE[c.glaze].name}`, qty: c.qty as number },
-    { sku: "ARC-CRF", name: "Arc carafe", qty: 1 },
-  ].map((l) => ({ ...l, price: SKU[l.sku].price, loc: 0 as Loc }));
-  const subtotal = lines.reduce((a, l) => a + l.price * l.qty, 0);
-  const shipping = c.ship === "express" ? 1200 : subtotal >= FREE_OVER ? 0 : 695;
-  const tax = taxOf(subtotal);
-  const total = subtotal + shipping + tax;
+      <div className={s.told}>
+        <div className={s.tell} data-state={state(0)} inert={at !== 0}>
+          <h3>One vase, before it is an order</h3>
+          <div className={s.choose}>
+            <fieldset className={s.glazes}>
+              <legend>Glaze</legend>
+              {(Object.keys(GLAZES) as Glaze[]).map((g) => (
+                <label key={g}>
+                  <input type="radio" name="glaze" value={g} checked={cfg.glaze === g} onChange={() => change({ glaze: g })} style={{ "--g1": GLAZES[g].light, "--g2": GLAZES[g].dark } as CSSProperties} />
+                  <span>{GLAZES[g].name}</span>
+                </label>
+              ))}
+            </fieldset>
+            <Segments
+              label="How many"
+              value={String(cfg.qty)}
+              onChange={(q) => change({ qty: q === "2" ? 2 : 1 })}
+              options={[
+                { key: "1", label: "One" },
+                { key: "2", label: "Two" },
+              ]}
+            />
+            <fieldset className={`${c.choices} ${s.ship}`}>
+              <legend className="sr-only">Delivery</legend>
+              <Choice name="ship" checked={cfg.ship === "standard"} onChange={() => change({ ship: "standard" })}>
+                Ground, free over $100
+              </Choice>
+              <Choice name="ship" checked={cfg.ship === "express"} onChange={() => change({ ship: "express" })}>
+                Next day, $12
+              </Choice>
+            </fieldset>
+          </div>
+          <Button size="lg" arrow onClick={() => (film.still ? film.seek(1) : film.run(0, 1, LAST))}>
+            Place the order, {usd(order.total)}
+          </Button>
+        </div>
+        {tellings(order).map((t, i) => (
+          <div key={t.title} className={s.tell} data-state={state(i + 1)} aria-hidden={at !== i + 1}>
+            <h3>{t.title}</h3>
+            <p className={o.lede}>{t.text}</p>
+          </div>
+        ))}
+      </div>
 
-  // Allocation: one location for the whole order if one can fill it (North DC first); otherwise each line from North DC, then City Store.
-  const whole = ([0, 1] as Loc[]).find((loc) => lines.every((l) => STOCK[l.sku][loc] >= l.qty));
-  for (const l of lines) l.loc = whole ?? (STOCK[l.sku][0] >= l.qty ? 0 : 1);
-  const reason =
-    whole !== undefined
-      ? `${LOC[whole].name} holds every line, so the order ships as one parcel.`
-      : "No single location holds every line, so each line is filled from North DC first, then City Store.";
-  const parcels = ([0, 1] as Loc[])
-    .map((loc) => ({ loc, lines: lines.filter((l) => l.loc === loc) }))
-    .filter((p) => p.lines.length)
-    .map((p, i) => ({ ...p, tracking: `EX 7Q41 0926 1042 0${i + 1}`, grams: 250 + p.lines.reduce((a, l) => a + SKU[l.sku].grams * l.qty, 0) }));
-
-  const ret = lines[0];
-  const refund = ret.price + taxOf(ret.price);
-  return { c, mug, lines, subtotal, shipping, tax, total, parcels, reason, ret, refund, net: total - refund, service: c.ship === "express" ? "Express · next day" : "Ground · 3–5 days" };
+      <div className={s.way}>
+        <ol className={s.stations} role="list">
+          {STEPS.map((name, i) => (
+            <li key={name} data-state={state(i)}>
+              <button type="button" onClick={() => film.seek(i)} aria-current={i === at ? "step" : undefined}>
+                {name}
+              </button>
+            </li>
+          ))}
+        </ol>
+        <p className={s.where} aria-hidden="true">
+          {STEPS[at]}
+        </p>
+        <p className="sr-only" aria-live="polite" data-demo-step="">
+          <span>{film.playing ? "" : `Step ${at + 1}: ${STEPS[at]}`}</span>
+        </p>
+        <div className={s.keys}>
+          <Key label="Previous step" d="M9 2.5 4.5 7 9 11.5" onClick={() => film.seek(at - 1)} off={at === 0} />
+          {!film.still && <Key label={film.playing ? "Pause" : film.ended ? "Play again" : "Play"} d={film.playing ? "M4.5 2.5v9M9.5 2.5v9" : "M4.4 2.4 11 7l-6.6 4.6z"} solid={!film.playing} onClick={film.toggle} />}
+          <Key label="Next step" d="M5 2.5 9.5 7 5 11.5" onClick={() => film.seek(at + 1)} off={at === LAST} />
+          <Key label="Replay from the start" d="M2.6 7a4.4 4.4 0 1 0 1.4-3.2M3.4 1.6v2.6H6" onClick={replay} />
+        </div>
+      </div>
+    </div>
+  );
 }
-type Order = ReturnType<typeof derive>;
 
-/* ---- The journey ------------------------------------------------------- */
+function Key({ label, d, solid, off, onClick }: { label: string; d: string; solid?: boolean; off?: boolean; onClick: () => void }) {
+  return (
+    <button type="button" className={o.transport} aria-label={label} disabled={off} onClick={onClick}>
+      <svg viewBox="0 0 14 14" aria-hidden="true">
+        <path d={d} fill={solid ? "currentColor" : "none"} stroke="currentColor" strokeWidth={solid ? 1 : 1.6} strokeLinecap="round" strokeLinejoin="round" />
+      </svg>
+    </button>
+  );
+}
 
-const STEPS: Step[] = [
-  { id: "bag", label: "In the bag", ms: 2600 },
-  { id: "order", label: "Order placed", ms: 2400 },
-  { id: "pay", label: "Payment authorized", ms: 2400 },
-  { id: "stock", label: "Stock reserved", ms: 3000 },
-  { id: "pick", label: "Picked", ms: 2200 },
-  { id: "label", label: "Packed and labeled", ms: 2800 },
-  { id: "ship", label: "Shipped and delivered", ms: 2600 },
-  { id: "return", label: "Return requested", ms: 2600 },
-  { id: "refund", label: "Refund and restock", ms: 3000 },
-  { id: "next", label: "The next message", ms: 3000 },
-];
-
-const PORTS: { id: string; name: string; acts: number[]; value: (o: Order, i: number) => string }[] = [
-  { id: "store", name: "Storefront", acts: [0, 1], value: (o, i) => (i < 1 ? `Cart ${usd(o.subtotal)}` : "HF-1042") },
-  { id: "pay", name: "Payments", acts: [2, 6, 8], value: (o, i) => (i < 2 ? "Idle" : i < 6 ? `Auth ${usd(o.total)}` : i < 8 ? "Captured" : `Refund ${usd(o.refund)}`) },
-  { id: "stock", name: "Inventory", acts: [3, 8], value: (o, i) => (i < 3 ? "Idle" : i < 8 ? `${o.c.qty + 1} reserved` : "+1 restocked") },
-  { id: "wms", name: "Warehouse", acts: [4, 5], value: (o, i) => (i < 4 ? "Idle" : i < 5 ? "Picking" : `${o.parcels.length} packed`) },
-  { id: "carrier", name: "Carrier", acts: [5, 6], value: (o, i) => (i < 5 ? "Idle" : i < 6 ? `${o.parcels.length} label${o.parcels.length > 1 ? "s" : ""}` : "Delivered") },
-  { id: "returns", name: "Returns", acts: [7, 8], value: (_, i) => (i < 7 ? "Idle" : i < 8 ? "RMA open" : "Closed") },
-  { id: "crm", name: "Lifecycle", acts: [9, 6], value: (_, i) => (i < 6 ? "Idle" : i < 9 ? "Shipped email" : "Fit guide") },
-];
-
-function events(o: Order): { step: number; t: string; text: string }[] {
-  const mug = o.lines[0];
-  const e = [
-    { step: 0, t: "Tue 10:41", text: `cart.updated · ${o.lines.length} lines · ${usd(o.subtotal)}` },
-    { step: 1, t: "Tue 10:42", text: `order.created · HF-1042 · ${usd(o.total)}` },
-    { step: 2, t: "Tue 10:42", text: `payment.authorized · ${usd(o.total)}` },
-    ...o.lines.map((l) => ({ step: 3, t: "Tue 10:42", text: `inventory.reserved · ${l.sku} ×${l.qty} · ${LOC[l.loc].short}` })),
-    ...o.parcels.map((p) => ({ step: 4, t: "Tue 11:20", text: `pick.completed · ${LOC[p.loc].short} · ${((n) => `${n} unit${n > 1 ? "s" : ""}`)(p.lines.reduce((a, l) => a + l.qty, 0))}` })),
-    ...o.parcels.map((p) => ({ step: 5, t: "Tue 11:34", text: `label.created · ${p.tracking}` })),
-    { step: 6, t: "Tue 16:05", text: `payment.captured · ${usd(o.total)}` },
-    { step: 6, t: "Thu 14:12", text: `shipment.delivered · ${o.parcels.length} of ${o.parcels.length}` },
-    { step: 7, t: "Sat 09:30", text: `return.requested · RMA-1042-1 · ${mug.sku} ×1` },
-    { step: 8, t: "Mon 15:02", text: `inventory.restocked · ${mug.sku} +1 · ${LOC[mug.loc].short}` },
-    { step: 8, t: "Mon 15:02", text: `refund.issued · ${usd(o.refund)}` },
-    { step: 9, t: "Mon 15:03", text: `review_request.skipped · ${mug.sku} (returned)` },
-    { step: 9, t: "Wed 09:00", text: "message.scheduled · fit-guide" },
+/* ---- What happens at each step, in words ------------------------------------ */
+function tellings(x: Order): { title: string; text: ReactNode }[] {
+  const two = x.parcels.length > 1;
+  const vases = units(x.c.qty, "vase");
+  return [
+    { title: "Paid for, and not yet charged", text: `The card is authorized for ${usd(x.total)}. The money moves when the parcel does, and not before.` },
+    { title: two ? "Set aside in two places" : "Set aside in one place", text: two ? `No single place holds both, so ${LOC[x.vase.loc].name} gives the ${x.c.qty > 1 ? "vases" : "vase"} and ${LOC[x.carafe.loc].name} the carafe.` : `${cap(LOC[x.vase.loc].name)} holds the whole order, so it travels as one parcel. The shop shows what is left at once.` },
+    { title: two ? "Packed as two parcels" : "Packed as one parcel", text: two ? `Each place gets its own list. The customer hears that two parcels are coming, before the first one does.` : `One list, one carton: ${vases} and a carafe, ${pounds(x.parcels[0].grams)}.` },
+    { title: "On its way, and now charged", text: `Picked up on Tuesday at 4:05 pm, and only then is the card charged. Delivered on ${x.c.ship === "express" ? "Wednesday" : "Thursday"} at 2:12 pm.` },
+    { title: "One vase comes back", text: `Four days later, inside the thirty she has. The label goes out at once, and the reason is kept with her order.` },
+    { title: "Refunded, and for sale again", text: `The vase passes inspection and goes back on the shelf. ${usd(x.refund)} goes back to her card, tax included.` },
+    { title: "The next message knows", text: `She is not asked to review what she returned. She is shown the taller one, and promotions rest for a week.` },
+    { title: "What the order left", text: `${usd(x.left)} of ${usd(x.subtotal)}, before delivery and fees. That is the number an ad has to live on.` },
   ];
-  return e;
 }
 
-/* ---- Shared illustration ------------------------------------------------ */
+/* ---- The things on the table ------------------------------------------------- */
+type Thing = (p: { order: Order }) => ReactNode;
 
-function Mug({ glaze, className }: { glaze: Glaze; className?: string }) {
-  const g = GLAZE[glaze];
+const BODY = "M120 20H180C178 40 172 60 172 110C172 150 250 180 252 250C254 330 244 410 222 470C214 492 200 500 180 502H120C100 500 86 492 78 470C56 410 46 330 48 250C50 180 128 150 128 110C128 60 122 40 120 20Z";
+const DRIP = "M0 398C40 410 80 386 120 402S200 388 240 404S290 396 300 400V0H0Z";
+
+/** The vase: glaze to two thirds, raw clay below. Light from the upper left, its warm return on the right. */
+function Vase({ id, className }: { id: string; className?: string }) {
   return (
-    <svg className={className} viewBox="0 0 200 180" aria-hidden="true">
-      <ellipse cx="96" cy="166" rx="70" ry="8" fill="rgb(40 30 20 / 0.12)" />
-      <path d="M150 62c26 0 32 18 30 32-2 18-16 30-34 32" fill="none" stroke={g.fill} strokeWidth="13" strokeLinecap="round" />
-      <path d="M150 62c26 0 32 18 30 32-2 18-16 30-34 32" fill="none" stroke="rgb(255 255 255 / 0.18)" strokeWidth="3" strokeLinecap="round" />
-      <path d="M38 34h116l-6 118c-.6 9-7 14-16 14H60c-9 0-15.4-5-16-14z" fill="#c8a582" />
-      <path d="M38 34h116l-4.4 86c-8 2-12 10-19 9-7-1-9-9-17-9s-11 11-19 11-10-9-18-9-10 7-17 7c-6 0-10-5-15-6z" fill={g.fill} />
-      <path d="M50 44c-1 30 0 60 3 80" stroke="rgb(255 255 255 / 0.22)" strokeWidth="6" strokeLinecap="round" fill="none" />
-      <ellipse cx="96" cy="34" rx="58" ry="9" fill={g.rim} />
-      <ellipse cx="96" cy="35" rx="51" ry="6" fill="rgb(30 20 12 / 0.28)" />
-      {[
-        [70, 150],
-        [92, 156],
-        [118, 148],
-        [134, 157],
-        [80, 160],
-      ].map(([x, y]) => (
-        <circle key={`${x}${y}`} cx={x} cy={y} r="1.3" fill="rgb(70 45 25 / 0.45)" />
+    <svg viewBox="40 14 220 490" className={className}>
+      <defs>
+        <clipPath id={`${id}-b`}>
+          <path d={BODY} />
+        </clipPath>
+        <linearGradient id={`${id}-g`} x1="0.1" y1="0" x2="0.5" y2="1">
+          <stop offset="0" style={{ stopColor: "var(--g1)" }} />
+          <stop offset="1" style={{ stopColor: "var(--g2)" }} />
+        </linearGradient>
+        <linearGradient id={`${id}-s`}>
+          <stop offset="0.14" stopColor="#0b1030" stopOpacity="0.4" />
+          <stop offset="0.32" stopColor="#fff" stopOpacity="0.34" />
+          <stop offset="0.44" stopColor="#fff" stopOpacity="0.05" />
+          <stop offset="0.72" stopColor="#0b1030" stopOpacity="0.34" />
+          <stop offset="0.82" stopColor="#0b1030" stopOpacity="0.5" />
+          <stop offset="0.87" stopColor="#f4b094" stopOpacity="0.2" />
+        </linearGradient>
+        <filter id={`${id}-f`} x="-0.2" y="-0.2" width="1.4" height="1.4">
+          <feGaussianBlur stdDeviation="7" />
+        </filter>
+      </defs>
+      <g clipPath={`url(#${id}-b)`}>
+        <rect width="300" height="540" fill="#cfae8f" />
+        {Array.from({ length: 44 }, (_, i) => (
+          <circle key={i} cx={56 + ((i * 53) % 190)} cy={408 + ((i * 29) % 90)} r={0.7 + (i % 3) * 0.35} fill="#7d5d43" opacity="0.6" />
+        ))}
+        <path d={DRIP} transform="translate(0 4)" fill="#5d4532" opacity="0.35" />
+        <path d={DRIP} fill={`url(#${id}-g)`} />
+        <rect width="300" height="540" fill={`url(#${id}-s)`} />
+        <path d="M104 196C82 222 74 262 76 318" fill="none" stroke="#fff" strokeWidth="15" strokeLinecap="round" opacity="0.5" filter={`url(#${id}-f)`} />
+        <path d="M137 44C136 70 137 98 133 122" fill="none" stroke="#fff" strokeWidth="7" strokeLinecap="round" opacity="0.5" filter={`url(#${id}-f)`} />
+      </g>
+      <ellipse cx="150" cy="21" rx="29.5" ry="6" fill="#17131a" />
+      <path d="M120.5 20.5Q150 31 179.5 20.5" fill="none" stroke="#fff" strokeOpacity="0.6" strokeWidth="1.4" />
+    </svg>
+  );
+}
+
+/** The carafe that is bought with it: clear glass, a cork collar. */
+function Carafe({ id, className }: { id: string; className?: string }) {
+  return (
+    <svg viewBox="8 4 104 162" className={className}>
+      <defs>
+        <linearGradient id={id}>
+          <stop offset="0" stopColor="#7d84c6" stopOpacity="0.5" />
+          <stop offset="0.2" stopColor="#fff" stopOpacity="0.75" />
+          <stop offset="0.5" stopColor="#c9cdf2" stopOpacity="0.32" />
+          <stop offset="0.86" stopColor="#8087c9" stopOpacity="0.5" />
+          <stop offset="1" stopColor="#f4b094" stopOpacity="0.5" />
+        </linearGradient>
+      </defs>
+      <path d="M42 8h36v40c20 11 30 34 28 66-2 32-15 50-46 50s-44-18-46-50C12 82 22 59 42 48z" fill={`url(#${id})`} stroke="#5a61a6" strokeOpacity="0.55" strokeWidth="1.2" />
+      <path d="M41 27h38v19c-12 5-26 5-38 0z" fill="#a97b55" />
+      <path d="M41 27h12v21l-12-2z" fill="#d3a97f" />
+      <path d="M26 78c-6 14-7 34-3 52" fill="none" stroke="#fff" strokeWidth="4" strokeLinecap="round" opacity="0.8" />
+      <ellipse cx="60" cy="8.500" rx="18" ry="3" fill="#fff" fillOpacity="0.7" stroke="#5a61a6" strokeOpacity="0.6" />
+    </svg>
+  );
+}
+
+const Shop: Thing = ({ order }) => (
+  <>
+    <p className={s.wordmark}>Hollowfield</p>
+    <Carafe id="cw-beside" className={s.besideIt} />
+    {order.c.qty > 1 && <Vase id="cw-second" className={s.second} />}
+    <Vase id="cw-first" className={s.vase} />
+  </>
+);
+
+const Receipt: Thing = ({ order: x }) => (
+  <div className={`${s.paper} ${s.receipt}`}>
+    <p className={s.wordmark}>Hollowfield</p>
+    <dl>
+      {x.lines.map((l) => (
+        <div key={l.sku}>
+          <dt>
+            {l.name}
+            {l.qty > 1 ? ", two" : ""}
+          </dt>
+          <dd>{usd(l.price * l.qty)}</dd>
+        </div>
       ))}
-    </svg>
-  );
-}
+      <div>
+        <dt>Delivery</dt>
+        <dd>{x.shipping ? usd(x.shipping) : "Free"}</dd>
+      </div>
+      <div>
+        <dt>Tax, 8 in 100</dt>
+        <dd>{usd(x.tax)}</dd>
+      </div>
+    </dl>
+    <p className={s.total}>{usd(x.total)}</p>
+    <p>Authorized on the card ending 4242</p>
+  </div>
+);
 
-function Carafe({ className }: { className?: string }) {
+/** What stands at each place. Those that belong to the order step forward in their color. */
+function Shelf({ order: x, back }: { order: Order; back?: boolean }) {
+  const places = back ? [x.vase.loc] : ([0, 1] as const);
   return (
-    <svg className={className} viewBox="0 0 120 160" aria-hidden="true">
-      <path d="M44 14h32v34c18 10 26 30 24 60-2 26-14 42-40 42s-38-16-40-42c-2-30 6-50 24-60z" fill="rgb(255 255 255 / 0.35)" stroke="currentColor" strokeWidth="3" />
-      <path d="M26 100c10 6 22 6 34 2s24-4 34 2c0 22-10 42-34 42s-34-20-34-46z" fill="#8a5a3c" opacity="0.75" />
-      <path d="M40 14h40" stroke="currentColor" strokeWidth="5" strokeLinecap="round" />
-    </svg>
+    <div className={s.shelves} data-back={back ? "" : undefined}>
+      {places.map((loc) => {
+        const line = (sku: string) => x.lines.find((l) => l.sku === sku && l.loc === loc);
+        const vases = STOCK[x.vase.sku][loc] - (back ? x.vase.qty - 1 : 0);
+        const carafes = back ? 0 : STOCK[x.carafe.sku][loc];
+        const mine = back ? 1 : (line(x.vase.sku)?.qty ?? 0);
+        const hers = back ? 0 : (line(x.carafe.sku)?.qty ?? 0);
+        return (
+          <div key={loc} className={s.shelf}>
+            <div>
+              {Array.from({ length: vases }, (_, i) => (
+                <span key={`v${i}`} data-mine={(back ? i === 0 : i >= vases - mine) ? "" : undefined}>
+                  <Vase id={`cw-${back ? "b" : "s"}${loc}${i}`} />
+                </span>
+              ))}
+              {Array.from({ length: carafes }, (_, i) => (
+                <span key={`c${i}`} data-carafe="" data-mine={i < hers ? "" : undefined}>
+                  <Carafe id={`cw-c${loc}${i}`} />
+                </span>
+              ))}
+            </div>
+            <p>{LOC[loc].name}</p>
+          </div>
+        );
+      })}
+    </div>
   );
 }
 
-function Barcode({ code }: { code: string }) {
+const Cartons: Thing = ({ order: x }) => (
+  <div className={s.cartons} data-n={x.parcels.length}>
+    {x.parcels.map((p) => {
+      const vase = p.lines.some((l) => l.sku === x.vase.sku);
+      const carafe = p.lines.some((l) => l.sku === x.carafe.sku);
+      return (
+        <div key={p.loc} className={s.carton}>
+          {vase && <Vase id={`cw-box${p.loc}`} className={s.inBox} />}
+          {carafe && <Carafe id={`cw-glass${p.loc}`} className={s.inBox} />}
+          <svg viewBox="0 0 400 300" preserveAspectRatio="none">
+            <defs>
+              <linearGradient id={`cw-kraft${p.loc}`} x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stopColor="#e2c39d" />
+                <stop offset="0.55" stopColor="#c9a47b" />
+                <stop offset="1" stopColor="#b98f69" />
+              </linearGradient>
+              <linearGradient id={`cw-tissue${p.loc}`} x1="0" y1="0" x2="0.4" y2="1">
+                <stop offset="0" stopColor="#fff" />
+                <stop offset="1" stopColor="#d5d3e8" />
+              </linearGradient>
+            </defs>
+            <path d="M36 90C40 60 52 50 66 44c10-5 14-22 26-20 14 2 20 22 38 20 16-2 18-34 38-34 16 0 22 26 40 28 14 2 22-16 40-14 18 1 24 24 40 24 14 0 20-14 34-8 18 7 26 22 34 50z" fill={`url(#cw-tissue${p.loc})`} />
+            <path d="M92 24c2 22-10 34-8 60M168 10c-6 26 8 44 2 72M248 24c8 20-6 38 2 60M322 40c-8 14 2 26-4 44M130 44c6 12 0 24 6 40M208 38c-4 14 4 28 0 46" fill="none" stroke="#a9a7cc" strokeOpacity="0.55" strokeWidth="1.5" />
+            <path d="M22 78h356v214H22z" fill={`url(#cw-kraft${p.loc})`} />
+            <path d="M22 78h356v9H22z" fill="#7c5a3a" opacity="0.28" />
+            <path d="M22 78-6 140l50 3L64 78zM378 78l28 62-50 3-20-65z" fill="#e9cfae" />
+            <path d="m44 143 20-65h5L48 146zM356 143l-20-65h-5l21 68z" fill="#6d4c30" opacity="0.25" />
+            <path d="M178 78h44v214h-44z" fill="#fff" opacity="0.2" />
+          </svg>
+          <p>{cap(p.lines.map((l) => (l.sku === "carafe" ? "one carafe" : `${l.qty > 1 ? "two vases" : "one vase"} in ${GLAZES[x.c.glaze].name}`)).join(", "))}</p>
+        </div>
+      );
+    })}
+  </div>
+);
+
+function Bars({ code }: { code: string }) {
   let x = 0;
-  const bars: ReactNode[] = [];
-  [...code.replace(/\s/g, "")].forEach((ch, i) => {
+  const bars = [...code.replace(/\s/g, "")].flatMap((ch, i) => {
     const n = ch.charCodeAt(0);
-    [1 + (n % 3), 1 + ((n >> 2) % 2), 2 + ((n + i) % 2)].forEach((w, j) => {
-      if (j !== 1) bars.push(<rect key={`${i}-${j}`} x={x} y="0" width={w} height="28" />);
+    return [1 + (n % 3), 1 + ((n >> 2) % 2), 2 + ((n + i) % 2)].map((w, j) => {
+      const at = x;
       x += w + 1;
+      return j === 1 ? null : <rect key={`${i}-${j}`} x={at} width={w} height="10" />;
     });
   });
   return (
-    <svg className={s.barcode} viewBox={`0 0 ${x} 28`} preserveAspectRatio="none" aria-hidden="true">
+    <svg className={s.bars} viewBox={`0 0 ${x} 10`} preserveAspectRatio="none">
       {bars}
     </svg>
   );
 }
 
-/* ---- Hero: a product tile wired to the systems it touches -------------- */
-
-export function Hero() {
-  const root = useRef<HTMLDivElement>(null);
-  const [run, setRun] = useState(false);
-  const [hover, setHover] = useState<number | null>(null);
-  const [pin, setPin] = useState<number | null>(null);
-  const on = hover ?? pin;
-
-  useEffect(() => {
-    const el = root.current;
-    if (!el || typeof IntersectionObserver !== "function") return;
-    const io = new IntersectionObserver(([e]) => setRun(e.isIntersecting), { threshold: 0.2 });
-    io.observe(el);
-    return () => io.disconnect();
-  }, []);
-
-  return (
-    <div ref={root} className={s.hero} data-run={run ? "" : undefined} data-on={on ?? undefined} role="group" aria-label="Example product tile from a fictional brand, wired to the five systems it touches">
-      <svg className={s.wires} viewBox="0 0 1000 1040" preserveAspectRatio="none" aria-hidden="true">
-        {HERO.map((h, i) => {
-          const d = `M500 ${h.row} C 560 ${h.row}, 570 ${h.node}, 640 ${h.node}`;
-          return (
-            <g key={h.sys} data-wire={i} data-lit={on === i ? "" : undefined} style={{ "--i": i } as CSSProperties}>
-              <path className={s.wire} d={d} pathLength={100} vectorEffect="non-scaling-stroke" />
-              <path className={s.pulse} d={d} pathLength={100} vectorEffect="non-scaling-stroke" />
-              <circle className={s.port} cx="500" cy={h.row} r="5" />
-            </g>
-          );
-        })}
-      </svg>
-
-      <article className={s.tile} aria-label="Hollowfield Tide mug, Ember glaze (fictional brand)">
-        <header className={s.tileHead}>
-          <span className={s.wordmark}>Hollowfield</span>
-          <span>Kitchen / Mugs</span>
-        </header>
-        <div className={s.tileArt}>
-          <Mug glaze="EMB" className={s.tileMug} />
-          <span className={s.tileTag}>New glaze</span>
-        </div>
-        <h3 className={s.tileName}>Tide mug</h3>
-        <p className={s.tileSub}>Ember glaze · stoneware · 12 oz</p>
-        <ul className={s.tileRows}>
-          {HERO.map((h, i) => (
-            <li key={h.sys} data-lit={on === i ? "" : undefined} style={{ top: `${(h.row / 1040) * 100}%` }}>
-              {h.fact}
-            </li>
-          ))}
-        </ul>
-      </article>
-
-      <div className={s.systems}>
-        <p className={s.sysHead}>
-          <i aria-hidden="true" />
-          Systems in step
+const Labels: Thing = ({ order: x }) => (
+  <div className={s.labels} data-n={x.parcels.length}>
+    {x.parcels.map((p, i) => (
+      <div key={p.loc} className={`${s.paper} ${s.label}`}>
+        <p className={s.big}>{x.c.ship === "express" ? "Next day" : "Ground"}</p>
+        <p>
+          Hollowfield, {LOC[p.loc].name}
+          <br />
+          {LOC[p.loc].city}
         </p>
-        {HERO.map((h, i) => (
-          <button
-            key={h.sys}
-            type="button"
-            className={s.node}
-            style={{ top: `${(h.node / 1040) * 100}%` }}
-            aria-pressed={pin === i}
-            data-lit={on === i ? "" : undefined}
-            onMouseEnter={() => setHover(i)}
-            onMouseLeave={() => setHover(null)}
-            onFocus={() => setHover(i)}
-            onBlur={() => setHover(null)}
-            onClick={() => setPin(pin === i ? null : i)}
-          >
-            <span className={s.nodeName}>{h.sys}</span>
-            <span className={s.nodeVal}>{h.value}</span>
-          </button>
-        ))}
-        <p className={s.sysFoot}>Fictional brand · example data</p>
+        <p className={s.to}>
+          Ada Lindqvist
+          <br />
+          118 Alder Street
+          <br />
+          Columbus, OH 43215
+        </p>
+        <Bars code={p.tracking} />
+        <p>
+          {x.parcels.length > 1 ? `Parcel ${i + 1} of ${x.parcels.length}, ` : ""}
+          {pounds(p.grams)}
+        </p>
       </div>
-    </div>
-  );
-}
+    ))}
+  </div>
+);
 
-/* ---- Experience --------------------------------------------------------- */
+const ComesBack: Thing = ({ order: x }) => (
+  <div className={`${s.paper} ${s.slip}`}>
+    <p>Return, day 4 of 30</p>
+    <blockquote>Smaller than I expected</blockquote>
+    <p>
+      Ada Lindqvist
+      <br />
+      {x.vase.name}
+    </p>
+    <Vase id="cw-back" className={s.small} />
+  </div>
+);
 
-type View = "journey" | "merch";
+const Letter: Thing = ({ order: x }) => (
+  <div className={`${s.paper} ${s.letter}`}>
+    <p className={s.wordmark}>Hollowfield</p>
+    <p className={s.big}>Your refund is on its way, and here is one that stands taller</p>
+    <p>
+      We’ve refunded {usd(x.refund)} for the vase. If you wanted more height, the tall one comes in {GLAZES[x.c.glaze].name} too.
+    </p>
+    <Vase id="cw-tall" className={s.tall} />
+  </div>
+);
 
-export function Experience() {
-  const sim = useSimulation(STEPS);
-  const [cfg, setCfg] = useState<Config>({ glaze: "OAT", qty: 2, ship: "standard" });
-  const [view, setView] = useState<View>("journey");
-  const o = derive(cfg);
-  const i = sim.index;
-
-  const change = (patch: Partial<Config>) => {
-    setCfg({ ...cfg, ...patch });
-    sim.go(0);
-  };
-  const place = () => {
-    sim.go(1);
-    sim.play();
-  };
-
-  const status = i === 0 ? `Cart open · ${usd(o.subtotal)}` : i === 2 ? `Payment authorized · ${usd(o.total)}` : i === 8 ? `Refund issued · ${usd(o.refund)}` : `HF-1042 · ${STEPS[i].label}`;
-
-  return (
-    <section ref={sim.ref} className={s.frame} aria-label="Commerce system simulation: one order from a fictional brand through every system" data-demo="">
-      <header className={s.bar}>
-        <span className={s.barTitle}>
-          <b>Hollowfield</b> commerce system
-        </span>
-        <ViewTabs value={view} onChange={setView} />
-        <span className={s.barStatus}>
-          <i aria-hidden="true" data-run={sim.playing ? "" : undefined} />
-          <span>{status}</span>
-        </span>
-      </header>
-
-      <div className={s.body} role="tabpanel" id="cw-panel" aria-labelledby={`cw-tab-${view}`}>
-        {view === "journey" ? (
-          <div className={s.journey}>
-            <Storefront o={o} i={i} change={change} place={place} back={() => sim.go(0)} />
-            <div className={s.machine}>
-              <ol className={s.ports} aria-label="Systems (each opens its step)">
-                {PORTS.map((p) => {
-                  const state = p.acts.includes(i) ? "now" : i > Math.min(...p.acts) ? "done" : "idle";
-                  return (
-                    <li key={p.id} data-state={state}>
-                      <button type="button" onClick={() => sim.go(p.acts[0])} aria-current={state === "now" ? "step" : undefined}>
-                        <span className={s.portName}>{p.name}</span>
-                        <span className={s.portVal}>{p.value(o, i)}</span>
-                      </button>
-                    </li>
-                  );
-                })}
-              </ol>
-              <div className={s.detail} key={`${i}-${cfg.glaze}-${cfg.qty}-${cfg.ship}`}>
-                <Detail o={o} i={i} />
-              </div>
-              <Stream o={o} i={i} />
-            </div>
-          </div>
-        ) : (
-          <Merch o={o} i={i} />
-        )}
-      </div>
-
-      <footer className={s.foot}>
-        <span>Simulation · example data · nothing here is live</span>
-        <div className={s.ticks} aria-hidden="true">
-          {STEPS.map((st, n) => (
-            <i key={st.id} data-state={n < i ? "done" : n === i ? "now" : "next"} style={n === i && sim.playing ? ({ "--p": sim.progress } as CSSProperties) : undefined} />
-          ))}
-        </div>
-        <span className={s.stepName}>
-          {String(i + 1).padStart(2, "0")} / {STEPS.length} · {sim.step.label}
-        </span>
-        <div className={s.controls}>
-          <span className={s.sr} aria-live="polite" data-demo-step="">
-            {sim.playing ? "" : `Step ${i + 1}: ${sim.step.label}`}
-          </span>
-          <button type="button" onClick={sim.prev} disabled={i === 0} aria-label="Previous step">
-            <svg viewBox="0 0 16 16" aria-hidden="true">
-              <path d="M10 3 5 8l5 5" />
-            </svg>
-          </button>
-          {!sim.reduced && (
-            <button type="button" data-primary="" onClick={sim.toggle} aria-label={sim.playing ? "Pause" : sim.done ? "Play again" : "Play"}>
-              <svg viewBox="0 0 16 16" aria-hidden="true">
-                <path d={sim.playing ? "M5 3v10M11 3v10" : "M5 3l8 5-8 5z"} />
-              </svg>
-            </button>
-          )}
-          <button type="button" onClick={sim.next} disabled={i >= sim.count - 1} aria-label="Next step">
-            <svg viewBox="0 0 16 16" aria-hidden="true">
-              <path d="m6 3 5 5-5 5" />
-            </svg>
-          </button>
-          <button type="button" onClick={sim.replay} aria-label="Replay from the start">
-            <svg viewBox="0 0 16 16" aria-hidden="true">
-              <path d="M3 8a5 5 0 1 0 1.5-3.6M3 3v3h3" />
-            </svg>
-          </button>
-        </div>
-      </footer>
-    </section>
-  );
-}
-
-function ViewTabs({ value, onChange }: { value: View; onChange: (v: View) => void }) {
-  const tabs: { id: View; label: string }[] = [
-    { id: "journey", label: "Order journey" },
-    { id: "merch", label: "Merchandiser’s view" },
-  ];
-  const refs = useRef<(HTMLButtonElement | null)[]>([]);
-  const onKey = (e: KeyboardEvent, n: number) => {
-    const to = e.key === "ArrowRight" || e.key === "ArrowLeft" ? 1 - n : e.key === "Home" ? 0 : e.key === "End" ? 1 : -1;
-    if (to < 0) return;
-    e.preventDefault();
-    onChange(tabs[to].id);
-    refs.current[to]?.focus();
-  };
-  return (
-    <div className={s.tabs} role="tablist" aria-label="View">
-      {tabs.map((t, n) => (
-        <button
-          key={t.id}
-          ref={(el) => {
-            refs.current[n] = el;
-          }}
-          id={`cw-tab-${t.id}`}
-          type="button"
-          role="tab"
-          aria-selected={value === t.id}
-          aria-controls="cw-panel"
-          tabIndex={value === t.id ? 0 : -1}
-          onClick={() => onChange(t.id)}
-          onKeyDown={(e) => onKey(e, n)}
-        >
-          {t.label}
-        </button>
-      ))}
-    </div>
-  );
-}
-
-function Choice<T extends string | number>({ label, options, value, onChange, swatch }: { label: string; options: { id: T; label: string }[]; value: T; onChange: (v: T) => void; swatch?: (id: T) => string }) {
-  return (
-    <div className={s.choice}>
-      <span className={s.choiceLabel} id={`cw-${label}`}>
-        {label}
-      </span>
-      <div role="radiogroup" aria-labelledby={`cw-${label}`} className={s.choiceRow}>
-        {options.map((op) => (
-          <button key={op.id} type="button" role="radio" aria-checked={value === op.id} onClick={() => onChange(op.id)}>
-            {swatch && <i style={{ background: swatch(op.id) }} aria-hidden="true" />}
-            {op.label}
-          </button>
-        ))}
-      </div>
-    </div>
-  );
-}
-
-/* The customer's side: shop, order status, then returns and the inbox. */
-function Storefront({ o, i, change, place, back }: { o: Order; i: number; change: (p: Partial<Config>) => void; place: () => void; back: () => void }) {
-  const phase = i === 0 ? "shop" : i < 7 ? "order" : "after";
-  const avail = STOCK[o.mug][0] + STOCK[o.mug][1];
-  return (
-    <div className={s.store} aria-label="Storefront (customer view)" role="region">
-      <header className={s.storeHead}>
-        <span className={s.wordmark}>Hollowfield</span>
-        <span className={s.storeUrl}>shop.example.com</span>
-        {phase !== "shop" && (
-          <button type="button" className={s.linkBtn} onClick={back}>
-            Change the order
-          </button>
-        )}
-      </header>
-
-      {phase === "shop" && (
-        <div className={s.shop}>
-          <div className={s.shopArt}>
-            <Mug glaze={o.c.glaze} className={s.shopMug} />
-          </div>
-          <div className={s.shopInfo}>
-            <h4 className={s.serif}>Tide mug</h4>
-            <p className={s.price}>
-              {usd(3400)} <span>{avail} available · 2 locations</span>
-            </p>
-            <Choice label="Glaze" value={o.c.glaze} onChange={(g) => change({ glaze: g })} options={(["OAT", "SLT", "EMB"] as Glaze[]).map((g) => ({ id: g, label: GLAZE[g].name }))} swatch={(g) => GLAZE[g].fill} />
-            <Choice label="Quantity" value={o.c.qty} onChange={(q) => change({ qty: q })} options={[1, 2, 3].map((q) => ({ id: q as 1 | 2 | 3, label: String(q) }))} />
-            <Choice
-              label="Delivery"
-              value={o.c.ship}
-              onChange={(v) => change({ ship: v })}
-              options={[
-                { id: "standard", label: "Ground" },
-                { id: "express", label: "Express $12" },
-              ]}
-            />
-          </div>
-          <div className={s.bag}>
-            <p className={s.bagHead}>Your bag</p>
-            {o.lines.map((l, n) => (
-              <div className={s.bagLine} key={l.sku}>
-                {n === 0 ? <Mug glaze={o.c.glaze} className={s.bagIcon} /> : <Carafe className={s.bagIcon} />}
-                <span>
-                  {l.name} <em>×{l.qty}</em>
-                </span>
-                <b>{usd(l.price * l.qty)}</b>
-              </div>
-            ))}
-            <Totals o={o} />
-            <button type="button" className={s.placeBtn} onClick={place}>
-              Place order · {usd(o.total)}
-            </button>
-          </div>
-        </div>
-      )}
-
-      {phase === "order" && (
-        <div className={s.status}>
-          <p className={s.kicker}>Order HF-1042</p>
-          <h4 className={s.serif}>Thank you, Ada.</h4>
-          <ol className={s.track}>
-            {["Placed", "Paid", "Packed", "Shipped", "Delivered"].map((t, n) => (
-              <li key={t} data-on={i >= [1, 2, 5, 6, 6][n] ? "" : undefined}>
-                {t}
-              </li>
-            ))}
-          </ol>
-          {o.parcels.map((p, n) => (
-            <div className={s.parcel} key={p.loc}>
-              <span>
-                Parcel {n + 1} · from {LOC[p.loc].name}
-              </span>
-              <span className={s.mono}>{i >= 5 ? p.tracking : "Tracking number on dispatch"}</span>
-              <small>{p.lines.map((l) => `${l.name} ×${l.qty}`).join(" · ")}</small>
-            </div>
-          ))}
-          {o.parcels.length === 1 && <div className={s.parcelGhost}>Kept together: one parcel, one delivery.</div>}
-          <Totals o={o} />
-        </div>
-      )}
-
-      {phase === "after" && (
-        <div className={s.after}>
-          <div className={s.returnCard}>
-            <p className={s.kicker}>Returns · RMA-1042-1</p>
-            <p>
-              <b>Tide mug · {GLAZE[o.c.glaze].name} ×1</b>
-              <br />
-              Reason: “Smaller than I expected”
-            </p>
-            <p className={s.returnState} data-done={i >= 8 ? "" : undefined}>
-              {i >= 8 ? `Refunded ${usd(o.refund)} to card •••• 4242` : "Return label emailed · drop off at any carrier point"}
-            </p>
-          </div>
-          <div className={s.mail} data-on={i >= 9 ? "" : undefined}>
-            {i >= 9 ? (
-              <>
-                <p className={s.mailHead}>
-                  <b>Hollowfield</b> <span>Wed 9:00 am · to ada.lindqvist@example.com</span>
-                </p>
-                <p className={s.mailSubject}>Your refund is on its way, and here’s a mug that holds more</p>
-                <p>
-                  We’ve refunded {usd(o.refund)} for the Tide mug. If you wanted a bigger pour, the Tall Tide holds 16 oz and comes in {GLAZE[o.c.glaze].name.toLowerCase()} too. Your Arc carafe care guide is below.
-                </p>
-              </>
-            ) : (
-              <span>The customer’s next message appears here</span>
-            )}
-          </div>
-        </div>
-      )}
-    </div>
-  );
-}
-
-function Totals({ o }: { o: Order }) {
-  return (
-    <dl className={s.totals}>
-      <div>
-        <dt>Subtotal</dt>
-        <dd>{usd(o.subtotal)}</dd>
-      </div>
-      <div>
-        <dt>Delivery {o.c.ship === "standard" && o.shipping === 0 ? "(free over $100)" : ""}</dt>
-        <dd>{o.shipping ? usd(o.shipping) : "Free"}</dd>
-      </div>
-      <div>
-        <dt>Tax (8%, example)</dt>
-        <dd>{usd(o.tax)}</dd>
-      </div>
-      <div data-total="">
-        <dt>Total</dt>
-        <dd>{usd(o.total)}</dd>
-      </div>
-    </dl>
-  );
-}
-
-function KV({ rows }: { rows: [string, ReactNode][] }) {
-  return (
-    <dl className={s.kv}>
-      {rows.map(([k, v]) => (
-        <div key={k}>
+const Ledger: Thing = ({ order: x }) => (
+  <div className={`${s.paper} ${s.ledger}`}>
+    <dl>
+      {[
+        ["Sold", usd(x.subtotal)],
+        ["Came back", usd(-x.vase.price)],
+        ["Cost of what she kept", usd(-x.cost)],
+      ].map(([k, v]) => (
+        <Fragment key={k}>
           <dt>{k}</dt>
           <dd>{v}</dd>
-        </div>
+        </Fragment>
       ))}
     </dl>
-  );
-}
+    <p className={s.left}>{usd(x.left)}</p>
+  </div>
+);
 
-/* The machinery: what the system acting at this step knows and decides. */
-function Detail({ o, i }: { o: Order; i: number }) {
-  const mug = o.lines[0];
-  const head = (sys: string, title: string) => (
-    <p className={s.dHead}>
-      <span>{sys}</span>
-      {title}
-    </p>
-  );
-  switch (i) {
-    case 0:
-      return (
-        <>
-          {head("Storefront", "Cart, waiting for checkout")}
-          <pre className={s.code} tabIndex={0} role="region" aria-label="Cart payload (scrollable)">{`{
-  "cart": "c_8f2a",
-  "lines": [
-${o.lines.map((l) => `    { "sku": "${l.sku}", "qty": ${l.qty}, "price": ${(l.price / 100).toFixed(2)} }`).join(",\n")}
-  ],
-  "delivery": "${o.c.ship}",
-  "subtotal": ${(o.subtotal / 100).toFixed(2)}
-}`}</pre>
-          <p className={s.note}>Change the glaze, quantity or delivery in the shop: allocation, labels, refund and the merchandiser’s numbers all recalculate from this cart.</p>
-        </>
-      );
-    case 1:
-      return (
-        <>
-          {head("Orders", "order.created · HF-1042")}
-          <KV rows={[["Customer", "ada.lindqvist@example.com"], ...o.lines.map((l): [string, ReactNode] => [`${l.sku} ×${l.qty}`, usd(l.price * l.qty)]), ["Delivery", o.shipping ? usd(o.shipping) : "Free (over $100)"], ["Tax · 8% example", usd(o.tax)], ["Total", <b key="t">{usd(o.total)}</b>]]} />
-        </>
-      );
-    case 2:
-      return (
-        <>
-          {head("Payments", "Authorize now, capture on shipment")}
-          <p className={s.big}>{usd(o.total)}</p>
-          <ol className={s.states}>
-            {["Created", "Authorised", "Captured", "Part refunded"].map((t, n) => (
-              <li key={t} data-on={n <= 1 ? "" : undefined}>
-                {t}
-              </li>
-            ))}
-          </ol>
-          <KV rows={[["Method", "Card •••• 4242 (test card)"], ["Risk check", "Low · 12 / 100"], ["Capture", "When the first parcel ships"], ["Reference", "pay_hf1042_a"]]} />
-        </>
-      );
-    case 3:
-      return (
-        <>
-          {head("Inventory", o.parcels.length > 1 ? "Reserve across two locations" : "One location fills the order")}
-          <div className={s.tableWrap}>
-            <table className={s.table}>
-              <thead>
-                <tr>
-                  <th scope="col">SKU</th>
-                  <th scope="col">North DC</th>
-                  <th scope="col">City Store</th>
-                </tr>
-              </thead>
-              <tbody>
-                {o.lines.map((l) => (
-                  <tr key={l.sku}>
-                    <th scope="row">
-                      {l.sku} ×{l.qty}
-                    </th>
-                    {([0, 1] as Loc[]).map((loc) => (
-                      <td key={loc} data-hit={l.loc === loc ? "" : undefined}>
-                        {l.loc === loc ? `${STOCK[l.sku][loc]} → ${STOCK[l.sku][loc] - l.qty}` : STOCK[l.sku][loc]}
-                      </td>
-                    ))}
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-          <p className={s.note}>
-            <b>Rule:</b> one location for the whole order when one can fill it, North DC first; otherwise each line from North DC, then City Store. {o.reason}
-          </p>
-        </>
-      );
-    case 4:
-      return (
-        <>
-          {head("Warehouse", "Pick lists by location")}
-          <div className={s.cards}>
-            {o.parcels.map((p) => (
-              <div className={s.pick} key={p.loc}>
-                <p>
-                  {LOC[p.loc].name} <span>{p.loc === 0 ? "Wave 3 · picker J. Okafor" : "Back room · picker M. Reyes"}</span>
-                </p>
-                {p.lines.map((l) => (
-                  <p key={l.sku} className={s.pickLine}>
-                    <span className={s.mono}>{SKU[l.sku].bin[p.loc]}</span>
-                    {l.sku} ×{l.qty}
-                    <b aria-label="picked">✓</b>
-                  </p>
-                ))}
-              </div>
-            ))}
-          </div>
-        </>
-      );
-    case 5:
-      return (
-        <>
-          {head("Carrier", `${o.parcels.length} label${o.parcels.length > 1 ? "s" : ""} · ${o.service}`)}
-          <div className={s.cards}>
-            {o.parcels.map((p, n) => (
-              <div className={s.label} key={p.loc}>
-                <p className={s.labelTop}>
-                  <b>{o.c.ship === "express" ? "EXP" : "GND"}</b>
-                  <span>
-                    Parcel {n + 1} of {o.parcels.length} · {(p.grams / 1000).toFixed(2)} kg
-                  </span>
-                </p>
-                <p>
-                  <small>From</small> Hollowfield {LOC[p.loc].name}, {LOC[p.loc].city}
-                </p>
-                <p>
-                  <small>To</small> Ada Lindqvist, 118 Alder St, Portland OR 97205
-                </p>
-                <Barcode code={p.tracking} />
-                <p className={s.labelNo}>
-                  {p.tracking} <em>example</em>
-                </p>
-              </div>
-            ))}
-          </div>
-        </>
-      );
-    case 6:
-      return (
-        <>
-          {head("Carrier", "Scans, capture and the shipped email")}
-          <ol className={s.timeline}>
-            <li>
-              <span>Tue 11:34 am</span>Label created · {o.parcels.length} parcel{o.parcels.length > 1 ? "s" : ""}
-            </li>
-            <li>
-              <span>Tue 4:05 pm</span>Picked up · payment captured {usd(o.total)}
-            </li>
-            <li>
-              <span>Tue 4:06 pm</span>Lifecycle: “Your order is on its way” with tracking
-            </li>
-            <li>
-              <span>Thu 2:12 pm</span>Delivered · {o.c.ship === "express" ? "next day service" : "within the 3–5 day window"}
-            </li>
-          </ol>
-        </>
-      );
-    case 7:
-      return (
-        <>
-          {head("Returns", "RMA-1042-1 · eligibility")}
-          <KV rows={[["Item", `${mug.sku} ×1`], ["Reason", "Smaller than expected"], ["Window", "Day 4 of 30 ✓"], ["Return to", LOC[mug.loc].name], ["Return label", "EX 7Q41 0926 1042 R1 (example)"], ["Refund to", "Original card"]]} />
-        </>
-      );
-    case 8:
-      return (
-        <>
-          {head("Returns → Inventory → Payments", "Inspect, restock, refund")}
-          <KV
-            rows={[
-              ["Inspection", "Resaleable"],
-              [`Restock ${LOC[mug.loc].short}`, `${mug.sku} ${STOCK[mug.sku][mug.loc] - mug.qty} → ${STOCK[mug.sku][mug.loc] - mug.qty + 1}`],
-              ["Item", usd(mug.price)],
-              ["Tax returned", usd(taxOf(mug.price))],
-              ["Delivery", "Not refunded"],
-              ["Refund", <b key="r">{usd(o.refund)}</b>],
-              ["Order net", `${usd(o.total)} − ${usd(o.refund)} = ${usd(o.net)}`],
-            ]}
-          />
-        </>
-      );
-    default:
-      return (
-        <>
-          {head("Lifecycle", "Rules evaluated after the refund")}
-          <ul className={s.rules}>
-            <li data-r="send">
-              <b>Review request · Arc carafe</b>
-              <span>Send on day 7 after delivery</span>
-            </li>
-            <li data-r="skip">
-              <b>Review request · Tide mug</b>
-              <span>Skipped: item returned</span>
-            </li>
-            <li data-r="hold">
-              <b>Promotions</b>
-              <span>Paused for 7 days after a refund</span>
-            </li>
-            <li data-r="send">
-              <b>Fit guide · Tall Tide mug</b>
-              <span>Return reason “smaller than expected” → send Wed 9:00 am</span>
-            </li>
-          </ul>
-        </>
-      );
-  }
-}
+const THINGS: Thing[] = [Shop, Receipt, ({ order }) => <Shelf order={order} />, Cartons, Labels, ComesBack, ({ order }) => <Shelf order={order} back />, Letter, Ledger];
 
-/* The last four events, in four fixed slots: text changes, nothing moves. */
-function Stream({ o, i }: { o: Order; i: number }) {
-  const seen = events(o).filter((e) => e.step <= i);
-  const last = seen.slice(-4);
-  const slots = [...Array(4 - last.length).fill(null), ...last];
-  return (
-    <ol className={s.stream} aria-label="Latest system events">
-      {slots.map((e, n) => (
-        <li key={n} data-new={e && e.step === i ? "" : undefined}>
-          {e ? (
-            <>
-              <span>{e.t}</span>
-              {e.text}
-            </>
-          ) : (
-            <span>·</span>
-          )}
-        </li>
-      ))}
-    </ol>
-  );
-}
-
-/* The merchandiser's view: margin and stock by collection from the example orders. */
-function Merch({ o, i }: { o: Order; i: number }) {
-  const [pick, setPick] = useState<Collection>("Kitchen");
-  const sold: Record<string, number> = {};
-  const add = (sku: string, q: number) => (sold[sku] = (sold[sku] ?? 0) + q);
-  for (const [, lines] of ORDERS) for (const [sku, q] of lines) add(sku, q);
-  for (const [sku, q] of PRIOR_RETURNS) add(sku, -q);
-  if (i >= 1) for (const l of o.lines) add(l.sku, l.qty);
-  if (i >= 8) add(o.mug, -1);
-  const onHand = (sku: string): [number, number] => {
-    const st = [...STOCK[sku]] as [number, number];
-    if (i >= 3) for (const l of o.lines) if (l.sku === sku) st[l.loc] -= l.qty;
-    if (i >= 8 && sku === o.mug) st[o.lines[0].loc] += 1;
-    return st;
-  };
-  const rows = Object.keys(SKU).map((sku) => {
-    const u = sold[sku] ?? 0;
-    const st = onHand(sku);
-    return { sku, col: SKU[sku].col, name: SKU[sku].name, u, rev: u * SKU[sku].price, cogs: Math.round(u * SKU[sku].cost), st };
-  });
-  const cols = COLLECTIONS.map((c) => {
-    const r = rows.filter((x) => x.col === c);
-    const rev = r.reduce((a, x) => a + x.rev, 0);
-    const margin = rev - r.reduce((a, x) => a + x.cogs, 0);
-    return { c, rev, margin, u: r.reduce((a, x) => a + x.u, 0), north: r.reduce((a, x) => a + x.st[0], 0), city: r.reduce((a, x) => a + x.st[1], 0) };
-  });
-  const tot = cols.reduce((a, x) => ({ rev: a.rev + x.rev, margin: a.margin + x.margin, stock: a.stock + x.north + x.city }), { rev: 0, margin: 0, stock: 0 });
-  const maxRev = Math.max(...cols.map((x) => x.rev));
-  const maxStock = Math.max(...cols.map((x) => x.north + x.city));
-  const pct = (a: number, b: number) => (b ? `${((a / b) * 100).toFixed(1)}%` : "—");
-
-  return (
-    <div className={s.merch}>
-      <div className={s.tiles}>
-        {[
-          ["Product revenue", usd(tot.rev)],
-          ["Gross margin", usd(tot.margin)],
-          ["Margin rate", pct(tot.margin, tot.rev)],
-          ["Units on hand", String(tot.stock)],
-        ].map(([k, v]) => (
-          <div key={k}>
-            <span>{k}</span>
-            <b>{v}</b>
-          </div>
-        ))}
-      </div>
-      <div className={s.merchGrid}>
-        <div className={s.colList} role="group" aria-label="Collections">
-          {cols.map((x) => (
-            <button key={x.c} type="button" aria-pressed={pick === x.c} onClick={() => setPick(x.c)} className={s.colCard}>
-              <span className={s.colName}>{x.c}</span>
-              <span className={s.colStat}>
-                {usd(x.rev)} · margin {pct(x.margin, x.rev)}
-              </span>
-              <span className={s.colBar} aria-hidden="true">
-                <i style={{ width: `${(x.rev / maxRev) * 100}%` }} />
-              </span>
-              <span className={s.colStat}>
-                Stock {x.north + x.city} · North {x.north} · City {x.city}
-              </span>
-              <span className={s.colBar} data-stock="" aria-hidden="true">
-                <i style={{ width: `${(x.north / maxStock) * 100}%` }} />
-                <i style={{ width: `${(x.city / maxStock) * 100}%` }} />
-              </span>
-            </button>
-          ))}
-        </div>
-        <div className={s.skuWrap} tabIndex={0} role="region" aria-label={`${pick} by SKU (scrollable)`}>
-          <table className={s.skuTable}>
-            <caption>{pick}: by SKU</caption>
-            <thead>
-              <tr>
-                <th scope="col">SKU</th>
-                <th scope="col">Units</th>
-                <th scope="col">Revenue</th>
-                <th scope="col">Margin</th>
-                <th scope="col">North</th>
-                <th scope="col">City</th>
-              </tr>
-            </thead>
-            <tbody>
-              {rows
-                .filter((r) => r.col === pick)
-                .map((r) => (
-                  <tr key={r.sku} data-this={r.sku === o.mug || r.sku === "ARC-CRF" ? "" : undefined}>
-                    <th scope="row">
-                      {r.sku}
-                      <small>{r.name}</small>
-                    </th>
-                    <td>{r.u}</td>
-                    <td>{usd(r.rev)}</td>
-                    <td>{pct(r.rev - r.cogs, r.rev)}</td>
-                    <td data-low={r.st[0] <= 2 ? "" : undefined}>{r.st[0]}</td>
-                    <td data-low={r.st[1] <= 2 ? "" : undefined}>{r.st[1]}</td>
-                  </tr>
-                ))}
-            </tbody>
-          </table>
-        </div>
-      </div>
-      <p className={s.merchNote}>
-        Computed from {ORDERS.length + (i >= 1 ? 1 : 0)} example orders{i >= 1 ? " including HF-1042" : ""}, net of returns{i >= 8 ? " (HF-1042’s mug included)" : ""}. Margin is price less unit cost; delivery, tax and fees are excluded. Stock follows the journey’s current step.
-      </p>
-    </div>
-  );
-}
-
-/* ---- Example data (fictional brand, fictional customers) ------------------ */
-
-const TAX = 0.08;
-const FREE_OVER = 10000;
-
-const GLAZE: Record<Glaze, { name: string; fill: string; rim: string }> = {
-  OAT: { name: "Oat", fill: "#dccaa8", rim: "#e9dcc2" },
-  SLT: { name: "Slate", fill: "#5f6e7c", rim: "#7c8a97" },
-  EMB: { name: "Ember", fill: "#b5532f", rim: "#cc6a45" },
-};
-
-const LOC: Record<Loc, { name: string; short: string; city: string }> = {
-  0: { name: "North DC", short: "North DC", city: "Reno NV" },
-  1: { name: "City Store", short: "City Store", city: "Portland OR" },
-};
-
-type Collection = "Kitchen" | "Table" | "Home";
-const COLLECTIONS: Collection[] = ["Kitchen", "Table", "Home"];
-
-/** Price and unit cost in cents; shipping weight in grams; pick bins per location. */
-const SKU: Record<string, { name: string; col: Collection; price: number; cost: number; grams: number; bin: [string, string] }> = {
-  "TIDE-OAT": { name: "Tide mug · Oat", col: "Kitchen", price: 3400, cost: 1140, grams: 450, bin: ["A-04-2", "S-02"] },
-  "TIDE-SLT": { name: "Tide mug · Slate", col: "Kitchen", price: 3400, cost: 1140, grams: 450, bin: ["A-04-3", "S-02"] },
-  "TIDE-EMB": { name: "Tide mug · Ember", col: "Kitchen", price: 3400, cost: 1140, grams: 450, bin: ["A-04-4", "S-03"] },
-  "TALL-TIDE": { name: "Tall Tide mug", col: "Kitchen", price: 3800, cost: 1290, grams: 560, bin: ["A-05-1", "S-03"] },
-  "ARC-CRF": { name: "Arc carafe", col: "Kitchen", price: 5800, cost: 2150, grams: 620, bin: ["A-07-1", "B-01"] },
-  "LIN-NAP": { name: "Linen napkins, set of 4", col: "Table", price: 4200, cost: 1400, grams: 300, bin: ["C-01-1", "B-04"] },
-  "SHL-BWL": { name: "Shallow bowl", col: "Table", price: 2800, cost: 920, grams: 520, bin: ["C-03-2", "S-05"] },
-  "FLD-CDL": { name: "Field candle", col: "Home", price: 2600, cost: 780, grams: 380, bin: ["D-02-1", "S-07"] },
-  "WVN-THR": { name: "Woven throw", col: "Home", price: 9600, cost: 3800, grams: 1100, bin: ["D-06-1", "B-09"] },
-};
-
-/** Units available to sell before HF-1042: [North DC, City Store]. */
-const STOCK: Record<string, [number, number]> = {
-  "TIDE-OAT": [18, 1],
-  "TIDE-SLT": [3, 2],
-  "TIDE-EMB": [1, 7],
-  "TALL-TIDE": [22, 0],
-  "ARC-CRF": [0, 9],
-  "LIN-NAP": [26, 8],
-  "SHL-BWL": [40, 12],
-  "FLD-CDL": [64, 20],
-  "WVN-THR": [7, 2],
-};
-
-/** The eleven example orders before HF-1042. */
-const ORDERS: [string, [string, number][]][] = [
-  ["HF-1031", [["TIDE-OAT", 2], ["LIN-NAP", 1]]],
-  ["HF-1032", [["ARC-CRF", 1]]],
-  ["HF-1033", [["FLD-CDL", 3]]],
-  ["HF-1034", [["TIDE-SLT", 1], ["SHL-BWL", 4]]],
-  ["HF-1035", [["WVN-THR", 1]]],
-  ["HF-1036", [["TIDE-EMB", 2], ["ARC-CRF", 1]]],
-  ["HF-1037", [["LIN-NAP", 2], ["FLD-CDL", 1]]],
-  ["HF-1038", [["SHL-BWL", 2]]],
-  ["HF-1039", [["TIDE-OAT", 1], ["TALL-TIDE", 1]]],
-  ["HF-1040", [["WVN-THR", 1], ["FLD-CDL", 2]]],
-  ["HF-1041", [["TALL-TIDE", 2], ["LIN-NAP", 1]]],
-];
-const PRIOR_RETURNS: [string, number][] = [["SHL-BWL", 1]];
-
-/** Hero wiring: y of each tile fact and each system node, in a 1000 × 1040 field. */
-const HERO = [
-  { sys: "Payments", fact: "$34.00", value: "Authorized · $34.00", row: 700, node: 170 },
-  { sys: "Inventory", fact: "8 available · 2 locations", value: "North 1 · City 7", row: 770, node: 330 },
-  { sys: "Warehouse", fact: "Ships tomorrow", value: "Bin A-04-4 · wave 3", row: 840, node: 490 },
-  { sys: "Carrier", fact: "Free delivery over $100", value: "Ground · 3–5 days", row: 910, node: 650 },
-  { sys: "Lifecycle", fact: "Care guide after delivery", value: "Care guide · day 2", row: 980, node: 810 },
-];

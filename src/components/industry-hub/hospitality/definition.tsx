@@ -32,7 +32,6 @@ export const hospitalityHub: IndustryHub = {
   title: hospitalityHeadline,
   lead: "Websites, search, paid media, AI agents, automation and lifecycle marketing for hotel groups, boutique hotels, restaurant groups, private clubs and luxury brands.",
   className: houseSerif.variable,
-  backdrop: "/industry-hub/hospitality/room-1600.webp",
   moments: [
     { id: "website", label: "Website & booking", services: ["web-design", "frontend-development"], setting: "A hotel group\u2019s site: one search across every property, booked direct.", duration: 7400, view: <Website /> },
     { id: "search", label: "Search & AI answers", services: ["seo", "local-seo"], setting: "Search and AI answers that cite the hotel\u2019s own pages.", duration: 6800, view: <Search /> },
@@ -49,12 +48,12 @@ export const hospitalityHub: IndustryHub = {
   note: "The businesses, guests and figures on this page are invented.",
   connect: {
     title: "One guest record under every service.",
-    lead: "Search, ads, the website, the agents and every email read from one record and write back to it, so each service makes the next one better.",
+    lead: "Search, ads, the website, the agents and every email read from it and write back to it.",
     artefact: <GuestFile />,
   },
   offer: {
     title: "The whole offer, for hospitality.",
-    lead: "Every service we sell, for a hotel group, a restaurant group, a private club or a luxury brand.",
+    lead: "Every service we sell, for hotels, restaurants, private clubs and luxury brands.",
     groups: [
       {
         title: "The place, online",
@@ -79,7 +78,7 @@ export const hospitalityHub: IndustryHub = {
     ],
   },
   close: {
-    title: "Tell us what you run.",
+    title: "Tell us what you run",
     body: "A hotel, a group of them, a restaurant, a club or a brand. A person reads every brief and replies with where we would start.",
   },
 };

@@ -63,9 +63,9 @@ export function GuestFile() {
     <article ref={root} className={s.file} data-stage={state} aria-label="A guest's record across Vellamy Hotels">
       <header className={s.head}>
         <div className={s.who}>
-          <p className={s.house}>Vellamy Hotels · Guest</p>
+          <p className={s.house}>Vellamy Hotels</p>
           <p className={s.name}>Eleanor Hart</p>
-          <p className={s.meta}>Atlanta, Georgia · Vellamy Circle since March 2027</p>
+          <p className={s.meta}>Atlanta, Georgia. In the Vellamy Circle since March 2027.</p>
         </div>
         <dl className={s.fields}>
           <div data-fill="arrive" style={{ "--i": 3 } as CSSProperties}>
@@ -97,14 +97,11 @@ export function GuestFile() {
             <span className={s.date}>{l.date}</span>
             <span className={s.text}>{l.text}</span>
             <span className={s.by}>
-              {l.by.map((b) => (
-                <span key={b}>{b}</span>
-              ))}
+              {l.by.join(", ")}
             </span>
           </li>
         ))}
       </ol>
-      <p className={s.foot}>Noted once. Carried to every hotel.</p>
     </article>
   );
 }

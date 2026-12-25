@@ -1,0 +1,328 @@
+/*
+ * The week of calls (Week.tsx). Wide: seven bands of a day, one under the
+ * other, time to the right. Upright: a calendar, the days side by side and
+ * time downwards. Both are placed by the same numbers: --d the day, --x the
+ * part of the day that has passed, --w how long.
+ */
+.week {
+  --sky: #5c69c8 0%, #6f7bd6 16%, #b9b9f2 27%, #ece8ff 36%, #ffffff 48%, #fff3e4 60%, #fcdab6 69%, #f4b094 77%, #b99ad6 86%, #6f7bd6 95%, #5c69c8 100%;
+  min-width: 0;
+}
+.plate {
+  position: relative;
+}
+.plot {
+  --upright: 0;
+  --band: calc(100% / 7);
+  position: relative;
+  touch-action: pan-y;
+  cursor: crosshair;
+}
+.hours,
+.days {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: var(--ink-3);
+  font-size: var(--t-small);
+  line-height: 1;
+  letter-spacing: -0.01em;
+}
+.light {
+  position: absolute;
+  overflow: hidden;
+  background: rgb(240 240 255 / 0.045);
+}
+/* One sky lies behind all the windows; each shows its own hours of it. */
+.light::before {
+  content: "";
+  position: absolute;
+  opacity: 0;
+  transition: opacity 520ms var(--e-fade);
+}
+.light[data-on]::before {
+  opacity: 1;
+}
+.call {
+  position: absolute;
+  border-radius: 2px;
+  background: #14141c;
+  opacity: 0;
+}
+.call[data-lost] {
+  background: rgb(var(--sky-3));
+}
+.call[data-rung] {
+  opacity: 1;
+}
+.call[data-near] {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+.now {
+  position: absolute;
+  background: #fff;
+}
+.tip {
+  position: absolute;
+  z-index: 3;
+  padding: 0.5rem 0.75rem;
+  border-radius: 10px;
+  background: #f4f4f7;
+  color: #111118;
+  font-size: var(--t-small);
+  line-height: 1.1;
+  white-space: nowrap;
+  pointer-events: none;
+  box-shadow: 0 10px 24px -8px rgb(0 0 0 / 0.7);
+}
+.count {
+  display: flex;
+  align-items: baseline;
+  margin: 0;
+}
+.people {
+  display: grid;
+}
+.people legend {
+  padding: 0;
+}
+.foot {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+}
+.foot button {
+  flex: none;
+}
+.foot p {
+  max-width: 27em;
+}
+
+/* ---- Wide ----------------------------------------------------------------- */
+@media (min-width: 43.75em) {
+  .plate {
+    --name: 7.25rem;
+    display: grid;
+    grid-template: ". hours" auto "days plot" auto / var(--name) minmax(0, 1fr);
+    row-gap: 0.85rem;
+  }
+  .hours {
+    grid-area: hours;
+    position: relative;
+    height: 1em;
+  }
+  .hours span {
+    position: absolute;
+    left: calc(var(--x) * 100%);
+  }
+  .days {
+    grid-area: days;
+    display: grid;
+    grid-template-rows: repeat(7, minmax(0, 1fr));
+    align-items: center;
+    color: var(--ink-2);
+  }
+  .days span:last-child {
+    display: none;
+  }
+  .plot {
+    grid-area: plot;
+    height: clamp(21rem, 46svh, 30rem);
+  }
+  .light {
+    top: calc(var(--d) * var(--band));
+    left: calc(var(--x) * 100%);
+    width: calc(var(--w) * 100% - 3px);
+    height: calc(var(--band) - 6px);
+  }
+  .light::before {
+    top: 0;
+    bottom: 0;
+    left: calc(var(--x) / var(--w) * -100%);
+    width: calc(100% / var(--w));
+    background: linear-gradient(90deg, var(--sky));
+  }
+  .week[data-playing] .light::before {
+    clip-path: inset(0 calc((1 - var(--now)) * 100%) 0 0);
+    transition:
+      opacity 520ms var(--e-fade),
+      clip-path 230ms linear;
+  }
+  .call {
+    top: calc(var(--d) * var(--band) + (var(--band) - 6px) * 0.24);
+    left: calc(var(--x) * 100%);
+    width: 4px;
+    height: calc((var(--band) - 6px) * 0.52);
+  }
+  .now {
+    top: -6px;
+    bottom: 0;
+    left: calc(var(--now) * 100%);
+    width: 1px;
+    transition: left 230ms linear;
+  }
+  .tip {
+    top: calc(var(--d) * var(--band) - 0.4rem);
+    left: calc(var(--x) * 100% - 1.2rem);
+    transform: translateY(-100%);
+  }
+  .tip[data-late] {
+    transform: translate(calc(-100% + 2.6rem), -100%);
+  }
+}
+@media (min-width: 60em) {
+  .under {
+    display: grid;
+    grid-template: "count people" auto "count foot" auto / minmax(0, 7fr) minmax(0, 5fr);
+    gap: 0.75rem clamp(2.5rem, 5vw, 6rem);
+    margin-top: clamp(1.25rem, 3.4vh, 2.5rem);
+  }
+  .count {
+    grid-area: count;
+    align-self: start;
+    gap: 1.5rem;
+  }
+  .count b {
+    --t-monument: clamp(7rem, 11vw, 11rem);
+    min-width: 1.18em;
+  }
+  .count span {
+    max-width: 8em;
+  }
+  .people {
+    grid-area: people;
+    grid-template-columns: repeat(2, max-content);
+    gap: 0.25rem 2rem;
+  }
+  .people legend {
+    margin-bottom: 0.5rem;
+  }
+  .foot {
+    grid-area: foot;
+  }
+}
+@media (min-width: 43.75em) and (max-width: 59.9375em) {
+  .under {
+    display: grid;
+    gap: 1.25rem;
+    margin-top: 1.75rem;
+  }
+  .count {
+    gap: 1.25rem;
+  }
+  .people {
+    grid-template-columns: repeat(3, max-content);
+    gap: 0.5rem 1.75rem;
+  }
+}
+
+/* ---- Upright: a calendar --------------------------------------------------- */
+@media (max-width: 43.6875em) {
+  .plate {
+    display: grid;
+    grid-template: ". days" auto "hours plot" auto / 3.6rem minmax(0, 1fr);
+    row-gap: 0.7rem;
+  }
+  .days {
+    grid-area: days;
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    font-size: var(--t-fine);
+    color: var(--ink-2);
+  }
+  .days span:first-child {
+    display: none;
+  }
+  .hours {
+    grid-area: hours;
+    position: relative;
+    font-size: var(--t-fine);
+  }
+  .hours span {
+    position: absolute;
+    top: calc(var(--x) * 100%);
+  }
+  .plot {
+    --upright: 1;
+    grid-area: plot;
+    height: clamp(20rem, 52svh, 30rem);
+  }
+  .light {
+    left: calc(var(--d) * var(--band));
+    top: calc(var(--x) * 100%);
+    height: calc(var(--w) * 100% - 2px);
+    width: calc(var(--band) - 4px);
+  }
+  .light::before {
+    left: 0;
+    right: 0;
+    top: calc(var(--x) / var(--w) * -100%);
+    height: calc(100% / var(--w));
+    background: linear-gradient(180deg, var(--sky));
+  }
+  .week[data-playing] .light::before {
+    clip-path: inset(0 0 calc((1 - var(--now)) * 100%) 0);
+  }
+  .call {
+    left: calc(var(--d) * var(--band) + (var(--band) - 4px) * 0.2);
+    top: calc(var(--x) * 100%);
+    height: 3px;
+    width: calc((var(--band) - 4px) * 0.6);
+  }
+  .now {
+    left: 0;
+    right: 0;
+    top: calc(var(--now) * 100%);
+    height: 1px;
+    transition: top 230ms linear;
+  }
+  .tip {
+    top: calc(var(--x) * 100% - 0.6rem);
+    left: 50%;
+    transform: translate(-50%, -100%);
+  }
+  .week {
+    display: flex;
+    flex-direction: column;
+  }
+  .under {
+    display: contents;
+  }
+  .count {
+    order: -1;
+    gap: 0.8rem;
+    margin-bottom: 1.1rem;
+  }
+  .count b {
+    --t-monument: 4.75rem;
+    min-width: 1.15em;
+  }
+  .count span {
+    font-size: 1.25rem;
+    max-width: 8.5em;
+  }
+  .people {
+    margin-top: 1.25rem;
+  }
+  .people legend {
+    margin-bottom: 0.25rem;
+  }
+  .foot {
+    margin-top: 0.75rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .light::before,
+  .now {
+    transition: none;
+  }
+}
+@media (forced-colors: active) {
+  .light,
+  .call,
+  .now {
+    forced-color-adjust: none;
+  }
+}
