@@ -36,6 +36,8 @@ Inter for everything. A serif (Newsreader or Instrument Serif) only where a real
 - Headlines balance; paragraphs use `pretty`. No `<br>` in a headline. Set the break with a measure in `ch`.
 - Paragraphs hold 40 to 62 characters.
 - No heading on a page is larger than its title.
+- A page title is one plain sentence or phrase that says what the page is about, about eight words at most. It never has two halves.
+- While the web font loads, a stand-in measured against it holds its place: one for the display sizes, one for text (`src/styles/base.css`). Titles keep their lines. If the font files change, measure both again.
 - Descenders are never clipped. Gradient-filled text is retired, because that is what clipped them.
 
 ## Space
@@ -75,8 +77,10 @@ A page opens on one object: the thing its headline is about, taken literally. A 
 - **One long highlight, one material nobody could mistake, one peach detail.** Peach marks what a person decides.
 - **Words in a picture are the page's own**: its invented business, its amounts. They agree with the instrument further down.
 - Nothing floats, nothing glows by itself, and no picture is an icon made solid. A picture that does not reach the others is left out.
-- **The words never touch the object.** `shift` and `drop` in `optic/stills.ts` move one picture to the right or down on a wide screen; `measure` on the opening breaks its title. A tablet and a phone on their side set the tall frame beside the words.
-- Files are `public/optic/still/<id>-wide` (2000 x 1200) and `<id>-tall` (1000 x 1200, with a camera of its own), 30 to 75 KB. `optic/stills.ts` says what each one shows and which studio it was shot in. A page asks `photograph(id)` for it and hands it to `Opening`.
+- **The words never touch the object.** `shift` and `drop` in `optic/series.ts` move one picture to the right or down on a wide screen; `measure` on the opening breaks its title. A tablet and a phone on their side set the tall frame beside the words.
+- **On a phone the object comes up to the words.** `rise` in `optic/series.ts` says how much of the tall frame is bare above the object. The words stand on that part, the object begins right under them, and it is on the first screen.
+- The services menu shows a small cut of the same picture for each name (`public/optic/menu`, `layout/MenuPeek.tsx`).
+- Files are `public/optic/still/<id>-wide` (2000 x 1200) and `<id>-tall` (1000 x 1200, with a camera of its own), 30 to 75 KB. `optic/series.ts` says what each one shows and which studio it was shot in. A page asks `photograph(id)` for it and hands it to `Opening`.
 - **Places are not in the series.** A market page shows its own city from the air at dusk, drawn from public survey data (`optic/market`).
 
 ## Motion
@@ -93,20 +97,31 @@ A page opens on one object: the thing its headline is about, taken literally. A 
 - `optic/film.tsx` does this for a scene: `useFilm` holds the acts and their lengths, `Transport` is the control. `starts` says how much of the scene must be seen first.
 - The first frame is complete. Nothing on a page waits for scrolling to become visible.
 - Sections do not fade up. Paragraphs do not animate.
+- A part that opens grows to its height, and the page below moves with it. The technique is a grid row from `0fr` to `1fr`, which every browser can animate; `Fold`, `Scope`, the questions and the footer use it.
 - With reduced motion every film shows its finished picture, the same words and the same controls.
+
+## The hand
+
+A premium object answers when it is touched. The site does too, in the same way everywhere.
+
+- **Hover says what a press will do.** A row's rule turns to full ink and its sign steps forward. A photograph that is a link comes slightly closer. A control that is not chosen shows a glimpse of the chosen state. Only on devices that hover.
+- **A press is felt at once**, within 150 ms: a segment sinks a little, a slider's bead grows, a row dims.
+- **Bars stay out of the way.** The header leaves when the page moves down and comes back when it moves up, but never onto a control that somebody is using. It waits until that control has left.
+- **Nothing is chosen by a mouse at rest.** Not a film, not a row in the search.
+- **What closes gives the focus back**, and a button that disappears when it is pressed hands the focus to what it brought.
 
 ## Shared parts
 
 In `src/components/optic`, so that a repair is made once:
 
 - `Optic` (the page), `Room` (a section and its ground), `Sky`, `Crumbs`.
-- `Opening` and `Still`: the first screen, a photograph with the words in its quiet part. `Watch`: a film in a room of its own, for a page whose first screen is a photograph.
+- `Opening` and `Still`: the first screen, a photograph with the words in its quiet part. `Watch`: a film in a room of its own, for a page whose first screen is a photograph. `FilmOpening`: the first screen where the working film is the picture.
 - `DisciplinePage`: a service page's order, from the opening to the close.
 - `controls.tsx`: `Segments`, `Slider`, `Choice`, `Field`, `Select` and `Switch`. One hand for every tool.
 - `Plates` (in `components/decisions/page`): an index whose pages are photographs. Pointing at a name brings up its picture, and the room takes the light the picture was shot in.
 - `Scope`: what the work covers. As a table, beside its title, or in pairs; folded into rows on a phone.
 - `Questions`, `Fold` and `Plus`: one way to open a line of text.
-- `Onward`: the links that keep a page connected. `Close`: the last screen, under a sky, with room for the page's own object.
+- `Onward`: the links that keep a page connected, two lines of them and the rest behind one word. `Close`: the end of a page. With an object of its own it takes a whole screen under a sky. Without one it takes half: a horizon, the words at the left, the button at the right.
 - `film.tsx`: see Motion.
 - `IndustryPage`, `Way`, `Market`, `Work`, `Plan`, `Worth` and `Asks` (in `optic/industry`): the rooms of an industry page. A page gives them their order, their setting and their headings.
 - `ReadingPage`, `Masthead`, `Prose`, `Plate` and `Next` (in `components/reading`): everything that is read at length.
@@ -116,11 +131,12 @@ A new page takes these for its quiet parts and builds its own instrument. It nev
 
 ## Demonstrations
 
-1. One story, one invented business, one outcome a person would care about: a customer charged once, an invoice paid correctly.
-2. Show the detail that proves it, large: the line of code, the clause, the disagreeing figure.
-3. The visitor can do the important thing. The page works out what follows; it is not a recording.
-4. Say once, plainly, that it is an example. Never imply a client, an integration partner or a result.
-5. On a phone it keeps the story and the control, and drops the scenery.
+1. A tool stands on the page's own plain ground, at reading size, from edge to edge or at page width with its foot cut by the end of the room. It never stands in a window on a gradient. Its scenes are words under a line that fills.
+2. One story, one invented business, one outcome a person would care about: a customer charged once, an invoice paid correctly.
+3. Show the detail that proves it, large: the line of code, the clause, the disagreeing figure.
+4. The visitor can do the important thing. The page works out what follows; it is not a recording.
+5. Say once, plainly, that it is an example. Never imply a client, an integration partner or a result.
+6. On a phone it keeps the story and the control, and drops the scenery.
 
 Each discipline has its own treatment, so no two look alike:
 

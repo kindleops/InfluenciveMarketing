@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
 import { brand } from "@/config/brand";
+import { sharePicture } from "./share";
 
 export const SITE = brand.url.replace(/\/$/, "");
-/** The picture a shared link shows. A page that sets its own openGraph replaces the layout's whole object, image included, so it is named here. */
-export const SHARE_IMAGE = { url: "/opengraph-image", width: 1200, height: 630, alt: `${brand.name} — ${brand.positioning}` };
+/** The picture of a page that has none of its own. A page that sets its own openGraph replaces the layout's whole object, image included, so it is named here. */
+export const SHARE_IMAGE = { url: "/opengraph-image", width: 1200, height: 630, alt: `${brand.name}: AI that does the work. Software that holds it together.` };
 export const abs = (path: string) => `${SITE}${path.startsWith("/") ? path : `/${path}`}`;
 
 /**
@@ -27,6 +28,7 @@ export function pageMetadata({
   updated?: string;
   noindex?: boolean;
 }): Metadata {
+  const picture = sharePicture(path, title) ?? SHARE_IMAGE;
   return {
     title,
     description,
@@ -38,9 +40,9 @@ export function pageMetadata({
       description,
       url: path,
       siteName: brand.name,
-      images: [SHARE_IMAGE],
+      images: [picture],
       ...(type === "article" ? { publishedTime: published, modifiedTime: updated } : {}),
     },
-    twitter: { card: "summary_large_image", title, description, images: [SHARE_IMAGE] },
+    twitter: { card: "summary_large_image", title, description, images: [picture] },
   };
 }

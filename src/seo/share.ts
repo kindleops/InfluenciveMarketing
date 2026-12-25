@@ -1,0 +1,152 @@
+import { SERIES } from "@/components/optic/series";
+
+/*
+ * The picture a shared link shows: the object its page opens on, cut to
+ * 1200 x 630 with the logo in its quiet corner (public/optic/share). A page
+ * without one shows the picture of the whole site, /opengraph-image.
+ */
+
+const SERVICE: Record<string, string> = {
+  "ai-agent-development": "agent-badge",
+  "ai-automation": "ai-invoice",
+  "backend-development": "backend-glass",
+  branding: "branding-funnel",
+  "content-marketing": "content-manuscript",
+  cro: "cro-crowd",
+  "custom-ai-development": "custom-ai-binders",
+  "email-marketing": "email-letters",
+  "frontend-development": "frontend-button",
+  "local-seo": "local-town",
+  "marketing-analytics": "analytics-prism",
+  "marketing-automation": "automation-pigeonholes",
+  "paid-media": "paid-lightbox",
+  seo: "seo-drawer",
+  "social-media": "social-contacts",
+  "web-app-development": "web-app-dock",
+  "web-design": "web-design-caret",
+  "workflow-automation": "workflow-tube",
+};
+
+const INDUSTRY: Record<string, string> = {
+  "b2b-saas": "saas-key",
+  "dental-medical-practices": "dental-mirror",
+  ecommerce: "ecommerce-vase",
+  fintech: "fintech-dial",
+  healthcare: "healthcare-clipboard",
+  "home-services": "home-services-copper",
+  "hospitality-luxury": "hospitality-key",
+  "law-firms": "law-nameplate",
+  "multi-location": "multi-location-street",
+  "professional-services": "professional-pen",
+  "real-estate": "real-estate-house",
+};
+
+const PAGE: Record<string, string> = {
+  "/about": "about-ampersand",
+  "/alternatives": "alternatives-traditional-marketing-agency",
+  "/approach": "approach-chest",
+  "/architect": "architect-cyanotype",
+  "/automate": "automate-cards",
+  "/automations": "automate-cards",
+  "/build": "build-joint",
+  "/capabilities": "capabilities-gauges",
+  "/compare": "compare-agency-vs-in-house",
+  "/grow": "grow-lens",
+  "/industries": "home-services-copper",
+  "/locations": "locations-relief",
+  "/managed-services": "managed-watchclock",
+  "/services": "build-joint",
+  "/solutions": "solutions-movement",
+  "/use-cases": "case-product-launch",
+};
+
+const READING = new Set(["answers", "guides", "insights", "playbooks", "research"]);
+
+/** The pictures that are cut. */
+const CUT = new Set([
+  "about-ampersand",
+  "agent-badge",
+  "ai-invoice",
+  "alternatives-diy-website-builders",
+  "alternatives-freelance-marketplaces",
+  "alternatives-in-house-marketing-team",
+  "alternatives-traditional-marketing-agency",
+  "analytics-prism",
+  "approach-chest",
+  "architect-cyanotype",
+  "automate-cards",
+  "automation-pigeonholes",
+  "backend-glass",
+  "branding-funnel",
+  "build-joint",
+  "capabilities-gauges",
+  "case-organic-traffic-drop",
+  "case-product-launch",
+  "case-scaling-paid-media",
+  "city-atlanta",
+  "city-boston",
+  "city-charlotte",
+  "city-chicago",
+  "city-dallas",
+  "city-denver",
+  "city-houston",
+  "city-los-angeles",
+  "city-miami",
+  "city-minneapolis",
+  "city-new-york",
+  "city-philadelphia",
+  "city-phoenix",
+  "city-san-diego",
+  "city-san-francisco",
+  "city-seattle",
+  "city-washington-dc",
+  "compare-agency-vs-freelancers",
+  "compare-agency-vs-in-house",
+  "compare-fractional-cmo-vs-agency",
+  "compare-full-service-vs-specialist-agency",
+  "compare-retainer-vs-project",
+  "compare-seo-vs-ppc",
+  "content-manuscript",
+  "cro-crowd",
+  "custom-ai-binders",
+  "ecommerce-vase",
+  "email-letters",
+  "fintech-dial",
+  "frontend-button",
+  "grow-lens",
+  "home-services-copper",
+  "local-town",
+  "locations-relief",
+  "managed-watchclock",
+  "multi-location-street",
+  "paid-lightbox",
+  "reading-booklets",
+  "real-estate-house",
+  "saas-key",
+  "seo-drawer",
+  "social-contacts",
+  "solution-go-to-market-strategy",
+  "solution-marketing-attribution",
+  "solution-rebrand",
+  "web-app-dock",
+  "web-design-caret",
+  "workflow-tube",
+]);
+
+function picture(path: string) {
+  const [, family, slug = "", industry] = path.split("/");
+  if (PAGE[path]) return PAGE[path];
+  if (READING.has(family)) return "reading-booklets";
+  if (!slug) return undefined;
+  if (family === "services") return industry ? INDUSTRY[industry] : SERVICE[slug];
+  if (family === "industries") return INDUSTRY[slug];
+  if (family === "locations") return `city-${slug}`;
+  if (family === "solutions") return `solution-${slug}`;
+  if (family === "use-cases") return `case-${slug}`;
+  if (family === "compare" || family === "alternatives" || family === "work") return `${family}-${slug}`;
+}
+
+export function sharePicture(path: string, title: string) {
+  const id = picture(path);
+  return id && CUT.has(id) ? { url: `/optic/share/${id}.jpg`, width: 1200, height: 630, alt: SERIES[id]?.alt || title } : undefined;
+}

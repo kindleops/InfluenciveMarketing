@@ -18,9 +18,10 @@ Every public page now follows `DIRECTION.md`. It began with nine pages that were
 | About, approach | 2 | A piece of type, a plan chest | Our own products from both sides; the seven stages at full size | `optic/company` |
 | Managed services, automations | 2 | A watchman's clock; one automation at life size | A month on one dial; fifteen flows as rows that open | `optic/operations`, `components/flows` |
 | Start, Project Architect, Intelligence | 3 | The tool itself | One set of controls for all of them and for the search | `optic/tools`, `components/intake`, `components/architect` |
-| Privacy, terms, error page, sign-in | 4 | Text, set like the reading pages | | `components/reading` |
+| Privacy, terms, error page | 3 | Text, set like the reading pages; the error page is a search field under a night sky | | `components/reading` |
+| Sign-in | 1 | The site's own type and fields under the same sky | | `app/sign-in` (app folder: presentation only, in a commit of its own) |
 
-The header, the footer and the logo keep their identity. They were repaired, not redrawn.
+The header, the footer and the logo keep their identity. They were repaired, not redrawn. The services menu is new inside: names only, and beside them the photograph of the page pointed at.
 
 ## What a builder has to know
 
@@ -42,9 +43,11 @@ The header, the footer and the logo keep their identity. They were repaired, not
 
 **Look at a built page.** The development server can go on showing an old copy of a data file, and it loads styles in another order. Judge a page from a production build.
 
-**A picture switches itself on.** `photograph(id)` answers while the page is built: it returns a picture once both frames are in `public/optic/still` and the picture is described in `optic/stills.ts`. A page that asks for one works without it. After a picture is added, the development server has to be started again, because it keeps the old answer.
+**A picture switches itself on.** `photograph(id)` answers while the page is built: it returns a picture once both frames are in `public/optic/still` and the picture is described in `optic/series.ts`. A page that asks for one works without it. After a picture is added, the development server has to be started again, because it keeps the old answer.
 
 **Look at four shapes.** 1440 x 900, 820 x 1180, 390 x 844 and a phone on its side. A title that runs into its picture is moved with the picture's `shift` or `drop`, or broken differently with the opening's `measure`, never with a line break.
+
+**A photograph also hangs in the menu.** When a service gets a new opening picture, cut a new small one into `public/optic/menu` (600 x 780) and name it in `config/navigation.ts`.
 
 **Copy.** One idea for a heading and no period. A paragraph says what is built, how it works and why it matters. An example says once that it is an example.
 
