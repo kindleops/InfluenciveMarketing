@@ -74,7 +74,7 @@ export function Saas({ of }: { of: Industry }) {
           <WorldExperience id="saas" />
         </Instrument>
       )}
-      <Work of={of} ground={next()} set="facing" />
+      <Work of={of} title="Where software pipeline goes missing" ground={next()} set="facing" />
       <Plan of={of} ground={next()} />
       <Asks of={of} ground={next()} />
     </IndustryPage>

@@ -46,7 +46,7 @@ export function MultiLocation({ of }: { of: Industry }) {
       <Way of={of} title={["One brand, many front doors"]} lead="Each one has to win its own street, with its own hours, its own team and its own reviews." measure={9} film={asFilm(street)} />
       {of.still && asRoom(street, next())}
       <Market of={of} ground={next()} set="across" lede={begin(begin(of.p.hero.lead).rest).first} open={0} />
-      <Work of={of} ground={next()} set="lines" />
+      <Work of={of} title="What breaks as locations add up" ground={next()} set="lines" />
       <Plan of={of} ground={next()} />
       <Asks of={of} ground={next()} />
     </IndustryPage>

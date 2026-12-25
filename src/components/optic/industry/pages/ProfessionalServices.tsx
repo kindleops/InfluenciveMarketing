@@ -47,9 +47,9 @@ export function ProfessionalServices({ of }: { of: Industry }) {
       <Way of={of} title={["Expertise is the product, so make it visible"]} lead={first} measure={11} film={asFilm(matter)} />
       <Market of={of} ground={next()} set="across" open={0} lede={rest} />
       {of.still && asRoom(matter, next())}
-      <Work of={of} ground={next()} set="lines" />
+      <Work of={of} title="Why good firms stay hard to find" ground={next()} set="lines" />
       <Plan of={of} ground={next()} />
-      <Worth ground={next()} />
+      <Worth ground={next()} value="Average engagement" start={{ deal: 45000, margin: 50, allowance: 20, qualified: 35, won: 30, conversion: 3 }} />
       <Asks of={of} ground={next()} />
     </IndustryPage>
   );

@@ -33,9 +33,9 @@ export function LawFirms({ of }: { of: Industry }) {
           <Week />
         </Instrument>
       )}
-      <Work of={of} ground={next()} set="lines" />
+      <Work of={of} title="What costs a firm good cases" ground={next()} set="lines" />
       <Plan of={of} ground={next()} />
-      <Worth ground={next()} />
+      <Worth ground={next()} value="Average fee per matter" start={{ deal: 40000, margin: 55, allowance: 30, qualified: 30, won: 45, conversion: 7 }} />
       <Asks of={of} ground={next()} />
     </IndustryPage>
   );

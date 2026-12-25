@@ -56,7 +56,7 @@ export function Ecommerce({ of }: { of: Industry }) {
         </Instrument>
       )}
       <Market of={of} ground={next()} set="beside" open={1} lede="Online retail lives on thin margins and fast feedback." />
-      <Work of={of} ground={next()} set="facing" />
+      <Work of={of} title="Where an online store loses money" ground={next()} set="facing" />
       <Plan of={of} ground={next()} />
       <Asks of={of} ground={next()} />
     </IndustryPage>

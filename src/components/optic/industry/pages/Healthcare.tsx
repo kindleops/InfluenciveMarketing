@@ -48,7 +48,7 @@ export function Healthcare({ of }: { of: Industry }) {
           <Request />
         </Instrument>
       )}
-      <Work of={of} ground={next()} set="facing" />
+      <Work of={of} title="What to put right before more ads" ground={next()} set="facing" />
       <Plan of={of} ground={next()} />
       <Asks of={of} ground={next()} />
     </IndustryPage>

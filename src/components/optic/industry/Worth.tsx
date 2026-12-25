@@ -11,7 +11,8 @@ import w from "./worth.module.css";
  * What a click may cost, worked back from what a customer is worth: the
  * arithmetic of the report on paid search, on the visitor's own numbers. One
  * sum as large as the page allows, and six beads that rewrite it. Shares are
- * read "in 100"; nothing leaves the page.
+ * read "in 100"; nothing leaves the page. `start` and `value` begin it at
+ * numbers, and under a name, of the trade the page is about.
  */
 type Key = "deal" | "margin" | "allowance" | "qualified" | "won" | "conversion";
 const FIELDS: { key: Key; label: string; min: number; max: number; step: number }[] = [
@@ -27,8 +28,8 @@ const EXAMPLE: Record<Key, number> = { deal: 30000, margin: 60, allowance: 30, q
 const usd = (n: number, cents = false) => new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", maximumFractionDigits: cents ? 2 : 0, minimumFractionDigits: cents ? 2 : 0 }).format(n);
 const share = (n: number) => `${n} in 100`;
 
-export function Worth({ ground = "porcelain" }: { ground?: Ground }) {
-  const [v, setV] = useState(EXAMPLE);
+export function Worth({ ground = "porcelain", start, value }: { ground?: Ground; start?: Partial<Record<Key, number>>; value?: string }) {
+  const [v, setV] = useState({ ...EXAMPLE, ...start });
   const profit = v.deal * (v.margin / 100);
   const customer = profit * (v.allowance / 100);
   const wins = (v.qualified / 100) * (v.won / 100);
@@ -58,7 +59,7 @@ export function Worth({ ground = "porcelain" }: { ground?: Ground }) {
         </div>
         <div className={w.beads}>
           {FIELDS.map((f) => (
-            <Slider key={f.key} label={f.label} value={v[f.key]} min={f.min} max={f.max} step={f.step} format={f.key === "deal" ? usd : share} onChange={(n) => setV((x) => ({ ...x, [f.key]: n }))} />
+            <Slider key={f.key} label={(f.key === "deal" && value) || f.label} value={v[f.key]} min={f.min} max={f.max} step={f.step} format={f.key === "deal" ? usd : share} onChange={(n) => setV((x) => ({ ...x, [f.key]: n }))} />
           ))}
         </div>
         <dl className={w.chain}>

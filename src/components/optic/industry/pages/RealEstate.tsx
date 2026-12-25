@@ -48,8 +48,8 @@ export function RealEstate({ of }: { of: Industry }) {
       <Way of={of} title={["Be the name buyers remember when they are ready"]} lead={`Most buyers aren’t ready yet. ${first}`} measure={12} film={asFilm(search)} />
       {of.still && asRoom(search, next())}
       <Market of={of} ground={next()} set="beside" open={0} lede={rest} />
-      <Work of={of} ground={next()} set="facing" />
-      <Worth ground={next()} />
+      <Work of={of} title="What costs a brokerage its next closing" ground={next()} set="facing" />
+      <Worth ground={next()} value="Commission per closing" start={{ deal: 11000, margin: 50, allowance: 25, qualified: 20, won: 20 }} />
       <Plan of={of} ground={next()} />
       <Asks of={of} ground={next()} />
     </IndustryPage>

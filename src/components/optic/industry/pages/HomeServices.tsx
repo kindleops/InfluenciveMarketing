@@ -70,8 +70,8 @@ export function HomeServices({ of }: { of: Industry }) {
         </Instrument>
       )}
       <Plan of={of} ground={next()} />
-      <Work of={of} ground={next()} set="lines" />
-      <Worth ground={next()} />
+      <Work of={of} title="Where booked jobs slip away" ground={next()} set="lines" />
+      <Worth ground={next()} value="Average job value" start={{ deal: 6000, margin: 45, allowance: 20, qualified: 60, won: 45, conversion: 10 }} />
       <Asks of={of} ground={next()} />
     </IndustryPage>
   );

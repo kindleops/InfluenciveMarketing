@@ -50,7 +50,7 @@ export function Market({ of: { p }, ground, set = "across", open = 1, lede, clas
  * headings). "lines": a problem runs across the room, its
  * sentence to the right. "facing": the problems stand two and two.
  */
-export function Work({ of: { p }, ground, set = "lines", className, children }: Common & { set?: "lines" | "facing"; children?: ReactNode }) {
+export function Work({ of: { p }, ground, title = "The problems worth solving first", set = "lines", className, children }: Common & { title?: string; set?: "lines" | "facing"; children?: ReactNode }) {
   const table = (id: string, title: string, head: [string, string], rows: { name: string; text: string }[]) => (
     <Fold id={id} title={title} className={o.title} section={s.part}>
       <table className={cx(c.table, s.table)}>
@@ -75,7 +75,7 @@ export function Work({ of: { p }, ground, set = "lines", className, children }: 
     <Room id="challenges" tight ground={ground} className={className} aria-labelledby="challenges-title">
       <div className={cx(o.wrap, s.problems)} data-set={set}>
         <h2 id="challenges-title" className={o.headline}>
-          The problems worth solving first
+          {title}
         </h2>
         <ul role="list">
           {p.challenges.map((x) => (

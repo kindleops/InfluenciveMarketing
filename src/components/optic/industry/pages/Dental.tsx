@@ -50,8 +50,8 @@ export function Dental({ of }: { of: Industry }) {
         lede="Implants, clear aligners, cosmetic dentistry and aesthetic medicine are considered purchases, mostly paid out of pocket."
         open={0}
       />
-      <Worth ground={next()} />
-      <Work of={of} ground={next()} set="lines" />
+      <Worth ground={next()} value="Average case value" start={{ deal: 4500, margin: 55, allowance: 20, qualified: 50, won: 40, conversion: 6 }} />
+      <Work of={of} title="What comes between an inquiry and a case" ground={next()} set="lines" />
       <Plan of={of} ground={next()} />
       <Asks of={of} ground={next()} />
     </IndustryPage>

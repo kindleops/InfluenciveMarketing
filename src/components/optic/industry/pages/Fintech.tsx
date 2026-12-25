@@ -51,7 +51,7 @@ export function Fintech({ of }: { of: Industry }) {
         <Claim />
       </Instrument>
       <Market of={of} ground={next()} set="beside" open={1} lede={rest} />
-      <Work of={of} ground={next()} set="facing" />
+      <Work of={of} title="Where fintech growth gets stuck" ground={next()} set="facing" />
       <Plan of={of} ground={next()} />
       <Asks of={of} ground={next()} />
     </IndustryPage>
