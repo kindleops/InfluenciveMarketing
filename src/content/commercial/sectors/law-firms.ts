@@ -17,7 +17,7 @@ export const lawFirms: IndustryPage = {
   updated: "2026-12-24",
   hero: {
     eyebrow: "Law firms",
-    title: ["A lead is a phone call.", "A case is a signed agreement."],
+    title: ["Law firm marketing", "measured in signed cases"],
     lead:
       "Legal clicks are expensive because the matters behind them are valuable. We plan backwards from the retained client: which practice areas pay, how fast intake answers and what your state bar lets you say.",
   },

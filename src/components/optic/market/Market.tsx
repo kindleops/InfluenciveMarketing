@@ -4,11 +4,23 @@ import { industryBySlug, serviceBySlug } from "@/seo/registry";
 import { Room } from "../Optic";
 import o from "../optic.module.css";
 import m from "./market.module.css";
+import { Rest } from "../industry/Rest";
 import { day, heading, listed, sentences, whole } from "./words";
 
 /* The market's rules, and who the work is for. Every word is the market entry's. */
 
-/** The rules, as an annotated page of law: what each one changes, and in the margin what it says. */
+const rule = (r: LocationPage["rules"][number]) => {
+  const all = sentences(r.detail);
+  return (
+    <section key={r.title}>
+      <h3 className={o.title}>{heading(r.title)}</h3>
+      <p className={m.says}>{whole(all.slice(0, -1).join(" "))}</p>
+      <p className={m.changes}>{whole(all[all.length - 1])}</p>
+    </section>
+  );
+};
+
+/** The rules, as an annotated page of law: what each one changes, and in the margin what it says. A phone shows two of them, and the others behind a line. */
 export function Rules({ title, rules, updated }: { title: string; rules: LocationPage["rules"]; updated: string }) {
   return (
     <Room aria-labelledby="rules-title">
@@ -17,16 +29,12 @@ export function Rules({ title, rules, updated }: { title: string; rules: Locatio
           {title}
         </h2>
         <div className={m.rules}>
-          {rules.map((r) => {
-            const all = sentences(r.detail);
-            return (
-              <section key={r.title}>
-                <h3 className={o.title}>{heading(r.title)}</h3>
-                <p className={m.says}>{whole(all.slice(0, -1).join(" "))}</p>
-                <p className={m.changes}>{whole(all[all.length - 1])}</p>
-              </section>
-            );
-          })}
+          {rules.slice(0, 2).map(rule)}
+          {rules.length > 2 && (
+            <Rest flat more={rules.length > 3 ? "Read the other rules" : "Read one more rule"}>
+              {rules.slice(2).map(rule)}
+            </Rest>
+          )}
           <p className={`${o.small} ${m.updated}`}>
             Last updated <time dateTime={updated}>{day(updated)}</time>. General information, not legal or tax advice.
           </p>
@@ -36,7 +44,7 @@ export function Rules({ title, rules, updated }: { title: string; rules: Locatio
   );
 }
 
-/** One list: the industries, with what is particular to them here, and the services as the sentence they make. Each is linked once. */
+/** One list: the industries, with what is particular to them here, and under them the services, a whole name to each place. Each is linked once. */
 export function Work({ title, sectors, services, area }: { title: string; sectors: LocationPage["sectors"]; services: string[]; area: string[] }) {
   return (
     <Room ground="porcelain" aria-labelledby="work-title">
@@ -54,7 +62,7 @@ export function Work({ title, sectors, services, area }: { title: string; sector
             </li>
           ))}
         </ul>
-        <ul className={`${o.headline} ${m.services}`} role="list" aria-label="Services">
+        <ul className={`${o.title} ${m.services}`} role="list" aria-label="Services">
           {services.map((slug) => (
             <li key={slug}>
               <Link href={`/services/${slug}`}>{serviceBySlug(slug)!.name}</Link>

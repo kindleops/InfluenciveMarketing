@@ -65,7 +65,7 @@ export function CityPage({ market: p }: { market: LocationPage }) {
     .filter((e) => !listed.has(e.path))
     .map((e) => ({ label: e.title, href: e.path }));
   const at = (...roots: string[]) => related.filter((r) => roots.some((root) => r.href.startsWith(`/${root}/`)));
-  const close = CLOSING[p.slug] ?? { title: `What comes first in ${article(short)}?`, lead: "Tell us where things stand and what needs to change." };
+  const close = CLOSING[p.slug] ?? { title: `Tell us what has to change in ${article(short)}`, lead: "We begin with where things stand today." };
 
   return (
     <>

@@ -53,7 +53,7 @@ export const dallas: LocationPage = {
     {
       title: "Enterprise deals start in search, finish in meetings",
       detail:
-        "B2B buyers at regional headquarters research quietly before they ever talk to sales. Content, comparison pages and LinkedIn programs aimed at named accounts matter more than lead volume.",
+        "B2B buyers at regional headquarters research on their own before they ever talk to sales. Content, comparison pages and LinkedIn programs aimed at named accounts matter more than lead volume.",
     },
   ],
   sectors: [

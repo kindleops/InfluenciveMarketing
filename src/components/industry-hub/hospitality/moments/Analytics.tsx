@@ -16,9 +16,9 @@ type Mix = [direct: number, agencies: number, meta: number, other: number];
 // Shares of each region's booked revenue; net keeps what is left after costs, so its shares sum below the whole.
 const REGIONS: { name: string; hotels: number; booked: Mix; net: Mix; revenue: [booked: string, net: string] }[] = [
   { name: "Coastal South", hotels: 6, booked: [41, 38, 12, 9], net: [40, 30, 10, 8], revenue: ["$2.84M", "$2.50M"] },
-  { name: "Texas Hill Country", hotels: 5, booked: [34, 44, 13, 9], net: [33, 35, 11, 8], revenue: ["$2.21M", "$1.92M"] },
+  { name: "Cities", hotels: 5, booked: [34, 44, 13, 9], net: [33, 35, 11, 8], revenue: ["$2.21M", "$1.92M"] },
   { name: "Blue Ridge", hotels: 4, booked: [46, 31, 11, 12], net: [45, 25, 9, 11], revenue: ["$1.49M", "$1.34M"] },
-  { name: "Gulf Coast", hotels: 3, booked: [29, 49, 14, 8], net: [28, 39, 12, 7], revenue: ["$1.03M", "$0.89M"] },
+  { name: "Texas Hill Country", hotels: 3, booked: [29, 49, 14, 8], net: [28, 39, 12, 7], revenue: ["$1.03M", "$0.89M"] },
 ];
 const CHANNELS = ["Direct", "Agencies", "Metasearch", "Other"];
 

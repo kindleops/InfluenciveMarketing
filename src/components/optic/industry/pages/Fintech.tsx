@@ -3,7 +3,7 @@ import o from "../../optic.module.css";
 import { IndustryPage } from "../IndustryPage";
 import { Claim } from "../instruments";
 import { begin, turns, type Industry } from "../read";
-import { Asks, Market, Plan, Work } from "../rooms";
+import { Asks, Market, Start, Work } from "../rooms";
 import { Instrument, Way } from "../Way";
 
 /*
@@ -13,16 +13,15 @@ import { Instrument, Way } from "../Way";
  */
 export function Fintech({ of }: { of: Industry }) {
   const next = turns("void");
-  const { first, rest } = begin(of.p.hero.lead);
+  const { first } = begin(of.p.hero.lead);
   return (
     <IndustryPage
       of={of}
       parts={[
         { id: "claim", label: "One claim" },
-        { id: "market", label: "Market" },
         { id: "challenges", label: "Problems" },
-        { id: "channels", label: "Channels" },
-        { id: "plan", label: "Ninety days" },
+        { id: "market", label: "Market" },
+        { id: "plan", label: "First step" },
         { id: "faq", label: "Questions" },
       ]}
       close={{ title: "Show us the sentence compliance sent back", sun: 26 }}
@@ -50,9 +49,9 @@ export function Fintech({ of }: { of: Industry }) {
       >
         <Claim />
       </Instrument>
-      <Market of={of} ground={next()} set="beside" open={1} lede={rest} />
       <Work of={of} title="Where fintech growth gets stuck" ground={next()} set="facing" />
-      <Plan of={of} ground={next()} />
+      <Market of={of} ground={next()} set="beside" open={1} lede="We build marketing that earns trust, holds up in compliance review and carries new users past onboarding into real use." />
+      <Start of={of} title="First we measure past the sign-up" ground={next()} />
       <Asks of={of} ground={next()} />
     </IndustryPage>
   );

@@ -5,7 +5,6 @@ import { IndustryPage } from "../IndustryPage";
 import { turns, type Industry } from "../read";
 import { Asks, Market, Plan, Work } from "../rooms";
 import { Instrument, Way } from "../Way";
-import { Worth } from "../Worth";
 import s from "../industry.module.css";
 
 const example = (
@@ -38,8 +37,6 @@ export function HomeServices({ of }: { of: Industry }) {
         { id: "market", label: "Market" },
         { id: "plan", label: "Ninety days" },
         { id: "challenges", label: "Problems" },
-        { id: "channels", label: "Channels" },
-        { id: "model", label: "Click price" },
         { id: "faq", label: "Questions" },
       ]}
       close={{ title: "Let’s find the calls that never became jobs", sun: 62 }}
@@ -71,7 +68,6 @@ export function HomeServices({ of }: { of: Industry }) {
       )}
       <Plan of={of} ground={next()} />
       <Work of={of} title="Where booked jobs slip away" ground={next()} set="lines" />
-      <Worth ground={next()} value="Average job value" start={{ deal: 6000, margin: 45, allowance: 20, qualified: 60, won: 45, conversion: 10 }} />
       <Asks of={of} ground={next()} />
     </IndustryPage>
   );

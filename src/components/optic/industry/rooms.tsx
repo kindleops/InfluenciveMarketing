@@ -1,12 +1,12 @@
 import Link from "next/link";
 import type { CSSProperties, ReactNode } from "react";
-import { Fold } from "../Fold";
 import { Room, type Ground } from "../Optic";
 import { Plus } from "../Plus";
-import c from "../controls.module.css";
 import o from "../optic.module.css";
 import s from "./industry.module.css";
+import { DETAILS } from "./details";
 import { begin, weeksOf, type Industry } from "./read";
+import { Rest } from "./Rest";
 
 /*
  * The rooms an industry page can be made of. Each reads its words from the
@@ -21,7 +21,7 @@ type Common = { of: Industry; ground: Ground; className?: string };
 /**
  * The market, as editorial. The first sentences are read across the room, the
  * rest in two columns. "across": the heading over everything. "beside": the
- * heading in a column of its own.
+ * heading in a column of its own. On a phone the columns wait behind one line.
  */
 export function Market({ of: { p }, ground, set = "across", open = 1, lede, className, children }: Common & { set?: "across" | "beside"; /** How many sentences of the first paragraph are read large. */ open?: number; /** Words that go before them. */ lede?: string; children?: ReactNode }) {
   const [one, ...more] = p.context.body;
@@ -33,11 +33,11 @@ export function Market({ of: { p }, ground, set = "across", open = 1, lede, clas
           {p.context.heading}
         </h2>
         <p className={s.large}>{[lede, first].filter(Boolean).join(" ")}</p>
-        <div className={s.columns}>
+        <Rest className={s.columns}>
           {[rest, ...more].filter(Boolean).map((t) => (
             <p key={t.slice(0, 40)}>{t}</p>
           ))}
-        </div>
+        </Rest>
         {children}
       </div>
     </Room>
@@ -45,35 +45,22 @@ export function Market({ of: { p }, ground, set = "across", open = 1, lede, clas
 }
 
 /**
- * What goes wrong, in four lines of large type, and what the work is judged
- * by, in one ruled table (on a phone its two parts wait behind their
- * headings). "lines": a problem runs across the room, its
- * sentence to the right. "facing": the problems stand two and two.
+ * What goes wrong, in lines of large type. "lines": a problem runs across the
+ * room, its sentence to the right. "facing": the problems stand two and two.
+ * "picture": they are read beside a detail of the page's own photograph,
+ * which runs off the edge of the screen (./details.ts).
  */
-export function Work({ of: { p }, ground, title = "The problems worth solving first", set = "lines", className, children }: Common & { title?: string; set?: "lines" | "facing"; children?: ReactNode }) {
-  const table = (id: string, title: string, head: [string, string], rows: { name: string; text: string }[]) => (
-    <Fold id={id} title={title} className={o.title} section={s.part}>
-      <table className={cx(c.table, s.table)}>
-        <thead className="sr-only">
-          <tr>
-            <th scope="col">{head[0]}</th>
-            <th scope="col">{head[1]}</th>
-          </tr>
-        </thead>
-        <tbody>
-          {rows.map((r) => (
-            <tr key={r.name}>
-              <th scope="row">{r.name}</th>
-              <td>{r.text}</td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
-    </Fold>
-  );
+export function Work({ of: { p }, ground, title, set = "lines", className, children }: Common & { title: string; set?: "lines" | "facing" | "picture"; children?: ReactNode }) {
+  const detail = set === "picture" ? DETAILS[p.slug] : undefined;
   return (
-    <Room id="challenges" tight ground={ground} className={className} aria-labelledby="challenges-title">
-      <div className={cx(o.wrap, s.problems)} data-set={set}>
+    <Room id="challenges" tight bleed={!!detail} ground={ground} className={className} aria-labelledby="challenges-title">
+      <div className={cx(!detail && o.wrap, s.problems)} data-set={set}>
+        {detail && (
+          <picture className={s.detail} style={{ "--at": detail.at } as CSSProperties}>
+            <source type="image/avif" srcSet={`/optic/details/${p.slug}.avif`} />
+            <img src={`/optic/details/${p.slug}.webp`} alt={detail.alt} width={960} height={1200} loading="lazy" decoding="async" />
+          </picture>
+        )}
         <h2 id="challenges-title" className={o.headline}>
           {title}
         </h2>
@@ -87,16 +74,65 @@ export function Work({ of: { p }, ground, title = "The problems worth solving fi
         </ul>
       </div>
       {children}
-      <div className={cx(o.wrap, s.roles)}>
-        {table("channels", "What each channel is for", ["Channel", "What it is for"], p.channels.map((x) => ({ name: x.channel, text: x.role })))}
-        {table("measures", "What we report on, and why", ["Measure", "What it shows"], p.metrics.map((x) => ({ name: x.title, text: x.detail })))}
+    </Room>
+  );
+}
+
+type Row = { name: string; when?: string; text: string };
+
+/** Lists a buyer looks up rather than reads: each waits behind one ruled line, and its words are in the HTML. */
+function Folds({ lists }: { lists: { id: string; title: string; rows: Row[] }[] }) {
+  return (
+    <div className={s.folds}>
+      {lists.map((l) => (
+        <details key={l.id} id={l.id}>
+          <summary>
+            <h3 className={o.title}>{l.title}</h3>
+            <Plus />
+          </summary>
+          <dl>
+            {l.rows.map((r) => (
+              <div key={r.name}>
+                <dt>
+                  {r.name}
+                  {r.when && <span>{r.when}</span>}
+                </dt>
+                <dd>{r.text}</dd>
+              </div>
+            ))}
+          </dl>
+        </details>
+      ))}
+    </div>
+  );
+}
+
+const channelsOf = ({ p, who }: Industry) => [
+  { id: "channels", title: `Channels we use for ${who}`, rows: p.channels.map((x) => ({ name: x.channel, text: x.role })) },
+  { id: "measures", title: `What we report to ${who}`, rows: p.metrics.map((x) => ({ name: x.title, text: x.detail })) },
+];
+
+/** Where the work begins: one step in large type, and the weeks after it, the channels and the measures behind a line each. */
+export function Start({ of, title, ground, className }: Common & { /** The first step, as a sentence. */ title: string }) {
+  const [one, ...later] = of.p.firstNinetyDays.map((x) => ({ ...weeksOf(x.title), text: x.detail }));
+  return (
+    <Room id="plan" tight ground={ground} className={className} aria-labelledby="plan-title">
+      <div className={cx(o.wrap, s.start)}>
+        <h2 id="plan-title" className={o.headline}>
+          {title}
+        </h2>
+        <p className={s.large}>
+          {one.text} That is the work of {`weeks ${one.from} to ${one.to}`.replaceAll(" ", "\u00a0")}.
+        </p>
+        <Folds lists={[{ id: "weeks", title: "The rest of the first ninety days", rows: later.map((w) => ({ name: w.name, when: `Weeks ${w.from} to ${w.to}`, text: w.text })) }, ...channelsOf(of)]} />
       </div>
     </Room>
   );
 }
 
 /** The first ninety days on a sheet of paper: thirteen weeks along its upper edge, and each piece of work under the weeks it takes. */
-export function Plan({ of: { p }, ground, className }: Common) {
+export function Plan({ of, ground, className }: Common) {
+  const { p } = of;
   const work = p.firstNinetyDays.map((x) => ({ ...weeksOf(x.title), detail: x.detail }));
   const weeks = Math.max(13, ...work.map((w) => w.to));
   return (
@@ -127,18 +163,19 @@ export function Plan({ of: { p }, ground, className }: Common) {
             </ol>
           </div>
         </div>
+        <Folds lists={channelsOf(of)} />
       </div>
     </Room>
   );
 }
 
 /** Both kinds of questions in one room: the page's own, answered here, and the ones that have a page of their own. */
-export function Asks({ of: { p, answers }, ground, className }: Common) {
+export function Asks({ of: { p, who, answers }, ground, className }: Common) {
   return (
     <Room id="faq" tight ground={ground} className={className} aria-labelledby="faq-title">
       <div className={cx(o.wrap, s.asks)}>
         <h2 id="faq-title" className={o.headline}>
-          What people ask before they start
+          What {who} ask first
         </h2>
         <div className={s.answered}>
           {p.faqs.map((f, i) => (
@@ -154,7 +191,7 @@ export function Asks({ of: { p, answers }, ground, className }: Common) {
         {answers.length > 0 && (
           <nav id="questions" className={s.elsewhere} aria-labelledby="questions-title">
             <h3 id="questions-title" className={o.sub}>
-              Questions buyers ask first
+              Answered at length
             </h3>
             <ul role="list">
               {answers.map((a) => (

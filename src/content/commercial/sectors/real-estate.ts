@@ -17,7 +17,7 @@ export const realEstate: IndustryPage = {
   updated: "2026-09-29",
   hero: {
     eyebrow: "Real estate",
-    title: ["Most buyers aren’t ready yet.", "Be the name they remember when they are."],
+    title: ["Real estate marketing", "for the long search"],
     lead:
       "A home search can run for a year or more before anyone signs. We build real estate marketing for that timeline: owned audiences instead of rented portal leads, follow-up that doesn’t give up, and reporting that counts closed transactions.",
   },

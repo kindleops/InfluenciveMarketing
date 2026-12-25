@@ -13,6 +13,20 @@ import { INDUSTRY_STILL, photograph } from "../stills";
 const linesOf = ([a, b]: readonly [string, string]) => (/\.$/.test(a) ? [a.replace(/\.$/, ","), `${b.charAt(0).toLowerCase()}${b.slice(1)}`] : [`${a} ${b}`]).map((x) => x.replace(/\.$/, ""));
 
 const PARTS = /(?<=[.?!])\s+(?=[A-Z])/;
+/** What the people an industry page is for are called, in the middle of a sentence. */
+const WHO: Record<string, string> = {
+  "law-firms": "law firms",
+  "dental-medical-practices": "practices",
+  ecommerce: "online stores",
+  healthcare: "clinics",
+  "home-services": "contractors",
+  "b2b-saas": "software companies",
+  fintech: "fintech companies",
+  "multi-location": "multi-location brands",
+  "professional-services": "professional firms",
+  "real-estate": "brokerages",
+};
+
 /** The first n sentences of a text, and the rest of it. */
 export function begin(text: string, n = 1) {
   const all = text.split(PARTS);
@@ -53,6 +67,7 @@ export function readIndustry(slug: string) {
     p,
     path,
     name: sentence(p.name),
+    who: WHO[p.slug] ?? sentence(p.name),
     title: linesOf(p.hero.title),
     /** The picture of its opening, once it is taken. */
     still: photograph(INDUSTRY_STILL[p.slug]),

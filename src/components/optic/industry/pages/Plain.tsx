@@ -6,16 +6,6 @@ import { IndustryPage } from "../IndustryPage";
 import { begin, turns, type Industry } from "../read";
 import { Asks, Market, Plan, Work } from "../rooms";
 import { Instrument, Way } from "../Way";
-import { Worth } from "../Worth";
-
-/* Where a high-value lead is paid for by the click, the sum earns its place. */
-const PAYS_BY_CLICK = new Set([
-  "law-firms",
-  "dental-medical-practices",
-  "professional-services",
-  "home-services",
-  "real-estate",
-]);
 
 /*
  * An industry that has no composition of its own yet (./index.tsx): every
@@ -27,7 +17,6 @@ export function Plain({ of }: { of: Industry }) {
   const world = INDUSTRY_WORLD[p.slug];
   const { first, rest } = begin(p.hero.lead);
   const next = turns(of.still?.light === "morning" ? "porcelain" : "void");
-  const pays = PAYS_BY_CLICK.has(p.slug);
   return (
     <IndustryPage
       of={of}
@@ -35,7 +24,6 @@ export function Plain({ of }: { of: Industry }) {
         { id: "market", label: "Market" },
         ...(world ? [{ id: "system", label: "The system" }] : []),
         { id: "challenges", label: "Problems" },
-        { id: "channels", label: "Channels" },
         { id: "plan", label: "Ninety days" },
         { id: "faq", label: "Questions" },
       ]}
@@ -66,9 +54,8 @@ export function Plain({ of }: { of: Industry }) {
           <WorldExperience id={world} />
         </Instrument>
       )}
-      <Work of={of} ground={next()} />
+      <Work of={of} title="The problems worth solving first" ground={next()} />
       <Plan of={of} ground={next()} />
-      {pays && <Worth ground={next()} />}
       <Asks of={of} ground={next()} />
     </IndustryPage>
   );

@@ -104,7 +104,7 @@ export function IndustryHubPage({ def, path, faqs, onward }: Props) {
       </Room>
 
       <Room id="questions" ground="porcelain" tight aria-labelledby="faq-title">
-        <Questions title="What people ask before they start" faqs={faqs} />
+        <Questions title={`What ${def.who} ask first`} faqs={faqs} />
       </Room>
 
       <Room id="related" tight aria-labelledby="more-title">

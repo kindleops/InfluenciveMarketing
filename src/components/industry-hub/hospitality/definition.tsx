@@ -29,6 +29,7 @@ import { Website } from "./moments/Website";
 export const hospitalityHub: IndustryHub = {
   industry: "hospitality-luxury",
   label: "Hospitality & luxury",
+  who: "hotel groups",
   title: hospitalityHeadline,
   lead: "Websites, search, paid media, AI agents, automation and lifecycle marketing for hotel groups, boutique hotels, restaurant groups, private clubs and luxury brands.",
   className: houseSerif.variable,

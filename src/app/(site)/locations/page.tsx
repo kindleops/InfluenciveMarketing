@@ -80,7 +80,7 @@ export default function MarketsHub() {
             </p>
           </div>
         </Room>
-        <Close title="Which city are you growing in?" lead="Tell us where things stand and what needs to change. We reply with what we would do first, and why." href="/start" sun={66} />
+        <Close title="Tell us which city you are growing in" lead="Say where things stand and what needs to change. We reply with what we would do first, and why." href="/start" sun={66} />
       </Optic>
     </>
   );

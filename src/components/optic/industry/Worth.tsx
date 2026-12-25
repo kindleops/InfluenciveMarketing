@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useState, type CSSProperties } from "react";
 import { Room, type Ground } from "../Optic";
 import { Slider } from "../controls";
 import o from "../optic.module.css";
@@ -9,71 +9,54 @@ import w from "./worth.module.css";
 
 /*
  * What a click may cost, worked back from what a customer is worth: the
- * arithmetic of the report on paid search, on the visitor's own numbers. One
- * sum as large as the page allows, and six beads that rewrite it. Shares are
- * read "in 100"; nothing leaves the page. `start` and `value` begin it at
- * numbers, and under a name, of the trade the page is about.
+ * arithmetic of the report on paid search, in the words of one trade and on
+ * the visitor's own numbers. Everything is money or a count, so the sum can
+ * be done in the head: the money for one customer, over the leads it takes,
+ * over the clicks each lead takes. Nothing leaves the page.
  */
-type Key = "deal" | "margin" | "allowance" | "qualified" | "won" | "conversion";
-const FIELDS: { key: Key; label: string; min: number; max: number; step: number }[] = [
-  { key: "deal", label: "Average deal value", min: 1000, max: 250000, step: 500 },
-  { key: "margin", label: "Gross margin", min: 5, max: 95, step: 1 },
-  { key: "allowance", label: "Acquisition allowance", min: 5, max: 100, step: 1 },
-  { key: "qualified", label: "Leads that qualify", min: 1, max: 100, step: 1 },
-  { key: "won", label: "Qualified leads won", min: 1, max: 100, step: 1 },
-  { key: "conversion", label: "Visitors who inquire", min: 0.5, max: 40, step: 0.5 },
-];
-const EXAMPLE: Record<Key, number> = { deal: 30000, margin: 60, allowance: 30, qualified: 40, won: 25, conversion: 5 };
+type Start = {
+  deal: number;
+  /** Of every hundred dollars, what is left after costs, and of that what may be spent to win the customer. */
+  kept: number;
+  spent: number;
+  leads: number;
+  clicks: number;
+};
 
 const usd = (n: number, cents = false) => new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", maximumFractionDigits: cents ? 2 : 0, minimumFractionDigits: cents ? 2 : 0 }).format(n);
-const share = (n: number) => `${n} in 100`;
 
-export function Worth({ ground = "porcelain", start, value }: { ground?: Ground; start?: Partial<Record<Key, number>>; value?: string }) {
-  const [v, setV] = useState({ ...EXAMPLE, ...start });
-  const profit = v.deal * (v.margin / 100);
-  const customer = profit * (v.allowance / 100);
-  const wins = (v.qualified / 100) * (v.won / 100);
-  const lead = customer * wins;
-  const click = lead * (v.conversion / 100);
+export function Worth({ ground = "porcelain", title, value, one, start }: { ground?: Ground; title: string; /** What the trade calls the money of one customer. */ value: string; /** What it calls the customer once won. */ one: string; start: Start }) {
+  const [v, setV] = useState(start);
+  const set = (k: keyof Start) => (n: number) => setV((x) => ({ ...x, [k]: n }));
+  const left = Math.round(v.deal * (v.kept / 100));
+  const budget = Math.round(left * (v.spent / 100));
+  const click = budget / v.leads / v.clicks;
   const sum = usd(click, click < 100);
-  const chain = [
-    ["Gross profit per customer", usd(profit)],
-    ["Allowable acquisition cost", usd(customer)],
-    ["Leads per customer", (Math.round((1 / wins) * 10) / 10).toLocaleString("en-US")],
-    ["Allowable cost per lead", usd(lead)],
-  ];
   return (
     <Room id="model" tight ground={ground} aria-labelledby="model-title">
       <div className={`${o.wrap} ${w.worth}`}>
-        <div className={w.say}>
-          <h2 id="model-title" className={o.headline}>
-            What can you afford to pay for a click?
-          </h2>
-          <p className={o.lede}>Work backwards from what a customer is worth. Your numbers stay in your browser.</p>
-        </div>
+        <h2 id="model-title" className={`${o.headline} ${w.head}`}>
+          {title}
+        </h2>
         <div className={w.sum}>
-          <p className={o.sub}>Allowable cost per click</p>
-          <output className={o.monument} data-long={sum.length > 6 ? "" : undefined}>
+          <output className={o.monument} data-long={sum.length > 6 ? "" : undefined} style={{ "--n": Math.max(5, sum.length) } as CSSProperties} aria-label={`${sum} a click`}>
             {sum}
           </output>
+          <p className={o.lede}>
+            {usd(budget)} to win one {one}, over {v.leads} {v.leads === 1 ? "lead" : "leads"} that take {v.clicks} {v.clicks === 1 ? "click" : "clicks"} each
+          </p>
         </div>
         <div className={w.beads}>
-          {FIELDS.map((f) => (
-            <Slider key={f.key} label={(f.key === "deal" && value) || f.label} value={v[f.key]} min={f.min} max={f.max} step={f.step} format={f.key === "deal" ? usd : share} onChange={(n) => setV((x) => ({ ...x, [f.key]: n }))} />
-          ))}
+          <Slider label={value} value={v.deal} min={1000} max={250000} step={500} format={usd} onChange={set("deal")} />
+          <Slider label="Left after costs" value={v.kept} min={5} max={95} format={(n) => usd(Math.round(v.deal * (n / 100)))} onChange={set("kept")} />
+          <Slider label={`Of that, spent to win one ${one}`} value={v.spent} min={5} max={100} format={(n) => usd(Math.round(left * (n / 100)))} onChange={set("spent")} />
+          <Slider label={`Leads for one ${one}`} value={v.leads} min={1} max={60} onChange={set("leads")} />
+          <Slider label="Clicks for one lead" value={v.clicks} min={2} max={100} onChange={set("clicks")} />
         </div>
-        <dl className={w.chain}>
-          {chain.map(([k, n]) => (
-            <div key={k}>
-              <dt>{k}</dt>
-              <dd>{n}</dd>
-            </div>
-          ))}
-        </dl>
         <p className={`${o.small} ${w.note}`}>
-          The most an average click can cost while each customer costs no more than your allowance. The numbers it starts with are an example, not a benchmark:{" "}
+          An example to start from, and your numbers stay in your browser. The model comes from{" "}
           <Link href="/research/paid-search-economics-high-ticket-services" className={o.link}>
-            read the report behind the model
+            our report on paid search
           </Link>
           .
         </p>

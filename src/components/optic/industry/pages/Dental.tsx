@@ -2,7 +2,7 @@ import type { Industry } from "../read";
 import { turns } from "../read";
 import { IndustryPage } from "../IndustryPage";
 import { Book } from "../instruments";
-import { Asks, Market, Plan, Work } from "../rooms";
+import { Asks, Market, Start, Work } from "../rooms";
 import { Instrument, Way } from "../Way";
 import { Worth } from "../Worth";
 
@@ -21,8 +21,7 @@ export function Dental({ of }: { of: Industry }) {
         { id: "market", label: "Market" },
         { id: "model", label: "Click price" },
         { id: "challenges", label: "Problems" },
-        { id: "channels", label: "Channels" },
-        { id: "plan", label: "Ninety days" },
+        { id: "plan", label: "First step" },
         { id: "faq", label: "Questions" },
       ]}
       close={{ title: "Tell us which hours you want to fill", sun: 78 }}
@@ -50,9 +49,9 @@ export function Dental({ of }: { of: Industry }) {
         lede="Implants, clear aligners, cosmetic dentistry and aesthetic medicine are considered purchases, mostly paid out of pocket."
         open={0}
       />
-      <Worth ground={next()} value="Average case value" start={{ deal: 4500, margin: 55, allowance: 20, qualified: 50, won: 40, conversion: 6 }} />
+      <Worth ground={next()} title="What a click is worth to a practice" value="Average case value" one="started case" start={{ deal: 4500, kept: 55, spent: 20, leads: 5, clicks: 17 }} />
       <Work of={of} title="What comes between an inquiry and a case" ground={next()} set="lines" />
-      <Plan of={of} ground={next()} />
+      <Start of={of} title="First we agree on what a case is worth" ground={next()} />
       <Asks of={of} ground={next()} />
     </IndustryPage>
   );

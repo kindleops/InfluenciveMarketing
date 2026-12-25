@@ -17,7 +17,7 @@ export const dentalMedical: IndustryPage = {
   updated: "2026-09-29",
   hero: {
     eyebrow: "Dental & medical practices",
-    title: ["Fill the schedule with the cases you want,", "on top of the ones that walk in."],
+    title: ["Dental marketing", "for the cases you want"],
     lead:
       "Implants, clear aligners, cosmetic dentistry and aesthetic medicine are considered purchases, mostly paid out of pocket. We build the local visibility, paid media and phone-to-consult path that bring those patients in, inside HIPAA, platform and licensing board rules.",
   },

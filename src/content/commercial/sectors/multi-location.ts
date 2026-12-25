@@ -17,7 +17,7 @@ export const multiLocation: IndustryPage = {
   updated: "2026-12-24",
   hero: {
     eyebrow: "Multi-location & franchise",
-    title: ["One brand, many front doors.", "Each one has to win its own street."],
+    title: ["Marketing for brands", "with many front doors"],
     lead:
       "Brands with many sites win or lose customers one neighborhood at a time. We build the location pages, listings, reviews and local media that let every site compete nearby, under standards the brand governs and franchisees can see into.",
   },

@@ -17,7 +17,7 @@ export const industryPages: IndustryPage[] = [
     updated: "2026-09-29",
     hero: {
       eyebrow: "Ecommerce",
-      title: ["Growth that survives", "the next algorithm change."],
+      title: ["Marketing and software", "for online stores"],
       lead:
         "Online retail lives on thin margins and fast feedback. We build the system underneath, from acquisition and the store itself to the customer relationship after the first order, so growth doesn’t depend on one channel behaving.",
     },
@@ -43,7 +43,7 @@ export const industryPages: IndustryPage[] = [
       {
         title: "A store that leaks at the product page",
         detail:
-          "Slow templates, unclear shipping and returns, and weak product imagery on mobile are small frictions that quietly tax every channel sending traffic.",
+          "Slow templates, unclear shipping and returns, and weak product imagery on mobile are small frictions that tax every channel sending traffic.",
       },
       {
         title: "Customers who buy once",
@@ -108,9 +108,9 @@ export const industryPages: IndustryPage[] = [
     updated: "2026-09-29",
     hero: {
       eyebrow: "B2B SaaS",
-      title: ["Pipeline you can trace", "from first visit to closed deal."],
+      title: ["B2B SaaS marketing", "you can trace to a deal"],
       lead:
-        "Software buyers research quietly, decide in groups and take their time. We build marketing that follows that reality, with positioning that makes the choice obvious, programs aimed at accounts that can buy, and measurement that runs all the way to closed-won.",
+        "Software buyers research on their own, decide in groups and take their time. We build marketing that follows that reality, with positioning that makes the choice obvious, programs aimed at accounts that can buy, and measurement that runs all the way to closed-won.",
     },
     context: {
       heading: "Long sales cycles punish short-term measurement",
@@ -134,7 +134,7 @@ export const industryPages: IndustryPage[] = [
       {
         title: "Demo requests that go cold in the queue",
         detail:
-          "Buyers who ask for a demo are comparing options. Slow routing, a generic booking form and a discovery call that repeats what they already typed in quietly move them to the next vendor on the list.",
+          "Buyers who ask for a demo are comparing options. Slow routing, a generic booking form and a discovery call that repeats what they already typed in move them to the next vendor on the list.",
       },
       {
         title: "Positioning that sounds like every other tool",
@@ -202,7 +202,7 @@ export const industryPages: IndustryPage[] = [
     updated: "2026-12-25",
     hero: {
       eyebrow: "Healthcare",
-      title: ["More patients, found locally.", "Without leaking their data."],
+      title: ["Healthcare marketing", "that protects patient data"],
       lead:
         "Practices, clinics and health services compete on trust and proximity. We build patient acquisition around local search, reviews and a website that makes booking easy, with tracking and ad setups designed around what privacy rules allow.",
     },
@@ -296,7 +296,7 @@ export const industryPages: IndustryPage[] = [
     updated: "2026-12-25",
     hero: {
       eyebrow: "Professional services",
-      title: ["Expertise is the product.", "Make it visible."],
+      title: ["Make your firm’s expertise", "easy to find"],
       lead:
         "Law, accounting, consulting and advisory firms sell judgment, and clients choose people they already trust. We build marketing that makes your partners’ expertise findable, credible and easy to refer, and points it at the work you want.",
     },
@@ -389,7 +389,7 @@ export const industryPages: IndustryPage[] = [
     updated: "2026-12-25",
     hero: {
       eyebrow: "Home services",
-      title: ["Win the call.", "Then win the job."],
+      title: ["Home services marketing", "that books the job"],
       lead:
         "For trades and residential services, homeowners usually hire whoever shows up first and answers fastest. We build the local visibility, the call tracking and the response process that decide both.",
     },
@@ -415,7 +415,7 @@ export const industryPages: IndustryPage[] = [
       {
         title: "Paying for leads that were never real",
         detail:
-          "Shared lead marketplaces and loosely built campaigns bring in wrong-area, wrong-service and duplicate inquiries. Unless someone filters them, and disputes them where the seller still allows it, cost per job climbs quietly.",
+          "Shared lead marketplaces and loosely built campaigns bring in wrong-area, wrong-service and duplicate inquiries. Unless someone filters them, and disputes them where the seller still allows it, cost per job climbs.",
       },
       {
         title: "Seasonality handled by panic",
@@ -483,7 +483,7 @@ export const industryPages: IndustryPage[] = [
     updated: "2026-09-29",
     hero: {
       eyebrow: "Fintech",
-      title: ["Growth that clears compliance.", "And earns the second login."],
+      title: ["Fintech marketing", "that clears compliance"],
       lead:
         "People hand a fintech their money, their data and often their identity documents. We build marketing that earns that trust, holds up in compliance review and carries new users past onboarding into real use.",
     },

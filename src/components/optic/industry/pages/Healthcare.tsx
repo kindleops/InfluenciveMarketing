@@ -2,7 +2,7 @@ import type { Industry } from "../read";
 import { turns } from "../read";
 import { IndustryPage } from "../IndustryPage";
 import { Request } from "../instruments";
-import { Asks, Market, Plan, Work } from "../rooms";
+import { Asks, Market, Start, Work } from "../rooms";
 import { Instrument, Way } from "../Way";
 
 /*
@@ -17,10 +17,9 @@ export function Healthcare({ of }: { of: Industry }) {
       of={of}
       parts={[
         ...(of.still ? [{ id: "desk", label: "One request" }] : []),
-        { id: "market", label: "Market" },
         { id: "challenges", label: "Problems" },
-        { id: "channels", label: "Channels" },
-        { id: "plan", label: "Ninety days" },
+        { id: "market", label: "Market" },
+        { id: "plan", label: "First step" },
         { id: "faq", label: "Questions" },
       ]}
       close={{ title: "Let’s see what your site sends today", sun: 26 }}
@@ -30,13 +29,6 @@ export function Healthcare({ of }: { of: Industry }) {
         lead="We build patient acquisition around local search, reviews and easy booking, with tracking designed around what privacy rules allow."
         measure={12}
         film={<Request />}
-      />
-      <Market
-        of={of}
-        ground={next()}
-        set="beside"
-        lede="Practices, clinics and health services compete on trust and proximity."
-        open={0}
       />
       {of.still && (
         <Instrument
@@ -48,8 +40,15 @@ export function Healthcare({ of }: { of: Industry }) {
           <Request />
         </Instrument>
       )}
-      <Work of={of} title="What to put right before more ads" ground={next()} set="facing" />
-      <Plan of={of} ground={next()} />
+      <Work of={of} title="What to put right before more ads" ground={next()} set="picture" />
+      <Market
+        of={of}
+        ground={next()}
+        set="beside"
+        lede="Practices, clinics and health services compete on trust and proximity."
+        open={0}
+      />
+      <Start of={of} title="First we review privacy and tracking" ground={next()} />
       <Asks of={of} ground={next()} />
     </IndustryPage>
   );

@@ -35,7 +35,6 @@ export function Saas({ of }: { of: Industry }) {
         { id: "system", label: "One release" },
         { id: "market", label: "Market" },
         { id: "challenges", label: "Problems" },
-        { id: "channels", label: "Channels" },
         { id: "plan", label: "Ninety days" },
         { id: "faq", label: "Questions" },
       ]}
@@ -43,7 +42,7 @@ export function Saas({ of }: { of: Industry }) {
     >
       <Way
         of={of}
-        lead="Software buyers research quietly, decide in groups and take their time, and we build marketing that follows that reality."
+        lead="Software buyers research on their own, decide in groups and take their time, and we build marketing that follows that reality."
         measure={12}
         film={
           <div id="system" data-demo-cue="">

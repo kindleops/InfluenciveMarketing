@@ -44,6 +44,8 @@ export interface IndustryHub {
   industry: string;
   /** The industry's name, for the chooser's label. */
   label: string;
+  /** What the people it is for are called, in the middle of a sentence. */
+  who: string;
   /** The h1, in the two lines it is set in. At most eight words. */
   title: [string, string];
   /** At most 24 words: what the company does for this industry, plainly. */

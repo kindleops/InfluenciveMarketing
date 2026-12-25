@@ -1,0 +1,32 @@
+/* The rest of a text, folded on a phone (Rest.tsx). */
+.rest > button {
+  display: none;
+}
+.rest[data-flat],
+.rest[data-flat] > div {
+  display: contents;
+}
+@media (max-width: 43.6875em) and (scripting: enabled) {
+  .rest,
+  .rest[data-flat] {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .rest > button {
+    display: inline-flex;
+    align-items: center;
+    order: 1;
+    min-height: 44px;
+    margin-top: -0.75rem;
+  }
+  .rest[data-open] > button {
+    margin-top: 0.75rem;
+  }
+  .rest[data-flat][data-open] > div {
+    display: grid;
+  }
+  .rest:not([data-open]) > div {
+    display: none;
+  }
+}

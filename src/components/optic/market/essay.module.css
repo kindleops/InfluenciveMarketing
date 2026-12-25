@@ -41,8 +41,17 @@
   hanging-punctuation: first;
   text-wrap: pretty;
 }
-.essay p:not(.first) + p {
+.essay p:not(.first) + p,
+.essay [data-rest] > p {
   margin-top: 1.05em;
+}
+@media (max-width: 43.6875em) and (scripting: enabled) {
+  .essay [data-open] [data-rest] {
+    gap: 0;
+  }
+  .essay p:has(+ div:not([data-open])) {
+    margin-bottom: 1.1rem;
+  }
 }
 .notes section {
   margin-top: clamp(1.6rem, 1.3rem + 1.2vw, 2.5rem);

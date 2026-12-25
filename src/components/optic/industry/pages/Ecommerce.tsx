@@ -3,7 +3,7 @@ import { WorldExperience } from "@/components/industry/IndustryWorld";
 import o from "../../optic.module.css";
 import { IndustryPage } from "../IndustryPage";
 import { turns, type Industry } from "../read";
-import { Asks, Market, Plan, Work } from "../rooms";
+import { Asks, Market, Start, Work } from "../rooms";
 import { Instrument, Way } from "../Way";
 import s from "../industry.module.css";
 
@@ -28,10 +28,9 @@ export function Ecommerce({ of }: { of: Industry }) {
       of={of}
       parts={[
         { id: "system", label: "One order" },
-        { id: "market", label: "Market" },
         { id: "challenges", label: "Problems" },
-        { id: "channels", label: "Channels" },
-        { id: "plan", label: "Ninety days" },
+        { id: "market", label: "Market" },
+        { id: "plan", label: "First step" },
         { id: "faq", label: "Questions" },
       ]}
       close={{ title: "Let’s follow one of your orders", sun: 34 }}
@@ -55,9 +54,9 @@ export function Ecommerce({ of }: { of: Industry }) {
           <WorldExperience id="ecommerce" />
         </Instrument>
       )}
+      <Work of={of} title="Where an online store loses money" ground={next()} set="picture" />
       <Market of={of} ground={next()} set="beside" open={1} lede="Online retail lives on thin margins and fast feedback." />
-      <Work of={of} title="Where an online store loses money" ground={next()} set="facing" />
-      <Plan of={of} ground={next()} />
+      <Start of={of} title="First we make the numbers agree" ground={next()} />
       <Asks of={of} ground={next()} />
     </IndustryPage>
   );

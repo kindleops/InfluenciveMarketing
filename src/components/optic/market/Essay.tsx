@@ -4,6 +4,7 @@ import { Room } from "../Optic";
 import o from "../optic.module.css";
 import type { City } from "./cities";
 import { places } from "./fit";
+import { Rest } from "../industry/Rest";
 import { Follow } from "./Follow";
 import { Later } from "./Later";
 import e from "./essay.module.css";
@@ -50,11 +51,14 @@ export function Essay({ slug, city, heart, title, standfirst, paragraphs, notesT
               {set(standfirst)}
             </p>
           )}
-          {paragraphs.map((p) => (
-            <p key={p} data-names={names(p)}>
-              {set(p)}
-            </p>
-          ))}
+          <p data-names={names(paragraphs[0])}>{set(paragraphs[0])}</p>
+          <Rest flat>
+            {paragraphs.slice(1).map((p) => (
+              <p key={p} data-names={names(p)}>
+                {set(p)}
+              </p>
+            ))}
+          </Rest>
         </div>
         <div className={e.notes}>
           <h2 className={o.title}>{notesTitle}</h2>
