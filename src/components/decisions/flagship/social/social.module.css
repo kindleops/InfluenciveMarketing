@@ -104,7 +104,7 @@
     0 -40px 120px -20px rgb(var(--env-3) / 0.4);
 }
 .sheet {
-  width: min(1560px, 100% - clamp(24px, 4vw, 72px));
+  width: min(var(--k-wide, 1560px), 100% - 2 * var(--edge, clamp(12px, 2vw, 36px)));
   margin-inline: auto;
 }
 .legend {
