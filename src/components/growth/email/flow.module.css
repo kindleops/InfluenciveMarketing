@@ -369,9 +369,11 @@
   font-size: 18px;
 }
 .tin {
+  display: block;
   width: 100%;
   max-width: 280px;
-  height: auto;
+  aspect-ratio: 280 / 110;
+  overflow: hidden;
   border-radius: 6px;
 }
 .headline {

@@ -19,9 +19,9 @@ export const ADDRESS = "4120 N Quillmar Pkwy, Suite 120, Phoenix, AZ 85016";
 
 export const CATEGORIES = ["Water heater installation service", "Air conditioning repair service"];
 export const AREAS = ["Tempe", "Mesa", "Scottsdale", "Chandler"];
-export type Photo = "van" | "heater" | "ac" | "sink" | "crew";
+export type Photo = "van" | "heater" | "ac" | "sink" | "valve";
 export const PHOTOS_BEFORE: Photo[] = ["van", "sink"];
-export const PHOTOS_ADDED: Photo[] = ["heater", "ac", "crew"];
+export const PHOTOS_ADDED: Photo[] = ["heater", "ac", "valve"];
 export const POST = { title: "Water heaters replaced the same day", body: "Tank and tankless, across Phoenix and the East Valley. Call before noon." };
 
 /** Profile strength: the fields a complete profile has, and which are done at each beat. */

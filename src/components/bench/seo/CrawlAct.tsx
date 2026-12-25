@@ -41,7 +41,7 @@ export function CrawlAct({ fixed }: { fixed: number }) {
       l.style.flex = "";
       const row = l.children[0]?.getBoundingClientRect().height ?? 0;
       if (!row || l.scrollHeight <= l.clientHeight + 1) return;
-      l.style.height = `${Math.ceil(Math.max(1, Math.floor(l.clientHeight / row)) * row)}px`;
+      l.style.height = `${Math.floor(Math.max(1, Math.floor(l.clientHeight / row)) * row)}px`;
       l.style.flex = "none";
     };
     fit();

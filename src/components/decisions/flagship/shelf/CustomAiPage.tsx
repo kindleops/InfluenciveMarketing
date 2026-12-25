@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { CustomAiDemo } from "@/components/bench/eng/custom-ai/Demo";
-import { DisciplinePage } from "@/components/optic/DisciplinePage";
+import { EngPage } from "@/components/bench/eng/EngPage";
 import { Room } from "@/components/optic/Optic";
 import o from "@/components/optic/optic.module.css";
 import { photograph } from "@/components/optic/stills";
@@ -35,17 +35,17 @@ const GROUPS: { name: string; parts: Part[] }[] = [
 ];
 
 export function CustomAiPage() {
-  const photo = photograph("custom-ai-binders");
+  const photo = photograph("custom-ai-binders")!;
   return (
-    <DisciplinePage
+    <EngPage
       slug="custom-ai-development"
       h1="Models built on your data and tested before launch"
       lead="Assistants and search that answer from your own documents, respect who may read what, and are scored on your own questions before anyone depends on them."
       aside={{ label: "Try the rules", href: "#access" }}
-      still={photo && { ...photo, measure: 10 }}
+      still={{ ...photo, measure: 10 }}
       watch={{ title: "An answer, and the page it came from", lead: "A technician asks in plain words. The reply cites the manual, and the same questions are scored before every release." }}
       demo={<CustomAiDemo />}
-      close={{ title: "What do people keep asking?", lead: "Tell us where the answers live. We reply with how we would ground and test it." }}
+      close={{ title: "Show us the documents people search", lead: "Tell us where the answers live. We reply with how we would ground and test it." }}
     >
       <CustomAi />
       <Room ground="porcelain" id="scope" aria-labelledby="scope-title">
@@ -88,6 +88,6 @@ export function CustomAiPage() {
           </div>
         </div>
       </Room>
-    </DisciplinePage>
+    </EngPage>
   );
 }

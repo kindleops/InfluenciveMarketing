@@ -7,15 +7,19 @@ import { Prism } from "./Prism";
 import s from "./page.module.css";
 
 /*
- * /services/marketing-analytics. The film; the work as a ledger of its own,
- * in the order it is done; then one month of one shop: photographed, taken
- * apart on the bench, and its credit split on paper. The six areas are the
- * page's own (growth/analytics/definition.tsx).
+ * /services/marketing-analytics. The film; one month of one shop:
+ * photographed, taken apart on the bench, and its credit split on paper; then
+ * the work as a ledger of its own, in the order it is done. The six areas are
+ * the page's own (growth/analytics/definition.tsx).
  */
 export function AnalyticsPage() {
   return (
-    <Shell of={ANALYTICS}>
-      <Room ground="porcelain" id="scope" aria-labelledby="scope-title">
+    <Shell of={ANALYTICS} asks="porcelain">
+      <Plate id="once-title" still="analytics-prism" light="night" place="high" title="One sale, counted once">
+        <p className={o.lede}>The ad platforms, the site’s analytics and the shop’s books each count a month by their own rules.</p>
+      </Plate>
+      <Prism industry="service" />
+      <Room id="scope" aria-labelledby="scope-title">
         <div className={o.wrap}>
           <h2 id="scope-title" className={`${o.headline} ${s.title}`}>
             What has to be right before a report is
@@ -42,10 +46,6 @@ export function AnalyticsPage() {
           </div>
         </div>
       </Room>
-      <Plate id="once-title" still="analytics-prism" light="night" place="high" title="One sale, counted once">
-        <p className={o.lede}>The ad platforms, the site’s analytics and the shop’s books each count a month by their own rules.</p>
-      </Plate>
-      <Prism industry="service" />
     </Shell>
   );
 }

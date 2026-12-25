@@ -89,10 +89,10 @@ export const PAID_DEMOS: Record<string, Demo> = {
                 account="Wendle"
                 color="#c2410c"
                 line="Built for long Sundays. Trail Runner 4, now in wide."
-                art={<StillLife kind="shoe" bg="#efe7dc" accent="#c2410c" />}
+                art={<StillLife kind="shoe" />}
                 cta="Shop now"
                 caption="Paid social: creative beyond the catalog"
-                swap={{ at: 2600, line: "Tested on the trail, not the treadmill. Free returns.", art: <StillLife kind="shoe" bg="#dfe6e2" accent="#2f6b57" /> }}
+                swap={{ at: 2600, line: "Tested on the trail, not the treadmill. Free returns.", art: <StillLife kind="print" /> }}
               />
             }
           />
@@ -395,7 +395,7 @@ export const PAID_DEMOS: Record<string, Demo> = {
             range="Last 12 weeks"
             filters={["Paid channels", "From the account system"]}
             kpis={[
-              { label: "Cost per funded account", value: 162, from: 241, prefix: "$", delta: "−$79", tone: "good" },
+              { label: "Cost per funded account", value: 124, from: 241, prefix: "$", delta: "−$117", tone: "good" },
               { label: "Passed verification", value: 1480, from: 1210, suffix: " of 1,920" },
               { label: "Ads disapproved", value: 6, from: 41, delta: "−35", tone: "good" },
             ]}
@@ -410,9 +410,9 @@ export const PAID_DEMOS: Record<string, Demo> = {
             table={{
               head: ["Cohort", "Funded", "First 30 days active"],
               rows: [
-                { label: "Search", value: "1,020", delta: "812" },
-                { label: "Explainer video", value: "540", delta: "431" },
-                { label: "Prospecting", value: "1,260", delta: "902" },
+                { label: "Search", value: "457", delta: "364" },
+                { label: "Explainer video", value: "233", delta: "186" },
+                { label: "Prospecting", value: "520", delta: "372" },
               ],
             }}
           />

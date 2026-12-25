@@ -249,10 +249,10 @@ export const USE_CASE_DEMOS: Record<string, Demo> = {
                 account="Trovella"
                 color="#1e3a8a"
                 line="Five frames at home, free. Keep the pair you like."
-                art={<StillLife kind="frames" bg="#e3e7f1" accent="#1e3a8a" />}
+                art={<StillLife kind="frames" />}
                 cta="Try at home"
                 caption="New creative, week 3 of 8"
-                swap={{ at: 2700, line: "Your prescription, your face shape, five frames to try.", art: <StillLife kind="glasses" bg="#efe7da" accent="#1e3a8a" /> }}
+                swap={{ at: 2700, line: "Your prescription, your face shape, five frames to try.", art: <StillLife kind="glasses" /> }}
               />
             }
           />

@@ -22,11 +22,11 @@ export const LOCAL: GrowthDef = {
   },
   scene: {
     still: "local-town",
-    title: "Be the lit window on the street",
-    lead: "When someone nearby searches, the map shows a short list. We work on what puts you there, and on what makes people pick you.",
+    title: "Get chosen from the map’s short list",
+    lead: "When someone nearby searches, a few names light up. We work on what puts yours among them, and on what makes people pick it.",
   },
   scope: {
-    title: "What the work covers",
+    title: "What we keep up on the map",
     set: "beside",
     lead: "Six areas, for one location or a hundred, held to one standard.",
     areas: [

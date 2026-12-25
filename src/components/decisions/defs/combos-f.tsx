@@ -412,7 +412,7 @@ export const COMBOS_F: Record<string, Demo> = {
             app={googleAds()}
             account="Ardosa Resort · Sedona"
             columns={["Goal", "Stays", "Cost"]}
-            total={{ label: "Cost per direct stay", value: 46, from: 83, prefix: "$", at: 2200 }}
+            total={{ label: "Hotel Ads, cost per stay", value: 46, from: 83, prefix: "$", at: 2200 }}
             campaigns={[
               { name: "Hotel Ads: Ardosa Resort", type: "Hotel · Hotel Center feed", on: true, budget: "$180/day", goal: "Clicks", result: "212", cost: "$9,840", edit: { at: 1000, field: "goal", to: "Booking value" }, note: "Bids learn from confirmed stays and their value, sent from the booking engine, less cancellations." },
               { name: "Search: brand, Ardosa", type: "Search · exact and phrase", on: true, budget: "$60/day", goal: "Bookings", result: "164", cost: "$2,310" },

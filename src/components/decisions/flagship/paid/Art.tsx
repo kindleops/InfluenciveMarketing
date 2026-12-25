@@ -1,7 +1,7 @@
 import { useId, type ReactNode } from "react";
 
 /*
- * The pictures in the ads, drawn for these pages: one simple subject each,
+ * The pictures in the ads: cookware and running shoes are photographed, the rest drawn. One simple subject each,
  * lit from one side, with room under it for the words. A scene is 400 × 500
  * and is cropped to whatever share of the wall its budget buys, so the
  * subject stands in the middle and the ground runs to every edge. `alt` is
@@ -35,159 +35,31 @@ function Rad({ id, cx = 0.5, cy = 0.5, r = 0.5, s }: { id: string; cx?: number; 
 const f = (u: string, k: string) => `url(#${u}${k})`;
 const Ground = ({ u, k = "bg" }: { u: string; k?: string }) => <rect x="-1200" y="-1600" width="2800" height="4200" fill={f(u, k)} />;
 
-/* ---- Kestova: enamel, fire, frost ------------------------------------------------ */
+/* ---- Kestova: its enamelware, photographed ----------------------------------------- */
 
-function PotShape({ u, body, x = 200, y = 300, k = 1, lid = false }: { u: string; body: string; x?: number; y?: number; k?: number; lid?: boolean }) {
-  return (
-    <g transform={`translate(${x} ${y}) scale(${k})`}>
-      <ellipse cx="6" cy="4" rx="128" ry="15" fill="#000" opacity="0.3" />
-      <path d="M-128 -104h26v24h-20a6 6 0 0 1-6-6zM128 -104h-26v24h20a6 6 0 0 0 6-6z" fill={body} />
-      <path d="M-128 -104h26v24h-20a6 6 0 0 1-6-6zM128 -104h-26v24h20a6 6 0 0 0 6-6z" fill="#000" opacity="0.28" />
-      <path d="M-106 -142V-14Q-104 2 0 4Q104 2 106 -14V-142Z" fill={body} />
-      <path d="M-106 -142V-14Q-104 2 0 4Q104 2 106 -14V-142Z" fill={f(u, "wall")} />
-      {[-84, -52, -70, -18, 14, 38, 62, 84, -36, 50, 2, -90, 76].map((fx, i) => (
-        <circle key={i} cx={fx} cy={-122 + ((i * 37) % 110)} r={i % 3 ? 1.4 : 2} fill="#fff" opacity="0.5" />
-      ))}
-      <ellipse cx="0" cy="-142" rx="108" ry="20" fill={f(u, "steel")} />
-      <ellipse cx="0" cy="-141" rx="101" ry="16" fill="#f0e8d8" />
-      <ellipse cx="0" cy="-138" rx="96" ry="12" fill="#2a1a12" opacity={lid ? 0 : 0.85} />
-      {lid ? (
-        <>
-          <path d="M-107 -144Q-90 -186 0 -190Q90 -186 107 -144Q60 -128 0 -127Q-60 -128 -107 -144Z" fill={body} />
-          <path d="M-107 -144Q-90 -186 0 -190Q90 -186 107 -144Q60 -128 0 -127Q-60 -128 -107 -144Z" fill={f(u, "wall")} />
-          <rect x="-15" y="-206" width="30" height="18" rx="7" fill="#23211f" />
-          <ellipse cx="-5" cy="-203" rx="7" ry="2.4" fill="#fff" opacity="0.4" />
-        </>
-      ) : null}
-    </g>
-  );
-}
-const enamel = (u: string) => (
-  <>
-    <Lin id={`${u}wall`} x2={1} y2={0} s={[[0, "#000", 0.3], [0.12, "#fff", 0.1], [0.24, "#fff", 0.42], [0.36, "#fff", 0.06], [0.7, "#000", 0.16], [1, "#000", 0.46]]} />
-    <Lin id={`${u}steel`} x2={1} y2={0} s={[[0, "#8b8f8c"], [0.25, "#fbfaf5"], [0.6, "#b4b8b4"], [1, "#7a7e7b"]]} />
-  </>
-);
-const pot = ({ u }: P) => (
-  <>
-    <defs>
-      {enamel(u)}
-      <Lin id={`${u}bg`} s={[[0, "#efe3cc"], [0.55, "#e4d2b0"], [0.56, "#c9ad80"], [1, "#b08f60"]]} />
-    </defs>
-    <Ground u={u} />
-    <PotShape u={u} body="#2c5d57" y={310} k={1.12} lid />
-  </>
-);
-const camp = ({ u, alt }: P) => (
-  <>
-    <defs>
-      {enamel(u)}
-      <Lin id={`${u}bg`} s={alt ? [[0, "#231a3f"], [0.42, "#7b4a78"], [0.62, "#f0986a"], [1, "#3a1c1c"]] : [[0, "#0e1428"], [0.5, "#243056"], [0.68, "#5a4468"], [1, "#1a1218"]]} />
-      <Rad id={`${u}glow`} s={[[0, "#ffb45e", 0.95], [0.35, "#ff7a2f", 0.55], [1, "#ff5a1f", 0]]} />
-      <Lin id={`${u}flame`} s={[[0, "#ffe9a8"], [0.5, "#ffab3d"], [1, "#f0541e"]]} />
-    </defs>
-    <Ground u={u} />
-    {alt ? null : [[40, 40], [92, 96], [150, 30], [238, 66], [300, 28], [352, 104], [64, 150], [330, 160], [196, 110]].map(([x, y], i) => <circle key={i} cx={x} cy={y} r={i % 2 ? 1.2 : 1.9} fill="#fff" opacity="0.8" />)}
-    <path d="M-200 262L-60 170L20 226L110 130L196 214L288 146L372 232L470 168L640 262V2600H-200Z" fill={alt ? "#3b2348" : "#141a30"} />
-    {[-30, 14, 340, 384, 426].map((x, i) => (
-      <path key={i} d={`M${x} 330l26 -${120 + (i % 3) * 26}l26 ${120 + (i % 3) * 26}z`} fill={alt ? "#241433" : "#0b1022"} />
-    ))}
-    <rect x="-1200" y="318" width="2800" height="2300" fill={alt ? "#2a1620" : "#0c0d18"} />
-    <ellipse cx="200" cy="340" rx="250" ry="170" fill={f(u, "glow")} />
-    <path d="M118 372L282 340M122 340L284 374" stroke="#3a2116" strokeWidth="17" strokeLinecap="round" />
-    <path d="M140 352C124 316 152 306 150 270C182 292 176 318 194 326C188 292 208 276 204 246C240 276 232 312 248 324C254 306 252 300 260 288C280 320 268 348 256 356Z" fill={f(u, "flame")} />
-    <path d="M176 352C166 330 184 322 184 304C202 318 200 332 210 338C212 324 220 320 220 306C238 326 232 346 226 354Z" fill="#fff1bd" />
-    <path d="M58 344L200 74L342 344" fill="none" stroke="#17120f" strokeWidth="6" strokeLinecap="round" />
-    <path d="M200 78V106" stroke="#2c2420" strokeWidth="3" />
-    <path d="M116 162Q200 58 284 162" fill="none" stroke="#5c5550" strokeWidth="4" />
-    <PotShape u={u} body={alt ? "#c8562c" : "#2c5d57"} y={258} k={0.76} />
-    <path d="M160 142C146 120 172 108 158 84M204 140C192 116 218 104 206 78M244 144C234 126 254 114 244 96" fill="none" stroke="#fff" strokeOpacity="0.32" strokeWidth="6" strokeLinecap="round" />
-  </>
-);
-const mug = ({ u }: P) => (
-  <>
-    <defs>
-      {enamel(u)}
-      <Lin id={`${u}bg`} s={[[0, "#c9d6e2"], [0.4, "#e9dfdc"], [0.62, "#f6cfae"], [0.63, "#8fa0a8"], [1, "#5d6f7a"]]} />
-    </defs>
-    <Ground u={u} />
-    <circle cx="292" cy="262" r="44" fill="#fff3d9" />
-    <path d="M-200 312L-40 232L60 280L170 214L300 296L420 236L640 312V330H-200Z" fill="#a9b8c4" />
-    <path d="M-200 330L40 268L190 316L360 274L640 330V340H-200Z" fill="#7f919d" />
-    <rect x="-1200" y="318" width="2800" height="2300" fill="#6a5442" />
-    <path d="M-200 318H600V332H-200Z" fill="#8d725a" />
-    {[356, 398, 446].map((y) => (
-      <path key={y} d={`M-200 ${y}H600`} stroke="#59452f" strokeWidth="3" />
-    ))}
-    <g transform="translate(190 340)">
-      <ellipse cx="12" cy="0" rx="104" ry="13" fill="#000" opacity="0.32" />
-      <path d="M74 -122C132 -128 134 -40 70 -36" fill="none" stroke="#c8562c" strokeWidth="17" strokeLinecap="round" />
-      <path d="M74 -122C132 -128 134 -40 70 -36" fill="none" stroke="#000" strokeOpacity="0.24" strokeWidth="17" strokeLinecap="round" />
-      <path d="M-82 -150L-74 -12Q0 6 74 -12L82 -150Z" fill="#c8562c" />
-      <path d="M-82 -150L-74 -12Q0 6 74 -12L82 -150Z" fill={f(u, "wall")} />
-      {[-60, -30, 4, 40, 58, -44, 20].map((x, i) => (
-        <circle key={i} cx={x} cy={-126 + ((i * 41) % 100)} r="1.7" fill="#fff" opacity="0.55" />
-      ))}
-      <ellipse cx="0" cy="-150" rx="84" ry="16" fill={f(u, "steel")} />
-      <ellipse cx="0" cy="-149" rx="77" ry="12.5" fill="#2e1a12" />
-      <ellipse cx="-22" cy="-151" rx="22" ry="3" fill="#fff" opacity="0.25" />
-    </g>
-    <path d="M150 166C128 138 170 116 148 82M196 158C176 124 220 108 196 66M238 168C224 144 254 126 238 100" fill="none" stroke="#fff" strokeOpacity="0.7" strokeWidth="9" strokeLinecap="round" />
-  </>
-);
+/** A photograph as an ad's scene. Its first and last rows run on above and below, for an ad that is taller than the picture. */
+const photo = (id: string, top: string, foot: string, width = 400) =>
+  function Photo() {
+    return (
+      <>
+        <rect x="-1200" y="-1600" width="2800" height="1700" fill={top} />
+        <rect x="-1200" y="400" width="2800" height="2200" fill={foot} />
+        <image href={`/optic/product/${id}.webp`} x={200 - width / 2} y="-50" width={width} height="600" preserveAspectRatio="xMidYMid slice" />
+      </>
+    );
+  };
+const pot = photo("kestova-stockpot", "#c4af97", "#cab9a4");
+const camp = photo("kestova-camp", "#c1b1ba", "#4a3c48");
+const mug = photo("kestova-mug", "#bdbdbe", "#594846");
 
-/* ---- Wendle: running shoes -------------------------------------------------------- */
+/* ---- Wendle: its boxes, its shelf, the print its outsole leaves, and the trail --------- */
 
-function Shoe({ u, x, y, k = 1, r = 0, upper, sole = "#f6efe4", tread = "#c2410c" }: { u: string; x: number; y: number; k?: number; r?: number; upper: string; sole?: string; tread?: string }) {
-  return (
-    <g transform={`translate(${x} ${y}) rotate(${r}) scale(${k})`}>
-      <path d="M-150 6C-152 -20 -146 -34 -138 -42L-118 -108C-112 -124 -88 -126 -80 -112L-70 -96C-44 -88 -20 -78 -2 -56C28 -34 74 -30 118 -22C150 -16 160 0 156 14Z" fill={upper} />
-      <path d="M-150 6C-152 -20 -146 -34 -138 -42L-118 -108C-112 -124 -88 -126 -80 -112L-70 -96C-44 -88 -20 -78 -2 -56C28 -34 74 -30 118 -22C150 -16 160 0 156 14Z" fill={f(u, "shade")} />
-      <path d="M92 -27C130 -22 158 -12 156 14L104 12C96 0 92 -14 92 -27Z" fill="#000" opacity="0.18" />
-      <path d="M-138 -42C-112 -30 -92 -34 -80 -52L-92 6H-150C-152 -20 -146 -34 -138 -42Z" fill="#000" opacity="0.2" />
-      <path d="M-56 -86L-30 -58M-38 -80L-14 -50M-20 -70L4 -42M-2 -58L22 -34" stroke="#fff" strokeWidth="6" strokeLinecap="round" />
-      <path d="M-66 2C-40 -34 2 -30 40 0" fill="none" stroke="#fff" strokeWidth="9" strokeLinecap="round" opacity="0.9" />
-      <path d="M-118 -108C-108 -98 -90 -98 -80 -112" fill="none" stroke="#000" strokeOpacity="0.35" strokeWidth="7" strokeLinecap="round" />
-      <path d="M-156 4C-100 14 60 6 160 8C168 26 160 40 140 42L-128 42C-154 42 -162 24 -156 4Z" fill={sole} />
-      <path d="M-156 18C-100 28 60 20 162 22C164 34 156 42 140 42L-128 42C-148 42 -156 32 -156 18Z" fill="#000" opacity="0.08" />
-      <path d="M-140 42H146L138 56L126 44L114 57L100 44L88 57L74 44L62 57L48 44L36 57L22 44L10 57L-4 44L-16 57L-30 44L-42 57L-56 44L-68 57L-82 44L-94 57L-108 44L-120 56L-132 44Z" fill={tread} />
-    </g>
-  );
-}
-const shoeDefs = (u: string) => <Lin id={`${u}shade`} s={[[0, "#fff", 0.34], [0.45, "#fff", 0], [1, "#000", 0.28]]} />;
-const shoe = ({ u }: P) => (
-  <>
-    <defs>
-      {shoeDefs(u)}
-      <Rad id={`${u}bg`} cy={0.42} r={0.7} s={[[0, "#fbeee0"], [0.6, "#f3cfae"], [1, "#e4a373"]]} />
-    </defs>
-    <Ground u={u} />
-    <ellipse cx="204" cy="318" rx="150" ry="14" fill="#7a3413" opacity="0.28" />
-    <Shoe u={u} x={200} y={250} r={-9} upper="#c2410c" tread="#2b1a14" />
-  </>
-);
-const wall = ({ u }: P) => (
-  <>
-    <defs>
-      {shoeDefs(u)}
-      <Lin id={`${u}bg`} s={[[0, "#e6e1ea"], [1, "#cfc8d8"]]} />
-    </defs>
-    <Ground u={u} />
-    {[0, 1, 2, 3, 4].map((r) => (
-      <g key={r}>
-        <rect x="-200" y={88 + r * 96} width="800" height="7" fill="#a79fb6" />
-        <rect x="-200" y={95 + r * 96} width="800" height="16" fill="#000" opacity="0.07" />
-        {[0, 1, 2, 3, 4, 5].map((c) => (
-          <Shoe key={c} u={u} x={-70 + c * 112 + (r % 2) * 40} y={72 + r * 96} k={0.31} upper={["#c2410c", "#334155", "#8a8f5a", "#e0a03c", "#6b5a8e", "#9ca3af"][(c + r * 2) % 6]} tread="#3a3340" />
-        ))}
-      </g>
-    ))}
-  </>
-);
+const shoe = photo("wendle-boxes", "#cdc2b8", "#c9beb4", 960);
+const wall = photo("wendle-shelf", "#c2b6aa", "#c6bbb1");
+const sole = photo("wendle-track", "#583a29", "#553827");
 const ridge = ({ u, alt }: P) => (
   <>
     <defs>
-      {shoeDefs(u)}
       <Lin id={`${u}bg`} s={alt ? [[0, "#101a3a"], [0.5, "#46417e"], [0.75, "#e08a6c"], [1, "#e08a6c"]] : [[0, "#f7b073"], [0.4, "#fbdcae"], [0.7, "#fdf0d5"], [1, "#fdf0d5"]]} />
     </defs>
     <Ground u={u} />
@@ -196,25 +68,6 @@ const ridge = ({ u, alt }: P) => (
     <path d="M-200 350L30 252L180 322L320 246L640 370V2600H-200Z" fill={alt ? "#23204d" : "#c2602f"} />
     <path d="M-200 420C-40 400 60 316 200 318C330 320 420 372 600 344V2600H-200Z" fill={alt ? "#13122f" : "#7c3015"} />
     <path d="M70 700C150 560 330 470 214 330" fill="none" stroke={alt ? "#6d5f9a" : "#f2b27d"} strokeWidth="16" opacity="0.55" />
-    <Shoe u={u} x={196} y={272} k={0.98} r={-14} upper={alt ? "#e8e4ff" : "#fff6ea"} sole={alt ? "#c2410c" : "#fffaf2"} tread="#1c1220" />
-  </>
-);
-const sole = ({ u }: P) => (
-  <>
-    <defs>
-      <Lin id={`${u}bg`} s={[[0, "#d8480f"], [1, "#a8330a"]]} />
-      <Lin id={`${u}lit`} x2={1} y2={0.4} s={[[0, "#fff", 0.24], [0.5, "#fff", 0], [1, "#000", 0.35]]} />
-    </defs>
-    <Ground u={u} />
-    <g transform="translate(200 236) rotate(16)">
-      <path d="M-14 -216C46 -220 82 -164 78 -98C75 -48 52 -16 54 34C56 82 78 110 64 160C52 204 8 222 -28 208C-70 192 -80 144 -72 98C-66 60 -76 24 -86 -24C-104 -110 -78 -212 -14 -216Z" fill="#1b1416" />
-      {Array.from({ length: 13 }, (_, i) => {
-        const y = -184 + i * 30;
-        const w = 58 - Math.abs(i - 3) * 2.4 - (i > 5 && i < 9 ? 14 : 0);
-        return <path key={i} d={`M${-w - 4} ${y}l${w} 17l${w} -17v15l${-w} 17l${-w} -17z`} fill="#f4ede2" />;
-      })}
-      <path d="M-14 -216C46 -220 82 -164 78 -98C75 -48 52 -16 54 34C56 82 78 110 64 160C52 204 8 222 -28 208C-70 192 -80 144 -72 98C-66 60 -76 24 -86 -24C-104 -110 -78 -212 -14 -216Z" fill={f(u, "lit")} />
-    </g>
   </>
 );
 

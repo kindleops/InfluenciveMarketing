@@ -1,17 +1,11 @@
-/* The frame the AI and engineering pages play their work in. One light falls
-   from above and to the left (the near corner brighter); the frame's depth
-   is its own shadow, cast down and to the right. Each page tints the chrome
-   (--f-chrome-a, --f-chrome-b) and picks a ground: warm paper for work that
-   reads like documents and operations, cool white for developer tools.
-   Radii, shadow and motion from docs/creative/VISUAL-SYSTEM.md. */
+/* The film the AI and engineering pages play their work in: the acts as words
+   under a line that fills while each one plays, and under them the tool
+   itself, from one edge of the screen to the other. No window around it: the
+   bar stands on the room's own ground, in the room's own ink. */
 .stage {
   position: relative;
-  animation: arrive 600ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
-}
-@keyframes arrive {
-  from {
-    transform: translateY(12px);
-  }
+  display: grid;
+  min-width: 0;
 }
 
 .frame {
@@ -21,178 +15,108 @@
   --f-line: rgb(21 22 26 / 0.13);
   --f-line-2: rgb(21 22 26 / 0.07);
   --f-sheet: #fbfbfc;
-  --f-chrome-a: #283042;
-  --f-chrome-b: #1c2230;
   --f-accent: #2f45c8;
-  --f-focus: #8fa0ff;
+  --f-focus: #3a3f9e;
   --f-ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  /* Where the page's column begins, for the bar and for what a tool holds. */
+  --f-side: max(var(--edge), calc((100vw - var(--wide)) / 2));
   position: relative;
-  display: flex;
-  flex-direction: column;
-  height: 548px;
-  border-radius: 14px;
+  display: grid;
+  grid-template: auto minmax(0, 1fr) / minmax(0, 1fr);
+  min-width: 0;
+  height: var(--film, 640px);
   color: var(--f-ink);
-  background: linear-gradient(158deg, #f9f9fb 0%, #f1f1f4 38%, #e5e5ea 100%);
-  box-shadow:
-    inset 0 1px 0 rgb(255 255 255 / 0.8),
-    inset 1px 0 0 rgb(255 255 255 / 0.35),
-    0 1px 1px rgb(0 0 0 / 0.35),
-    0 24px 60px -28px rgb(0 0 0 / 0.6),
-    28px 48px 90px -44px rgb(0 0 0 / 0.7);
   font-family: var(--font-sans);
   font-feature-settings: "tnum" 1, "cv11" 1;
-}
-.frame[data-ground="cool"] {
-  --f-sheet: #ffffff;
-  --f-line: rgb(16 22 34 / 0.12);
-  --f-line-2: rgb(16 22 34 / 0.065);
-  background: linear-gradient(158deg, #fbfcfd 0%, #f3f5f8 42%, #e8ebf0 100%);
 }
 
 .bar {
   display: grid;
-  grid-template-columns: minmax(0, auto) minmax(0, 1fr) auto;
-  align-items: center;
-  gap: 16px;
-  min-height: 64px;
-  padding: 8px 10px 8px 18px;
-  border-radius: 14px 14px 0 0;
-  background: linear-gradient(100deg, var(--f-chrome-a), var(--f-chrome-b) 60%);
-  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.12);
-  color: #eef0f4;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  align-items: start;
+  column-gap: clamp(20px, 2.4vw, 40px);
+  padding: 0 var(--f-side) 18px;
+  color: var(--ink);
 }
-.site {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  min-width: 0;
-}
-.product {
-  flex: none;
-  padding-right: 12px;
-  margin-right: 2px;
-  border-right: 1px solid rgb(255 255 255 / 0.16);
-  font-size: 13px;
-  font-weight: 600;
-  letter-spacing: 0.01em;
-}
-.favicon {
-  display: grid;
-  place-items: center;
-  flex: none;
-  width: 26px;
-  height: 26px;
-  border-radius: 8px;
-  background: rgb(255 255 255 / 0.12);
-  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.2);
-  font-size: 13px;
-  font-weight: 650;
-  color: #fff;
-}
-.siteText {
-  display: grid;
-  min-width: 0;
-  line-height: 1.25;
-}
-.siteName {
-  font-size: 13px;
-  font-weight: 560;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-.siteHost {
-  font-size: 12px;
-  color: rgb(238 240 244 / 0.74);
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
 .tabs {
-  justify-self: center;
-  display: flex;
-  gap: 2px;
-  padding: 3px;
-  border-radius: 8px;
-  background: rgb(255 255 255 / 0.06);
-  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.1);
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(16px, 1.8vw, 28px);
+  max-width: 920px;
 }
 .tab {
   position: relative;
-  display: grid;
-  justify-items: start;
-  gap: 1px;
-  min-width: 164px;
-  min-height: 44px;
-  padding: 5px 14px 9px;
-  border-radius: 8px;
+  display: block;
+  min-height: 46px;
+  padding: 13px 0 0;
   text-align: left;
-  color: rgb(238 240 244 / 0.76);
-  transition:
-    background-color 200ms var(--f-ease),
-    color 200ms var(--f-ease);
+  line-height: 1.35;
+  color: var(--ink-2);
+  transition: color 200ms var(--f-ease);
   -webkit-tap-highlight-color: transparent;
 }
-.tab:hover {
-  color: #fff;
-}
+.tab:hover,
 .tab[aria-selected="true"] {
-  color: var(--f-ink);
-  background: #f1f1f4;
-  box-shadow: 0 6px 14px -8px rgb(0 0 0 / 0.7);
-}
-.frame[data-ground="cool"] .tab[aria-selected="true"] {
-  background: #f3f5f8;
+  color: var(--ink);
 }
 .tab:focus-visible {
-  outline: 2px solid var(--f-focus);
-  outline-offset: 2px;
+  outline: 2px solid var(--focus);
+  outline-offset: 6px;
+  border-radius: 2px;
+}
+.tabLabel,
+.tabCaption {
+  display: block;
+  font-size: 15px;
+  letter-spacing: -0.008em;
 }
 .tabLabel {
-  font-size: 13px;
-  font-weight: 600;
+  font-weight: 560;
+  white-space: nowrap;
 }
 .tabCaption {
-  font-size: 12px;
-  white-space: nowrap;
-  opacity: 0.9;
-}
-.tab[aria-selected="true"] .tabCaption {
-  color: var(--f-ink-3);
-  opacity: 1;
+  color: var(--ink-2);
+  text-wrap: balance;
 }
 .tabTrack {
   position: absolute;
-  left: 14px;
-  right: 14px;
-  bottom: 4px;
+  inset: 0 0 auto;
   height: 2px;
-  border-radius: 999px;
-  background: rgb(255 255 255 / 0.1);
+  background: color-mix(in oklab, var(--ink) 18%, transparent);
   overflow: hidden;
-}
-.tab[aria-selected="true"] .tabTrack {
-  background: var(--f-line-2);
 }
 .tabTrack span {
   display: block;
   height: 100%;
-  background: var(--f-focus);
+  background: var(--ink);
   transform-origin: left;
   transition: transform 220ms var(--f-ease);
 }
-.tab[aria-selected="true"] .tabTrack span {
-  background: var(--f-accent);
+.frame[data-still] .tab[aria-selected="true"] .tabTrack {
+  background: var(--ink);
 }
-.frame[data-still] .tabTrack {
-  display: none;
+.site {
+  display: grid;
+  padding-top: 13px;
+  font-size: 15px;
+  letter-spacing: -0.008em;
+  line-height: 1.35;
+  text-align: right;
 }
-
+.siteName {
+  font-weight: 530;
+}
+.siteHost {
+  color: var(--ink-2);
+}
 .controls {
   display: flex;
   justify-content: flex-end;
-  align-items: center;
+  min-width: 44px;
+  padding-top: 11px;
+}
+.controls:empty {
+  display: none;
 }
 .play {
   display: grid;
@@ -201,27 +125,31 @@
   width: 44px;
   height: 44px;
   border-radius: 999px;
-  color: rgb(238 240 244 / 0.82);
-  transition:
-    background-color 180ms var(--f-ease),
-    color 180ms var(--f-ease);
+  color: var(--ink);
+  background: color-mix(in oklab, var(--ink) 9%, transparent);
+  transition: background-color 180ms var(--f-ease);
   -webkit-tap-highlight-color: transparent;
 }
 .play:hover {
-  background: rgb(255 255 255 / 0.08);
-  color: #fff;
+  background: color-mix(in oklab, var(--ink) 17%, transparent);
 }
 .play:focus-visible {
-  outline: 2px solid var(--f-focus);
-  outline-offset: -2px;
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
 }
 
+/* The tool, on its own paper; "bare" stands on the room's. */
 .canvas {
   position: relative;
-  flex: 1;
   min-height: 0;
   overflow: hidden;
-  border-radius: 0 0 14px 14px;
+  background: #f6f6f8;
+}
+.frame[data-ground="cool"] .canvas {
+  background: #fff;
+}
+.frame[data-ground="bare"] .canvas {
+  background: none;
 }
 .layer {
   position: absolute;
@@ -232,71 +160,92 @@
 .layer[data-on] {
   visibility: visible;
 }
-
-@media (max-width: 1159px) {
-  .tab {
-    min-width: 0;
-    padding-top: 9px;
-    padding-bottom: 11px;
+/* What a tool holds begins under the title: its own margin (--f-own) is part of the page's. */
+@media (min-width: 640.02px) {
+  .layer {
+    inset-inline: calc(var(--f-side) / var(--f-z, 1) - var(--f-own, 24px));
+    zoom: var(--f-z, 1);
   }
-  .tabCaption,
-  .product {
-    display: none;
+}
+@media (min-width: 75em) {
+  .frame {
+    --f-z: 1.14;
   }
-  .tabTrack {
-    bottom: 3px;
+}
+@media (min-width: 112em) {
+  .frame {
+    --f-z: 1.32;
+    --film: 740px;
   }
 }
 
-/* Phone: the project and the play button share the top line; the acts take a row of their own. */
-@media (max-width: 640px) {
-  .frame {
-    height: var(--film-phone, 520px);
-  }
+@media (max-width: 1099px) {
   .bar {
     grid-template-columns: minmax(0, 1fr) auto;
-    grid-template-areas:
-      "site controls"
-      "tabs tabs";
-    gap: 2px 8px;
-    padding: 4px 4px 8px 12px;
   }
   .site {
-    grid-area: site;
-  }
-  .controls {
-    grid-area: controls;
-  }
-  .tabs {
-    grid-area: tabs;
-    justify-self: stretch;
-    margin-right: 8px;
-  }
-  .tab {
-    flex: 1;
-    justify-items: center;
-    padding: 8px 6px 11px;
+    display: none;
   }
 }
 
+/* A phone: three names in a row, and the film's control at the end of it. */
+@media (max-width: 640px) {
+  .frame {
+    height: calc(var(--film-phone, 520px) - 48px);
+  }
+  .bar {
+    column-gap: 8px;
+    padding-bottom: 6px;
+  }
+  .tabs {
+    gap: 10px;
+  }
+  .tab {
+    padding-top: 11px;
+  }
+  .tabCaption {
+    display: none;
+  }
+  .controls {
+    padding-top: 2px;
+    margin-right: -10px;
+  }
+  .play {
+    background: none;
+  }
+}
+@media (max-width: 640px) {
+  .frame:not([data-fill]) .layer {
+    inset-inline: calc(var(--edge) - var(--f-own, 12px));
+  }
+}
 /* The narrowest phones: three long act names still need air between them. */
 @media (max-width: 380px) {
   .tabs {
-    gap: 4px;
-  }
-  .tab {
-    padding-inline: 2px;
+    gap: 8px;
   }
   .tabLabel {
-    font-size: 12px;
-    letter-spacing: -0.01em;
+    font-size: 13px;
+    letter-spacing: -0.016em;
+  }
+}
+
+/* On a first screen it takes all the room that is left (FilmOpening.tsx). */
+@media (min-width: 60em) {
+  .frame[data-fill] {
+    height: auto;
+    min-height: 600px;
+  }
+}
+
+@media (min-width: 760.02px) and (max-width: 70em) {
+  .frame[data-fill] {
+    height: auto;
+    min-height: 760px;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .stage {
-    animation: none;
-  }
   .tabTrack span {
     transition: none;
   }

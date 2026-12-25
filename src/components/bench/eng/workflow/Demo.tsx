@@ -69,14 +69,14 @@ const PHONE = 640;
 
 export function WorkflowDemo() {
   return (
-    <div className={r.reel} data-tone="day">
+    <div className={r.reel}>
       <Film
         id="demo"
+        ground="cool"
         label={`${brand.name} workflow builder, demonstration: Thistlerock Heating & Air service requests`}
         acts={ACTS}
-        product={brand.name}
         phoneHeight={PHONE}
-        project={{ mark: "T", name: "Thistlerock Heating & Air", sub: "Service requests, Raleigh" }}
+        project={{ name: "Thistlerock Heating & Air", sub: "Service requests, Raleigh" }}
         render={(act, beat, seek) => (act === 0 ? <Run beat={beat} seek={seek} /> : act === 1 ? <Retry beat={beat} /> : <Executions beat={beat} />)}
       />
     </div>

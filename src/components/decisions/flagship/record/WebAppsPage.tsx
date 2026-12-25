@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { WebAppDemo } from "@/components/bench/eng/webapp/Demo";
-import { DisciplinePage } from "@/components/optic/DisciplinePage";
+import { EngPage } from "@/components/bench/eng/EngPage";
 import { Room } from "@/components/optic/Optic";
 import o from "@/components/optic/optic.module.css";
 import { photograph } from "@/components/optic/stills";
@@ -22,22 +22,18 @@ const STAGES: { title: string; text: string; keep: string }[] = [
 ];
 
 export function WebAppsPage() {
-  const photo = photograph("web-app-dock");
+  const photo = photograph("web-app-dock")!;
   return (
-    <DisciplinePage
+    <EngPage
       className={s.page}
       slug="web-app-development"
       h1="Software your team owns long after it ships"
       lead="Portals, SaaS products and internal tools, built front end to back end, shipped in small reviewed changes, and handed over complete."
       aside={{ label: "The handover", href: "#handover" }}
-      still={photo && { ...photo, measure: 9 }}
+      still={{ ...photo, measure: 9 }}
       watch={{ title: "One change, on its way to your users", lead: "A pull request is checked, seen in a preview and shipped, and anyone on your team can follow it." }}
-      demo={
-        <div className={s.big}>
-          <WebAppDemo />
-        </div>
-      }
-      close={{ title: "Who is waiting for this software?", lead: "Tell us who will use it. We reply with the smallest version worth building first.", sun: 30 }}
+      demo={<WebAppDemo />}
+      close={{ title: "Plan the first version with us", lead: "Tell us who will use it. We reply with the smallest version worth building first.", sun: 30 }}
     >
       <WebApps industry="service" />
 
@@ -77,6 +73,6 @@ export function WebAppsPage() {
           </div>
         </div>
       </Room>
-    </DisciplinePage>
+    </EngPage>
   );
 }

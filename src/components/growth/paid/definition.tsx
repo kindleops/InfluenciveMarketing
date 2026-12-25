@@ -21,13 +21,13 @@ export const PAID: GrowthDef = {
   },
   scene: {
     still: "paid-lightbox",
-    title: "One poster, many auctions",
-    lead: "The same offer runs in search, in a feed and on a shopping page, and each place sells its space by auction. One budget decides where it is worth the price.",
+    title: "One budget across every place you advertise",
+    lead: "The same offer runs in search, in a feed and on a shopping page, and each place sells its space by auction. We decide where it is worth the price.",
   },
   scope: {
-    title: "What the work covers",
+    title: "What we run in the account",
     set: "pairs",
-    lead: "Six areas, one budget. Ad platforms grade their own homework, so each is judged on your orders.",
+    lead: "All six are judged on the orders in your books.",
     areas: [
       { title: "Search", text: "Brand, non-brand and competitor terms, judged apart.", tools: [{ mark: "ads", name: "Google Ads" }], items: ["Search terms", "Bidding", "Negative keywords"] },
       { title: "Social", text: "Prospecting and retargeting, measured apart.", tools: [{ mark: "meta", name: "Meta" }, { mark: "tiktok", name: "TikTok" }], items: ["Audiences", "Placements", "Frequency"] },

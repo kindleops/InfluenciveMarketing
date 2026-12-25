@@ -174,7 +174,7 @@ export const COMPARE_DEMOS: Record<string, Demo> = {
               ["Ad designs", "Designer", { v: "Final copy", to: "Your approval", at: 1200, cue: true }, { v: "Waiting", to: "In review", at: 1400, tone: "info" }],
               ["Landing page build", "Developer", { v: "Designs", to: "Designs, then you", at: 2000 }, { v: "Not started", tone: "warn" }],
               ["Ads setup", "Paid specialist", "Page URL and tracking", { v: "Not started", tone: "warn" }],
-              ["Cover if one is out", { v: "—", to: "You", at: 2800, tone: "warn" }, "", ""],
+              ["Cover if one is out", { v: "–", to: "You", at: 2800, tone: "warn" }, "", ""],
             ]}
             formulas={[
               { cell: "C3", text: "Copy is final; designer needs your approval to export", at: 1200 },
@@ -334,7 +334,7 @@ export const COMPARE_DEMOS: Record<string, Demo> = {
             ]}
             total={["Total", "80", { v: "80", to: "80", at: 3600, tone: "info" }, "Same hours, new order"]}
             formulas={[
-              { cell: "C3", text: "=B3 − 12  · moved to the pricing test", at: 1300 },
+              { cell: "C2", text: "=B2 − 12  · moved to the pricing test", at: 1300 },
               { cell: "C7", text: "=SUM(C2:C6)", at: 3600 },
             ]}
             tabs={["This cycle", "Next cycle", "Done"]}
@@ -423,8 +423,8 @@ export const ALTERNATIVE_DEMOS: Record<string, Demo> = {
             rows={[
               ["Content and email", "60", "Steady", { v: "Open", to: "First hire", at: 1100, tone: "good", cue: true }],
               ["Paid search", "20", "Steady", { v: "Open", to: "Agency", at: 1700 }],
-              ["Website rebuild", "—", "Burst", { v: "Open", to: "Project", at: 2300 }],
-              ["Analytics setup", "—", "Burst", { v: "Open", to: "Freelancer", at: 2900 }],
+              ["Website rebuild", "–", "Burst", { v: "Open", to: "Project", at: 2300 }],
+              ["Analytics setup", "–", "Burst", { v: "Open", to: "Freelancer", at: 2900 }],
               ["Strategy, budget", "8", "Steady", { v: "Open", to: "Fractional", at: 3500 }],
             ]}
             formulas={[

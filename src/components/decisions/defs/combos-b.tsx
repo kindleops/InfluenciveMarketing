@@ -74,11 +74,11 @@ export const COMBOS_B: Record<string, Demo> = {
             app={googleAds()}
             account="Cassomere · Tampa Bay"
             columns={["Goal", "Signed", "Cost"]}
-            total={{ label: "Cost per signed case", value: 1180, from: 2140, prefix: "$", at: 2200 }}
+            total={{ label: "Cost per signed case", value: 1186, from: 1400, prefix: "$", at: 2200 }}
             campaigns={[
-              { name: "Search: DUI lawyer, Tampa", type: "Search · call assets", on: true, budget: "$380/day", goal: "Calls", result: "41", cost: "$11,900", edit: { at: 1000, field: "goal", to: "Signed cases" }, note: "Bids now learn from cases signed in intake, not every call that rang." },
-              { name: "Search: felony and drug defense", type: "Search · exact and phrase", on: true, budget: "$260/day", goal: "Signed cases", result: "17", cost: "$7,400" },
-              { name: "Local Services Ads: DUI, criminal", type: "Local Services · per lead", on: true, budget: "$200/day", goal: "Signed cases", result: "23", cost: "$5,600" },
+              { name: "Search: DUI lawyer, Tampa", type: "Search · call assets", on: true, budget: "$380/day", goal: "Calls", result: "10", cost: "$11,900", edit: { at: 1000, field: "goal", to: "Signed cases" }, note: "Bids now learn from cases signed in intake, not every call that rang." },
+              { name: "Search: felony and drug defense", type: "Search · exact and phrase", on: true, budget: "$260/day", goal: "Signed cases", result: "6", cost: "$7,400" },
+              { name: "Local Services Ads: DUI, criminal", type: "Local Services · per lead", on: true, budget: "$200/day", goal: "Signed cases", result: "5", cost: "$5,600" },
               { name: "Search: lawyer near me", type: "Search · broad", on: true, budget: "$300/day", goal: "Calls", result: "3", cost: "$8,700", flip: 1700 },
             ]}
             side={
@@ -173,7 +173,7 @@ export const COMBOS_B: Record<string, Demo> = {
             app={googleAds(["Campaigns", "Audiences", "Conversions"])}
             account="Halberwick · Columbus"
             columns={["Goal", "Consults", "Cost"]}
-            total={{ label: "Cost per booked consult", value: 212, from: 388, prefix: "$", at: 2200 }}
+            total={{ label: "Cost per implant consult", value: 208, from: 240, prefix: "$", at: 2200 }}
             campaigns={[
               { name: "Search: dental implants Columbus", type: "Search · exact and phrase", on: true, budget: "$240/day", goal: "Form fills", result: "38", cost: "$7,900", edit: { at: 1000, field: "goal", to: "Consults booked" }, note: "Implant bids learn from booked consults, then from treatment accepted." },
               { name: "Search: emergency dentist", type: "Search · call assets", on: true, budget: "$90/day", goal: "Calls, office hours", result: "64", cost: "$2,300" },
@@ -266,7 +266,7 @@ export const COMBOS_B: Record<string, Demo> = {
               kicker: "Practice areas · Work permits",
               title: "When your work permit is close to expiring",
               lines: ["What a renewal involves, what a first meeting covers, and who will handle your case. Also in Spanish and Chinese."],
-              art: <Interior wall="#e7e3dc" sofa="#2d4a5a" accent="#9a7b4f" />,
+              art: <Interior />,
               blocks: ["Hero", "How it unfolds", "Your attorney", "Consultation form", "Disclaimers"],
             }}
             fields={[
@@ -293,7 +293,7 @@ export const COMBOS_B: Record<string, Demo> = {
               h1: "Immigration questions, answered by the lawyer who will handle them",
               sub: "Consultations in English, Spanish and Mandarin, in person or by video.",
               cta: "Request a consultation",
-              visual: <Interior wall="#e7e3dc" sofa="#2d4a5a" accent="#9a7b4f" />,
+              visual: <Interior />,
               blocks: [
                 { title: "Work permits", body: "Renewals, and what to have ready." },
                 { title: "Family petitions", body: "Sponsoring a spouse or a parent." },
@@ -373,7 +373,7 @@ export const COMBOS_B: Record<string, Demo> = {
               h1: "New patients in Edina, seen this week",
               sub: "In network with most PPO plans, and a membership plan if you have no insurance.",
               cta: "Book online",
-              visual: <Interior wall="#e4ece6" sofa="#2f6d5a" accent="#c49a5a" />,
+              visual: <Interior />,
               blocks: [
                 { title: "First visit", body: "Exam, X-rays and a cleaning." },
                 { title: "Emergencies", body: "Same-day slots held each morning." },
@@ -523,7 +523,7 @@ export const COMBOS_B: Record<string, Demo> = {
               h1: "Homes for sale in Boise’s North End",
               sub: "Listings from the MLS, with saved searches and alerts.",
               cta: "Save this search",
-              visual: <Bungalow siding="#8a9aa3" door="#7a4a2a" />,
+              visual: <Bungalow />,
               blocks: [
                 { title: "Recent sales", body: "North End closings, month by month." },
                 { title: "Commute", body: "Downtown, Boise State, the foothills." },

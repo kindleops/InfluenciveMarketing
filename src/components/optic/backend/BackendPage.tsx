@@ -60,7 +60,7 @@ export function BackendPage() {
         <Room id="more" tight aria-labelledby="more-title" style={{ paddingTop: 0 }}>
           <Onward groups={groups} />
         </Room>
-        <Close className={end.last} title="What keeps breaking?" lead={"Duplicate orders, a slow report, a sync that drops. A\u00a0few lines are enough to\u00a0start."} href={start} sun={64} object={<Saved />} />
+        <Close className={end.last} title="Show us what keeps breaking" lead={"Duplicate orders, a slow report, a sync that drops. A\u00a0few lines are enough to\u00a0start."} href={start} sun={64} object={<Saved />} />
       </Optic>
     </>
   );

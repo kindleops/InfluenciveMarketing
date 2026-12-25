@@ -73,6 +73,8 @@ export type Account = {
   voice: "grotesk" | "condensed" | "wide" | "serif";
   /** What the money is for. */
   what: string;
+  /** The heading of its last four weeks: the season, in the trade’s own words. */
+  title: string;
   lead: string;
   /** The most there is to spend in a week. */
   budget: number;

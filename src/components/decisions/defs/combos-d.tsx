@@ -352,7 +352,7 @@ export const COMBOS_D: Record<string, Demo> = {
               handle: "quaymontrealty",
               color: "#2f4d6b",
               channel: "Instagram Reel · Tue 12:00 PM",
-              art: <HouseDusk glow="#f0c27a" />,
+              art: <HouseDusk />,
               caption: [
                 { del: "Perfect starter home for a young family!", at: 1100 },
                 { ins: "Three bedrooms, a detached studio and a lemon tree, two blocks from the park.", at: 1300 },

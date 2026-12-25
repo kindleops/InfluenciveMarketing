@@ -117,8 +117,8 @@ A premium object answers when it is touched. The site does too, in the same way 
 In `src/components/optic`, so that a repair is made once:
 
 - `Optic` (the page), `Room` (a section and its ground), `Sky`, `Crumbs`.
-- `Opening` and `Still`: the first screen, a photograph with the words in its quiet part. `Watch`: a film in a room of its own, for a page whose first screen is a photograph. `FilmOpening`: the first screen where the working film is the picture.
-- `DisciplinePage`: a service page's order, from the opening to the close.
+- `Opening` and `Still`: the first screen, a photograph with the words in its quiet part. `FilmOpening`: the first screen where the working film is the picture.
+- `ServicePage` and `bench/eng/EngPage`: a service page's order, from the opening to the close.
 - `controls.tsx`: `Segments`, `Slider`, `Choice`, `Field`, `Select` and `Switch`. One hand for every tool.
 - `Plates` (in `components/decisions/page`): an index whose pages are photographs. Pointing at a name brings up its picture, and the room takes the light the picture was shot in.
 - `Scope`: what the work covers. As a table, beside its title, or in pairs; folded into rows on a phone.

@@ -1,0 +1,11 @@
+/* The film's room (EngPage.tsx): the words over the whole width, the tool from edge to edge down to the room's foot. */
+.watch {
+  padding-block: clamp(4.5rem, 3rem + 5vw, 7.5rem) 0;
+}
+.words p {
+  max-width: 34em;
+  margin-top: 1.1rem;
+}
+.words {
+  padding-bottom: clamp(2.25rem, 1.6rem + 2vw, 3.5rem);
+}

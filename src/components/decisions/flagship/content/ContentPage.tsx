@@ -116,7 +116,7 @@ export function ContentPage() {
       slug={SLUG}
       reading={PLAN}
       asks="porcelain"
-      close={{ title: "What do your buyers keep asking?", lead: "Send us the question your sales team answers most often. We reply with who we would interview and what we would ask them.", sun: 40 }}
+      close={{ title: "Start with the question buyers ask most", lead: "Send us the question your sales team answers most often. We reply with who we would interview and what we would ask them.", sun: 40 }}
       opening={
         photo ? (
           <Opening {...way} {...photo} />
@@ -181,7 +181,7 @@ export function ContentPage() {
       <Room id="included" tight ground="porcelain" aria-labelledby="included-title">
         <div className={o.wrap}>
           <h2 id="included-title" className={o.headline}>
-            What the work covers
+            What we plan, write and keep current
           </h2>
           <ul className={s.entries} role="list">
             {CONTENTS.map((e) => (

@@ -236,16 +236,16 @@
 .band:first-child {
   border-top: 0;
 }
-.band[data-reach="100"] {
+.band[data-reach="8412"] {
   background: rgb(215 25 28 / 0.42);
 }
-.band[data-reach="88"] {
+.band[data-reach="7403"] {
   background: rgb(253 174 97 / 0.48);
 }
-.band[data-reach="63"] {
+.band[data-reach="5300"] {
   background: rgb(166 217 106 / 0.46);
 }
-.band[data-reach="41"] {
+.band[data-reach="3449"] {
   background: rgb(43 131 186 / 0.48);
 }
 .band b {

@@ -505,7 +505,7 @@ export function Opening({ lead, start, children }: { lead: string; start: string
               <Said on={n(1) >= 4}>$300.00</Said>
             </p>
             <p className={`${o.lede} ${s.quiet}`}>
-              <Said on={n(1) >= 5}>It would accept the freight, and it is 68 in 100 sure. It acts alone from 76, so it stops and asks.</Said>
+              <Said on={n(1) >= 5}>It would accept the freight, but it is less sure than it has to be to act alone. It stops and asks.</Said>
             </p>
           </div>
 
@@ -524,7 +524,7 @@ export function Opening({ lead, start, children }: { lead: string; start: string
             <div className={s.ends} aria-live="polite">
               <p className={o.lede} data-on={answer === "yes" ? "" : undefined} aria-hidden={answer !== "yes"}>
                 <Said on={answer === "yes"}>Approved at 9:41 and posted. It keeps what it learned: freight under $350 from Varrow was agreed on December 11.</Said>{" "}
-                <Said on={answer === "yes" && n(2) >= 3}>Next time it will be 77 in 100 sure and still ask, because a mistake here costs more than it may risk alone.</Said>
+                <Said on={answer === "yes" && n(2) >= 3}>Next time it will be surer and still ask, because a mistake here costs more than it may risk alone.</Said>
               </p>
               <p className={o.lede} data-on={answer === "ask" ? "" : undefined} aria-hidden={answer !== "ask"}>
                 <Said on={answer === "ask"}>The question to Varrow is written, and waits for a person to send it. Nothing is paid until they answer.</Said>

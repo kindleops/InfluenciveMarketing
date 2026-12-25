@@ -218,7 +218,7 @@ export const COMBOS_C: Record<string, Demo> = {
               kicker: "Services · Roof replacement",
               title: "Roof replacement in Sacramento County",
               lines: ["Tear-off, decking checked, new underlayment and shingle or tile. Your estimate lists materials, timing and the warranty in writing."],
-              art: <HouseDusk glow="#e9b86a" />,
+              art: <HouseDusk />,
               blocks: ["Hero", "What the job involves", "Projects nearby", "Financing", "Book an estimate", "License and insurance"],
             }}
             fields={[
@@ -245,7 +245,7 @@ export const COMBOS_C: Record<string, Demo> = {
               h1: "Roof replacement in Sacramento, estimated at your home",
               sub: "Photos from roofs we finished near you, and the license number on every page.",
               cta: "Book an estimate",
-              visual: <HouseDusk glow="#e9b86a" />,
+              visual: <HouseDusk />,
               blocks: [
                 { title: "Storm and leak repair", body: "Tarped the same day when crews are free." },
                 { title: "Financing", body: "Lender terms shown before you apply." },
@@ -460,7 +460,7 @@ export const COMBOS_C: Record<string, Demo> = {
             app={googleAds()}
             account="Bexmoor · San Antonio"
             columns={["Goal", "Check-ins", "Cost"]}
-            total={{ label: "Cost per patient visit", value: 41, from: 68, prefix: "$", at: 2200 }}
+            total={{ label: "Cost per patient visit", value: 14, from: 16, prefix: "$", at: 2200 }}
             campaigns={[
               { name: "Search: urgent care near me", type: "Search · six clinic radiuses", on: true, budget: "$520/day", goal: "Calls", result: "1,140", cost: "$14,600", edit: { at: 1000, field: "goal", to: "Online check-ins" }, note: "Counts a check-in sent from the server: clinic and time, never the reason for the visit." },
               { name: "Search: occupational health", type: "Search · employers", on: true, budget: "$110/day", goal: "Employer inquiries", result: "38", cost: "$3,100" },
@@ -585,12 +585,12 @@ export const COMBOS_C: Record<string, Demo> = {
             app={googleAds(["Campaigns", "Locations", "Budgets"])}
             account="Kinroth · all studios"
             columns={["Goal", "First classes", "Cost"]}
-            total={{ label: "Cost per first class", value: 38, from: 64, prefix: "$", at: 2200 }}
+            total={{ label: "Cost per first class", value: 38, from: 39, prefix: "$", at: 2200 }}
             campaigns={[
-              { name: "Search: pilates near me, by studio", type: "Search · 31 radiuses", on: true, budget: "$940/day", goal: "Leads", result: "2,860", cost: "$27,900", edit: { at: 1000, field: "goal", to: "First class attended" }, note: "Each studio’s radius and budget come from the sheet; bids learn from classes attended." },
-              { name: "Search: brand, all studios", type: "Search · location assets", on: true, budget: "$180/day", goal: "First class booked", result: "1,320", cost: "$5,100" },
-              { name: "Pre-opening: Tulsa Brookside", type: "Search and Meta · founding members", on: true, budget: "$70/day", goal: "Pre-sale sign-ups", result: "84", cost: "$1,960" },
-              { name: "Plano owner’s account: brand terms", type: "Search · separate account", on: true, budget: "$40/day", goal: "Clicks", result: "61", cost: "$1,240", flip: 1700 },
+              { name: "Search: pilates near me, by studio", type: "Search · 31 radiuses", on: true, budget: "$940/day", goal: "Leads", result: "572", cost: "$27,900", edit: { at: 1000, field: "goal", to: "First class attended" }, note: "Each studio’s radius and budget come from the sheet; bids learn from classes attended." },
+              { name: "Search: brand, all studios", type: "Search · location assets", on: true, budget: "$180/day", goal: "First class booked", result: "268", cost: "$5,100" },
+              { name: "Pre-opening: Tulsa Brookside", type: "Search and Meta · founding members", on: true, budget: "$70/day", goal: "Pre-sale sign-ups", result: "84", cost: "$2,100" },
+              { name: "Plano owner’s account: brand terms", type: "Search · separate account", on: true, budget: "$40/day", goal: "Clicks", result: "4", cost: "$1,240", flip: 1700 },
             ]}
             side={
               <SearchAd

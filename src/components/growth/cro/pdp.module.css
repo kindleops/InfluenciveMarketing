@@ -40,16 +40,6 @@
   border-radius: 6px;
   overflow: hidden;
 }
-.bag {
-  display: block;
-  width: 100%;
-  height: 100%;
-}
-.bagSmall {
-  display: block;
-  width: 100%;
-  height: 100%;
-}
 .buy p {
   margin: 0;
 }

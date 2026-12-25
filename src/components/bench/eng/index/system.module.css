@@ -34,20 +34,20 @@
   top: 20px;
   bottom: 20px;
   left: 24px;
-  width: 56%;
+  width: 54%;
 }
 .back {
   z-index: 0;
   top: 14px;
-  right: 22px;
-  width: 39%;
+  right: 24px;
+  width: 41%;
   height: 42%;
 }
 .front {
   z-index: 2;
-  right: 40px;
+  right: 24px;
   bottom: 18px;
-  width: 40%;
+  width: 42.5%;
   height: 52%;
   box-shadow:
     0 0 0 1px rgb(21 22 26 / 0.12),
@@ -180,7 +180,7 @@
   .order,
   .gMsg,
   .gsc {
-    padding-right: 34px;
+    padding-right: 30px;
   }
 }
 
@@ -977,6 +977,53 @@
   color: #516f90;
 }
 
+/* ---- upright tablets and small laptops: the window that is worked in at full width, its answer under it ---------- */
+@media (min-width: 760.02px) and (max-width: 70em) {
+  .scene {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding: 20px 24px 22px;
+  }
+  .win,
+  .win[data-active] {
+    position: relative;
+    inset: auto;
+    width: auto;
+    height: auto;
+    transform: none;
+  }
+  .main {
+    flex: 1;
+    min-height: 0;
+  }
+  .front {
+    flex: none;
+    width: 74%;
+    margin-left: auto;
+  }
+  .back,
+  .activity li:nth-last-child(n + 3) {
+    display: none;
+  }
+  .order,
+  .gMsg,
+  .gsc {
+    padding-right: 24px;
+  }
+}
+.toggle,
+.total,
+.placeBtn,
+.gFrom time {
+  white-space: nowrap;
+}
+.gFrom p span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
 /* ---- phones: the act's main window, then its payoff; the window behind steps aside ---------- */
 @media (max-width: 760px) {
   .scene {
@@ -994,7 +1041,7 @@
     transform: none;
   }
   .main {
-    flex: none;
+    flex: 1 0 auto;
   }
   .front {
     flex: none;

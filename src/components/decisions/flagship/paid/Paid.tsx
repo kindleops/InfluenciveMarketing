@@ -10,7 +10,7 @@ import s from "./paid.module.css";
  * Paid media's flagship: twelve weeks of one fictional account's money. Every
  * ad stands as wide as its share of the budget, and the season runs down
  * beneath it. The house ran the first eight weeks and says what it decided
- * each Monday; the last four are the visitor's, worked out by one honest
+ * each Monday; the last four are the visitor's, worked out by one
  * model (./model.ts) with the limits the trade really has.
  *
  * On /services/paid-media and each of its industry pages. Pages without an
@@ -32,8 +32,7 @@ export function Paid({ industry, identity }: Props) {
       <Room as="header" ground={day ? "porcelain" : "void"} tight>
         <div className={`${o.wrap} ${s.intro}`}>
           <h2 id="season-title" className={o.headline}>
-            Run the season
-            <span className="sr-only">. The last four weeks are yours.</span>
+            {a.title}
           </h2>
           <p className={day ? o.lede : o.body}>{a.lead}</p>
         </div>

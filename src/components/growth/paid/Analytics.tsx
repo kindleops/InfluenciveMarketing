@@ -78,7 +78,7 @@ export function AnalyticsAct({ beat }: Stage) {
         <section className={s.explore} aria-label="Traffic acquisition">
           <div className={s.exploreHead}>
             <p className={s.cardTitle}>Traffic acquisition: Session source / medium</p>
-            <span className={s.range}>Nov 1 – 30</span>
+            <span className={s.range}>Sep 1 – 30</span>
           </div>
           <div className={s.table} role="table" aria-label="Paid sessions and purchases by source">
             <div className={s.tr} role="row" data-head="" data-cols="3">
@@ -112,7 +112,7 @@ export function AnalyticsAct({ beat }: Stage) {
           <header className={s.lookerHead}>
             <Mark name="studio" size={20} />
             <span className={s.product}>Looker Studio</span>
-            <b>Paid purchases, November</b>
+            <b>Paid purchases, September</b>
             <span className={s.sources}>
               <span>
                 <Mark name="ads" size={13} />

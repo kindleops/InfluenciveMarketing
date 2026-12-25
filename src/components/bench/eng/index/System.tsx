@@ -44,10 +44,10 @@ export function SystemDemo() {
       id="demo"
       label={`${brand.name} services, demonstration: one roaster's portal, automation and growth`}
       acts={ACTS}
-      product={brand.name}
+      fill
       phoneHeight={PHONE}
-      project={{ mark: "Q", name: "Quintrell Coffee", sub: "Wholesale · Tacoma, WA" }}
-      tone={{ "--f-chrome-a": "#2a2d33", "--f-chrome-b": "#1d1f24", "--f-accent": "#3a5bd0", "--f-focus": "#9fb3ff" } as CSSProperties}
+      project={{ name: "Quintrell Coffee", sub: "Wholesale · Tacoma, WA" }}
+      tone={{ "--f-accent": "#3a5bd0", "--f-focus": "#9fb3ff" } as CSSProperties}
       render={(act, beat) => (act === 0 ? <Build beat={beat} /> : act === 1 ? <Automate beat={beat} /> : <Grow beat={beat} />)}
     />
   );
@@ -92,8 +92,10 @@ function Cursor({ to, press }: { to?: string; press?: number }) {
       }
       const a = scene.getBoundingClientRect();
       const b = t.getBoundingClientRect();
+      // The film is enlarged on wide screens (zoom): the scene's own lengths are smaller than the screen's.
+      const z = a.width / scene.offsetWidth || 1;
       el.style.opacity = "1";
-      el.style.transform = `translate(${Math.round(b.left - a.left + Math.min(b.width * 0.55, 46))}px, ${Math.round(b.top - a.top + b.height * 0.55)}px)`;
+      el.style.transform = `translate(${Math.round((b.left - a.left + Math.min(b.width * 0.55, 46)) / z)}px, ${Math.round((b.top - a.top + b.height * 0.55) / z)}px)`;
     };
     place();
     const ro = new ResizeObserver(place);

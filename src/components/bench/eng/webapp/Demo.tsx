@@ -61,11 +61,10 @@ export function WebAppDemo() {
       id="demo"
       label={`${brand.name} delivery view, demonstration: Haddon Freightworks shipper portal`}
       acts={ACTS}
-      product={brand.name}
       ground="cool"
       phoneHeight={PHONE}
-      project={{ mark: "H", name: "Haddon Freightworks", sub: "Shipper portal · Memphis, TN" }}
-      tone={{ "--f-chrome-a": "#22272e", "--f-chrome-b": "#161a1f", "--f-accent": "#1f6feb", "--f-focus": "#7fb0ff" } as CSSProperties}
+      project={{ name: "Haddon Freightworks", sub: "Shipper portal · Memphis, TN" }}
+      tone={{ "--f-accent": "#1f6feb", "--f-focus": "#7fb0ff" } as CSSProperties}
       render={(act, beat) => (act === 0 ? <PullRequest beat={beat} /> : act === 1 ? <Preview beat={beat} /> : <Ship beat={beat} />)}
     />
   );

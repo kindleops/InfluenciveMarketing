@@ -182,14 +182,16 @@ export function Instrument({ site, identity, id }: { site: OrganicSite; identity
           io.disconnect();
           elapsed.current = 0;
           done.current = 0;
-          setPlaying(true);
+          // On a phone the sheet under the graph is as tall as its stage, so the crawl runs and the visitor turns the stages.
+          if (matchMedia("(max-width: 639px)").matches) runCrawl();
+          else setPlaying(true);
         }
       },
       { threshold: [0, 0.4] },
     );
     io.observe(el);
     return () => io.disconnect();
-  }, []);
+  }, [runCrawl]);
 
   useEffect(() => {
     if (!playing) return;

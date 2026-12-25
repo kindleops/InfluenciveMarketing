@@ -102,7 +102,7 @@ export function HeatmapAct({ beat }: Stage) {
               <span key={b.from} className={s.band} data-reach={b.reach} style={{ top: `${b.from}%`, height: `${b.to - b.from}%` }}>
                 {b.from > 0 && (
                   <b>
-                    {b.reach} in 100<span> reach here</span>
+                    {b.reach.toLocaleString("en-US")}<span> reach here</span>
                   </b>
                 )}
               </span>

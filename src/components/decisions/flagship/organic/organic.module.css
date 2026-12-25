@@ -1940,25 +1940,33 @@ li[data-tone="ok"] .vFix {
     bottom: 10px;
     align-items: flex-start;
       }
-      /* Every panel shares one grid cell, so the sheet is as tall as the
-     longest stage and never changes height as the stages turn. */
+      /* The sheet is as tall as the stage it shows, with nothing empty under
+     it. While the guided run plays, all stages share one cell, so that it
+     never changes height under a reader. */
       .inspector {
     display: grid;
     height: auto;
     border-radius: 24px;
       }
-      .panel,
-      .panel[hidden] {
-    grid-area: 1 / 1;
-    display: flex;
+      .panel {
     height: auto;
     overflow: visible;
+    padding: 1.5rem 1.25rem 1.25rem;
       }
-      .panel[hidden] {
+      [data-playing] .panel,
+      [data-playing] .panel[hidden] {
+    grid-area: 1 / 1;
+    display: flex;
+      }
+      [data-playing] .panel[hidden] {
     visibility: hidden;
       }
-      .panel {
-    padding: 1.5rem 1.25rem 1.25rem;
+      /* The crawl's last four finds, in a place kept for four. */
+      .log ol {
+    min-height: calc(4 * 34px);
+      }
+      .log li:nth-last-child(n + 5) {
+    display: none;
       }
       /* The page card becomes a sheet along the bottom of the graph. */
       .cardSpot > .card,

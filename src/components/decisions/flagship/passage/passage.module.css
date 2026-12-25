@@ -169,6 +169,14 @@
   letter-spacing: -0.012em;
   text-align: left;
 }
+@media (hover: hover) {
+  .root .more button:hover {
+    background: color-mix(in oklab, currentColor 5%, transparent);
+  }
+}
+.root .more button:active {
+  background: color-mix(in oklab, currentColor 9%, transparent);
+}
 .more i {
   position: relative;
   flex: none;

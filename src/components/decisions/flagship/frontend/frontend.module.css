@@ -535,7 +535,6 @@
   border-radius: 50%;
   background: radial-gradient(circle at 38% 28%, #fff, #f4f1fb 60%, #ddd8f0);
   box-shadow: 0 0 0 1px rgb(44 44 92 / 0.24), 0 6px 14px -4px rgb(44 44 92 / 0.55);
-  transition: transform 180ms var(--f-ease);
 }
 .range input::-moz-range-thumb {
   width: 24px;
@@ -544,9 +543,6 @@
   border-radius: 50%;
   background: #fff;
   box-shadow: 0 0 0 1px rgb(44 44 92 / 0.24), 0 6px 14px -4px rgb(44 44 92 / 0.55);
-}
-.range input:active::-webkit-slider-thumb {
-  transform: scale(1.14);
 }
 /* On the knob, not around the track: there the ring ran through the label above it. */
 .range input:focus-visible {

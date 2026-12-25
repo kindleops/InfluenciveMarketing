@@ -71,7 +71,7 @@ export function AutomationPage() {
   if (!p) notFound();
   const photo = photograph("automation-pigeonholes");
   const way = {
-    title: "Every inquiry finds its person",
+    title: "Every inquiry reaches the right person",
     lead: "Marketing automation and CRM rules that give each inquiry an owner, written so your whole team can read them.",
     trail: serviceTrail(SLUG),
     href: startHref(SLUG),
@@ -82,7 +82,7 @@ export function AutomationPage() {
     <ServicePage
       slug={SLUG}
       reading={PLAN}
-      close={{ title: "What happened to last month’s inquiries?", lead: "Tell us which rules you have and where inquiries go missing. We reply with what we would try first, and what we would leave alone." }}
+      close={{ title: "Show us last month’s inquiries", lead: "Tell us which rules you have and where inquiries go missing. We reply with what we would try first, and what we would leave alone." }}
       opening={
         photo ? (
           <Opening {...way} {...photo} measure={[11, 10]} />
@@ -125,7 +125,7 @@ export function AutomationPage() {
       <Room id="included" ground="porcelain" tight aria-labelledby="included-title">
         <div className={o.wrap}>
           <h2 id="included-title" className={o.headline}>
-            What the work covers
+            What we set up in your CRM
           </h2>
           <table className={s.register}>
             <thead>

@@ -79,7 +79,7 @@ export function SocialPage() {
     <ServicePage
       slug={SLUG}
       reading={PLAN}
-      close={{ title: "What would we find on your sheet?", lead: "Send us your last month of posts. We reply with the ones we would keep, and what is missing.", sun: 74 }}
+      close={{ title: "Show us your last month of posts", lead: "We reply with the ones we would keep, and what is missing.", sun: 74 }}
       opening={
         photo ? (
           <Opening {...way} {...photo} />
@@ -97,7 +97,7 @@ export function SocialPage() {
       <SocialShoot />
 
       <Room id="included" tight ground="porcelain" aria-labelledby="scope-title">
-        <Scope set="beside" areas={AREAS}>
+        <Scope title="What we run on your channels" set="beside" areas={AREAS}>
           <p className={o.body}>
             <b>What we watch.</b> {sentence(p.measures)}
           </p>

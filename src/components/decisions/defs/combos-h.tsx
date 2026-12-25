@@ -577,7 +577,7 @@ export const COMBOS_H: Record<string, Demo> = {
             preview={{
               from: "Your agent at Galebrook Realty",
               subject: "Two new 3-bed homes on the South Hill",
-              art: <HouseDusk glow="#f0c27a" />,
+              art: <HouseDusk />,
               lines: ["Both are under $525K with a garage, the search you saved.", "One has an open house Saturday from 1 to 3."],
               cta: "See the two homes",
             }}

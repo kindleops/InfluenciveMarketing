@@ -308,7 +308,7 @@ export const ALTERNATIVES_HUB: Demo = {
             kicker: "Home",
             title: "Stoneware made by hand",
             lines: ["Mugs, bowls and serving pieces, thrown and glazed in the studio.", "Classes on weekday evenings."],
-            art: <StillLife kind="stoneware" bg="#ece3d4" accent="#9a5b34" />,
+            art: <StillLife kind="stoneware" />,
           }}
           fields={[
             { k: "Search title", v: "Home", to: "Handmade stoneware mugs and bowls", at: 1200 },

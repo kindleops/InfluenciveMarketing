@@ -289,6 +289,37 @@
   width: 14px;
   height: 14px;
 }
+/* A slider that draws its own bead answers like the shared one in
+   controls.module.css: the bead rises to the pointer and comes up when it is
+   taken. Weightless, so an instrument may still answer in its own way. */
+:where(.page input[type="range"])::-webkit-slider-thumb {
+  transition: scale 420ms var(--e-spring, ease);
+}
+:where(.page input[type="range"])::-moz-range-thumb {
+  transition: scale 420ms var(--e-spring, ease);
+}
+@media (hover: hover) {
+  :where(.page input[type="range"]:hover)::-webkit-slider-thumb {
+    scale: 1.07;
+  }
+  :where(.page input[type="range"]:hover)::-moz-range-thumb {
+    scale: 1.07;
+  }
+}
+:where(.page input[type="range"]:active)::-webkit-slider-thumb {
+  scale: 1.14;
+}
+:where(.page input[type="range"]:active)::-moz-range-thumb {
+  scale: 1.14;
+}
+@media (prefers-reduced-motion: reduce) {
+  :where(.page input[type="range"])::-webkit-slider-thumb {
+    transition: none;
+  }
+  :where(.page input[type="range"])::-moz-range-thumb {
+    transition: none;
+  }
+}
 
 /* ---- Materials ----------------------------------------------------------- */
 /*

@@ -22,7 +22,7 @@ const STEPS = [
 export function EmailPage() {
   return (
     <Shell of={EMAIL} asks="porcelain">
-      <Plate id="pile-title" still="email-letters" light="morning" title="They already have mail">
+      <Plate id="pile-title" still="email-letters" light="morning" title="Every email competes with a full inbox">
         <p className={o.lede}>Yours is one more envelope on the pile, so each one has to be worth the minute it takes.</p>
       </Plate>
       <Inbox industry="service" />

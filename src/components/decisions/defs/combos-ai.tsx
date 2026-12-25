@@ -196,7 +196,7 @@ export const AI_DEMOS: Record<string, Demo> = {
             preview={{
               from: "Your agent at Orlinde Realty",
               subject: "Two new homes in NoDa under your budget",
-              art: <Bungalow siding="#a7a08c" door="#3f5f6d" />,
+              art: <Bungalow />,
               lines: ["You saved a search for 3 beds near the light rail.", "Two came on this week; one has the yard you asked about."],
               cta: "See both homes",
             }}
@@ -365,7 +365,7 @@ export const AI_DEMOS: Record<string, Demo> = {
               kicker: "Product · Rain shell, men’s",
               title: "Packable rain shell with pit zips",
               lines: ["Fit note, from 12 reviews: runs small through the chest. Size up if you layer.", "Three-layer fabric, taped seams, hood adjusts one-handed."],
-              art: <StillLife kind="shell" bg="#e4e8de" accent="#4d6b4a" />,
+              art: <StillLife kind="shell" />,
             }}
             fields={[
               { k: "Fabric weight", v: "Missing", to: "From the supplier sheet", at: 1200 },

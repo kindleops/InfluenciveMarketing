@@ -34,18 +34,18 @@ export const CLICKS = [
 ];
 export const RAGE = { x: 61.9, y: 39.4, count: 214 };
 
-/** Scroll depth in bands down the page (top and bottom edge, in the page's height), and how many of every 100 visitors reach each band. */
+/** Scroll depth in bands down the page (top and bottom edge, in the page's height), and how many of the 8,412 views reach each band. */
 export const SCROLL = [
-  { from: 0, to: 36, reach: 100 },
-  { from: 36, to: 62, reach: 88 },
-  { from: 62, to: 82, reach: 63 },
-  { from: 82, to: 100, reach: 41 },
+  { from: 0, to: 36, reach: 8412 },
+  { from: 36, to: 62, reach: 7403 },
+  { from: 62, to: 82, reach: 5300 },
+  { from: 82, to: 100, reach: 3449 },
 ];
 
 export const FINDINGS = [
   { at: 1, text: "The most clicked text on the page is not a link: the shipping note." },
   { at: 2, text: "214 rage clicks on that note in 30 days, more than anywhere else." },
-  { at: 3, text: "The shipping table sits where only 41 in 100 visitors reach." },
+  { at: 3, text: "The shipping table sits where fewer than half of visitors reach." },
 ];
 
 /* ---- Experiment ----------------------------------------------------------- */

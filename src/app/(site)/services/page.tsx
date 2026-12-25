@@ -116,10 +116,11 @@ export default function ServicesPage() {
       />
       <Optic>
         <FilmOpening
+          edges
           id="services-title"
           title={["Build it.", "Automate it.", "Grow it."]}
           lead="The software your team works in, the automation that takes work off it, and the demand that keeps it busy."
-          aside={{ label: "Scope it in a few questions", href: "/architect" }}
+          aside={{ label: "Plan it first", href: "/architect" }}
           href="/start?from=/services"
         >
           <SystemDemo />
@@ -132,7 +133,7 @@ export default function ServicesPage() {
                 <h2 id="all-title" className={o.headline}>
                   Every service, by what it does
                 </h2>
-                <p className={o.body}>Each one stands alone. Together they run on the same data, the way they do for the roaster above.</p>
+                <p className={o.body}>Each one stands alone. Together they run on the same data, as they do for the roaster above.</p>
               </>
             }
             groups={[...all, ...(rest.length ? [{ title: "More", line: "Brand, content and lifecycle.", items: rest.map((e) => ({ slug: e.path.replace("/services/", ""), href: e.path, label: e.title })) }] : [])]}

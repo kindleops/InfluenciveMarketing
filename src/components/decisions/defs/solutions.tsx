@@ -75,7 +75,7 @@ export const SOLUTION_DEMOS: Record<string, Demo> = {
               h1: "Centrifugal pumps for water treatment",
               sub: "Select by flow, head and fluid. Spec sheets for every model.",
               cta: "Request a quote",
-              visual: <Pump color="#1e4f7a" />,
+              visual: <Pump />,
               blocks: [
                 { title: "Selector", body: "Flow and head to a shortlist." },
                 { title: "Spec sheets", body: "Same links as before." },
@@ -413,7 +413,7 @@ export const SOLUTION_DEMOS: Record<string, Demo> = {
               { name: "page_view", when: "0:00", note: "/sofas/marlow-sectional", at: 300 },
               { name: "view_item", when: "0:04", note: "Marlow sectional, oat", at: 800 },
               { name: "store_appointment", when: "0:52", key: true, note: "Key event · Dallas store", at: 1500 },
-              { name: "purchase", when: "—", tone: "bad", note: "Missing: in-store sales not imported", at: 2200 },
+              { name: "purchase", when: "–", tone: "bad", note: "Missing: in-store sales not imported", at: 2200 },
             ]}
             params={{
               title: "store_appointment · parameters",

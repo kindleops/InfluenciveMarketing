@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { AgentDemo } from "@/components/bench/eng/agents/Demo";
-import { DisciplinePage } from "@/components/optic/DisciplinePage";
+import { EngPage } from "@/components/bench/eng/EngPage";
 import { Room } from "@/components/optic/Optic";
 import o from "@/components/optic/optic.module.css";
 import { photograph } from "@/components/optic/stills";
@@ -23,17 +23,17 @@ const TERMS: { name: string; area: string; text: string; items: string }[] = [
 ];
 
 export function AgentsPage() {
-  const photo = photograph("agent-badge");
+  const photo = photograph("agent-badge")!;
   return (
-    <DisciplinePage
+    <EngPage
       slug="ai-agent-development"
       h1="Agents that finish, and know when to stop"
       lead="Real work through your own tools, and a person on anything irreversible."
       aside={{ label: "Set the limits", href: "#limits" }}
-      still={photo && { ...photo, measure: 10 }}
+      still={{ ...photo, measure: 10 }}
       watch={{ title: "One refund, start to finish", lead: "A customer writes in. The agent reads the order and the policy, prepares the refund, and stops where a person has to sign." }}
       demo={<AgentDemo />}
-      close={{ title: "Which job would you give it?", lead: "Tell us the task. We reply with whether an agent is the right tool, and what it would need to be trusted.", sun: 74 }}
+      close={{ title: "Start with one job you would hand over", lead: "Tell us the task. We reply with whether an agent is the right tool, and what it would need to be trusted.", sun: 74 }}
     >
       <Agents industry="service" />
       <Room ground="porcelain" id="scope" aria-labelledby="scope-title">
@@ -71,6 +71,6 @@ export function AgentsPage() {
           </dl>
         </div>
       </Room>
-    </DisciplinePage>
+    </EngPage>
   );
 }

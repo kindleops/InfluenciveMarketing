@@ -140,12 +140,12 @@ export function AgentDemo() {
     <div className={r.reel}>
       <Film
         id="demo"
+        ground="bare"
         label={`${brand.name} agent console, demonstration: Quarrow Outfitters support agent`}
         acts={ACTS}
-        product={brand.name}
         opening="finished"
         phoneHeight={PHONE}
-        project={{ mark: "Q", name: "Quarrow Outfitters", sub: "Support agent, version 13" }}
+        project={{ name: "Quarrow Outfitters", sub: "Support agent, version 13" }}
         render={(act, beat, seek) => (act === 0 ? <Trace beat={beat} seek={seek} /> : act === 1 ? <Guard beat={beat} /> : <Evals beat={beat} />)}
       />
     </div>

@@ -19,13 +19,13 @@ const AREAS = [
 
 export function Covers() {
   return (
-    <Room ground="porcelain" tight id="scope" aria-labelledby="scope-title">
+    <Room tight id="scope" aria-labelledby="scope-title">
       <div className={o.wrap}>
         <header className={s.head}>
           <h2 id="scope-title" className={o.headline}>
-            What the work covers
+            What the work covers on your site
           </h2>
-          <p className={o.lede}>Six areas, taken in the order your site needs them. The workspace above is where we run and report all six.</p>
+          <p className={o.lede}>Six areas, taken in the order your site needs them.</p>
         </header>
         <ul className={s.areas} role="list">
           {AREAS.map((a) => (

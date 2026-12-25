@@ -11,7 +11,7 @@
  */
 
 export const ACCOUNT = { name: "Kestova Outfitters", host: "kestova.example", initial: "K", tint: "#2c5d57" };
-export const MONTH = "Nov 1 – Nov 30, 2026";
+export const MONTH = "Sep 1 – Sep 30, 2026";
 
 /* ---- Google Ads ----------------------------------------------------------- */
 
@@ -53,7 +53,7 @@ export const ADS: Ad[] = [
   { id: "breakfast", name: "Camp breakfast · creator", format: "Video", art: "breakfast", results: [74, 80], spent: [2449, 2601], freq: [1.8, 1.9], copy: "Eggs, coffee and a pan that cleans with a rinse.", length: "0:22" },
   { id: "kit", name: "Full kit · carousel", format: "Carousel", art: "kit", results: [41, 43], spent: [1595, 1672], freq: [1.6, 1.6], copy: "Mug, pots, pan and plates. Swipe through the full kit.", cards: 4 },
 ];
-export const NEW_AD: Ad = { id: "fireside", name: "Fireside pour · new hook", format: "Image", art: "fireside", results: [0, 9], spent: [0, 212], freq: [0, 1.1], copy: "The last pour of the night, from enamel. New colors for winter." };
+export const NEW_AD: Ad = { id: "fireside", name: "Fireside pour · new hook", format: "Image", art: "fireside", results: [0, 9], spent: [0, 212], freq: [0, 1.1], copy: "The last pour of the night, from enamel. New colors for fall." };
 
 /* ---- GA4 ------------------------------------------------------------------ */
 

@@ -220,7 +220,6 @@
   background: var(--c-sheet);
   border: 5px solid var(--c-fix);
   box-shadow: 0 4px 10px -4px rgb(0 0 0 / 0.5);
-  transition: transform 160ms var(--c-ease);
 }
 .range::-moz-range-thumb {
   width: 10px;
@@ -228,9 +227,6 @@
   border-radius: 50%;
   background: var(--c-sheet);
   border: 5px solid var(--c-fix);
-}
-.range:hover::-webkit-slider-thumb {
-  transform: scale(1.1);
 }
 .range:focus-visible {
   outline: none;

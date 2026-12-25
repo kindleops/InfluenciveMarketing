@@ -357,6 +357,20 @@
   background: var(--b-peach) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpath d='M4.8 9.4l2.7 2.7 5.6-6' fill='none' stroke='%23221a34' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
   box-shadow: none;
 }
+@media (hover: hover) {
+  .check:hover {
+    color: #fff;
+  }
+  .check:hover input:not(:checked) + i {
+    box-shadow: inset 0 0 0 1.5px var(--b-lav), 0 0 0 4px rgb(214 210 255 / 0.1);
+  }
+  .check:hover input:checked + i {
+    box-shadow: 0 0 0 4px rgb(214 210 255 / 0.14);
+  }
+}
+.check:active {
+  opacity: 0.72;
+}
 .check input:focus-visible + i {
   outline: 2px solid var(--b-lav);
   outline-offset: 2px;
@@ -813,6 +827,18 @@
 .afterBtn .what {
   position: static;
   transform: none;
+}
+/* Its line brightens and its outcome comes forward. */
+@media (hover: hover) {
+  .afterBtn:hover {
+    --b-line: rgb(214 210 255 / 0.55);
+  }
+  .afterBtn:hover .afterSay {
+    color: var(--b-ink);
+  }
+}
+.afterBtn:active {
+  opacity: 0.78;
 }
 .after[data-on] .what b {
   color: var(--b-peach);

@@ -12,7 +12,7 @@ export type Area = { title: string; text: string; tools: { mark: MarkName; name:
  * not for. "beside" keeps the heading beside a ruled list; "pairs" sets the
  * areas two to a row under it.
  */
-export function Scope({ ground, title, lead, areas, notFor, set }: { ground: "void" | "porcelain"; title: string; lead: string; areas: Area[]; notFor: ReactNode[]; set: "beside" | "pairs" }) {
+export function Scope({ ground, title, lead, areas, notFor, set }: { ground: "void" | "porcelain"; title: string; lead?: string; areas: Area[]; notFor: ReactNode[]; set: "beside" | "pairs" }) {
   return (
     <Room ground={ground} tight id="scope" aria-labelledby="scope-title">
       <div className={`${o.wrap} ${s.scope}`} data-set={set}>
@@ -20,7 +20,7 @@ export function Scope({ ground, title, lead, areas, notFor, set }: { ground: "vo
           <h2 id="scope-title" className={o.headline}>
             {title}
           </h2>
-          <p className={o.lede}>{lead}</p>
+          {lead && <p className={o.lede}>{lead}</p>}
         </header>
         <ul className={s.areas} role="list">
           {areas.map((a) => (

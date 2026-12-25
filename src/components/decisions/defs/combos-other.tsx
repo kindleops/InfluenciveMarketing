@@ -173,8 +173,8 @@ export const OTHER_DEMOS: Record<string, Demo> = {
             app={{ name: "Experiments", mark: <Icon name="split" size={16} />, nav: ["Tests", "Results", "Ideas"] }}
             name="Free delivery threshold on the product page"
             meta="Phones · 21 days · 96,400 visitors"
-            a={{ label: "A: cost at checkout", art: <StillLife kind="jar" bg="#ece5dc" accent="#6b4f3f" /> }}
-            b={{ label: "B: threshold under the price", art: <StillLife kind="jar" bg="#e4e9e4" accent="#3f6b55" /> }}
+            a={{ label: "A: cost at checkout", art: <StillLife kind="jar" /> }}
+            b={{ label: "B: threshold under the price", art: <StillLife kind="jar" /> }}
             metric={{ label: "Revenue per visitor", a: 2.84, b: 3.21, prefix: "$", decimals: 2, lowA: 2.71, highA: 2.97, lowB: 3.07, highB: 3.35, min: 2.5, max: 3.5 }}
             result={{ status: "B wins", text: "The ranges don’t overlap. B ships to all phones; desktop gets its own test.", at: 2400 }}
           />
@@ -239,7 +239,7 @@ export const OTHER_DEMOS: Record<string, Demo> = {
             preview={{
               from: "Okenfold Coffee",
               subject: "About a week of Low Ridge left",
-              art: <StillLife kind="bag" bg="#efe4d6" accent="#5b3a29" />,
+              art: <StillLife kind="bag" />,
               lines: ["A 12 oz bag lasts most people about two weeks.", "Your last order was Low Ridge, whole bean."],
               cta: "Reorder Low Ridge",
             }}
@@ -257,8 +257,8 @@ export const OTHER_DEMOS: Record<string, Demo> = {
             app={{ name: "Email flows", mark: <Icon name="mail" size={16} />, nav: ["Flows", "Experiments", "Segments"] }}
             name="Reorder flow vs. a 1 in 10 holdout"
             meta="90 days · 21,400 delivered orders"
-            a={{ label: "Held out: no reorder emails", art: <StillLife kind="bag" bg="#ece7e0" accent="#8a7f73" /> }}
-            b={{ label: "Got the reorder flow", art: <StillLife kind="bag" bg="#efe4d6" accent="#5b3a29" /> }}
+            a={{ label: "Held out: no reorder emails", art: <StillLife kind="bag" /> }}
+            b={{ label: "Got the reorder flow", art: <StillLife kind="bag" /> }}
             metric={{ label: "Reordered within 45 days, per 100 customers", a: 29, b: 38, lowA: 26, highA: 32, lowB: 37, highB: 39, min: 20, max: 45 }}
             result={{ status: "Flow adds orders", text: "About nine more reorders per 100 customers. The flow stays; the discount version is retired.", at: 2600 }}
           />

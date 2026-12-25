@@ -61,12 +61,12 @@ export function CustomAiDemo() {
     <div className={r.reel}>
       <Film
         id="demo"
+        ground="bare"
         label={`${brand.name} model workspace, demonstration: Wrenfield Instruments service assistant`}
         acts={ACTS}
-        product={brand.name}
         opening="finished"
         phoneHeight={PHONE}
-        project={{ mark: "W", name: "Wrenfield Instruments", sub: "Service assistant" }}
+        project={{ name: "Wrenfield Instruments", sub: "Service assistant" }}
         render={(act, beat) => (act === 0 ? <Ask beat={beat} /> : act === 1 ? <Evaluate beat={beat} /> : <Tune beat={beat} />)}
       />
     </div>

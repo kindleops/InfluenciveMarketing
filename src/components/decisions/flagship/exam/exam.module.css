@@ -216,6 +216,17 @@
   position: absolute;
   inset: -7px -3px;
 }
+@media (hover: hover) {
+  .root .limit button:not(:disabled):hover {
+    filter: brightness(1.12);
+  }
+  .root .go:hover {
+    filter: brightness(1.08);
+  }
+  .root .quiet:hover {
+    background: rgb(240 240 255 / 0.18);
+  }
+}
 .limit button:active {
   scale: 0.92;
 }

@@ -5,10 +5,10 @@ import { reduced } from "@/components/bench/seo/motion";
 import s from "./film.module.css";
 
 /*
- * The shell every AI and engineering service page plays its work in: one
- * product frame, its chrome carrying the project and the acts, and a canvas
- * where each act is a different screen of the real work (an inbox, a trace,
- * a pull request). Built on the SEO workspace's rules:
+ * What every AI and engineering service page plays its work in: the acts as
+ * words under a line that fills, whose work it is, and under them the work
+ * itself from edge to edge, each act a different screen of it (an inbox, a
+ * trace, a pull request). Built on the SEO workspace's rules:
  *
  *   - server-rendered on a complete first frame (the first act at its
  *     opening beat, every act present). An act whose opening beat is
@@ -44,12 +44,13 @@ type Props = {
   label: string;
   acts: ActDef[];
   /** The project the frame is open on. */
-  project: { mark: ReactNode; name: string; sub: string };
-  /** The product's own name at the chrome's left (wide screens only). */
-  product?: string;
-  /** Palette: the chrome's tint and the canvas ground. */
+  project: { name: string; sub: string };
+  /** The tool's own accent and focus colors. */
   tone?: CSSProperties;
-  ground?: "paper" | "cool";
+  /** What the tool lies on: gray paper, white, or the room's own ground. */
+  ground?: "paper" | "cool" | "bare";
+  /** On a first screen: as tall as what is left of it. */
+  fill?: boolean;
   /** "finished": the first act opens (and is server-rendered) on its end state. */
   opening?: "start" | "finished";
   /** The frame's height on phones, sized to the page's tallest act. */
@@ -66,7 +67,7 @@ const HOLD = 2600;
 
 const range = (from: number, to: number) => Array.from({ length: Math.max(0, to - from + 1) }, (_, i) => from + i);
 
-export function Film({ id, label, acts, project, product, tone, ground = "paper", opening = "start", phoneHeight, render }: Props) {
+export function Film({ id, label, acts, project, tone, ground = "paper", fill, opening = "start", phoneHeight, render }: Props) {
   const last = acts.length - 1;
   const finished = opening === "finished";
   const [act, setAct] = useState(0);
@@ -218,6 +219,7 @@ export function Film({ id, label, acts, project, product, tone, ground = "paper"
         className={s.frame}
         style={phoneHeight ? ({ ...tone, "--film-phone": `${phoneHeight}px` } as CSSProperties) : tone}
         data-ground={ground}
+        data-fill={fill ? "" : undefined}
         data-act={acts[act].key}
         data-beat={beats[act]}
         data-playing={playing ? "" : undefined}
@@ -226,16 +228,6 @@ export function Film({ id, label, acts, project, product, tone, ground = "paper"
         role="region"
       >
         <div className={s.bar}>
-          <div className={s.site}>
-            {product && <span className={s.product}>{product}</span>}
-            <span className={s.favicon} aria-hidden="true">
-              {project.mark}
-            </span>
-            <span className={s.siteText}>
-              <span className={s.siteName}>{project.name}</span>
-              <span className={s.siteHost}>{project.sub}</span>
-            </span>
-          </div>
           <div className={s.tabs} role="tablist" aria-label="Acts" onKeyDown={onKey} data-count={acts.length}>
             {acts.map((a, i) => (
               <button
@@ -262,6 +254,10 @@ export function Film({ id, label, acts, project, product, tone, ground = "paper"
               </button>
             ))}
           </div>
+          <p className={s.site}>
+            <span className={s.siteName}>{project.name}</span>
+            <span className={s.siteHost}>{project.sub}</span>
+          </p>
           <div className={s.controls}>
             {!still && (
               <button type="button" className={s.play} onClick={toggle} aria-label={playing ? "Pause" : ended ? "Replay" : "Play"}>

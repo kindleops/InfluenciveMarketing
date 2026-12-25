@@ -1,3 +1,4 @@
+import { Shot } from "@/components/optic/product/Shot";
 import { GRINDS, PRODUCT } from "./model";
 import s from "./pdp.module.css";
 
@@ -8,21 +9,6 @@ import s from "./pdp.module.css";
  * Drawn at a fixed design size (640 by 480) and scaled by its container, so the click
  * map's coordinates land on the same words at every width.
  */
-
-export function Bag({ small }: { small?: boolean }) {
-  return (
-    <svg viewBox="0 0 120 150" className={small ? s.bagSmall : s.bag} aria-hidden="true" focusable="false">
-      <rect width="120" height="150" fill="#efe9df" />
-      <ellipse cx="60" cy="136" rx="38" ry="5" fill="#000" opacity="0.12" />
-      <path d="M30 34h60l6 98a4 4 0 0 1-4 4H28a4 4 0 0 1-4-4z" fill="#2f4a3c" />
-      <path d="M30 34l4-12h52l4 12z" fill="#263d31" />
-      <rect x="40" y="62" width="40" height="44" rx="2" fill="#f3ead8" />
-      <path d="M48 76h24M48 84h18M48 92h22" stroke="#7a4b2a" strokeWidth="2.4" strokeLinecap="round" />
-      <circle cx="60" cy="70" r="0" />
-      <path d="M52 50c4-6 12-6 16 0" fill="none" stroke="#f3ead8" strokeWidth="2.4" strokeLinecap="round" />
-    </svg>
-  );
-}
 
 export function Pdp({ shipping, picked = 1 }: { shipping: string; picked?: number }) {
   return (
@@ -36,7 +22,7 @@ export function Pdp({ shipping, picked = 1 }: { shipping: string; picked?: numbe
       </div>
       <div className={s.main}>
         <div className={s.photo}>
-          <Bag />
+          <Shot id="quenby-huila" />
         </div>
         <div className={s.buy}>
           <p className={s.crumb}>Shop / Single origin</p>

@@ -25,12 +25,12 @@ import { pageMetadata } from "@/seo/site";
  *   - the hero: our search workspace, open on one site, played as a short
  *     film in three acts (the crawl and its fixes, the results page and its
  *     AI answer, a year of rankings), which the visitor can take over;
+ *   - the photograph of the discipline: a drawer of cards, one of them pulled;
  *   - the search engineering instrument, on the film's site, in the
  *     visitor's hands: nine stages over one page graph;
  *   - "Check your own site": the same workspace pointed at the visitor's own
  *     address, running the public read-only audit live (SEO_LIVE_CHECK;
  *     off, it offers the check by way of /start);
- *   - the photograph of the discipline: a drawer of cards, one of them pulled;
  *   - what the work covers, six ruled areas, with who it is not for;
  *   - the questions, which can be searched;
  *   - the onward links;
@@ -88,15 +88,15 @@ export default function SeoServicePage() {
           <Console id="demo-aeo" />
         </FilmOpening>
 
+        <Scene photo={photograph("seo-drawer")} id="drawer-title" title="One page that answers the search" lead="A search pulls one card out of a full drawer. We work on that card being yours." />
+
         <SearchEngineering service={SLUG} industry="service" identity={{ mark: SITE.initial, name: SITE.name, color: "#2f45c8" }} />
 
         <LiveCheck start={start} />
 
-        <Scene photo={photograph("seo-drawer")} id="drawer-title" title="A search pulls one card from the drawer" lead="We work on yours being that card: pages that answer what buyers search for, clearly enough to be quoted." />
-
         <Covers />
 
-        <Room id="faq" aria-labelledby="faq-title">
+        <Room id="faq" ground="porcelain" aria-labelledby="faq-title">
           <div className={`${o.wrap} ${o.grid}`}>
             <div className={o.asksTitle}>
               <h2 id="faq-title" className={o.headline}>
@@ -109,7 +109,7 @@ export default function SeoServicePage() {
           </div>
         </Room>
 
-        <Room id="more" tight className={lower.index} aria-labelledby="more-title" style={{ paddingTop: 0 }}>
+        <Room id="more" tight className={lower.index} style={{ paddingBottom: 0 }} aria-labelledby="more-title">
           <Onward
             groups={[
               { label: "By industry", links: industries },

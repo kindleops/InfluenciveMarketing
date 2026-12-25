@@ -452,7 +452,7 @@ button.nodeBtn:focus-visible {
   .run {
     grid-template-columns: minmax(0, 1fr);
     grid-template-rows: auto minmax(0, 1fr);
-    padding: 4px 16px 18px;
+    padding: 14px 16px 18px;
   }
   .board {
     align-self: start;

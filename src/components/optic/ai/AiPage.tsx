@@ -86,7 +86,7 @@ export function AiPage() {
         <Room ground="porcelain" id="more" tight aria-labelledby="more-title" style={{ paddingTop: 0 }}>
           <Onward groups={groups} />
         </Room>
-        <Close className={s.end} title="Which task eats your week?" lead="Tell us what it is and how often. We reply with whether it is worth automating." href={start} sun={64} object={<Rest />} />
+        <Close className={s.end} title="Start with the task that eats your week" lead="Tell us what it is and how often. We reply with whether it is worth automating." href={start} sun={64} object={<Rest />} />
       </Optic>
     </>
   );

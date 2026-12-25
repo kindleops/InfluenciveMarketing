@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { WorkflowDemo } from "@/components/bench/eng/workflow/Demo";
-import { DisciplinePage } from "@/components/optic/DisciplinePage";
+import { EngPage } from "@/components/bench/eng/EngPage";
 import { Room } from "@/components/optic/Optic";
 import o from "@/components/optic/optic.module.css";
 import { photograph } from "@/components/optic/stills";
@@ -24,17 +24,17 @@ const AREAS: { title: string; text: string; items: string }[] = [
 ];
 
 export function WorkflowsPage() {
-  const photo = photograph("workflow-tube");
+  const photo = photograph("workflow-tube")!;
   return (
-    <DisciplinePage
+    <EngPage
       slug="workflow-automation"
       h1="Map the process first, then let it run"
       lead="Workflows across the tools you already pay for, in n8n, Make, Zapier or code, with retries, safe repeats and an owner for every failure."
       aside={{ label: "The platforms", href: "#platform" }}
-      still={photo && { ...photo, measure: 10, over: photograph("workflow-tube", "base", "capsule", "front") && <Arriving /> }}
+      still={{ ...photo, measure: 10, over: photograph("workflow-tube", "base", "capsule", "front") && <Arriving /> }}
       watch={{ title: "A no-heat call, handled by itself", lead: "A request comes in at night. The workflow finds the customer, pages the technician and drafts the estimate, and tries again when a system is busy." }}
       demo={<WorkflowDemo />}
-      close={{ title: "Which process needs a push?", lead: "Tell us the steps and the tools. We reply with what we would remove and automate.", sun: 34 }}
+      close={{ title: "Show us the process you run by hand", lead: "Tell us the steps and the tools. We reply with what we would remove and automate.", sun: 34 }}
     >
       <Workflows />
       <Room ground="porcelain" id="scope" aria-labelledby="scope-title">
@@ -43,7 +43,7 @@ export function WorkflowsPage() {
             <h2 id="scope-title" className={`${o.headline} ${s.title}`}>
               We cross steps out before we build
             </h2>
-            <p className={`${o.lede} ${s.lead}`}>The map comes first. Often it shows steps that can simply be removed before anything is automated.</p>
+            <p className={`${o.lede} ${s.lead}`}>The map comes first. Often it shows steps that can be removed before anything is automated.</p>
           </div>
           <ul className={o.areas} role="list">
             {AREAS.map((a) => (
@@ -70,6 +70,6 @@ export function WorkflowsPage() {
           </div>
         </div>
       </Room>
-    </DisciplinePage>
+    </EngPage>
   );
 }

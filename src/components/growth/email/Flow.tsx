@@ -1,5 +1,6 @@
 "use client";
 
+import { Shot } from "@/components/optic/product/Shot";
 import { Mark } from "../Mark";
 import type { Stage } from "../film/Film";
 import { FLOW, MEDIAN_DAY, REORDER, REORDER_FROM } from "./model";
@@ -22,21 +23,6 @@ export const FLOW_BEATS = [1000, 1000, 900];
 export const FLOW_CUES = [null, "kl-delay", "kl-days", "kl-save"];
 
 const n0 = (n: number) => n.toLocaleString("en-US");
-
-function Tin() {
-  return (
-    <svg viewBox="0 0 280 110" className={s.tin} aria-hidden="true" focusable="false">
-      <rect width="280" height="110" fill="#eef0e6" />
-      <rect x="112" y="16" width="56" height="82" rx="6" fill="#2f3b2a" />
-      <rect x="108" y="12" width="64" height="12" rx="4" fill="#3d4b36" />
-      <rect x="120" y="44" width="40" height="30" rx="2" fill="#d9c9a3" />
-      <path d="M128 54h24M128 62h16" stroke="#2f3b2a" strokeWidth="2.4" strokeLinecap="round" />
-      <ellipse cx="140" cy="100" rx="40" ry="4" fill="#000" opacity="0.12" />
-      <path d="M64 86c10-14 26-14 36 0" fill="none" stroke="#7b8b5c" strokeWidth="3" strokeLinecap="round" />
-      <path d="M190 82c8-10 20-12 30-2" fill="none" stroke="#7b8b5c" strokeWidth="3" strokeLinecap="round" />
-    </svg>
-  );
-}
 
 /* Days from one order of the tin to the next, with the median and the send day marked. */
 function Reorder({ day }: { day: number }) {
@@ -161,7 +147,9 @@ export function FlowAct({ beat }: Stage) {
               </div>
               <div className={s.letter}>
                 <p className={s.logo}>Merrivane</p>
-                <Tin />
+                <span className={s.tin}>
+                  <Shot id="merrivane-earl-grey" at="50% 15%" />
+                </span>
                 <p className={s.headline}>Running low on Earl Grey?</p>
                 <p className={s.copy}>Your last tin should be nearly done. The same blend is ready, with your address and card filled in.</p>
                 <span className={s.cta}>Reorder the tin</span>

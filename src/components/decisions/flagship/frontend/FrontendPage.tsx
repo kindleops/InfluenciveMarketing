@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { FrontendDemo } from "@/components/bench/eng/frontend/Demo";
-import { DisciplinePage } from "@/components/optic/DisciplinePage";
+import { EngPage } from "@/components/bench/eng/EngPage";
 import { Room } from "@/components/optic/Optic";
 import o from "@/components/optic/optic.module.css";
 import { photograph } from "@/components/optic/stills";
@@ -33,26 +33,22 @@ const AREAS = [
 ];
 
 export function FrontendPage() {
-  const photo = photograph("frontend-button", "pressed", "focus", "pressed-focus");
+  const photo = photograph("frontend-button", "pressed", "focus", "pressed-focus")!;
   return (
-    <DisciplinePage
+    <EngPage
       className={s.page}
       slug="frontend-development"
       h1="Fast interfaces that are easy to change later"
       lead="React, Next.js and TypeScript: a shared component system, pages that load fast on ordinary phones, and screens that work with a keyboard."
       aside={{ label: "Take it apart", href: "#viewport" }}
-      still={photo && { ...photo, place: "high", measure: 10, over: <Pressed /> }}
+      still={{ ...photo, place: "high", measure: 10, over: <Pressed /> }}
       watch={{
         title: "Every state, budget and key press, checked",
         lead: "A component in all its states, a pull request held to its speed limits, and an audit fixed while the keyboard walks the form.",
       }}
-      demo={
-        <div className={s.big}>
-          <FrontendDemo />
-        </div>
-      }
+      demo={<FrontendDemo />}
       asks="porcelain"
-      close={{ title: "Where does it hurt?", lead: "Slow pages, sprawling components, a complaint. We reply with where we would look first.", sun: 50 }}
+      close={{ title: "Show us the screen that slows you down", lead: "Slow pages, sprawling components, a complaint. We reply with where we would look first.", sun: 50 }}
     >
       <Frontend />
 
@@ -60,7 +56,7 @@ export function FrontendPage() {
         <div className={`${o.wrap} ${s.scope}`}>
           <div className={s.head}>
             <h2 id="scope-title" className={o.headline}>
-              What the work covers
+              What every front end we build has
             </h2>
             <p className={o.lede}>Each of these is set up once, at the start, so every screen built afterward inherits it.</p>
           </div>
@@ -83,6 +79,6 @@ export function FrontendPage() {
           </p>
         </div>
       </Room>
-    </DisciplinePage>
+    </EngPage>
   );
 }

@@ -86,11 +86,10 @@ export function FrontendDemo() {
       id="demo"
       label={`${brand.name} front-end workspace, demonstration: Pinemark cabin booking`}
       acts={ACTS}
-      product={brand.name}
       opening="finished"
       phoneHeight={PHONE}
-      project={{ mark: "P", name: "Pinemark", sub: "Cabin booking · Asheville, NC" }}
-      tone={{ "--f-chrome-a": "#232a27", "--f-chrome-b": "#191f1c", "--f-accent": "#2f7a5c", "--f-focus": "#9fd8bf" } as CSSProperties}
+      project={{ name: "Pinemark", sub: "Cabin booking · Asheville, NC" }}
+      tone={{ "--f-accent": "#2f7a5c", "--f-focus": "#9fd8bf" } as CSSProperties}
       render={(act, beat) => (act === 0 ? <Components beat={beat} /> : act === 1 ? <Performance beat={beat} /> : <Accessibility beat={beat} />)}
     />
   );

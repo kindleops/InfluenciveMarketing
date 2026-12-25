@@ -410,7 +410,7 @@ export const COMBOS_A: Record<string, Demo> = {
                 "Three veterinarians and a surgical suite. Open until 8 PM on weekdays, with parking behind the building.",
                 "Formerly Marlbeck Animal Clinic: the same team, in the same building.",
               ],
-              art: <Clinic kind="animals" accent="#2f6b57" />,
+              art: <Clinic />,
               blocks: ["Veterinarians here", "Services at this hospital", "Hours and parking", "Nearby hospitals"],
             }}
             fields={[

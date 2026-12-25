@@ -77,14 +77,10 @@
   font-size: clamp(2.125rem, 1.4rem + 2.6vw, 3.75rem);
 }
 @media (min-width: 60em) {
-  .scope[data-set="pairs"] .head,
   .scope[data-set="pairs"] .fit {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 0 clamp(2.5rem, 6vw, 6.5rem);
-    align-items: end;
-  }
-  .scope[data-set="pairs"] .fit {
     align-items: start;
     padding-top: 1.75rem;
     border-top: 1px solid var(--line);

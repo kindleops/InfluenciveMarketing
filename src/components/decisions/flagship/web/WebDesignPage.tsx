@@ -207,7 +207,7 @@ export function WebDesignPage() {
     <ServicePage
       slug={SLUG}
       reading={PLAN}
-      close={{ title: "What can’t you change today?", lead: "Send the address of your site and the change you have been waiting on. We reply with why it is hard and what we would do.", sun: 76 }}
+      close={{ title: "Show us the site you want to change", lead: "Send the address of your site and the change you have been waiting on. We reply with why it is hard and what we would do.", sun: 76 }}
       opening={
         photo ? (
           <Opening

@@ -102,6 +102,23 @@
   border-radius: 50%;
   background: radial-gradient(circle at 66% 72%, #fff 12%, #f6f5fa 46%, #ebeaf4);
 }
+/* The glass is the bead: it rises to the pointer and comes up when it is taken. */
+.bead {
+  transition: scale 420ms var(--e-spring, ease);
+}
+@media (hover: hover) {
+  .scale input:hover ~ .bead {
+    scale: 1.05;
+  }
+}
+.scale input:active ~ .bead {
+  scale: 1.09;
+}
+@media (prefers-reduced-motion: reduce) {
+  .bead {
+    transition: none;
+  }
+}
 /* The same print, larger, under the glass. */
 .bead .print {
   --m: 1.8;

@@ -1,11 +1,9 @@
 /* The parts of a build (CustomAiPage.tsx): one ledger in two groups, and what does not belong in it. */
 .head {
-  display: grid;
-  gap: 1.1rem clamp(2.5rem, 6vw, 6.5rem);
   margin-bottom: clamp(2.25rem, 1.6rem + 2.4vw, 4rem);
 }
-.head h2 {
-  max-width: 11ch;
+.head p {
+  margin-top: 1.1rem;
 }
 .group {
   display: grid;
@@ -48,10 +46,6 @@
   line-height: 1.42;
 }
 @media (min-width: 60em) {
-  .head {
-    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-    align-items: end;
-  }
   .group {
     grid-template-columns: minmax(0, 3fr) minmax(0, 9fr);
   }

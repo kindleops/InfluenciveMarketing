@@ -38,7 +38,7 @@ function said(a: Account, before: Record<string, LineState>, moves: Move[]): str
   const out: string[] = [];
   const name = (id: string) => a.lines.find((l) => l.id === id)!.name;
   for (const m of moves) {
-    if (m.do === "strike") out.push(`struck “${m.q}”`);
+    if (m.do === "strike") out.push(`dropped “${m.q}”`);
     if (m.do === "fresh") out.push(`new ad for ${name(m.id)}`);
     if (m.do === "page") out.push(`new page for ${name(m.id)}`);
     if (m.do === "spend") {
@@ -604,7 +604,7 @@ function Desk({ a, l, r, was, last, free, draft, step, full, claims, onNudge, on
                   <li key={t.q}>
                     <button type="button" aria-pressed={now} disabled={!free || gone} onClick={() => onStrike(t)}>
                       <q data-off={now ? "" : undefined}>{t.q}</q>
-                      <span>{gone ? t.note : now ? "Struck out from Monday" : `${Math.round(t.share * 100)} in 100 clicks${t.q === firstGood ? "" : ", nothing credited"}`}</span>
+                      <span>{gone ? t.note : now ? "Dropped from Monday" : `About 1 click in ${Math.round(1 / t.share)}${t.q === firstGood ? "" : ", nothing credited"}`}</span>
                     </button>
                   </li>
                 );

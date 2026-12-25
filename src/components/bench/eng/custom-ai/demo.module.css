@@ -1,7 +1,7 @@
 /*
- * /services/custom-ai-development: the assistant on obsidian, and the pages
+ * /services/custom-ai-development: the assistant on porcelain, and the pages
  * it answers from in paper. What it used is marked in peach, on the page and
- * in the sentence; what the person may not open stays dark.
+ * in the sentence; what the person may not open stays shut.
  */
 .ask,
 .eval,
@@ -91,10 +91,7 @@
   border-radius: 4px;
   color: #111118;
   background: var(--f-paper);
-  box-shadow:
-    inset 0 1px 0 #fff,
-    0 26px 44px -26px #000,
-    0 3px 10px -4px rgb(0 0 0 / 0.6);
+  box-shadow: var(--f-lift);
   opacity: 0;
   transform: translateY(10px);
   transition:
@@ -214,13 +211,13 @@ li[data-cited] .srcText {
   height: 4px;
   overflow: hidden;
   border-radius: 2px;
-  background: rgb(240 240 255 / 0.13);
+  background: rgb(17 17 34 / 0.13);
 }
 .meter span {
   display: block;
   height: 100%;
   border-radius: 2px;
-  background: rgb(240 240 255 / 0.5);
+  background: rgb(17 17 34 / 0.42);
   transform-origin: left;
   transition: transform 520ms var(--ease);
 }
@@ -229,7 +226,7 @@ li[data-cited] .srcText {
   transition: opacity 300ms var(--ease);
 }
 .row[data-pick] .meter span {
-  background: linear-gradient(90deg, #8d8ae6, #d6d2ff);
+  background: linear-gradient(90deg, #5a57c4, #8f8ce8);
 }
 .grid:has([data-pick]) .row:not(:first-child, [data-pick]) {
   color: var(--f-ink-3);
@@ -303,10 +300,10 @@ li[data-cited] .srcText {
   stroke-linejoin: round;
 }
 .train {
-  stroke: rgb(240 240 255 / 0.5);
+  stroke: rgb(17 17 34 / 0.42);
 }
 .val2 {
-  stroke: #b9b5ff;
+  stroke: #5a57c4;
 }
 .mark {
   stroke: var(--f-warm);
@@ -347,11 +344,11 @@ li[data-cited] .srcText {
   height: 3px;
   margin-right: 8px;
   border-radius: 2px;
-  background: rgb(240 240 255 / 0.5);
+  background: rgb(17 17 34 / 0.42);
   vertical-align: 4px;
 }
 .legend span[data-k="val"]::before {
-  background: #b9b5ff;
+  background: #5a57c4;
 }
 .score {
   display: flex;
