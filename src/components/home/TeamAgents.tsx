@@ -670,9 +670,11 @@ export function TeamAgents({ children }: { children: ReactNode }) {
               })}
             </ol>
             {/* The desk beside the list shows these tools, and is hidden from assistive technology. */}
-            <p className="sr-only">Touches {systems.join(", ")}.</p>
+            <p className="sr-only">
+              <span>Touches {systems.join(", ")}.</span>
+            </p>
             <p className="sr-only" role="status">
-              {said}
+              <span>{said}</span>
             </p>
           </div>
 
