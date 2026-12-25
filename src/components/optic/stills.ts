@@ -167,7 +167,7 @@ const SERIES: Record<string, Omit<Photograph, "still">> = {
   },
   "case-scaling-paid-media": {
     light: "night",
-    alt: "",
+    alt: "The dial of a ship’s engine telegraph in brushed brass, marked Stop, Test, Hold, Half and Full; its peach pointer stands at Test.",
   },
   "case-in-house-team-support": {
     light: "morning",
