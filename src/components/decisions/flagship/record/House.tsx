@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { FREIGHT } from "./freight";
 import { PAYABLES } from "./payables";
 import { freightScreens, payablesScreens } from "./Screens";
@@ -101,9 +101,7 @@ function House<S, A extends string>({ w, screens }: { w: World<S, A>; screens: R
 
       <div className={s.ground} id="handover">
         <div className={s.deep}>
-          <h3>
-            Below ground, <em>it’s all yours.</em>
-          </h3>
+          <h3>Everything underneath is yours</h3>
           <p>The code, its tests and the notes that explain it, in your own accounts from the first commit.</p>
         </div>
 
@@ -173,8 +171,8 @@ function House<S, A extends string>({ w, screens }: { w: World<S, A>; screens: R
         </div>
 
         <ul className={s.strata} role="list" aria-label="The rest of the repository" data-testid="files">
-          {w.files.map((f, i) => (
-            <li key={f.path} style={{ "--d": i } as CSSProperties} data-open={file === f.path ? "" : undefined}>
+          {w.files.map((f) => (
+            <li key={f.path} data-open={file === f.path ? "" : undefined}>
               <button type="button" aria-expanded={file === f.path} onClick={() => setFile(file === f.path ? null : f.path)}>
                 <span>{f.why}</span>
                 <code>{f.path}</code>

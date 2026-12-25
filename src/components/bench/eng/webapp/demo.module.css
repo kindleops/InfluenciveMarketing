@@ -258,11 +258,9 @@ li[data-st="ok"] .mark {
 }
 .badge {
   margin-left: auto;
-  padding: 1px 8px;
-  border-radius: 999px;
-  background: #15161a;
-  color: #fff;
+  font-size: 12px;
   font-weight: 600;
+  color: var(--f-ink-3);
 }
 .portal {
   position: relative;
@@ -525,16 +523,12 @@ li[data-st="ok"] .mark {
 .tiles {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 12px;
-  margin-top: 14px;
+  gap: 24px 32px;
+  margin-top: 18px;
 }
 .tile {
   display: grid;
   gap: 4px;
-  padding: 14px 14px 12px;
-  border-radius: 10px;
-  background: #fff;
-  box-shadow: 0 0 0 1px var(--f-line-2);
   opacity: 0;
   transform: translateY(8px);
   transition:
@@ -578,8 +572,8 @@ li[data-st="ok"] .mark {
   color: var(--f-ink-3);
 }
 .tile b {
-  font-size: 24px;
-  font-weight: 600;
+  font-size: 34px;
+  font-weight: 540;
   letter-spacing: -0.02em;
   font-variant-numeric: tabular-nums;
 }

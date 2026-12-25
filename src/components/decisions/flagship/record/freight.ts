@@ -27,7 +27,7 @@ export const STATUS: Record<Stage, string> = { waiting: "At the dock", door: "Un
 const START: Load = { stage: "waiting", waived: false, by: "Driver’s phone, 7:50 AM" };
 
 export const FREIGHT: World<Load, LoadAct> = {
-  title: ["Change it on one screen.", "It has changed on all four."],
+  title: "Four screens on one record",
   lead: "Four people run one load of freight from four different screens. Press anything. Then go below ground, where the software lives, and change the rule they all depend on.",
   label: "Example business, working model",
   business: "Haddon Freightworks",

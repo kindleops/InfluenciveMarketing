@@ -186,7 +186,7 @@ function Components({ beat }: { beat: number }) {
           </tbody>
         </table>
       </div>
-      <aside className={s.tokens}>
+      <div className={s.tokens}>
         <p className={s.panelHead}>Color tokens</p>
         <ul role="list">
           {TOKENS.map((t) => (
@@ -207,7 +207,7 @@ function Components({ beat }: { beat: number }) {
           <span className={s.tick} aria-hidden="true" />
           {checked ? "Visual check: 24 stories, no unexpected changes" : "Visual check: 24 stories"}
         </p>
-      </aside>
+      </div>
     </div>
   );
 }

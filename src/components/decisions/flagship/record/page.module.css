@@ -1,113 +1,74 @@
-/* The work as a ledger (WebAppsPage.tsx): what is done on the left, what stays with the owner on the right. */
-.work {
-  color: var(--env-ink);
-  /* The light is gone before the section's first and last row, or it would end there in a straight line. */
-  background:
-    radial-gradient(44% 42% at 100% 48%, rgb(232 160 142 / 0.4), rgb(180 130 190 / 0.18) 56%, rgb(180 130 190 / 0) 100%),
-    linear-gradient(180deg, #0b0b0f, #14152f 24%, #1c1d47 60%, #0b0b0f);
+/* The work as a ledger (WebAppsPage.tsx): what is done, and what stays with the owner. */
+/* The title keeps clear of what the photograph shows. */
+@media (min-width: 70em) {
+  .page [data-light] h1 {
+    font-size: calc(min(5.6vw, 6rem) * var(--loose, 1));
+  }
 }
-.wrap {
-  max-width: calc(var(--container) + 2 * var(--gutter));
-  margin: 0 auto;
-  padding: clamp(72px, 8vw, 120px) var(--k-gutter) clamp(72px, 8vw, 120px);
+.head {
+  display: grid;
+  gap: 1.1rem var(--gap);
 }
-.work :is(h2, h3, p) {
-  margin: 0;
-}
-.work :is(ol, ul) {
-  margin: 0;
+.ledger {
+  margin: clamp(2.25rem, 1.6rem + 2.4vw, 4rem) 0 0;
   padding: 0;
   list-style: none;
 }
-.work h2 {
-  font-size: clamp(2.125rem, 1rem + 3.4vw, 4rem);
-  font-weight: 510;
-  letter-spacing: -0.048em;
-  line-height: 1;
+.ledger > li {
+  padding-block: clamp(1.15rem, 0.95rem + 0.7vw, 1.6rem);
+  border-top: 1px solid var(--line);
 }
-.work em {
-  font-style: normal;
-  color: inherit;
-}
-.work .lead {
-  max-width: 46ch;
-  margin-top: 20px;
-  font-size: 1.125rem;
-  line-height: 1.55;
-  color: #d5d4ea;
-}
-.work .ledger {
-  margin-top: clamp(36px, 4.4vw, 64px);
-}
-.ledger li {
-  display: grid;
-  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.15fr) minmax(0, 1fr);
-  gap: 6px clamp(24px, 4vw, 64px);
-  align-items: baseline;
-  padding: 22px 0;
-  border-top: 1px solid var(--env-line);
-}
-.ledger h3 {
-  font-size: clamp(1.375rem, 1.1rem + 0.7vw, 1.75rem);
-  font-weight: 520;
-  letter-spacing: -0.034em;
-  line-height: 1.15;
+.ledger > li:last-child {
+  border-bottom: 1px solid var(--line);
 }
 .ledger p {
-  font-size: 1.0625rem;
-  line-height: 1.5;
-  color: #dddcf0;
-  text-wrap: pretty;
+  margin-top: 0.4rem;
 }
 .ledger .keep {
-  color: #fff;
+  color: var(--ink);
 }
-.keep span {
-  display: block;
-  font-size: 0.9375rem;
-  color: #ffcdb6;
+.titles {
+  display: none;
 }
-.not {
-  display: grid;
-  grid-template-columns: minmax(0, 0.8fr) minmax(0, 2.15fr);
-  gap: 14px clamp(24px, 4vw, 64px);
-  padding-top: 26px;
-  border-top: 1px solid var(--env-line);
+.last {
+  margin-top: clamp(1.75rem, 1.4rem + 1.4vw, 2.75rem);
 }
-.not h3 {
-  font-size: 1.0625rem;
-  font-weight: 560;
-  line-height: 1.5;
-}
-.not li {
-  padding-bottom: 8px;
-  font-size: 1.0625rem;
-  line-height: 1.5;
-  color: #dddcf0;
-}
-.not a {
-  color: inherit;
-  text-decoration: underline;
-  text-decoration-color: rgb(244 245 247 / 0.4);
-  text-underline-offset: 4px;
-}
-.not a:focus-visible {
-  outline: 2px solid rgb(var(--env-accent));
-  outline-offset: 3px;
-  border-radius: 6px;
-}
-@media (max-width: 860px) {
-  .ledger li,
-  .not {
-    grid-template-columns: minmax(0, 1fr);
+@media (min-width: 60em) {
+  .head h2 {
+    max-width: 13ch;
   }
-  .ledger li {
-    padding: 18px 0;
+  .titles,
+  .ledger > li,
+  .last {
+    display: grid;
+    grid-template-columns: minmax(0, 4fr) minmax(0, 4fr) minmax(0, 4fr);
+    column-gap: clamp(2rem, 4vw, 4.5rem);
+    align-items: baseline;
   }
+  .titles {
+    margin: clamp(2.25rem, 1.6rem + 2.4vw, 4rem) 0 0.85rem;
+    color: var(--ink-3);
+    font-size: var(--t-small);
+  }
+  .titles + .ledger {
+    margin-top: 0;
+  }
+  .ledger p {
+    margin-top: 0;
+  }
+  /* The column has said it. */
   .keep span {
-    display: inline;
+    position: absolute;
+    clip-path: inset(50%);
   }
-  .keep span::after {
-    content: ":";
+  .last p {
+    grid-column: 2 / -1;
+  }
+}
+
+/* In a room of its own the film stands larger than on a first screen, and its small print with it. */
+@media (min-width: 75em) {
+  :global([aria-labelledby="watch-title"]) .big :global(#demo) {
+    zoom: 1.14;
   }
 }

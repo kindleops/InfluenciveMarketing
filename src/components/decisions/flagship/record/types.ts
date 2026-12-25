@@ -19,7 +19,7 @@ export type File = {
 export type Test = { name: string; /** What it says when the rule breaks it. */ fails?: (n: number) => string };
 
 export type World<S, A extends string> = {
-  title: [string, string];
+  title: string;
   lead: string;
   label: string;
   business: string;

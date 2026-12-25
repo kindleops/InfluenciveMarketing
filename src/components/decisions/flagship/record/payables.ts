@@ -18,7 +18,7 @@ const START: Bill = { signs: 0, held: false, checked: false, paid: false, got: f
 const add = (s: Bill, who: string, what: string) => [...s.log, { who, what }];
 
 export const PAYABLES: World<Bill, BillAct> = {
-  title: ["Change it on one screen.", "It has changed on all four."],
+  title: "Four screens on one record",
   lead: "Four people hold one contractor’s bill, each on a screen of their own. Press anything. Then go below ground, where the software lives, and change the rule they all depend on.",
   label: "Example business, working model",
   business: "Quarlen",

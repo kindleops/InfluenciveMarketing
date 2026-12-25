@@ -79,6 +79,20 @@
   .scene {
     position: absolute;
     inset: 0;
+    --shade: 8 8 11;
+  }
+  .opening[data-light="morning"] .scene {
+    --shade: 242 241 246;
+  }
+  /* The menu stands on the picture, so the picture's upper edge falls away, as under a canopy. */
+  .scene::before {
+    content: "";
+    position: absolute;
+    z-index: 1;
+    inset: 0 0 auto;
+    height: calc(var(--header-h) * 3);
+    background: linear-gradient(rgb(var(--shade) / 0.94), rgb(var(--shade) / 0.8) 30%, rgb(var(--shade) / 0.3) 66%, transparent);
+    pointer-events: none;
   }
   /* On a wide screen the picture begins where the words do, so its quiet part stays under them; its own ground carries on to the left. */
   .still {

@@ -1,60 +1,19 @@
-import Link from "next/link";
-import { FrontendDemo } from "@/components/bench/eng/frontend/Demo";
-import { ServiceBench } from "@/components/bench/eng/ServiceBench";
 import { benchMetadata } from "@/components/bench/eng/service";
-import { Frontend } from "@/components/decisions/flagship/frontend/Frontend";
+import { FrontendPage } from "@/components/decisions/flagship/frontend/FrontendPage";
 
 /*
- * /services/frontend-development, built to the SEO benchmark (see
- * ServiceBench): the hero is a cabin-booking product's front end, seen
- * three ways: one component in every state with its tokens, a pull request
- * measured against performance budgets, and an accessibility audit fixed
- * while keyboard focus walks the form. Then the same product's search
- * screen, live, for the visitor to take apart and use under any conditions
- * (decisions/flagship/frontend).
+ * /services/frontend-development, composed in
+ * decisions/flagship/frontend/FrontendPage.tsx.
  *
  * This static segment takes /services/frontend-development from
  * services/[slug]; its [industry] child keeps the industry pages on the
- * shared combo page. Delete this folder to restore the template here.
+ * shared combo page.
  */
 
-const SLUG = "frontend-development";
-
 export function generateMetadata() {
-  return benchMetadata(SLUG);
+  return benchMetadata("frontend-development");
 }
 
 export default function FrontendDevelopmentPage() {
-  return (
-    <ServiceBench
-      spec={{
-        slug: SLUG,
-        h1: "Fast interfaces that are easy to change later",
-        lead: "React, Next.js and TypeScript: a shared component system, pages that load fast on ordinary phones, and screens that work with a keyboard.",
-        aside: { label: "Take it apart", href: "#viewport" },
-        demo: <FrontendDemo />,
-        feature: <Frontend />,
-        light: "cyan",
-        scope: {
-          lead: "Each of these is set up once, at the start, so every screen built afterward inherits it.",
-          areas: [
-            { title: "Design system", text: "Tokens and documented components, in step with the design files.", items: ["Tokens", "Component library", "Usage guidelines"] },
-            { title: "React and Next.js", text: "Rendering chosen part by part: static, on the server, or in the browser only where interaction needs it.", items: ["Server components", "Routing", "Data fetching"] },
-            { title: "Accessibility", text: "Keyboard, focus, contrast and screen readers, built into the components and checked against WCAG AA.", items: ["Keyboard support", "Focus management", "Screen-reader testing"] },
-            { title: "Performance budgets", text: "Limits on JavaScript, image weight and Core Web Vitals, checked on every pull request and in the field.", items: ["LCP", "INP", "CLS", "Bundle size"] },
-            { title: "State, forms and data", text: "Server and client state kept apart, validation that matches the back end, and loading, empty and error states for every view.", items: ["Caching", "Validation", "Error states"] },
-            { title: "Testing and tooling", text: "Tests at each level, so your team can change things without fear.", items: ["Unit", "Component", "End-to-end", "Visual regression"] },
-          ],
-        },
-        notFor: [
-          "A pixel-perfect build with no time for states, keyboard use or slow phones.",
-          <>
-            A brand or marketing site. That is <Link href="/services/web-design">web design</Link>.
-          </>,
-          "A front end with no API to talk to yet, and no plan for one.",
-        ],
-        close: { title: "Where does it hurt?", lead: "Slow pages, sprawling components, a complaint. We reply with where we would look first." },
-      }}
-    />
-  );
+  return <FrontendPage />;
 }

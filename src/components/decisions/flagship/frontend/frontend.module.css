@@ -1,75 +1,38 @@
 /*
- * The workbench (Frontend.tsx, Workbench.tsx): a slab of porcelain set into
- * the dark page. The hero's light runs along its upper edge, and inside it
- * everything is laid out in the open: a heading, one large sentence, the
- * screen on its table of light, and three columns of tools ruled with
- * hairlines. No panels. The only glass is the sheets themselves and the
- * smoked caption that speaks for the screen reader.
+ * The workbench (Frontend.tsx, Workbench.tsx), laid out in the open on the
+ * day's porcelain: a heading, one large sentence, the screen on its table of
+ * light, and three columns of tools. No panels. The only glass is the sheets
+ * themselves and the smoked caption that speaks for the screen reader.
  */
 .wrap {
-  --f-ink: var(--env-ink);
-  --f-ink-2: #4b4c60;
-  --f-ink-3: #5c5d74;
-  --f-line: rgb(30 30 70 / 0.14);
-  --f-accent: #4346a0;
+  --f-ink: var(--ink);
+  --f-ink-2: var(--ink-2);
+  --f-ink-3: var(--ink-3);
+  --f-line: var(--line);
+  --f-accent: #3a3f9e;
   --f-bad: #a83a22;
   --f-ease: cubic-bezier(0.16, 1, 0.3, 1);
-  --side: max(var(--k-gutter, 24px), calc((100vw - 1328px) / 2));
-  position: relative;
-  margin: 0 0 clamp(40px, 5vw, 72px);
-  overflow: clip;
-  border-radius: clamp(28px, 4vw, 56px);
-  color: var(--f-ink);
-  background: linear-gradient(180deg, #fbfafd, var(--env-page) 30%, #eeebf4);
+  --side: max(var(--edge), calc((100vw - var(--wide)) / 2));
   font-variant-numeric: tabular-nums;
-  /* The dark page's light, caught along the slab's edge. */
-  box-shadow:
-    inset 0 1px 0 #fff,
-    0 -1px 0 rgb(190 186 255 / 0.5),
-    0 -40px 120px -30px rgb(120 126 240 / 0.55),
-    0 50px 120px -50px rgb(244 176 148 / 0.4);
 }
 .bench {
   position: relative;
-  padding: clamp(72px, 8.5vw, 136px) 0 clamp(48px, 5vw, 80px);
 }
 .intro {
   display: grid;
-  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
-  gap: 24px clamp(32px, 6vw, 96px);
-  align-items: end;
+  gap: 1.1rem var(--gap);
   padding: 0 var(--side);
 }
-.h2 {
-  margin: 0;
-  font-size: clamp(2.625rem, 1.2rem + 5vw, 5.75rem);
-  font-weight: 520;
-  letter-spacing: -0.052em;
-  line-height: 0.94;
-}
-.h2 span {
-  display: block;
-  color: inherit;
-}
-.lead {
-  margin: 0;
-  font-size: clamp(1rem, 0.95rem + 0.22vw, 1.125rem);
-  line-height: 1.55;
-  color: var(--f-ink-2);
-  text-wrap: pretty;
+.intro p:first-child {
+  max-width: 36em;
 }
 .label {
-  margin: 14px 0 0;
-  font-family: var(--font-mono);
-  font-size: 11px;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--f-ink-3);
+  margin-top: 0.7rem;
 }
 
 /* ---- The sentence ----------------------------------------------------------- */
 .sentence {
-  margin: clamp(48px, 6vw, 88px) 0 0;
+  margin: clamp(2.25rem, 1.6rem + 2.4vw, 4rem) 0 0;
   padding: 0 var(--side);
   max-width: calc(var(--side) * 2 + 1120px);
   font-size: clamp(1.375rem, 1rem + 1.35vw, 2.125rem);
@@ -141,6 +104,7 @@
 .light {
   position: absolute;
   inset: 0;
+  opacity: 0.42;
   background:
     radial-gradient(38% 46% at 52% 53%, rgb(var(--env-4) / 0.85) 0%, rgb(var(--env-4) / 0.731) 18%, rgb(var(--env-4) / 0.518) 34%, rgb(var(--env-4) / 0.297) 50%, rgb(var(--env-4) / 0.136) 66%, rgb(var(--env-4) / 0.043) 82%, rgb(var(--env-4) / 0.0) 100%),
     radial-gradient(34% 40% at 18% 41%, rgb(var(--env-5) / 0.7) 0%, rgb(var(--env-5) / 0.602) 18%, rgb(var(--env-5) / 0.427) 34%, rgb(var(--env-5) / 0.245) 50%, rgb(var(--env-5) / 0.112) 66%, rgb(var(--env-5) / 0.035) 82%, rgb(var(--env-5) / 0.0) 100%),
@@ -437,7 +401,7 @@
 .views {
   display: flex;
   flex-wrap: wrap;
-  gap: 4px;
+  gap: 2px;
 }
 .view {
   min-height: 44px;
@@ -460,15 +424,18 @@
   }
 }
 .view[aria-pressed="true"]:not([data-main]) {
-  color: #fff;
-  background: var(--f-accent);
+  color: var(--f-ink);
+  background: #fff;
+  box-shadow:
+    0 0 0 1px rgb(34 34 78 / 0.08),
+    0 8px 18px -8px rgb(34 34 78 / 0.4);
 }
 .view[data-main] {
   min-width: 132px;
   margin-right: 10px;
   color: #fff;
-  background: linear-gradient(180deg, #35345f, #17162b);
-  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.3), 0 12px 24px -12px rgb(30 28 80 / 0.8);
+  background: var(--btn-face);
+  box-shadow: inset 0 1px 0 var(--btn-rim), 0 12px 24px -12px var(--btn-cast);
 }
 .view:focus-visible,
 .pause:focus-visible,
@@ -515,18 +482,15 @@
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 40px clamp(32px, 5vw, 80px);
-  margin-top: clamp(40px, 4.5vw, 64px);
+  margin-top: clamp(3rem, 2.2rem + 2.6vw, 5rem);
   padding: 0 var(--side);
 }
-.tool {
-  padding-top: 18px;
-  border-top: 1px solid var(--f-ink);
-}
 .tool h3 {
-  margin: 0 0 14px;
-  font-size: 1.25rem;
-  font-weight: 540;
-  letter-spacing: -0.025em;
+  margin: 0 0 1.1rem;
+  font-size: var(--t-title);
+  font-weight: 510;
+  letter-spacing: -0.028em;
+  line-height: 1.12;
 }
 .range > div,
 .colors legend {
@@ -599,30 +563,30 @@
 .presets {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 6px;
+  padding: 3px;
+  border-radius: 25px;
+  background: rgb(17 17 34 / 0.07);
+  box-shadow: inset 0 1px 2px rgb(34 34 78 / 0.14);
 }
 .presets button {
   min-height: 44px;
   padding: 0 8px;
   border: 0;
-  border-radius: 12px;
+  border-radius: 22px;
   font: inherit;
-  font-size: 0.875rem;
+  font-size: 0.9375rem;
   font-weight: 520;
-  color: var(--f-ink);
-  background: rgb(255 255 255 / 0.6);
-  box-shadow: inset 0 0 0 1px var(--f-line);
+  color: var(--f-ink-2);
+  background: none;
   cursor: pointer;
 }
 .presets button span {
   color: var(--f-ink-3);
 }
 .presets button[aria-pressed="true"] {
-  color: #fff;
-  background: var(--f-accent);
-}
-.presets button[aria-pressed="true"] span {
-  color: #e4e2ff;
+  color: var(--f-ink);
+  background: #fff;
+  box-shadow: 0 1px 2px rgb(34 34 78 / 0.2), 0 6px 14px -6px rgb(34 34 78 / 0.36);
 }
 .facts,
 .checks {
@@ -659,14 +623,15 @@
   align-items: baseline;
   gap: 10px;
 }
+/* A mark only where something fails. */
 .checks i {
+  display: none;
+}
+.checks > div:not([data-ok]) i {
+  display: block;
   flex: none;
   width: 8px;
   height: 8px;
-  border-radius: 50%;
-  background: #2f7a5c;
-}
-.checks > div:not([data-ok]) i {
   border-radius: 1px;
   background: var(--f-bad);
   transform: rotate(45deg);
@@ -800,7 +765,6 @@
   }
 }
 @media (max-width: 760px) {
-  .intro,
   .tools {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -847,7 +811,7 @@
   .rail {
     position: relative;
     gap: 8px;
-    padding-inline: var(--k-gutter, 20px);
+    padding-inline: var(--edge);
   }
   .views {
     display: grid;
@@ -858,7 +822,6 @@
   .view {
     padding: 0;
     font-size: 0.875rem;
-    background: rgb(255 255 255 / 0.55);
   }
   .view[data-main] {
     grid-column: 1 / -1;
@@ -869,7 +832,7 @@
   .pause {
     position: absolute;
     top: 0;
-    right: var(--k-gutter, 20px);
+    right: var(--edge);
     justify-content: center;
     width: 126px;
     padding: 0;

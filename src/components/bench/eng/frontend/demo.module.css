@@ -293,20 +293,13 @@
 }
 .verdict {
   margin-left: auto;
-  padding: 4px 10px;
-  border-radius: 999px;
-  background: #f0f2ef;
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 600;
   color: var(--muted);
   white-space: nowrap;
-  transition:
-    background-color 240ms var(--ease),
-    color 240ms var(--ease);
 }
 .verdict[data-on] {
-  background: var(--pine);
-  color: #fff;
+  color: var(--pine);
 }
 .budgets {
   display: grid;

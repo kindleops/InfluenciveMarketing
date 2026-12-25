@@ -1,0 +1,163 @@
+/*
+ * The six things on the sheet (WebDesignPage.tsx), each drawn as itself, in
+ * type: a sitemap, a form, a letter, a content type, three limits, a redirect
+ * map. What was thrown out is struck through.
+ */
+.map,
+.form {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.map li,
+.form li {
+  font-size: clamp(1.5rem, 0.95rem + 1.75vw, 2.75rem);
+  font-weight: 490;
+  letter-spacing: -0.036em;
+  line-height: 1.16;
+}
+.map li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 0.9rem;
+  padding-block: 0.3rem;
+}
+.map li:not(:first-child) {
+  padding-left: clamp(1.25rem, 2.4vw, 2.25rem);
+}
+.map span {
+  color: rgb(17 17 24 / 0.62);
+  font-size: 1rem;
+  font-weight: 430;
+  letter-spacing: -0.006em;
+}
+.map [data-cut],
+.form [data-cut] {
+  color: #9c4227;
+}
+.map s,
+.form [data-cut] {
+  text-decoration: line-through;
+  text-decoration-thickness: 2px;
+}
+.map [data-cut] span {
+  color: #9c4227;
+}
+.form li {
+  padding-block: 0.55rem;
+}
+.form li:not([data-cut]) {
+  border-bottom: 1.5px solid #111118;
+}
+.form li:not([data-cut]):has(+ [data-cut]) {
+  margin-bottom: 0.9rem;
+}
+.form [data-cut] {
+  padding-block: 0.1rem;
+  font-size: clamp(1.125rem, 1rem + 0.5vw, 1.375rem);
+}
+.type b {
+  display: block;
+  margin-left: -0.015em;
+  font-family: var(--font-newsreader), Georgia, serif;
+  font-size: clamp(9rem, 5rem + 12vw, 17rem);
+  font-weight: 400;
+  letter-spacing: -0.055em;
+  line-height: 0.82;
+}
+.type dl,
+.fields,
+.limits {
+  margin: 0;
+}
+.type dl {
+  margin-top: clamp(1.5rem, 1rem + 2vw, 2.75rem);
+}
+.type dl > div,
+.fields > div {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1.5rem;
+  padding-block: 0.62rem;
+  border-top: 1px solid rgb(17 17 34 / 0.13);
+  font-size: 1.0625rem;
+  letter-spacing: -0.012em;
+}
+.type dt,
+.fields dt {
+  font-weight: 540;
+}
+.type dd,
+.fields dd {
+  margin: 0;
+  color: rgb(17 17 24 / 0.68);
+  text-align: right;
+}
+.fields > [data-top] {
+  padding-top: 0;
+  padding-bottom: 1rem;
+  border-top: 0;
+}
+.fields > [data-top] dt {
+  font-size: clamp(2.5rem, 1.8rem + 2.4vw, 4rem);
+  font-weight: 490;
+  letter-spacing: -0.045em;
+  line-height: 1;
+}
+.limits > div {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+.limits > div + div {
+  margin-top: clamp(0.9rem, 0.6rem + 1vw, 1.5rem);
+}
+.limits dd {
+  grid-row: 1;
+  margin: 0;
+  font-size: clamp(3.25rem, 2.2rem + 4.2vw, 6rem);
+  font-weight: 470;
+  letter-spacing: -0.055em;
+  line-height: 0.95;
+}
+.limits dt {
+  color: rgb(17 17 24 / 0.68);
+  font-size: 1.0625rem;
+}
+.moves {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: var(--font-mono);
+  font-size: clamp(0.875rem, 0.8rem + 0.3vw, 1.0625rem);
+  text-align: left;
+}
+.moves caption {
+  padding-bottom: 1.1rem;
+  font-family: var(--font-sans);
+  font-size: clamp(1.5rem, 1.1rem + 1.2vw, 2.125rem);
+  font-weight: 500;
+  letter-spacing: -0.032em;
+  text-align: left;
+}
+.moves td {
+  padding: 1.15rem 0.75rem 1.15rem 0;
+  border-top: 1px solid rgb(17 17 34 / 0.13);
+}
+.moves td:first-child {
+  color: rgb(17 17 24 / 0.62);
+}
+.moves td:last-child {
+  font-weight: 560;
+}
+@media (max-width: 40em) {
+  .moves tr {
+    display: grid;
+    padding-block: 0.85rem;
+    border-top: 1px solid rgb(17 17 34 / 0.13);
+  }
+  .moves td {
+    padding: 0.1rem 0;
+    border: 0;
+  }
+}

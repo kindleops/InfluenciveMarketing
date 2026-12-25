@@ -1,4 +1,3 @@
-import env from "../../material/environments.module.css";
 import { FreightHouse, PayablesHouse } from "./House";
 import { FREIGHT } from "./freight";
 import { PAYABLES } from "./payables";
@@ -18,11 +17,10 @@ export function WebApps({ industry }: { industry: string }) {
   const pay = industry === "fintech";
   const w = pay ? PAYABLES : FREIGHT;
   return (
-    <section id="record" className={`${env.porcelain} ${s.root}`} aria-labelledby="record-title">
-      <span className={s.sky} aria-hidden="true" />
+    <section id="record" className={s.root} aria-labelledby="record-title">
       <header className={s.intro}>
         <h2 id="record-title" className={s.h2}>
-          {w.title[0]} <em>{w.title[1]}</em>
+          {w.title}
         </h2>
         <div>
           <p className={s.lead}>{w.lead}</p>

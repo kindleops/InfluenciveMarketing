@@ -1,26 +1,24 @@
-import type { ReactNode } from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import lower from "@/components/bench/eng/lower.module.css";
-import { RouteHero } from "@/components/heroes/RouteHero";
-import { SERVICE_HERO } from "@/components/heroes/registry";
-import { Page } from "@/components/kit/Kit";
+import { Room } from "@/components/optic/Optic";
+import { FilmOpening } from "@/components/optic/FilmOpening";
+import { Opening } from "@/components/optic/Opening";
 import { ServicePage } from "@/components/optic/ServicePage";
-import { startHref } from "@/components/optic/service";
-import { ACCENT_TONE, DISCIPLINE_ACCENT, DISCIPLINE_NAME } from "@/seo/accents";
+import o from "@/components/optic/optic.module.css";
+import { serviceTrail, startHref } from "@/components/optic/service";
 import { serviceBySlug } from "@/seo/registry";
-import env from "../../material/environments.module.css";
+import { Handed, type Piece } from "./Handed";
+import { shot } from "./shot";
 import { Web } from "./Web";
+import k from "./kit.module.css";
 import s from "./webpage.module.css";
 
 /*
- * /services/web-design. The hero, then the wall (./Web: every page of an
- * example site and a week of its editor's requests), then what usually goes
- * wrong, told as the second year of an ordinary site. What the work covers
- * is a sheet of the things that get handed over, each drawn as itself: a
- * sitemap, a form with the needless questions struck out, a type scale, a
- * content type, three limits, a redirect map. Then the sequence, the terms,
- * and the lower run the service pages share.
+ * /services/web-design. A page is typography first, so a word pressed into
+ * paper opens it. Then the wall (./Web: every page of an example site and a
+ * week of its editor's requests), the largest room. Then what is handed over,
+ * one thing at a time and each drawn as itself, how an ordinary site wears
+ * out in fourteen months, and how the work runs.
  *
  * From the registry entry: title, description and canonical; the Service,
  * BreadcrumbList and FAQPage JSON-LD; the hero's words; the FAQs word for
@@ -29,6 +27,8 @@ import s from "./webpage.module.css";
  */
 
 const SLUG = "web-design";
+
+const LEAD = "We build marketing sites as working systems: a content model that matches how you publish, and templates that stay fast as pages multiply.";
 
 /** Two ways to think it over, kept from the page this replaces. */
 const PLAN = [
@@ -44,13 +44,13 @@ const YEAR: [string, string][] = [
   ["Month fourteen", "The pages are slower. Nobody has measured since launch."],
 ];
 
-const KIT: { key: string; title: string; text: string; piece: ReactNode }[] = [
+const KIT: Piece[] = [
   {
     key: "map",
     title: "The structure",
     text: "Interviews, your analytics and an inventory of what you already have decide what the site says, to whom, and in what order.",
     piece: (
-      <ul className={s.map} role="list">
+      <ul className={k.map} role="list">
         <li>Home</li>
         <li>
           Tools <span>five, from records</span>
@@ -65,7 +65,7 @@ const KIT: { key: string; title: string; text: string; piece: ReactNode }[] = [
           Repair week <span>comes down by itself</span>
         </li>
         <li data-cut="">
-          Welcome <span>nobody opened it</span>
+          <s>Welcome</s> <span>nobody opened it</span>
         </li>
       </ul>
     ),
@@ -75,7 +75,7 @@ const KIT: { key: string; title: string; text: string; piece: ReactNode }[] = [
     title: "Pages with one job",
     text: "One clear action to a page, proof where the doubt comes up, and a form that asks only what somebody will use.",
     piece: (
-      <ul className={s.form} role="list">
+      <ul className={k.form} role="list">
         <li>Name</li>
         <li>Email</li>
         <li>What do you need?</li>
@@ -90,7 +90,7 @@ const KIT: { key: string; title: string; text: string; piece: ReactNode }[] = [
     title: "A design system",
     text: "Type, color, spacing and components, the same in the design files and in the code. A new page is put together from parts that already work.",
     piece: (
-      <div className={s.type}>
+      <div className={k.type}>
         <b>Aa</b>
         <dl>
           <div>
@@ -114,7 +114,7 @@ const KIT: { key: string; title: string; text: string; piece: ReactNode }[] = [
     title: "A CMS shaped like your business",
     text: "Fields named the way you talk, with roles, live previews and limits that keep a page from breaking. In Sanity, Contentful, WordPress or Webflow, whichever fits how you publish.",
     piece: (
-      <dl className={s.fields}>
+      <dl className={k.fields}>
         <div data-top="">
           <dt>Tool</dt>
           <dd>edited by the shop manager</dd>
@@ -147,7 +147,7 @@ const KIT: { key: string; title: string; text: string; piece: ReactNode }[] = [
     title: "Speed with a limit on it",
     text: "Accessible pages, built against Google’s own thresholds and measured on three quarters of real visits.",
     piece: (
-      <dl className={s.limits}>
+      <dl className={k.limits}>
         <div>
           <dd>2.5 s</dd>
           <dt>for the main thing to appear (LCP)</dt>
@@ -168,7 +168,7 @@ const KIT: { key: string; title: string; text: string; piece: ReactNode }[] = [
     title: "A careful move",
     text: "Every old address goes somewhere sensible. Tracking and structured data are checked, and the new site is crawled before anyone sees it.",
     piece: (
-      <table className={s.moves}>
+      <table className={k.moves}>
         <caption>Redirect map, first lines</caption>
         <tbody>
           <tr>
@@ -200,94 +200,78 @@ const STEPS: [string, string][] = [
 export function WebDesignPage() {
   const p = serviceBySlug(SLUG);
   if (!p) notFound();
-  const path = `/services/${p.slug}`;
-  const trail = [
-    { name: "Services", path: "/services" },
-    { name: p.name, path },
-  ];
-  const start = startHref(SLUG);
-
+  const title = p.hero.title.join(" ");
+  const aside = { label: "What you are handed", href: "#included" };
   return (
     <ServicePage
       slug={SLUG}
       reading={PLAN}
-      close={{ title: "What can’t you change today?", lead: "Send the address of your site and the change you have been waiting on. We reply with why it is hard and what we would do." }}
+      close={{ title: "What can’t you change today?", lead: "Send the address of your site and the change you have been waiting on. We reply with why it is hard and what we would do.", sun: 76 }}
       opening={
-        <RouteHero
-            id={SERVICE_HERO[SLUG]!}
-            data={{
-              crumbs: trail,
-              eyebrow: `${p.hero.eyebrow} · ${DISCIPLINE_NAME[p.discipline]}`,
-              title: [p.hero.title[0], p.hero.title[1]],
-              lead: p.hero.lead,
-              primary: { label: "Start a project", href: start },
-              secondary: { label: "What’s included", href: "#included" },
-              facts: [
-                { label: "Engagement", value: p.engagement.model },
-                { label: "Timeframe", value: p.engagement.duration },
-              ],
-              tone: ACCENT_TONE[DISCIPLINE_ACCENT[p.discipline]],
-              name: p.name,
-            }}
+        shot("web-design-caret") ? (
+          <Opening
+            still="web-design-caret"
+            alt='The words "Good tools, kept" pressed deep into heavy cotton paper, and after the last letter a thin upright bar of light, the text cursor, that rakes across them.'
+            light="night"
+            className={s.way}
+            measure={9}
+            title={title}
+            lead={LEAD}
+            trail={serviceTrail(SLUG)}
+            href={startHref(SLUG)}
+            aside={aside}
           />
+        ) : (
+          <FilmOpening title={title} lead={LEAD} trail={serviceTrail(SLUG)} href={startHref(SLUG)} aside={aside} stage={false}>
+            {null}
+          </FilmOpening>
+        )
       }
     >
-      <Page>
-        <Web />
+      <Web />
 
-        <section className={s.problem} id="problem" aria-labelledby="problem-title">
-          <div className={lower.wrap}>
-            <h2 id="problem-title" className={s.big}>
-              {p.problem.heading}
+      <Room ground="porcelain" id="included" aria-labelledby="included-title">
+        <div className={o.wrap}>
+          <div className={s.head}>
+            <h2 id="included-title" className={o.headline}>
+              What you are handed
             </h2>
-            <ol className={s.year} role="list">
-              {YEAR.map(([when, what]) => (
-                <li key={when}>
-                  <h3>{when}</h3>
-                  <p>{what}</p>
-                </li>
-              ))}
-            </ol>
-            <p className={s.cause}>
-              The cause is usually the structure. The content was fitted to the mockups, the parts were built for one page each, and nobody owned what happened after launch. <em>We design for the second year.</em>
-            </p>
+            <p className={o.lede}>Six things, all of them yours. The examples belong to the invented tool shop above.</p>
           </div>
-        </section>
+          <Handed pieces={KIT} />
+        </div>
+      </Room>
 
-        <section className={`${env.porcelain} ${s.kit}`} id="included" aria-labelledby="included-title">
-          <div className={lower.wrap}>
-            <div className={s.kitHead}>
-              <h2 id="included-title" className={s.big}>
-                What you are handed
-              </h2>
-              <p>Six things, all of them yours. The examples belong to the invented tool shop above.</p>
-            </div>
-            <div className={s.sheet}>
-              {KIT.map((k) => (
-                <article key={k.key} data-piece={k.key}>
-                  <div className={s.piece}>{k.piece}</div>
-                  <h3>{k.title}</h3>
-                  <p>{k.text}</p>
-                </article>
-              ))}
-            </div>
-          </div>
-        </section>
+      <Room id="problem" aria-labelledby="problem-title">
+        <div className={o.wrap}>
+          <h2 id="problem-title" className={`${o.headline} ${s.wear}`}>
+            {p.problem.heading.replace(/\.$/, "")}
+          </h2>
+          <ol className={s.year} role="list">
+            {YEAR.map(([when, what]) => (
+              <li key={when}>
+                <h3 className={o.sub}>{when}</h3>
+                <p className={o.body}>{what}</p>
+              </li>
+            ))}
+            <li className={s.cause}>
+              <p className={o.lede}>
+                The cause is usually the structure. The content was fitted to the mockups, the parts were built for one page each, and nobody owned what happened after launch. We design for the second
+                year.
+              </p>
+            </li>
+          </ol>
+        </div>
+      </Room>
 
-        <section className={s.process} id="process" aria-labelledby="process-title">
-          <div className={lower.wrap}>
-            <h2 id="process-title" className={s.big}>
-              Structure first. <em>It is the cheapest thing to change.</em>
+      <Room ground="porcelain" id="process" aria-labelledby="process-title">
+        <div className={`${o.wrap} ${s.run}`}>
+          <div className={s.terms}>
+            <h2 id="process-title" className={o.headline}>
+              Structure comes first
             </h2>
-            <ol className={s.steps} role="list">
-              {STEPS.map(([name, text]) => (
-                <li key={name}>
-                  <h3>{name}</h3>
-                  <p>{text}</p>
-                </li>
-              ))}
-            </ol>
-            <dl className={s.terms}>
+            <p className={o.lede}>It is the cheapest thing to change.</p>
+            <dl>
               <div>
                 <dt>Engagement</dt>
                 <dd>{p.engagement.model}</dd>
@@ -306,34 +290,50 @@ export function WebDesignPage() {
               </div>
             </dl>
           </div>
-        </section>
+          <ol className={s.steps} role="list">
+            {STEPS.map(([name, text]) => (
+              <li key={name}>
+                <h3 className={o.title}>{name}</h3>
+                <p className={o.body}>{text}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
 
-        <section className={s.fit} id="fit" aria-labelledby="fit-title">
-          <div className={`${lower.wrap} ${s.fitGrid}`}>
-            <h2 id="fit-title" className={s.big}>
+        <section className={`${o.wrap} ${s.fit}`} id="fit" aria-labelledby="fit-title">
+          <div>
+            <h2 id="fit-title" className={o.title}>
               Who it is for
             </h2>
-            <ul role="list">
+            <ul className={o.body} role="list">
               {p.fit.for.map((x) => (
                 <li key={x}>{x}</li>
               ))}
             </ul>
-            <div>
-              <h3>Ask us for something else when</h3>
-              <ul role="list">
-                <li>You need a quick theme swap on a tight deadline. A site builder template will serve you better.</li>
-                <li>
-                  Your positioning is still unsettled. <Link href="/services/branding">That work</Link> comes first.
-                </li>
-                <li>You hope a new design will fix an offer or a price. It will not.</li>
-                <li>
-                  You are still comparing. Read <Link href="/guides/how-to-choose-a-marketing-agency">how to choose the right partner</Link>.
-                </li>
-              </ul>
-            </div>
+          </div>
+          <div>
+            <h3 className={o.title}>Ask us for something else when</h3>
+            <ul className={o.body} role="list">
+              <li>You need a quick theme swap on a tight deadline. A site builder template will serve you better.</li>
+              <li>
+                Your positioning is still unsettled.{" "}
+                <Link href="/services/branding" className={o.link}>
+                  That work
+                </Link>{" "}
+                comes first.
+              </li>
+              <li>You hope a new design will fix an offer or a price. It will not.</li>
+              <li>
+                You are still comparing. Read{" "}
+                <Link href="/guides/how-to-choose-a-marketing-agency" className={o.link}>
+                  how to choose the right partner
+                </Link>
+                .
+              </li>
+            </ul>
           </div>
         </section>
-      </Page>
+      </Room>
     </ServicePage>
   );
 }

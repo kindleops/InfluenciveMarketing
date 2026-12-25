@@ -3,6 +3,7 @@ import env from "../../material/environments.module.css";
 import { round, wide } from "./fonts";
 import { SITES } from "./sites";
 import { Wall } from "./Wall";
+import i from "./intro.module.css";
 import s from "./web.module.css";
 
 /*
@@ -15,14 +16,14 @@ export function Web({ industry = "service" }: { industry?: string }) {
   const site = SITES[industry];
   if (!site) return null;
   return (
-    <section id="wall" className={`${env.daybreak} ${s.root} ${wide.variable} ${round.variable}`} aria-labelledby="wall-title">
-      <Gradient seed={0.47} className={s.light} />
-      <div className={s.intro}>
-        <h2 id="wall-title" className={s.h2}>
-          Five requests this week. <em>No developer.</em>
-        </h2>
-        <p className={s.lead}>This is every page of one site, on one wall, and you are its editor. Open a request, make the change, and watch where it goes.</p>
-        <p className={s.label}>Example business · simulated site</p>
+    <section id="wall" className={`${env.daybreak} ${s.root} ${i.root} ${wide.variable} ${round.variable}`} aria-labelledby="wall-title">
+      <Gradient seed={0.47} className={`${s.light} ${i.light}`} />
+      <div className={i.intro}>
+        <h2 id="wall-title">Five requests, and no developer</h2>
+        <div>
+          <p className={i.lead}>Every page of one site hangs on this wall, and you are its editor. Make a change and watch where it goes.</p>
+          <p className={i.label}>Example business · simulated site</p>
+        </div>
       </div>
       <Wall site={site} />
     </section>

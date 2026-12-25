@@ -1,0 +1,144 @@
+/*
+ * The photographed button's states (Pressed.tsx), laid over the still in its
+ * own coordinates: .frame is the picture as object-fit: cover drew it, so a
+ * place in the photograph is a share of .frame at every size.
+ */
+.over {
+  position: absolute;
+  inset: 0;
+  container-type: size;
+  /* clip, not hidden: a box that can scroll would be moved to show the end of the button. */
+  overflow: clip;
+}
+.frame {
+  --w: max(100cqw, 100cqh * 5 / 6);
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: var(--w);
+  aspect-ratio: 5 / 6;
+  translate: -50% -50%;
+}
+.layer,
+.shot,
+.shot img {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+/* Each layer is a whole picture: the light lies on its own photograph, so the two fade in as one. */
+.layer {
+  isolation: isolate;
+  opacity: 0;
+  pointer-events: none;
+}
+.shot[data-light-only] {
+  mix-blend-mode: screen;
+}
+.over[data-lit] .layer[data-layer="lit"],
+.over[data-down] .layer[data-layer="down"] {
+  opacity: 1;
+}
+.layer[data-layer="down"] .shot[data-light-only] {
+  opacity: 0;
+}
+.over[data-lit] .layer[data-layer="down"] .shot[data-light-only] {
+  opacity: 1;
+}
+/* It goes down at once and comes back slowly; light has no weight. */
+@media (prefers-reduced-motion: no-preference) {
+  .layer[data-layer="lit"] {
+    transition: opacity 420ms var(--e-fade);
+  }
+  .layer[data-layer="down"] {
+    transition: opacity 260ms var(--e-settle);
+  }
+  .over[data-down] .layer[data-layer="down"] {
+    transition-duration: 70ms;
+  }
+}
+/* The pill of the photograph: a round-ended box, turned as the camera saw it. */
+.button {
+  position: absolute;
+  top: 38.8%;
+  left: 4.2%;
+  width: 114.2%;
+  height: 37%;
+  border-radius: 999px;
+  rotate: -37deg;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+}
+/* The keyboard's focus is drawn in the groove itself, over the light the photograph puts there. */
+.button:focus-visible {
+  outline: none;
+}
+.groove {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  opacity: 0;
+  pointer-events: none;
+}
+.groove path {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 2.5;
+}
+.button:focus-visible ~ .groove {
+  opacity: 1;
+}
+.groove[data-frame="wide"] {
+  display: none;
+}
+.state {
+  position: absolute;
+  bottom: 1rem;
+  left: var(--edge);
+  margin: 0;
+  color: var(--ink-2);
+  font-size: var(--t-small);
+  line-height: 1.5;
+}
+@media (min-width: 70em) {
+  .over {
+    left: max(0px, (100% - var(--wide)) / 2 - var(--edge));
+  }
+  .frame {
+    --w: max(100cqw, 100cqh * 5 / 3);
+    right: 0;
+    left: auto;
+    aspect-ratio: 5 / 3;
+    translate: 0 -50%;
+  }
+  .button {
+    top: 25.8%;
+    left: 36.7%;
+    width: 73.7%;
+    height: 44%;
+    rotate: -33deg;
+  }
+  .groove[data-frame="wide"] {
+    display: block;
+  }
+  .groove[data-frame="tall"] {
+    display: none;
+  }
+  .state {
+    bottom: 6%;
+    right: var(--edge);
+    left: auto;
+  }
+}
+@media (scripting: none) {
+  .button,
+  .state {
+    display: none;
+  }
+}

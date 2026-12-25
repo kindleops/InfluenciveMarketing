@@ -120,7 +120,7 @@ function PullRequest({ beat }: { beat: number }) {
             })}
           </ol>
         </div>
-        <aside className={s.review}>
+        <div className={s.review}>
           <p className={s.reviewer} data-on={approved ? "" : undefined}>
             <span className={s.avatar} aria-hidden="true">
               PN
@@ -135,7 +135,7 @@ function PullRequest({ beat }: { beat: number }) {
           <span className={s.merge} data-merged={merged ? "" : undefined} data-ready={approved ? "" : undefined}>
             {merged ? "Merged into main" : "Squash and merge"}
           </span>
-        </aside>
+        </div>
       </div>
     </div>
   );

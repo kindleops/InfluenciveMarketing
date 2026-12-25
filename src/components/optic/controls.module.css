@@ -305,6 +305,10 @@
 .field:focus-within::after {
   transform: none;
 }
+/* The lit line marks the field in use, so the page's own ring stays away. */
+.field.field :is(input, textarea, select):focus-visible {
+  outline: none;
+}
 .field[data-bad]::after {
   background: rgb(244 150 120);
   transform: none;

@@ -1,0 +1,147 @@
+/* The sheet beside its names (Handed.tsx). The things on it are drawn in type alone: see kit.module.css. */
+.handed {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.handed h3 {
+  margin: 0;
+  font: inherit;
+}
+.handed button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  width: 100%;
+  min-height: 64px;
+  color: var(--ink);
+  cursor: pointer;
+  font-size: var(--t-title);
+  font-weight: 510;
+  line-height: 1.12;
+  letter-spacing: -0.028em;
+  text-align: left;
+}
+.handed button svg {
+  flex: none;
+  width: 14px;
+  height: 14px;
+  color: var(--ink-3);
+  transition: transform var(--m-interface) var(--e-settle);
+}
+.sheet {
+  color: #111118;
+}
+.sheet > p {
+  margin: 0;
+  color: rgb(17 17 24 / 0.72);
+  font-size: 1.0625rem;
+  line-height: 1.55;
+  letter-spacing: -0.006em;
+  text-wrap: pretty;
+}
+
+/* ---- Beside each other --------------------------------------------------- */
+@media (min-width: 60em) and (scripting: enabled) {
+  .handed {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    grid-template-rows: repeat(6, auto) 1fr;
+    column-gap: var(--gap);
+  }
+  .handed > li {
+    display: contents;
+  }
+  .handed h3 {
+    grid-column: 1;
+  }
+  .handed button {
+    width: auto;
+    min-height: 0;
+    padding-block: 0.62rem;
+    color: var(--ink-3);
+    transition: color var(--m-interface) var(--e-fade);
+  }
+  .handed li[data-on] button,
+  .handed button:hover {
+    color: var(--ink);
+  }
+  .handed button svg {
+    display: none;
+  }
+  .sheet {
+    grid-column: 2;
+    grid-row: 1 / -1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 2.75rem;
+    min-height: 35rem;
+    padding: clamp(2.25rem, 3.4vw, 3.5rem);
+    border-radius: 6px;
+    background: linear-gradient(162deg, #fff, #fbfafd 60%, #f5f2fa);
+    box-shadow:
+      0 1px 2px rgb(34 34 78 / 0.12),
+      0 26px 50px -26px rgb(34 34 78 / 0.34),
+      0 70px 120px -60px rgb(34 34 78 / 0.42);
+    visibility: hidden;
+    opacity: 0;
+    transition:
+      opacity var(--m-interface) var(--e-fade),
+      visibility 0s var(--m-interface);
+  }
+  .handed li[data-on] .sheet {
+    visibility: visible;
+    opacity: 1;
+    transition: opacity var(--m-interface) var(--e-fade);
+  }
+  .sheet > p {
+    max-width: 34em;
+  }
+}
+
+/* ---- Under each other ---------------------------------------------------- */
+@media (max-width: 59.9375em) {
+  .handed > li {
+    border-top: 1px solid var(--line);
+  }
+  .handed > li:last-child {
+    border-bottom: 1px solid var(--line);
+  }
+  .sheet {
+    padding: 0.35rem 0 2rem;
+  }
+  .piece {
+    margin-bottom: 1.6rem;
+  }
+}
+@media (max-width: 59.9375em) and (scripting: enabled) {
+  .handed > li:not([data-on]) .sheet {
+    display: none;
+  }
+  .handed li[data-on] button svg {
+    transform: rotate(45deg);
+  }
+}
+@media (scripting: none) {
+  .handed button {
+    pointer-events: none;
+  }
+  .handed button svg {
+    display: none;
+  }
+  .sheet {
+    padding-bottom: 2rem;
+  }
+  .piece {
+    margin-bottom: 1.6rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .handed button,
+  .handed button svg,
+  .handed .sheet {
+    transition: none !important;
+  }
+}

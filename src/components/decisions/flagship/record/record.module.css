@@ -1,32 +1,26 @@
 /*
- * The house (WebApps.tsx, House.tsx): a section drawing in daylight. Pale
- * sky, four working screens of their own sizes standing on one slab, and
- * under the slab the ground cut open: the repository, layer on layer.
+ * The house (WebApps.tsx, House.tsx): a section drawing at night. Four
+ * working screens, each its own size and lit from within, standing on one
+ * pale slab, the record; under the slab the ground cut open: the repository,
+ * layer on layer. The industry pages show it outside the refined pages too,
+ * so the type sizes are also given in full.
  */
 .root {
   --h-ink: #17172b;
-  --h-ink-2: #4a4968;
-  --h-line: rgb(40 38 90 / 0.16);
-  --h-lit: #f3f2fb;
-  --h-lit-2: #c3c1de;
-  --side: max(var(--k-gutter, 24px), calc((100vw - 1328px) / 2));
+  --h-ink-2: #55546c;
+  --h-line: rgb(17 17 34 / 0.13);
+  --h-lit: #f4f4f7;
+  --h-lit-2: rgb(240 240 248 / 0.74);
+  --h-peach: #ffd2bd;
+  --side: max(var(--k-gutter, 24px), calc((100vw - var(--container)) / 2));
+  --h-headline: var(--t-headline, min(clamp(2.125rem, 1.3rem + 2.9vw, 4.25rem), 10.7vw));
+  --h-lede: var(--t-lede, clamp(1.125rem, 1.02rem + 0.42vw, 1.375rem));
   position: relative;
   isolation: isolate;
   overflow: clip;
-  padding: clamp(72px, 7.4vw, 116px) 0 0;
-  color: var(--h-ink);
-  background: linear-gradient(180deg, #f7f5fd, #e9e5fa 260px, #d5d0f5 480px, #f6d6c8 700px, #f6d6c8);
-}
-.sky {
-  position: absolute;
-  z-index: -1;
-  inset: 0 0 auto;
-  height: 760px;
-  pointer-events: none;
-  background:
-    radial-gradient(46% 46% at 14% 66%, rgb(146 142 244 / 0.6), rgb(146 142 244 / 0) 100%),
-    radial-gradient(52% 44% at 82% 82%, rgb(255 200 172 / 0.9), rgb(255 200 172 / 0) 100%),
-    radial-gradient(40% 40% at 60% 0, #fff, rgb(255 255 255 / 0) 100%);
+  padding: clamp(4.5rem, 3rem + 5vw, 8.5rem) 0 0;
+  color: var(--h-lit);
+  background: var(--ground, #08080b);
 }
 .root :is(h2, h3, p, dl, dd, blockquote, pre) {
   margin: 0;
@@ -45,7 +39,7 @@
   cursor: default;
 }
 .root :is(button, pre):focus-visible {
-  outline: 2px solid #3a3aa0;
+  outline: 2px solid #3a3f9e;
   outline-offset: 2px;
 }
 .ground :is(button, pre):focus-visible {
@@ -61,35 +55,38 @@
 
 .intro {
   display: grid;
-  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
-  gap: 24px clamp(32px, 6vw, 96px);
-  align-items: end;
+  gap: 1.1rem var(--gap, 2rem);
   padding: 0 var(--side);
 }
-.h2 {
-  font-size: clamp(2.375rem, 1rem + 4vw, 4.375rem);
-  font-weight: 520;
-  letter-spacing: -0.05em;
-  line-height: 0.98;
+.h2,
+.deep h3 {
+  max-width: 13ch;
+  font-size: var(--h-headline);
+  font-weight: 490;
+  letter-spacing: -0.04em;
+  line-height: 1.02;
+  text-wrap: balance;
 }
-.h2 em {
-  display: block;
-  font-style: normal;
-  color: inherit;
-}
-.lead {
-  font-size: clamp(1rem, 0.95rem + 0.22vw, 1.125rem);
-  line-height: 1.55;
-  color: var(--h-ink-2);
+.lead,
+.deep p {
+  max-width: 27em;
+  font-size: var(--h-lede);
+  line-height: 1.46;
+  letter-spacing: -0.013em;
+  color: var(--h-lit-2);
   text-wrap: pretty;
 }
 .root .label {
-  margin-top: 14px;
-  font-family: var(--font-mono);
-  font-size: 11px;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: #4d4b72;
+  margin-top: 0.7rem;
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  color: rgb(240 240 248 / 0.64);
+}
+.intro .h2 {
+  max-width: none;
+}
+.intro .lead {
+  max-width: 36em;
 }
 
 /* ---- Above ground --------------------------------------------------------- */
@@ -97,10 +94,10 @@
   position: relative;
   z-index: 1;
   display: grid;
-  grid-template-columns: 216px 300px minmax(0, 1fr) 330px;
+  grid-template-columns: 232px 312px minmax(0, 1fr) 346px;
   gap: 0 24px;
   align-items: end;
-  margin-top: clamp(32px, 3.6vw, 52px);
+  margin-top: clamp(2.5rem, 1.8rem + 2.6vw, 4.5rem);
   padding: 0 var(--side);
 }
 .screens > li {
@@ -116,29 +113,22 @@
   white-space: nowrap;
 }
 .person span {
-  font-weight: 440;
-  color: var(--h-ink-2);
+  font-weight: 400;
 }
-li[data-turn] .person::before {
-  content: "";
-  display: inline-block;
-  width: 9px;
-  height: 9px;
-  margin-right: 8px;
-  border-radius: 50%;
-  background: #dd6a48;
-  box-shadow: 0 0 0 4px rgb(221 106 72 / 0.22);
+/* Whose move it is: the name in the light that asks for a hand. */
+li[data-turn] .person {
+  color: var(--h-peach);
 }
 .device {
   position: relative;
   width: 100%;
   padding: 9px;
   border-radius: 20px;
-  background: linear-gradient(150deg, #3b3a5e, #17172b 30%, #23233f);
+  background: linear-gradient(150deg, #6d6c80, #2c2c36 16%, #1b1b22 60%, #34333f);
   box-shadow:
-    inset 0 0 0 1px rgb(255 255 255 / 0.16),
-    0 34px 50px -22px rgb(50 40 110 / 0.6),
-    0 8px 18px -8px rgb(30 26 70 / 0.45);
+    inset 0 1px 0 rgb(255 255 255 / 0.42),
+    inset 0 0 0 1px rgb(255 255 255 / 0.1),
+    0 30px 60px -30px #000;
 }
 .glass {
   overflow: hidden;
@@ -179,35 +169,33 @@ li[data-kind="laptop"] .glass {
 li[data-kind="tablet"] .stand {
   width: 128px;
   height: 22px;
-  background: linear-gradient(180deg, #1c1c33, #4a4972 55%, #7d7ba6);
+  background: linear-gradient(180deg, #17171d, #3c3c49 60%, #72717f);
   clip-path: polygon(20% 0, 80% 0, 100% 100%, 0 100%);
 }
 li[data-kind="desk"] .stand {
   width: 190px;
   height: 44px;
-  background: linear-gradient(180deg, #20203a, #56547f 70%, #8b89b4);
+  background: linear-gradient(180deg, #17171d, #444351 70%, #7d7c8b);
   clip-path: polygon(40% 0, 60% 0, 61% 82%, 100% 86%, 100% 100%, 0 100%, 0 86%, 39% 82%);
 }
 li[data-kind="laptop"] .stand {
   width: 100%;
   height: 13px;
   border-radius: 2px 2px 10px 10px;
-  background: linear-gradient(180deg, #a5a3c8, #5b5985 40%, #2f2e50);
+  background: linear-gradient(180deg, #a3a2b0, #55545f 40%, #2a2a33);
 }
 
 /* ---- The slab they stand on -------------------------------------------------- */
 .plinth {
   position: relative;
-  background: linear-gradient(180deg, #fff, #f4f1fc 12%, #e6e1f7 70%, #cfc8ec);
-  box-shadow:
-    0 -1px 0 #fff,
-    0 -18px 40px -20px rgb(60 50 120 / 0.5);
+  color: var(--h-ink);
+  background: linear-gradient(180deg, #fff, #f2f1f6 10%, #f2f1f6 82%, #dddbe6);
 }
 .slab {
   display: grid;
-  grid-template-columns: 216px minmax(0, 1fr);
+  grid-template-columns: 232px minmax(0, 1fr);
   gap: 0 24px;
-  padding: 16px var(--side) 8px;
+  padding: 26px var(--side) 16px;
 }
 .rid {
   font-size: 1.875rem;
@@ -233,8 +221,6 @@ li[data-kind="laptop"] .stand {
 }
 .fields > div {
   position: relative;
-  padding-left: 14px;
-  border-left: 1px solid var(--h-line);
   transition: opacity 200ms ease;
 }
 .fields dt {
@@ -283,13 +269,12 @@ li[data-kind="laptop"] .stand {
   align-items: center;
   justify-content: space-between;
   gap: 8px 24px;
-  min-height: 36px;
-  padding-left: 15px;
+  min-height: 44px;
   font-size: 0.9375rem;
   color: var(--h-ink-2);
 }
 .last button {
-  min-height: 36px;
+  min-height: 44px;
   padding: 0 4px;
   border: 0;
   background: none;
@@ -304,54 +289,30 @@ li[data-kind="laptop"] .stand {
 /* ---- Below ground --------------------------------------------------------------- */
 .ground {
   position: relative;
-  padding-bottom: clamp(40px, 4vw, 64px);
   color: var(--h-lit);
-  background:
-    radial-gradient(60% 300px at 84% 0, rgb(236 152 128 / 0.38), rgb(236 152 128 / 0) 100%),
-    radial-gradient(60% 380px at 8% 0, rgb(96 96 214 / 0.6), rgb(96 96 214 / 0) 100%),
-    linear-gradient(180deg, #38366f, #26254f 34%, #17172f 74%, #0b0b0f);
+  background: linear-gradient(180deg, #04040a, #101018 9rem, #0c0c12 60%, var(--ground, #08080b));
   scroll-margin-top: 84px;
-}
-.ground::before {
-  content: "";
-  position: absolute;
-  inset: 0 0 auto;
-  height: 26px;
-  background: linear-gradient(180deg, rgb(14 12 40 / 0.6), rgb(14 12 40 / 0));
 }
 .deep {
   display: grid;
-  grid-template-columns: 216px minmax(0, 1.36fr) minmax(0, 1fr);
-  align-items: end;
-  gap: 8px 24px;
-  padding: 26px var(--side) 16px;
+  gap: 1.1rem var(--gap, 2rem);
+  padding: clamp(3.5rem, 2.6rem + 3vw, 6rem) var(--side) clamp(2.25rem, 1.7rem + 1.8vw, 3.5rem);
 }
-.deep h3 {
-  grid-column: 1 / 3;
-  font-size: clamp(1.625rem, 1.2rem + 1.4vw, 2.375rem);
-  font-weight: 520;
-  letter-spacing: -0.044em;
-  line-height: 1.05;
-}
-.deep em {
-  font-style: normal;
-  color: #e0ddf9;
-}
-.deep p {
-  max-width: 46ch;
-  font-size: 1rem;
-  line-height: 1.5;
-  color: #f1f0fb;
+@media (min-width: 60em) {
+  .deep {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    align-items: end;
+  }
 }
 .rule {
   display: grid;
-  grid-template-columns: 216px minmax(0, 1.36fr) minmax(0, 1fr);
-  gap: 24px;
-  padding: 0 var(--side) 26px;
+  grid-template-columns: 232px minmax(0, 1.36fr) minmax(0, 1fr);
+  gap: 24px clamp(24px, 3vw, 44px);
+  padding: 0 var(--side) clamp(2.5rem, 2rem + 1.6vw, 3.75rem);
 }
 .asked p {
   font-size: 0.9375rem;
-  color: #dad8f0;
+  color: var(--h-lit-2);
 }
 .asked blockquote {
   margin-top: 8px;
@@ -362,26 +323,27 @@ li[data-kind="laptop"] .stand {
   text-wrap: balance;
 }
 .code {
-  padding: 16px 20px 18px;
-  border-radius: 12px;
-  background: linear-gradient(180deg, rgb(13 12 34 / 0.82), rgb(13 12 34 / 0.7));
-  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.2);
+  padding: 18px 22px 20px;
+  border-radius: 14px;
+  background: linear-gradient(160deg, #1c1c27, #14141c);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.14),
+    0 30px 60px -34px #000;
   font-family: var(--font-mono);
   font-size: 0.9375rem;
 }
 .path {
   font-size: 0.8125rem;
-  color: #b7b5d8;
+  color: #a9a8bb;
 }
 .line {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
   min-height: 52px;
-  margin: 8px -20px;
-  padding: 0 20px;
-  background: rgb(255 198 170 / 0.14);
-  box-shadow: inset 3px 0 0 #ffb797;
+  margin: 8px -22px;
+  padding: 0 22px;
+  background: rgb(255 198 170 / 0.1);
 }
 .line > span:first-child {
   white-space: pre;
@@ -416,7 +378,7 @@ li[data-kind="laptop"] .stand {
   background: linear-gradient(180deg, #fff, #dcd9f8);
 }
 .step button:disabled {
-  color: #b7b5d8;
+  color: #a9a8bb;
   background: rgb(255 255 255 / 0.12);
 }
 .pre {
@@ -475,7 +437,7 @@ li[data-kind="laptop"] .stand {
   min-height: 3em;
   font-size: 1rem;
   line-height: 1.5;
-  color: #dddbf0;
+  color: var(--h-lit-2);
   text-wrap: pretty;
 }
 .ship p[data-bad] {
@@ -501,29 +463,31 @@ li[data-kind="laptop"] .stand {
   padding: 0;
 }
 .strata > li {
-  border-top: 1px solid rgb(214 210 255 / 0.2);
-  background: rgb(8 8 24 / calc(0.06 + var(--d) * 0.075));
+  border-top: 1px solid rgb(240 240 255 / 0.12);
 }
 .strata button {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
   gap: 4px 24px;
-  align-items: center;
+  align-items: baseline;
+  align-content: center;
   width: 100%;
-  min-height: 50px;
+  min-height: 64px;
   padding: 0 var(--side);
   border: 0;
   background: none;
-  font-size: 1.125rem;
-  letter-spacing: -0.015em;
+  font-size: var(--t-sub, clamp(1.125rem, 1.05rem + 0.3vw, 1.375rem));
+  font-weight: 510;
+  letter-spacing: -0.017em;
   text-align: left;
   transition: background-color 180ms ease;
 }
 .strata button code {
   font-family: var(--font-mono);
   font-size: 0.875rem;
+  font-weight: 400;
   letter-spacing: 0;
-  color: #c6c4e2;
+  color: rgb(240 240 248 / 0.64);
 }
 .strata button:focus-visible {
   outline-offset: -3px;
@@ -534,7 +498,7 @@ li[data-kind="laptop"] .stand {
   }
 }
 .strata .pre {
-  padding: 2px var(--side) 20px;
+  padding: 2px var(--side) 26px;
 }
 
 /* ---- Narrower: the screens become a strip to walk along ---------------------------- */
@@ -560,12 +524,6 @@ li[data-kind="laptop"] .stand {
   .slab {
     grid-template-columns: minmax(0, 1fr);
   }
-  .deep {
-    grid-template-columns: minmax(0, 1.36fr) minmax(0, 1fr);
-  }
-  .deep h3 {
-    grid-column: 1;
-  }
   .slab {
     gap: 14px;
   }
@@ -584,11 +542,6 @@ li[data-kind="laptop"] .stand {
   }
 }
 @media (max-width: 760px) {
-  .root {
-    padding-top: 48px;
-  }
-  .intro,
-  .deep,
   .rule {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -616,10 +569,6 @@ li[data-kind="laptop"] .stand {
   .screens > li {
     width: min(300px, 82vw);
   }
-  .root .label {
-    margin-top: 10px;
-    letter-spacing: 0.02em;
-  }
   .screens > li[data-kind="phone"] {
     width: 208px;
   }
@@ -638,14 +587,10 @@ li[data-kind="laptop"] .stand {
     justify-content: flex-start;
     gap: 10px 13px;
   }
-  .fields > div {
-    padding-left: 9px;
-  }
   .fields dt {
     font-size: 0.8125rem;
   }
   .fields dd {
-  font-variant-numeric: tabular-nums;
     font-size: 1rem;
     white-space: normal;
     line-height: 1.2;
@@ -656,9 +601,6 @@ li[data-kind="laptop"] .stand {
   .last button {
     min-height: 44px;
     flex: none;
-  }
-  .deep {
-    padding: 22px var(--side) 14px;
   }
   .code {
     margin: 0 calc(var(--side) * -0.5);
@@ -677,8 +619,8 @@ li[data-kind="laptop"] .stand {
     font-size: 0.75rem;
   }
   .strata button {
-    min-height: 45px;
-    font-size: 1rem;
+    min-height: 56px;
+    font-size: 1.0625rem;
   }
   /* The path is named again by the page it opens. */
   .strata button code {
