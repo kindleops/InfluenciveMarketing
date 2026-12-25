@@ -1,15 +1,12 @@
 /*
- * Last month, twice (Twice.tsx). A near black room with one spine down the
- * middle. Each rib is a window onto the same sky, which is why a long wait
- * is a warm one: the sky does not move, the rib only opens further into it.
- * Coral is the instrument's one data colour and means something went wrong.
+ * Last month, twice (Twice.tsx). A dark room with one spine down the middle.
+ * Each rib is a window onto the same sky, which is why a long wait is a warm
+ * one: the sky does not move, the rib only opens further into it. Coral is
+ * the instrument's one data colour and means something went wrong.
  */
 .root {
   --ease: cubic-bezier(0.3, 0.7, 0.1, 1);
   --bad: #ff9a80;
-  position: relative;
-  overflow: clip;
-  background: #0b0b0f;
   font-variant-numeric: tabular-nums;
 }
 .root :where(ol, ul, dl, dd, p) {
@@ -25,52 +22,14 @@
   clip-path: inset(50%);
   white-space: nowrap;
 }
-.stage {
-  position: relative;
-  padding: clamp(80px, 9vw, 144px) 0 clamp(72px, 8vw, 120px);
-  color: var(--env-ink);
-  /* Evening light behind the heading and in from the edges; the spine stays dark enough to read. */
-  background:
-    radial-gradient(34% 380px at 103% 40px, rgb(var(--env-3) / 0.62), transparent 100%),
-    radial-gradient(70% 620px at 84% -40px, rgb(var(--env-1) / 0.95), transparent 100%),
-    radial-gradient(30% 760px at -4% 62%, rgb(var(--env-1) / 0.7), transparent 100%),
-    radial-gradient(24% 460px at -5% 100%, rgb(var(--env-3) / 0.44), transparent 100%),
-    radial-gradient(34% 700px at 104% 82%, rgb(var(--env-1) / 0.66), transparent 100%),
-    linear-gradient(180deg, #0b0b0f 0%, #0f1024 32%, #0d0e1e 100%);
-}
-/* The page's own edge and width, where it names them. */
-.wrap {
-  --inset: var(--edge, clamp(16px, 3vw, 48px));
-  position: relative;
-  width: min(var(--k-wide, 1400px), 100% - 2 * var(--inset));
-  margin-inline: auto;
-}
 .head {
   display: grid;
-  grid-template-columns: minmax(0, 7fr) minmax(0, 4.4fr);
-  gap: 28px clamp(32px, 6vw, 96px);
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: 1.25rem var(--gap);
   align-items: end;
 }
-.h2 {
-  font-size: clamp(3rem, 1.2rem + 7vw, 8rem);
-  font-weight: 540;
-  line-height: 0.92;
-  letter-spacing: -0.056em;
-}
-.h2 span {
-  color: inherit;
-}
-.lead {
-  font-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
-  line-height: 1.5;
-  text-wrap: pretty;
-  color: rgb(244 245 247 / 0.95);
-}
 .root .example {
-  margin-top: 14px;
-  font-size: 0.8125rem;
-  line-height: 1.5;
-  color: rgb(244 245 247 / 0.72);
+  margin-top: 0.75rem;
 }
 
 /* ---- The rules beside the month --------------------------------------------- */
@@ -78,7 +37,7 @@
   --mid: 268px;
   --word: 112px;
   display: grid;
-  grid-template-columns: 372px minmax(0, 1fr);
+  grid-template-columns: 404px minmax(0, 1fr);
   column-gap: clamp(40px, 4.4vw, 72px);
   align-items: start;
   margin-top: clamp(44px, 4.6vw, 72px);
@@ -86,13 +45,6 @@
 .panel {
   position: sticky;
   top: 84px;
-}
-.panel h3,
-.titles h3 {
-  font-size: 2rem;
-  font-weight: 540;
-  line-height: 1;
-  letter-spacing: -0.04em;
 }
 .rules {
   margin-top: 18px;
@@ -102,8 +54,8 @@
   grid-template-columns: minmax(0, 1fr) auto;
   column-gap: 12px;
   align-items: baseline;
-  padding: 11px 0 9px;
-  border-top: 1px solid rgb(255 255 255 / 0.14);
+  padding: 12px 0 14px;
+  border-top: 1px solid var(--line);
 }
 .rule > p:first-child {
   font-size: 1rem;
@@ -114,23 +66,29 @@
   font-size: 0.875rem;
   color: rgb(244 245 247 / 0.72);
 }
-.opts {
+.opts.opts {
   grid-column: 1 / -1;
   display: flex;
-  flex-wrap: wrap;
-  gap: 2px;
-  margin: 3px 0 0 -11px;
+  justify-self: start;
+  margin: 8px 0 0;
+  padding: 3px;
+}
+/* The words are of very different lengths, so the bead is the word's own and does not slide. */
+.opts.opts::before {
+  display: none;
 }
 .opts label {
   position: relative;
   display: inline-flex;
   align-items: center;
-  min-height: 32px;
-  padding: 0 11px;
+  justify-content: center;
+  min-height: 34px;
+  padding: 0 13px;
   border-radius: 99px;
-  font-size: 0.9375rem;
+  font-size: 0.875rem;
+  font-weight: 520;
   white-space: nowrap;
-  color: rgb(244 245 247 / 0.7);
+  color: var(--ink-2);
   cursor: pointer;
 }
 .opts input {
@@ -143,22 +101,17 @@
   cursor: pointer;
 }
 .opts label:has(:checked) {
-  color: var(--env-ink);
-  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.36);
-}
-.opts label:has(:checked):not([data-today]) {
-  font-weight: 560;
-  color: #12132a;
-  background: rgb(var(--env-5));
-  box-shadow: none;
+  color: var(--ctl-bead-ink);
+  background: var(--ctl-bead);
+  box-shadow: var(--ctl-seat);
 }
 .opts label:has(:focus-visible) {
-  outline: 2px solid rgb(var(--env-accent));
+  outline: 2px solid var(--focus);
   outline-offset: 2px;
 }
 @media (hover: hover) {
   .opts label:not(:has(:checked)):hover {
-    color: var(--env-ink);
+    color: var(--ink);
   }
 }
 .count {
@@ -167,7 +120,7 @@
   gap: 6px 28px;
   align-items: baseline;
   padding-top: 18px;
-  border-top: 1px solid rgb(255 255 255 / 0.14);
+  border-top: 1px solid var(--line);
 }
 .count p:nth-child(-n + 2) {
   display: flex;
@@ -176,7 +129,7 @@
   font-size: 1rem;
 }
 .count b {
-  font-size: 3.5rem;
+  font-size: 4.5rem;
   font-weight: 540;
   line-height: 1;
   letter-spacing: -0.05em;
@@ -213,6 +166,7 @@
   align-items: baseline;
 }
 .titles h3:first-child {
+  max-width: none;
   text-align: right;
 }
 .titles p {
@@ -235,7 +189,7 @@
   gap: 4px 16px;
   margin-top: 12px;
   padding: 5px 0;
-  border-block: 1px solid rgb(255 255 255 / 0.14);
+  border-block: 1px solid var(--line);
   font-size: 1.0625rem;
 }
 .root .acts {
@@ -585,7 +539,7 @@
   align-items: start;
   margin: 0 -10px;
   padding: 18px 10px 30px;
-  background: #0d0e1c;
+  background: #121218;
 }
 .raw {
   grid-column: 2;
@@ -658,14 +612,8 @@
 .what {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 48px clamp(40px, 8vw, 128px);
+  gap: 48px clamp(28px, 3vw, 48px);
   margin-top: clamp(56px, 6vw, 88px);
-}
-.trouble h3 {
-  font-size: clamp(1.5rem, 1.1rem + 1.1vw, 2.125rem);
-  font-weight: 540;
-  line-height: 1.08;
-  letter-spacing: -0.036em;
 }
 .trouble ul {
   margin-top: 18px;
@@ -714,96 +662,51 @@
 }
 
 /* ---- The change, written down -------------------------------------------------------- */
-.note {
-  position: relative;
-  color: #121219;
-  background:
-    radial-gradient(60% 80% at 4% 100%, rgb(var(--env-3)), transparent 70%),
-    radial-gradient(70% 80% at 100% 0%, rgb(var(--env-2)), transparent 70%),
-    rgb(var(--env-0));
-}
-.noteIn {
-  display: grid;
-  grid-template-columns: minmax(0, 4.2fr) minmax(0, 7fr);
-  gap: 40px clamp(40px, 6vw, 96px);
-  align-items: start;
-  width: min(var(--k-wide, 1240px), 100% - 2 * var(--edge, clamp(20px, 3.5vw, 60px)));
-  margin-inline: auto;
-  padding: clamp(72px, 8vw, 128px) 0;
-}
-.noteHead h3 {
-  font-size: clamp(2.125rem, 1.2rem + 2.8vw, 3.75rem);
-  font-weight: 540;
-  line-height: 1;
-  letter-spacing: -0.046em;
-  text-wrap: balance;
-}
-.noteHead {
-  position: sticky;
-  top: 128px;
-}
-.root .noteHead p {
-  max-width: 36ch;
-  margin-top: 20px;
-  font-size: 1.0625rem;
-  line-height: 1.52;
-  color: rgb(18 18 25 / 0.8);
-}
-.paper {
-  padding: clamp(24px, 3.4vw, 52px);
-  border-radius: 4px;
-  background: #fdfcff;
-  box-shadow: 0 40px 90px -40px rgb(58 56 120 / 0.55);
+.diff {
+  margin-top: clamp(1.75rem, 1.2rem + 2vw, 3.25rem);
+  border-top: 1px solid var(--line);
 }
 .diff li {
-  padding: 14px 0 16px;
-  border-bottom: 1px solid rgb(18 18 25 / 0.14);
-}
-.diff li:first-child {
-  padding-top: 0;
-}
-.diff li > span,
-.paper dt {
-  font-size: 0.875rem;
-  color: rgb(18 18 25 / 0.72);
-}
-.root .diff p {
-  margin-top: 3px;
-  font-size: clamp(1.25rem, 1rem + 0.9vw, 1.75rem);
-  line-height: 1.16;
-  letter-spacing: -0.03em;
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: 0.2rem var(--gap);
+  align-items: baseline;
+  padding: clamp(0.85rem, 1.3vw, 1.2rem) 0;
+  border-bottom: 1px solid var(--line);
 }
 .diff del {
-  margin-right: 10px;
-  color: rgb(18 18 25 / 0.62);
+  margin-right: 0.6em;
+  color: var(--ink-3);
   text-decoration-thickness: 1.5px;
 }
 .diff ins {
-  font-weight: 560;
   text-decoration: none;
 }
-.none {
-  font-size: 1.375rem;
-  letter-spacing: -0.02em;
+.root .none {
+  padding: 1.2rem 0;
+  border-bottom: 1px solid var(--line);
 }
 .root .moved {
-  margin: 20px 0 28px;
-  font-size: 1.0625rem;
-  line-height: 1.5;
+  margin-top: 1.5rem;
 }
-.paper dl {
+.root .facts {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 18px 32px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.25rem var(--gap);
+  margin-top: clamp(1.75rem, 1.2rem + 1.6vw, 2.75rem);
 }
-.paper dd {
-  margin-top: 3px;
+.facts dt {
+  color: var(--ink-3);
+  font-size: var(--t-small);
+}
+.facts dd {
+  margin-top: 0.2rem;
   line-height: 1.45;
   text-wrap: pretty;
 }
 
 /* ---- Narrower: the rules go under the month and stay with it ------------------------------ */
-@media (min-width: 1101px) and (max-width: 1340px) {
+@media (min-width: 68.8125em) and (max-width: 83.75em) {
   .field {
     --mid: 254px;
     --word: 104px;
@@ -815,7 +718,7 @@
     white-space: nowrap;
   }
 }
-@media (min-width: 1101px) and (max-height: 780px) {
+@media (min-width: 68.8125em) and (max-height: 48.75em) {
   .panel h3 {
     display: none;
   }
@@ -829,12 +732,12 @@
     font-size: 2.5rem;
   }
 }
-@media (max-width: 1340px) {
+@media (max-width: 83.75em) {
   .raw .full {
     display: block;
   }
 }
-@media (max-width: 1100px) {
+@media (max-width: 68.75em) {
   .field {
     --mid: 256px;
     --word: 104px;
@@ -842,19 +745,15 @@
     flex-direction: column;
     align-items: stretch;
   }
-  /* Here the heading reaches the light. */
-  .h2 span {
-    color: inherit;
-  }
   .panel {
     order: 2;
     top: auto;
     bottom: 0;
     z-index: 3;
-    margin: 0 calc(-1 * var(--inset));
-    padding: 12px var(--inset) calc(14px + env(safe-area-inset-bottom, 0px));
-    background: #16172e;
-    box-shadow: inset 0 1px rgb(255 255 255 / 0.2);
+    margin: 0 calc(-1 * var(--edge));
+    padding: 12px var(--edge) calc(14px + env(safe-area-inset-bottom, 0px));
+    background: #15151c;
+    box-shadow: inset 0 1px rgb(255 255 255 / 0.16);
   }
   .panel h3 {
     display: none;
@@ -887,9 +786,9 @@
   .rules {
     display: flex;
     gap: 24px;
-    margin: 8px calc(-1 * var(--inset)) 0;
-    padding: 0 var(--inset);
-    scroll-padding: 0 var(--inset);
+    margin: 8px calc(-1 * var(--edge)) 0;
+    padding: 0 var(--edge);
+    scroll-padding: 0 var(--edge);
     overflow-x: auto;
     overscroll-behavior-x: contain;
     scroll-snap-type: x mandatory;
@@ -898,7 +797,7 @@
   .rule {
     /* The rule is read in full; what it is today gives way beside it. */
     grid-template-columns: auto minmax(0, 1fr);
-    flex: 0 0 min(352px, 100vw - 2 * var(--inset) - 18px);
+    flex: 0 0 min(352px, 100vw - 2 * var(--edge) - 18px);
     align-content: start;
     padding: 7px 0 0;
     scroll-snap-align: start;
@@ -925,25 +824,14 @@
   .rows details {
     scroll-margin: 90px 0 200px;
   }
-  .head,
-  .noteIn {
-    grid-template-columns: 1fr;
+  .head {
+    grid-template-columns: minmax(0, 1fr);
   }
-  .noteHead {
-    position: static;
+  .facts.facts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
-@media (max-width: 700px) {
-  .stage {
-    padding: 34px 0 0;
-    /* The same light, kept to the corner: the heading runs the whole width here. */
-    background:
-      radial-gradient(44% 96px at 104% 0, rgb(var(--env-3) / 0.5), transparent 100%),
-      radial-gradient(120% 460px at 90% -30px, rgb(var(--env-1) / 0.8), transparent 100%),
-      radial-gradient(40% 760px at -10% 62%, rgb(var(--env-1) / 0.52), transparent 100%),
-      radial-gradient(40% 700px at 110% 88%, rgb(var(--env-1) / 0.48), transparent 100%),
-      linear-gradient(180deg, #0b0b0f 0%, #0f1024 32%, #0d0e1e 100%);
-  }
+@media (max-width: 43.75em) {
   .field {
     --word: 94px;
     margin-top: 18px;
@@ -1099,9 +987,6 @@
   .root .more {
     display: block;
   }
-  .trouble h3 {
-    font-size: 1.375rem;
-  }
   .trouble ul {
     margin-top: 8px;
   }
@@ -1113,51 +998,27 @@
   .root .trouble b {
     font-size: 1.25rem;
   }
-  .noteIn {
-    gap: 16px;
-    padding: 30px 0 24px;
+  .diff li {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 0.65rem 0 0.75rem;
   }
-  .root .noteHead p {
-    margin-top: 8px;
-    font-size: 1rem;
-    line-height: 1.42;
-  }
-  .paper {
-    padding: 0;
-    background: none;
-    box-shadow: none;
-  }
-  .diff li,
-  .diff li:first-child {
-    padding: 5px 0 7px;
-  }
-  .diff li > span,
-  .paper dt {
-    line-height: 1.25;
-  }
-  .root .diff p {
-    margin-top: 1px;
-    font-size: 1.125rem;
-  }
-  .root .moved {
-    margin: 12px 0;
-    font-size: 1rem;
-    line-height: 1.4;
-  }
-  .paper dl {
-    grid-template-columns: 0.8fr 1.2fr;
-    gap: 10px 20px;
-  }
-  .paper dd {
-    margin-top: 1px;
+  .facts dt,
+  .facts dd {
     font-size: 0.9375rem;
-    line-height: 1.35;
+    line-height: 1.38;
   }
 }
 
-@media (max-width: 700px) {
+@media (max-width: 43.75em) {
   .label {
     font-size: 0.8125rem;
+  }
+}
+
+/* The narrowest phones: today's rule goes under its question rather than be cut short. */
+@media (max-width: 23.4375em) {
+  .rule {
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 

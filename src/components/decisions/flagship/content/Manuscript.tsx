@@ -1,6 +1,11 @@
 "use client";
 
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
+import { Choice } from "@/components/optic/controls";
+import c from "@/components/optic/controls.module.css";
+import o from "@/components/optic/optic.module.css";
+import { Button } from "@/components/ui/Button";
+import env from "../../material/environments.module.css";
 import { ENOUGH, MINUTES, START, finished, got, held, left, linesOf, marksOn, minuteOf, nameOf, put, reads, stageOf, type State, type View } from "./model";
 import { Figure } from "./Figure";
 import { glide, steady } from "../web/glide";
@@ -42,7 +47,7 @@ export function Manuscript({ piece: p }: { piece: Piece }) {
   const mins = left(p, st);
   const why = held(p, st);
   const marks = marksOn(p, st);
-  const cut = st.view === "piece" ? null : p.cuts.find((c) => c.key === st.view)!;
+  const cut = st.view === "piece" ? null : p.cuts.find((x) => x.key === st.view)!;
   const uses = linesOf(p, st, st.view);
   const common = p.draft.filter((d) => !d.own).length;
 
@@ -130,7 +135,7 @@ export function Manuscript({ piece: p }: { piece: Piece }) {
               {mins}
             </p>
           ) : null}
-          <p ref={hand} tabIndex={-1} className={s.head} aria-live="polite" data-testid="hand">
+          <p ref={hand} tabIndex={-1} className={`${o.title} ${s.head}`} aria-live="polite" data-testid="hand">
             {stage === "interview" ? <span className={s.hide}>{mins} </span> : null}
             {head}
           </p>
@@ -141,35 +146,34 @@ export function Manuscript({ piece: p }: { piece: Piece }) {
               ))}
             </span>
           ) : null}
-          <p className={s.text}>{text}</p>
+          <p className={`${o.body} ${s.text}`}>{text}</p>
         </div>
 
         <div className={s.do}>
           {stage === "draft" || stage === "tried" ? (
-            <fieldset className={s.names}>
+            <fieldset className={`${c.choices} ${s.names}`}>
               <legend>On the byline</legend>
               {[p.business, ...p.rivals].map((n, i) => (
-                <label key={n}>
-                  <input type="radio" name="byline" checked={st.name === i} onChange={() => go({ name: i as State["name"], tried: st.tried || i > 0 })} />
-                  <span>{n}</span>
-                </label>
+                <Choice key={n} name="byline" checked={st.name === i} onChange={() => go({ name: i as State["name"], tried: st.tried || i > 0 })}>
+                  {n}
+                </Choice>
               ))}
             </fieldset>
           ) : null}
           {stage === "tried" ? (
-            <button type="button" className={s.main} onClick={() => go({ struck: true, name: 0 }, true)}>
+            <Button size="lg" className={s.main} onClick={() => go({ struck: true, name: 0 }, true)}>
               Strike them
-            </button>
+            </Button>
           ) : null}
           {stage === "interview" ? (
-            <button type="button" className={s.main} aria-disabled={!!why} onClick={() => !why && go({ written: true }, true)}>
+            <Button size="lg" className={s.main} aria-disabled={!!why} onClick={() => !why && go({ written: true }, true)}>
               Write it up
-            </button>
+            </Button>
           ) : null}
           {stage === "check" ? (
-            <button type="button" className={s.main} aria-disabled={!!why || signing} onClick={sign}>
+            <Button size="lg" className={s.main} aria-disabled={!!why || signing} onClick={sign}>
               {signing ? `With the ${p.signer}` : "Send it to be signed"}
-            </button>
+            </Button>
           ) : null}
           {(stage === "interview" || stage === "check") && (why || answers.length >= ENOUGH) ? (
             <p className={s.why} role="status">
@@ -177,13 +181,12 @@ export function Manuscript({ piece: p }: { piece: Piece }) {
             </p>
           ) : null}
           {stage === "out" ? (
-            <fieldset className={s.names} data-big="">
+            <fieldset className={`${c.choices} ${s.names}`} data-views="">
               <legend>Read it as</legend>
-              {[{ key: "piece" as View, name: "The article" }, ...p.cuts].map((c) => (
-                <label key={c.key}>
-                  <input type="radio" name="view" checked={st.view === c.key} onChange={() => go({ view: c.key })} />
-                  <span>{c.name}</span>
-                </label>
+              {[{ key: "piece" as View, name: "The article" }, ...p.cuts].map((v) => (
+                <Choice key={v.key} name="view" checked={st.view === v.key} onChange={() => go({ view: v.key })}>
+                  {v.name}
+                </Choice>
               ))}
             </fieldset>
           ) : null}
@@ -207,7 +210,7 @@ export function Manuscript({ piece: p }: { piece: Piece }) {
         </div>
       </div>
 
-      <div className={s.sheet} data-testid="sheet">
+      <div className={`${env.porcelain} ${s.sheet}`} data-testid="sheet">
         <Row show={stage === "out" && (!cut || cut.key === "talk")} keep={false} className={s.plate}>
           <Figure figure={p.figure} />
         </Row>
@@ -222,9 +225,9 @@ export function Manuscript({ piece: p }: { piece: Piece }) {
           </p>
         </div>
 
-        {p.cuts.map((c) => (
-          <Row key={c.key} show={cut === c} className={s.new}>
-            <p>{c.open}</p>
+        {p.cuts.map((x) => (
+          <Row key={x.key} show={cut === x} className={s.new}>
+            <p>{x.open}</p>
           </Row>
         ))}
         {p.draft.slice(0, 3).map((d) => (
@@ -241,9 +244,9 @@ export function Manuscript({ piece: p }: { piece: Piece }) {
         {p.draft.slice(4).map((d) => (
           <DraftRow key={d.id} text={d.text} name={name} st={st} />
         ))}
-        {p.cuts.map((c) => (
-          <Row key={c.key} show={cut === c} className={s.new}>
-            <p>{c.close}</p>
+        {p.cuts.map((x) => (
+          <Row key={x.key} show={cut === x} className={s.new}>
+            <p>{x.close}</p>
           </Row>
         ))}
         <Row show={stage === "out" && !cut} className={s.after}>
@@ -292,22 +295,22 @@ function GapRow({ p, g, st, n, shown, ask, mark }: { p: Piece; g: Gap; st: State
   const real = st.asked.includes(`${g.id}.real`);
   const easy = st.asked.includes(`${g.id}.easy`);
   const mins = left(p, st);
-  const c = g.real.check;
-  const open = stage === "check" && c && real;
+  const check = g.real.check;
+  const open = stage === "check" && check && real;
   // Which of the two is offered first changes from gap to gap, so the order gives nothing away.
   const both = n % 2 ? (["real", "easy"] as const) : (["easy", "real"] as const);
   let words: ReactNode = reads(g, st);
   if (open) {
-    const [a, b] = g.real.gives.split(c.was);
+    const [a, b] = g.real.gives.split(check.was);
     words = (
       <>
         {a}
         {st.marks[g.id] ? (
           <>
-            <del className={s.fix}>{c.was}</del> <ins className={s.ins}>{c.now}</ins>
+            <del className={s.fix}>{check.was}</del> <ins className={s.ins}>{check.now}</ins>
           </>
         ) : (
-          <mark className={s.doubt}>{c.was}</mark>
+          <mark className={s.doubt}>{check.was}</mark>
         )}
         {b}
       </>
@@ -317,7 +320,7 @@ function GapRow({ p, g, st, n, shown, ask, mark }: { p: Piece; g: Gap; st: State
     `The ${p.expert}, ${minuteOf(p, st, g.id) === 0 ? "at the start" : `${minuteOf(p, st, g.id)} minutes in`}.`
   ) : open ? (
     <>
-      <span>{c.why}</span>
+      <span>{check.why}</span>
       <span className={s.pair} role="group" aria-label="The checker’s mark">
         <button type="button" aria-pressed={st.marks[g.id] === true} onClick={() => mark(true)}>
           Correct it
@@ -328,7 +331,7 @@ function GapRow({ p, g, st, n, shown, ask, mark }: { p: Piece; g: Gap; st: State
       </span>
     </>
   ) : st.view === "piece" ? (
-    `${c ? "Corrected. " : ""}${g.real.backed}.`
+    `${check ? "Corrected. " : ""}${g.real.backed}.`
   ) : null;
   return (
     <>

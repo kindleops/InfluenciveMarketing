@@ -1,6 +1,9 @@
 "use client";
 
 import { memo, useCallback, useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from "react";
+import c from "@/components/optic/controls.module.css";
+import { Room } from "@/components/optic/Optic";
+import o from "@/components/optic/optic.module.css";
 import env from "../../material/environments.module.css";
 import { Note } from "./Note";
 import { draft, replay, today } from "./replay";
@@ -13,7 +16,7 @@ const ORDER: readonly Kind[] = ["lost", "merged", "refused", "wrong", "twice", "
 const tally = (o: readonly Outcome[]) => o.filter(good).length;
 
 /** Both halves of the month, and the rules above each. */
-export function Replay({ month, head }: { month: Month; head: ReactNode }) {
+export function Replay({ id, month, head }: { id: string; month: Month; head: ReactNode }) {
   const was = useMemo(() => replay(month, today(month)), [month]);
   const [choice, setChoice] = useState<readonly number[]>(() => draft(month));
   // The right half as it is being played: rows above `n` are the new month, below it the last one.
@@ -122,23 +125,23 @@ export function Replay({ month, head }: { month: Month; head: ReactNode }) {
 
   return (
     <>
-      <div className={`${env.nightfall} ${s.stage}`}>
-        <div className={s.wrap}>
+      <Room id={id} aria-labelledby="twice-title" tight className={`${env.nightfall} ${s.root}`}>
+        <div className={o.wrap}>
           {head}
           <div className={s.field}>
             {/* The rules and the count stay in view: a column beside the month, or a panel under it on a narrow screen. */}
             <div className={s.panel} data-panel="">
-              <h3 id="t-rules">The rules</h3>
+              <h3 id="t-rules" className={o.title}>The rules</h3>
               <div className={s.rules}>
                 {month.rules.map((r, i) => (
                   <div key={r.key} className={s.rule} data-changed={choice[i] !== r.today || undefined}>
                     <p id={`q-${r.key}`}>{r.name}</p>
                     <p className={s.was}>Today: {r.options[r.today]}</p>
-                    <div className={s.opts} role="radiogroup" aria-labelledby={`t-draft q-${r.key}`}>
-                      {r.options.map((o, j) => (
-                        <label key={o} data-today={j === r.today || undefined}>
+                    <div className={`${c.segments} ${s.opts}`} role="radiogroup" aria-labelledby={`t-draft q-${r.key}`}>
+                      {r.options.map((x, j) => (
+                        <label key={x}>
                           <input type="radio" name={`${month.id}-${r.key}`} value={`${r.key}-${j}`} checked={choice[i] === j} onChange={() => set(choice.map((c, k) => (k === i ? j : c)))} />
-                          <span>{o}</span>
+                          <span>{x}</span>
                         </label>
                       ))}
                     </div>
@@ -162,12 +165,12 @@ export function Replay({ month, head }: { month: Month; head: ReactNode }) {
 
             <div className={s.body}>
               <div className={s.titles}>
-                <h3 id="t-today">Today</h3>
+                <h3 id="t-today" className={o.title}>Today</h3>
                 <p>
                   {month.business}
                   <span>{month.line}</span>
                 </p>
-                <h3 id="t-draft">The draft</h3>
+                <h3 id="t-draft" className={o.title}>The draft</h3>
               </div>
               <p className={s.says}>
                 <span data-says="">{says}</span>{" "}
@@ -230,7 +233,7 @@ export function Replay({ month, head }: { month: Month; head: ReactNode }) {
             </div>
           </div>
         </div>
-      </div>
+      </Room>
       <Note month={month} choice={choice} was={was} now={run.next} />
     </>
   );
@@ -356,7 +359,7 @@ function Trouble({ month, side, out, mark, onMark }: { month: Month; side: Side;
   const found = ORDER.map((kind) => ({ kind, n: out.filter((o) => o.kind === kind).length })).filter((x) => x.n && month.trouble[x.kind]);
   return (
     <div className={s.trouble} data-side={side}>
-      <h3>{side === "today" ? "What went wrong last month" : "What would still go wrong"}</h3>
+      <h3 className={o.title}>{side === "today" ? "What went wrong last month" : "What would still go wrong"}</h3>
       {found.length ? (
         <ul role="list">
           {found.map(({ kind, n }) => {

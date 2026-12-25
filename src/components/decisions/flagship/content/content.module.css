@@ -1,55 +1,34 @@
 /*
- * The manuscript (Content.tsx, Manuscript.tsx): one article set large on
- * porcelain, with an editor's margin on its left and the lines' own notes on
- * its right. Two inks belong to the instrument: the editor's vermilion and
- * the violet of anything new. A line that leaves closes up in place.
+ * The manuscript (Content.tsx, Manuscript.tsx): one article on a sheet of
+ * porcelain paper that lies on the page's own ground and runs off its right
+ * edge; the editor's words and controls stand on the ground to its left, the
+ * lines' own notes in the paper's margin. Two inks belong to the paper: the
+ * editor's vermilion and the violet of anything new. A line that leaves
+ * closes up in place.
  */
 .root {
-  --red: #b0331a;
-  --new: #4b3f96;
   --ease: cubic-bezier(0.3, 0.9, 0.2, 1);
-  --side: max(var(--k-gutter, 24px), calc((100% - var(--k-wide, 1328px)) / 2));
-  position: relative;
-  padding: clamp(80px, 9vw, 144px) var(--side) clamp(48px, 5vw, 80px);
+  --left: max(var(--edge), calc((100% - var(--wide)) / 2));
   overflow: clip;
-  color: var(--env-ink);
-  background:
-    radial-gradient(60% 900px at 100% 0%, rgb(var(--env-3) / 0.6), transparent 72%),
-    radial-gradient(56% 1000px at 0% 46%, rgb(var(--env-2) / 0.62), transparent 74%),
-    var(--env-page);
 }
 .intro {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: end;
-  justify-content: space-between;
-  gap: 20px 40px;
+  display: grid;
+  gap: 1.1rem var(--gap);
 }
-.h2 {
-  max-width: 10.5em;
-  margin: 0;
-  font-size: clamp(2.5rem, 1.3rem + 4.4vw, 5.25rem);
-  font-weight: 520;
-  letter-spacing: -0.05em;
-  line-height: 0.96;
-  text-wrap: balance;
+.intro h2 {
+  max-width: 15ch;
 }
-.h2 em {
-  font-style: normal;
-  color: inherit;
-}
-.lead {
-  max-width: 21em;
-  margin: 0 0 6px;
-  font-size: clamp(1rem, 0.95rem + 0.22vw, 1.125rem);
-  line-height: 1.55;
-  color: var(--env-ink-2);
-  text-wrap: pretty;
+@media (min-width: 60em) {
+  .intro {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    align-items: end;
+  }
+  .intro p {
+    margin-bottom: 0.35em;
+  }
 }
 .label {
-  margin: 28px 0 0;
-  font-size: 0.8125rem;
-  color: var(--env-ink-2);
+  padding-top: 1.75rem;
 }
 .hide {
   position: absolute;
@@ -64,10 +43,11 @@
   overflow-anchor: none;
   display: grid;
   /* The space over the sheet is a little more than where a step lands, so the heading is out of sight when it does. */
-  --over: clamp(88px, 6.4vw, 96px);
-  grid-template-columns: 304px minmax(0, 1fr);
-  gap: 0 clamp(40px, 4.6vw, 76px);
+  --over: clamp(72px, 6vw, 88px);
+  grid-template-columns: 19.5rem minmax(0, 1fr);
+  gap: 0 clamp(2.5rem, 4vw, 4rem);
   margin-top: var(--over);
+  padding-left: var(--left);
   scroll-margin-top: calc(var(--over) - 6px - var(--header-h) - var(--space-5));
 }
 .desk p,
@@ -80,162 +60,105 @@
 /* ---- The editor's margin --------------------------------------------------------- */
 .hand {
   position: sticky;
-  top: 112px;
+  top: calc(var(--header-h) + 2.5rem);
   align-self: start;
   display: grid;
-  gap: 26px;
-  padding-top: 10px;
+  gap: 1.75rem;
+  padding-top: 0.6rem;
 }
-.head {
-  font-size: 1.8125rem;
-  font-weight: 540;
-  letter-spacing: -0.035em;
-  line-height: 1.14;
-  text-wrap: balance;
+/* The keyboard is sent here after a step; it is a place to read on, not a control. */
+.desk .head.head:focus-visible {
   outline: none;
 }
-.mins {
-  margin: -26px 0 -6px -6px !important;
-  font-family: var(--font-newsreader);
-  font-size: 9.5rem;
-  font-weight: 360;
-  font-variant-numeric: lining-nums;
+.desk .mins {
+  margin: -0.12em 0 0 -0.06em;
+  color: var(--ink);
+  font-size: 8.5rem;
+  font-weight: 440;
+  font-variant-numeric: tabular-nums;
   letter-spacing: -0.07em;
   line-height: 0.95;
 }
 .ticks {
   display: flex;
   justify-content: space-between;
-  margin: 14px 0 2px;
+  margin: 1.1rem 0 0.2rem;
 }
 .ticks i {
   width: 1.5px;
   height: 18px;
-  background: var(--env-ink);
+  background: var(--ink);
   transform-origin: 0 100%;
   transition:
     transform 500ms var(--ease),
-    background-color 300ms ease;
+    opacity 300ms ease;
 }
 .ticks i:nth-child(5n + 1) {
   height: 26px;
   margin-top: -8px;
 }
 .ticks i[data-gone] {
-  background: rgb(18 18 25 / 0.25);
+  opacity: 0.3;
   transform: scaleY(0.3);
 }
-.text {
-  margin-top: 10px !important;
-  font-size: 1.125rem;
-  line-height: 1.5;
-  color: var(--env-ink-2);
-  text-wrap: pretty;
+.desk .text {
+  margin-top: 0.7rem;
 }
 .do {
   display: grid;
+  gap: 1.25rem;
   justify-items: start;
-  gap: 14px;
+}
+.names {
+  width: 100%;
 }
 .names legend {
-  margin-bottom: 4px;
+  margin-bottom: 0.75rem;
   padding: 0;
-  font-size: 1rem;
-  color: var(--env-ink-2);
+  color: var(--ink-3);
+  font-size: var(--t-small);
 }
-.names label {
-  position: relative;
-  display: block;
-  width: fit-content;
-  cursor: pointer;
+.names > label {
+  min-height: 54px;
+  padding-block: 0.6rem;
 }
-.names input {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  margin: 0;
-  opacity: 0;
-  cursor: pointer;
+.names > label:last-child {
+  border-bottom: 1px solid var(--line);
 }
-.names span {
-  display: block;
-  padding: 7px 0;
+/* The three companies sign in their own face. */
+.names:not([data-views]) > label > span {
   font-family: var(--font-newsreader);
-  font-size: 1.6875rem;
-  letter-spacing: -0.02em;
-  line-height: 1.25;
-  color: var(--env-ink-2);
-  background: linear-gradient(var(--red), var(--red)) 0 calc(100% - 7px) / 0 1.5px no-repeat;
-  transition:
-    background-size 420ms var(--ease),
-    color 200ms ease;
-}
-.names label:hover span,
-.names input:checked + span {
-  color: var(--env-ink);
-}
-.names input:checked + span {
-  background-size: 100% 1.5px;
-}
-.names[data-big] span {
-  padding: 6px 0;
-  font-size: 1.875rem;
-}
-.names input:focus-visible + span {
-  outline: 2px solid rgb(var(--env-accent));
-  outline-offset: 2px;
-  border-radius: 3px;
+  font-size: 1.5rem;
 }
 .main {
-  height: 50px;
-  padding: 0 24px;
-  border: 0;
-  border-radius: 25px;
-  font: inherit;
-  font-size: 1.0625rem;
-  font-weight: 540;
-  color: #fbf8ff;
-  background: linear-gradient(180deg, #34325c, #1c1b36);
-  box-shadow:
-    inset 0 1px 0 rgb(255 255 255 / 0.28),
-    0 18px 30px -16px rgb(30 28 70 / 0.7);
-  cursor: pointer;
+  transition: opacity 300ms ease;
 }
 .main[aria-disabled="true"] {
-  color: var(--env-ink-2);
-  background: rgb(18 18 45 / 0.09);
-  box-shadow: none;
+  opacity: 0.42;
   cursor: default;
 }
 .why {
-  font-size: 1.0625rem;
+  color: var(--ink-2);
+  font-size: var(--t-body);
   line-height: 1.45;
-  color: var(--env-ink-2);
 }
 .skip {
   display: flex;
   flex-wrap: wrap;
-  gap: 0 20px;
+  gap: 0 1.4rem;
 }
 .skip button {
-  height: 44px;
-  padding: 0;
-  border: 0;
-  font: inherit;
-  font-size: 1.0625rem;
-  color: var(--env-ink-2);
-  background: none;
+  min-height: 44px;
+  color: var(--ink-2);
+  font-size: var(--t-body);
   text-decoration: underline;
-  text-decoration-color: rgb(18 18 25 / 0.3);
-  text-underline-offset: 4px;
-  cursor: pointer;
+  text-decoration-color: color-mix(in oklab, currentColor 38%, transparent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.28em;
 }
 .skip button:hover {
-  color: var(--env-ink);
+  color: var(--ink);
 }
-.main:focus-visible,
-.skip button:focus-visible,
 .asks button:focus-visible,
 .pair button:focus-visible {
   outline: 2px solid rgb(var(--env-accent));
@@ -244,10 +167,30 @@
 
 /* ---- The article -------------------------------------------------------------------- */
 .sheet {
-  --note: 256px;
-  --gap: clamp(28px, 3.4vw, 56px);
+  --red: #b0331a;
+  --new: #4b3f96;
+  --note: 15rem;
+  --gap: clamp(28px, 3.2vw, 52px);
+  position: relative;
   min-height: 640px;
+  padding: clamp(2.5rem, 4.6vw, 4.5rem) max(var(--edge), min(8vw, 9rem)) clamp(3rem, 5vw, 5rem) clamp(2rem, 4.6vw, 4.5rem);
+  border-radius: var(--r-paper) 0 0 var(--r-paper);
+  color: var(--env-ink);
   font-family: var(--font-newsreader);
+  background: linear-gradient(118deg, #fff, #f8f7fb 38%, #edebf3);
+  box-shadow:
+    0 0 0 1px rgb(20 20 50 / 0.05),
+    0 2px 3px rgb(8 8 20 / 0.16),
+    0 30px 60px -24px rgb(8 8 20 / 0.5),
+    0 90px 130px -70px rgb(8 8 20 / 0.55);
+}
+[data-ground="porcelain"] .sheet {
+  background: linear-gradient(118deg, #fff, #fbfafd 60%, #f5f4f9);
+  box-shadow:
+    0 0 0 1px rgb(40 40 90 / 0.05),
+    0 1px 2px rgb(40 40 90 / 0.1),
+    0 30px 60px -30px rgb(44 44 92 / 0.34),
+    0 90px 130px -70px rgb(44 44 92 / 0.4);
 }
 .top {
   max-width: calc(100% - var(--note) - var(--gap));
@@ -575,14 +518,15 @@ del.struck {
   grid-template-columns: minmax(0, 1fr) calc(var(--note) * 0.5);
 }
 
-@media (max-width: 1100px) {
+@media (max-width: 68.75em) {
   .desk {
-    grid-template-columns: 236px minmax(0, 1fr);
-    gap: 0 34px;
+    grid-template-columns: 15rem minmax(0, 1fr);
+    gap: 0 2rem;
   }
   .sheet {
     --note: 0px;
     --gap: 0px;
+    padding-inline: 2rem var(--edge);
   }
   .clip.clip {
     grid-template-columns: minmax(0, 1fr);
@@ -602,23 +546,29 @@ del.struck {
     padding: 9px 0;
   }
 }
-@media (max-width: 767px) {
+/* On a phone the desk is one column: what the editor sees, the choice, then the sheet from edge to edge. */
+@media (max-width: 47.9375em) {
   .desk {
+    --over: 4.5rem;
     display: flex;
     flex-direction: column;
+    padding-left: 0;
   }
   .hand {
     display: contents;
   }
   .say {
     order: 1;
-    margin-bottom: 34px;
+    margin: 0 var(--edge) 1.5rem;
   }
   .sheet {
     order: 2;
     display: flex;
     flex-direction: column;
     min-height: 0;
+    margin-inline: 0.5rem;
+    padding: 2rem calc(var(--edge) - 0.5rem) 2.25rem;
+    border-radius: var(--r-paper);
   }
   /* The title first, then the drawing. */
   .top {
@@ -626,9 +576,7 @@ del.struck {
   }
   .do {
     order: 3;
-    margin-top: 28px;
-    padding-top: 22px;
-    border-top: 1px solid var(--env-line);
+    margin: 1.75rem var(--edge) 0;
   }
   /* The minutes stay in sight while the questions are read. */
   .desk[data-stage="interview"] .say {
@@ -640,15 +588,11 @@ del.struck {
   .desk[data-stage="interview"] :is(.ticks, .text) {
     grid-column: 1 / -1;
   }
-  .mins {
-    font-size: 6.5rem;
-    margin: -12px 0 -4px -4px !important;
-  }
-  .head {
-    font-size: 1.5rem;
+  .desk .mins {
+    font-size: 6rem;
   }
   .desk[data-stage="interview"] .head {
-    padding-bottom: 12px;
+    padding-bottom: 0.5rem;
   }
   .line p {
     font-size: 1.375rem;
@@ -660,21 +604,12 @@ del.struck {
   /* The first choice, and the last, belong above the page they change. */
   .desk:is([data-stage="draft"], [data-stage="tried"], [data-stage="out"]) .do {
     order: 1;
-    margin: -8px 0 34px;
-    padding-top: 0;
-    border-top: 0;
+    margin: 0 var(--edge) 1.75rem;
   }
-  .names[data-big] {
+  .names[data-views] {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 0 28px;
-  }
-  .names[data-big] legend {
-    grid-column: 1 / -1;
-  }
-  .names[data-big] span {
-    padding: 8px 0;
-    font-size: 1.5rem;
+    gap: 0 1.5rem;
   }
 }
 @media (prefers-reduced-motion: reduce) {

@@ -1,0 +1,50 @@
+/* The sheet of the first screen (Proof.tsx): it runs off the right and the lower edge. */
+.proof {
+  margin: 0;
+  color: var(--env-ink);
+}
+.sheet {
+  margin-right: calc(-1 * max(var(--edge), (100vw - var(--wide)) / 2));
+  margin-left: clamp(0rem, 12vw, 15rem);
+  height: clamp(17rem, 46vh, 30rem);
+  overflow: hidden;
+  padding: clamp(1.75rem, 4.6vw, 4.5rem) clamp(1.5rem, 5.6vw, 6rem) 0;
+  border-radius: var(--r-paper) 0 0 0;
+  background: linear-gradient(118deg, #fff, #fbfafd 60%, #f3f1f8);
+  box-shadow:
+    0 0 0 1px rgb(40 40 90 / 0.05),
+    0 1px 2px rgb(40 40 90 / 0.12),
+    0 30px 60px -30px rgb(44 44 92 / 0.4);
+  font-family: var(--font-newsreader);
+}
+.title {
+  max-width: 13em;
+  margin: 0;
+  font-size: clamp(2.25rem, 1rem + 5vw, 6rem);
+  font-weight: 420;
+  letter-spacing: -0.04em;
+  line-height: 0.98;
+  text-wrap: balance;
+}
+.text {
+  max-width: 30em;
+  margin: 1.1em 0 0;
+  font-size: clamp(1.25rem, 0.9rem + 1.1vw, 2.125rem);
+  letter-spacing: -0.02em;
+  line-height: 1.36;
+}
+.text + .text {
+  margin-top: 0.5em;
+}
+.out {
+  background: linear-gradient(#b0331a, #b0331a) 0 56% / 100% 2px no-repeat;
+}
+.own {
+  background: linear-gradient(rgb(240 158 122), rgb(240 158 122)) 0 94% / 100% 4px no-repeat;
+}
+@media (max-width: 47.9375em) {
+  .sheet {
+    margin-inline: 0 calc(-1 * var(--edge));
+    height: 21rem;
+  }
+}

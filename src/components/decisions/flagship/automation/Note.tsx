@@ -1,25 +1,32 @@
-import env from "../../material/environments.module.css";
+import { Room } from "@/components/optic/Optic";
+import o from "@/components/optic/optic.module.css";
 import { type Month, type Outcome } from "./types";
 import s from "./twice.module.css";
 
 /** The change, written down: what is different, who owns it, where it starts and how to take it back. */
 export function Note({ month, choice, was, now }: { month: Month; choice: readonly number[]; was: readonly Outcome[]; now: readonly Outcome[] }) {
   const diff = month.rules.map((r, i) => ({ r, to: choice[i]! })).filter(({ r, to }) => to !== r.today);
-  const moved = now.filter((o, i) => o.kind !== was[i]!.kind || o.to !== was[i]!.to).length;
+  const moved = now.filter((x, i) => x.kind !== was[i]!.kind || x.to !== was[i]!.to).length;
+  const facts = [
+    ["Owner", month.owner],
+    ["Starts with", month.first],
+    ["Watched daily", month.watch],
+    ["To undo it", month.undo],
+  ] as const;
   return (
-    <div className={`${env.porcelain} ${s.note}`}>
-      <div className={s.noteIn}>
-        <div className={s.noteHead}>
-          <h3>Before it goes live</h3>
-          <p>The change is written down first, in words the whole office can read. It starts in one place, and it can be taken back.</p>
+    <Room as="div" ground="porcelain" tight className={s.root}>
+      <div className={o.wrap}>
+        <div className={s.head}>
+          <h3 className={o.headline}>Before it goes live</h3>
+          <p className={o.lede}>The change is written down first, in words the whole office can read. It starts in one place, and it can be taken back.</p>
         </div>
-        <div className={s.paper} aria-live="off">
+        <div className={s.diff}>
           {diff.length ? (
-            <ul role="list" className={s.diff}>
+            <ul role="list">
               {diff.map(({ r, to }) => (
                 <li key={r.key}>
-                  <span>{r.name.replace(/\?$/, "")}</span>
-                  <p>
+                  <span className={o.body}>{r.name.replace(/\?$/, "")}</span>
+                  <p className={o.title}>
                     <del>
                       <span className={s.hush}>was </span>
                       {r.options[r.today]}
@@ -33,31 +40,21 @@ export function Note({ month, choice, was, now }: { month: Month; choice: readon
               ))}
             </ul>
           ) : (
-            <p className={s.none}>No change yet. The draft is the same as today.</p>
+            <p className={`${o.title} ${s.none}`}>No change yet. The draft is the same as today.</p>
           )}
-          <p className={s.moved}>
-            {moved ? `${moved} of last month’s ${month.rows.length} ${month.noun[1]} would have ended differently.` : `Every one of last month’s ${month.rows.length} ${month.noun[1]} would have ended the same way.`}
-          </p>
-          <dl>
-            <div>
-              <dt>Owner</dt>
-              <dd>{month.owner}</dd>
-            </div>
-            <div>
-              <dt>Starts with</dt>
-              <dd>{month.first}</dd>
-            </div>
-            <div>
-              <dt>Watched daily</dt>
-              <dd>{month.watch}</dd>
-            </div>
-            <div>
-              <dt>To undo it</dt>
-              <dd>{month.undo}</dd>
-            </div>
-          </dl>
         </div>
+        <p className={`${o.sub} ${s.moved}`}>
+          {moved ? `${moved} of last month’s ${month.rows.length} ${month.noun[1]} would have ended differently.` : `Every one of last month’s ${month.rows.length} ${month.noun[1]} would have ended the same way.`}
+        </p>
+        <dl className={s.facts}>
+          {facts.map(([k, v]) => (
+            <div key={k}>
+              <dt>{k}</dt>
+              <dd>{v}</dd>
+            </div>
+          ))}
+        </dl>
       </div>
-    </div>
+    </Room>
   );
 }

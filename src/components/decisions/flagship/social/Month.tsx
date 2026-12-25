@@ -1,7 +1,9 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import env from "../../material/environments.module.css";
+import { Segments } from "@/components/optic/controls";
+import { Room } from "@/components/optic/Optic";
+import o from "@/components/optic/optic.module.css";
 import { allowed, filler, place as fit, PLACES, SLOTS, type Plan } from "./model";
 import { Crop, JOB, src, WEEK, when } from "./parts";
 import type { Frames, Shoot } from "./types";
@@ -14,14 +16,14 @@ export function Month({ shoot, frames, plan, fresh, onFill, onTake }: { shoot: S
   const [every, setEvery] = useState(false);
   const [sel, setSel] = useState<number | null>(null);
   const extra = useMemo(() => filler(shoot), [shoot]);
-  // A post that has just been put in is the one to look at; otherwise the first open day.
+  // A post that has just been put in is the one to look at; otherwise the first of the month.
   const [seen, setSeen] = useState(fresh);
   if (fresh !== seen) {
     setSeen(fresh);
     setSel(null);
   }
-  const firstOpen = SLOTS.findIndex((_, i) => !plan[i]);
-  const day = sel ?? SLOTS[fresh ?? (firstOpen >= 0 ? firstOpen : 0)]!.day;
+  const firstSet = SLOTS.findIndex((_, i) => plan[i]);
+  const day = sel ?? SLOTS[fresh ?? Math.max(0, firstSet)]!.day;
   const slot = SLOTS.findIndex((x) => x.day === day);
   const good = Object.keys(plan).length;
   const gaps = SLOTS.length - good;
@@ -33,22 +35,22 @@ export function Month({ shoot, frames, plan, fresh, onFill, onTake }: { shoot: S
   const cutOf = (k: string, t: "a" | "b" | "c") => fit(frames, k, t, PLACES.square!);
 
   return (
-    <div className={`${env.nightfall} ${s.month}`} id="month">
-      <div className={`${s.wrap} ${s.monthGrid}`}>
+    <Room as="div" tight className={s.month} id="month">
+      <div className={`${o.wrap} ${s.monthGrid}`}>
         <header>
-          <h3 className={s.h3}>The month it fills</h3>
-          <p className={s.sub}>Three posts a week, and every one was chosen for a reason. A setup may come back, but not within ten days.</p>
-          <fieldset className={s.pace} data-js="">
-            <legend className="sr-only">How often to post</legend>
-            <label>
-              <input type="radio" name="pace" checked={!every} onChange={() => setEvery(false)} />
-              <span>Three a week</span>
-            </label>
-            <label>
-              <input type="radio" name="pace" checked={every} onChange={() => setEvery(true)} />
-              <span>Every day</span>
-            </label>
-          </fieldset>
+          <h3 className={o.headline}>The month it fills</h3>
+          <p className={`${o.lede} ${s.sub}`}>Three posts a week, every one chosen for a reason. A setup may come back, but not within ten days.</p>
+          <div className={s.pace} data-js="">
+            <Segments
+              label="How often to post"
+              options={[
+                { key: "three", label: "Three a week" },
+                { key: "every", label: "Every day" },
+              ]}
+              value={every ? "every" : "three"}
+              onChange={(k) => setEvery(k === "every")}
+            />
+          </div>
           <p className={s.tally} role="status">
             {every ? (
               <>
@@ -67,7 +69,10 @@ export function Month({ shoot, frames, plan, fresh, onFill, onTake }: { shoot: S
         <div className={s.wall} data-every={every || undefined}>
           <div className={s.weekdays} aria-hidden="true">
             {WEEK.map((w) => (
-              <span key={w}>{w.slice(0, 3)}</span>
+              <span key={w}>
+                {w[0]}
+                <i>{w.slice(1, 3)}</i>
+              </span>
             ))}
           </div>
           <ol role="list">
@@ -81,7 +86,9 @@ export function Month({ shoot, frames, plan, fresh, onFill, onTake }: { shoot: S
                   <li key={d} data-idle="">
                     {every && f ? (
                       <button type="button" aria-pressed={day === d} aria-label={`${when(d)}: ${shoot.setups.find((y) => y.key === f.setup)!.name}, again. No job`} onClick={() => setSel(d)}>
-                        <Crop shoot={shoot.id} setup={f.setup} take={f.take} at={cutOf(f.setup, f.take)} small />
+                        <span className={s.pic}>
+                          <Crop shoot={shoot.id} setup={f.setup} take={f.take} at={cutOf(f.setup, f.take)} small />
+                        </span>
                       </button>
                     ) : (
                       <span aria-hidden="true" />
@@ -91,7 +98,11 @@ export function Month({ shoot, frames, plan, fresh, onFill, onTake }: { shoot: S
               return (
                 <li key={d} data-lit={x ? "" : undefined} data-open={x ? undefined : ""} data-fresh={fresh === i || undefined}>
                   <button type="button" aria-pressed={day === d} aria-label={`${when(d)}: ${x ? `${x.name}, to ${JOB[SLOTS[i]!.job].name.toLowerCase()}` : `open. Needs a post to ${JOB[SLOTS[i]!.job].name.toLowerCase()}`}`} onClick={() => setSel(d)}>
-                    {x ? <Crop shoot={shoot.id} setup={x.key} take={x.cover} at={cutOf(x.key, x.cover)} small /> : null}
+                    {x ? (
+                      <span className={s.pic}>
+                        <Crop shoot={shoot.id} setup={x.key} take={x.cover} at={cutOf(x.key, x.cover)} small />
+                      </span>
+                    ) : null}
                     <b aria-hidden="true">{JOB[SLOTS[i]!.job].name}</b>
                   </button>
                 </li>
@@ -105,7 +116,9 @@ export function Month({ shoot, frames, plan, fresh, onFill, onTake }: { shoot: S
           {setup && post ? (
             <>
               <span className={s.detailPic} style={{ aspectRatio: String(feed.ratio) }}>
-                <Crop shoot={shoot.id} setup={setup.key} take={setup.cover} at={fit(frames, setup.key, setup.cover, feed)} alt={setup.alt["abc".indexOf(setup.cover)]} />
+                <span className={s.whole} style={{ aspectRatio: String(feed.ratio) }}>
+                  <Crop shoot={shoot.id} setup={setup.key} take={setup.cover} at={fit(frames, setup.key, setup.cover, feed)} alt={setup.alt["abc".indexOf(setup.cover)]} />
+                </span>
               </span>
               <div>
                 <p className={s.hook}>{post.hook}</p>
@@ -121,7 +134,9 @@ export function Month({ shoot, frames, plan, fresh, onFill, onTake }: { shoot: S
           ) : setup ? (
             <>
               <span className={s.detailPic} style={{ aspectRatio: String(feed.ratio) }}>
-                <Crop shoot={shoot.id} setup={setup.key} take={extra[day]!.take} at={fit(frames, setup.key, extra[day]!.take, feed)} alt="" />
+                <span className={s.whole} style={{ aspectRatio: String(feed.ratio) }}>
+                  <Crop shoot={shoot.id} setup={setup.key} take={extra[day]!.take} at={fit(frames, setup.key, extra[day]!.take, feed)} alt="" />
+                </span>
               </span>
               <div>
                 <p className={s.hook}>{setup.name}, again.</p>
@@ -152,6 +167,6 @@ export function Month({ shoot, frames, plan, fresh, onFill, onTake }: { shoot: S
           )}
         </div>
       </div>
-    </div>
+    </Room>
   );
 }

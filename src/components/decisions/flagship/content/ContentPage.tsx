@@ -1,29 +1,28 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import lower from "@/components/bench/eng/lower.module.css";
-import { RouteHero } from "@/components/heroes/RouteHero";
-import { SERVICE_HERO } from "@/components/heroes/registry";
-import { Page } from "@/components/kit/Kit";
+import { FilmOpening } from "@/components/optic/FilmOpening";
+import { Opening } from "@/components/optic/Opening";
+import { Room } from "@/components/optic/Optic";
+import o from "@/components/optic/optic.module.css";
+import c from "@/components/optic/controls.module.css";
 import { ServicePage } from "@/components/optic/ServicePage";
-import { startHref } from "@/components/optic/service";
-import { ACCENT_TONE, DISCIPLINE_ACCENT, DISCIPLINE_NAME } from "@/seo/accents";
+import { serviceTrail, startHref } from "@/components/optic/service";
+import { photograph } from "@/components/optic/stills";
 import { serviceBySlug } from "@/seo/registry";
-import env from "../../material/environments.module.css";
 import { Content } from "./Content";
+import { Proof } from "./Proof";
 import s from "./contentpage.module.css";
 
 /*
- * /services/content-marketing. The hero, then the manuscript (./Content: one
- * example article, edited in place), then the pages of an issue: the same
- * headline under six names, a contents page for what the work covers, one
- * piece on two calendars (the expert's and ours), and what each kind of
- * piece is judged by. Then the terms and the lower run the service pages
- * share.
+ * /services/content-marketing. The page's own article, photographed on heavy
+ * paper under an editor's pencil; the same article to edit (./Content); one
+ * headline under six names; what a piece asks of the expert; what the work
+ * covers, each part with a line from the example; and how each kind of piece
+ * is judged. The serif sets the articles and nothing else.
  *
- * From the registry entry: title, description and canonical; the Service,
- * BreadcrumbList and FAQPage JSON-LD; the hero's words; the FAQs word for
- * word; related pages, answers, own work and the industry pages; the
- * /start?need= path. The section anchors are the shared template's.
+ * From the registry entry: title, description and canonical, the structured
+ * data, the questions, the links and the /start?need= path (ServicePage).
+ * The section anchors are the shared template's.
  */
 
 const SLUG = "content-marketing";
@@ -103,169 +102,173 @@ const JUDGED: [string, string][] = [
 export function ContentPage() {
   const p = serviceBySlug(SLUG);
   if (!p) notFound();
-  const path = `/services/${p.slug}`;
-  const trail = [
-    { name: "Services", path: "/services" },
-    { name: p.name, path },
-  ];
-  const start = startHref(SLUG);
+  const photo = photograph("content-manuscript");
+  const way = {
+    title: "What your experts know, written for buyers",
+    lead: "Content marketing from short interviews with your own people, placed where buyers read and measured against the pipeline it influences.",
+    trail: serviceTrail(SLUG),
+    href: startHref(SLUG),
+    aside: { label: "Edit the article yourself", href: "#manuscript" },
+  };
 
   return (
     <ServicePage
       slug={SLUG}
       reading={PLAN}
-      close={{ title: "What do your buyers keep asking?", lead: "Send us the question your sales team answers most often. We reply with who we would interview and what we would ask them." }}
+      asks="porcelain"
+      close={{ title: "What do your buyers keep asking?", lead: "Send us the question your sales team answers most often. We reply with who we would interview and what we would ask them.", sun: 40 }}
       opening={
-        <RouteHero
-            id={SERVICE_HERO[SLUG]!}
-            data={{
-              crumbs: trail,
-              eyebrow: `${p.hero.eyebrow} · ${DISCIPLINE_NAME[p.discipline]}`,
-              title: [p.hero.title[0], p.hero.title[1]],
-              lead: p.hero.lead,
-              primary: { label: "Start a project", href: start },
-              secondary: { label: "What’s included", href: "#included" },
-              facts: [
-                { label: "Engagement", value: p.engagement.model },
-                { label: "Timeframe", value: p.engagement.duration },
-              ],
-              tone: ACCENT_TONE[DISCIPLINE_ACCENT[p.discipline]],
-              name: p.name,
-            }}
-          />
+        photo ? (
+          <Opening {...way} {...photo} />
+        ) : (
+          <FilmOpening {...way} light="morning" stage={false} className={s.opening}>
+            <Proof />
+          </FilmOpening>
+        )
       }
     >
-      <Page>
-        <Content />
+      <Content ground="void" />
 
-        <section className={s.problem} id="problem" aria-labelledby="problem-title">
-          <div className={lower.wrap}>
-            <h2 id="problem-title" className={s.say}>
-              {p.problem.heading}
+      <Room id="problem" tight ground="porcelain" aria-labelledby="problem-title">
+        <div className={o.wrap}>
+          <div className={s.top}>
+            <h2 id="problem-title" className={o.headline}>
+              More content rarely fixes a content problem
             </h2>
-            <div className={s.shelf}>
-              <ul role="list" aria-label="Example headlines from invented companies">
-                {SHELF.map(([title, by]) => (
-                  <li key={by}>
-                    <b>{title}</b>
-                    <span>{by}</span>
-                  </li>
-                ))}
-                <li data-own="">
-                  <b>We cut into a nine-year-old roof and wrung water out of it</b>
-                  <span>Tarrowby Roofing</span>
-                </li>
-              </ul>
-              <div className={s.essay}>
-                <p>Most programs publish steadily. Each piece is competent, and it could have come from anyone in the category. Traffic goes up a little. Sales never mentions it.</p>
-                <p>Two things are usually missing. Nothing in the piece comes from your own people, and nobody planned how it would reach a reader.</p>
-                <p>We start with what your experts know, and we plan where each piece is going before it is written.</p>
-              </div>
+            <div className={s.essay}>
+              <p className={o.body}>Most programs publish steadily. Each piece is competent, and it could have come from anyone in the category. Traffic goes up a little. Sales never mentions it.</p>
+              <p className={o.body}>Two things are usually missing. Nothing in the piece comes from your own people, and nobody planned how it would reach a reader. We start with what your experts know, and we plan where each piece is going before it is written.</p>
             </div>
           </div>
-        </section>
+          <ul className={s.shelf} role="list" aria-label="Example headlines from invented companies">
+            {SHELF.map(([title, by]) => (
+              <li key={by}>
+                <b>{title}</b>
+                <span>{by}</span>
+              </li>
+            ))}
+            <li data-own="">
+              <b>We cut into a nine-year-old roof and wrung water out of it</b>
+              <span>Tarrowby Roofing</span>
+            </li>
+          </ul>
+        </div>
+      </Room>
 
-        <section className={`${env.porcelain} ${s.contents}`} id="included" aria-labelledby="included-title">
-          <div className={lower.wrap}>
-            <h2 id="included-title" className={s.masthead}>
-              Contents
-            </h2>
-            <ol className={s.entries} role="list">
-              {CONTENTS.map((c) => (
-                <li key={c.title}>
-                  <h3>{c.title}</h3>
-                  <p>{c.text}</p>
-                  <blockquote>
-                    <p>{c.piece}</p>
-                    <footer>{c.from}</footer>
-                  </blockquote>
-                </li>
-              ))}
-            </ol>
-            <p className={s.fine}>The lines in italics are examples for the invented roofing firm.</p>
+      <Room id="process" tight aria-labelledby="process-title">
+        <div className={o.wrap}>
+          <h2 id="process-title" className={`${o.headline} ${s.asked}`}>
+            What one piece asks of your expert
+          </h2>
+          <ol className={s.lanes} role="list" aria-label="One piece, start to finish">
+            {WEEKS.map((w) => (
+              <li key={w.what} data-who={w.who} style={{ gridColumn: `${w.from + 1} / ${w.to + 1}` }}>
+                <span className={s.bar} />
+                <p>
+                  <b>{w.who === "you" ? "Your expert" : "Us"}</b> <span>{w.what}</span>
+                </p>
+              </li>
+            ))}
+          </ol>
+          <div className={s.columns}>
+            <p className={o.body}>Before the first piece we read what you have already published, look at the search data and listen to recorded sales calls. The question a buyer asks twice is usually the first article.</p>
+            <p className={o.body}>Then we agree on the themes, the formats and the pace, and how each kind of piece will be judged. Turnaround is planned around your experts’ calendars.</p>
+            <p className={o.body}>Every month we report on reading and on pipeline, and we refresh, merge or retire what is no longer doing its job.</p>
           </div>
-        </section>
+        </div>
+      </Room>
 
-        <section className={s.process} id="process" aria-labelledby="process-title">
-          <div className={lower.wrap}>
-            <h2 id="process-title" className={s.say}>
-              Your expert talks. <em>We do the writing.</em>
-            </h2>
-            <ol className={s.lanes} role="list" aria-label="One piece, start to finish">
-              {WEEKS.map((w) => (
-                <li key={w.what} data-who={w.who} style={{ gridColumn: `${w.from + 1} / ${w.to + 1}` }}>
-                  <span className={s.bar} />
-                  <p>
-                    <b>{w.who === "you" ? "Your expert" : "Us"}</b> {w.what}
-                  </p>
-                </li>
-              ))}
-            </ol>
-            <div className={s.columns}>
-              <p>Before the first piece we read what you have already published, look at the search data and listen to recorded sales calls. The question a buyer asks twice is usually the first article.</p>
-              <p>Then we agree on the themes, the formats and the pace, and how each kind of piece will be judged. Turnaround is planned around your experts’ calendars.</p>
-              <p>Every month we report on reading and on pipeline, and we refresh, merge or retire what is no longer doing its job.</p>
-            </div>
-          </div>
-        </section>
+      <Room id="included" tight ground="porcelain" aria-labelledby="included-title">
+        <div className={o.wrap}>
+          <h2 id="included-title" className={o.headline}>
+            What the work covers
+          </h2>
+          <ul className={s.entries} role="list">
+            {CONTENTS.map((e) => (
+              <li key={e.title}>
+                <h3 className={o.title}>{e.title}</h3>
+                <p className={o.body}>{e.text}</p>
+                <blockquote>
+                  <p>{e.piece}</p>
+                  <footer>{e.from}</footer>
+                </blockquote>
+              </li>
+            ))}
+          </ul>
+          <p className={`${o.fine} ${s.note}`}>The lines in the serif are examples for the invented roofing firm.</p>
+        </div>
+      </Room>
 
-        <section className={s.judged} id="measures" aria-labelledby="measures-title">
-          <div className={lower.wrap}>
-            <h2 id="measures-title" className={s.say}>
-              Each kind has its own test.
-            </h2>
-            <dl className={s.tests}>
+      <Room id="measures" tight aria-labelledby="measures-title">
+        <div className={`${o.wrap} ${s.judged}`}>
+          <h2 id="measures-title" className={o.headline}>
+            How each kind of piece is judged
+          </h2>
+          <table className={`${c.table} ${s.tests}`}>
+            <thead className="sr-only">
+              <tr>
+                <th scope="col">
+                  <span>The piece</span>
+                </th>
+                <th scope="col">
+                  <span>What we look at</span>
+                </th>
+              </tr>
+            </thead>
+            <tbody>
               {JUDGED.map(([k, v]) => (
-                <div key={k}>
-                  <dt>{k}</dt>
-                  <dd>{v}</dd>
-                </div>
+                <tr key={k}>
+                  <th scope="row">{k}</th>
+                  <td>{v}</td>
+                </tr>
               ))}
-            </dl>
-          </div>
-        </section>
+            </tbody>
+          </table>
+        </div>
 
-        <section className={s.fit} id="fit" aria-labelledby="fit-title">
-          <div className={`${lower.wrap} ${s.fitGrid}`}>
-            <div>
-              <h2 id="fit-title" className={s.sub}>
-                It suits you if
-              </h2>
-              <ul role="list">
-                <li>Your buyers take a long time to decide.</li>
-                <li>Your people know things that are not yet public.</li>
-                <li>You can lend us an expert for a short interview, regularly.</li>
-                <li>You are ready to connect what people read to your CRM.</li>
-              </ul>
-            </div>
-            <div>
-              <h3 className={s.sub}>It does not if</h3>
-              <ul role="list">
-                <li>You want a high volume of general posts for search.</li>
-                <li>You would rather not publish an opinion.</li>
-                <li>It has to pay for itself within a quarter.</li>
-                <li>
-                  You are still comparing. Read <Link href="/guides/how-to-choose-a-marketing-agency">how to choose the right partner</Link>.
-                </li>
-              </ul>
-            </div>
-            <dl>
-              <div>
-                <dt>Engagement</dt>
-                <dd>{p.engagement.model}</dd>
-              </div>
-              <div>
-                <dt>Timeframe</dt>
-                <dd>{p.engagement.duration}</dd>
-              </div>
-              <div>
-                <dt>Skills involved</dt>
-                <dd>{p.engagement.team}</dd>
-              </div>
-            </dl>
+        <div className={`${o.wrap} ${s.fit}`} id="fit">
+          <div>
+            <h2 id="fit-title" className={o.title}>
+              It suits you if
+            </h2>
+            <ul role="list">
+              <li>Your buyers take a long time to decide.</li>
+              <li>Your people know things that are not yet public.</li>
+              <li>You can lend us an expert for a short interview, regularly.</li>
+              <li>You are ready to connect what people read to your CRM.</li>
+            </ul>
           </div>
-        </section>
-      </Page>
+          <div>
+            <h3 className={o.title}>It does not if</h3>
+            <ul role="list">
+              <li>You want a high volume of general posts for search.</li>
+              <li>You would rather not publish an opinion.</li>
+              <li>It has to pay for itself within a quarter.</li>
+              <li id="related">
+                You are still comparing. Read{" "}
+                <Link href="/guides/how-to-choose-a-marketing-agency" className={o.link}>
+                  how to choose the right partner
+                </Link>
+                .
+              </li>
+            </ul>
+          </div>
+          <dl>
+            {(
+              [
+                ["Engagement", p.engagement.model],
+                ["Timeframe", p.engagement.duration],
+                ["Skills involved", p.engagement.team],
+              ] as const
+            ).map(([k, v]) => (
+              <div key={k}>
+                <dt>{k}</dt>
+                <dd>{v}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      </Room>
     </ServicePage>
   );
 }

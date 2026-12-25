@@ -1,0 +1,190 @@
+/* Every service once, beside one photograph at a time (Services.tsx). */
+.layout {
+  --in: max(var(--edge), calc((100vw - var(--wide)) / 2));
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: start;
+}
+.side {
+  position: sticky;
+  top: 0;
+  grid-column: 2;
+  grid-row: 1;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  height: 100svh;
+}
+.wall {
+  position: relative;
+  overflow: hidden;
+  background: #0b0b12;
+}
+.picture {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+}
+.picture[data-show="before"] {
+  opacity: 1;
+}
+.picture[data-show="now"] {
+  z-index: 1;
+  opacity: 1;
+  transition: opacity 520ms var(--e-fade);
+}
+.picture img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+/* What the service in question does in the film's example system. */
+.pieces {
+  display: grid;
+  min-height: 6.5rem;
+  padding: 1.1rem var(--edge) 1.4rem 1.5rem;
+}
+.pieces p {
+  grid-area: 1 / 1;
+  max-width: 34rem;
+  color: var(--ink-2);
+  line-height: 1.5;
+  text-wrap: pretty;
+  visibility: hidden;
+}
+.pieces b {
+  display: block;
+  color: var(--ink);
+  font-weight: 560;
+}
+.pieces p[data-on] {
+  visibility: visible;
+}
+
+.list {
+  display: grid;
+  gap: clamp(3rem, 2rem + 3vw, 5.5rem);
+  padding: clamp(2.5rem, 1.6rem + 3vw, 5rem) clamp(1.75rem, 3.4vw, 3.5rem) var(--room-tight) var(--in);
+}
+.head p {
+  max-width: 28rem;
+  margin-top: 1rem;
+}
+.list ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 0.75rem;
+  padding-bottom: 1rem;
+}
+.group p {
+  color: var(--ink-2);
+  line-height: 1.4;
+}
+.list li {
+  position: relative;
+  padding: clamp(0.8rem, 1.2vw, 1.15rem) 0 clamp(0.9rem, 1.3vw, 1.25rem);
+  border-top: 1px solid var(--line);
+}
+.name {
+  display: block;
+  color: var(--ink);
+  font-size: clamp(1.75rem, 1rem + 2.1vw, 3rem);
+  font-weight: 500;
+  letter-spacing: -0.042em;
+  line-height: 1.06;
+  text-wrap: balance;
+}
+/* The whole row answers to the link. */
+.name::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+.name:focus-visible {
+  outline: none;
+}
+.name:focus-visible::after {
+  outline: 2px solid var(--focus);
+  outline-offset: 4px;
+}
+.list li p {
+  margin-top: 0.35rem;
+}
+/* The line above the service in question is drawn in ink. */
+.list li::before {
+  content: "";
+  position: absolute;
+  top: -1px;
+  left: 0;
+  width: 100%;
+  height: 1px;
+  background: var(--ink);
+  scale: 0 1;
+  transform-origin: 0 0;
+  transition: scale 700ms var(--e-settle);
+}
+.list li[data-on]::before {
+  scale: 1 1;
+}
+
+/* Upright: the picture stays at the top and the names pass under it. */
+@media (max-width: 61.9375em) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .side {
+    z-index: 2;
+    grid-column: 1;
+    display: block;
+    height: 38svh;
+  }
+  .wall {
+    height: 100%;
+  }
+  .pieces {
+    display: none;
+  }
+  .list {
+    gap: 2.25rem;
+    padding: 1.75rem var(--edge) 3rem;
+  }
+  .group {
+    padding-bottom: 0.75rem;
+  }
+  .group p {
+    font-size: var(--t-small);
+  }
+  .list li {
+    padding: 0.62rem 0 0.72rem;
+  }
+  .name {
+    /* The link reaches under its fact, so that it is as tall as a finger. */
+    padding-bottom: 1.3rem;
+    font-size: 1.5rem;
+    letter-spacing: -0.034em;
+  }
+  .list li p {
+    margin-top: -1.15rem;
+    font-size: var(--t-small);
+    line-height: 1.4;
+  }
+}
+/* Lying down there is no room for it to stay. */
+@media (max-width: 61.9375em) and (max-height: 32em) {
+  .side {
+    position: relative;
+    height: 80svh;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .picture[data-show="now"],
+  .list li::before {
+    transition: none;
+  }
+}

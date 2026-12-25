@@ -1,24 +1,22 @@
 import type { Metadata } from "next";
 import { pageMetadata } from "@/seo/site";
-import { ServiceMap } from "@/components/bench/eng/index/ServiceMap";
+import { type Picture, Services } from "@/components/bench/eng/index/Services";
 import { SystemDemo } from "@/components/bench/eng/index/System";
-import l from "@/components/bench/eng/lower.module.css";
-import x from "@/components/bench/eng/index/index.module.css";
-import { Page } from "@/components/kit/Kit";
 import { FilmOpening } from "@/components/optic/FilmOpening";
-import { Close, Optic } from "@/components/optic/Optic";
+import { Close, Optic, Room } from "@/components/optic/Optic";
+import o from "@/components/optic/optic.module.css";
+import { photograph } from "@/components/optic/stills";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { servicesMenu } from "@/config/navigation";
 import { breadcrumbLd } from "@/seo/jsonld";
 import { allEntries, published } from "@/seo/registry";
 
 /*
- * /services, built to the SEO benchmark's standard. The hero is the three
- * pillars working for one client (a wholesale roaster's portal, the agent
- * that reads its emailed orders, the search that brings the next café),
- * then every service once, by group, each linking to its page, beside a
- * map of that client's system that lights the piece each service built,
- * then the close.
+ * /services. The film is the three pillars working for one client (a
+ * wholesale roaster's portal, the agent that reads its emailed orders, the
+ * search that brings the next café). Then every service once, by group, each
+ * linking to its page, beside the photograph that opens that page; then the
+ * close.
  */
 
 export const metadata: Metadata = pageMetadata({
@@ -55,16 +53,51 @@ const LINES: Record<string, string> = {
   "marketing-analytics": "Settles which number is true",
 };
 
-type Group = { title: string; items: { slug: string; href: string; label: string }[] };
+/* The object that opens each service's page. */
+const OBJECT: Record<string, string> = {
+  "web-app-development": "web-app-dock",
+  "frontend-development": "frontend-button",
+  "web-design": "web-design-caret",
+  "ai-agent-development": "agent-badge",
+  "workflow-automation": "workflow-tube",
+  "custom-ai-development": "custom-ai-binders",
+  seo: "seo-drawer",
+  "local-seo": "local-town",
+  "paid-media": "paid-lightbox",
+  cro: "cro-crowd",
+  "marketing-automation": "automation-pigeonholes",
+  "email-marketing": "email-letters",
+  "social-media": "social-contacts",
+  "content-marketing": "content-manuscript",
+  "marketing-analytics": "analytics-prism",
+};
+/* Three pages have pictures of their own, outside the series. */
+const OWN: Record<string, Picture> = {
+  "backend-development": { tall: "/optic/backend/tall-base", wide: "/optic/backend/wide-base", avif: true },
+  branding: { tall: "/optic/branding/funnel-tall", wide: "/optic/branding/funnel", avif: true },
+  "ai-automation": { tall: "/optic/ai/rest-tall", wide: "/optic/ai/rest-tall", avif: true },
+};
+/* Until the light table is photographed, a frame that was shot on it. */
+const FRAME: Picture = { tall: "/services/social/lamps-row-c", wide: "/services/social/lamps-row-c", avif: false };
 
-function groups(): Group[] {
+function picture(slug: string): Picture | undefined {
+  const p = photograph(OBJECT[slug]);
+  if (p) return { tall: `/optic/still/${p.still}-tall`, wide: `/optic/still/${p.still}-wide`, avif: true };
+  return OWN[slug] ?? (slug === "social-media" ? FRAME : undefined);
+}
+
+function groups() {
   return servicesMenu
     .filter((g) => GROUPS[g.title])
     .map((g) => ({
       title: g.title,
+      line: GROUPS[g.title]!,
       items: g.items
         .filter((i) => i.href.startsWith("/services/") && published.services.some((p) => `/services/${p.slug}` === i.href))
-        .map((i) => ({ slug: i.href.replace("/services/", ""), href: i.href, label: i.label })),
+        .map((i) => {
+          const slug = i.href.replace("/services/", "");
+          return { slug, href: i.href, label: i.label, fact: LINES[slug], picture: picture(slug) };
+        }),
     }));
 }
 
@@ -85,31 +118,26 @@ export default function ServicesPage() {
         <FilmOpening
           id="services-title"
           title={["Build it.", "Automate it.", "Grow it."]}
-          lead="The software your team works in, the automation that takes work off it, and the demand that keeps it busy. One piece or the whole system."
+          lead="The software your team works in, the automation that takes work off it, and the demand that keeps it busy."
           aside={{ label: "Scope it in a few questions", href: "/architect" }}
           href="/start?from=/services"
         >
           <SystemDemo />
         </FilmOpening>
 
-        <Page>
-          <section className={x.all} id="all" aria-labelledby="all-title">
-            <div className={l.wrap}>
-              <div className={x.head}>
-                <h2 id="all-title" className={l.title}>
+        <Room id="all" ground="porcelain" bleed aria-labelledby="all-title">
+          <Services
+            head={
+              <>
+                <h2 id="all-title" className={o.headline}>
                   Every service, by what it does
                 </h2>
-                <p className={x.lead}>Each one stands alone. Together they run on the same data, the way they do for the roaster above.</p>
-              </div>
-              <ServiceMap
-                groups={[
-                  ...all.map((g) => ({ title: g.title, line: GROUPS[g.title], items: g.items.map((i) => ({ ...i, thesis: LINES[i.slug] })) })),
-                  ...(rest.length ? [{ title: "More", line: "Brand, content and lifecycle.", items: rest.map((e) => ({ slug: e.path.replace("/services/", ""), href: e.path, label: e.title })) }] : []),
-                ]}
-              />
-            </div>
-          </section>
-        </Page>
+                <p className={o.body}>Each one stands alone. Together they run on the same data, the way they do for the roaster above.</p>
+              </>
+            }
+            groups={[...all, ...(rest.length ? [{ title: "More", line: "Brand, content and lifecycle.", items: rest.map((e) => ({ slug: e.path.replace("/services/", ""), href: e.path, label: e.title })) }] : [])]}
+          />
+        </Room>
 
         <Close title="Not sure which piece you need?" lead="Tell us what you are building or trying to change. We reply with where we would start." href="/start?from=/services" sun={62} />
       </Optic>

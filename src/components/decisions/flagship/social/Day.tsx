@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
-import env from "../../material/environments.module.css";
+import { Room } from "@/components/optic/Optic";
 import { Bench } from "./Bench";
 import { Month } from "./Month";
 import { allowed, SLOTS, type Plan } from "./model";
@@ -83,10 +83,9 @@ export function Day({ shoot, frames, plan: first, head }: { shoot: Shoot; frames
 
   return (
     <>
-      <div className={`${env.dusk} ${s.open}`}>
-        <div className={s.wrap}>{head}</div>
-      </div>
-      <div className={`${env.porcelain} ${s.table}`} ref={table} data-open={open || undefined}>
+      <Room as="div" ground="porcelain" bleed className={s.lit}>
+        {head}
+        <div className={s.table} ref={table} data-open={open || undefined}>
         {picked ? (
           <Bench
             key={picked.setup}
@@ -120,7 +119,6 @@ export function Day({ shoot, frames, plan: first, head }: { shoot: Shoot; frames
                 </i>
                 no job
               </span>
-              <span data-js="">Pick up any frame.</span>
             </p>
             <ol className={s.strips} role="list">
               {shoot.setups.map((x, i) => {
@@ -160,7 +158,8 @@ export function Day({ shoot, frames, plan: first, head }: { shoot: Shoot; frames
             </ol>
           </div>
         )}
-      </div>
+        </div>
+      </Room>
       <Month shoot={shoot} frames={frames} plan={plan} fresh={fresh} onFill={fill} onTake={take} />
     </>
   );

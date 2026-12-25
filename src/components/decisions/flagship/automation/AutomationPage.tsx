@@ -1,30 +1,29 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import lower from "@/components/bench/eng/lower.module.css";
-import { RouteHero } from "@/components/heroes/RouteHero";
-import { SERVICE_HERO } from "@/components/heroes/registry";
-import { Page } from "@/components/kit/Kit";
+import { FilmOpening } from "@/components/optic/FilmOpening";
+import { Opening } from "@/components/optic/Opening";
+import { Room } from "@/components/optic/Optic";
+import o from "@/components/optic/optic.module.css";
 import { ServicePage } from "@/components/optic/ServicePage";
-import { startHref } from "@/components/optic/service";
-import { ACCENT_TONE, DISCIPLINE_ACCENT, DISCIPLINE_NAME } from "@/seo/accents";
+import { serviceTrail, startHref } from "@/components/optic/service";
+import { photograph } from "@/components/optic/stills";
 import { combosFor, industryBySlug, serviceBySlug } from "@/seo/registry";
-import env from "../../material/environments.module.css";
 import { Ribs, score } from "./Ribs";
 import { Twice } from "./Twice";
 import { monthFor } from "./months";
 import s from "./page.module.css";
 
 /*
- * /services/marketing-automation. The hero, a failure told by its dates, one
- * month played twice (./Twice), what the work covers set as the register a
- * team would keep of its own automations, where a model helps and where a
- * person decides, three other months as doors to the industry pages, how a
- * change is made, who it is for, and the lower run the service pages share.
+ * /services/marketing-automation. A cabinet with a name on every pigeonhole;
+ * one month played twice, under today's rules and under a draft (./Twice);
+ * a failure told by its dates; what the work covers, set as the register a
+ * team would keep of its own automations, with the line between model and
+ * person; three other months as doors to the industry pages; how a change
+ * is made and whom it suits.
  *
- * From the registry entry: title, description and canonical; the Service,
- * BreadcrumbList and FAQPage JSON-LD; the hero's words; the FAQs word for
- * word; related pages, answers, own work and the industry pages; the
- * /start?need= path. The section anchors are the shared template's.
+ * From the registry entry: title, description and canonical, the structured
+ * data, the questions, the links and the /start?need= path (ServicePage).
+ * The section anchors are the shared template's.
  */
 
 const SLUG = "marketing-automation";
@@ -44,16 +43,40 @@ const REGISTER: { title: string; text: string; owner: string }[] = [
   { title: "The map and the alarms", text: "Every automation with its owner and its reason, and an alert when volume drops, errors rise or inquiries stop finding a home.", owner: "Operations" },
 ];
 
+const STEPS = [
+  {
+    title: "Map",
+    text: "We list every workflow, field and handoff, and follow a few real inquiries from the first touch to the sale.",
+    get: "You get the list, with the gaps and the duplicates marked.",
+  },
+  {
+    title: "Design",
+    text: "Sales and marketing agree on the words, the owners and how fast a reply should be. Then we choose what to automate and what to leave alone.",
+    get: "You get the rules on one page.",
+  },
+  {
+    title: "Build and test",
+    text: "We build away from your live system where the platform allows it, try real cases and odd ones, and start in one place with the old way still standing.",
+    get: "You get a replay like the one above, on your own month.",
+  },
+  {
+    title: "Operate",
+    text: "We watch the alarms, read a sample of what the models wrote, and switch off what nobody needs any more.",
+    get: "You get a system your own people can run.",
+  },
+];
+
 export function AutomationPage() {
   const p = serviceBySlug(SLUG);
   if (!p) notFound();
-  const path = `/services/${p.slug}`;
-  const trail = [
-    { name: "Services", path: "/services" },
-    { name: p.name, path },
-  ];
-  const start = startHref(SLUG);
-  const combos = combosFor({ service: SLUG });
+  const photo = photograph("automation-pigeonholes");
+  const way = {
+    title: "Every inquiry finds its person",
+    lead: "Marketing automation and CRM rules that give each inquiry an owner, written so your whole team can read them.",
+    trail: serviceTrail(SLUG),
+    href: startHref(SLUG),
+    aside: { label: "Play last month again", href: "#demo" },
+  };
 
   return (
     <ServicePage
@@ -61,158 +84,139 @@ export function AutomationPage() {
       reading={PLAN}
       close={{ title: "What happened to last month’s inquiries?", lead: "Tell us which rules you have and where inquiries go missing. We reply with what we would try first, and what we would leave alone." }}
       opening={
-        <RouteHero
-            id={SERVICE_HERO[SLUG]!}
-            data={{
-              crumbs: trail,
-              eyebrow: `${p.hero.eyebrow} · ${DISCIPLINE_NAME[p.discipline]}`,
-              title: [p.hero.title[0], p.hero.title[1]],
-              lead: p.hero.lead,
-              primary: { label: "Start a project", href: start },
-              secondary: { label: "What’s included", href: "#included" },
-              facts: [
-                { label: "Engagement", value: p.engagement.model },
-                { label: "Timeframe", value: p.engagement.duration },
-              ],
-              tone: ACCENT_TONE[DISCIPLINE_ACCENT[p.discipline]],
-              name: p.name,
-            }}
-          />
+        photo ? (
+          <Opening {...way} {...photo} />
+        ) : (
+          <FilmOpening {...way} light="morning" stage={false} className={s.opening}>
+            <div className={s.month} role="img" aria-label="One month of inquiries at an invented company, drawn as bars from a line down the middle: to the left how long each one waited under today’s rules, to the right under new ones, where most of the bars are shorter.">
+              <Ribs month={monthFor()} />
+            </div>
+          </FilmOpening>
+        )
       }
     >
-      <Page>
-        <section className={s.problem} id="problem" aria-labelledby="problem-title">
-          <div className={lower.wrap}>
-            <h2 id="problem-title">{p.problem.heading}</h2>
-            <ol className={s.dates}>
-              <li>
-                <b>The 14th</b>
-                <p>Someone tidies a form and renames one field.</p>
-              </li>
-              <li>
-                <b>The 15th</b>
-                <p>The rule that reads that field finds nothing. It does nothing.</p>
-              </li>
-              <li>
-                <b>The 30th</b>
-                <p>Somebody asks why it has been so quiet.</p>
-              </li>
-            </ol>
-            <p className={s.why}>
-              Rules pile up one campaign at a time, until nobody can say what they all do. We treat them the way engineers treat software: written down, owned, tried on real history before they change, and watched afterward.
-            </p>
-          </div>
-        </section>
+      <Twice />
 
-        <Twice />
+      <Room id="problem" tight aria-labelledby="problem-title">
+        <div className={o.wrap}>
+          <h2 id="problem-title" className={o.headline}>
+            How a month goes quiet
+          </h2>
+          <ol className={s.dates} role="list">
+            <li>
+              <b className={o.title}>The 14th</b>
+              <p className={o.body}>Someone tidies a form and renames one field.</p>
+            </li>
+            <li>
+              <b className={o.title}>The 15th</b>
+              <p className={o.body}>The rule that reads that field finds nothing. It does nothing.</p>
+            </li>
+            <li>
+              <b className={o.title}>The 30th</b>
+              <p className={o.body}>Somebody asks why it has been so quiet.</p>
+            </li>
+          </ol>
+          <p className={`${o.lede} ${s.why}`}>
+            Rules pile up one campaign at a time, until nobody can say what they all do. We treat them the way engineers treat software: written down, owned, tried on real history before they change, and watched afterward.
+          </p>
+        </div>
+      </Room>
 
-        <section className={s.register} id="included" aria-labelledby="included-title">
-          <div className={lower.wrap}>
-            <div className={s.registerHead}>
-              <h2 id="included-title">What’s included</h2>
-              <p>Set out the way we leave it with you: every part has a purpose and a person.</p>
-            </div>
-            <table>
-              <thead>
-                <tr>
-                  <th scope="col">Part</th>
-                  <th scope="col">What it does</th>
-                  <th scope="col">Who owns it with you</th>
+      <Room id="included" ground="porcelain" tight aria-labelledby="included-title">
+        <div className={o.wrap}>
+          <h2 id="included-title" className={o.headline}>
+            What the work covers
+          </h2>
+          <table className={s.register}>
+            <thead>
+              <tr>
+                <th scope="col">Part</th>
+                <th scope="col">What it does</th>
+                <th scope="col">Who owns it with you</th>
+              </tr>
+            </thead>
+            <tbody>
+              {REGISTER.map((r) => (
+                <tr key={r.title}>
+                  <th scope="row" className={o.title}>
+                    {r.title}
+                  </th>
+                  <td className={o.body}>{r.text}</td>
+                  <td>{r.owner}</td>
                 </tr>
-              </thead>
-              <tbody>
-                {REGISTER.map((r) => (
-                  <tr key={r.title}>
-                    <th scope="row">{r.title}</th>
-                    <td>{r.text}</td>
-                    <td>{r.owner}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-            <p className={s.watch}>
-              <b>What we watch.</b> {p.measures.map((m) => m.replace(/^AI /, "Model ")).join(". ")}.
-            </p>
-          </div>
-        </section>
-
-        <section className={`${env.dusk} ${s.model}`} aria-labelledby="model-title">
-          <div className={lower.wrap}>
-            <h2 id="model-title">
-              A model can draft. <span>A person signs.</span>
-            </h2>
+              ))}
+            </tbody>
+          </table>
+          <div className={s.line}>
             <div>
-              <h3>Good work for a model</h3>
-              <p>Reading up on a company before a call. Turning a call into notes. Sorting an inquiry by what it asks for. A first draft of the follow-up.</p>
+              <h3 className={o.sub}>Good work for a model</h3>
+              <p className={o.body}>Reading up on a company before a call. Turning a call into notes. Sorting an inquiry by what it asks for. A first draft of the follow-up.</p>
             </div>
             <div>
-              <h3>Never left to a model</h3>
-              <p>Anything a customer will read. Who gets a refund, a discount or an apology. A record that other people rely on. A case it was not sure about.</p>
+              <h3 className={o.sub}>Never left to a model</h3>
+              <p className={o.body}>Anything a customer will read. Who gets a refund, a discount or an apology. A record that other people rely on. A case it was not sure about.</p>
             </div>
-            <p>
-              Each of these steps has a fixed input, a fixed kind of output and a log. <Link href="/services/ai-automation">See how we set the line between the two</Link>.
+            <div>
+              <h3 className={o.sub}>What we watch</h3>
+              <p className={o.body}>{p.measures.map((m) => m.replace(/^AI /, "Model ")).join(". ")}.</p>
+            </div>
+            <p className={o.body}>
+              A model can draft. A person signs. Each step has a fixed input, a fixed kind of output and a log.{" "}
+              <Link href="/services/ai-automation" className={o.link}>
+                See how we set the line between the two
+              </Link>
+              .
             </p>
           </div>
-        </section>
+        </div>
+      </Room>
 
-        <section className={s.months} aria-labelledby="months-title">
-          <div className={lower.wrap}>
-            <h2 id="months-title">Three other months</h2>
-            <p>Drawn from the same replay: today’s rules to the left, a draft to the right. All three businesses are invented.</p>
-          </div>
-          <ul role="list">
-            {combos.map((c) => {
-              const month = monthFor(c.industry);
-              const [a, b] = score(month);
-              return (
-                <li key={c.industry}>
-                  <Link href={`/services/${c.service}/${c.industry}`}>
-                    <Ribs month={month} className={s.ribs} />
-                    <b>{industryBySlug(c.industry)!.name}</b>
-                    <span>{month.business}, an example</span>
-                    <span>
-                      {a} of {month.rows.length} {month.noun[1]} went right. In the draft, {b}.
-                    </span>
-                  </Link>
-                </li>
-              );
-            })}
-          </ul>
-        </section>
+      <Room tight aria-labelledby="months-title">
+        <div className={`${o.wrap} ${s.top}`}>
+          <h2 id="months-title" className={o.headline}>
+            Three other months
+          </h2>
+          <p className={o.body}>Drawn from the same replay: today’s rules to the left, a draft to the right. All three businesses are invented.</p>
+        </div>
+        <ul className={`${o.wrap} ${s.months}`} role="list">
+          {combosFor({ service: SLUG }).map((c) => {
+            const month = monthFor(c.industry);
+            const [a, b] = score(month);
+            return (
+              <li key={c.industry}>
+                <Link href={`/services/${c.service}/${c.industry}`}>
+                  <Ribs month={month} />
+                  <b className={o.title}>{industryBySlug(c.industry)!.name}</b>
+                  <span>{month.business}, an example</span>
+                  <span>
+                    {a} of {month.rows.length} {month.noun[1]} went right. In the draft, {b}.
+                  </span>
+                </Link>
+              </li>
+            );
+          })}
+        </ul>
+      </Room>
 
-        <section className={s.process} id="process" aria-labelledby="process-title">
-          <div className={lower.wrap}>
-            <h2 id="process-title">How a change is made</h2>
-            <ol>
-              <li>
-                <h3>Map</h3>
-                <p>We list every workflow, field and handoff, and follow a few real inquiries from the first touch to the sale.</p>
-                <p>You get the list, with the gaps and the duplicates marked.</p>
+      <Room id="process" ground="porcelain" tight aria-labelledby="process-title">
+        <div className={o.wrap}>
+          <h2 id="process-title" className={o.headline}>
+            How a change is made
+          </h2>
+          <ol className={s.steps} role="list">
+            {STEPS.map((x) => (
+              <li key={x.title}>
+                <h3 className={o.title}>{x.title}</h3>
+                <p className={o.body}>{x.text}</p>
+                <p>{x.get}</p>
               </li>
-              <li>
-                <h3>Design</h3>
-                <p>Sales and marketing agree on the words, the owners and how fast a reply should be. Then we choose what to automate and what to leave alone.</p>
-                <p>You get the rules on one page.</p>
-              </li>
-              <li>
-                <h3>Build and test</h3>
-                <p>We build away from your live system where the platform allows it, try real cases and odd ones, and start in one place with the old way still standing.</p>
-                <p>You get a replay like the one above, on your own month.</p>
-              </li>
-              <li>
-                <h3>Operate</h3>
-                <p>We watch the alarms, read a sample of what the models wrote, and switch off what nobody needs any more.</p>
-                <p>You get a system your own people can run.</p>
-              </li>
-            </ol>
-          </div>
-        </section>
-
-        <section className={s.fit} id="fit" aria-labelledby="fit-title">
-          <div className={lower.wrap}>
-            <h2 id="fit-title">Who it is for</h2>
+            ))}
+          </ol>
+          <div className={s.fit} id="fit">
             <div>
-              <h3>A good fit</h3>
+              <h2 id="fit-title" className={o.sub}>
+                A good fit
+              </h2>
               <ul role="list">
                 {p.fit.for.map((x) => (
                   <li key={x}>{x}</li>
@@ -220,19 +224,23 @@ export function AutomationPage() {
               </ul>
             </div>
             <div>
-              <h3>Not the right fit</h3>
+              <h3 className={o.sub}>Not the right fit</h3>
               <ul role="list">
                 {p.fit.notFor.map((x) => (
                   <li key={x}>{x}</li>
                 ))}
                 <li>
-                  Still comparing? Read <Link href="/guides/how-to-choose-a-marketing-agency">how to choose the right partner</Link>.
+                  Still comparing? Read{" "}
+                  <Link href="/guides/how-to-choose-a-marketing-agency" className={o.link}>
+                    how to choose the right partner
+                  </Link>
+                  .
                 </li>
               </ul>
             </div>
           </div>
-        </section>
-      </Page>
+        </div>
+      </Room>
     </ServicePage>
   );
 }

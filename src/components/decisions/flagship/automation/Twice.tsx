@@ -1,3 +1,4 @@
+import o from "@/components/optic/optic.module.css";
 import { Replay } from "./MonthReplay";
 import { monthFor } from "./months";
 import s from "./twice.module.css";
@@ -18,24 +19,25 @@ import s from "./twice.module.css";
 export function Twice({ industry }: { industry?: string }) {
   const month = monthFor(industry);
   return (
-    <section id={industry ? "flagship" : "demo"} className={s.root} aria-labelledby="twice-title">
+    <>
       <noscript>
         <style>{`.${s.root} [data-js]{display:none!important}.${s.root} [data-put]{display:block!important}.${s.root} [data-shut]{display:grid!important}`}</style>
       </noscript>
       <Replay
+        id={industry ? "flagship" : "demo"}
         month={month}
         head={
           <header className={s.head}>
-            <h2 id="twice-title" className={s.h2}>
-              Last month, <span>twice.</span>
+            <h2 id="twice-title" className={o.headline}>
+              Last month, twice
             </h2>
             <div>
-              <p className={s.lead}>{month.lead}</p>
-              <p className={s.example}>{month.example}</p>
+              <p className={o.lede}>{month.lead}</p>
+              <p className={`${o.fine} ${s.example}`}>{month.example}</p>
             </div>
           </header>
         }
       />
-    </section>
+    </>
   );
 }

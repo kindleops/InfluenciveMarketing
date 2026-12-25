@@ -1,6 +1,10 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState, type CSSProperties, type PointerEvent } from "react";
+import { Choice } from "@/components/optic/controls";
+import c from "@/components/optic/controls.module.css";
+import o from "@/components/optic/optic.module.css";
+import { Button } from "@/components/ui/Button";
 import { allowed, judge, jobsOf, place as fit, PLACES, SLOTS, type Plan, type Verdict } from "./model";
 import { Crop, JOB, src, when } from "./parts";
 import { JOBS, TAKES, type Frames, type Job, type Shoot, type Take } from "./types";
@@ -86,7 +90,7 @@ export function Bench({ shoot, frames, setup: key, first, plan, onBack, onPick, 
           </svg>
           All 24 frames
         </button>
-        <h3 tabIndex={-1} data-bench-title="">
+        <h3 tabIndex={-1} className={o.title} data-bench-title="">
           {setup.name}
         </h3>
         <div className={s.step}>
@@ -114,9 +118,9 @@ export function Bench({ shoot, frames, setup: key, first, plan, onBack, onPick, 
             ))}
           </span>
         </div>
-        <label className={s.slide} data-off={room < 0.01 || undefined}>
+        <label className={`${c.slider} ${s.slide}`} data-off={room < 0.01 || undefined}>
           <span>Slide the crop</span>
-          <input type="range" min={0} max={100} step={1} disabled={room < 0.01} value={room < 0.01 ? 50 : Math.round((cut.x / room) * 100)} onChange={(e) => move((Number(e.target.value) / 100) * room)} aria-valuetext={`${Math.round(cut.x * 100)} of 100 from the left. ${cut.verdict === "private" ? `Shows ${why?.what}.` : SAY[cut.verdict]}`} />
+          <input type="range" style={{ "--p": room < 0.01 ? 0.5 : cut.x / room } as CSSProperties} min={0} max={100} step={1} disabled={room < 0.01} value={room < 0.01 ? 50 : Math.round((cut.x / room) * 100)} onChange={(e) => move((Number(e.target.value) / 100) * room)} aria-valuetext={`${Math.round(cut.x * 100)} of 100 from the left. ${cut.verdict === "private" ? `Shows ${why?.what}.` : SAY[cut.verdict]}`} />
         </label>
         <fieldset className={s.exposures}>
           <legend>Exposure</legend>
@@ -150,13 +154,12 @@ export function Bench({ shoot, frames, setup: key, first, plan, onBack, onPick, 
 
       {/* What it is for. */}
       <div className={s.words}>
-        <fieldset className={s.jobs}>
+        <fieldset className={`${c.choices} ${s.jobs}`}>
           <legend>What is it for?</legend>
           {JOBS.map((j) => (
-            <label key={j} data-none={!setup.posts[j] || undefined}>
-              <input type="radio" name="job" value={j} checked={job === j} onChange={() => setJob(j)} />
-              <span>{JOB[j].name}</span>
-            </label>
+            <Choice key={j} name="job" value={j} data-none={!setup.posts[j] || undefined} checked={job === j} onChange={() => setJob(j)}>
+              {JOB[j].name}
+            </Choice>
           ))}
         </fieldset>
         {post ? (
@@ -177,9 +180,9 @@ export function Bench({ shoot, frames, setup: key, first, plan, onBack, onPick, 
             ) : cut.verdict !== "runs" ? (
               <p className={s.placed}>Find a crop that runs, then put it in the month.</p>
             ) : options.length ? (
-              <button type="button" className={s.put} onClick={() => onPut(key, job)}>
+              <Button className={s.put} onClick={() => onPut(key, job)}>
                 {open != null ? "Put it in the month" : `Swap it in for “${swapped}”`}
-              </button>
+              </Button>
             ) : (
               <p className={s.placed}>This setup is already running within ten days of every slot that wants it.</p>
             )}

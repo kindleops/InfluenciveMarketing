@@ -1,3 +1,5 @@
+import { Room } from "@/components/optic/Optic";
+import o from "@/components/optic/optic.module.css";
 import { Day } from "./Day";
 import { Falloff } from "./Falloff";
 import { Replies } from "./Replies";
@@ -12,7 +14,7 @@ import s from "./social.module.css";
  * cut for the places it will run, round each app's own buttons and round
  * anything that must not be in the picture; it is given a job, or told it has
  * none; and it takes a day in the month. Then the replies underneath, and
- * the point where organic stops.
+ * the point where organic stops. Four rooms, each on its own ground.
  *
  * The pictures are rendered scenes of invented businesses (scripts/shoots).
  * The crops are arithmetic on where things landed in each frame (./model).
@@ -32,19 +34,23 @@ export function SocialShoot({ industry }: { industry?: string }) {
         frames={frames}
         plan={startPlan(shoot)}
         head={
-          <header className={s.head}>
-            <h2 id="shoot-title" className={s.h2}>
-              One day of shooting, <span>cut into a month.</span>
+          <header className={`${o.wrap} ${s.head}`}>
+            <h2 id="shoot-title" className={o.headline}>
+              The contact sheet from one day
             </h2>
             <div>
-              <p className={s.lead}>{shoot.day} Pick up a frame. See where it can run, what it is for, and when it should stay on the table.</p>
-              <p className={s.example}>{shoot.example}</p>
+              <p className={o.lede}>{shoot.day} Pick up a frame to see where it can run, what it is for, and how the day is cut into a month.</p>
+              <p className={`${o.fine} ${s.example}`}>{shoot.example}</p>
             </div>
           </header>
         }
       />
-      <Replies shoot={shoot} frames={frames} />
-      <Falloff shoot={shoot} />
+      <Room as="div" tight ground="porcelain" id="replies">
+        <Replies shoot={shoot} frames={frames} />
+      </Room>
+      <Room as="div" tight id="reach" className={s.falloff}>
+        <Falloff shoot={shoot} />
+      </Room>
     </section>
   );
 }

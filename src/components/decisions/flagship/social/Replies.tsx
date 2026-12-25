@@ -1,7 +1,8 @@
 "use client";
 
-import { useState } from "react";
-import env from "../../material/environments.module.css";
+import { useState, type CSSProperties } from "react";
+import c from "@/components/optic/controls.module.css";
+import o from "@/components/optic/optic.module.css";
 import { place as fit, PLACES } from "./model";
 import { Crop } from "./parts";
 import type { Answer, Frames, Shoot } from "./types";
@@ -20,28 +21,29 @@ export function Replies({ shoot, frames }: { shoot: Shoot; frames: Frames }) {
   const post = x.posts[job]!;
   const [chose, setChose] = useState<Answer[]>(list.map((r) => r.best));
   return (
-    <div className={`${env.porcelain} ${s.replies}`} id="replies">
-      <div className={`${s.wrap} ${s.repliesGrid}`}>
+      <div className={`${o.wrap} ${s.repliesGrid}`}>
         <figure>
           <span className={s.pinned} style={{ aspectRatio: "4 / 5" }}>
-            <Crop shoot={shoot.id} setup={key} take={x.cover} at={fit(frames, key, x.cover, PLACES.feed!)} alt={x.alt["abc".indexOf(x.cover)]} />
+            <span className={s.whole} style={{ aspectRatio: "4 / 5" }}>
+              <Crop shoot={shoot.id} setup={key} take={x.cover} at={fit(frames, key, x.cover, PLACES.feed!)} alt={x.alt["abc".indexOf(x.cover)]} />
+            </span>
           </span>
           <figcaption>
             <b>{post.hook}</b> {post.caption}
           </figcaption>
         </figure>
         <div>
-          <h3 className={s.h3}>Then people answer back</h3>
-          <p className={s.sub}>Posting is half the job. Here is the other half. Choose how to handle each one.</p>
+          <h3 className={o.headline}>Then people answer back</h3>
+          <p className={`${o.lede} ${s.sub}`}>Three comments under one post, and what each way of handling them does.</p>
           <ol className={s.thread} role="list">
             {list.map((r, i) => (
               <li key={r.text}>
                 <blockquote>{r.text}</blockquote>
                 <p className={s.who}>{r.from}</p>
-                <fieldset className={s.ways} data-js="">
+                <fieldset className={`${c.segments} ${s.ways}`} style={{ "--n": WAYS.length, "--at": WAYS.findIndex(([k]) => k === chose[i]) } as CSSProperties} data-js="">
                   <legend className="sr-only">How to handle this comment</legend>
                   {WAYS.map(([k, name]) => (
-                    <label key={k}>
+                    <label key={k} className={c.segment}>
                       <input type="radio" name={`reply-${i}`} value={k} checked={chose[i] === k} onChange={() => setChose((v) => v.map((o, j) => (j === i ? k : o)))} />
                       <span>{name}</span>
                     </label>
@@ -56,6 +58,5 @@ export function Replies({ shoot, frames }: { shoot: Shoot; frames: Frames }) {
           </ol>
         </div>
       </div>
-    </div>
   );
 }

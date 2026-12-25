@@ -1,0 +1,85 @@
+/* Six other days (Days.tsx): photographs at the width of half a screen, and the next one already in sight. */
+.head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 1rem var(--gap);
+  align-items: end;
+}
+.head h2 {
+  grid-column: 1 / -1;
+}
+.head p {
+  max-width: 34rem;
+}
+.hands {
+  display: flex;
+  gap: 0.5rem;
+}
+.row.row {
+  --in: max(var(--edge), calc((100vw - var(--wide)) / 2));
+  display: flex;
+  gap: clamp(0.5rem, 1vw, 1rem);
+  margin: clamp(1.75rem, 1.2rem + 1.8vw, 3rem) 0 0;
+  padding: 0 var(--in) 0.5rem;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-padding-inline: var(--in);
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  list-style: none;
+}
+.row::-webkit-scrollbar {
+  display: none;
+}
+.row li {
+  flex: 0 0 min(43vw, 50rem);
+  scroll-snap-align: start;
+}
+.row a {
+  display: block;
+}
+.row a:focus-visible {
+  outline-offset: -2px;
+}
+.frame {
+  display: block;
+  overflow: hidden;
+  border-radius: var(--r-paper);
+  background: #15141f;
+}
+.frame img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  transition: transform 1400ms var(--e-settle);
+}
+@media (hover: hover) {
+  .row a:hover img {
+    transform: scale(1.03);
+  }
+}
+.row b {
+  display: block;
+  margin-top: 1rem;
+}
+@media (max-width: 47.9375em) {
+  .row li {
+    flex-basis: 82vw;
+  }
+  .frame img {
+    aspect-ratio: 5 / 6;
+  }
+  .hands {
+    display: none;
+  }
+  .head {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (scripting: none) {
+  .hands {
+    visibility: hidden;
+  }
+}
