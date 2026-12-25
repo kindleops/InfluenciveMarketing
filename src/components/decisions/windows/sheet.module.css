@@ -284,6 +284,15 @@
     overflow-wrap: anywhere;
   }
 }
+/* With a card under the window the rows sit closer, so the last of them is whole. */
+@container scene (max-width: 560px) and (max-height: 500px) {
+  .row {
+    min-height: 2.375rem;
+  }
+  .cell {
+    padding-block: 4px;
+  }
+}
 @container scene (max-width: 560px) and (min-height: 540px) {
   .row {
     min-height: 3rem;

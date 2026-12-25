@@ -103,7 +103,9 @@ export function Schedule({
             style={{ ...place(sl.col), gridRow: `${sl.start + 2} / span ${sl.len}`, ...(sl.at !== undefined ? at(sl.at) : {}) }}
             {...(sl.cue && sl.at !== undefined ? cue(sl.at - 240) : {})}
           >
-            <span className={s.slotTitle}>{sl.title}</span>
+            <span className={s.slotTitle} data-wordy={sl.title.length > 20 ? "" : undefined}>
+              {sl.title}
+            </span>
             {sl.sub && sl.len > 1 && <span className={s.slotSub}>{sl.sub}</span>}
           </div>
         ))}

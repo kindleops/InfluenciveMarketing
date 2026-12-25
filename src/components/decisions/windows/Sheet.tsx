@@ -27,6 +27,15 @@ const atSlashes = (v: string): ReactNode =>
       ))
     : v;
 
+/** An address inside a formula wraps after its slashes too. */
+const address = (v: string): ReactNode =>
+  v.split(/(?<=[^\s/]\/)(?=\S)/).map((part, i) => (
+    <Fragment key={i}>
+      {i > 0 && <wbr />}
+      {part}
+    </Fragment>
+  ));
+
 export function Sheet({
   title,
   head,
@@ -119,7 +128,7 @@ export function Sheet({
           <span className={s.fxText}>
             {formulas.map((f, i) => (
               <span key={f.text + i} className={i ? m.swap : undefined} style={i ? at(f.at) : undefined} data-layer={i}>
-                {f.text}
+                {address(f.text)}
               </span>
             ))}
           </span>
