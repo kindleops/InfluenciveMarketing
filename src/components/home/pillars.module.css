@@ -120,7 +120,7 @@
     transform: translateX(5%);
   }
   .print:nth-child(3) picture {
-    transform: translateX(10.5%);
+    transform: translateX(13.5%);
   }
   /* The words take the picture's height, less what stands above them, and the text begins where the picture ends. */
   .moment[data-shot] .words {

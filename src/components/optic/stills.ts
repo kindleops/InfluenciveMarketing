@@ -82,6 +82,10 @@ const SERIES: Record<string, Omit<Photograph, "still">> = {
     light: "night",
     alt: "Three machined parts of a joint a moment before they close, each with its name engraved: Interface in steel, API in pale oak, Data in steel. Warm light stands in the gap between the first two.",
   },
+  "capabilities-gauges": {
+    light: "night",
+    alt: "A walnut case of polished steel gauge blocks in indigo felt, each engraved with a kind of work: Brand, Web, Growth, Paid media, Analytics. The block that says Automation stands out in front of its empty place.",
+  },
   "content-manuscript": {
     light: "morning",
     alt: "Heavy manuscript pages in low morning sun: an article titled “How long does a commercial roof actually last?” with an editor’s pencil corrections, one sentence underlined in peach, the pencil lying beside it.",
