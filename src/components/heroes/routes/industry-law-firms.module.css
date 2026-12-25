@@ -1,11 +1,11 @@
 /* Law firms: ink and bone, one signature blue. A week of calls by the hour. */
 .root {
   --ink: #0b0b0c;
-  --bone: #ece6da;
-  --bone-dim: rgb(236 230 218 / 0.72);
+  --bone: #e6e6eb;
+  --bone-dim: rgb(230 230 235 / 0.72);
   --blue: #4c74ff;
   --blue-text: #9db2ff;
-  --hair: rgb(236 230 218 / 0.14);
+  --hair: rgb(230 230 235 / 0.14);
   --lane: 18px;
   --gap: 4px;
   position: relative;
@@ -140,7 +140,7 @@
 }
 .dark {
   width: calc(var(--w) * 100%);
-  background: repeating-linear-gradient(135deg, rgb(236 230 218 / 0.13) 0 1px, transparent 1px 5px);
+  background: repeating-linear-gradient(135deg, rgb(230 230 235 / 0.13) 0 1px, transparent 1px 5px);
 }
 .live {
   width: calc(var(--w) * 100%);
@@ -161,7 +161,7 @@
 }
 .call[data-vm] {
   background: transparent;
-  box-shadow: inset 0 0 0 1px rgb(236 230 218 / 0.8);
+  box-shadow: inset 0 0 0 1px rgb(230 230 235 / 0.8);
 }
 .root[data-live] .call[data-late] {
   background: var(--blue-text);
@@ -206,13 +206,13 @@
   overflow: visible;
 }
 .funnel polygon {
-  fill: rgb(236 230 218 / 0.07);
-  stroke: rgb(236 230 218 / 0.35);
+  fill: rgb(230 230 235 / 0.07);
+  stroke: rgb(230 230 235 / 0.35);
   stroke-width: 1;
   vector-effect: non-scaling-stroke;
 }
 .funnel line {
-  stroke: rgb(236 230 218 / 0.5);
+  stroke: rgb(230 230 235 / 0.5);
   stroke-width: 1;
   vector-effect: non-scaling-stroke;
 }
@@ -292,7 +292,7 @@
   box-shadow: inset 0 0 0 1px var(--bone);
 }
 .legend [data-k="d"] {
-  background: repeating-linear-gradient(135deg, rgb(236 230 218 / 0.5) 0 1px, transparent 1px 3px);
+  background: repeating-linear-gradient(135deg, rgb(230 230 235 / 0.5) 0 1px, transparent 1px 3px);
 }
 .toggle {
   display: inline-flex;
@@ -303,11 +303,11 @@
   font-size: 0.9rem;
   color: var(--bone);
   border-radius: 999px;
-  box-shadow: inset 0 0 0 1px rgb(236 230 218 / 0.3);
+  box-shadow: inset 0 0 0 1px rgb(230 230 235 / 0.3);
   transition: box-shadow var(--dur-ui) var(--ease-soft);
 }
 .toggle:hover {
-  box-shadow: inset 0 0 0 1px rgb(236 230 218 / 0.6);
+  box-shadow: inset 0 0 0 1px rgb(230 230 235 / 0.6);
 }
 .toggle:focus-visible {
   outline: 2px solid var(--blue-text);
@@ -318,7 +318,7 @@
   width: 2.1rem;
   height: 1.2rem;
   border-radius: 999px;
-  background: rgb(236 230 218 / 0.18);
+  background: rgb(230 230 235 / 0.18);
   transition: background-color 300ms var(--ease-soft);
 }
 .switch::after {

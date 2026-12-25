@@ -15,11 +15,11 @@
 }
 /* Named with its element, so the paper keeps its own corner inside the frame in any load order. */
 div.sheet {
-  --ink: #191612;
-  --ink-2: #47413a;
-  --ink-3: #5f584d;
-  --paper: #f3efe6;
-  --proof: #fffdf8;
+  --ink: #161618;
+  --ink-2: #424245;
+  --ink-3: #59585d;
+  --paper: #efeff3;
+  --proof: #fdfdff;
   --verm: #a7351c;
   --grid: rgb(167 53 28 / 0.05);
   --grid-line: rgb(167 53 28 / 0.34);
@@ -30,15 +30,15 @@ div.sheet {
   --text-secondary: var(--ink-2);
   --text-muted: var(--ink-3);
   --text-faint: #8d8476;
-  --border-default: rgb(25 22 18 / 0.28);
-  --border-strong: rgb(25 22 18 / 0.5);
+  --border-default: rgb(22 22 24 / 0.28);
+  --border-strong: rgb(22 22 24 / 0.5);
   position: relative;
   max-width: 1600px;
   margin-inline: auto;
   padding: 1.1rem clamp(1.25rem, 0.5rem + 2.4vw, 2.75rem) 2rem;
   border-radius: 3px;
   background:
-    linear-gradient(90deg, rgb(25 22 18 / 0.035) 1px, transparent 1px) 0 0 / calc(100% / 12) 100%,
+    linear-gradient(90deg, rgb(22 22 24 / 0.035) 1px, transparent 1px) 0 0 / calc(100% / 12) 100%,
     var(--paper);
   color: var(--ink);
   box-shadow: 0 30px 80px -40px rgb(0 0 0 / 0.8);
@@ -51,7 +51,7 @@ div.sheet {
   align-items: center;
   gap: 1rem;
   padding-bottom: 0.7rem;
-  border-bottom: 1px solid rgb(25 22 18 / 0.22);
+  border-bottom: 1px solid rgb(22 22 24 / 0.22);
   font-family: var(--font-mono);
   font-size: 0.68rem;
   letter-spacing: 0.1em;
@@ -139,8 +139,8 @@ div.sheet {
   height: var(--ph);
   background: var(--proof);
   box-shadow:
-    0 0 0 1px rgb(25 22 18 / 0.1),
-    0 18px 30px -22px rgb(25 22 18 / 0.45);
+    0 0 0 1px rgb(22 22 24 / 0.1),
+    0 18px 30px -22px rgb(22 22 24 / 0.45);
 }
 /* crop marks, set off the corners as on a printed proof */
 .paper::before,
@@ -260,7 +260,7 @@ div.sheet {
   align-items: center;
   justify-content: space-between;
   height: 96px;
-  border-bottom: 1px solid #e4ded2;
+  border-bottom: 1px solid #dedee3;
   font-size: 18px;
 }
 .nav b {
@@ -297,7 +297,7 @@ div.sheet {
   margin-top: 96px;
   background:
     radial-gradient(60% 46% at 50% 100%, #ead9bd 0 99%, transparent 100%),
-    linear-gradient(90deg, transparent 0 18%, rgb(25 22 18 / 0.12) 18% 19%, transparent 19% 81%, rgb(25 22 18 / 0.12) 81% 82%, transparent 82%),
+    linear-gradient(90deg, transparent 0 18%, rgb(22 22 24 / 0.12) 18% 19%, transparent 19% 81%, rgb(22 22 24 / 0.12) 81% 82%, transparent 82%),
     linear-gradient(180deg, #c8b293, #9b8061 70%, #6f5a43);
 }
 .para {
@@ -309,7 +309,7 @@ div.sheet {
 .para i,
 .feat i {
   height: 14px;
-  background: #d8d1c4;
+  background: #d2d1d6;
 }
 .para i:last-child,
 .feat i:last-child {
@@ -383,7 +383,7 @@ div.sheet {
   justify-content: flex-end;
   gap: 1.1rem;
   padding-left: clamp(0rem, -1rem + 1.6vw, 1.25rem);
-  border-left: 1px solid rgb(25 22 18 / 0.18);
+  border-left: 1px solid rgb(22 22 24 / 0.18);
 }
 .notesLabel {
   font-family: var(--font-mono);
@@ -521,7 +521,7 @@ div.sheet {
     gap: 0.9rem;
     padding: 1rem 0 0;
     border-left: 0;
-    border-top: 1px solid rgb(25 22 18 / 0.18);
+    border-top: 1px solid rgb(22 22 24 / 0.18);
   }
   /* the lead's serif loads late: keep the actions above it so a re-wrap moves nothing */
   .notes .ctas {

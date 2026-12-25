@@ -75,7 +75,7 @@
   transition: color 320ms var(--p-ease) calc(var(--i) * 230ms + 120ms);
 }
 .answer .by {
-  color: rgb(252 251 248 / 0.72);
+  color: rgb(251 251 252 / 0.72);
 }
 .answer .label {
   color: var(--p-paper);

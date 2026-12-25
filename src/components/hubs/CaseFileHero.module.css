@@ -5,21 +5,21 @@
  * along the foot. One family for every case study.
  */
 .root {
-  --wall: #141312;
-  --ink: #191816;
-  --ink-2: #3a3833;
-  --ink-3: #5a574f;
-  --sheet: #efede7;
-  --line: rgb(25 24 22 / 0.18);
+  --wall: #131314;
+  --ink: #181819;
+  --ink-2: #38383a;
+  --ink-3: #57575a;
+  --sheet: #ededef;
+  --line: rgb(24 24 25 / 0.18);
   --stampInk: #2f4fd6;
   /* The shared controls read these, so they turn to ink on the sheet. */
-  --light: #191816;
-  --text-inverse: #efede7;
-  --text-primary: #191816;
-  --text-secondary: #3a3833;
-  --text-muted: #5a574f;
-  --text-faint: #6b675e;
-  --border-default: rgb(25 24 22 / 0.3);
+  --light: #181819;
+  --text-inverse: #ededef;
+  --text-primary: #181819;
+  --text-secondary: #38383a;
+  --text-muted: #57575a;
+  --text-faint: #67676b;
+  --border-default: rgb(24 24 25 / 0.3);
   position: relative;
   isolation: isolate;
   padding: calc(var(--header-h) + clamp(1.25rem, 3vh, 2rem)) 0 clamp(1.5rem, 4vh, 3rem);
@@ -78,7 +78,7 @@
   border-radius: 0 6px 6px 6px;
   color: var(--ink);
   background:
-    repeating-linear-gradient(0deg, rgb(25 24 22 / 0.025) 0 1px, transparent 1px 28px),
+    repeating-linear-gradient(0deg, rgb(24 24 25 / 0.025) 0 1px, transparent 1px 28px),
     var(--sheet);
   box-shadow:
     0 1px 0 rgb(255 255 255 / 0.6) inset,
@@ -102,7 +102,7 @@
   line-height: 0.8;
   letter-spacing: -0.04em;
   color: transparent;
-  -webkit-text-stroke: 1px rgb(25 24 22 / 0.22);
+  -webkit-text-stroke: 1px rgb(24 24 25 / 0.22);
   pointer-events: none;
   user-select: none;
 }

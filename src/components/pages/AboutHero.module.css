@@ -3,9 +3,9 @@
  * page uses, with one rule under it and one paragraph under the rule.
  */
 .hero {
-  --ink: #ecebe6;
-  --ink-2: rgb(236 235 230 / 0.78);
-  --ink-3: rgb(236 235 230 / 0.66);
+  --ink: #ebebed;
+  --ink-2: rgb(235 235 237 / 0.78);
+  --ink-3: rgb(235 235 237 / 0.66);
   position: relative;
   isolation: isolate;
   overflow: clip;
@@ -60,7 +60,7 @@
   position: relative;
   height: 1px;
   margin-top: clamp(1.75rem, 1rem + 2.2vw, 3rem);
-  background: linear-gradient(90deg, rgb(236 235 230 / 0.7), rgb(236 235 230 / 0.18) 60%, transparent);
+  background: linear-gradient(90deg, rgb(235 235 237 / 0.7), rgb(235 235 237 / 0.18) 60%, transparent);
   transform-origin: 0 50%;
   animation: ab-draw 1800ms var(--ease-out) 200ms both;
 }

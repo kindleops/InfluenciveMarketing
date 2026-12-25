@@ -24,7 +24,7 @@
   background: #fff;
   box-shadow:
     0 0 0 1px rgb(21 22 26 / 0.12),
-    0 10px 24px -16px rgb(20 16 8 / 0.45);
+    0 10px 24px -16px rgb(16 16 19 / 0.45);
   transition:
     box-shadow 360ms var(--ease),
     transform 360ms var(--ease);
@@ -51,16 +51,16 @@
   height: 52%;
   box-shadow:
     0 0 0 1px rgb(21 22 26 / 0.12),
-    0 24px 46px -22px rgb(20 16 8 / 0.55),
-    -10px 0 26px -18px rgb(20 16 8 / 0.3);
+    0 24px 46px -22px rgb(16 16 19 / 0.55),
+    -10px 0 26px -18px rgb(16 16 19 / 0.3);
 }
 .win[data-active] {
   z-index: 3;
   transform: translateY(-2px);
   box-shadow:
     0 0 0 1px rgb(21 22 26 / 0.14),
-    0 30px 60px -24px rgb(20 16 8 / 0.6),
-    0 8px 18px -10px rgb(20 16 8 / 0.25);
+    0 30px 60px -24px rgb(16 16 19 / 0.6),
+    0 8px 18px -10px rgb(16 16 19 / 0.25);
 }
 .win[data-dark] {
   background: #16181c;
@@ -74,7 +74,7 @@
   gap: 10px;
   height: 32px;
   padding: 0 10px;
-  background: #eceae5;
+  background: #eaeaec;
   border-bottom: 1px solid rgb(21 22 26 / 0.1);
 }
 .nav {
@@ -103,7 +103,7 @@
   height: 36px;
   padding: 0 14px;
   border-bottom: 1px solid var(--f-line-2);
-  background: #faf9f6;
+  background: #f9f9fa;
   font-size: 13px;
   white-space: nowrap;
 }
@@ -234,7 +234,7 @@
   gap: 2px;
   padding: 14px 10px;
   border-right: 1px solid var(--f-line-2);
-  background: #f7f6f2;
+  background: #f6f6f7;
   font-size: 13px;
   color: var(--f-ink-2);
 }
@@ -282,7 +282,7 @@
   flex: none;
   padding: 3px 10px;
   border-radius: 999px;
-  background: #efede8;
+  background: #ededef;
   font-size: 12px;
   font-weight: 600;
   color: var(--f-ink-2);
@@ -333,7 +333,7 @@
   margin-top: 10px;
   padding: 8px 10px;
   border-radius: 8px;
-  background: #f5f3ee;
+  background: #f3f3f5;
   font-size: 12px;
   color: var(--f-ink-2);
 }
@@ -365,7 +365,7 @@
   width: 30px;
   height: 18px;
   border-radius: 999px;
-  background: #c9c6bf;
+  background: #c6c6c9;
   transition: background-color 240ms var(--ease);
 }
 .switch::after {
@@ -451,7 +451,7 @@
   height: 6px;
   overflow: hidden;
   border-radius: 999px;
-  background: #ebe7df;
+  background: #e7e7ea;
 }
 .meter span {
   display: block;

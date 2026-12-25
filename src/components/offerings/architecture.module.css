@@ -4,10 +4,10 @@
  * builds. Serif for the statement, mono for the drawing's annotations.
  */
 .hero {
-  --paper: #efede7;
+  --paper: #ededef;
   --ink: #141414;
-  --ink2: #3f3e3a;
-  --ghost: #5f5d56;
+  --ink2: #3e3e3f;
+  --ghost: #5d5d5f;
   --rule: rgb(20 20 20 / 0.14);
   --cobalt: #2443c9;
   position: relative;
@@ -41,7 +41,7 @@
   border-radius: 6px;
   color: var(--ink);
   background:
-    linear-gradient(160deg, #f4f2ed, #eae8e1 70%, #e4e1d9),
+    linear-gradient(160deg, #f2f2f4, #e8e8ea 70%, #e1e1e4),
     var(--paper);
   box-shadow:
     0 1px 0 rgb(255 255 255 / 0.7) inset,
@@ -126,7 +126,7 @@
 }
 .sheet .ink {
   background: var(--ink);
-  color: #f4f2ed;
+  color: #f2f2f4;
   box-shadow: 0 10px 24px -14px rgb(0 0 0 / 0.6);
 }
 .sheet .inkGhost {
@@ -394,7 +394,7 @@
 }
 .sys[aria-pressed="true"] {
   background: var(--ink);
-  color: #f4f2ed;
+  color: #f2f2f4;
 }
 .sysN {
   font: 500 0.64rem/1.6 var(--font-mono);
@@ -486,7 +486,7 @@
   padding: 0 16px;
   border-radius: 999px;
   font: 560 0.86rem var(--font-sans);
-  color: #f4f2ed;
+  color: #f2f2f4;
   background: var(--cobalt);
   transition: background-color 200ms var(--ease-soft);
 }

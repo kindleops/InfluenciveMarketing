@@ -24,7 +24,7 @@
   height: 56px;
   padding: 0 18px;
   border-radius: 14px;
-  background: #fcfbf8;
+  background: #fbfbfc;
   color: var(--l-ink-3);
   box-shadow:
     0 0 0 1px rgb(21 22 26 / 0.16),
@@ -84,7 +84,7 @@
 .chip[aria-pressed="true"] {
   background: var(--l-ink);
   box-shadow: none;
-  color: #f4f1ea;
+  color: #f1f1f4;
 }
 .chip:focus-visible,
 .more:focus-visible {

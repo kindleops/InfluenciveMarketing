@@ -3,10 +3,10 @@
  * ground, seven columns under one hairline. Everything is there at load.
  */
 .hero {
-  --ink: #f2eee6;
-  --ink-2: rgb(242 238 230 / 0.78);
-  --ink-3: rgb(242 238 230 / 0.66);
-  --rule: rgb(242 238 230 / 0.14);
+  --ink: #eeeef1;
+  --ink-2: rgb(238 238 241 / 0.78);
+  --ink-3: rgb(238 238 241 / 0.66);
+  --rule: rgb(238 238 241 / 0.14);
   position: relative;
   isolation: isolate;
   overflow: clip;
@@ -14,7 +14,7 @@
   padding-bottom: clamp(2.5rem, 1.5rem + 3vw, 4rem);
   background:
     radial-gradient(80% 60% at 50% 62%, rgb(226 196 143 / 0.07), transparent 70%),
-    linear-gradient(180deg, #0c0b09, #0e0d0b 60%, #08090a);
+    linear-gradient(180deg, #0b0b0c, #0d0d0e 60%, #08090a);
   color: var(--ink);
 }
 .crumbs {

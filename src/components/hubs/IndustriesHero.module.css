@@ -6,9 +6,9 @@
  */
 .root {
   --board: #0a0a0b;
-  --warm: #eeeae3;
-  --warm-dim: rgb(238 234 227 / 0.74);
-  --hair: rgb(238 234 227 / 0.08);
+  --warm: #eaeaed;
+  --warm-dim: rgb(234 234 237 / 0.74);
+  --hair: rgb(234 234 237 / 0.08);
   position: relative;
   isolation: isolate;
   overflow: clip;
@@ -203,11 +203,11 @@
 
 /* Professional services: warm paper letterhead. */
 .tile[data-m="professional-services"] {
-  --bg: #efeae1;
-  --fg: #1c1a17;
-  --sub: #59534a;
+  --bg: #eaeaee;
+  --fg: #1a1a1b;
+  --sub: #545357;
   --accent: #8a2f2a;
-  --band-bg: #f6f2ea;
+  --band-bg: #f2f2f5;
 }
 .tile[data-m="professional-services"] .name {
   font-family: var(--font-serif);
@@ -227,7 +227,7 @@
   left: calc(50% - 0.6rem);
   width: 1.2rem;
   height: 1.2rem;
-  border: 1px solid rgb(28 26 23 / 0.5);
+  border: 1px solid rgb(26 26 27 / 0.5);
   border-radius: 50%;
 }
 .tile[data-m="professional-services"] i:nth-child(3) {
@@ -235,7 +235,7 @@
   left: 22%;
   right: 22%;
   height: 3.2rem;
-  background: repeating-linear-gradient(180deg, rgb(28 26 23 / 0.16) 0 2px, transparent 2px 9px);
+  background: repeating-linear-gradient(180deg, rgb(26 26 27 / 0.16) 0 2px, transparent 2px 9px);
   mask: linear-gradient(90deg, #000 70%, transparent);
 }
 
@@ -322,8 +322,8 @@
 /* Ecommerce: commerce cover, one product lit at dusk. */
 .tile[data-m="ecommerce"] {
   --bg: radial-gradient(70% 70% at 50% 0%, #4a2e1c 0%, #22150d 55%, #140d09 100%);
-  --fg: #f5ede3;
-  --sub: rgb(245 237 227 / 0.8);
+  --fg: #eeeef2;
+  --sub: rgb(238 238 242 / 0.8);
   --accent: #dcae72;
   --band-bg: #140d09;
 }
@@ -359,11 +359,11 @@
 
 /* Hospitality and luxury: an engraved plate on stone. */
 .tile[data-m="hospitality-luxury"] {
-  --bg: linear-gradient(180deg, #ece4d6, #e2d8c6);
-  --fg: #231c15;
+  --bg: linear-gradient(180deg, #e5e4ea, #d9d8de);
+  --fg: #1d1d20;
   --sub: #5a4c3d;
   --accent: #8a6326;
-  --band-bg: #f4eee3;
+  --band-bg: #efeef3;
 }
 .tile[data-m="hospitality-luxury"] .name {
   font-family: var(--font-serif);
@@ -467,8 +467,8 @@
 /* Law firms: the after-hours call band. */
 .tile[data-m="law-firms"] {
   --bg: #0b0b0c;
-  --fg: #ece6da;
-  --sub: rgb(236 230 218 / 0.78);
+  --fg: #e6e6eb;
+  --sub: rgb(230 230 235 / 0.78);
   --accent: #4c74ff;
   --band-bg: #0b0b0c;
 }
@@ -482,14 +482,14 @@
   height: 4.2rem;
   background:
     repeating-linear-gradient(180deg, transparent 0 9px, #0b0b0c 9px 13px),
-    repeating-linear-gradient(90deg, rgb(236 230 218 / 0.72) 0 1px, transparent 1px 7px, rgb(236 230 218 / 0.38) 7px 8px, transparent 8px 13px);
+    repeating-linear-gradient(90deg, rgb(230 230 235 / 0.72) 0 1px, transparent 1px 7px, rgb(230 230 235 / 0.38) 7px 8px, transparent 8px 13px);
   mask: linear-gradient(90deg, transparent 0 8%, #000 8% 66%, transparent 66%);
 }
 .tile[data-m="law-firms"] i:nth-child(2) {
   top: 2.2rem;
   height: 4.2rem;
   left: calc(0.8rem + (100% - 1.6rem) * 0.66);
-  background: repeating-linear-gradient(135deg, rgb(236 230 218 / 0.2) 0 1px, transparent 1px 5px);
+  background: repeating-linear-gradient(135deg, rgb(230 230 235 / 0.2) 0 1px, transparent 1px 5px);
 }
 .tile[data-m="law-firms"] i:nth-child(3) {
   top: calc(2.2rem + 4.2rem + 6px);
@@ -499,16 +499,16 @@
 
 /* Dental and medical practices: the appointment book. */
 .tile[data-m="dental-medical-practices"] {
-  --bg: #f8f5f0;
-  --fg: #1e1b18;
-  --sub: #5b544b;
+  --bg: #f5f5f7;
+  --fg: #1c1b1d;
+  --sub: #555559;
   --accent: #ad3f28;
-  --band-bg: #fffdf9;
+  --band-bg: #fdfdff;
 }
 .tile[data-m="dental-medical-practices"] .motif {
   background:
-    linear-gradient(90deg, transparent 2.4rem, rgb(30 27 24 / 0.14) 2.4rem calc(2.4rem + 1px), transparent calc(2.4rem + 1px)),
-    repeating-linear-gradient(180deg, transparent 0 15px, rgb(30 27 24 / 0.09) 15px 16px);
+    linear-gradient(90deg, transparent 2.4rem, rgb(28 27 29 / 0.14) 2.4rem calc(2.4rem + 1px), transparent calc(2.4rem + 1px)),
+    repeating-linear-gradient(180deg, transparent 0 15px, rgb(28 27 29 / 0.09) 15px 16px);
 }
 .tile[data-m="dental-medical-practices"] i {
   left: calc(2.4rem + 6px);
@@ -524,7 +524,7 @@
   top: calc(2rem + 48px);
   width: 36%;
   height: 15px;
-  background: #e4ddd3;
+  background: #dedde2;
 }
 .tile[data-m="dental-medical-practices"] i:nth-child(3) {
   top: calc(2rem + 80px);
@@ -571,7 +571,7 @@
   align-content: end;
   height: var(--tile-h);
   padding: 0.75rem 0.8rem 0.8rem;
-  border: 1px solid rgb(238 234 227 / 0.3);
+  border: 1px solid rgb(234 234 237 / 0.3);
   border-radius: 4px;
   color: var(--warm);
   text-decoration: none;
@@ -583,8 +583,8 @@
 }
 .key:hover,
 .key:focus-visible {
-  border-color: rgb(238 234 227 / 0.6);
-  background: rgb(238 234 227 / 0.04);
+  border-color: rgb(234 234 237 / 0.6);
+  background: rgb(234 234 237 / 0.04);
 }
 .key:focus-visible {
   outline: 2px solid var(--warm);

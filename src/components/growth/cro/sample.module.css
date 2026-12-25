@@ -29,7 +29,7 @@
 .week i {
   height: 18px;
   border-radius: 2px;
-  background: #e4e1da;
+  background: #e1e1e4;
   transition: background-color 200ms ease;
 }
 .week i[data-on] {

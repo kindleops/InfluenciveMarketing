@@ -1,19 +1,19 @@
 /* Social: a lit, warm studio panel inside the dark site. Paper, ink, terracotta,
    sage and a little ochre. Instrument Serif at display size, set across the phones. */
 .hero {
-  --so-paper: #f5f0e7;
-  --so-paper-2: #ece4d6;
-  --so-ink: #1d1813;
-  --so-ink-2: #4a4036;
+  --so-paper: #f0f0f4;
+  --so-paper-2: #e5e4ea;
+  --so-ink: #19191b;
+  --so-ink-2: #424146;
   --so-terra: #a3401b;
   --so-sage: #3f6447;
   --so-ochre: #c99a3d;
-  --so-rule: rgb(29 24 19 / 0.14);
+  --so-rule: rgb(25 25 27 / 0.14);
   position: relative;
   isolation: isolate;
   overflow: clip;
   padding: calc(var(--header-h) + 0.5rem) 0 clamp(1.25rem, 0.75rem + 1.5vw, 2.25rem);
-  background: linear-gradient(180deg, #0c0a08, #100d0b 40%, #0b0a09);
+  background: linear-gradient(180deg, #0a0a0b, #100d0b 40%, #0a0a0b);
 }
 .wrap {
   width: 100%;
@@ -44,7 +44,7 @@
   border-radius: 26px;
   color: var(--so-ink);
   background:
-    radial-gradient(70% 60% at 50% 18%, rgb(255 250 240 / 0.9), transparent 70%),
+    radial-gradient(70% 60% at 50% 18%, rgb(250 250 254 / 0.9), transparent 70%),
     radial-gradient(40% 50% at 12% 100%, rgb(201 154 61 / 0.12), transparent 70%),
     linear-gradient(180deg, var(--so-paper), var(--so-paper-2));
   box-shadow:
@@ -83,7 +83,7 @@
   margin-left: -75px;
   padding: 7px;
   border-radius: 28px;
-  background: linear-gradient(160deg, #2a2621, #12100d);
+  background: linear-gradient(160deg, #272629, #101011);
   box-shadow:
     inset 0 0 0 1px rgb(255 255 255 / 0.12),
     0 30px 40px -18px rgb(60 40 20 / 0.55),
@@ -126,7 +126,7 @@
   height: 100%;
   overflow: hidden;
   border-radius: 22px;
-  background: #fbf8f2;
+  background: #f8f8fa;
   font-size: 10px;
 }
 .chip {
@@ -136,7 +136,7 @@
   padding: 3px 7px;
   border-radius: 999px;
   background: var(--so-ink);
-  color: #fbf8f2;
+  color: #f8f8fa;
   font-family: var(--font-mono);
   font-size: 9px;
   letter-spacing: 0.04em;
@@ -256,7 +256,7 @@
   height: 5px;
   margin: 0 9px;
   border-radius: 4px;
-  background: #ddd4c6;
+  background: #d5d4da;
 }
 .cap2 {
   width: 55%;
@@ -270,7 +270,7 @@
   padding: 12px;
   border-radius: 6px;
   background: var(--so-sage);
-  color: #f5f0e7;
+  color: #f0f0f4;
 }
 .artPro b {
   font-family: var(--font-serif);
@@ -288,10 +288,10 @@
   justify-self: start;
   width: min(100%, 19rem);
   padding: 0.9rem 1rem 1rem;
-  background: #fffdf8;
+  background: #fdfdff;
   border-radius: 4px;
   box-shadow:
-    0 0 0 1px rgb(29 24 19 / 0.08),
+    0 0 0 1px rgb(25 25 27 / 0.08),
     0 18px 30px -18px rgb(60 40 20 / 0.45);
   rotate: -1.6deg;
 }
@@ -361,7 +361,7 @@
 }
 .studio .inkBtn {
   background: var(--so-ink);
-  color: #f8f3ea;
+  color: #f3f3f7;
   box-shadow:
     inset 0 1px 0 rgb(255 255 255 / 0.12),
     0 12px 26px -14px rgb(60 40 20 / 0.7);
@@ -379,11 +379,11 @@
   color: var(--so-ink);
   -webkit-backdrop-filter: none;
   backdrop-filter: none;
-  box-shadow: inset 0 0 0 1px rgb(29 24 19 / 0.3);
+  box-shadow: inset 0 0 0 1px rgb(25 25 27 / 0.3);
 }
 @media (hover: hover) {
   .studio .lineBtn:hover {
-    background: rgb(29 24 19 / 0.05);
+    background: rgb(25 25 27 / 0.05);
     color: var(--so-ink);
   }
 }
@@ -420,7 +420,7 @@
   min-height: 58px;
   padding: 0.4rem 0.45rem 0.4rem 0.75rem;
   border-radius: 12px;
-  background: rgb(255 253 248 / 0.75);
+  background: rgb(253 253 255 / 0.75);
   box-shadow: inset 0 0 0 1px var(--so-rule);
   border-left: 4px solid var(--so-ochre);
 }
@@ -462,17 +462,17 @@
   font-size: 0.8rem;
   font-weight: 560;
   color: var(--so-ink);
-  box-shadow: inset 0 0 0 1px rgb(29 24 19 / 0.35);
+  box-shadow: inset 0 0 0 1px rgb(25 25 27 / 0.35);
   transition:
     background-color 200ms var(--ease-soft),
     color 200ms var(--ease-soft);
 }
 .approve:hover {
-  background: rgb(29 24 19 / 0.06);
+  background: rgb(25 25 27 / 0.06);
 }
 .approve[aria-pressed="true"] {
   background: var(--so-sage);
-  color: #f5f0e7;
+  color: #f0f0f4;
   box-shadow: none;
 }
 .lock {

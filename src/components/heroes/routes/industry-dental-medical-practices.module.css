@@ -6,21 +6,21 @@
   background: var(--color-background);
 }
 .book {
-  --ink: #1e1b18;
+  --ink: #1c1b1d;
   --coral: #ad3f28;
-  --paper: #f8f5f0;
-  --porcelain: #efe9e1;
-  --pale: #e4ddd3;
-  --rule: rgb(30 27 24 / 0.09);
+  --paper: #f5f5f7;
+  --porcelain: #eae9ed;
+  --pale: #dedde2;
+  --rule: rgb(28 27 29 / 0.09);
   --slot: 1.25rem;
   /* Shared controls read these, so they turn to ink on porcelain. */
-  --light: #1e1b18;
-  --text-inverse: #f8f5f0;
-  --text-primary: #1e1b18;
-  --text-secondary: #3a352f;
-  --text-muted: #5b544b;
-  --text-faint: #8c847a;
-  --border-default: rgb(30 27 24 / 0.26);
+  --light: #1c1b1d;
+  --text-inverse: #f5f5f7;
+  --text-primary: #1c1b1d;
+  --text-secondary: #363538;
+  --text-muted: #555559;
+  --text-faint: #858589;
+  --border-default: rgb(28 27 29 / 0.26);
   position: relative;
   display: grid;
   grid-template-columns: minmax(0, 1fr) 17.5rem;
@@ -44,14 +44,14 @@
   bottom: 0;
   width: 1.25rem;
   background:
-    radial-gradient(circle at 50% 50%, #d9d1c6 0 3.5px, transparent 4px) 0 0 / 100% 2.25rem repeat-y,
-    linear-gradient(90deg, #e7e0d6, #efe9e1);
+    radial-gradient(circle at 50% 50%, #d2d1d7 0 3.5px, transparent 4px) 0 0 / 100% 2.25rem repeat-y,
+    linear-gradient(90deg, #e1e0e5, #eae9ed);
   border-right: 1px solid var(--rule);
 }
 .head {
   grid-area: head;
   padding-bottom: 1.1rem;
-  border-bottom: 3px double rgb(30 27 24 / 0.35);
+  border-bottom: 3px double rgb(28 27 29 / 0.35);
 }
 .headTop {
   display: flex;
@@ -91,7 +91,7 @@
   font-size: 0.9rem;
   line-height: 1.58;
   color: var(--text-secondary);
-  border-bottom: 3px double rgb(30 27 24 / 0.35);
+  border-bottom: 3px double rgb(28 27 29 / 0.35);
 }
 
 /* ---- The schedule ------------------------------------------------------ */
@@ -107,12 +107,12 @@
   grid-column: 2 / -1;
   grid-row: 2 / -1;
   background:
-    repeating-linear-gradient(90deg, rgb(30 27 24 / 0.22) 0 1px, transparent 1px calc(100% / 5)),
+    repeating-linear-gradient(90deg, rgb(28 27 29 / 0.22) 0 1px, transparent 1px calc(100% / 5)),
     repeating-linear-gradient(90deg, var(--rule) 0 1px, transparent 1px calc(100% / 15)),
     repeating-linear-gradient(180deg, var(--rule) 0 1px, transparent 1px calc(var(--slot) * 2)),
-    repeating-linear-gradient(180deg, rgb(30 27 24 / 0.04) 0 1px, transparent 1px var(--slot));
-  border-right: 1px solid rgb(30 27 24 / 0.22);
-  border-bottom: 1px solid rgb(30 27 24 / 0.22);
+    repeating-linear-gradient(180deg, rgb(28 27 29 / 0.04) 0 1px, transparent 1px var(--slot));
+  border-right: 1px solid rgb(28 27 29 / 0.22);
+  border-bottom: 1px solid rgb(28 27 29 / 0.22);
 }
 .day {
   grid-column: var(--c) / span 3;
@@ -121,7 +121,7 @@
   grid-template-columns: repeat(3, 1fr);
   align-content: end;
   padding: 0 0 0.3rem;
-  border-left: 1px solid rgb(30 27 24 / 0.22);
+  border-left: 1px solid rgb(28 27 29 / 0.22);
   font-family: var(--font-mono);
   font-size: 0.5625rem;
   letter-spacing: 0.06em;
@@ -158,11 +158,11 @@
 }
 .slot {
   background: var(--pale);
-  box-shadow: inset 0 0 0 1px rgb(30 27 24 / 0.05);
+  box-shadow: inset 0 0 0 1px rgb(28 27 29 / 0.05);
   transition: opacity 400ms var(--ease-soft);
 }
 .slot[data-kind="walk"] {
-  background: repeating-linear-gradient(135deg, var(--pale) 0 3px, #ebe5dc 3px 6px);
+  background: repeating-linear-gradient(135deg, var(--pale) 0 3px, #e6e5e9 3px 6px);
 }
 .slot[data-gone] {
   opacity: 0;
@@ -230,14 +230,14 @@
   color: var(--ink);
   border-radius: 6px;
   background: var(--porcelain);
-  box-shadow: inset 0 0 0 1px rgb(30 27 24 / 0.1);
+  box-shadow: inset 0 0 0 1px rgb(28 27 29 / 0.1);
   transition:
     background-color var(--dur-ui) var(--ease-soft),
     color var(--dur-ui) var(--ease-soft);
 }
 .seg button:hover,
 .days button:hover {
-  box-shadow: inset 0 0 0 1px rgb(30 27 24 / 0.35);
+  box-shadow: inset 0 0 0 1px rgb(28 27 29 / 0.35);
 }
 .seg button[aria-pressed="true"],
 .days button[aria-pressed="true"] {
@@ -272,7 +272,7 @@
   background: var(--pale);
 }
 .key i[data-k="walk"] {
-  background: repeating-linear-gradient(135deg, #d8d0c4 0 3px, #ebe5dc 3px 6px);
+  background: repeating-linear-gradient(135deg, #d1d0d6 0 3px, #e6e5e9 3px 6px);
 }
 .key i[data-k="case"] {
   background: var(--coral);
@@ -295,7 +295,7 @@
   display: grid;
   grid-template-columns: 1.4rem minmax(0, 1fr);
   padding: 0.5rem 0;
-  border-top: 1px solid rgb(30 27 24 / 0.12);
+  border-top: 1px solid rgb(28 27 29 / 0.12);
   font-size: 0.78rem;
   line-height: 1.42;
   color: var(--text-secondary);
@@ -330,10 +330,10 @@
   border-radius: 10px 0 0 10px;
   margin-right: calc(var(--gutter) * -1);
   background: var(--porcelain);
-  box-shadow: inset 0 0 0 1px rgb(30 27 24 / 0.07);
+  box-shadow: inset 0 0 0 1px rgb(28 27 29 / 0.07);
 }
 .book .cta {
-  box-shadow: 0 14px 30px -18px rgb(30 27 24 / 0.7);
+  box-shadow: 0 14px 30px -18px rgb(28 27 29 / 0.7);
 }
 .book .cta:hover {
   background: #000;

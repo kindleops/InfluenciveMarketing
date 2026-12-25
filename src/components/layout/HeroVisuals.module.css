@@ -292,7 +292,7 @@
   }
 }
 .arcPulse {
-  fill: #fff4dc;
+  fill: #f5f4fa;
   filter: drop-shadow(0 0 6px rgb(226 200 150 / 0.95));
 }
 .stem {
@@ -306,7 +306,7 @@
   stroke-width: 1.2;
 }
 .stopCore {
-  fill: rgb(255 244 220);
+  fill: rgb(245 244 250);
   transform-box: fill-box;
   transform-origin: center;
   animation: stop-hit 7s var(--ease-out) infinite;

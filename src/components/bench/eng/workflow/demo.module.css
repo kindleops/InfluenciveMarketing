@@ -98,7 +98,7 @@ button.nodeBtn:focus-visible {
   width: 28px;
   height: 28px;
   border-radius: 8px;
-  background: #f3f1ec;
+  background: #f1f1f3;
   color: var(--f-ink);
 }
 .nodeText {
@@ -196,7 +196,7 @@ button.nodeBtn:focus-visible {
   width: 28px;
   height: 28px;
   border-radius: 8px;
-  background: #f3f1ec;
+  background: #f1f1f3;
 }
 .items {
   margin-left: auto;

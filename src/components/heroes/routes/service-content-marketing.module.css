@@ -1,11 +1,11 @@
 /* Content marketing: a warm, dark magazine spread. Newsreader and Instrument Serif. */
 .hero {
   --ground: #1b1511;
-  --ivory: #f1e8d8;
-  --ivory-2: #d3c7b2;
+  --ivory: #e9e8ee;
+  --ivory-2: #c8c8cd;
   --ivory-3: #b9ab93;
   --red: #e2774f;
-  --rule: rgb(241 232 216 / 0.22);
+  --rule: rgb(233 232 238 / 0.22);
   position: relative;
   padding: calc(var(--header-h) + 0.75rem) var(--gutter) clamp(1.5rem, 3.5vh, 2.75rem);
   background:
@@ -84,7 +84,7 @@
   left: 50%;
   width: 56px;
   transform: translateX(-50%);
-  background: linear-gradient(90deg, transparent, rgb(0 0 0 / 0.28) 48%, rgb(255 240 220 / 0.05) 52%, transparent);
+  background: linear-gradient(90deg, transparent, rgb(0 0 0 / 0.28) 48%, rgb(242 241 247 / 0.05) 52%, transparent);
   pointer-events: none;
 }
 .left,
@@ -204,7 +204,7 @@
   width: 100%;
   min-height: 44px;
   padding: 0.35rem 0;
-  border-bottom: 1px solid rgb(241 232 216 / 0.1);
+  border-bottom: 1px solid rgb(233 232 238 / 0.1);
   text-align: left;
   font-family: var(--cm-text);
   font-size: 1rem;

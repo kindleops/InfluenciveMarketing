@@ -42,7 +42,7 @@
   flex-direction: column;
   min-width: 0;
   padding: 16px 18px;
-  background: #f6f6f4;
+  background: #f6f6f7;
   overflow: hidden;
 }
 .head {
@@ -117,7 +117,7 @@
   align-self: flex-start;
   margin-top: 12px;
   padding: 8px 14px;
-  border: 1px dashed #a9aba5;
+  border: 1px dashed #aaaaac;
   border-radius: 8px;
   background: #fff;
   color: var(--s-blue);
@@ -169,7 +169,7 @@
 .bar {
   height: 8px;
   border-radius: 4px;
-  background: #eceee8;
+  background: #ededef;
   overflow: hidden;
 }
 .bar i {

@@ -7,7 +7,7 @@ article.room {
 }
 .room[data-work="reivesti"] {
   /* The capture's own paper, so the listing has no window around it. */
-  --ground: #f3efea;
+  --ground: #f0eff2;
 }
 .text {
   position: relative;

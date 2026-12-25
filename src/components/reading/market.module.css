@@ -2,7 +2,7 @@
   overflow: hidden;
   margin: 0;
   border-radius: 14px;
-  background: #fcfbf8;
+  background: #fbfbfc;
   color: #15161a;
   box-shadow:
     inset 0 1px 0 rgb(255 255 255 / 0.9),
@@ -17,7 +17,7 @@
   min-height: 44px;
   padding: 0 18px;
   border-bottom: 1px solid rgb(21 22 26 / 0.1);
-  background: #f2f0ea;
+  background: #f0f0f2;
   font-size: 13px;
 }
 .barTitle {
@@ -61,7 +61,7 @@
   vector-effect: non-scaling-stroke;
 }
 .place {
-  fill: #fcfbf8;
+  fill: #fbfbfc;
   stroke: #15161a;
   stroke-width: 1.5px;
   vector-effect: non-scaling-stroke;
@@ -74,7 +74,7 @@
 }
 .pin {
   fill: #2f45c8;
-  stroke: #fcfbf8;
+  stroke: #fbfbfc;
   stroke-width: 2px;
   vector-effect: non-scaling-stroke;
 }
@@ -83,7 +83,7 @@
   position: absolute;
   padding: 1px 5px;
   border-radius: 8px;
-  background: rgb(252 251 248 / 0.9);
+  background: rgb(251 251 252 / 0.9);
   font-family: var(--font-sans);
   font-size: 12.5px;
   line-height: 1.3;
@@ -268,7 +268,7 @@
 }
 .note {
   padding: 20px 22px 22px;
-  background: #efebe2;
+  background: #ebebef;
 }
 /* An odd one out takes the last row to itself. */
 .note:last-child:nth-child(odd) {
@@ -291,7 +291,7 @@
   margin-top: 1.1em;
   border-radius: 14px;
   overflow: hidden;
-  background: #fcfbf8;
+  background: #fbfbfc;
   box-shadow:
     0 0 0 1px rgb(21 22 26 / 0.12),
     0 18px 40px -30px rgb(21 22 26 / 0.45);
@@ -303,7 +303,7 @@
   margin: 0;
   padding: 11px 22px;
   border-bottom: 1px solid rgb(21 22 26 / 0.1);
-  background: #f2f0ea;
+  background: #f0f0f2;
   font-family: var(--font-sans);
   font-size: 13px;
   font-weight: 600;

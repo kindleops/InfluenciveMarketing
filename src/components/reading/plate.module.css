@@ -5,9 +5,9 @@
  * colour only where it means something (a status that also says its name).
  */
 .plate {
-  --p-paper: #fcfbf8;
-  --p-chrome: #f2f0ea;
-  --p-sunk: #f4f2ec;
+  --p-paper: #fbfbfc;
+  --p-chrome: #f0f0f2;
+  --p-sunk: #f2f2f4;
   --p-ink: #17181c;
   --p-ink-2: #3d3f45;
   --p-ink-3: #64666c;
@@ -20,7 +20,7 @@
   --p-red: #a8261d;
   --p-red-tint: #f7e4e1;
   --p-amber: #7d5200;
-  --p-amber-tint: #f6ecd6;
+  --p-amber-tint: #edecf2;
   --p-ease: cubic-bezier(0.2, 0.7, 0.2, 1);
   position: relative;
   margin: 0;

@@ -3,7 +3,7 @@
 .hero {
   --cold: rgb(150 176 204);
   --warm: rgb(240 192 120);
-  --ivory: #f3efe7;
+  --ivory: #efeff2;
   position: relative;
   isolation: isolate;
   overflow: clip;
@@ -12,7 +12,7 @@
   color: var(--ivory);
   background:
     linear-gradient(90deg, rgb(120 150 186 / 0.08), transparent 35%, transparent 65%, rgb(240 180 100 / 0.09)),
-    linear-gradient(180deg, #0c0b0a, #13110e 55%, #0b0a09);
+    linear-gradient(180deg, #0b0b0c, #111112 55%, #0a0a0b);
   display: flex;
 }
 .frame {
@@ -22,7 +22,7 @@
   gap: clamp(1rem, 2.4vh, 1.75rem);
 }
 .crumbs ol {
-  color: rgb(236 230 220 / 0.7);
+  color: rgb(231 230 235 / 0.7);
 }
 .eyebrow {
   margin-top: clamp(0.5rem, 3vh, 2rem);
@@ -30,7 +30,7 @@
   font-size: var(--fs-micro);
   letter-spacing: 0.2em;
   text-transform: uppercase;
-  color: rgb(236 230 220 / 0.72);
+  color: rgb(231 230 235 / 0.72);
 }
 .title {
   margin: 0;
@@ -112,7 +112,7 @@
 }
 .step b {
   font-weight: 500;
-  color: rgb(243 239 231 / 0.66);
+  color: rgb(239 239 242 / 0.66);
 }
 .text {
   font-family: var(--font-newsreader), Georgia, serif;
@@ -128,7 +128,7 @@
   padding: 0;
   font-size: var(--fs-small);
   line-height: 1.4;
-  color: rgb(243 239 231 / 0.82);
+  color: rgb(239 239 242 / 0.82);
   counter-reset: st;
 }
 ol.list li {
@@ -192,7 +192,7 @@ ul.list li::before {
   max-width: 62ch;
   font-size: clamp(1rem, 0.94rem + 0.25vw, 1.13rem);
   line-height: 1.55;
-  color: rgb(243 239 231 / 0.8);
+  color: rgb(239 239 242 / 0.8);
 }
 .ctas {
   display: flex;

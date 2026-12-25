@@ -136,7 +136,7 @@
 /* The paper sheet an index sits on. */
 .paper {
   position: relative;
-  background: #f4f1ea;
+  background: #f1f1f4;
   color: #15161a;
   padding: clamp(40px, 5vw, 72px) 0 clamp(56px, 7vw, 104px);
 }

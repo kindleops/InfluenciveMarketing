@@ -28,11 +28,11 @@
   --acc: #b9adff;
 }
 .hero[data-v="alternatives"] {
-  --bg: linear-gradient(180deg, #0d0b09, #12100d 70%, #0b0a09);
-  --ink: #f3ede3;
-  --ink-2: rgb(243 237 227 / 0.78);
-  --ink-3: rgb(243 237 227 / 0.68);
-  --rule: rgb(243 237 227 / 0.16);
+  --bg: linear-gradient(180deg, #0b0b0c, #101011 70%, #0a0a0b);
+  --ink: #eeedf2;
+  --ink-2: rgb(238 237 242 / 0.78);
+  --ink-3: rgb(238 237 242 / 0.68);
+  --rule: rgb(238 237 242 / 0.16);
   --acc: #e8bf7f;
 }
 .hero[data-v="use-cases"] {
@@ -71,8 +71,8 @@
   padding: clamp(1.25rem, 0.8rem + 2vw, 2.75rem) clamp(1.25rem, 0.6rem + 2.6vw, 3.25rem) clamp(1.5rem, 1rem + 2vw, 2.75rem);
   border-radius: 6px;
   background:
-    radial-gradient(120% 80% at 20% 0%, #fbfaf6, transparent 60%),
-    #f1efe8;
+    radial-gradient(120% 80% at 20% 0%, #fafafb, transparent 60%),
+    #efeff1;
   box-shadow:
     0 1px 0 rgb(255 255 255 / 0.6) inset,
     0 40px 90px -40px rgb(0 0 0 / 0.9),

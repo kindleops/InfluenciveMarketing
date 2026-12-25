@@ -5,7 +5,6 @@ import { useCallback, useEffect, useId, useMemo, useRef, useState } from "react"
 import { AnimatePresence, MotionConfig, motion } from "motion/react";
 import { useMediaQuery } from "@/lib/useMediaQuery";
 import { prepare, search, type Hit } from "./match";
-import { useAppleKeys } from "./shortcut";
 import s from "./palette.module.css";
 
 export const OPEN_SEARCH = "open-search";
@@ -14,7 +13,7 @@ const SUGGESTED = ["/research", "/locations", "/services/seo", "/services/paid-m
 
 /**
  * Site search as a command palette: ⌘K / Ctrl K (or the header button),
- * type, arrow through, Enter. Liquid glass over a dimmed page; the active
+ * type, arrow through, Enter. Smoked glass over a dimmed page; the active
  * row is a lens that flows between results. On a phone it sits at the top
  * and fits the space above the keyboard.
  *
@@ -26,7 +25,6 @@ export function CommandPalette() {
   const [q, setQ] = useState("");
   const [index, setIndex] = useState<ReturnType<typeof prepare> | null>(null);
   const [active, setActive] = useState(0);
-  const appleKeys = useAppleKeys();
   const phone = useMediaQuery("(max-width: 599px)", false);
   const input = useRef<HTMLInputElement>(null);
   const close = useRef<HTMLButtonElement>(null);
@@ -224,19 +222,6 @@ export function CommandPalette() {
                 </li>
               ))}
             </ul>
-            <div className={s.foot} aria-hidden="true">
-              <span>
-                <kbd>↑</kbd>
-                <kbd>↓</kbd> to move
-              </span>
-              <span>
-                <kbd>↵</kbd> to open
-              </span>
-              <span>
-                <kbd>{appleKeys ? "⌘" : "Ctrl"}</kbd>
-                <kbd>K</kbd> to toggle
-              </span>
-            </div>
           </motion.div>
         </motion.div>
       )}

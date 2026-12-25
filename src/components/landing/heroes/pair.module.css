@@ -12,7 +12,7 @@
   overflow: clip;
   min-height: min(90svh, 820px);
   padding: calc(var(--header-h) + 1rem) 0 clamp(2rem, 4vh, 3rem);
-  background: linear-gradient(180deg, #1a1612, #120f0c 70%, #0c0a08);
+  background: linear-gradient(180deg, #171619, #100f11 70%, #0a0a0b);
   display: flex;
 }
 .hero[data-tone="gold"] {
@@ -133,10 +133,10 @@
   background:
     linear-gradient(45deg, transparent calc(50% - 0.75px), #f5f6f8 calc(50% - 0.75px) calc(50% + 0.75px), transparent calc(50% + 0.75px)) center / 16px 16px no-repeat,
     linear-gradient(-45deg, transparent calc(50% - 0.75px), #f5f6f8 calc(50% - 0.75px) calc(50% + 0.75px), transparent calc(50% + 0.75px)) center / 16px 16px no-repeat,
-    linear-gradient(135deg, #1b1e25, #1a1612);
+    linear-gradient(135deg, #1b1e25, #171619);
   box-shadow:
     inset 0 0 0 1px rgb(var(--tone) / 0.7),
-    0 0 0 6px rgb(12 10 8 / 0.6),
+    0 0 0 6px rgb(10 10 11 / 0.6),
     0 0 30px rgb(var(--tone) / 0.25);
 }
 
@@ -156,7 +156,7 @@
   max-width: 54ch;
   font-size: clamp(1rem, 0.94rem + 0.25vw, 1.13rem);
   line-height: 1.55;
-  color: rgb(244 238 228 / 0.82);
+  color: rgb(239 238 243 / 0.82);
 }
 .ctas {
   display: flex;
@@ -186,7 +186,7 @@
   grid-template-columns: 1.8rem 1fr;
   font-size: var(--fs-small);
   line-height: 1.4;
-  color: rgb(244 238 228 / 0.86);
+  color: rgb(239 238 243 / 0.86);
 }
 .measures i {
   font-style: normal;

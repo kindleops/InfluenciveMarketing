@@ -9,7 +9,7 @@
   --f-ink-2: #36383e;
   --f-ink-3: #5e6066;
   --f-line: rgb(21 22 26 / 0.12);
-  --f-plate: #ece7dc;
+  --f-plate: #e7e7eb;
   --f-ease: cubic-bezier(0.2, 0.7, 0.2, 1);
   margin: 2.2em 0 !important;
   font-family: var(--font-sans);
@@ -163,7 +163,7 @@
   place-items: center;
   min-width: 0;
   background: var(--f-ink);
-  color: #f4f1ea;
+  color: #f1f1f4;
   font-size: 12px;
   font-weight: 600;
   font-variant-numeric: tabular-nums;
@@ -432,7 +432,7 @@ tr:nth-child(even) .key {
   gap: 6px;
   padding: 16px 16px 18px !important;
   margin: 0 !important;
-  background: #f6f3ec;
+  background: #f3f3f6;
   font-size: 14px;
   line-height: 1.5;
   color: var(--f-ink-2);
@@ -444,7 +444,7 @@ tr:nth-child(even) .key {
   content: none !important;
 }
 .quads li:hover {
-  background: #fffdf8;
+  background: #fdfdff;
 }
 .quads b {
   font-size: 15px;
@@ -515,7 +515,7 @@ tr:nth-child(even) .key {
   height: 44px;
   padding: 0 12px;
   border-radius: 8px;
-  background: #fbf9f4;
+  background: #f9f9fb;
   box-shadow: inset 0 0 0 1px var(--f-line);
   font-variant-numeric: tabular-nums;
   transition: box-shadow 160ms var(--f-ease);
@@ -573,7 +573,7 @@ tr:nth-child(even) .key {
   height: 16px;
   margin-top: -7px;
   border-radius: 50%;
-  background: #fbf9f4;
+  background: #f9f9fb;
   box-shadow:
     0 0 0 1.5px var(--f-ink),
     0 2px 6px rgb(0 0 0 / 0.18);
@@ -583,7 +583,7 @@ tr:nth-child(even) .key {
   height: 16px;
   border: 0;
   border-radius: 50%;
-  background: #fbf9f4;
+  background: #f9f9fb;
   box-shadow:
     0 0 0 1.5px var(--f-ink),
     0 2px 6px rgb(0 0 0 / 0.18);
@@ -630,11 +630,11 @@ tr:nth-child(even) .key {
   padding: 16px 16px 18px;
   border-radius: 8px;
   background: var(--f-ink);
-  color: #f4f1ea;
+  color: #f1f1f4;
 }
 .answer span {
   font-size: 13px;
-  color: rgb(244 241 234 / 0.78);
+  color: rgb(241 241 244 / 0.78);
 }
 .answer b {
   font-size: 2rem;
@@ -646,7 +646,7 @@ tr:nth-child(even) .key {
 .answer small {
   font-size: 12.5px;
   line-height: 1.45;
-  color: rgb(244 241 234 / 0.78);
+  color: rgb(241 241 244 / 0.78);
 }
 .reset {
   align-self: flex-start;

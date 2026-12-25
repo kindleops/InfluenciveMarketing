@@ -15,7 +15,7 @@
   --r-ink-2: var(--text-secondary);
   --r-ink-3: rgb(244 245 247 / 0.6);
   --r-line: rgb(244 245 247 / 0.09);
-  --r-paper: #f4f1ea;
+  --r-paper: #f1f1f4;
   --r-paper-ink: #15161a;
   --r-paper-ink-2: #36383e;
   --r-paper-ink-3: #5e6066;
@@ -47,7 +47,7 @@
   inset: 0;
   pointer-events: none;
   background:
-    radial-gradient(70% 70% at 12% -10%, rgb(228 225 219 / 0.11), rgb(228 225 219 / 0.03) 55%, transparent 80%),
+    radial-gradient(70% 70% at 12% -10%, rgb(225 225 227 / 0.11), rgb(225 225 227 / 0.03) 55%, transparent 80%),
     linear-gradient(180deg, transparent 55%, rgb(0 0 0 / 0.22) 100%);
 }
 /*
@@ -576,7 +576,7 @@
 .callout {
   padding: 18px 20px 20px;
   border-radius: 8px;
-  background: #ebe6db;
+  background: #e6e6ea;
   font-family: var(--font-sans);
   font-size: 0.86em;
   line-height: 1.6;
@@ -618,7 +618,7 @@
   content: "";
   position: absolute;
   inset: 0;
-  background: #faf8f3;
+  background: #f8f8fa;
   clip-path: polygon(18% 51%, 28% 41%, 42% 55%, 72% 23%, 82% 33%, 42% 75%);
   opacity: 0;
 }
@@ -819,7 +819,7 @@
   margin-top: 22px;
   padding: 16px 18px;
   border-radius: 8px;
-  background: #ebe6db;
+  background: #e6e6ea;
   font-size: 14.5px;
   line-height: 1.6;
   color: var(--r-paper-ink-2);
@@ -913,7 +913,7 @@
   z-index: -1;
   inset: 0;
   pointer-events: none;
-  background: radial-gradient(60% 80% at 90% 0%, rgb(228 225 219 / 0.07), transparent 70%);
+  background: radial-gradient(60% 80% at 90% 0%, rgb(225 225 227 / 0.07), transparent 70%);
 }
 .closeGrid {
   display: flex;

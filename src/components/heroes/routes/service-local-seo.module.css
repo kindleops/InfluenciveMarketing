@@ -1,7 +1,7 @@
 /* Local SEO: a printed town plan, muted cartographic inks. */
 .hero {
-  --paper: #ece6d8;
-  --paper-hi: #f7f3ea;
+  --paper: #e6e6eb;
+  --paper-hi: #f3f3f7;
   --ink: #1f2b30;
   --ink-2: #435055;
   --water: #b4c4c6;
@@ -32,12 +32,12 @@
 }
 .contours path {
   fill: none;
-  stroke: #d8ceb9;
+  stroke: #cfced4;
   stroke-width: 1.2;
 }
 .blocks rect {
-  fill: #e1d8c5;
-  stroke: #d4c9b2;
+  fill: #d9d8dd;
+  stroke: #cac9cf;
   stroke-width: 0.8;
 }
 .park {
@@ -68,11 +68,11 @@
   stroke-width: 14;
 }
 .road path {
-  stroke: #fbf8f1;
+  stroke: #f8f8fb;
   stroke-width: 10;
 }
 .lane path {
-  stroke: #f6f1e6;
+  stroke: #f1f1f5;
   stroke-width: 4;
 }
 .rail {
@@ -134,21 +134,21 @@
   stroke: #1f3d49;
 }
 .cell[data-band="a"] text {
-  fill: #f7f3ea;
+  fill: #f3f3f7;
 }
 .cell[data-band="b"] rect {
   fill: #4a6c76;
   stroke: #4a6c76;
 }
 .cell[data-band="b"] text {
-  fill: #fbf8f1;
+  fill: #f8f8fb;
 }
 .cell[data-band="c"] rect {
   fill: #c3d0ce;
   stroke: #8fa3a3;
 }
 .cell[data-band="d"] rect {
-  fill: rgb(247 243 234 / 0.75);
+  fill: rgb(243 243 247 / 0.75);
   stroke-dasharray: 3 3;
 }
 .cell[data-band="d"] text {
@@ -222,7 +222,7 @@
   color: var(--ink-2);
 }
 .crumbs ol li + li::before {
-  color: #6b6a60;
+  color: #69696d;
 }
 .crumbs ol a:hover {
   color: var(--ink);
@@ -236,7 +236,7 @@
 .sheet {
   margin: 0;
   padding-bottom: 0.7rem;
-  border-bottom: 1px solid #cfc6b2;
+  border-bottom: 1px solid #c7c6cb;
   font-family: var(--font-mono);
   font-size: var(--fs-micro);
   letter-spacing: 0.12em;
@@ -266,7 +266,7 @@
   display: grid;
   gap: 0.6rem;
   padding: 0.85rem 0 0.9rem;
-  border-block: 1px solid #cfc6b2;
+  border-block: 1px solid #c7c6cb;
 }
 .keyHead {
   margin: 0;
@@ -352,7 +352,7 @@
   right: var(--gutter);
   margin: 0;
   padding: 0.35rem 0.6rem;
-  background: rgb(247 243 234 / 0.92);
+  background: rgb(243 243 247 / 0.92);
   border: 1px solid #b9b09a;
   font-family: var(--font-mono);
   font-size: var(--fs-micro);

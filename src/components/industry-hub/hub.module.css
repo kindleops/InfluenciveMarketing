@@ -183,7 +183,7 @@
   --k-ink-3: rgb(21 22 26 / 0.62);
   position: relative;
   padding: clamp(64px, 7.6vw, 112px) 0;
-  background: #f4f1ea;
+  background: #f1f1f4;
   color: var(--k-ink);
   overflow: clip;
   isolation: isolate;
@@ -197,7 +197,7 @@
   right: -120px;
   width: 900px;
   height: 760px;
-  background: radial-gradient(closest-side, rgb(255 244 222 / 0.9), rgb(255 244 222 / 0));
+  background: radial-gradient(closest-side, rgb(245 244 250 / 0.9), rgb(245 244 250 / 0));
 }
 .connectWrap {
   max-width: calc(var(--container) + 2 * var(--gutter));
@@ -253,7 +253,7 @@
   letter-spacing: -0.01em;
   line-height: 1.02;
   text-wrap: balance;
-  color: #f3eadb;
+  color: #ebeaf0;
 }
 .offerLead {
   margin: 14px auto 0;
@@ -334,7 +334,7 @@
 .item:focus-visible { outline: 2px solid var(--brand-bright); outline-offset: 2px; border-radius: 4px; }
 /* Lit with the service under the pointer: the others its moment of the map shows. */
 .item[data-lit]::after { transform: scaleX(1); background: rgb(240 212 166 / 0.28); }
-.item[data-lit] { color: #f3eadb; }
+.item[data-lit] { color: #ebeaf0; }
 .item[data-lit]:hover::after,
 .item[data-lit]:focus-visible::after { background: rgb(240 212 166 / 0.5); }
 
@@ -366,7 +366,7 @@
   border: 1px solid rgb(240 212 166 / 0.26);
   border-radius: 999px;
   background: transparent;
-  color: #f3eadb;
+  color: #ebeaf0;
   font: inherit;
   font-size: 0.875rem;
   font-weight: 500;

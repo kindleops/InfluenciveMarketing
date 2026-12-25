@@ -46,7 +46,7 @@
 }
 
 .frame {
-  --c-paper: #f4f1ea;
+  --c-paper: #f1f1f4;
   --c-ink: #15161a;
   --c-ink-2: #3a3c42;
   --c-ink-3: #5f6167;
@@ -60,7 +60,7 @@
   min-height: 470px;
   border-radius: 14px;
   color: var(--c-ink);
-  background: linear-gradient(158deg, #fbf9f4 0%, var(--c-paper) 38%, #ebe5d9 100%);
+  background: linear-gradient(158deg, #f9f9fb 0%, var(--c-paper) 38%, #e5e5ea 100%);
   box-shadow:
     inset 0 1px 0 rgb(255 255 255 / 0.8),
     inset 1px 0 0 rgb(255 255 255 / 0.35),

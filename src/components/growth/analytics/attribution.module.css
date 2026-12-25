@@ -235,7 +235,7 @@
   color: var(--a-ink);
 }
 .step[data-ch="Email"] {
-  background: #fef7e0;
+  background: #f7f6fc;
   color: #7a4f01;
 }
 .step[data-ch="Organic search"] {

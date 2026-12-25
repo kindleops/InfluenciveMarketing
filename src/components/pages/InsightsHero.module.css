@@ -5,10 +5,10 @@
  * editorial contrast: bone on aubergine-black, one vermilion accent.
  */
 .hero {
-  --ink: #efe9dd;
-  --ink-2: rgb(239 233 221 / 0.8);
-  --ink-3: rgb(239 233 221 / 0.68);
-  --rule: rgb(239 233 221 / 0.18);
+  --ink: #e9e9ee;
+  --ink-2: rgb(233 233 238 / 0.8);
+  --ink-3: rgb(233 233 238 / 0.68);
+  --rule: rgb(233 233 238 / 0.18);
   --acc: #ff8f6b;
   position: relative;
   isolation: isolate;

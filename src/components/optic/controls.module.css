@@ -1,0 +1,442 @@
+/*
+ * The controls a visitor puts a hand on: one set for every form, tool and
+ * calculator on the public site.
+ *
+ * Two parts make all of them. A groove is milled into the page: dark where
+ * the light cannot reach, a bright lower lip where it can. A bead sits in
+ * it: glazed porcelain on the dark ground, obsidian on porcelain. What is
+ * chosen is where the bead is; nothing else changes colour to say so.
+ */
+.segments,
+.slider,
+.choices,
+.field,
+.switch {
+  --ctl-groove: linear-gradient(180deg, rgb(150 150 190 / 0.1), rgb(196 196 236 / 0.19));
+  --ctl-cut: inset 0 2px 4px rgb(0 0 0 / 0.8), inset 0 1px 1px rgb(0 0 0 / 0.7), 0 1px 0 rgb(236 232 255 / 0.17);
+  --ctl-bead: radial-gradient(120% 120% at 32% 14%, #fff 8%, #f4f2f7 44%, #d3cfde);
+  --ctl-bead-ink: #0b0b10;
+  --ctl-seat: inset 0 1px 0 #fff, inset 0 -1px 0 rgb(38 34 70 / 0.24), inset 0 -8px 10px -9px rgb(244 176 148 / 0.75), 0 1px 1px rgb(0 0 0 / 0.5), 0 5px 10px -3px rgb(0 0 0 / 0.62);
+  --ctl-lit: linear-gradient(90deg, rgb(104 114 214 / 0.55), rgb(214 208 255));
+  --ctl-line: linear-gradient(90deg, rgb(222 212 252), rgb(246 244 255) 62%, rgb(250 206 184));
+}
+:global([data-ground="porcelain"]) :is(.segments, .slider, .choices, .field, .switch) {
+  --ctl-groove: linear-gradient(180deg, rgb(28 26 66 / 0.17), rgb(28 26 66 / 0.08));
+  --ctl-cut: inset 0 1px 2px rgb(28 26 66 / 0.26), inset 0 0 0 1px rgb(28 26 66 / 0.03), 0 1px 0 rgb(255 255 255 / 0.95);
+  --ctl-bead: radial-gradient(120% 120% at 32% 10%, #4c4c5c 4%, #22222b 42%, #0d0d12);
+  --ctl-bead-ink: #f7f6fb;
+  --ctl-seat: inset 0 1px 0 rgb(255 255 255 / 0.3), inset 0 -8px 10px -9px rgb(244 176 148 / 0.4), 0 1px 1px rgb(20 20 50 / 0.36), 0 6px 12px -4px rgb(34 34 78 / 0.5);
+  --ctl-lit: linear-gradient(90deg, rgb(62 76 176 / 0.32), rgb(48 56 150));
+  --ctl-line: linear-gradient(90deg, rgb(62 76 176), #111118 64%, rgb(206 122 92));
+}
+
+/* ---- Segments: one bead that slides under the word that is chosen --------- */
+.segments {
+  position: relative;
+  isolation: isolate;
+  display: inline-grid;
+  grid-template-columns: repeat(var(--n), minmax(0, 1fr));
+  max-width: 100%;
+  padding: 4px;
+  border-radius: 999px;
+  background: var(--ctl-groove);
+  box-shadow: var(--ctl-cut);
+}
+.segments::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset-block: 4px;
+  left: 4px;
+  width: calc((100% - 8px) / var(--n));
+  border-radius: 999px;
+  background: var(--ctl-bead);
+  box-shadow: var(--ctl-seat);
+  transform: translateX(calc(var(--at) * 100%));
+  transition: transform 620ms var(--e-spring, cubic-bezier(0.3, 1.3, 0.5, 1));
+}
+.segments[data-wide] {
+  display: grid;
+}
+.segment {
+  min-height: 44px;
+  padding: 0 1.2em;
+  border-radius: 999px;
+  color: var(--ink-2);
+  font-size: var(--t-small, 0.9375rem);
+  font-weight: 520;
+  letter-spacing: -0.012em;
+  white-space: nowrap;
+  transition: color 220ms var(--e-fade, ease);
+}
+.segment:hover {
+  color: var(--ink);
+}
+.segment[aria-checked="true"],
+.segment[aria-selected="true"] {
+  color: var(--ctl-bead-ink);
+}
+
+/* ---- Slider --------------------------------------------------------------- */
+.slider {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 0.15rem 1.5rem;
+}
+.slider label {
+  color: var(--ink-2);
+  font-size: var(--t-body, 1.0625rem);
+  letter-spacing: -0.01em;
+}
+.slider output {
+  color: var(--ink);
+  font-size: var(--t-title, 1.75rem);
+  font-weight: 510;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+.slider input {
+  -webkit-appearance: none;
+  appearance: none;
+  grid-column: 1 / -1;
+  width: 100%;
+  height: 48px;
+  margin: 0;
+  background: none;
+  cursor: grab;
+  touch-action: pan-y;
+}
+.slider input:active {
+  cursor: grabbing;
+}
+.slider input::-webkit-slider-runnable-track {
+  height: 10px;
+  border-radius: 5px;
+  background:
+    var(--ctl-lit) 3px 50% / calc((100% - 34px) * var(--p) + 14px) 4px no-repeat,
+    var(--ctl-groove);
+  box-shadow: var(--ctl-cut);
+}
+.slider input::-moz-range-track {
+  height: 10px;
+  border-radius: 5px;
+  background: var(--ctl-groove);
+  box-shadow: var(--ctl-cut);
+}
+.slider input::-moz-range-progress {
+  height: 4px;
+  border-radius: 2px;
+  background: var(--ctl-lit);
+}
+.slider input::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 34px;
+  height: 34px;
+  margin-top: -12px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--ctl-bead);
+  box-shadow: var(--ctl-seat);
+  transition: scale 420ms var(--e-spring, ease);
+}
+.slider input::-moz-range-thumb {
+  width: 34px;
+  height: 34px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--ctl-bead);
+  box-shadow: var(--ctl-seat);
+}
+.slider input:active::-webkit-slider-thumb {
+  scale: 1.14;
+}
+.slider input:focus-visible {
+  outline: none;
+}
+.slider input:focus-visible::-webkit-slider-thumb {
+  outline: 2px solid var(--focus);
+  outline-offset: 3px;
+}
+.slider input:focus-visible::-moz-range-thumb {
+  outline: 2px solid var(--focus);
+  outline-offset: 3px;
+}
+
+/* ---- Choices: lines of type, and the bead that drops into one of them ----- */
+.choices {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.choice {
+  position: relative;
+  display: grid;
+  grid-template-columns: 26px minmax(0, 1fr);
+  align-items: center;
+  gap: 0 1rem;
+  min-height: 60px;
+  padding-block: 0.8rem;
+  border-top: 1px solid var(--line);
+  color: var(--ink-2);
+  cursor: pointer;
+  transition: color 220ms var(--e-fade, ease);
+}
+.choice > span {
+  font-size: var(--t-sub, 1.25rem);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+}
+.choice > small {
+  grid-column: 2;
+  color: var(--ink-3);
+  font-size: var(--t-small, 0.9375rem);
+  line-height: 1.45;
+}
+.choice:hover,
+.choice:has(input:checked) {
+  color: var(--ink);
+}
+.choice input {
+  -webkit-appearance: none;
+  appearance: none;
+  position: relative;
+  width: 26px;
+  height: 26px;
+  margin: 0;
+  border-radius: 50%;
+  background: var(--ctl-groove);
+  box-shadow: var(--ctl-cut);
+  cursor: pointer;
+}
+.choice input[type="checkbox"] {
+  border-radius: 8px;
+}
+.choice input::before {
+  content: "";
+  position: absolute;
+  inset: 4px;
+  border-radius: 50%;
+  background: var(--ctl-bead);
+  box-shadow: var(--ctl-seat);
+  opacity: 0;
+  scale: 0.3;
+  transition:
+    scale 460ms var(--e-spring, ease),
+    opacity 120ms linear;
+}
+.choice input[type="checkbox"]::before {
+  border-radius: 5px;
+}
+.choice input:checked::before {
+  opacity: 1;
+  scale: 1;
+}
+/* The whole line answers to the finger. */
+.choice:active > span {
+  translate: 2px 0;
+}
+
+/* ---- Fields: a line that lights up while it is written on ----------------- */
+.field {
+  position: relative;
+  display: grid;
+  gap: 0.35rem;
+}
+.field label {
+  color: var(--ink-2);
+  font-size: var(--t-small, 0.9375rem);
+  letter-spacing: -0.008em;
+}
+.field :is(input, textarea, select) {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  min-height: 52px;
+  margin: 0;
+  padding: 0.55rem 0 0.7rem;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: 0 1px 0 var(--line);
+  color: var(--ink);
+  font: inherit;
+  font-size: var(--t-sub, 1.25rem);
+  font-weight: 480;
+  letter-spacing: -0.018em;
+  line-height: 1.4;
+  outline: none;
+}
+.field[data-large] :is(input, textarea) {
+  font-size: var(--t-title, 1.75rem);
+  letter-spacing: -0.028em;
+  line-height: 1.24;
+}
+.field textarea {
+  field-sizing: content;
+  resize: none;
+}
+.field :is(input, textarea)::placeholder {
+  color: var(--ink-3);
+  opacity: 1;
+}
+.field select {
+  padding-right: 2rem;
+  cursor: pointer;
+}
+.field select option {
+  color: #111118;
+  background: #fff;
+}
+.field::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 -1px;
+  height: 2px;
+  background: var(--ctl-line);
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  transition: transform 620ms var(--e-settle, ease);
+  pointer-events: none;
+}
+.field:focus-within::after {
+  transform: none;
+}
+.field[data-bad]::after {
+  background: rgb(244 150 120);
+  transform: none;
+}
+.chevron {
+  position: absolute;
+  right: 2px;
+  bottom: 20px;
+  width: 12px;
+  height: 12px;
+  color: var(--ink-2);
+  pointer-events: none;
+}
+
+/* ---- Switch --------------------------------------------------------------- */
+.switch {
+  display: inline-grid;
+  grid-template-columns: auto auto;
+  align-items: center;
+  justify-content: start;
+  gap: 0.9rem;
+  min-height: 44px;
+  color: var(--ink);
+  font-size: var(--t-body, 1.0625rem);
+  letter-spacing: -0.01em;
+  cursor: pointer;
+}
+.switch input {
+  -webkit-appearance: none;
+  appearance: none;
+  position: relative;
+  width: 56px;
+  height: 32px;
+  margin: 0;
+  border-radius: 16px;
+  background: var(--ctl-groove);
+  box-shadow: var(--ctl-cut);
+  cursor: pointer;
+}
+.switch input::before,
+.switch input::after {
+  content: "";
+  position: absolute;
+}
+.switch input::before {
+  inset: 3px;
+  border-radius: 13px;
+  background: var(--ctl-lit);
+  opacity: 0;
+  transition: opacity 260ms var(--e-fade, ease);
+}
+.switch input::after {
+  top: 3px;
+  left: 3px;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--ctl-bead);
+  box-shadow: var(--ctl-seat);
+  transition: transform 520ms var(--e-spring, ease);
+}
+.switch input:checked::before {
+  opacity: 0.85;
+}
+.switch input:checked::after {
+  transform: translateX(24px);
+}
+
+/* ---- Tables: rules, not boxes --------------------------------------------- */
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+.table th,
+.table td {
+  padding: 1.1rem 1.5rem 1.1rem 0;
+  border-top: 1px solid var(--line);
+  text-align: left;
+  vertical-align: baseline;
+}
+.table thead th {
+  padding-block: 0 0.9rem;
+  border-top: 0;
+  color: var(--ink-3);
+  font-size: var(--t-small, 0.9375rem);
+  font-weight: 450;
+}
+.table tbody th {
+  color: var(--ink);
+  font-size: var(--t-sub, 1.25rem);
+  font-weight: 520;
+  letter-spacing: -0.02em;
+  line-height: 1.3;
+}
+.table td {
+  color: var(--ink-2);
+  font-size: var(--t-body, 1.0625rem);
+  line-height: 1.5;
+}
+.table tr > :last-child {
+  padding-right: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .segments::before,
+  .choice input::before,
+  .field::after,
+  .switch input::before,
+  .switch input::after {
+    transition: none;
+  }
+}
+@media (forced-colors: active) {
+  .segments,
+  .switch input,
+  .choice input {
+    border: 1px solid ButtonText;
+  }
+  .segments::before,
+  .choice input::before,
+  .switch input::after {
+    forced-color-adjust: none;
+    background: Highlight;
+    box-shadow: none;
+  }
+  .segment[aria-checked="true"],
+  .segment[aria-selected="true"] {
+    forced-color-adjust: none;
+    color: HighlightText;
+  }
+  .field::after {
+    background: Highlight;
+  }
+}
