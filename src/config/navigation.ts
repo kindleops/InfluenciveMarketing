@@ -53,7 +53,7 @@ export const servicesMenu: { title: string; href: string; items: (NavItem & { st
     title: "Systems",
     href: "/solutions",
     items: [
-      { label: "Business systems", href: "/solutions", still: "build-joint" },
+      { label: "Business systems", href: "/solutions", still: "solutions-movement" },
       { label: "Managed services", href: "/managed-services", still: "managed-watchclock" },
       { label: "Project Architect", href: "/architect", still: "architect-cyanotype" },
     ],

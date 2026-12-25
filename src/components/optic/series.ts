@@ -196,7 +196,8 @@ export const SERIES: Record<string, Omit<Photograph, "still">> = {
   },
   "case-website-migration": {
     light: "morning",
-    alt: "",
+    alt: "A small white wooden house on a flat railway wagon, at the end of its track. The brass plate beside its blue door says 24, and so does the peach post that marks the new lot.",
+    rise: 13,
   },
   "case-product-launch": {
     light: "night",
@@ -205,7 +206,8 @@ export const SERIES: Record<string, Omit<Photograph, "still">> = {
   },
   "case-post-funding-growth": {
     light: "morning",
-    alt: "",
+    alt: "A lavender stone seal on a peach cord, rolled along a strip of pale clay. It leaves the same print again and again: a calendar with the number 12, an open hand, an envelope and the name Nimbrel.",
+    rise: 33,
   },
   "case-scaling-paid-media": {
     light: "night",
@@ -214,15 +216,18 @@ export const SERIES: Record<string, Omit<Photograph, "still">> = {
   },
   "case-in-house-team-support": {
     light: "morning",
-    alt: "",
+    alt: "A long walnut table drawn open to take another leaf, with four chairs along it, no two alike. The new leaf has a peach edge and is halfway in.",
+    rise: 32,
   },
   "solutions-movement": {
     light: "night",
-    alt: "",
+    alt: "The movement of a watch, very close: a gold balance wheel over its blue spring, and the steel wheels behind it that turn with it.",
+    rise: 33,
   },
   "solution-lead-generation": {
     light: "night",
-    alt: "",
+    alt: "A brass letter plate engraved “Inquiries” on a black lacquered door. A white envelope from Haldmoor Freight is halfway through the slot, in warm light from the room behind it.",
+    rise: 36,
   },
   "solution-rebrand": {
     light: "night",
@@ -231,11 +236,13 @@ export const SERIES: Record<string, Omit<Photograph, "still">> = {
   },
   "solution-website-redesign": {
     light: "night",
-    alt: "",
+    alt: "A steel wristwatch with its dial taken off: striped plates, blue screws, rubies and a gold balance wheel, engraved “Adjusted to 1,140 pages”. The new white dial, marked Velloran, leans against it.",
+    rise: 16,
   },
   "solution-lower-acquisition-cost": {
     light: "night",
-    alt: "",
+    alt: "A steel micrometer closed on a thick brass coin stamped $209. Around the coin’s edge is engraved: One new customer.",
+    rise: 25,
   },
   "solution-go-to-market-strategy": {
     light: "morning",

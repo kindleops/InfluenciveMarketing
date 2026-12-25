@@ -156,6 +156,20 @@
   }
 }
 
+/*
+ * A screen taller than the picture (a tablet on its side, a square window):
+ * the picture keeps its full width and stands on the floor, so its quiet part
+ * stays under the words, and its head runs out into the ground above it.
+ */
+@media (min-width: 70em) and (max-aspect-ratio: 5/3) {
+  .still {
+    top: auto;
+    height: auto;
+    aspect-ratio: 5 / 3;
+    mask-image: linear-gradient(transparent, #000 18%);
+  }
+}
+
 /* ---- Words first, then the tall frame ------------------------------------ */
 @media (max-width: 69.9375em) {
   .opening {

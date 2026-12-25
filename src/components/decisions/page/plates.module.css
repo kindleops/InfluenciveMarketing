@@ -166,6 +166,14 @@
     display: none;
   }
 }
+/* A screen taller than the picture: it keeps its full width and stands on the floor (opening.module.css does the same). */
+@media (min-width: 70em) and (max-aspect-ratio: 5/3) {
+  .large {
+    top: auto;
+    aspect-ratio: 5 / 3;
+    mask-image: linear-gradient(transparent, #000 18%);
+  }
+}
 /* A low laptop screen keeps the whole list in view. */
 @media (min-width: 70em) and (max-height: 50em) {
   .list a {
