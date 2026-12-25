@@ -315,8 +315,10 @@
   .kpis {
     gap: 8px;
   }
+  /* Names of one and two lines: the figures under them still share a line. */
   .kpi {
-    display: block;
+    grid-template-columns: minmax(0, 1fr);
+    align-content: space-between;
     padding: 8px 10px;
   }
   .kpi > span:last-child {
@@ -358,6 +360,9 @@
   }
   .stack .kpis {
     grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .stack .kpi {
+    align-content: space-between;
   }
   .stack .kpi:not(:first-child) {
     border-top: 0;

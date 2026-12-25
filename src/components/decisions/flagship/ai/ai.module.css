@@ -606,9 +606,13 @@
 }
 .field .scrap {
   position: absolute;
-  z-index: 2;
+  z-index: 1;
   left: calc(var(--x) * (100% - var(--sw)));
   top: calc(var(--y) * (100% - var(--sh)));
+}
+/* What the sentence above names, a mistake or work nobody answered, is never under another paper. */
+.field .scrap:is([data-tone="bad"], [data-tone="gone"]):not(:hover, :focus-visible) {
+  z-index: 2;
 }
 .stage[data-live] .scrap:not([data-here]) {
   opacity: 0;
@@ -1240,6 +1244,13 @@
   font-size: 0.9375rem;
   font-weight: 500;
   cursor: pointer;
+}
+
+/* A small desk: the plane is at its narrowest beside the rules, so its papers are too, and meet less. */
+@media (max-width: 82em) {
+  .day {
+    --sw: 226px;
+  }
 }
 
 /* ---- Tablet ------------------------------------------------------------------------ */
