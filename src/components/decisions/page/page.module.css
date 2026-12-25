@@ -252,6 +252,16 @@
     margin-top: 1.5rem;
   }
 }
+/* The narrowest phones: the longest pair of links still shares one line. */
+@media (max-width: 380px) {
+  .way > div {
+    column-gap: 0.625rem;
+  }
+  .hero .way a:first-child {
+    padding-inline: 1.0625rem;
+    column-gap: 0.4375rem;
+  }
+}
 /* A low screen keeps its height for the software. */
 @media (min-width: 1000px) and (max-height: 780px) {
   .head {
