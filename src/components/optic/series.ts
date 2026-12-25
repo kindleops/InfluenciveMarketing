@@ -287,4 +287,25 @@ export const SERIES: Record<string, Omit<Photograph, "still">> = {
     shift: 5,
     rise: 14,
   },
+  "law-nameplate": {
+    light: "night",
+    alt: "A brass nameplate beside a dark green door, engraved “Oxenhurst Law”. Under the name a bell with a peach button, and the words “After hours, ring”.",
+    rise: 19,
+  },
+  "healthcare-clipboard": {
+    light: "morning",
+    alt: "A clinic’s intake form on a black clipboard, its steel clip marked “Location 3”. Under “Who may read this?” only “The front desk” is ticked, in peach.",
+    rise: 19,
+  },
+  "dental-mirror": {
+    light: "morning",
+    alt: "A dentist’s mirror stands on Tuesday’s printed schedule and magnifies one line of it: 9:00, with the space beside it open, marked in peach.",
+    shift: 6,
+    rise: 29,
+  },
+  "hospitality-key": {
+    light: "night",
+    alt: "A hotel room key with a dark green tassel, its brass tag engraved “The Vellamy, 214, Savannah”.",
+    rise: 28,
+  },
 };
