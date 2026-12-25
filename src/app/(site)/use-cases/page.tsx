@@ -22,6 +22,8 @@ export default function UseCasesHub() {
       entries={entries}
       hour="daybreak"
       demo={USE_CASES_HUB}
+      film="Six situations, and what to check first"
+      still={(path) => `case-${path.split("/").pop()}`}
       close={{ title: "In the middle of one of these now?", body: "Tell us where things stand and what has to happen first.", href: "/start?from=/use-cases" }}
     />
   );

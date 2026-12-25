@@ -94,6 +94,98 @@ const SERIES: Record<string, Omit<Photograph, "still">> = {
     light: "morning",
     alt: "A porcelain-white cabinet of pigeonholes, each with an engraved brass name plate and a few cards in it; one card sticks out in peach.",
   },
+  "compare-agency-vs-freelancers": {
+    light: "night",
+    alt: "",
+  },
+  "compare-agency-vs-in-house": {
+    light: "night",
+    alt: "",
+  },
+  "compare-fractional-cmo-vs-agency": {
+    light: "night",
+    alt: "",
+  },
+  "compare-full-service-vs-specialist-agency": {
+    light: "night",
+    alt: "",
+  },
+  "compare-retainer-vs-project": {
+    light: "night",
+    alt: "",
+  },
+  "compare-seo-vs-ppc": {
+    light: "night",
+    alt: "",
+  },
+  "alternatives-diy-website-builders": {
+    light: "night",
+    alt: "",
+  },
+  "alternatives-freelance-marketplaces": {
+    light: "night",
+    alt: "",
+  },
+  "alternatives-in-house-marketing-team": {
+    light: "night",
+    alt: "",
+  },
+  "alternatives-traditional-marketing-agency": {
+    light: "night",
+    alt: "",
+  },
+  "case-organic-traffic-drop": {
+    light: "night",
+    alt: "",
+  },
+  "case-website-migration": {
+    light: "morning",
+    alt: "",
+  },
+  "case-product-launch": {
+    light: "night",
+    alt: "",
+  },
+  "case-post-funding-growth": {
+    light: "morning",
+    alt: "",
+  },
+  "case-scaling-paid-media": {
+    light: "night",
+    alt: "",
+  },
+  "case-in-house-team-support": {
+    light: "morning",
+    alt: "",
+  },
+  "solutions-movement": {
+    light: "night",
+    alt: "",
+  },
+  "solution-lead-generation": {
+    light: "night",
+    alt: "",
+  },
+  "solution-rebrand": {
+    light: "night",
+    alt: "",
+  },
+  "solution-website-redesign": {
+    light: "night",
+    alt: "",
+  },
+  "solution-lower-acquisition-cost": {
+    light: "night",
+    alt: "",
+  },
+  "solution-go-to-market-strategy": {
+    light: "morning",
+    alt: "",
+  },
+  "solution-marketing-attribution": {
+    light: "night",
+    alt: "",
+  },
 };
 
 /** Both frames of a picture are there. Read while the page is built. */

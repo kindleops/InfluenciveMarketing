@@ -1,0 +1,269 @@
+/*
+ * An index told in photographs (Plates.tsx). Wide: one picture for the
+ * screen, the pages as a list in its quiet part, and under the list what the
+ * chosen page covers. In a hand: a shelf of prints to swipe.
+ */
+.room {
+  --turn: 560ms var(--e-fade);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  padding-block: 0;
+  overflow: clip;
+  isolation: isolate;
+  transition:
+    background-color var(--turn),
+    color var(--turn);
+}
+.scene,
+.words {
+  grid-area: 1 / 1;
+}
+.scene {
+  position: relative;
+  z-index: -1;
+  overflow: hidden;
+}
+.large {
+  position: absolute;
+  opacity: 0;
+  transition: opacity var(--turn);
+}
+.large[data-there] {
+  opacity: 1;
+}
+.large img {
+  display: block;
+  width: auto;
+  min-width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 100% 50%;
+}
+.head > * {
+  transition: color var(--turn);
+}
+.head h1,
+.head h2 {
+  margin: 0;
+  color: var(--ink);
+  font-size: min(clamp(2.5rem, 1.35rem + 2.5vw, 4.25rem), 13.2vw);
+  font-weight: 485;
+  line-height: 1.01;
+  letter-spacing: -0.044em;
+  text-wrap: balance;
+}
+.head > p {
+  margin: clamp(0.9rem, 0.7rem + 0.6vw, 1.35rem) 0 0;
+  color: var(--ink-2);
+  font-size: clamp(1.0625rem, 1.03rem + 0.12vw, 1.1875rem);
+  line-height: 1.5;
+  letter-spacing: -0.012em;
+  text-wrap: pretty;
+}
+/* The parent is named because the site's reset for lists outweighs one class. */
+.words .list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.list b {
+  display: block;
+  font-weight: 490;
+  letter-spacing: -0.03em;
+}
+.list a > span {
+  display: block;
+  color: var(--ink-2);
+  font-size: var(--t-small);
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+
+/* ---- One picture for the screen ------------------------------------------- */
+@media (min-width: 70em) {
+  .room {
+    min-height: clamp(41rem, 100svh, 66rem);
+  }
+  .room:not([data-opening]) {
+    min-height: clamp(38rem, 88svh, 56rem);
+  }
+  .scene {
+    position: absolute;
+    inset: 0;
+    --shade: 8 8 11;
+  }
+  .room[data-ground="porcelain"] .scene {
+    --shade: 242 241 246;
+  }
+  /* The menu, or the room before, ends on the picture's upper edge, so that edge falls away. */
+  .scene::after {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto;
+    height: calc(var(--header-h) * 3);
+    background: linear-gradient(rgb(var(--shade) / 0.94), rgb(var(--shade) / 0.8) 30%, rgb(var(--shade) / 0.3) 66%, transparent);
+  }
+  .large {
+    inset: 0 0 0 max(0px, (100% - var(--wide)) / 2 - var(--edge));
+    translate: var(--shift) 0;
+  }
+  .words {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding-block: 3.5rem;
+  }
+  .room[data-opening] .words {
+    padding-block: calc(var(--header-h) + 1.5rem) 3rem;
+  }
+  .head > * {
+    max-width: min(36vw, 38rem);
+  }
+  .head > p {
+    max-width: min(31vw, 25em);
+  }
+  /* What the chosen page covers stands under the list, always in the same place. */
+  .words .list {
+    position: relative;
+    width: min(100% - 2 * var(--edge), var(--wide));
+    margin: clamp(1.5rem, 3.6vh, 2.75rem) auto 0;
+    padding-bottom: 6.25rem;
+  }
+  .list li {
+    width: fit-content;
+    max-width: min(36vw, 38rem);
+  }
+  .list a {
+    display: block;
+    padding-block: 0.4rem;
+  }
+  .list b {
+    color: var(--ink-3);
+    font-size: clamp(1.25rem, 0.85rem + 0.78vw, 1.75rem);
+    line-height: 1.16;
+    text-wrap: balance;
+    transition: color var(--turn);
+  }
+  .list li[data-on] b,
+  .list a:is(:hover, :focus-visible) b {
+    color: var(--ink);
+    transition-duration: 160ms;
+  }
+  .list a > span {
+    position: absolute;
+    top: calc(100% - 5rem);
+    left: 0;
+    width: min(33vw, 27rem);
+    opacity: 0;
+    transition: opacity 260ms var(--e-fade);
+    pointer-events: none;
+  }
+  .list li[data-on] a > span {
+    opacity: 1;
+    transition-delay: 120ms;
+  }
+  .print {
+    display: none;
+  }
+}
+/* A low laptop screen keeps the whole list in view. */
+@media (min-width: 70em) and (max-height: 50em) {
+  .list a {
+    padding-block: 0.24rem;
+  }
+  .room[data-opening] .words {
+    padding-block: calc(var(--header-h) + 0.5rem) 1.5rem;
+  }
+}
+
+/* ---- A shelf of prints ------------------------------------------------------ */
+@media (max-width: 69.9375em) {
+  .scene {
+    display: none;
+  }
+  .words {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    padding-block: var(--room-tight);
+  }
+  .room[data-opening] .words {
+    padding-top: calc(var(--header-h) + clamp(0.5rem, 2vw, 2.5rem));
+  }
+  .head > p {
+    max-width: 34em;
+  }
+  .words .list {
+    --side: max(var(--edge), (100% - var(--wide)) / 2);
+    display: flex;
+    gap: clamp(0.9rem, 0.5rem + 1.6vw, 1.75rem);
+    margin-top: clamp(1.5rem, 1.2rem + 2vw, 2.75rem);
+    padding: 0 var(--side) 0.5rem;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x proximity;
+    scroll-padding-inline: var(--side);
+    scrollbar-width: none;
+  }
+  .list::-webkit-scrollbar {
+    display: none;
+  }
+  .list li {
+    flex: none;
+    width: clamp(16.5rem, 11rem + 17vw, 24rem);
+    max-width: 84vw;
+    scroll-snap-align: start;
+  }
+  .list a {
+    display: block;
+  }
+  .print {
+    display: block;
+    overflow: hidden;
+    aspect-ratio: 5 / 6;
+    border-radius: 3px;
+    background: #14141c;
+    box-shadow: 0 0 0 1px rgb(255 255 255 / 0.07);
+  }
+  .print img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .list b {
+    margin-top: 1rem;
+    font-size: clamp(1.375rem, 1.2rem + 0.9vw, 1.75rem);
+    line-height: 1.12;
+    text-wrap: balance;
+  }
+  .list a > span {
+    margin-top: 0.45rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .room,
+  .large,
+  .head > *,
+  .list :is(b, a > span) {
+    transition: none !important;
+  }
+}
+/* A reader's own colors: the list, without the picture it stood on. */
+@media (forced-colors: active) {
+  .scene {
+    display: none;
+  }
+}
+/* Without script nothing changes the picture, so every page says what it covers beside its name. */
+@media (scripting: none) and (min-width: 70em) {
+  .words .list {
+    padding-bottom: 0;
+  }
+  .list b {
+    color: var(--ink);
+  }
+  .list a > span {
+    position: static;
+    opacity: 1;
+  }
+}

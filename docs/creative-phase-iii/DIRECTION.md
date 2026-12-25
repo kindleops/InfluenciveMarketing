@@ -66,6 +66,18 @@ The signature gradient is one sky in four lights (dusk, nightfall, daybreak, por
 - Corners follow what a thing is: control 12, pane 20, stage 28, paper 4.
 - One surface at a time. A box never sits inside a box; a rule or space does that work.
 
+## Photographs
+
+A page opens on one object: the thing its headline is about, taken literally. A button for interfaces, a post tube for workflows, a river gauge for traffic that fell. All of them are one series, rendered in Blender the way a product is photographed, so pages about roofing and about fintech come from one house.
+
+- **Two studios.** Night runs out into the void, morning into porcelain. The quiet side of a picture is the page's own ground, so there is no edge where the picture ends.
+- **The object is enormous and cut by the frame.** In the wide picture the left 38 of its 100 parts belong to the words; in the tall one, the upper fifth.
+- **One long highlight, one material nobody could mistake, one peach detail.** Peach marks what a person decides.
+- **Words in a picture are the page's own**: its invented business, its amounts. They agree with the instrument further down.
+- Nothing floats, nothing glows by itself, and no picture is an icon made solid. A picture that does not reach the others is left out.
+- Files are `public/optic/still/<id>-wide` (2000 x 1200) and `<id>-tall` (1000 x 1200, with a camera of its own), 30 to 75 KB. `optic/stills.ts` says what each one shows and which studio it was shot in. A page asks `photograph(id)` for it and hands it to `Opening`.
+- **Places are not in the series.** A market page shows its own city from the air at dusk, drawn from public survey data (`optic/market`).
+
 ## Motion
 
 | Name | Length | Curve | For |
@@ -87,6 +99,10 @@ The signature gradient is one sky in four lights (dusk, nightfall, daybreak, por
 In `src/components/optic`, so that a repair is made once:
 
 - `Optic` (the page), `Room` (a section and its ground), `Sky`, `Crumbs`.
+- `Opening` and `Still`: the first screen, a photograph with the words in its quiet part. `Watch`: a film in a room of its own, for a page whose first screen is a photograph.
+- `DisciplinePage`: a service page's order, from the opening to the close.
+- `controls.tsx`: `Segments`, `Slider`, `Choice`, `Field`, `Select` and `Switch`. One hand for every tool.
+- `Plates` (in `components/decisions/page`): an index whose pages are photographs. Pointing at a name brings up its picture, and the room takes the light the picture was shot in.
 - `Scope`: what the work covers. As a table, beside its title, or in pairs; folded into rows on a phone.
 - `Questions`, `Fold` and `Plus`: one way to open a line of text.
 - `Onward`: the links that keep a page connected. `Close`: the last screen, under a sky, with room for the page's own object.

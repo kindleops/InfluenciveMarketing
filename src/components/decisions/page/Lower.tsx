@@ -4,8 +4,8 @@ import { Onward, Questions as Asked, Room, type Ground, type LinkGroup } from "@
 import o from "@/components/optic/optic.module.css";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { faqLd } from "@/seo/jsonld";
-import { keepWhole } from "./Hero";
 import s from "./lower.module.css";
+import { keepWhole } from "./words";
 
 /*
  * The decision pages under their film: plain rooms of words on the grounds

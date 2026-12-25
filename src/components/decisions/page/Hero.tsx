@@ -5,6 +5,7 @@ import o from "@/components/optic/optic.module.css";
 import type { Photograph } from "@/components/optic/stills";
 import { Button } from "@/components/ui/Button";
 import s from "./page.module.css";
+import { keepWhole, sentence } from "./words";
 
 /*
  * The decision pages' opening: the page's words, then its film. The words
@@ -42,20 +43,6 @@ export function Hero({
   // A title whose first part is a sentence of its own has a deck under it;
   // one that runs on is one headline.
   const whole = /[.?!]$/.test(title[0].trim());
-  const scene = (
-    <>
-      <div className={s.scene}>
-        <div className={s.sky} aria-hidden="true" />
-        {children}
-      </div>
-      {/* Every film is set at an invented business, and some show real software: said once, in view, under each. */}
-      <div className={s.shore}>
-        <p className={`${o.wrap} ${s.note}`}>
-          Example business, simulated data. Products named are illustrative; no integration, partnership or endorsement is implied.
-        </p>
-      </div>
-    </>
-  );
   const named = whole ? title[1] : filmTitle;
   if (photo && named)
     return (
@@ -72,14 +59,9 @@ export function Hero({
           action={primary.label}
           aside={secondary}
         />
-        <section className={`${s.hero} ${s.film}`} aria-labelledby={`${id}-film`}>
-          <div className={o.wrap}>
-            <h2 id={`${id}-film`} className={o.headline}>
-              {sentence(named)}
-            </h2>
-          </div>
-          {scene}
-        </section>
+        <Film id={`${id}-film`} title={named}>
+          {children}
+        </Film>
       </>
     );
   return (
@@ -105,8 +87,40 @@ export function Hero({
           </div>
         </div>
       </div>
-      {scene}
+      <Scene>{children}</Scene>
     </section>
+  );
+}
+
+/** The film in the room after the opening, under a heading of its own. */
+export function Film({ id, title, children }: { id: string; title: string; children: ReactNode }) {
+  return (
+    <section className={`${s.hero} ${s.film}`} aria-labelledby={id}>
+      <div className={o.wrap}>
+        <h2 id={id} className={o.headline}>
+          {sentence(title)}
+        </h2>
+      </div>
+      <Scene>{children}</Scene>
+    </section>
+  );
+}
+
+/** The sky, the film standing in it, and the line that says what it is. */
+function Scene({ children }: { children: ReactNode }) {
+  return (
+    <>
+      <div className={s.scene}>
+        <div className={s.sky} aria-hidden="true" />
+        {children}
+      </div>
+      {/* Every film is set at an invented business, and some show real software: said once, in view, under each. */}
+      <div className={s.shore}>
+        <p className={`${o.wrap} ${s.note}`}>
+          Example business, simulated data. Products named are illustrative; no integration, partnership or endorsement is implied.
+        </p>
+      </div>
+    </>
   );
 }
 
@@ -120,36 +134,4 @@ function lengthOf(t: string): "short" | "mid" | "long" {
   const words = t.split(" ");
   const widest = Math.min(...words.slice(1).map((_, i) => Math.max(words.slice(0, i + 1).join(" ").length, words.slice(i + 1).join(" ").length)));
   return widest <= 23 ? "mid" : "long";
-}
-
-/** The line break ends a headline for the eye; the period is there for speech and for a copy of the text. */
-function sentence(t: string): ReactNode {
-  const words = t.trim();
-  if (!words.endsWith(".") || words.endsWith("..")) return keepWhole(t);
-  return (
-    <>
-      {keepWhole(words.slice(0, -1))}
-      <span className="sr-only">
-        <span>.</span>
-      </span>
-    </>
-  );
-}
-
-/** Keeps hyphenated words (multi-location) from breaking at the hyphen; the text is unchanged. */
-export function keepWhole(t: string): ReactNode {
-  return t.split(/(\S+-\S+)/).map((part, i) =>
-    i % 2 ? (
-      <span key={i} className={s.whole}>
-        {part}
-      </span>
-    ) : (
-      part
-    ),
-  );
-}
-
-/** A phrase that stays on one line, in any heading. */
-export function Whole({ children }: { children: ReactNode }) {
-  return <span className={s.whole}>{children}</span>;
 }

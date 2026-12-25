@@ -21,6 +21,8 @@ export default function AlternativesHub() {
       lead="If what you have isn’t working, these set out the realistic options, ours included, and how to choose between them."
       entries={entries}
       demo={ALTERNATIVES_HUB}
+      film="One week of marketing, handled four ways"
+      still={(path) => `alternatives-${path.split("/").pop()}`}
       close={{ title: "Not sure which route fits?", body: "Tell us what you have today and what isn’t working, and we’ll say which route we’d take in your position, even when it isn’t us.", href: "/start?need=unsure&from=/alternatives", cta: "Get a straight answer" }}
     />
   );

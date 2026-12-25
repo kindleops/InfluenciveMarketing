@@ -22,6 +22,8 @@ export default function CompareHub() {
       entries={entries}
       hour="nightfall"
       demo={COMPARE_HUB}
+      film="Give each point its weight, then add it up"
+      still={(path) => `compare-${path.split("/").pop()}`}
       close={{ title: "Still weighing it up?", body: "Tell us what you’re deciding between and what matters most to you. The honest answer is sometimes not an agency.", href: "/start?need=unsure&from=/compare", cta: "Get a straight answer" }}
     />
   );
