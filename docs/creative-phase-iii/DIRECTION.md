@@ -31,7 +31,7 @@ Inter for everything. A serif (Newsreader or Instrument Serif) only where a real
 | Small | 15 px | 400 | 0 | 1.5 | Links, notes, facts in an instrument |
 | Fine | 13 px | 400 | 0 | 1.5 | The smallest text on a page |
 
-- Nine sizes. An instrument may add one, never below 12 px.
+- Nine sizes. An instrument may add one, never below 12 px. The app screens inside a demonstration keep the same floor.
 - Weight eases as size grows, so every size has the same color on the page.
 - Headlines balance; paragraphs use `pretty`. No `<br>` in a headline. Set the break with a measure in `ch`.
 - Paragraphs hold 40 to 62 characters.
@@ -47,6 +47,7 @@ Inter for everything. A serif (Newsreader or Instrument Serif) only where a real
 - The headline changes place from section to section: left, right, low beside the picture, or inside the instrument. Two neighbors never open the same way.
 - Every screen is composed at 1440 x 900, 820 x 1180 and 390 x 844. A phone gets its own order and its own picture, not a stack.
 - A commercial page is six to ten screens on a desktop, and about twelve on a phone.
+- What a visitor looks up rather than reads waits behind its own heading on a phone: the details of an offer, the links to further pages, a second instrument. The words are in the HTML either way, and a link to such a part opens it.
 
 ## Ground and light
 

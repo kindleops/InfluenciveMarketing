@@ -70,9 +70,9 @@ export const MODELS = [
   { channel: "Referral", last: 236, dda: 310 },
 ];
 export const PATHS = [
-  { steps: ["Paid search"], n: 488 },
-  { steps: ["Paid social", "Organic search", "Direct"], n: 214 },
-  { steps: ["Email", "Direct"], n: 176 },
-  { steps: ["Paid social", "Paid search"], n: 152 },
-  { steps: ["Organic search", "Email", "Direct"], n: 98 },
+  { steps: ["Paid search"], n: 488, revenue: 63_928, days: 0.6 },
+  { steps: ["Paid social", "Organic search", "Direct"], n: 214, revenue: 32_528, days: 11.4 },
+  { steps: ["Email", "Direct"], n: 176, revenue: 20_768, days: 4.2 },
+  { steps: ["Paid social", "Paid search"], n: 152, revenue: 22_648, days: 8.7 },
+  { steps: ["Organic search", "Email", "Direct"], n: 98, revenue: 15_778, days: 14.3 },
 ];

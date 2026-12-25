@@ -140,7 +140,7 @@ export function ResultsAct({ beat: step, setBeat }: Stage) {
               Day 1
             </text>
             <circle cx={X(r.day)} cy={Y(r.variant - r.control)} r="4.5" className={s.dot} />
-            <path d={`M${X(r.day)} ${Y(r.hi)}V${Y(r.lo)}`} className={s.whisker} />
+            <rect x="-1" width="2" height="1" className={s.whisker} style={{ transform: `translate(${X(r.day)}px, ${Y(r.hi)}px) scaleY(${Y(r.lo) - Y(r.hi)})` }} />
           </svg>
         </figure>
       </div>

@@ -2,6 +2,7 @@ import Link from "next/link";
 import type { CSSProperties, ReactNode } from "react";
 import { Room, type Ground } from "../Optic";
 import { Plus } from "../Plus";
+import { keepWhole } from "@/components/decisions/page/words";
 import o from "../optic.module.css";
 import s from "./industry.module.css";
 import { DETAILS } from "./details";
@@ -68,7 +69,7 @@ export function Work({ of: { p }, ground, title, set = "lines", className, child
           {p.challenges.map((x) => (
             <li key={x.title}>
               <h3>{x.title}</h3>
-              <p className={o.body}>{x.detail}</p>
+              <p className={o.body}>{keepWhole(x.detail)}</p>
             </li>
           ))}
         </ul>

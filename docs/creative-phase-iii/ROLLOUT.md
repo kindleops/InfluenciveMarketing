@@ -29,7 +29,7 @@ The header, the footer and the logo keep their identity. They were repaired, not
 
 **Take away before adding.** A label above a heading, a second color in it, a box around text and a light behind a frame are removed first. What the page then needs is usually space.
 
-**Shared defaults weigh nothing.** The framework joins the style files of a page in an order that changes from build to build. When a shared part and a page set the same property with the same weight, that order decides, and nobody notices until a corner or a tint is wrong. A shared part puts its defaults in `:where(.root)`; a page that overrides one names its element or its parent as well. `chapters/liquidGlass.module.css` and `gradient/gradient.module.css` show it.
+**Shared defaults weigh nothing.** The framework joins the style files of a page in an order that changes from build to build. When a shared part and a page set the same property with the same weight, that order decides, and nobody notices until a corner or a tint is wrong. A shared part puts its defaults in `:where(.root)`, as `optic.module.css` and `controls.module.css` do. A page that overrides a shared class writes its own class twice (`.note.note`) or names its parent as well. Then the order of the files no longer matters. A headline on two lines instead of one, a room that lost its padding and a jump of the page on phones all came from such ties.
 
 **The first frame is complete.** A film's first frame is in the HTML and says what the film is about. It starts when most of it is in view, plays once, holds while it is off the screen, rests on the outcome and gives way to the visitor's hand. `optic/film.tsx` does this. With reduced motion the outcome stands there from the start.
 
@@ -68,4 +68,6 @@ These were right on December 24, 2026 and have a date in them.
 
 - The capabilities page names twelve kinds of work. Back end, front end and AI agents are services and are not among them by name. One list should serve both.
 - Two products have captures from an earlier version of their screens. Their pages need new pictures.
+- About thirty posters in the season tool of the paid media pages are still drawings. The other accounts have rendered product pictures.
+- The object on a service by industry page is seen from one side. A second view further down the page would tell more, as on the industry pages.
 - The framework can split style files by page instead of joining them (`experimental.cssChunking: "graph"`). In a trial build the styles a page has to load before it can be drawn fell to about a third. It is a change to `next.config.ts`, which belongs to the app workstream, and it should be tested with the full suite.

@@ -218,10 +218,10 @@
     cx 900ms cubic-bezier(0.3, 0.6, 0.2, 1),
     cy 900ms cubic-bezier(0.3, 0.6, 0.2, 1);
 }
+/* The interval travels with its point. */
 .whisker {
-  stroke: var(--r-blue);
-  stroke-width: 2;
-  stroke-linecap: round;
+  fill: var(--r-blue);
+  transition: transform 900ms cubic-bezier(0.3, 0.6, 0.2, 1);
 }
 
 @media (max-width: 640px) {
@@ -275,6 +275,7 @@
 @media (prefers-reduced-motion: reduce) {
   .reveal,
   .dot,
+  .whisker,
   .verdict,
   .day {
     transition: none;

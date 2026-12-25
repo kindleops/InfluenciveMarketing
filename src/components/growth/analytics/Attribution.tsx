@@ -11,7 +11,8 @@ import s from "./attribution.module.css";
  * direct and paid search give up credit, paid social gains the most. Then
  * the conversion paths behind the difference, where paid social opens
  * journeys that other channels close. Two models, two answers; the note
- * says which one budget follows, and how that gets settled.
+ * says which one budget follows, and how that gets settled. The rows paid
+ * social opens stand out: they take longer, and they are why it gains.
  */
 
 export const ATTR_BEATS = [1000, 1200];
@@ -82,20 +83,39 @@ export function AttributionAct({ beat }: Stage) {
             </tbody>
           </table>
         ) : (
-          <ol className={s.paths} key="paths">
-            {PATHS.map((p, i) => (
-              <li key={p.steps.join()} style={{ animationDelay: `${i * 110}ms` }}>
-                <span className={s.steps}>
-                  {p.steps.map((st, j) => (
-                    <span key={j} className={s.step} data-ch={st}>
-                      {st}
+          <table className={`${s.table} ${s.paths}`} key="paths">
+            <thead>
+              <tr>
+                <th scope="col">Path to purchase</th>
+                <th scope="col">Purchases</th>
+                <th scope="col">Revenue</th>
+                <th scope="col">Days to purchase</th>
+              </tr>
+            </thead>
+            <tbody>
+              {PATHS.map((p, i) => (
+                <tr key={p.steps.join()} style={{ animationDelay: `${i * 110}ms` }} data-opens={p.steps[0] === "Paid social" ? "" : undefined}>
+                  <th scope="row">
+                    <span className={s.steps}>
+                      {p.steps.map((st, j) => (
+                        <span key={j} className={s.step} data-ch={st}>
+                          {st}
+                        </span>
+                      ))}
                     </span>
-                  ))}
-                </span>
-                <b>{p.n}</b>
-              </li>
-            ))}
-          </ol>
+                  </th>
+                  <td>
+                    <span className={s.count}>
+                      <i aria-hidden="true" style={{ transform: `scaleX(${p.n / PATHS[0]!.n})` }} />
+                      <b>{p.n}</b>
+                    </span>
+                  </td>
+                  <td>${p.revenue.toLocaleString("en-US")}</td>
+                  <td>{p.days}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
         )}
         <p className={s.note} data-on={paths ? "" : undefined}>
           {paths
