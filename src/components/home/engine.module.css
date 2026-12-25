@@ -100,11 +100,6 @@
   align-items: center;
   gap: 14px;
 }
-.runId {
-  font-family: var(--font-mono);
-  font-size: 12px;
-  color: var(--e-ink-3);
-}
 .status {
   display: inline-flex;
   align-items: center;
@@ -729,29 +724,20 @@ button.row[aria-current] {
 }
 .recent li {
   display: grid;
-  grid-template-columns: 92px minmax(0, 1fr) auto 72px;
+  grid-template-columns: minmax(0, 1fr) auto 82px;
   align-items: center;
   gap: 12px;
-  padding: 8px 0;
+  padding: 9px 0;
   font-size: 13px;
   border-top: 1px solid #eef0f2;
 }
-.recent code,
 .recent time {
-  font-family: var(--font-mono);
-  font-size: 12px;
   color: #5f6672;
-}
-.recent time {
   text-align: right;
 }
 .recent em {
-  padding: 2px 8px;
-  border-radius: 999px;
-  font-size: 12px;
   font-style: normal;
   color: #3c424d;
-  background: #eff1f4;
 }
 
 /* Interpret: the run spec. */
@@ -1025,7 +1011,6 @@ button.row[aria-current] {
   }
 }
 @media (min-width: 45.0625em) and (max-width: 62.5em) {
-  .recent code,
   .landed {
     display: none;
   }
@@ -1075,7 +1060,6 @@ button.row[aria-current] {
   .stage {
     height: 372px;
   }
-  .runId,
   .crumbs > i:last-of-type,
   .crumbs > span {
     display: none;
@@ -1172,7 +1156,6 @@ button.row[aria-current] {
   .objText {
     font-size: 15px;
   }
-  .recent code,
   .recent time {
     display: none;
   }

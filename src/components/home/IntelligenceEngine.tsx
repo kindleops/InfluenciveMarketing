@@ -101,9 +101,9 @@ const PERMS: { scope: string; app: string; mk: Mk; verdict: "allow" | "ask" | "d
 ];
 
 const RECENT = [
-  ["run_7e21c4", "Kettleby Supply", "Replied · not a fit yet", "08:54"],
-  ["run_7d90b2", "Mallowpine Co.", "Call booked", "Wed 16:02"],
-  ["run_7c55f0", "Corvanne", "Held · pricing question", "Wed 11:37"],
+  ["Kettleby Supply", "Replied, not a fit yet", "8:54 AM"],
+  ["Mallowpine Co.", "Call booked", "Wednesday"],
+  ["Corvanne", "Held, pricing question", "Wednesday"],
 ];
 
 const LOG: [string, string, string][] = [
@@ -267,7 +267,7 @@ function Scene({ id, t, playing, still }: { id: StageId; t: number; playing: boo
           <div key={w.slot} className={s.slot} data-slot={w.slot} data-app={w.sys.name} data-in={at(t, w.at)}>
             {t >= w.at && (
               <Director screen={w.screen} still={still || !playing || t >= 999} acts={w.acts}>
-                <ScreenWindow sys={w.sys} screen={w.screen} />
+                <ScreenWindow bare sys={w.sys} screen={w.screen} />
               </Director>
             )}
           </div>
@@ -296,9 +296,8 @@ function Scene({ id, t, playing, still }: { id: StageId; t: number; playing: boo
           <div className={s.recent}>
             <p className={s.sub}>Recent runs</p>
             <ol>
-              {RECENT.map(([rid, who, result, time]) => (
-                <li key={rid}>
-                  <code>{rid}</code>
+              {RECENT.map(([who, result, time]) => (
+                <li key={who}>
                   <span>{who}</span>
                   <em>{result}</em>
                   <time>{time}</time>
@@ -534,7 +533,6 @@ export function IntelligenceEngine() {
           <span>Demo request → qualified call</span>
         </span>
         <span className={s.chromeEnd}>
-          <code className={s.runId}>run_7f3a91</code>
           <span className={s.status} data-state={done ? "done" : holding ? "hold" : playing ? "run" : "paused"}>
             {done ? (
               <Check />

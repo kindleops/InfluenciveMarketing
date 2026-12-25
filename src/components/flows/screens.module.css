@@ -21,6 +21,8 @@
   width: 100%;
   height: 100%;
   overflow: hidden;
+  /* A raised part of one window, such as a dragged event, stays under the window in front of it. */
+  isolation: isolate;
   border-radius: 12px;
   background: var(--bg);
   color: var(--ink);
