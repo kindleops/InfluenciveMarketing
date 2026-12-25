@@ -4,6 +4,7 @@ import { DisciplinePage } from "@/components/optic/DisciplinePage";
 import { Room } from "@/components/optic/Optic";
 import o from "@/components/optic/optic.module.css";
 import { photograph } from "@/components/optic/stills";
+import { Arriving } from "./Arriving";
 import { Workflows } from "./Workflows";
 import s from "./page.module.css";
 
@@ -30,7 +31,7 @@ export function WorkflowsPage() {
       h1="Map the process first, then let it run"
       lead="Workflows across the tools you already pay for, in n8n, Make, Zapier or code, with retries, safe repeats and an owner for every failure."
       aside={{ label: "Which platform?", href: "#platform" }}
-      still={photo && { ...photo, measure: 10 }}
+      still={photo && { ...photo, measure: 10, over: photograph("workflow-tube", "base", "capsule", "front") && <Arriving /> }}
       watch={{ title: "A no-heat call, handled by itself", lead: "A request comes in at night. The workflow finds the customer, pages the technician and drafts the estimate, and tries again when a system is busy." }}
       demo={<WorkflowDemo />}
       close={{ title: "Which process needs a push?", lead: "Tell us the steps and the tools. We reply with what we would remove and automate.", sun: 34 }}

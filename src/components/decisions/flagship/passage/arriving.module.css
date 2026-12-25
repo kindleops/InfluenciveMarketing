@@ -1,0 +1,91 @@
+/*
+ * The capsule comes down the tube (Arriving.tsx). .frame is the photograph as
+ * object-fit: cover drew it, so the path measured in the picture holds at
+ * every size.
+ */
+.over {
+  display: none;
+}
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  .over {
+    position: absolute;
+    inset: 0;
+    display: block;
+    container-type: size;
+    overflow: clip;
+    pointer-events: none;
+    /* Should a picture never arrive, the photograph underneath is shown all the same. */
+    animation: give-way 1ms 7s linear both;
+  }
+  .over[data-go] {
+    animation: give-way 460ms 1.95s var(--e-fade) both;
+  }
+  /* The finished photograph waits, so its capsule is not seen before it has arrived. */
+  picture:has(+ .over:not([data-go])) > img {
+    visibility: hidden;
+  }
+  .frame {
+    --w: max(100cqw, 100cqh * 5 / 6);
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: var(--w);
+    aspect-ratio: 5 / 6;
+    translate: -50% -50%;
+    transform-origin: 50% 70%;
+    animation: settle 1.9s var(--e-settle) both;
+  }
+  .shot,
+  .shot img {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+  /* Air carries it and air stops it: quick, then a long soft end. */
+  .shot[data-part="capsule"] {
+    --far: translate(67.8%, -12.1%) scale(0.919);
+    transform: var(--far);
+    transform-origin: 65.9% 47.6%;
+  }
+  .over[data-go] .shot[data-part="capsule"] {
+    animation: arrive 1.6s 0.35s cubic-bezier(0.17, 0.86, 0.3, 1) both;
+  }
+}
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) and (min-width: 70em) {
+  .over {
+    left: max(0px, (100% - var(--wide)) / 2 - var(--edge));
+  }
+  .frame {
+    --w: max(100cqw, 100cqh * 5 / 3);
+    right: 0;
+    left: auto;
+    aspect-ratio: 5 / 3;
+    translate: 0 -50%;
+    transform-origin: 78% 55%;
+  }
+  .shot[data-part="capsule"] {
+    --far: translate(50.2%, -26%) scale(0.943);
+    transform-origin: 75.1% 28%;
+  }
+}
+@keyframes arrive {
+  from {
+    transform: var(--far);
+  }
+  to {
+    transform: none;
+  }
+}
+@keyframes settle {
+  from {
+    transform: scale(1.035);
+  }
+}
+@keyframes give-way {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
