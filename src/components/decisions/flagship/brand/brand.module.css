@@ -513,6 +513,14 @@
   transform-origin: 0 0;
   transition: transform 420ms var(--ease);
 }
+@media (hover: hover) {
+  .fixes button:hover {
+    background: rgb(74 78 160 / 0.055);
+  }
+  .fixes button[aria-pressed="false"]:hover::before {
+    transform: scaleX(0.12);
+  }
+}
 .fixes button[aria-pressed="true"]::before {
   transform: none;
 }

@@ -13,6 +13,7 @@
 }
 .system {
   border-top: 1px solid var(--line);
+  transition: border-color var(--m-micro) var(--e-fade);
   scroll-margin-top: calc(var(--header-h) + 1rem);
 }
 .system summary {
@@ -38,8 +39,16 @@
     transform var(--m-interface) var(--e-settle),
     color var(--m-micro) var(--e-fade);
 }
-.system summary:hover svg {
-  color: var(--ink);
+@media (hover: hover) {
+  .system:has(summary:hover) {
+    border-top-color: color-mix(in oklab, var(--ink) 52%, transparent);
+  }
+  .system summary:hover svg {
+    color: var(--ink);
+  }
+}
+.system summary:active {
+  opacity: 0.68;
 }
 .system details[open] summary svg {
   transform: rotate(45deg);
@@ -48,6 +57,25 @@
   display: grid;
   gap: 2rem clamp(2rem, 4vw, 4rem);
   padding: 0.25rem 0 clamp(2rem, 1.5rem + 1.8vw, 3.25rem);
+}
+/* The answer comes out from under its line, and what stands below makes room for it. */
+.system details::details-content {
+  display: grid;
+  grid-template-rows: minmax(0, 0fr);
+  overflow-y: clip;
+}
+.system details[open]::details-content {
+  grid-template-rows: minmax(0, 1fr);
+}
+.system details > .inside {
+  min-height: 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .system details::details-content {
+    transition:
+      grid-template-rows var(--m-interface) var(--e-settle),
+      content-visibility var(--m-interface) allow-discrete;
+  }
 }
 .inside :is(ol, ul) {
   margin: 0;

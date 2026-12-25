@@ -58,6 +58,7 @@ const PAGE: Record<string, string> = {
   "/services": "build-joint",
   "/solutions": "solutions-movement",
   "/use-cases": "case-product-launch",
+  "/work": "work-signpro",
 };
 
 const READING = new Set(["answers", "guides", "insights", "playbooks", "research"]);
@@ -87,6 +88,7 @@ const CUT = new Set([
   "case-scaling-paid-media",
   "case-website-migration",
   "city-atlanta",
+  "city-austin",
   "city-boston",
   "city-charlotte",
   "city-chicago",
@@ -142,8 +144,23 @@ const CUT = new Set([
   "solutions-movement",
   "web-app-dock",
   "web-design-caret",
+  "work-agntei",
+  "work-biluxr",
+  "work-reivesti",
+  "work-signpro",
+  "work-this-website",
   "workflow-tube",
 ]);
+
+/** What the cards say that are not cut from an object of the series. */
+const ALT: Record<string, string> = {
+  "city-austin": "Austin and its neighboring cities at dusk",
+  "work-agntei": "The team view in AGNTEI: each agent with its name, its role and what it is doing",
+  "work-biluxr": "The home page of Biluxr",
+  "work-reivesti": "The home page of Reivesti",
+  "work-signpro": "SignPro on a phone that lies on a printed agreement",
+  "work-this-website": "The home page of this site",
+};
 
 function picture(path: string) {
   const [, family, slug = "", industry] = path.split("/");
@@ -160,5 +177,5 @@ function picture(path: string) {
 
 export function sharePicture(path: string, title: string) {
   const id = picture(path);
-  return id && CUT.has(id) ? { url: `/optic/share/${id}.jpg`, width: 1200, height: 630, alt: SERIES[id]?.alt || title } : undefined;
+  return id && CUT.has(id) ? { url: `/optic/share/${id}.jpg`, width: 1200, height: 630, alt: SERIES[id]?.alt || ALT[id] || title } : undefined;
 }

@@ -977,6 +977,7 @@
   background: none;
   font-size: 0.9375rem !important;
   color: var(--a-ink-2) !important;
+  text-align: left;
   cursor: pointer;
 }
 .switch:active {

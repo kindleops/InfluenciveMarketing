@@ -51,6 +51,18 @@
 }
 .q:not([hidden]) {
   border-bottom: 1px solid var(--q-line);
+  transition: border-color 150ms ease-out;
+}
+@media (hover: hover) {
+  .q:has(> summary:hover) {
+    border-bottom-color: color-mix(in oklab, currentColor 52%, transparent);
+  }
+  .q summary:hover .chev {
+    color: currentColor;
+  }
+}
+.q summary:active {
+  opacity: 0.68;
 }
 .q summary {
   display: flex;
@@ -79,7 +91,9 @@
 .chev {
   flex: none;
   color: var(--q-3);
-  transition: transform 220ms var(--k-ease, ease);
+  transition:
+    transform 340ms cubic-bezier(0.22, 1, 0.36, 1),
+    color 150ms ease-out;
 }
 .q[open] .chev {
   transform: rotate(45deg);
@@ -96,6 +110,25 @@
   line-height: 1.6;
   color: var(--q-2);
   text-wrap: pretty;
+}
+/* The answer comes out from under its line, and what stands below makes room for it. */
+.q::details-content {
+  display: grid;
+  grid-template-rows: minmax(0, 0fr);
+  overflow-y: clip;
+}
+.q[open]::details-content {
+  grid-template-rows: minmax(0, 1fr);
+}
+.q > p {
+  min-height: 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .q::details-content {
+    transition:
+      grid-template-rows 340ms cubic-bezier(0.22, 1, 0.36, 1),
+      content-visibility 340ms allow-discrete;
+  }
 }
 .none {
   padding: 1.4rem 0;

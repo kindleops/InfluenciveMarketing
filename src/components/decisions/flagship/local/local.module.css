@@ -1992,6 +1992,19 @@ legend.legend + * {
     background: var(--bead);
     box-shadow: 0 2px 5px -1px rgb(34 34 78 / 0.6);
   }}
+/* The narrowest phones: the same two rows, a size smaller. */
+@media (max-width: 22em) {
+  .rail {
+    gap: 0.75rem;
+  }
+  .tabs {
+    column-gap: 0.5rem;
+  }
+  .tab {
+    padding-left: 15px;
+    font-size: 14px;
+  }
+}
         /* ---- Preferences ------------------------------------------------------------ */
         .stage[data-mode="still"] *,
         .stage[data-mode="still"] {

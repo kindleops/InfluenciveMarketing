@@ -262,6 +262,12 @@
   align-items: center;
   gap: 1rem 1.75rem;
 }
+/* In a hand the pair stays on one row, up to fifteen letters in the second link. */
+@media (max-width: 30em) {
+  .actions {
+    column-gap: 1.375rem;
+  }
+}
 .actions .link {
   display: inline-flex;
   align-items: center;

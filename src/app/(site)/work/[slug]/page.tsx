@@ -22,17 +22,10 @@ export function generateStaticParams() {
   return work.map((w) => ({ slug: w.slug }));
 }
 
-/** The capture a shared link shows, where it is not the first of the set. */
-const COVER: Record<string, string> = { biluxr: "biluxr-home-desktop", reivesti: "reivesti-platform-home-desktop" };
-
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const item = getWork((await params).slug);
   if (!item) return {};
-  const meta = pageMetadata({ title: workName(item), description: item.metaDescription ?? item.summary, path: `/work/${item.slug}` });
-  const cover = item.shots?.find((x) => x.src.endsWith(`/${COVER[item.slug]}.webp`)) ?? item.shots?.find((x) => x.form !== "mobile");
-  if (!cover) return meta;
-  const images = [{ url: cover.src, width: 1600, height: 1000, alt: cover.alt }];
-  return { ...meta, openGraph: { ...meta.openGraph, images }, twitter: { ...meta.twitter, images: [cover.src] } };
+  return pageMetadata({ title: workName(item), description: item.metaDescription ?? item.summary, path: `/work/${item.slug}` });
 }
 
 /**

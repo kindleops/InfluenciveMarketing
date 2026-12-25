@@ -29,8 +29,13 @@ const LIGHT = new Set(["content-marketing", "email-marketing", "marketing-analyt
 /** Services whose instrument begins in a light room, so the chapters before it are dark. */
 const DAY = new Set(["content-marketing"]);
 
+/** Services whose instrument is drawn anew for every industry: it comes before the chapters, not after them. */
+const OWN = new Set(["local-seo"]);
+export const instrumentFirst = (service: string) => OWN.has(service);
+
 /** The grounds of a service-by-industry page, in the order of its rooms: the film, the chapters, the instrument (its own), then what follows. */
 export const groundsOf = (service: string): Record<"film" | "angle" | "after" | "last", Ground> => {
+  if (instrumentFirst(service)) return { film: "void", angle: "porcelain", after: "void", last: "porcelain" };
   const [film, angle]: [Ground, Ground] = DAY.has(service) ? ["porcelain", "void"] : ["void", "porcelain"];
   const [after, last]: [Ground, Ground] = LIGHT.has(service) ? ["void", "porcelain"] : ["porcelain", "void"];
   return { film, angle, after, last };

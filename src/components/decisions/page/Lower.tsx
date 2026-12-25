@@ -68,7 +68,7 @@ export function Lists({ lists }: { lists: [Plain, Plain] }) {
     <div className={s.lists}>
       {lists.map((l) => (
         <div key={l.title}>
-          <h3 className={o.title}>{l.title}</h3>
+          <h3 className={o.title}>{keepWhole(l.title)}</h3>
           <Rows items={l.items} />
         </div>
       ))}
@@ -138,7 +138,7 @@ export function Rows({ items, large }: { items: List["items"]; large?: boolean }
           <li key={it}>{it}</li>
         ) : (
           <li key={it.title}>
-            <h3 className={large ? o.title : o.sub}>{it.title}</h3>
+            <h3 className={large ? o.title : o.sub}>{keepWhole(it.title)}</h3>
             <p className={o.body}>{it.detail}</p>
           </li>
         ),
@@ -153,7 +153,7 @@ export function Steps({ steps }: { steps: { title: string; detail: string }[] })
     <ol className={s.steps} role="list">
       {steps.map((st) => (
         <li key={st.title}>
-          <h3 className={o.title}>{st.title}</h3>
+          <h3 className={o.title}>{keepWhole(st.title)}</h3>
           <p className={o.body}>{st.detail}</p>
         </li>
       ))}

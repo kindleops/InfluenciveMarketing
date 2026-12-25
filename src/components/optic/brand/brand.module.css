@@ -85,6 +85,7 @@
 /* A line of small print with a thumb's worth of room around its link. */
 .credit a {
   padding-block: 0.95rem;
+  white-space: nowrap;
 }
 /* On at once without script; with it, on a moment after the picture. If the
    script never arrives, the light still does. */

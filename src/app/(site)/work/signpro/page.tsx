@@ -21,11 +21,7 @@ function entry(): WorkItem {
 
 export function generateMetadata(): Metadata {
   const item = entry();
-  const meta = pageMetadata({ title: workName(item), description: item.metaDescription ?? item.summary, path: `/work/${item.slug}` });
-  const cover = item.shots?.find((x) => x.form !== "mobile");
-  if (!cover) return meta;
-  const images = [{ url: cover.src, width: 1600, height: 1000, alt: cover.alt }];
-  return { ...meta, openGraph: { ...meta.openGraph, images }, twitter: { ...meta.twitter, images: [cover.src] } };
+  return pageMetadata({ title: workName(item), description: item.metaDescription ?? item.summary, path: `/work/${item.slug}` });
 }
 
 /** What the software is and where it stands, with its screenshots. No ratings, offers or prices. */

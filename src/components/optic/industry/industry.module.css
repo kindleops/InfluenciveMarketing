@@ -181,6 +181,7 @@
 }
 .folds details {
   border-top: 1px solid var(--line);
+  transition: border-color var(--m-micro) var(--e-fade);
 }
 .folds summary {
   display: flex;
@@ -204,8 +205,16 @@
     transform var(--m-interface) var(--e-settle),
     color var(--m-micro) var(--e-fade);
 }
-.folds summary:hover svg {
-  color: var(--ink);
+@media (hover: hover) {
+  .folds details:has(> summary:hover) {
+    border-top-color: color-mix(in oklab, var(--ink) 52%, transparent);
+  }
+  .folds summary:hover svg {
+    color: var(--ink);
+  }
+}
+.folds summary:active {
+  opacity: 0.68;
 }
 .folds [open] summary svg {
   transform: rotate(45deg);
@@ -221,6 +230,25 @@
   gap: clamp(1.4rem, 1.2rem + 0.8vw, 2rem);
   margin: 0;
   padding-block: 0.5rem clamp(2rem, 1.6rem + 1.6vw, 3.25rem);
+}
+/* The answer comes out from under its line, and what stands below makes room for it. */
+.folds details::details-content {
+  display: grid;
+  grid-template-rows: minmax(0, 0fr);
+  overflow-y: clip;
+}
+.folds details[open]::details-content {
+  grid-template-rows: minmax(0, 1fr);
+}
+.folds details > dl {
+  min-height: 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .folds details::details-content {
+    transition:
+      grid-template-rows var(--m-interface) var(--e-settle),
+      content-visibility var(--m-interface) allow-discrete;
+  }
 }
 .folds dt {
   color: var(--ink);

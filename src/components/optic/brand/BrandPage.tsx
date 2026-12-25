@@ -89,7 +89,7 @@ export function BrandPage() {
             <p className={`${o.fine} ${s.credit}`}>
               Harbeck Towage, one of{" "}
               <a className={o.link} href="#demo">
-                {"three companies we invented for\u00a0this\u00a0page"}
+                three we invented
               </a>
             </p>
           </div>

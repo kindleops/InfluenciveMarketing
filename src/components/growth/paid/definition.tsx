@@ -21,7 +21,7 @@ export const PAID: GrowthDef = {
   },
   scene: {
     still: "paid-lightbox",
-    title: "One budget across every place you advertise",
+    title: "One budget across\u00a0every place\u00a0you advertise",
     lead: "The same offer runs in search, in a feed and on a shopping page, and each place sells its space by auction. We decide where it is worth the price.",
   },
   scope: {

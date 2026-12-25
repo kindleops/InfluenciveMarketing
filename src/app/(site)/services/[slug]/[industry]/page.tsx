@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { Chapters } from "@/components/decisions/chapters/Chapters";
 import { COMBO_DEMOS } from "@/components/decisions/defs/combos";
 import { Flagship } from "@/components/decisions/flagship/Flagship";
-import { groundsOf, hourOf } from "@/components/decisions/material/direction";
+import { groundsOf, instrumentFirst, hourOf } from "@/components/decisions/material/direction";
 import { Hero } from "@/components/decisions/page/Hero";
 import { Asks, Pair } from "@/components/decisions/page/Lower";
 import { Kept, Page } from "@/components/decisions/page/Page";
@@ -108,6 +108,11 @@ export default async function ComboLanding({ params }: Props) {
   const ground = groundsOf(c.service);
   const angleTitle = `What changes about ${SERVICE_IN_WORDS[c.service] ?? sentence(service.name)} for ${INDUSTRY_IN_WORDS[c.industry] ?? industryWord}`;
   const close = comboClose(c.service, c.industry);
+  const instrument = (
+    <Kept>
+      <Flagship service={c.service} industry={c.industry} identity={demo.identity} />
+    </Kept>
+  );
 
   return (
     <>
@@ -142,6 +147,8 @@ export default async function ComboLanding({ params }: Props) {
           />
         </Hero>
 
+        {instrumentFirst(c.service) && instrument}
+
         <Chapters
           id="angle"
           ground={ground.angle}
@@ -151,13 +158,7 @@ export default async function ComboLanding({ params }: Props) {
           measures={c.measures}
         />
 
-        <Kept>
-          <Flagship
-            service={c.service}
-            industry={c.industry}
-            identity={demo.identity}
-          />
-        </Kept>
+        {!instrumentFirst(c.service) && instrument}
 
         <Pair
           id="priorities"

@@ -3,6 +3,7 @@ import { Room, type Ground } from "@/components/optic/Optic";
 import o from "@/components/optic/optic.module.css";
 import { Passage } from "../page/Lower";
 import { Tuck } from "../page/Tuck";
+import { keepWhole } from "../page/words";
 import { Drawing } from "./Drawings";
 import { InView } from "./InView";
 import s from "./chapters.module.css";
@@ -32,7 +33,7 @@ export function Chapters({ id, title, ground, prose, chapters, measures }: { id:
               {chapters.map((c, k) => (
                 <li key={c.title} className={s.chapter} data-visual={c.visual.type} data-place={PLACE[k % 3]}>
                   <div className={s.text}>
-                    <h3 className={o.headline}>{c.title}</h3>
+                    <h3 className={o.headline}>{keepWhole(c.title)}</h3>
                     <div>
                       {c.body.map((p, i) => (
                         <p key={p.slice(0, 40)} className={o.body}>
