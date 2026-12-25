@@ -57,6 +57,8 @@ type OpeningProps = {
   title: ReactNode;
   /** How long a line of the title may get, in ch: everywhere, or upright and then beside the picture. */
   measure?: number | [number, number];
+  /** A title of more than forty letters: one step smaller beside its picture. */
+  long?: boolean;
   lead: ReactNode;
   trail?: { name: string; path: string }[];
   href: string;
@@ -69,7 +71,7 @@ type OpeningProps = {
   className?: string;
 };
 
-export function Opening({ still, alt, light = "night", shift, drop, place = "middle", id = "page-title", title, measure = 11, lead, trail, href, action = "Start a project", aside, note, over, className }: OpeningProps) {
+export function Opening({ still, alt, light = "night", shift, drop, place = "middle", id = "page-title", title, measure = 11, long, lead, trail, href, action = "Start a project", aside, note, over, className }: OpeningProps) {
   return (
     <section className={`${o.room} ${s.opening}${className ? ` ${className}` : ""}`} data-ground={light === "morning" ? "porcelain" : "void"} data-light={light} data-place={place} data-daylight={light === "morning" ? "" : undefined} aria-labelledby={id}>
       <div className={s.scene} style={shift || drop ? ({ "--shift": `${shift ?? 0}%`, "--drop": `${drop ?? 0}%` } as CSSProperties) : undefined}>
@@ -78,7 +80,7 @@ export function Opening({ still, alt, light = "night", shift, drop, place = "mid
       </div>
       <div className={`${o.wrap} ${s.words}`}>
         {trail && <Crumbs trail={trail} />}
-        <h1 id={id} className={`${o.display} ${s.title}`} style={{ "--measure": `${[measure].flat()[0]}ch`, "--beside": `${[measure].flat().at(-1)}ch` } as CSSProperties}>
+        <h1 id={id} className={`${o.display} ${s.title}`} data-long={long ? "" : undefined} style={{ "--measure": `${[measure].flat()[0]}ch`, "--beside": `${[measure].flat().at(-1)}ch` } as CSSProperties}>
           {title}
         </h1>
         <p className={`${o.lede} ${s.lead}`}>{lead}</p>

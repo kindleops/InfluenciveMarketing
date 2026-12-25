@@ -210,6 +210,10 @@ const SERIES: Record<string, Omit<Photograph, "still">> = {
     light: "morning",
     alt: "A porcelain-white plan chest with brass pulls: seven drawers labeled Diagnose, Architect, Design, Build, Launch, Optimize and Scale, the last one open on the drawing of a system with one part in peach.",
   },
+  "ecommerce-vase": {
+    light: "morning",
+    alt: "A hand-thrown vase in blue-green glaze over bare clay, with a peach tag that reads Tide. Behind it stands the open carton it ships in, and the Hollowfield packing slip: Tide vase, $68.00.",
+  },
   "multi-location-street": {
     light: "night",
     alt: "A model street of identical small shops in pale plaster at night, numbered No. 1 to No. 6, each on a plinth engraved with its street. Warm light stands in every window but one: No. 5, Pier Ave, is dark.",

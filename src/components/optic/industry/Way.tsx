@@ -28,7 +28,7 @@ type WayProps = {
 export function Way({ of, lead, title = of.title, place, measure, note, film }: WayProps) {
   const whole = title.join(" ");
   const way = { lead, trail: of.trail, href: of.start, aside: { label: "The first ninety days", href: "#plan" } };
-  if (of.still) return <Opening {...way} title={whole} {...of.still} place={place} measure={measure} note={note} />;
+  if (of.still) return <Opening {...way} title={whole} {...of.still} place={place} measure={measure} long={whole.length > 40} note={note} />;
   if (film)
     return (
       <FilmOpening {...way} title={title} stage={false}>
