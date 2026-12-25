@@ -241,7 +241,7 @@ div.page {
 }
 
 /* ---- Reivesti, next: daylight comes in from the right ------------------------------------------------- */
-.page .next {
+.page .next.next {
   --ground: #c2ced8;
   --ink: #0f1a2c;
   --ink-2: rgb(15 26 44 / 0.86);
@@ -249,7 +249,7 @@ div.page {
   background: linear-gradient(#aebdcc 0%, #d0d8dc 26.7%, #dbe1e4 60%, #dae0e2 66%, #c5cdc5 73.3%, #abb4a6 80%, #a9ae9f 93.3%, #939786 96.7%, #c7c5ba 97.3%);
 }
 @media (min-width: 53.75em) {
-  .page .next {
+  .page .next.next {
     height: min(66vw * 0.6, 40rem);
     padding-block: clamp(3rem, 5vw, 5.5rem);
   }
@@ -262,7 +262,7 @@ div.page {
   }
 }
 @media (max-width: 53.6875em) {
-  .page .next {
+  .page .next.next {
     padding-bottom: 0;
     background: linear-gradient(#aebdcc, #b0c4da);
   }

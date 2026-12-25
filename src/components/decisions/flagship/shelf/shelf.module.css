@@ -10,6 +10,8 @@
   --r-print-2: #55556a;
   --r-mark: #ffd2bd;
   --side: max(var(--edge), calc((100% - var(--wide)) / 2));
+  /* The question, its answer and the first books share one screen. */
+  padding-top: clamp(3.5rem, 2.2rem + 2.3vw, 5.5rem);
 }
 .root button {
   font: inherit;
@@ -30,7 +32,7 @@
 
 /* ---- The question ------------------------------------------------------------- */
 .stage {
-  margin-top: clamp(1.75rem, 1.2rem + 2vw, 3.25rem);
+  margin-top: clamp(1.5rem, 1rem + 1.1vw, 2.25rem);
 }
 .desk {
   padding: 0 var(--side);
@@ -715,6 +717,10 @@ li[data-lit] .page {
   .intro {
     grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
     align-items: end;
+  }
+  .intro h2 {
+    max-width: 12em;
+    text-wrap: wrap;
   }
 }
 @media (prefers-reduced-motion: reduce) {

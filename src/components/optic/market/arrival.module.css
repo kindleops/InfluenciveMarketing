@@ -312,7 +312,7 @@
 }
 @media (max-width: 43.6875em) {
   /* On a phone the button is the one thing on the picture. */
-  .actions > :last-child {
+  .actions.actions > :last-child {
     display: none;
   }
 }

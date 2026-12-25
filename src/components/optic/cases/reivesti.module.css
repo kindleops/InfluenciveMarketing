@@ -3,7 +3,7 @@ div.page {
 }
 
 /* ---- The opening: the drawing's sky, hills and road carry on to the left ----------- */
-.page .open {
+.page .open.open {
   --ground: #b0c0cf;
   --ink: #0f1a2c;
   --ink-2: rgb(15 26 44 / 0.86);
@@ -12,7 +12,7 @@ div.page {
   overflow: clip;
 }
 @media (min-width: 53.75em) {
-  .page .open {
+  .page .open.open {
     --tall: clamp(36rem, min(100svh, 68vw), 58rem);
     height: var(--tall);
     /* The left column of the picture's own pixels. */
@@ -39,7 +39,7 @@ div.page {
   }
 }
 @media (max-width: 53.6875em) {
-  .page .open {
+  .page .open.open {
     display: flex;
     flex-direction: column;
     padding-top: calc(var(--header-h) + 0.5rem);
