@@ -15,10 +15,11 @@ import s from "./sheet.module.css";
 
 export type Cell = string | { v: string; to?: string; at?: number; tone?: Tone; bold?: boolean; cue?: boolean };
 
-/** An address wraps after its slashes. */
+/** Where a word without spaces may wrap: an address after its slashes, a site's name before its ending. */
+const SEAMS = /\/?[^/]+\/|\/?[^/.]+(?=\.com$)|\.com$|\/?[^/]+$/g;
 const atSlashes = (v: string): ReactNode =>
-  v.startsWith("/") && v.length > 1
-    ? v.match(/\/?[^/]+\/?/g)?.map((part, i) => (
+  /^\/.|^\w+\.com$/.test(v)
+    ? v.match(SEAMS)?.map((part, i) => (
         <Fragment key={i}>
           {i > 0 && <wbr />}
           {part}
@@ -74,7 +75,7 @@ export function Sheet({
       return (
         <span key={key} className={`${cls} ${m.mark}`} {...kind} data-tone={o.tone ?? "info"} style={at(o.at, 600, { "--mark-from": "transparent" })} {...(o.cue ? cue(o.at - 250) : {})}>
           <span className={s.swapBox}>
-            <span className={`${s.was} ${m.out}`} style={at(o.at)}>
+            <span className={m.out} style={at(o.at)}>
               {atSlashes(o.v)}
             </span>
             <span className={m.swap} style={at(o.at + 60)}>

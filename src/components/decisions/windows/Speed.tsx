@@ -37,7 +37,7 @@ export function Speed({
       <AppBar mark={<Icon name="bolt" size={16} />} name="PageSpeed Insights" right={<span className={w.small}>{url}</span>} />
       <div className={s.body}>
         <div className={s.tabs} aria-hidden="true">
-          <span className={`${s.tab} ${m.mark}`} data-on="" style={at(when, 260, { "--mark-from": "transparent" })} {...cue(when - 80)}>
+          <span className={`${s.tab} ${m.mark}`} data-on="" style={at(when, 260, { "--mark-from": "transparent", "--mark-line-from": "transparent" })} {...cue(when - 80)}>
             <Icon name="device" size={13} />
             Mobile
           </span>

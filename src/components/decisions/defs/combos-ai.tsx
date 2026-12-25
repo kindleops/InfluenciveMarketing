@@ -371,7 +371,7 @@ export const AI_DEMOS: Record<string, Demo> = {
               { k: "Fit note", v: "None", to: "Drafted from reviews", at: 2600 },
               { k: "Approver", v: "Merchandising" },
             ]}
-            publish={{ at: 3500, label: "Send for approval", done: "Sent for approval" }}
+            publish={{ at: 3500, label: "Send for approval", done: "Sent for approval", state: "In review" }}
           />
         ),
       },

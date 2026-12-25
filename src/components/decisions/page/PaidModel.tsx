@@ -1,6 +1,6 @@
 "use client";
 
-import { useId, useState } from "react";
+import { useId, useRef, useState } from "react";
 import o from "@/components/optic/optic.module.css";
 import s from "./paidmodel.module.css";
 
@@ -31,6 +31,7 @@ const fmt = (n: number) => n.toLocaleString("en-US", { maximumFractionDigits: 2 
 export function PaidModel() {
   const initial = Object.fromEntries((Object.keys(DEFAULTS) as Key[]).map((k) => [k, fmt(DEFAULTS[k])])) as Record<Key, string>;
   const [raw, setRaw] = useState(initial);
+  const first = useRef<HTMLInputElement>(null);
   const id = useId();
   const parse = (x: string) => {
     const n = Number(x.replace(/[^0-9.]/g, ""));
@@ -71,6 +72,7 @@ export function PaidModel() {
               <span className={s.control}>
                 {f.unit === "$" && <i aria-hidden="true">$</i>}
                 <input
+                  ref={f === FIELDS[0] ? first : undefined}
                   id={`${id}-${f.key}`}
                   inputMode="decimal"
                   autoComplete="off"
@@ -103,7 +105,15 @@ export function PaidModel() {
           </dl>
           <p className={o.small}>The most an average click can cost while each customer costs no more than your allowance.</p>
           {changed && (
-            <button type="button" className={`${o.link} ${s.reset}`} onClick={() => setRaw(initial)}>
+            <button
+              type="button"
+              className={`${o.link} ${s.reset}`}
+              onClick={(e) => {
+                setRaw(initial);
+                // The button leaves with the change it undoes: a keyboard goes on from the first number.
+                if (e.detail === 0) first.current?.focus();
+              }}
+            >
               Reset to the example
             </button>
           )}

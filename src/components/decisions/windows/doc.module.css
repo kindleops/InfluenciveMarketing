@@ -130,6 +130,10 @@
   color: #a50e0e;
   text-decoration: line-through;
 }
+/* What replaces it starts a word of its own. */
+.del::after {
+  content: " ";
+}
 .hi {
   padding: 0 1px;
   border-radius: 2px;

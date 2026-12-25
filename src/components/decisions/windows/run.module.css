@@ -183,6 +183,20 @@
   border-radius: 4px;
   min-width: 0;
 }
+/* A field the run fills: its value arrives marked, and the mark leaves. */
+.fields .filled {
+  animation: filled calc(var(--d) * var(--pace-d, 1)) cubic-bezier(0.2, 0.7, 0.2, 1) calc(var(--at) * var(--pace, 1)) both;
+}
+@keyframes filled {
+  from {
+    opacity: 0;
+    background-color: #fff6d6;
+  }
+  30% {
+    opacity: 1;
+    background-color: #fff6d6;
+  }
+}
 .approve {
   padding: 10px 12px;
 }

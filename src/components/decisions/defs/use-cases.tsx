@@ -85,7 +85,7 @@ export const USE_CASE_DEMOS: Record<string, Demo> = {
         key: "read",
         label: "Read",
         caption: "Who uses it, and why",
-        duration: 5200,
+        duration: 5900,
         view: (
           <Chat
             workspace="Ondrel"
@@ -98,7 +98,7 @@ export const USE_CASE_DEMOS: Record<string, Demo> = {
               { who: "Lifecycle", color: "#dde3f0", when: "9:20 AM", text: "Changing wave three’s email to lead with setting a window, not the forecast chart.", at: 2300, tag: { text: "Changed", tone: "good" } },
               { who: "Product lead", color: "#e4e2dc", when: "9:24 AM", text: "Agreed. Paid stays off until the window step holds.", at: 3300 },
             ]}
-            compose={{ text: "Shipping the new onboarding step to wave three", at: 3800 }}
+            compose={{ text: "Shipping the new onboarding step to wave three", at: 3900, who: "Engineer", color: "#d8dfe9", when: "9:27 AM" }}
           />
         ),
         aside: (

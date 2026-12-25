@@ -100,7 +100,7 @@ export const USE_CASES_HUB: Demo = {
       key: "situations",
       label: "Situations",
       caption: "Where things stand",
-      duration: 5200,
+      duration: 5900,
       view: (
         <Chat
           workspace="Your company"
@@ -113,7 +113,7 @@ export const USE_CASES_HUB: Demo = {
             { who: "Engineering lead", color: THIRD, when: "9:17 AM", text: "New platform goes live in six weeks. Who owns the redirects?", tag: { text: "Migration", tone: "info" }, at: 2300 },
             { who: "CFO", color: "#dfe7d6", when: "9:30 AM", text: "The board approved more for paid. How far can it go before cost per customer slips?", tag: { text: "Scaling paid", tone: "info" }, at: 3200 },
           ]}
-          compose={{ text: "Starting with the search drop. It’s costing signups now.", at: 4000 }}
+          compose={{ text: "Starting with the search drop. It’s costing signups now.", at: 3900, who: "You", color: "#cfe3dd", when: "9:34 AM" }}
         />
       ),
     },

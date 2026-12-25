@@ -171,7 +171,6 @@ export const COMBOS_G: Record<string, Demo> = {
             title="Creator program · spring"
             head={["Creator", "Paid with", "Disclosure", "Ad rights"]}
             widths={["minmax(0, 1.5fr)", "minmax(0, 1fr)", "minmax(0, 1.1fr)", "minmax(0, 1.1fr)"]}
-            wide={[1]}
             rows={[
               ["Dog trainer", "Fee and product", { v: "Label on", tone: "good" }, "To Jun 30"],
               ["Husky hikers", "Commission code", { v: "Caption only", to: "Label, spoken", at: 1300, tone: "warn", cue: true }, "Not granted"],

@@ -173,9 +173,6 @@
   overflow: hidden;
   text-overflow: ellipsis;
 }
-.was {
-  text-decoration: line-through;
-}
 .tabs {
   display: flex;
   align-items: center;
@@ -230,9 +227,8 @@
     display: none;
   }
   /*
-   * Narrow columns wrap: a heading, a name or an address is read whole, never
-   * from its middle. The rows share one set of columns, wide enough for the
-   * longest figure in each.
+   * Narrow columns wrap between words. The rows share one set of columns,
+   * each wide enough for its longest word and its longest figure.
    */
   .sheet {
     display: grid;
@@ -249,13 +245,13 @@
     padding: 5px 6px;
     line-height: 1.3;
     white-space: normal;
-    overflow-wrap: anywhere;
+    overflow-wrap: break-word;
   }
   .cell[data-figure] {
     white-space: nowrap;
   }
-  .h {
-    overflow-wrap: break-word;
+  .swapBox > span {
+    overflow: visible;
   }
   .cell[data-text] {
     justify-content: flex-start;
@@ -271,5 +267,16 @@
   .fxText > span {
     align-content: center;
     white-space: normal;
+  }
+}
+/* In rem, so a reader's larger text counts as a narrower window: first the cells give up some air, and last a word may break. */
+@container scene (max-width: 23.5rem) {
+  .cell {
+    padding-inline: 4px;
+  }
+}
+@container scene (max-width: 19.75rem) {
+  .cell {
+    overflow-wrap: anywhere;
   }
 }

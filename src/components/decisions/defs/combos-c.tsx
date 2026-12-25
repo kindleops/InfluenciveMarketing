@@ -542,7 +542,6 @@ export const COMBOS_C: Record<string, Demo> = {
             title="Kinroth · paid budget by studio, March"
             head={["Studio", "Ad fund", "Open intro slots", "Budget per day"]}
             widths={["minmax(0, 1.5fr)", "minmax(0, 0.8fr)", "minmax(0, 0.9fr)", "minmax(0, 0.9fr)"]}
-            wide={[2]}
             rows={[
               ["Frisco", "$1,400", "62", { v: "$48", to: "$61", at: 1100, tone: "good", cue: true }],
               ["Plano · Legacy", "$1,400", "9", { v: "$48", to: "$22", at: 1600, tone: "warn" }],

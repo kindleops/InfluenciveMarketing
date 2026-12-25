@@ -9,7 +9,8 @@ import s from "./chat.module.css";
  * Three working views where people and agents talk: a team chat channel,
  * a support desk ticket with the customer's order beside it, and an
  * analytics debug stream where each event arrives with its parameters.
- * What is already there is on the first frame; new messages arrive.
+ * What is already there is on the first frame; new messages arrive, and
+ * one that is written during the scene leaves its box for the channel.
  */
 
 export type Msg = { who: string; color?: string; role?: string; when: string; text: ReactNode; at?: number; attach?: { icon: "doc" | "image" | "chart" | "link" | "calendar"; title: string; sub?: string }; tag?: { text: string; tone?: Tone } };
@@ -28,8 +29,10 @@ export function Chat({
   channels: string[];
   topic?: string;
   msgs: Msg[];
-  compose?: { text: string; at: number };
+  /** A message written at `at` and sent when it is whole. */
+  compose?: { text: string; at: number; who: string; color?: string; when: string };
 }) {
+  const sent = compose ? compose.at + 1000 : 0;
   return (
     <div className={w.app}>
       <div className={s.chatBody}>
@@ -51,15 +54,18 @@ export function Chat({
             {msgs.map((g, i) => (
               <Message key={i} g={g} />
             ))}
+            {compose && <Message g={{ who: compose.who, color: compose.color, when: compose.when, text: compose.text, at: sent + 160 }} />}
           </div>
           {compose && (
-            <div className={s.compose}>
+            <div className={s.compose} aria-hidden="true">
               <span className={s.draft}>
-                <span className={m.fade} style={at(compose.at, 900)}>
-                  {compose.text}
+                <span className={m.fade} style={at(compose.at, 700)}>
+                  <span className={m.out} style={at(sent + 60, 160)}>
+                    {compose.text}
+                  </span>
                 </span>
               </span>
-              <span className={s.send} {...cue(compose.at + 1100)}>
+              <span className={s.send} {...cue(sent)}>
                 <Icon name="arrow" size={14} stroke={2} />
               </span>
             </div>

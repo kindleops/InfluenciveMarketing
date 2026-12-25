@@ -40,19 +40,19 @@ export const COMPARE_DEMOS: Record<string, Demo> = {
         key: "page",
         label: "Results page",
         caption: "Paid on top, organic below",
-        duration: 4600,
+        duration: 5000,
         view: (
           <Serp
             scene="page"
             query="standing desk for small spaces"
             tabs={["All", "Shopping", "Images", "Videos", "Forums"]}
             ads={[
-              { site: "Your ad", crumb: "yourstore.example › compact-desks", title: "Compact Standing Desks | Ships This Week", snippet: "Desks from 36 inches wide. Free delivery and 30-night trial.", target: true },
+              { site: "Your ad", crumb: "yourstore.example › compact-desks", title: "Compact Standing Desks | Ships This Week", snippet: "Desks from 36 inches wide. Free delivery and 30-night trial.", lit: 1300 },
               { site: "Furniture retailer", crumb: "furniture.example › desks", title: "Standing Desks on Sale", snippet: "Shop electric and manual desks." },
             ]}
             results={[
               { site: "Home office reviews", crumb: "homeofficereviews.example › desks", title: "The best small standing desks", snippet: "Seven desks under 48 inches, tested for wobble." },
-              { site: "Your site", crumb: "yourstore.example › guides › small-standing-desks", title: "How to fit a standing desk in a small room", snippet: "Measurements, cable routing and the three widths that work.", target: true },
+              { site: "Your site", crumb: "yourstore.example › guides › small-standing-desks", title: "How to fit a standing desk in a small room", snippet: "Measurements, cable routing and the three widths that work.", target: true, lit: 2900 },
               { site: "Apartment forum", crumb: "smallspaces.example › threads", title: "Standing desk in a studio?", snippet: "Went with a 40 inch top; no regrets." },
             ]}
           />
@@ -169,7 +169,6 @@ export const COMPARE_DEMOS: Record<string, Demo> = {
             title="Spring campaign · freelancer tracker"
             head={["Piece", "Who", "Waiting on", "Status"]}
             widths={["minmax(0, 1.3fr)", "minmax(0, 1fr)", "minmax(0, 1.2fr)", "minmax(0, 0.9fr)"]}
-            wide={[1]}
             rows={[
               ["Campaign copy", "Copywriter", "Your brief", { v: "Done", tone: "good" }],
               ["Ad designs", "Designer", { v: "Final copy", to: "Your approval", at: 1200, cue: true }, { v: "Waiting", to: "In review", at: 1400, tone: "info" }],
@@ -419,7 +418,6 @@ export const ALTERNATIVE_DEMOS: Record<string, Demo> = {
             title="Marketing coverage plan · first year"
             head={["Work", "Hours a month", "Steady or bursts", "Covered by"]}
             widths={["minmax(0, 1.4fr)", "minmax(0, 0.8fr)", "minmax(0, 0.9fr)", "minmax(0, 1.2fr)"]}
-            wide={[1]}
             rows={[
               ["Content and email", "60", "Steady", { v: "Open", to: "First hire", at: 1100, tone: "good", cue: true }],
               ["Paid search", "20", "Steady", { v: "Open", to: "Agency", at: 1700 }],

@@ -45,7 +45,6 @@ export const SOLUTION_DEMOS: Record<string, Demo> = {
             title="Velloran content inventory · 1,140 URLs"
             head={["Old URL", "Clicks (12 mo)", "Quote requests", "Decision"]}
             widths={["minmax(0, 1.8fr)", "minmax(0, 0.9fr)", "minmax(0, 0.9fr)", "minmax(0, 1fr)"]}
-            wide={[1]}
             rows={[
               ["/products/centrifugal/vx-400", "8,412", "61", { v: "", to: "Keep, rebuild", at: 900, tone: "good", cue: true }],
               ["/products/datasheets/vx-400.pdf", "3,960", "9", { v: "", to: "Keep as page", at: 1400, tone: "good" }],

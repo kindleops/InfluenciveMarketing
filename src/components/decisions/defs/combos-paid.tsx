@@ -37,7 +37,6 @@ export const PAID_DEMOS: Record<string, Demo> = {
             title="Wendle product feed · supplemental"
             head={["Product", "Margin band", "Return rate", "custom_label_0"]}
             widths={["minmax(0, 1.7fr)", "minmax(0, 0.9fr)", "minmax(0, 0.9fr)", "minmax(0, 1fr)"]}
-            wide={[2]}
             rows={[
               ["Trail Runner 4, women’s", "High", "Low", { v: "", to: "push", at: 1100, tone: "good", cue: true }],
               ["Road Tempo 2, men’s", "High", "Medium", { v: "", to: "push", at: 1500, tone: "good" }],

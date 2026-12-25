@@ -71,10 +71,10 @@
   0%, 100% { scale: 1; }
   40% { scale: 0.95; }
 }
-/* Takes on its marked colors at --at (set --mark-from for where it starts). */
+/* Takes on its marked colors, its outline and its strike at --at (set --mark-from for where it starts). */
 .mark { animation-name: mark; --d: 320ms; }
 @keyframes mark {
-  from { background-color: var(--mark-from, transparent); color: var(--mark-ink-from, inherit); border-color: var(--mark-line-from, currentColor); }
+  from { background-color: var(--mark-from, transparent); color: var(--mark-ink-from, inherit); border-color: var(--mark-line-from, currentColor); box-shadow: none; text-decoration-color: transparent; }
 }
 /* Arrives in place of what .out removes, a touch later. */
 .swap { animation-name: swap; --d: 320ms; }

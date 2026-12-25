@@ -11,6 +11,7 @@ import s from "./serp.module.css";
  * was into its new place (the results between give way), and where there is
  * an AI answer, it cites the page. Optional paid results sit on top; with
  * `adsOut` they leave mid-scene, as they do when a campaign is paused.
+ * Where nothing climbs, the pointer visits the results that matter (`lit`).
  */
 
 export interface SerpResult {
@@ -24,6 +25,8 @@ export interface SerpResult {
   target?: boolean;
   /** Rating shown under the title, e.g. "4.8 (212)". */
   rating?: string;
+  /** When the pointer reaches it and it lights up, in ms. */
+  lit?: number;
 }
 
 export function Serp({
@@ -155,7 +158,7 @@ export function Serp({
 
 function Result({ r, sponsored }: { r: SerpResult; sponsored?: boolean }) {
   return (
-    <div className={s.result}>
+    <div className={r.lit !== undefined ? `${s.result} ${m.mark}` : s.result} data-lit={r.lit !== undefined ? "" : undefined} style={r.lit !== undefined ? at(r.lit, 420, { "--mark-from": "transparent" }) : undefined}>
       <p className={s.site}>
         <span className={s.fav} style={{ background: r.markColor ?? "#e7e5df", color: r.markColor ? "#fff" : "#3b3f47" }} aria-hidden="true">
           {r.mark ?? r.site[0]}
@@ -165,7 +168,9 @@ function Result({ r, sponsored }: { r: SerpResult; sponsored?: boolean }) {
           <span className={s.crumb}>{sponsored ? r.site : r.crumb}</span>
         </span>
       </p>
-      <p className={s.title}>{r.title}</p>
+      <p className={s.title}>
+        <span {...(r.lit !== undefined ? cue(r.lit - 120) : {})}>{r.title}</span>
+      </p>
       <p className={s.snippet}>
         {r.rating && <span className={s.rating}>★ {r.rating} · </span>}
         {r.snippet}

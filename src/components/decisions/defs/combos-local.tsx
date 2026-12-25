@@ -206,8 +206,7 @@ export const LOCAL_DEMOS: Record<string, Demo> = {
           <Sheet
             title="Gearloft locations · source of truth"
             head={["Shop", "Hours (Sat)", "Primary category", "Phone"]}
-            widths={["minmax(0, 1.4fr)", "minmax(0, 1fr)", "minmax(0, 1.3fr)", "minmax(0, 1fr)"]}
-            wide={[3]}
+            widths={["minmax(0, 1.3fr)", "minmax(0, 1fr)", "minmax(0, 1.4fr)", "minmax(0, 1fr)"]}
             rows={[
               ["Austin · Burnet Rd", "8 AM–4 PM", "Auto repair shop", "(512) 555-0114"],
               ["Austin · South Lamar", { v: "Closed", to: "8 AM–4 PM", at: 1100, cue: true }, "Auto repair shop", "(512) 555-0126"],
