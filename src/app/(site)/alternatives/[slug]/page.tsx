@@ -9,6 +9,7 @@ import lower from "@/components/decisions/page/lower.module.css";
 import { Stage } from "@/components/decisions/stage/Stage";
 import { Close } from "@/components/optic/Optic";
 import o from "@/components/optic/optic.module.css";
+import { decisionStill } from "@/components/optic/stills";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { articleLd, breadcrumbLd } from "@/seo/jsonld";
 import { published, resolveRelated } from "@/seo/registry";
@@ -28,6 +29,12 @@ import { pageMetadata } from "@/seo/site";
  * BreadcrumbList and FAQPage JSON-LD, every reason, route, trade-off,
  * decision step and FAQ, and the related links.
  */
+
+/** What the film shows, where the title is one sentence and gives it no name. */
+const FILM: Record<string, string> = {
+  "in-house-marketing-team": "A year of marketing work, and who covers it",
+  "traditional-marketing-agency": "Last year’s agency work, handed out again",
+};
 
 type Props = { params: Promise<{ slug: string }> };
 const get = (slug: string) => published.alternatives.find((p) => p.slug === slug);
@@ -60,7 +67,7 @@ export default async function AlternativesPage({ params }: Props) {
       <JsonLd data={articleLd({ title: p.metaTitle, description: p.metaDescription, path, published: p.updated, updated: p.updated })} />
       <JsonLd data={breadcrumbLd([{ name: "Home", path: "/" }, ...trail])} />
       <Page>
-        <Hero crumbs={trail} title={p.hero.title} lead={p.hero.lead} primary={{ label: "Compare the routes", href: "#options" }} secondary={{ label: "How to decide", href: "#decide" }}>
+        <Hero crumbs={trail} title={p.hero.title} lead={p.hero.lead} primary={{ label: "Compare the routes", href: "#options" }} secondary={{ label: "How to decide", href: "#decide" }} photo={decisionStill("alternatives", p.slug)} film={FILM[p.slug]}>
           <Stage id="demo" scenes={demo.scenes} label={demo.label} />
         </Hero>
 

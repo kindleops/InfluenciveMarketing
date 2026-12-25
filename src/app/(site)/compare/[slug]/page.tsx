@@ -10,6 +10,7 @@ import lower from "@/components/decisions/page/lower.module.css";
 import { Stage } from "@/components/decisions/stage/Stage";
 import { Close } from "@/components/optic/Optic";
 import o from "@/components/optic/optic.module.css";
+import { decisionStill } from "@/components/optic/stills";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { articleLd, breadcrumbLd } from "@/seo/jsonld";
 import { published, resolveRelated } from "@/seo/registry";
@@ -76,7 +77,7 @@ export default async function ComparePage({ params }: Props) {
       <JsonLd data={articleLd({ title: p.metaTitle, description: p.metaDescription, path, published: p.updated, updated: p.updated })} />
       <JsonLd data={breadcrumbLd([{ name: "Home", path: "/" }, ...trail])} />
       <Page hour="nightfall">
-        <Hero crumbs={trail} title={p.hero.title} lead={p.hero.lead} primary={{ label: "See the comparison", href: "#compare" }} secondary={{ label: "Skip to our view", href: "#verdict" }}>
+        <Hero crumbs={trail} title={p.hero.title} lead={p.hero.lead} primary={{ label: "See the comparison", href: "#compare" }} secondary={{ label: "Skip to our view", href: "#verdict" }} photo={decisionStill("compare", p.slug)}>
           <Stage id="demo" scenes={demo.scenes} label={demo.label} />
         </Hero>
 

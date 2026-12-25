@@ -50,7 +50,7 @@ type OpeningProps = {
   /** Where the words stand beside the object. */
   place?: "middle" | "low" | "high";
   id?: string;
-  title: string;
+  title: ReactNode;
   /** How long a line of the title may get, in ch. */
   measure?: number;
   lead: ReactNode;

@@ -9,6 +9,7 @@ import { Asks, Block, Lists } from "@/components/decisions/page/Lower";
 import { Kept, Page } from "@/components/decisions/page/Page";
 import { Stage } from "@/components/decisions/stage/Stage";
 import { Close } from "@/components/optic/Optic";
+import { INDUSTRY_STILL, photograph } from "@/components/optic/stills";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { CHAPTERS } from "@/content/commercial/chapters";
 import { INDUSTRY_IN_WORDS, SERVICE_IN_WORDS, comboClose } from "@/content/commercial/combos-words";
@@ -126,6 +127,7 @@ export default async function ComboLanding({ params }: Props) {
           lead={c.lead}
           primary={{ label: "Start a project", href: start }}
           secondary={{ label: "Where we start", href: "#priorities" }}
+          photo={photograph(INDUSTRY_STILL[c.industry])}
         >
           <Stage
             id="demo"

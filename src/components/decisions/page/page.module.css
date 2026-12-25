@@ -194,6 +194,15 @@
   text-decoration: inherit;
 }
 
+/* ---- After a photograph ---------------------------------------------------- */
+/* The picture leaves the title 36 of its 100 parts: these titles are longer than a discipline's name. */
+.opening.opening h1 {
+  --t-display: min(clamp(2.5rem, 1.1rem + 3.3vw, 4.875rem), 13.2vw);
+}
+.hero.film {
+  padding-top: clamp(4.5rem, 3rem + 5vw, 8.5rem);
+}
+
 /* ---- The film, and the sky it stands in ---------------------------------- */
 .scene {
   position: relative;

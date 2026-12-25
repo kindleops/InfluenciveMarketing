@@ -7,6 +7,7 @@ import { Asks, Block, Lists, Passage, unstopped } from "@/components/decisions/p
 import { Page } from "@/components/decisions/page/Page";
 import { Stage } from "@/components/decisions/stage/Stage";
 import { Close } from "@/components/optic/Optic";
+import { decisionStill } from "@/components/optic/stills";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { breadcrumbLd, serviceLd } from "@/seo/jsonld";
 import { published, resolveRelated } from "@/seo/registry";
@@ -27,6 +28,11 @@ import { pageMetadata } from "@/seo/site";
  * with a timing ("Weeks 1–4: ...") show without it: the order carries the
  * sequence, and a timeline is not something this page commits to.
  */
+
+/** What the film shows, where the title is one sentence and gives it no name. */
+const FILM: Record<string, string> = {
+  "in-house-team-support": "Who covers what, and a runbook the team keeps",
+};
 
 type Props = { params: Promise<{ slug: string }> };
 const get = (slug: string) => published.useCases.find((p) => p.slug === slug);
@@ -61,7 +67,7 @@ export default async function UseCaseLanding({ params }: Props) {
       <JsonLd data={serviceLd({ name: p.name, description: p.metaDescription, path, serviceType: p.name })} />
       <JsonLd data={breadcrumbLd([{ name: "Home", path: "/" }, ...trail])} />
       <Page hour="daybreak">
-        <Hero crumbs={trail} title={p.hero.title} lead={p.hero.lead} primary={{ label: "Start a project", href: start }} secondary={{ label: "The checklist", href: "#checklist" }}>
+        <Hero crumbs={trail} title={p.hero.title} lead={p.hero.lead} primary={{ label: "Start a project", href: start }} secondary={{ label: "The checklist", href: "#checklist" }} photo={decisionStill("case", p.slug)} film={FILM[p.slug]}>
           <Stage id="demo" scenes={demo.scenes} identity={demo.identity} label={demo.label} />
         </Hero>
 
