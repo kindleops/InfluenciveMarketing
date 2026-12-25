@@ -308,4 +308,9 @@ export const SERIES: Record<string, Omit<Photograph, "still">> = {
     alt: "A hotel room key with a dark green tassel, its brass tag engraved “The Vellamy, 214, Savannah”.",
     rise: 28,
   },
+  "professional-pen": {
+    light: "night",
+    alt: "A black fountain pen rests its nib at the end of a fresh signature on an engagement letter: Mara Ellison, for Finch Row Bakeries. The line she signed on is peach.",
+    rise: 16,
+  },
 };

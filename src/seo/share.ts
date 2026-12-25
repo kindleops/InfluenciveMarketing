@@ -124,6 +124,7 @@ const CUT = new Set([
   "managed-watchclock",
   "multi-location-street",
   "paid-lightbox",
+  "professional-pen",
   "reading-booklets",
   "real-estate-house",
   "saas-key",
