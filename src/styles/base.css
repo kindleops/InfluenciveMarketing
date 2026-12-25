@@ -132,7 +132,7 @@ html {
   left: var(--space-3);
   z-index: calc(var(--z-overlay) + 1);
   padding: var(--space-3) var(--space-4);
-  background: var(--light);
+  background: #f2f1f6;
   color: var(--text-inverse);
   border-radius: var(--radius-sm);
   font-size: var(--fs-small);
