@@ -184,6 +184,15 @@
 .watch {
   align-self: center;
 }
+/* In a reader's larger text it takes a second line before it leaves a phone's screen. */
+@media (max-width: 760px) {
+  .watch {
+    max-width: 100%;
+    padding-block: 6px;
+    line-height: 1.3;
+    white-space: normal;
+  }
+}
 .watch[data-gone],
 .more[data-gone] {
   visibility: hidden;
@@ -1253,12 +1262,6 @@
   }
   .drive {
     justify-content: stretch;
-  }
-  .watch {
-    max-width: 100%;
-    padding-block: 6px;
-    line-height: 1.3;
-    white-space: normal;
   }
   .intro {
     padding: 72px var(--side) 28px;
