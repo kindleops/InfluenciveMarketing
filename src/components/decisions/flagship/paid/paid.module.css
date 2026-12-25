@@ -1254,6 +1254,12 @@
   .drive {
     justify-content: stretch;
   }
+  .watch {
+    max-width: 100%;
+    padding-block: 6px;
+    line-height: 1.3;
+    white-space: normal;
+  }
   .intro {
     padding: 72px var(--side) 28px;
   }

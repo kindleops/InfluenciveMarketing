@@ -892,9 +892,10 @@
   .toggle {
     min-height: 44px;
   }
+  /* Two beside each other; in a reader's larger text, one. */
   .checks {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, max(7.5rem, 40%)), 1fr));
     gap: 0 14px;
   }
   .checks .toggle {

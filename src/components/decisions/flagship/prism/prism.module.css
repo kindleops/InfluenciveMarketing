@@ -873,6 +873,10 @@
     padding: 0;
     border: 0;
   }
+  /* In a reader's larger text the second button takes a line of its own. */
+  .acts {
+    flex-wrap: wrap;
+  }
   .second {
     flex: 1;
     min-height: 44px;
