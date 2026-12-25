@@ -51,6 +51,21 @@ export interface StageScene {
 export const PACE = 0.62;
 export const PACE_D = 0.8;
 
+/** How much of the stage has to be in view for the film to run. */
+const THIRD = 0.35;
+
+/**
+ * Brings the running scene to its end. Not only what still moves: the site
+ * pauses every section far off screen (styles/motion.css), which would hold
+ * half of a scene faded. A spinner has no end and is left alone.
+ */
+function settle(stage: Element) {
+  const scene = stage.querySelector("[role=tabpanel][data-run]");
+  for (const a of scene?.getAnimations({ subtree: true }) ?? []) {
+    if (Number.isFinite(Number(a.effect?.getComputedTiming().endTime))) a.finish();
+  }
+}
+
 type Ctx = { active: string; run: boolean; still: boolean; token: number; rest: boolean };
 const StageContext = createContext<Ctx>({ active: "", run: false, still: true, token: 0, rest: false });
 export const useStage = () => useContext(StageContext);
@@ -100,19 +115,23 @@ export function Stage({
     };
   }, []);
 
-  // Plays once when most of it is on screen; holds while off screen or in a background tab.
+  // Plays once when a third of it is in view. Out of view its clock holds, and
+  // the scene it had begun stands finished.
   useEffect(() => {
     const el = root.current;
     if (!el) return;
     const io = new IntersectionObserver(
-      ([e]) => {
-        away.current = !e.isIntersecting;
-        if (e.isIntersecting && !seen) {
+      (entries) => {
+        const e = entries[entries.length - 1];
+        const there = e.intersectionRatio >= THIRD;
+        away.current = !there;
+        if (there && !seen) {
           setSeen(true);
           if (!touched.current && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) setPlaying(true);
         }
+        if (!e.isIntersecting) settle(el);
       },
-      { threshold: 0.35 },
+      { threshold: [0, THIRD] },
     );
     io.observe(el);
     return () => io.disconnect();
