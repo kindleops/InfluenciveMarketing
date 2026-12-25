@@ -1,134 +1,67 @@
-/* The work under the shelf (CustomAiPage.tsx): three parts set large, then three that depend, on the indigo ground. */
-.work {
-  color: var(--env-ink);
-  /* Each light is gone before the section's first and last row, or it would end there in a straight line. */
-  background:
-    radial-gradient(70% 28% at 0 34%, rgb(62 76 176 / 0.55), rgb(62 76 176 / 0) 100%),
-    radial-gradient(46% 24% at 100% 74%, rgb(226 158 142 / 0.34), rgb(226 158 142 / 0) 100%),
-    linear-gradient(180deg, #0b0b0f, #171838 26%, #1c1c44 70%, #0b0b0f);
+/* The parts of a build (CustomAiPage.tsx): one ledger in two groups, and what does not belong in it. */
+.head {
+  display: grid;
+  gap: 1.1rem clamp(2.5rem, 6vw, 6.5rem);
+  margin-bottom: clamp(2.25rem, 1.6rem + 2.4vw, 4rem);
 }
-.wrap {
-  max-width: calc(var(--container) + 2 * var(--gutter));
-  margin: 0 auto;
-  padding: clamp(80px, 9vw, 136px) var(--k-gutter) clamp(72px, 8vw, 120px);
+.head h2 {
+  max-width: 11ch;
 }
-.work h2 {
-  margin: 0;
-  max-width: 22ch;
-  font-size: clamp(2rem, 1rem + 3.2vw, 3.75rem);
-  font-weight: 510;
-  letter-spacing: -0.046em;
-  line-height: 1;
+.group {
+  display: grid;
+  gap: 0.25rem clamp(2rem, 4vw, 4.5rem);
+  padding-top: 1.35rem;
+  border-top: 1px solid var(--line);
 }
-.work em {
-  font-style: normal;
-  color: inherit;
+.group + .group {
+  margin-top: 1.35rem;
 }
-.work ul {
+.group ul {
   margin: 0;
   padding: 0;
   list-style: none;
 }
-.work h3,
-.work p {
-  margin: 0;
-}
-.work .always {
+.group li {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 40px clamp(32px, 4vw, 64px);
-  margin-top: clamp(48px, 6vw, 88px);
+  gap: 0.35rem clamp(2rem, 4vw, 4.5rem);
+  padding-block: 1.35rem;
 }
-.always li {
-  padding-top: 24px;
-  border-top: 3px solid;
-  border-image: linear-gradient(90deg, #d8d4ff, #ffc9ae) 1;
+.group li + li {
+  border-top: 1px solid var(--line);
 }
-.always h3 {
-  font-size: clamp(1.625rem, 1.2rem + 0.9vw, 2rem);
-  font-weight: 500;
-  letter-spacing: -0.044em;
-  line-height: 1.02;
+.group li:first-child {
+  padding-top: 0;
 }
-.always p {
-  margin-top: 14px;
+.text {
+  margin: 0 0 0.3rem;
   font-size: 1.1875rem;
-  line-height: 1.45;
+  letter-spacing: -0.014em;
+  line-height: 1.42;
   text-wrap: pretty;
 }
-.work .items {
-  margin-top: 12px;
-  font-size: 0.9375rem;
-  line-height: 1.5;
-  color: #bebcdc;
+.group.not li {
+  display: block;
+  padding: 0 0 0.6rem;
+  border: 0;
+  font-size: 1.1875rem;
+  letter-spacing: -0.014em;
+  line-height: 1.42;
 }
-.work .depends {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 32px clamp(32px, 4vw, 64px);
-  margin-top: clamp(48px, 5vw, 80px);
-}
-.depends li {
-  padding-top: 18px;
-  border-top: 1px dashed rgb(208 206 255 / 0.42);
-}
-.depends h3 {
-  font-size: 1.25rem;
-  font-weight: 540;
-  letter-spacing: -0.022em;
-}
-.depends p {
-  margin-top: 8px;
-  font-size: 1.0625rem;
-  line-height: 1.5;
-  color: #dddcf0;
-}
-.end {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
-  gap: 28px clamp(32px, 6vw, 96px);
-  margin-top: clamp(56px, 7vw, 104px);
-  padding-top: 26px;
-  border-top: 1px solid var(--env-line);
-}
-.order {
-  max-width: 24ch;
-  font-size: clamp(1.25rem, 1rem + 0.8vw, 1.625rem);
-  font-weight: 480;
-  letter-spacing: -0.03em;
-  line-height: 1.24;
-}
-.end h3 {
-  font-size: 1.0625rem;
-  font-weight: 560;
-}
-.end li {
-  margin-top: 10px;
-  font-size: 1.0625rem;
-  line-height: 1.5;
-  color: #dddcf0;
-}
-.end a {
-  color: inherit;
-  text-decoration: underline;
-  text-decoration-color: rgb(244 245 247 / 0.4);
-  text-underline-offset: 4px;
-}
-.end a:focus-visible {
-  outline: 2px solid rgb(var(--env-accent));
-  outline-offset: 3px;
-  border-radius: 6px;
-}
-@media (max-width: 860px) {
-  .work .always,
-  .work .depends,
-  .end {
-    grid-template-columns: minmax(0, 1fr);
+@media (min-width: 60em) {
+  .head {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    align-items: end;
   }
-  .work .always {
-    gap: 32px;
+  .group {
+    grid-template-columns: minmax(0, 3fr) minmax(0, 9fr);
   }
-  .always p {
-    font-size: 1.0625rem;
+  .group li {
+    grid-template-columns: minmax(0, 4fr) minmax(0, 5fr);
+    align-items: baseline;
+  }
+}
+@media (max-width: 59.9375em) {
+  .group > ul {
+    margin-top: 1rem;
   }
 }

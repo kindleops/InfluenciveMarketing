@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useId, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type FormEvent } from "react";
+import { Segments } from "@/components/optic/controls";
 import { DOCS, PEOPLE, QUESTIONS, type Doc, type Passage, type Who } from "./library";
 import { answer, docOf, known, words } from "./model";
 import s from "./shelf.module.css";
@@ -50,6 +51,12 @@ export function Shelf() {
   const [front, setFront] = useState<string | null>(null);
   const [wait, setWait] = useState(false);
   const a = useMemo(() => answer(ask, who, out), [ask, who, out]);
+  /** The same question from the first person whose rights give another answer. */
+  const b = useMemo(() => {
+    const text = (x: ReturnType<typeof answer>) => x.said.map((c) => c.text).join(" ");
+    const others = PEOPLE.filter((p) => p.id !== who).map((p) => ({ name: p.name.replace("A", "a"), ...answer(ask, p.id, out) }));
+    return others.find((x) => text(x) !== text(a)) ?? others[0];
+  }, [a, ask, who, out]);
   const own = !known(ask);
   const asked = useMemo(() => (own ? new Set(words(ask)) : null), [own, ask]);
   const person = PEOPLE.find((p) => p.id === who)!.name.replace("A", "a");
@@ -157,25 +164,6 @@ export function Shelf() {
   return (
     <div className={s.stage}>
       <div className={s.desk}>
-        <fieldset className={s.who}>
-          <legend>Asked by</legend>
-          {PEOPLE.map((p) => (
-            <label key={p.id}>
-              <input
-                type="radio"
-                name={`${id}-who`}
-                checked={who === p.id}
-                onChange={() => {
-                  setWho(p.id);
-                  setFront(null);
-                  setPeek(null);
-                  setLit(null);
-                }}
-              />
-              <span>{p.name}</span>
-            </label>
-          ))}
-        </fieldset>
         <form className={s.ask} onSubmit={submit} role="search" aria-label="Ask the documents">
           <textarea
             rows={1}
@@ -202,33 +190,54 @@ export function Shelf() {
             </li>
           ))}
         </ul>
-        <div className={s.reply} role="status" data-testid="answer" data-none={none ? "" : undefined}>
-          {none ? (
-            <p>That isn’t in the documents I can read. The service desk will know: 800‑555‑0142.</p>
-          ) : (
-            <p>
-              {a.said.map((c) => (
-                <button key={c.from.join()} type="button" className={s.clause} data-lit={lit && c.from.includes(lit) ? "" : undefined} onClick={() => show(c.from[0])} onPointerEnter={() => setLit(c.from[0])} onPointerLeave={() => setLit(null)}>
-                  {c.quote ? `“${c.text}”` : c.text}
-                  <sup>{c.from.map((p) => a.cited.get(p)).join(", ")}</sup>{" "}
-                </button>
-              ))}
-            </p>
-          )}
-          <p className={s.note}>
-            {a.note ??
-              (none
-                ? a.near.length
-                  ? "The nearest pages are open below. They share a word with the question and don’t answer it, so it says no."
-                  : a.closed.length
-                    ? `The answer is on this shelf, in a document ${person} may not open. The assistant doesn’t say so. Only you can see it.`
-                    : "No page comes near it. An assistant that says no here is one you can trust elsewhere."
-                : own
-                  ? "Your question was matched word by word, on this page, and answered with quotes. A finished assistant reads for meaning."
-                  : a.closed.length
-                    ? `Something on this shelf would add to that, and ${person} may not open it.`
-                    : "Take one of the open documents off the shelf and see what is left.")}
-          </p>
+        <div className={s.answers}>
+          <div>
+            <div className={s.who} data-at={PEOPLE.findIndex((p) => p.id === who)}>
+              <Segments
+                label="Asked by"
+                options={PEOPLE.map((p) => ({ key: p.id, label: p.name }))}
+                value={who}
+                onChange={(k) => {
+                  setWho(k);
+                  setFront(null);
+                  setPeek(null);
+                  setLit(null);
+                }}
+              />
+            </div>
+            <div className={s.reply} role="status" data-testid="answer" data-none={none ? "" : undefined}>
+              {none ? (
+                <p>That isn’t in the documents I can read. The service desk will know: 800‑555‑0142.</p>
+              ) : (
+                <p>
+                  {a.said.map((c) => (
+                    <button key={c.from.join()} type="button" className={s.clause} data-lit={lit && c.from.includes(lit) ? "" : undefined} onClick={() => show(c.from[0])} onPointerEnter={() => setLit(c.from[0])} onPointerLeave={() => setLit(null)}>
+                      {c.quote ? `“${c.text}”` : c.text}
+                      <sup>{c.from.map((p) => a.cited.get(p)).join(", ")}</sup>{" "}
+                    </button>
+                  ))}
+                </p>
+              )}
+              <p className={s.note}>
+                {a.note ??
+                  (none
+                    ? a.near.length
+                      ? "The nearest pages are open below. They share a word with the question and don’t answer it, so it says no."
+                      : a.closed.length
+                        ? `The answer is on this shelf, in a document ${person} may not open. The assistant doesn’t say so. Only you can see it.`
+                        : "No page comes near it. An assistant that says no here is one you can trust elsewhere."
+                    : own
+                      ? "Your question was matched word by word, on this page, and answered with quotes. A finished assistant reads for meaning."
+                      : a.closed.length
+                        ? `Something on this shelf would add to that, and ${person} may not open it.`
+                        : "Take one of the open documents off the shelf and see what is left.")}
+              </p>
+            </div>
+          </div>
+          <div className={s.second}>
+            <p className={s.by}>The same question from {b.name}</p>
+            <p className={s.said}>{b.said.length ? b.said.map((c) => (c.quote ? `“${c.text}”` : c.text)).join(" ") : "That isn’t in the documents I can read."}</p>
+          </div>
         </div>
       </div>
 

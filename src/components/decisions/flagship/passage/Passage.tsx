@@ -65,9 +65,11 @@ export function Passage() {
           </div>
           <div className={s.more}>
             <button type="button" aria-pressed={f.twice} onClick={() => flip("twice")}>
+              <i aria-hidden="true" />
               Send it twice
             </button>
             <button type="button" aria-pressed={f.down} onClick={() => flip("down")}>
+              <i aria-hidden="true" />
               Accounting is down
             </button>
           </div>

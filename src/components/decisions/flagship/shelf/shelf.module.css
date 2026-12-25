@@ -1,37 +1,15 @@
 /*
- * The shelf (CustomAi.tsx, Shelf.tsx): a reading room at first light. The
- * question and its answer are set large on the dark of the ceiling; under
- * them the documents stand on one long board, lit from behind. Open pages
- * are paper. Closed ones are smoked glass.
+ * The shelf (CustomAi.tsx, Shelf.tsx). The question is set large on black
+ * and answered twice under it. The documents stand on one long board: open
+ * pages are paper, closed ones are smoked glass, and what an answer rests
+ * on is marked in peach on the page and in the sentence.
  */
 .root {
-  --r-ink: #f5f4fa;
-  --r-ink-2: #cfcde6;
-  --r-ink-3: #b2b0d2;
   --r-paper: #fbfafd;
-  --r-print: #17172a;
-  --r-print-2: #54546e;
-  --r-mark: #ffd9c4;
-  --side: max(var(--k-gutter, 24px), calc((100vw - 1328px) / 2));
-  position: relative;
-  isolation: isolate;
-  overflow: clip;
-  padding: clamp(72px, 8vw, 128px) 0 clamp(48px, 5vw, 80px);
-  color: var(--r-ink);
-  background: linear-gradient(180deg, #0b0b0f, #181834 14%, #26264f 38%, #3a3a78 58%, #57508e 74%, #242348 90%, #0b0b0f);
-}
-.sky {
-  position: absolute;
-  z-index: -1;
-  inset: 0;
-  pointer-events: none;
-  background:
-    radial-gradient(64% 27% at 78% 79%, rgb(255 222 196 / 0.98), rgb(255 188 158 / 0.7) 38%, rgb(236 150 140 / 0.22) 72%, rgb(236 150 140 / 0) 100%),
-    radial-gradient(60% 32% at 12% 74%, rgb(168 164 255 / 0.8), rgb(130 130 226 / 0) 100%),
-    radial-gradient(70% 30% at 40% 4%, rgb(88 90 194 / 0.4), rgb(88 90 194 / 0) 100%);
-  /* The room under the board stays dark, whatever the light does. */
-  -webkit-mask: linear-gradient(#000 calc(100% - 190px), rgb(0 0 0 / 0.12) calc(100% - 128px));
-  mask: linear-gradient(#000 calc(100% - 190px), rgb(0 0 0 / 0.12) calc(100% - 128px));
+  --r-print: #111118;
+  --r-print-2: #55556a;
+  --r-mark: #ffd2bd;
+  --side: max(var(--edge), calc((100% - var(--wide)) / 2));
 }
 .root button {
   font: inherit;
@@ -39,130 +17,61 @@
   color: inherit;
   cursor: pointer;
 }
-.root :is(button, input):focus-visible,
-.who label:has(:focus-visible) {
-  outline: 2px solid #fff;
-  outline-offset: 3px;
-}
-
 .intro {
   display: grid;
-  grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
-  gap: 24px clamp(32px, 6vw, 96px);
-  align-items: end;
-  padding: 0 var(--side);
+  gap: 1.1rem clamp(2.5rem, 6vw, 6.5rem);
 }
-.h2 {
-  margin: 0;
-  font-size: clamp(2.5rem, 1rem + 4.7vw, 5rem);
-  font-weight: 520;
-  letter-spacing: -0.05em;
-  line-height: 0.96;
+.intro h2 {
+  max-width: 12ch;
 }
-.h2 em {
-  display: block;
-  font-style: normal;
-  color: inherit;
-}
-.lead {
-  margin: 0;
-  font-size: clamp(1rem, 0.95rem + 0.22vw, 1.125rem);
-  line-height: 1.55;
-  color: var(--r-ink-2);
-  text-wrap: pretty;
-}
-.label {
-  margin: 14px 0 0;
-  font-family: var(--font-mono);
-  font-size: 11px;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--r-ink-3);
+.intro .label {
+  margin-top: 0.9rem;
 }
 
 /* ---- The question ------------------------------------------------------------- */
 .stage {
-  margin-top: clamp(40px, 5vw, 68px);
+  margin-top: clamp(1.75rem, 1.2rem + 2vw, 3.25rem);
 }
 .desk {
   padding: 0 var(--side);
 }
-.who {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 4px;
-  margin: 0;
-  padding: 0;
-  border: 0;
-}
-.who legend {
-  float: left;
-  margin-right: 12px;
-  padding: 0;
-  font-size: 0.9375rem;
-  color: var(--r-ink-2);
-}
-.who label {
-  position: relative;
-  border-radius: 999px;
-}
-.who input {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  margin: 0;
-  opacity: 0;
-  cursor: pointer;
-}
-.who label span {
-  display: block;
-  padding: 7px 15px;
-  border-radius: 999px;
-  font-size: 0.9375rem;
-  line-height: 1.4;
-  color: var(--r-ink-2);
-  transition:
-    background-color 180ms ease,
-    color 180ms ease;
-}
-.who input:checked + span {
-  color: #17172a;
-  background: linear-gradient(180deg, #fff, #dddcf8);
-  box-shadow: 0 8px 22px -10px rgb(200 196 255 / 0.9);
-}
-@media (hover: hover) {
-  .who label:hover input:not(:checked) + span {
-    color: #fff;
-    background: rgb(255 255 255 / 0.1);
-  }
-}
 .ask {
+  position: relative;
   display: flex;
   align-items: center;
   gap: 16px;
-  margin-top: 10px;
-  border-bottom: 1.5px solid rgb(226 222 255 / 0.5);
-  transition: border-color 160ms ease;
+  border-bottom: 1px solid var(--line);
 }
-.ask:focus-within {
-  border-color: #fff;
+/* The line lights up from the left while a question is written. */
+.ask::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: -1px;
+  left: 0;
+  height: 2px;
+  background: linear-gradient(90deg, rgb(222 212 252), rgb(246 244 255) 62%, rgb(250 206 184));
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  transition: transform 620ms var(--e-settle);
+}
+.ask:focus-within::after {
+  transform: none;
 }
 .ask textarea {
   flex: 1;
   min-width: 0;
-  height: 68px;
+  height: 84px;
   padding: 0;
   border: 0;
   outline: 0;
   font: inherit;
-  font-size: clamp(1.375rem, 0.9rem + 1.9vw, 2.625rem);
-  font-weight: 500;
-  letter-spacing: -0.04em;
-  color: #fff;
+  font-size: clamp(1.5rem, 0.8rem + 2.2vw, 2.75rem);
+  font-weight: 480;
+  letter-spacing: -0.042em;
+  color: var(--ink);
   background: none;
-  line-height: 68px;
+  line-height: 84px;
   white-space: nowrap;
   overflow: hidden;
   resize: none;
@@ -172,72 +81,79 @@
 }
 .root .ask button {
   flex: none;
-  min-height: 44px;
-  padding: 0 24px;
-  border: 0;
+  min-height: 48px;
+  padding: 0 26px;
   border-radius: 999px;
-  font-weight: 540;
-  color: #14142c;
-  background: linear-gradient(180deg, #fff, #dcdaf8);
+  font-size: 1rem;
+  font-weight: 520;
+  letter-spacing: -0.014em;
+  color: #0b0b10;
+  background: radial-gradient(120% 120% at 32% 14%, #fff 8%, #f4f2f7 44%, #d3cfde);
   box-shadow:
-    0 10px 30px -10px rgb(190 186 255 / 0.7),
-    inset 0 1px 0 #fff;
+    inset 0 1px 0 #fff,
+    inset 0 -8px 10px -9px rgb(244 176 148 / 0.75),
+    0 6px 14px -4px #000;
+}
+.root .ask button:active {
+  scale: 0.97;
 }
 .root .try {
   display: flex;
   flex-wrap: wrap;
-  gap: 2px 20px;
-  margin: 8px 0 0;
+  gap: 2px 1.5rem;
+  margin: 10px 0 0;
   padding: 0;
   list-style: none;
 }
 .try button {
-  min-height: 32px;
+  min-height: 34px;
   padding: 4px 0;
-  border: 0;
   font-size: 0.9375rem;
-  color: var(--r-ink-2);
-  background: none;
+  letter-spacing: -0.01em;
+  color: var(--ink-2);
   text-align: left;
   text-decoration: underline;
-  text-decoration-color: rgb(226 222 255 / 0.32);
-  text-underline-offset: 5px;
+  text-decoration-color: rgb(240 240 255 / 0.26);
+  text-underline-offset: 0.32em;
 }
 @media (hover: hover) {
   .root .try button:hover {
-    color: #fff;
+    color: var(--ink);
     text-decoration-color: currentcolor;
   }
 }
 
-/* ---- The answer ------------------------------------------------------------------- */
-.reply {
+/* ---- Two answers ------------------------------------------------------------------- */
+.answers {
   display: grid;
-  grid-template-columns: minmax(0, 1.9fr) minmax(0, 1fr);
-  gap: 12px clamp(32px, 5vw, 80px);
-  align-items: start;
-  min-height: 146px;
-  margin-top: 20px;
+  grid-template-columns: minmax(0, 7.6fr) minmax(0, 4.4fr);
+  gap: 0 clamp(2.5rem, 5vw, 5rem);
+  margin-top: 26px;
 }
-.reply p {
+.reply {
+  min-height: 216px;
+  margin-top: 24px;
+}
+.root .reply p,
+.second p {
   margin: 0;
 }
 .reply > p:first-child {
-  font-size: clamp(1.125rem, 0.95rem + 0.75vw, 1.5rem);
-  font-weight: 460;
-  letter-spacing: -0.022em;
-  line-height: 1.42;
+  font-size: clamp(1.25rem, 1.05rem + 0.75vw, 1.75rem);
+  font-weight: 480;
+  letter-spacing: -0.03em;
+  line-height: 1.32;
+  text-wrap: pretty;
 }
 .reply[data-none] > p:first-child {
-  color: #ffd2bb;
+  color: #ffb598;
 }
 .clause {
   display: inline;
   padding: 1px 0;
-  border: 0;
-  border-radius: 4px;
+  border-radius: 3px;
   text-align: left;
-  background: linear-gradient(rgb(255 217 196 / 0.24), rgb(255 217 196 / 0.24)) 0 100% / 100% 1.5px no-repeat;
+  background: linear-gradient(rgb(255 181 152 / 0.26), rgb(255 181 152 / 0.26)) 0 100% / 100% 0 no-repeat;
   -webkit-box-decoration-break: clone;
   box-decoration-break: clone;
   transition: background-size 200ms ease;
@@ -247,14 +163,35 @@
 }
 .clause sup {
   margin-left: 3px;
-  font-size: 0.62em;
+  font-size: max(0.58em, 0.8125rem);
   font-weight: 560;
-  color: #ffc9ae;
+  color: #ffb598;
 }
-.note {
-  font-size: 0.9375rem;
+.root .reply .note {
+  max-width: 62ch;
+  margin-top: 14px;
+  font-size: 1rem;
   line-height: 1.5;
-  color: var(--r-ink-2);
+  color: var(--ink-2);
+  text-wrap: pretty;
+}
+.second {
+  padding-left: clamp(1.75rem, 3vw, 3rem);
+  border-left: 1px solid var(--line);
+}
+.by {
+  display: flex;
+  align-items: center;
+  min-height: 52px;
+  font-size: 1rem;
+  color: var(--ink-3);
+}
+.root .second .said {
+  margin-top: 24px;
+  font-size: clamp(1.125rem, 1rem + 0.5vw, 1.375rem);
+  letter-spacing: -0.024em;
+  line-height: 1.38;
+  color: var(--ink-2);
   text-wrap: pretty;
 }
 
@@ -264,8 +201,8 @@
   display: flex;
   align-items: flex-end;
   gap: 5px;
-  height: 448px;
-  margin: 18px 0 0;
+  height: 440px;
+  margin: 20px 0 0;
   padding: 0 var(--side) 14px;
   list-style: none;
 }
@@ -278,8 +215,7 @@
   right: 0;
   bottom: 0;
   height: 14px;
-  background: linear-gradient(180deg, rgb(255 238 228 / 0.95), rgb(226 206 232 / 0.5) 18%, rgb(70 62 120 / 0.55));
-  box-shadow: 0 30px 60px 10px rgb(14 13 36 / 0.6);
+  background: linear-gradient(180deg, #e9e6f4, #8f8ca8 9%, #3a3947 14%, #1d1c26);
 }
 .shelf > li {
   position: relative;
@@ -305,7 +241,6 @@
   height: var(--h);
   margin: 0;
   padding: 18px 0;
-  border: 0;
   border-radius: 5px 5px 2px 2px;
   writing-mode: vertical-rl;
   font-size: 0.9375rem;
@@ -318,7 +253,7 @@
   background: linear-gradient(90deg, #dcd9ef, #f7f5fc 18%, #f1eff9 72%, #cfcbe6);
   box-shadow:
     inset 0 1px 0 #fff,
-    0 16px 34px -18px rgb(18 16 50 / 0.8);
+    0 14px 24px -14px #000;
   transition: transform 260ms cubic-bezier(0.2, 0.9, 0.25, 1);
 }
 li[data-kind="bulletin"] .spine:is(button) {
@@ -345,22 +280,20 @@ li[data-kind="table"] .spine:is(button) {
   height: 18px;
 }
 li[data-state="closed"] .spine {
-  color: #d4d2ea;
-  background: linear-gradient(90deg, rgb(24 22 54 / 0.94), rgb(48 45 92 / 0.9) 20%, rgb(38 35 78 / 0.92) 74%, rgb(20 18 46 / 0.95));
+  color: #b4b3c4;
+  background: linear-gradient(90deg, #14141b, #2a2a37 18%, #20202b 74%, #101016);
   box-shadow:
-    inset 0 1px 0 rgb(255 255 255 / 0.35),
-    inset 1px 0 0 rgb(255 255 255 / 0.12),
-    0 16px 34px -18px rgb(18 16 50 / 0.8);
+    inset 0 1px 0 rgb(255 255 255 / 0.3),
+    inset 1px 0 0 rgb(255 255 255 / 0.1),
+    0 14px 24px -14px #000;
 }
 li[data-useful] .spine {
-  box-shadow:
-    inset 0 0 0 1.5px #ffbf9f,
-    0 0 34px rgb(255 180 150 / 0.5);
+  box-shadow: inset 0 0 0 1.5px #ffb598;
 }
 li[data-state="out"] .spine:is(button) {
   color: #fff;
-  background: rgb(20 18 46 / 0.62);
-  box-shadow: inset 0 0 0 1px rgb(255 217 196 / 0.7);
+  background: none;
+  box-shadow: inset 0 0 0 1px rgb(255 181 152 / 0.7);
 }
 
 /* ---- An open page ----------------------------------------------------------------------------- */
@@ -372,20 +305,16 @@ li[data-state="out"] .spine:is(button) {
   max-height: 100%;
   overflow: hidden;
   padding: 22px 26px 10px;
-  border-radius: 6px 6px 2px 2px;
+  border-radius: 4px 4px 0 0;
   color: var(--r-print);
   background: linear-gradient(100deg, #f3f1fa, var(--r-paper) 9%, #fff 60%, #f6f2f6);
   box-shadow:
     inset 0 1px 0 #fff,
-    0 34px 60px -26px rgb(18 16 50 / 0.85),
-    0 6px 18px -8px rgb(18 16 50 / 0.5);
+    0 30px 50px -24px #000;
   transition: transform 320ms cubic-bezier(0.2, 0.9, 0.25, 1);
 }
 li[data-lit] .page {
   transform: translateY(-8px);
-}
-li[data-kind="bulletin"] .page {
-  border-top: 7px solid #ee8e70;
 }
 .page header {
   display: flex;
@@ -397,15 +326,15 @@ li[data-kind="bulletin"] .page {
 }
 .page h3 {
   margin: 0;
-  font-size: 1.0625rem;
-  font-weight: 580;
-  letter-spacing: -0.02em;
-  line-height: 1.2;
+  font-size: 1.25rem;
+  font-weight: 540;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
 }
 .page header p {
   flex: none;
   margin: 0;
-  font-size: 0.8125rem;
+  font-size: 0.875rem;
   color: var(--r-print-2);
 }
 .body {
@@ -429,11 +358,11 @@ li[data-kind="bulletin"] .page {
   position: relative;
   margin: 8px -12px;
   padding: 10px 12px 12px 34px;
-  border-radius: 8px;
+  border-radius: 3px;
   transition: background-color 200ms ease;
 }
 .passage[data-cited] {
-  background: #fff0e7;
+  background: #ffeae0;
 }
 .passage[data-lit] {
   background: var(--r-mark);
@@ -464,20 +393,13 @@ li[data-kind="bulletin"] .page {
 .text b {
   font-weight: 640;
 }
-li[data-kind="manual"] .at,
-li[data-kind="table"] .at {
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-}
 .root .take {
   align-self: flex-start;
   min-height: 40px;
   padding: 0;
-  border: 0;
   font-size: 0.9375rem;
   font-weight: 500;
-  color: #4346a0;
-  background: none;
+  color: #3a3f9e;
   text-decoration: underline;
   text-decoration-color: rgb(67 70 160 / 0.35);
   text-underline-offset: 4px;
@@ -498,57 +420,58 @@ li[data-kind="table"] .at {
   margin: 12px 0 0;
   padding: 0 var(--side);
   font-size: 0.9375rem;
-  color: var(--r-ink-2);
+  color: var(--ink-2);
 }
 .foot button {
   min-height: 40px;
   padding: 0 18px;
-  border: 0;
   border-radius: 999px;
   color: #fff;
-  background: rgb(255 255 255 / 0.14);
+  background: rgb(240 240 255 / 0.1);
 }
 
+@media (min-width: 1101px) and (max-width: 1400px) {
+  .reply {
+    min-height: 270px;
+  }
+  .root .try {
+    align-content: flex-start;
+    min-height: 70px;
+  }
+}
 /* ---- Smaller screens -------------------------------------------------------------------------- */
 /* Narrower, the spines stand in one short row and the open pages lie under it. */
 @media (max-width: 1100px) {
-  .who label span,
   .try button,
   .foot button {
     display: flex;
     align-items: center;
     min-height: 44px;
   }
-  .root {
-    background: linear-gradient(180deg, #0b0b0f, #181834 14%, #26264f 38%, #34346b 58%, #443e78 76%, #242348 90%, #0b0b0f);
-  }
-  .note {
-    color: #e6e5f4;
-  }
-  /* The light belongs to the shelf here: the answer above it can be any length. */
-  .sky {
-    background:
-      radial-gradient(60% 24% at 8% 78%, rgb(140 136 240 / 0.4), rgb(130 130 226 / 0) 100%),
-      radial-gradient(70% 30% at 40% 4%, rgb(88 90 194 / 0.4), rgb(88 90 194 / 0) 100%);
-  }
-  .shelf::before {
-    content: "";
-    position: absolute;
-    z-index: -2;
-    inset: -8px 0 -30px;
-    pointer-events: none;
-    background: radial-gradient(80% 50% at 82% 50%, rgb(255 206 180 / 0.85), rgb(240 164 146 / 0.4) 50%, rgb(236 150 140 / 0) 100%);
-  }
-  .intro,
-  .reply {
+  .answers {
     grid-template-columns: minmax(0, 1fr);
+    gap: 22px;
+  }
+  .reply {
+    min-height: 0;
+  }
+  .second {
+    padding: 16px 0 0;
+    border-top: 1px solid var(--line);
+    border-left: 0;
+  }
+  .by {
+    min-height: 0;
+  }
+  .root .second .said {
+    margin-top: 4px;
   }
   .spine svg {
     display: none;
   }
   .page {
     padding: 18px 22px 10px;
-    border-radius: 8px;
+    border-radius: 4px;
   }
   .root .shelf {
     flex-wrap: wrap;
@@ -581,19 +504,34 @@ li[data-kind="table"] .at {
   }
 }
 @media (max-width: 760px) {
-  .root {
-    padding: 56px 0 36px;
+  /* Four people, two by two, under one bead. */
+  .who > div {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    border-radius: 27px;
   }
-  .stage {
-    margin-top: 28px;
+  .who > div::before {
+    inset-block: 4px auto;
+    width: calc(50% - 4px);
+    height: 44px;
+    transform: translate(calc(var(--at-x) * 100%), calc(var(--at-y) * 100%));
   }
-  .who legend {
-    float: none;
-    width: 100%;
-    margin: 0 0 6px;
+  .who {
+    --at-x: 0;
+    --at-y: 0;
   }
-  .who label span {
-    padding: 11px 13px;
+  .who:is([data-at="1"], [data-at="3"]) {
+    --at-x: 1;
+  }
+  .who:is([data-at="2"], [data-at="3"]) {
+    --at-y: 1;
+  }
+  .who button {
+    padding: 0 0.3em;
+  }
+  .root .who button {
+    font-size: min(0.9375rem, 4.1vw);
+    letter-spacing: -0.024em;
   }
   .ask textarea {
     height: 72px;
@@ -618,9 +556,11 @@ li[data-kind="table"] .at {
     min-height: 44px;
     white-space: nowrap;
   }
+  .answers {
+    margin-top: 12px;
+  }
   .reply {
-    min-height: 0;
-    margin-top: 16px;
+    margin-top: 18px;
   }
   /*
    * The stage keeps one height whatever is asked: the spines take the room
@@ -630,7 +570,7 @@ li[data-kind="table"] .at {
   .stage {
     display: flex;
     flex-direction: column;
-    min-height: 1190px;
+    min-height: 1330px;
   }
   .root .shelf {
     display: grid;
@@ -673,9 +613,9 @@ li[data-kind="table"] .at {
     order: 2;
     margin-top: 8px;
     padding: 18px;
-    border-radius: 8px;
+    border-radius: 4px;
     color: #fff;
-    background: linear-gradient(168deg, rgb(34 31 72 / 0.94), rgb(22 20 50 / 0.94));
+    background: linear-gradient(168deg, #24242f, #14141b);
     box-shadow:
       inset 0 1px 0 rgb(255 255 255 / 0.35),
       inset 0 0 0 1px rgb(255 255 255 / 0.08);
@@ -689,7 +629,7 @@ li[data-kind="table"] .at {
   .nothing p {
     margin: 4px 0 0;
     font-size: 0.875rem;
-    color: #d4d2ea;
+    color: var(--ink-2);
   }
   .nothing span {
     flex: 1;
@@ -722,9 +662,7 @@ li[data-kind="table"] .at {
     display: block;
     position: absolute;
     inset: 0;
-    border: 0;
-    border-radius: 8px;
-    background: none;
+    border-radius: 4px;
   }
   .spine {
     padding: 10px 0;
@@ -757,24 +695,32 @@ li[data-kind="table"] .at {
     align-items: flex-start;
   }
 }
-/* Room for the fullest state at each width: three documents open, the longest answer. */
+/* Room for the fullest state at each width: the longest answers with their pages open. */
 @media (max-width: 500px) {
   .stage {
-    min-height: 1250px;
+    min-height: 1450px;
   }
 }
 @media (max-width: 380px) {
   .stage {
-    min-height: 1290px;
+    min-height: 1525px;
   }
 }
 @media (max-width: 345px) {
   .stage {
-    min-height: 1380px;
+    min-height: 1630px;
+  }
+}
+@media (min-width: 60em) {
+  .intro {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    align-items: end;
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .root * {
+  .root *,
+  .root *::before,
+  .root *::after {
     transition: none !important;
   }
 }

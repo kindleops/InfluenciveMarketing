@@ -1,32 +1,32 @@
-import env from "../../material/environments.module.css";
+import { Room } from "@/components/optic/Optic";
+import o from "@/components/optic/optic.module.css";
 import { Shelf } from "./Shelf";
 import s from "./shelf.module.css";
 
 /*
  * Custom AI's flagship: a company's documents on a shelf, and an assistant
- * that may only say what they say. A question opens the pages it is answered
- * from; the person asking decides which of them are closed; a document taken
- * off the shelf takes its part of the answer with it. The visitor may type a
- * question of their own: the matching is real and happens on the page
+ * that may only say what they say. The same question is answered twice, for
+ * the person chosen and for somebody with other rights; a document taken
+ * off the shelf takes its part of the answer with it. The visitor may type
+ * a question of their own: the matching is real and happens on the page
  * (./model.ts).
  *
- * On /services/custom-ai-development, where it holds the access rules the
- * page's small panel taught and keeps its anchor, #access.
+ * On /services/custom-ai-development, where it holds the access rules and
+ * keeps the anchor #access.
  */
 export function CustomAi() {
   return (
-    <section id="access" className={`${env.daybreak} ${s.root}`} aria-labelledby="access-title">
-      <span className={s.sky} aria-hidden="true" />
-      <header className={s.intro}>
-        <h2 id="access-title" className={s.h2}>
-          It can only say <em>what is on the shelf.</em>
+    <Room id="access" className={s.root} aria-labelledby="access-title">
+      <div className={`${o.wrap} ${s.intro}`}>
+        <h2 id="access-title" className={o.headline}>
+          One question, two people, two answers
         </h2>
         <div>
-          <p className={s.lead}>Twelve documents from Wrenfield Instruments, and an assistant that answers from them. Change who is asking. Take a document away. Ask something of your own.</p>
-          <p className={s.label}>Example company, invented documents</p>
+          <p className={o.lede}>Twelve documents from Wrenfield Instruments, and an assistant that can only say what is on the shelf. Change who is asking, take a document away, or ask something of your own.</p>
+          <p className={`${o.fine} ${s.label}`}>Example company, invented documents</p>
         </div>
-      </header>
+      </div>
       <Shelf />
-    </section>
+    </Room>
   );
 }

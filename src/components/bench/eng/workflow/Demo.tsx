@@ -1,11 +1,12 @@
 "use client";
 
-import type { CSSProperties, ReactNode } from "react";
+import type { CSSProperties } from "react";
 import { SlackMark } from "@/components/flows/SlackMark";
 import { brand } from "@/config/brand";
 import type { LogoSlug } from "@/content/logos";
 import { Film, type ActDef, type Seek } from "../Film";
 import { Logo } from "../parts";
+import r from "../agents/reel.module.css";
 import s from "./demo.module.css";
 
 /*
@@ -25,7 +26,7 @@ type Node = { id: string; app: string; logo?: LogoSlug; slack?: boolean; title: 
 
 const NODES: Node[] = [
   { id: "form", app: "Website form", title: "New request", x: 0, y: 1, out: [["name", "Alex M."], ["issue", "No heat, upstairs"], ["zip", "27609"]] },
-  { id: "crm", app: "HubSpot", logo: "hubspot", title: "Find contact", x: 1, y: 1, out: [["contact", "Existing · since 2023"], ["system", "Gas furnace, 2016"], ["plan", "Comfort plan"]] },
+  { id: "crm", app: "HubSpot", logo: "hubspot", title: "Find contact", x: 1, y: 1, out: [["contact", "Existing, since 2023"], ["system", "Gas furnace, 2016"], ["plan", "Comfort plan"]] },
   { id: "if", app: "If", title: "Urgent?", x: 2, y: 1, branch: true, out: [["rule", "No heat and below 40°F"], ["result", "true"], ["tonight", "34°F in Raleigh"]] },
   { id: "page", app: "Slack", slack: true, title: "Page on-call", x: 3, y: 0, out: [["channel", "#on-call"], ["tech", "Luis R. accepted"], ["eta", "7:40 PM"]] },
   { id: "cal", app: "Google Calendar", logo: "googlecalendar", title: "Book visit", x: 3, y: 2, out: [["skipped", "Urgent path taken"]] },
@@ -43,18 +44,18 @@ const EDGES: [string, string, string?][] = [
 const ATTEMPTS = [
   { n: 1, at: "7:31:08 PM", res: "429 Too Many Requests", wait: "Waiting 2 s" },
   { n: 2, at: "7:31:10 PM", res: "429 Too Many Requests", wait: "Waiting 4 s" },
-  { n: 3, at: "7:31:14 PM", res: "200 OK · EST-3318 created", wait: "" },
+  { n: 3, at: "7:31:14 PM", res: "200 OK, EST-3318 created", wait: "" },
 ];
 
 const RUNS = [
-  { at: "7:31 PM", what: "Service request · Alex M.", state: "Succeeded after retry", k: "retry", dur: "6.2 s" },
-  { at: "6:58 PM", what: "Service request · Liesl G.", state: "Succeeded", k: "ok", dur: "2.1 s" },
-  { at: "5:12 PM", what: "Service request · Tom W.", state: "Failed · with owner", k: "fail", dur: "1.4 s" },
-  { at: "4:47 PM", what: "Maintenance renewal · Grace L.", state: "Succeeded", k: "ok", dur: "1.8 s" },
-  { at: "3:05 PM", what: "Service request · Ben H.", state: "Succeeded", k: "ok", dur: "2.4 s" },
-  { at: "1:40 PM", what: "Service request · Nadia F.", state: "Succeeded", k: "ok", dur: "2.0 s" },
-  { at: "11:22 AM", what: "Maintenance renewal · Carl D.", state: "Succeeded after retry", k: "retry", dur: "5.7 s" },
-  { at: "9:03 AM", what: "Service request · June O.", state: "Succeeded", k: "ok", dur: "1.9 s" },
+  { at: "7:31 PM", what: "Service request, Alex M.", state: "Succeeded after retry", k: "retry", dur: "6.2 s" },
+  { at: "6:58 PM", what: "Service request, Liesl G.", state: "Succeeded", k: "ok", dur: "2.1 s" },
+  { at: "5:12 PM", what: "Service request, Tom W.", state: "With its owner", k: "fail", dur: "1.4 s" },
+  { at: "4:47 PM", what: "Maintenance renewal, Grace L.", state: "Succeeded", k: "ok", dur: "1.8 s" },
+  { at: "3:05 PM", what: "Service request, Ben H.", state: "Succeeded", k: "ok", dur: "2.4 s" },
+  { at: "1:40 PM", what: "Service request, Nadia F.", state: "Succeeded", k: "ok", dur: "2.0 s" },
+  { at: "11:22 AM", what: "Maintenance renewal, Carl D.", state: "Succeeded after retry", k: "retry", dur: "5.7 s" },
+  { at: "9:03 AM", what: "Service request, June O.", state: "Succeeded", k: "ok", dur: "1.9 s" },
 ];
 
 const ACTS: ActDef[] = [
@@ -64,20 +65,21 @@ const ACTS: ActDef[] = [
 ];
 
 /* Tall enough on phones for the step list, its detail and "Run succeeded". */
-const PHONE = 600;
+const PHONE = 640;
 
 export function WorkflowDemo() {
   return (
-    <Film
-      id="demo"
-      label={`${brand.name} workflow builder, demonstration: Thistlerock Heating & Air service requests`}
-      acts={ACTS}
-      product={brand.name}
-      phoneHeight={PHONE}
-      project={{ mark: "T", name: "Thistlerock Heating & Air", sub: "Service request · Raleigh, NC" }}
-      tone={{ "--f-chrome-a": "#26302d", "--f-chrome-b": "#1a221f", "--f-accent": "#1f6f5c", "--f-focus": "#8fd3c0" } as CSSProperties}
-      render={(act, beat, seek) => (act === 0 ? <Run beat={beat} seek={seek} /> : act === 1 ? <Retry beat={beat} /> : <Executions beat={beat} />)}
-    />
+    <div className={r.reel} data-tone="day">
+      <Film
+        id="demo"
+        label={`${brand.name} workflow builder, demonstration: Thistlerock Heating & Air service requests`}
+        acts={ACTS}
+        product={brand.name}
+        phoneHeight={PHONE}
+        project={{ mark: "T", name: "Thistlerock Heating & Air", sub: "Service requests, Raleigh" }}
+        render={(act, beat, seek) => (act === 0 ? <Run beat={beat} seek={seek} /> : act === 1 ? <Retry beat={beat} /> : <Executions beat={beat} />)}
+      />
+    </div>
   );
 }
 
@@ -100,11 +102,11 @@ function Icon({ n }: { n: Node }) {
 /* Node geometry on the canvas, in its own 0..1000 by 0..400 space; one unit
    down is one pixel, so H matches the card's CSS height. */
 const X = (c: number) => 8 + c * 201;
-const Y = (r: number) => 22 + r * 128;
+const Y = (r: number) => 14 + r * 138;
 const W = 185;
-const H = 84;
+const H = 96;
 
-function Canvas({ done, active, fail, seek, children }: { done: Set<string>; active?: string; fail?: string; seek?: Seek; children?: ReactNode }) {
+function Canvas({ done, active, fail, seek }: { done: Set<string>; active?: string; fail?: string; seek?: Seek }) {
   const at = (id: string) => NODES.find((n) => n.id === id)!;
   return (
     <div className={s.board}>
@@ -133,7 +135,6 @@ function Canvas({ done, active, fail, seek, children }: { done: Set<string>; act
                 <b>{n.title}</b>
                 <span>{n.app}</span>
               </span>
-              <span className={s.nodeState} aria-hidden="true" />
             </>
           );
           return (
@@ -155,19 +156,6 @@ function Canvas({ done, active, fail, seek, children }: { done: Set<string>; act
           );
         })}
       </ol>
-      {children}
-    </div>
-  );
-}
-
-function Toolbar() {
-  return (
-    <div className={s.toolbar} aria-hidden="true">
-      <span className={s.active}>
-        <i /> Active
-      </span>
-      <span>Saved 2 days ago · v7</span>
-      <span className={s.tbBtn}>Test workflow</span>
     </div>
   );
 }
@@ -179,14 +167,9 @@ function Run({ beat, seek }: { beat: number; seek: Seek }) {
   return (
     <div className={s.run}>
       <Canvas done={done} active={ORDER[beat]} seek={seek} />
-      <Toolbar />
-      <aside className={s.panel}>
+      <div className={s.panel}>
         <p className={s.panelHead}>
-          <span className={s.panelIcon}>
-            <Icon n={sel} />
-          </span>
-          <b>{sel.title}</b>
-          <span className={s.items}>{beat === 0 ? "Waiting" : "1 item"}</span>
+          {sel.title}
         </p>
         <dl className={s.out}>
           {sel.out.map(([k, v]) => (
@@ -197,9 +180,9 @@ function Run({ beat, seek }: { beat: number; seek: Seek }) {
           ))}
         </dl>
         <p className={s.done} data-on={finished ? "" : undefined}>
-          <b>Run succeeded</b> · 5 steps · 2.6 s
+          Five steps in 2.6 seconds, and nobody typed anything.
         </p>
-      </aside>
+      </div>
     </div>
   );
 }
@@ -211,14 +194,9 @@ function Retry({ beat }: { beat: number }) {
   return (
     <div className={s.run}>
       <Canvas done={new Set(ok ? ORDER : ORDER.slice(0, 4))} fail={ok ? undefined : "qb"} />
-      <Toolbar />
-      <aside className={s.panel}>
+      <div className={s.panel}>
         <p className={s.panelHead}>
-          <span className={s.panelIcon}>
-            <Logo slug="quickbooks" size={16} />
-          </span>
-          <b>Draft estimate</b>
-          <span className={s.items}>3 attempts</span>
+          QuickBooks is busy
         </p>
         <ol className={s.attempts} role="list">
           {ATTEMPTS.map((a, i) => (
@@ -230,11 +208,10 @@ function Retry({ beat }: { beat: number }) {
           ))}
         </ol>
         <div className={s.key} data-on={settled ? "" : undefined}>
-          <span>Idempotency key</span>
           <code>req-88213-estimate</code>
-          <p>Every attempt sent the same key, so QuickBooks kept one estimate, not three.</p>
+          <p>Every attempt sent the same idempotency key, so QuickBooks kept one estimate.</p>
         </div>
-      </aside>
+      </div>
     </div>
   );
 }
@@ -246,7 +223,7 @@ function Executions({ beat }: { beat: number }) {
     <div className={s.execs}>
       <div className={s.execTop}>
         <p>
-          <b>Executions</b> · this week
+          This week
         </p>
         <p className={s.counts}>
           <span>
@@ -272,15 +249,11 @@ function Executions({ beat }: { beat: number }) {
           ))}
         </ol>
         <div className={s.fail} data-on={open ? "" : undefined}>
-          <p className={s.failHead}>
-            <b>5:12 PM · Service request · Tom W.</b>
-          </p>
-          <p className={s.failWhy}>HubSpot: two contacts share this phone number. The flow won’t guess which one.</p>
+          <p className={s.failHead}>Tom W., 5:12 PM</p>
+          <p>HubSpot: two contacts share this phone number. The flow won’t guess which one.</p>
           <div className={s.failMsg}>
-            <SlackMark size={14} />
-            <span>
-              Sent to <b>Erin B.</b>, office manager, with the form and both contacts. <b>Run again</b> once merged.
-            </span>
+            <SlackMark size={18} />
+            <span>Sent to Erin B., the office manager, with the form and both contacts. It runs again once they are merged.</span>
           </div>
         </div>
       </div>

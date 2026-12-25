@@ -1,15 +1,16 @@
 import Link from "next/link";
 import { WorkflowDemo } from "@/components/bench/eng/workflow/Demo";
-import env from "../../material/environments.module.css";
-import { Page } from "@/components/kit/Kit";
 import { DisciplinePage } from "@/components/optic/DisciplinePage";
+import { Room } from "@/components/optic/Optic";
+import o from "@/components/optic/optic.module.css";
 import { Workflows } from "./Workflows";
 import s from "./page.module.css";
 
 /*
- * /services/workflow-automation. The film (one request run, retried and
- * recorded), the passage of a bill with the platform question, then the work
- * in the order it is done: crossed out first, built after.
+ * /services/workflow-automation. Work travels by itself until a person has
+ * to sign: the capsule in its tube, one request run, retried and recorded,
+ * the passage of a bill the visitor may spoil, the platform question, then
+ * the work in the order it is done.
  */
 const AREAS: { title: string; text: string; items: string }[] = [
   { title: "Process mapping", text: "Every step, system, decision and exception, from the people who do the work.", items: "Walk-throughs, exceptions, steps to remove" },
@@ -27,40 +28,44 @@ export function WorkflowsPage() {
       h1="Map the process first, then let it run"
       lead="Workflows across the tools you already pay for, in n8n, Make, Zapier or code, with retries, safe repeats and an owner for every failure."
       aside={{ label: "Which platform?", href: "#platform" }}
-      watch={{ title: "One request, through five tools", lead: "It arrives by web form. When a step fails it is tried again without doing anything twice." }}
+      watch={{ title: "A no-heat call, handled by itself", lead: "A request comes in at night. The workflow finds the customer, pages the technician and drafts the estimate, and tries again when a system is busy." }}
       demo={<WorkflowDemo />}
-      close={{ title: "Which process needs a push?", lead: "Tell us the steps and the tools. We reply with what we would remove and automate." }}
+      close={{ title: "Which process needs a push?", lead: "Tell us the steps and the tools. We reply with what we would remove and automate.", sun: 34 }}
     >
-      <Page>
-        <Workflows />
-        <section className={`${env.porcelain} ${s.work}`} id="scope" aria-labelledby="scope-title">
-          <div className={s.wrap}>
-            <div className={s.head}>
-              <h2 id="scope-title">First we cross things out.</h2>
-              <p>The map comes first. Often it shows steps that can simply be removed before anything is automated.</p>
-            </div>
-            <ol className={s.path} role="list">
-              {AREAS.map((a) => (
-                <li key={a.title}>
-                  <h3>{a.title}</h3>
-                  <p>{a.text}</p>
-                  <p className={s.items}>{a.items}</p>
-                </li>
-              ))}
-            </ol>
-            <div className={s.not}>
-              <h3>We would talk you out of</h3>
-              <ul role="list">
-                <li>A process still being invented. Automation would freeze the wrong version.</li>
-                <li>Dozens of workflows built with no owner or documentation.</li>
-                <li>
-                  Work that happens a handful of times a month. If it needs reading and judgment, see <Link href="/services/ai-automation">AI automation</Link>.
-                </li>
-              </ul>
-            </div>
+      <Workflows />
+      <Room ground="porcelain" id="scope" aria-labelledby="scope-title">
+        <div className={`${o.wrap} ${o.scope}`} data-set="beside">
+          <div className={o.scopeHead}>
+            <h2 id="scope-title" className={`${o.headline} ${s.title}`}>
+              We cross steps out before we build
+            </h2>
+            <p className={`${o.lede} ${s.lead}`}>The map comes first. Often it shows steps that can simply be removed before anything is automated.</p>
           </div>
-        </section>
-      </Page>
+          <ul className={o.areas} role="list">
+            {AREAS.map((a) => (
+              <li key={a.title}>
+                <h3 className={o.title}>{a.title}</h3>
+                <p className={`${o.body} ${s.text}`}>{a.text}</p>
+                <p className={o.small}>{a.items}</p>
+              </li>
+            ))}
+          </ul>
+          <div className={o.last}>
+            <h3 className={o.sub}>We would talk you out of</h3>
+            <ul className={s.not} role="list">
+              <li>A process still being invented. Automation would freeze the wrong version.</li>
+              <li>Dozens of workflows built with no owner or documentation.</li>
+              <li>
+                Work that happens a handful of times a month. If it needs reading and judgment, see{" "}
+                <Link href="/services/ai-automation" className={o.link}>
+                  AI automation
+                </Link>
+                .
+              </li>
+            </ul>
+          </div>
+        </div>
+      </Room>
     </DisciplinePage>
   );
 }

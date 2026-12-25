@@ -56,11 +56,9 @@ export type Group = {
 };
 
 export type Exam = {
-  mark: string;
   name: string;
-  color: string;
   job: string;
-  title: [string, string];
+  title: string;
   lead: string;
   version: number;
   /** Who a hand-over goes to. */

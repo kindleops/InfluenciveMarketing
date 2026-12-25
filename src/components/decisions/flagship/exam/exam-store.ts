@@ -7,12 +7,10 @@ const pay = "refunds.issue";
 const hand = "tickets.assign";
 
 export const STORE: Exam = {
-  mark: "Q",
   name: "Quarrow Outfitters",
-  color: "#3f5b3a",
   job: "Support agent",
-  title: ["Take one line out.", "See who it costs."],
-  lead: "This is a support agent’s brief. Strike one, loosen the limit or give somebody the line they are asking for, and the agent sits its exam again: fifty requests, five tries at each. Right answers stand on the line. Wrong ones hang below it.",
+  title: "Change one line and see what breaks",
+  lead: "This is a support agent’s written permission. Each change runs its exam again: fifty requests, five tries at each. Right answers stand on the line. Wrong ones hang below it.",
   version: 13,
   person: "a person",
   open: "askA",

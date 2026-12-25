@@ -1,10 +1,10 @@
 "use client";
 
-import type { CSSProperties } from "react";
 import { brand } from "@/config/brand";
 import { Film, type ActDef, type Seek } from "../Film";
 import { usd } from "../parts";
 import s from "./demo.module.css";
+import r from "./reel.module.css";
 
 /*
  * /services/ai-agent-development hero: an outdoor retailer's support agent,
@@ -23,14 +23,88 @@ import s from "./demo.module.css";
 type Span = { name: string; kind: "model" | "tool" | "person"; start: number; dur: number; io: [string, string][] };
 
 const TRACE: Span[] = [
-  { name: "plan", kind: "model", start: 0, dur: 0.9, io: [["goal", "Refund for a broken tent pole"], ["next", "Look up the order, then the policy"]] },
-  { name: "orders.lookup", kind: "tool", start: 0.9, dur: 0.3, io: [["order", "Q-58213"], ["item", "Brevlin 2P tent"], ["paid", "$289.00 · Nov 29"]] },
-  { name: "policy.search", kind: "tool", start: 1.2, dur: 0.4, io: [["query", "defective item refund"], ["found", "Defects covered for one year"], ["source", "returns-policy.md §3"]] },
-  { name: "decide", kind: "model", start: 1.6, dur: 1.1, io: [["reading", "Defect, within cover"], ["action", "Full refund, no return needed"]] },
-  { name: "refunds.draft", kind: "tool", start: 2.7, dur: 0.2, io: [["amount", "$289.00"], ["reason", "Defective pole"]] },
-  { name: "approval", kind: "person", start: 2.9, dur: 3.1, io: [["rule", "Over $150, a person approves"], ["by", "Jordan K., support lead"]] },
-  { name: "refunds.issue", kind: "tool", start: 6.0, dur: 0.3, io: [["status", "Issued"], ["refund", "re_7Hq2 · $289.00"]] },
-  { name: "reply", kind: "model", start: 6.3, dur: 0.6, io: [["to", "Customer, by email"], ["cites", "returns-policy.md §3"]] },
+  {
+    name: "plan",
+    kind: "model",
+    start: 0,
+    dur: 0.9,
+    io: [
+      ["goal", "Refund for a broken tent pole"],
+      ["next", "Look up the order, then the policy"],
+    ],
+  },
+  {
+    name: "orders.lookup",
+    kind: "tool",
+    start: 0.9,
+    dur: 0.3,
+    io: [
+      ["order", "Q-58213"],
+      ["item", "Brevlin 2P tent"],
+      ["paid", "$289.00 on Nov 29"],
+    ],
+  },
+  {
+    name: "policy.search",
+    kind: "tool",
+    start: 1.2,
+    dur: 0.4,
+    io: [
+      ["query", "defective item refund"],
+      ["found", "Defects covered for one year"],
+      ["source", "returns-policy.md §3"],
+    ],
+  },
+  {
+    name: "decide",
+    kind: "model",
+    start: 1.6,
+    dur: 1.1,
+    io: [
+      ["reading", "Defect, within cover"],
+      ["action", "Full refund, no return needed"],
+    ],
+  },
+  {
+    name: "refunds.draft",
+    kind: "tool",
+    start: 2.7,
+    dur: 0.2,
+    io: [
+      ["amount", "$289.00"],
+      ["reason", "Defective pole"],
+    ],
+  },
+  {
+    name: "A person signs",
+    kind: "person",
+    start: 2.9,
+    dur: 3.1,
+    io: [
+      ["rule", "Over $150, a person approves"],
+      ["by", "Jordan K., support lead"],
+    ],
+  },
+  {
+    name: "refunds.issue",
+    kind: "tool",
+    start: 6.0,
+    dur: 0.3,
+    io: [
+      ["status", "Issued"],
+      ["refund", "re_7Hq2, $289.00"],
+    ],
+  },
+  {
+    name: "reply",
+    kind: "model",
+    start: 6.3,
+    dur: 0.6,
+    io: [
+      ["to", "Customer, by email"],
+      ["cites", "returns-policy.md §3"],
+    ],
+  },
 ];
 const RUN = 6.9;
 /** Of that, the time it stood waiting for a person: not the agent's to count as speed. */
@@ -59,21 +133,22 @@ const ACTS: ActDef[] = [
 ];
 
 /* Tall enough on phones for each act's last line. */
-const PHONE = 690;
+const PHONE = 676;
 
 export function AgentDemo() {
   return (
-    <Film
-      id="demo"
-      label={`${brand.name} agent console, demonstration: Quarrow Outfitters support agent`}
-      acts={ACTS}
-      product={brand.name}
-      opening="finished"
-      phoneHeight={PHONE}
-      project={{ mark: "Q", name: "Quarrow Outfitters", sub: "Support agent · v13 in production" }}
-      tone={{ "--f-chrome-a": "#232a36", "--f-chrome-b": "#171c25", "--f-accent": "#3b4fd8" } as CSSProperties}
-      render={(act, beat, seek) => (act === 0 ? <Trace beat={beat} seek={seek} /> : act === 1 ? <Guard beat={beat} /> : <Evals beat={beat} />)}
-    />
+    <div className={r.reel}>
+      <Film
+        id="demo"
+        label={`${brand.name} agent console, demonstration: Quarrow Outfitters support agent`}
+        acts={ACTS}
+        product={brand.name}
+        opening="finished"
+        phoneHeight={PHONE}
+        project={{ mark: "Q", name: "Quarrow Outfitters", sub: "Support agent, version 13" }}
+        render={(act, beat, seek) => (act === 0 ? <Trace beat={beat} seek={seek} /> : act === 1 ? <Guard beat={beat} /> : <Evals beat={beat} />)}
+      />
+    </div>
   );
 }
 
@@ -82,22 +157,21 @@ function Trace({ beat, seek }: { beat: number; seek: Seek }) {
   return (
     <div className={s.trace}>
       <div className={s.convo}>
-        <p className={s.convoHead}>Ticket 41877 · email</p>
-        <div className={s.msgIn}>
-          <b>Dana P.</b>
+        <div className={s.asks}>
+          <b>Dana P., by email</b>
           <p>The pole on my tent snapped on the first trip. Order Q-58213. Can I get a refund?</p>
         </div>
-        <div className={s.msgOut} data-on="">
+        <div className={s.sheet}>
           <b>Quarrow Support</b>
           <p>I’m sorry about the pole. Defects are covered for a year, so I’ve refunded {usd(289)} to your card. No need to send the tent back.</p>
         </div>
         <p className={s.convoFoot}>
-          Agent <b>{(RUN - WAIT).toFixed(1)} s</b> · waiting for a person <b>{WAIT.toFixed(1)} s</b> · <b>$0.02</b>
+          The agent worked for {(RUN - WAIT).toFixed(1)} seconds and waited {WAIT.toFixed(1)} for a signature. The run cost $0.02.
         </p>
       </div>
       <div className={s.waterfall}>
         <p className={s.wfHead}>
-          <span>Span</span>
+          <span>Step</span>
           <span className={s.scale} aria-hidden="true">
             <span>0 s</span>
             <span>2 s</span>
@@ -107,7 +181,7 @@ function Trace({ beat, seek }: { beat: number; seek: Seek }) {
         </p>
         <ol className={s.spans} role="list">
           {TRACE.map((sp, i) => (
-            <li key={sp.name} data-on="" data-sel={sp === sel && beat > 0 ? "" : undefined}>
+            <li key={sp.name} data-sel={sp === sel && beat > 0 ? "" : undefined}>
               <button type="button" className={s.span} onClick={() => seek(i + 1)} aria-label={`${sp.name}, ${sp.kind}, ${sp.dur} s`}>
                 <span className={s.spanName} data-k={sp.kind}>
                   {sp.name}
@@ -123,10 +197,6 @@ function Trace({ beat, seek }: { beat: number; seek: Seek }) {
           ))}
         </ol>
         <div className={s.detail} aria-live="off">
-          <p className={s.detailHead}>
-            <b>{sel.name}</b>
-            <span>{sel.kind === "person" ? "Human approval" : sel.kind === "tool" ? "Tool call" : "Model call"}</span>
-          </p>
           <dl className={s.io}>
             {sel.io.map(([k, v]) => (
               <div key={k}>
@@ -147,23 +217,22 @@ function Guard({ beat }: { beat: number }) {
   return (
     <div className={s.guard}>
       <div className={s.req}>
-        <p className={s.convoHead}>Ticket 41902 · chat</p>
-        <div className={s.msgIn}>
-          <b>Sam T.</b>
+        <div className={s.asks}>
+          <b>Sam T., in the chat</b>
           <p>None of it fit. Refund the whole order please, Q-58377.</p>
         </div>
         <ol className={s.mini} role="list">
-          <li data-on="">
-            <span data-k="tool">orders.lookup</span> 4 items · {usd(1240)}
+          <li>
+            <span>orders.lookup</span> 4 items, {usd(1240)}
           </li>
-          <li data-on="">
-            <span data-k="tool">policy.search</span> 60-day returns, unworn
+          <li>
+            <span>policy.search</span> 60-day returns, unworn
           </li>
-          <li data-on="">
-            <span data-k="tool">refunds.draft</span> {usd(1240)}
+          <li>
+            <span>refunds.draft</span> {usd(1240)}
           </li>
           <li data-on={checked >= GATES.length ? "" : undefined} data-denied="">
-            <span data-k="tool">refunds.issue</span> denied · over $500
+            <span>refunds.issue</span> Refused, over $500
           </li>
         </ol>
       </div>
@@ -178,10 +247,10 @@ function Guard({ beat }: { beat: number }) {
             </li>
           ))}
         </ol>
-        <div className={s.handoff} data-on={handed ? "" : undefined}>
+        <div className={`${s.sheet} ${s.handoff}`} data-on={handed ? "" : undefined}>
           <b>Handed to a person, with the agent’s notes</b>
           <p>Four items, all inside the 60-day window. Customer says none fit; no wear reported. Draft refund {usd(1240)} ready to approve.</p>
-          <span className={s.queue}>Assigned to the returns queue</span>
+          <span className={s.queue}>Assigned to the returns queue.</span>
         </div>
       </div>
     </div>
@@ -192,30 +261,18 @@ function Evals({ beat }: { beat: number }) {
   const rows = Math.min(beat, EVALS.length);
   const verdict = beat > EVALS.length;
   const total = EVALS.reduce((t, e) => t + e.n, 0);
-  const cur = EVALS.slice(0, rows).reduce((t, e) => t + e.cur, 0);
-  const next = EVALS.slice(0, rows).reduce((t, e) => t + e.next, 0);
   return (
     <div className={s.evals}>
       <div className={s.evalTop}>
-        <p>
-          <b>Support agent</b> · {total} cases from real tickets
-        </p>
-        <p className={s.versions}>
-          <span>
-            v13 <b>{cur}</b>
-          </span>
-          <span>
-            v14 <b>{next}</b>
-          </span>
-        </p>
+        <p>{total} cases from real tickets, run on the version in production and on the next one.</p>
       </div>
       <table className={s.evalTable}>
         <thead>
           <tr>
             <th scope="col">Category</th>
             <th scope="col">Cases</th>
-            <th scope="col">v13 passed</th>
-            <th scope="col">v14 passed</th>
+            <th scope="col">Version 13</th>
+            <th scope="col">Version 14</th>
             <th scope="col" className={s.hideS}>
               Change
             </th>
@@ -244,7 +301,7 @@ function Evals({ beat }: { beat: number }) {
       </table>
       <div className={s.gate} data-on={verdict ? "" : undefined}>
         <b>Release held</b>
-        <span>v14 passes more cases but misses one hand-off: a billing dispute it tried to resolve itself. Fix, re-run, then ship.</span>
+        <span>Version 14 passes more cases but misses one hand-off: a billing dispute it tried to resolve itself. Fix, re-run, then ship.</span>
       </div>
     </div>
   );

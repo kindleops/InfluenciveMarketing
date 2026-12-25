@@ -1,0 +1,160 @@
+/*
+ * The films of the agent, workflow and custom AI pages, on the site's own
+ * material. The shell (../Film.tsx) keeps its markup and its manners; here
+ * it loses the toolbar look: the product's name, the acts on one groove with
+ * a bead under the one that plays, and the sheet the work is shown on.
+ *
+ * "night" is obsidian, for a room of porcelain; "day" is porcelain, for a
+ * dark one. The shell's parts are reached by their place in it: the bar is
+ * the first child of #demo, and holds the name, the acts and the control.
+ */
+.reel {
+  border-radius: inherit;
+}
+.reel > div {
+  height: 100%;
+  border-radius: inherit;
+  animation: none;
+}
+.reel :global(#demo) {
+  --f-ink: #f4f4f7;
+  --f-ink-2: rgb(240 240 248 / 0.76);
+  --f-ink-3: rgb(240 240 248 / 0.62);
+  --f-line: rgb(240 240 255 / 0.15);
+  --f-line-2: rgb(240 240 255 / 0.1);
+  --f-accent: #c9c5ff;
+  --f-focus: #ded4fc;
+  /* Where a person is needed: the one warm thing in the picture. */
+  --f-warm: #ffb598;
+  --f-warm-soft: rgb(255 181 152 / 0.13);
+  --f-paper: linear-gradient(168deg, #fff, #f4f2f9 58%, #e9e6f1);
+  --f-groove: linear-gradient(180deg, rgb(150 150 190 / 0.1), rgb(196 196 236 / 0.19));
+  --f-cut: inset 0 2px 4px rgb(0 0 0 / 0.8), inset 0 1px 1px rgb(0 0 0 / 0.7), 0 1px 0 rgb(236 232 255 / 0.17);
+  --f-bead: radial-gradient(120% 120% at 32% 14%, #fff 8%, #f4f2f7 44%, #d3cfde);
+  --f-bead-ink: #0b0b10;
+  --f-seat: inset 0 1px 0 #fff, inset 0 -1px 0 rgb(38 34 70 / 0.24), 0 1px 1px rgb(0 0 0 / 0.5), 0 5px 10px -3px rgb(0 0 0 / 0.62);
+  height: 632px;
+  border-radius: inherit;
+  background: linear-gradient(160deg, #181822, #0f0f15 46%, #0b0b10);
+  box-shadow: none;
+}
+.reel[data-tone="day"] :global(#demo) {
+  --f-ink: #111118;
+  --f-ink-2: rgb(17 17 24 / 0.75);
+  --f-ink-3: rgb(17 17 24 / 0.65);
+  --f-line: rgb(17 17 34 / 0.15);
+  --f-line-2: rgb(17 17 34 / 0.1);
+  --f-accent: #3a3f9e;
+  --f-focus: #3a3f9e;
+  --f-warm: #a2431c;
+  --f-warm-soft: #ffe5d9;
+  --f-groove: linear-gradient(180deg, rgb(28 26 66 / 0.17), rgb(28 26 66 / 0.08));
+  --f-cut: inset 0 1px 2px rgb(28 26 66 / 0.26), inset 0 0 0 1px rgb(28 26 66 / 0.03), 0 1px 0 rgb(255 255 255 / 0.95);
+  --f-bead: radial-gradient(120% 120% at 32% 10%, #4c4c5c 4%, #22222b 42%, #0d0d12);
+  --f-bead-ink: #f7f6fb;
+  --f-seat: inset 0 1px 0 rgb(255 255 255 / 0.3), 0 1px 1px rgb(20 20 50 / 0.36), 0 6px 12px -4px rgb(34 34 78 / 0.5);
+  background: linear-gradient(164deg, #fdfcfe, #f4f3f8 52%, #ebe9f2);
+}
+
+/* ---- The bar: a name, the acts, one control -------------------------------- */
+.reel :global(#demo) > div:first-child {
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  gap: 14px;
+  min-height: 84px;
+  padding: 20px 20px 8px 32px;
+  border-radius: 0;
+  color: var(--f-ink);
+  background: none;
+  box-shadow: none;
+}
+/* The company's own name and the monogram say nothing the page has not said. */
+.reel :global(#demo) > div:first-child > div:first-child > span:not(:last-child) {
+  display: none;
+}
+.reel :global(#demo) > div:first-child > div:first-child > span:last-child > span:first-child {
+  font-size: 1.0625rem;
+  font-weight: 530;
+  letter-spacing: -0.018em;
+}
+.reel :global(#demo) > div:first-child > div:first-child > span:last-child > span:last-child {
+  color: var(--f-ink-3);
+  font-size: 0.875rem;
+}
+.reel [role="tablist"] {
+  gap: 0;
+  padding: 4px;
+  border-radius: 999px;
+  background: var(--f-groove);
+  box-shadow: var(--f-cut);
+}
+.reel [role="tablist"] [role="tab"] {
+  display: grid;
+  place-items: center;
+  min-width: 0;
+  min-height: 44px;
+  padding: 0 24px;
+  border-radius: 999px;
+  color: var(--f-ink-2);
+}
+.reel [role="tablist"] [role="tab"]:hover {
+  color: var(--f-ink);
+}
+.reel [role="tablist"] [role="tab"][aria-selected="true"] {
+  color: var(--f-bead-ink);
+  background: var(--f-bead);
+  box-shadow: var(--f-seat);
+}
+.reel [role="tab"] > span:first-child {
+  font-size: 0.9375rem;
+  font-weight: 520;
+  letter-spacing: -0.012em;
+}
+.reel [role="tab"] > span:nth-child(2) {
+  display: none;
+}
+/* How far the act has played, inside its bead. */
+.reel [role="tab"] > span:nth-child(3) {
+  inset: auto 24px 7px;
+  background: none;
+}
+.reel [role="tab"][aria-selected="true"] > span:nth-child(3) > span {
+  background: currentcolor;
+  opacity: 0.5;
+}
+.reel [role="tab"]:not([aria-selected="true"]) > span:nth-child(3) {
+  visibility: hidden;
+}
+.reel :global(#demo) > div:first-child button[aria-label] {
+  color: var(--f-ink);
+  background: color-mix(in oklab, var(--f-ink) 9%, transparent);
+}
+.reel :global(#demo) > div:first-child button[aria-label]:hover {
+  background: color-mix(in oklab, var(--f-ink) 17%, transparent);
+}
+
+@media (max-width: 40em) {
+  .reel :global(#demo) {
+    height: var(--film-phone, 640px);
+  }
+  .reel :global(#demo) > div:first-child {
+    grid-template-columns: minmax(0, 1fr) 44px;
+    gap: 8px;
+    padding: 12px 12px 10px 16px;
+  }
+  .reel :global(#demo) > div:first-child > div:first-child > span:last-child > span:last-child {
+    font-size: 0.8125rem;
+  }
+  .reel [role="tablist"] {
+    margin-inline: -4px 0;
+  }
+  .reel [role="tablist"] [role="tab"] {
+    padding-inline: 4px;
+  }
+}
+@media (forced-colors: active) {
+  .reel [role="tab"][aria-selected="true"] {
+    forced-color-adjust: none;
+    color: HighlightText;
+    background: Highlight;
+  }
+}

@@ -1,336 +1,288 @@
-/* /services/custom-ai-development hero acts, on warm paper with an ink
-   violet accent (the frame's): violet marks what the model used and the
-   setup chosen; the withheld passages are struck through with their
-   reason; green only for the best value in a column. */
+/*
+ * /services/custom-ai-development: the assistant on obsidian, and the pages
+ * it answers from in paper. What it used is marked in peach, on the page and
+ * in the sentence; what the person may not open stays dark.
+ */
 .ask,
 .eval,
 .tune {
-  --vio: #4b3fbf;
-  --vio-soft: rgb(75 63 191 / 0.09);
-  --best: #1f7a4a;
-  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
   height: 100%;
+  letter-spacing: -0.01em;
 }
 
-/* ---- ask ------------------------------------------------------------------- */
+/* ---- An answer and its pages ------------------------------------------------- */
 .ask {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 0.95fr);
+  grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+  gap: 0 64px;
+  padding: 24px 32px 32px;
 }
 .chat {
   display: flex;
   flex-direction: column;
-  gap: 14px;
-  padding: 22px 26px 20px;
   min-width: 0;
 }
 .q {
-  align-self: flex-end;
-  max-width: 88%;
-  padding: 12px 14px;
-  border-radius: 12px 12px 4px 12px;
-  background: #24222e;
-  color: #f1f0f6;
-  font-size: 15px;
-  line-height: 1.45;
+  color: var(--f-ink-2);
+  font-size: 1.1875rem;
+  line-height: 1.4;
 }
 .who {
   display: block;
   margin-bottom: 2px;
-  font-size: 12px;
-  color: rgb(241 240 246 / 0.72);
+  color: var(--f-ink-3);
+  font-size: 0.9375rem;
 }
 .a {
-  max-width: 92%;
-  padding: 14px 16px;
-  border-radius: 12px 12px 12px 4px;
-  background: #fff;
-  box-shadow:
-    0 0 0 1px var(--f-line-2),
-    0 12px 26px -18px rgb(0 0 0 / 0.4);
-  font-size: 15px;
-  line-height: 1.55;
+  margin-top: 28px;
+  font-size: 1.9375rem;
+  font-weight: 480;
+  letter-spacing: -0.034em;
+  line-height: 1.24;
   opacity: 0;
   transform: translateY(8px);
+  text-wrap: pretty;
   transition:
     opacity 320ms var(--ease),
-    transform 320ms var(--ease);
+    transform 420ms var(--ease);
+}
+.a b {
+  font-weight: inherit;
 }
 .a[data-on] {
   opacity: 1;
   transform: none;
 }
 .a sup {
-  display: inline-grid;
-  place-items: center;
-  min-width: 16px;
-  height: 16px;
-  margin-left: 2px;
-  border-radius: 4px;
-  background: var(--vio-soft);
-  color: var(--vio);
-  font-size: 12px;
-  font-weight: 700;
-  line-height: 1;
-  vertical-align: 3px;
+  margin-left: 4px;
+  color: var(--f-warm);
+  font-size: max(0.56em, 0.8125rem);
+  font-weight: 560;
+  letter-spacing: 0;
+  line-height: 0;
   opacity: 0;
-  transform: scale(0.6);
-  transition:
-    opacity 220ms var(--ease),
-    transform 220ms var(--ease);
+  transition: opacity 260ms var(--ease);
 }
-.a sup[data-on] {
+.a sup[data-on],
+.aFoot[data-on] {
   opacity: 1;
-  transform: none;
 }
 .aFoot {
-  margin-top: 8px;
-  font-size: 12px;
-  color: var(--f-ink-3);
-}
-.input {
   margin-top: auto;
-  padding: 12px 14px;
-  border-radius: 10px;
-  background: rgb(255 255 255 / 0.6);
-  box-shadow: inset 0 0 0 1px var(--f-line);
-  font-size: 14px;
   color: var(--f-ink-3);
+  font-size: 0.9375rem;
+  opacity: 0;
+  transition: opacity 260ms var(--ease);
 }
 .sources {
-  display: flex;
-  flex-direction: column;
-  padding: 18px 22px;
-  border-left: 1px solid var(--f-line);
-  background: rgb(21 22 26 / 0.03);
   min-width: 0;
-}
-.srcHead {
-  display: flex;
-  justify-content: space-between;
-  padding-bottom: 10px;
-  border-bottom: 1px solid var(--f-line);
-  font-size: 13px;
-}
-.srcHead span {
-  color: var(--f-ink-3);
 }
 .srcList.srcList {
   display: grid;
-  gap: 8px;
-  margin: 10px 0 0;
+  gap: 12px;
+  margin: 0;
   padding: 0;
   list-style: none;
 }
 .srcList li {
-  display: grid;
-  gap: 2px;
-  padding: 10px 12px;
-  border-radius: 8px;
-  background: #fff;
-  box-shadow: 0 0 0 1px var(--f-line-2);
+  position: relative;
+  padding: 18px 22px 20px;
+  border-radius: 4px;
+  color: #111118;
+  background: var(--f-paper);
+  box-shadow:
+    inset 0 1px 0 #fff,
+    0 26px 44px -26px #000,
+    0 3px 10px -4px rgb(0 0 0 / 0.6);
   opacity: 0;
-  transform: translateY(6px);
+  transform: translateY(10px);
   transition:
-    opacity 260ms var(--ease) var(--i),
-    transform 260ms var(--ease) var(--i),
-    background-color 240ms var(--ease),
-    box-shadow 240ms var(--ease);
+    opacity 300ms var(--ease) var(--i),
+    transform 420ms var(--ease) var(--i),
+    background-color 240ms var(--ease);
 }
 .srcList li[data-on] {
   opacity: 1;
   transform: none;
 }
-.srcList li[data-cited] {
-  box-shadow: 0 0 0 1.5px var(--vio);
-}
-.srcList li[data-locked] {
-  background: rgb(255 255 255 / 0.45);
-  box-shadow: 0 0 0 1px var(--f-line-2);
-}
 .srcTop {
   display: flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 13px;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 12px;
+  font-size: 0.9375rem;
 }
 .srcTop b {
-  font-weight: 600;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-li[data-locked] .srcTop b {
-  text-decoration: line-through;
-  text-decoration-color: rgb(21 22 26 / 0.5);
-}
-.cite {
-  display: grid;
-  place-items: center;
-  flex: none;
-  width: 18px;
-  height: 18px;
-  border-radius: 4px;
-  background: var(--vio);
-  color: #fff;
-  font-size: 12px;
-  font-weight: 700;
-}
-.rel {
-  margin-left: auto;
-  font-size: 12px;
-  color: var(--f-ink-3);
-  font-variant-numeric: tabular-nums;
-}
-.srcWhere {
-  font-size: 12px;
-  color: var(--f-ink-3);
-}
-.srcText {
-  font-size: 13px;
-  line-height: 1.45;
-  color: var(--f-ink-2);
-}
-li[data-locked] .srcText {
-  color: #8a3b14;
   font-weight: 560;
 }
+.srcWhere {
+  color: #55556a;
+}
+.srcText {
+  display: block;
+  margin-top: 8px;
+  font-size: 1.1875rem;
+  letter-spacing: -0.02em;
+  line-height: 1.36;
+}
+li[data-cited] .srcText {
+  padding: 8px 12px 9px;
+  margin: 8px -12px -4px;
+  border-radius: 3px;
+  background: #ffdfd0;
+}
+.cite {
+  position: absolute;
+  top: 16px;
+  right: 20px;
+  color: #a2431c;
+  font-size: 1.0625rem;
+  font-weight: 560;
+}
+.srcList li[data-locked] {
+  color: var(--f-ink-2);
+  background: none;
+  box-shadow: inset 0 0 0 1px var(--f-line);
+}
+.srcList li[data-locked] :is(.srcText, .srcWhere) {
+  color: var(--f-ink-3);
+  font-size: 0.9375rem;
+  letter-spacing: -0.01em;
+}
+.srcList li[data-locked] {
+  padding-block: 13px 14px;
+}
+.srcList li[data-locked] .srcText {
+  margin-top: 2px;
+}
 
-/* ---- evaluate ------------------------------------------------------------------ */
+/* ---- Three setups, the same questions ------------------------------------------ */
 .eval {
   display: flex;
   flex-direction: column;
-  padding: 18px 24px 18px;
+  padding: 20px 32px 32px;
 }
 .evalTop {
-  padding-bottom: 12px;
-  font-size: 14px;
+  padding-bottom: 18px;
   color: var(--f-ink-2);
-}
-.evalTop b {
-  color: var(--f-ink);
+  font-size: 1.0625rem;
 }
 .grid {
   display: grid;
-  border-top: 1px solid var(--f-line);
 }
 .row {
   display: grid;
-  grid-template-columns: 210px repeat(5, minmax(0, 1fr));
-  gap: 16px;
-  align-items: center;
-  padding: 14px 10px;
-  border-bottom: 1px solid var(--f-line-2);
-  border-radius: 8px;
-  transition:
-    background-color 300ms var(--ease),
-    box-shadow 300ms var(--ease);
+  grid-template-columns: 2.1fr repeat(5, minmax(0, 1fr));
+  gap: 28px;
+  align-items: end;
+  padding: 20px 0 22px;
+  border-top: 1px solid var(--f-line);
 }
 .row:first-child {
-  padding-block: 10px;
-  border-radius: 0;
-}
-/* On wide panes the three setups share the pane's height instead of
-   leaving its lower half empty. */
-@media (min-width: 761px) {
-  .grid {
-    flex: 1 1 auto;
-    grid-template-rows: auto repeat(3, minmax(0, 1fr));
-    margin-bottom: 16px;
-  }
-}
-.row[data-pick] {
-  background: #fff;
-  box-shadow:
-    0 0 0 1.5px var(--vio),
-    0 14px 26px -18px rgb(0 0 0 / 0.4);
+  padding: 0 0 10px;
+  border-top: 0;
 }
 .setupHead,
 .metricHead {
-  font-size: 12px;
-  font-weight: 560;
   color: var(--f-ink-3);
+  font-size: 0.875rem;
 }
 .setup {
-  font-size: 14px;
-  font-weight: 600;
+  font-size: 1.375rem;
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
 }
 .cell {
   display: grid;
-  gap: 6px;
-}
-.meter {
-  height: 6px;
-  border-radius: 3px;
-  background: rgb(21 22 26 / 0.08);
-  overflow: hidden;
-}
-.meter span {
-  display: block;
-  height: 100%;
-  border-radius: 3px;
-  background: var(--f-ink-2);
-  transform-origin: left;
-  transition: transform 420ms var(--ease);
-}
-.cell[data-best] .meter span {
-  background: var(--best);
+  gap: 8px;
 }
 .val {
-  font-size: 14px;
-  font-weight: 560;
+  order: -1;
+  font-size: 1.375rem;
   font-variant-numeric: tabular-nums;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
   opacity: 0;
   transition: opacity 240ms var(--ease);
 }
 .cell[data-on] .val {
   opacity: 1;
 }
-.cell[data-best] .val {
-  color: var(--best);
+.meter {
+  height: 4px;
+  overflow: hidden;
+  border-radius: 2px;
+  background: rgb(240 240 255 / 0.13);
+}
+.meter span {
+  display: block;
+  height: 100%;
+  border-radius: 2px;
+  background: rgb(240 240 255 / 0.5);
+  transform-origin: left;
+  transition: transform 520ms var(--ease);
+}
+/* The setup that was chosen; the others step back. */
+.row {
+  transition: opacity 300ms var(--ease);
+}
+.row[data-pick] .meter span {
+  background: linear-gradient(90deg, #8d8ae6, #d6d2ff);
+}
+.grid:has([data-pick]) .row:not(:first-child, [data-pick]) {
+  color: var(--f-ink-3);
 }
 .verdict {
+  display: flex;
+  gap: 32px;
+  align-items: baseline;
   margin-top: auto;
-  padding: 12px 14px;
-  border-radius: 8px;
-  background: #24222e;
-  color: #f1f0f6;
-  font-size: 14px;
+  color: var(--f-ink-2);
+  font-size: 1.0625rem;
   line-height: 1.5;
   opacity: 0;
   transform: translateY(8px);
   transition:
     opacity 300ms var(--ease),
-    transform 300ms var(--ease);
+    transform 420ms var(--ease);
+}
+.verdict b {
+  flex: none;
+  color: var(--f-ink);
+  font-size: 1.625rem;
+  font-weight: 500;
+  letter-spacing: -0.034em;
 }
 .verdict[data-on] {
   opacity: 1;
   transform: none;
 }
 
-/* ---- fine-tune ---------------------------------------------------------------- */
+/* ---- Trained, where it earns it --------------------------------------------------- */
 .tune {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 300px;
+  grid-template-columns: minmax(0, 1fr) 340px;
+  gap: 0 64px;
+  padding: 20px 32px 32px;
 }
 .chartWrap {
   display: flex;
   flex-direction: column;
-  padding: 18px 24px 18px;
   min-width: 0;
 }
-.chartHead {
-  font-size: 14px;
+.chartHead,
+.scoreHead {
   color: var(--f-ink-2);
-}
-.chartHead b {
-  color: var(--f-ink);
+  font-size: 1.0625rem;
+  line-height: 1.4;
 }
 .chart {
   position: relative;
   flex: 1;
   min-height: 0;
-  margin: 20px 0 30px;
+  margin: 34px 0 34px;
 }
 .chart svg {
   position: absolute;
@@ -340,39 +292,34 @@ li[data-locked] .srcText {
   overflow: visible;
 }
 .gridline {
-  stroke: rgb(21 22 26 / 0.08);
+  stroke: var(--f-line-2);
   stroke-width: 1;
 }
 .train,
 .val2 {
   fill: none;
-  stroke-width: 2.25;
-  stroke-linejoin: round;
+  stroke-width: 2.5;
   stroke-linecap: round;
+  stroke-linejoin: round;
 }
 .train {
-  stroke: var(--f-ink);
+  stroke: rgb(240 240 255 / 0.5);
 }
 .val2 {
-  stroke: var(--vio);
+  stroke: #b9b5ff;
 }
 .mark {
-  stroke: var(--vio);
-  stroke-width: 1;
-  stroke-dasharray: 3 3;
+  stroke: var(--f-warm);
+  stroke-width: 1.5;
 }
 .ckpt {
   position: absolute;
-  top: -6px;
-  transform: translateX(-50%);
-  padding: 3px 8px;
-  border-radius: 6px;
-  background: var(--vio);
-  color: #fff;
-  font-size: 12px;
-  font-weight: 600;
+  top: -28px;
+  color: var(--f-warm);
+  font-size: 1.0625rem;
   white-space: nowrap;
   opacity: 0;
+  transform: translateX(-50%);
   transition: opacity 260ms var(--ease);
 }
 .ckpt[data-on] {
@@ -380,210 +327,234 @@ li[data-locked] .srcText {
 }
 .axis {
   position: absolute;
-  left: 0;
-  right: 0;
-  bottom: -26px;
+  inset: auto 0 -28px;
   display: flex;
   justify-content: space-between;
-  font-size: 12px;
   color: var(--f-ink-3);
+  font-size: 0.8125rem;
 }
 .legend {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px 18px;
-  font-size: 13px;
+  gap: 4px 24px;
   color: var(--f-ink-2);
+  font-size: 0.9375rem;
 }
 .legend span[data-k]::before {
   content: "";
   display: inline-block;
-  width: 14px;
-  height: 2px;
-  margin-right: 6px;
+  width: 18px;
+  height: 3px;
+  margin-right: 8px;
+  border-radius: 2px;
+  background: rgb(240 240 255 / 0.5);
   vertical-align: 4px;
-  background: var(--f-ink);
 }
 .legend span[data-k="val"]::before {
-  background: var(--vio);
-}
-.note {
-  color: var(--f-ink-3);
+  background: #b9b5ff;
 }
 .score {
   display: flex;
   flex-direction: column;
-  gap: 12px;
-  padding: 20px 22px;
-  border-left: 1px solid var(--f-line);
-  background: rgb(21 22 26 / 0.03);
-}
-.scoreList dd {
-  min-height: 30px;
-}
-.scoreHead {
-  padding-bottom: 10px;
-  border-bottom: 1px solid var(--f-line);
-  font-size: 13px;
-  font-weight: 560;
 }
 .scoreList {
-  display: grid;
-  gap: 10px;
-  margin: 0;
+  margin: 20px 0 0;
 }
 .scoreList div {
-  padding: 10px 12px;
-  border-radius: 8px;
-  background: #fff;
-  box-shadow: 0 0 0 1px var(--f-line-2);
-}
-.scoreList div[data-win] {
-  box-shadow: 0 0 0 1.5px var(--vio);
+  padding: 15px 0 17px;
+  border-top: 1px solid var(--f-line);
 }
 .scoreList dt {
-  font-size: 12px;
   color: var(--f-ink-3);
+  font-size: 0.9375rem;
 }
 .scoreList dd {
   margin: 2px 0 0;
-  font-size: 14px;
+  color: var(--f-ink-2);
+  font-size: 1.0625rem;
 }
 .scoreList dd b {
-  font-size: 22px;
-  font-weight: 600;
-  letter-spacing: -0.02em;
+  color: var(--f-ink);
+  font-size: 2.125rem;
+  font-weight: 480;
+  letter-spacing: -0.045em;
+  line-height: 1.1;
+}
+.scoreList div[data-win] dd b {
+  font-size: 3.25rem;
 }
 .scoreNote {
   margin-top: auto;
-  font-size: 13px;
-  line-height: 1.45;
   color: var(--f-ink-2);
+  font-size: 0.9375rem;
+  line-height: 1.5;
 }
 
-/* ---- phone ---------------------------------------------------------------------- */
-@media (max-width: 760px) {
+@media (max-width: 71.875em) {
+  .ask,
+  .eval,
+  .tune {
+    padding-inline: 24px;
+  }
+  .ask {
+    gap: 0 36px;
+  }
+  .a {
+    font-size: 1.5rem;
+  }
+  .tune {
+    grid-template-columns: minmax(0, 1fr) 230px;
+    gap: 0 32px;
+  }
+  .row {
+    gap: 18px;
+  }
+  .setup,
+  .val {
+    font-size: 1.125rem;
+  }
+  .verdict {
+    flex-direction: column;
+    gap: 4px;
+  }
+}
+/* ---- Phone ----------------------------------------------------------------------- */
+@media (max-width: 47.5em) {
   .ask,
   .tune {
     grid-template-columns: minmax(0, 1fr);
     grid-template-rows: auto minmax(0, 1fr);
+    gap: 18px;
+    padding: 6px 16px 18px;
   }
-  .chat {
-    gap: 8px;
-    padding: 12px 12px 10px;
+  .q {
+    font-size: 0.9375rem;
   }
-  .q,
-  .a {
-    padding: 9px 11px;
-    font-size: 13px;
-  }
-  .input,
-  .aFoot {
+  .who,
+  .aFoot,
+  .legend .note {
     display: none;
+  }
+  .a {
+    margin-top: 10px;
+    font-size: 1.25rem;
+    letter-spacing: -0.026em;
+    line-height: 1.28;
   }
   .sources {
-    padding: 10px 12px;
-    border-left: 0;
-    border-top: 1px solid var(--f-line);
-  }
-  .srcHead {
-    padding-bottom: 6px;
+    align-self: end;
   }
   .srcList.srcList {
-    gap: 6px;
-    margin-top: 6px;
+    gap: 8px;
   }
   .srcList li {
-    padding: 6px 10px;
+    padding: 11px 14px 13px;
   }
-  .srcWhere,
-  .srcText,
-  .who {
-    display: none;
+  .srcTop {
+    font-size: 0.8125rem;
   }
-  li[data-locked] .srcText {
-    display: block;
-    font-size: 12px;
+  .srcText {
+    margin-top: 4px;
+    font-size: 0.9375rem;
+    letter-spacing: -0.01em;
+    line-height: 1.35;
   }
-  /* Both withheld passages carry the same reason; it is said once. */
+  li[data-cited] .srcText {
+    margin: 6px -6px -4px;
+    padding: 5px 6px 6px;
+  }
+  .cite {
+    top: 9px;
+    right: 14px;
+    font-size: 0.9375rem;
+  }
+  .srcList li[data-locked] {
+    padding-block: 9px 10px;
+  }
+  .srcList li[data-locked] :is(.srcText, .srcWhere) {
+    font-size: 0.8125rem;
+  }
+  /* Both closed documents carry the same reason; it is said once. */
   .srcList li:nth-child(4) .srcText {
     display: none;
   }
   .eval {
-    padding: 10px 12px 12px;
+    padding: 6px 16px 18px;
   }
   .evalTop {
-    font-size: 12px;
-    padding-bottom: 8px;
+    padding-bottom: 14px;
+    font-size: 0.9375rem;
+    line-height: 1.4;
   }
   .row {
-    grid-template-columns: minmax(0, 1fr) 64px 64px;
-    gap: 8px;
-    padding: 10px 6px;
+    grid-template-columns: minmax(0, 1fr) 62px 74px;
+    gap: 12px;
+    padding: 18px 0 20px;
   }
-  .row > :nth-child(3),
-  .row > :nth-child(4),
-  .row > :nth-child(5) {
+  .row > :is(:nth-child(3), :nth-child(4), :nth-child(5)) {
     display: none;
   }
-  .setup {
-    font-size: 13px;
+  .setupHead,
+  .metricHead {
+    align-self: end;
+    font-size: 0.8125rem;
+    line-height: 1.25;
   }
+  .setup,
   .val {
-    font-size: 13px;
+    font-size: 1.0625rem;
+    letter-spacing: -0.02em;
   }
   .verdict {
-    padding: 10px 12px;
-    font-size: 12px;
+    font-size: 0.9375rem;
+    line-height: 1.45;
   }
-  .chartWrap {
-    padding: 10px 12px 8px;
+  .verdict b {
+    font-size: 1.25rem;
   }
-  .chartHead {
-    font-size: 12px;
+  .chartHead,
+  .scoreHead {
+    font-size: 0.9375rem;
   }
   .chart {
-    min-height: 140px;
-    margin: 16px 0 26px;
-  }
-  .note {
-    display: none;
+    min-height: 190px;
+    margin-bottom: 30px;
   }
   .legend {
-    font-size: 12px;
+    font-size: 0.8125rem;
   }
-  .score {
-    gap: 6px;
-    padding: 10px 12px;
-    border-left: 0;
-    border-top: 1px solid var(--f-line);
+  .scoreList {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 20px;
+    margin-top: 10px;
   }
-  .scoreHead,
+  .scoreList div {
+    padding: 10px 0 0;
+  }
+  .scoreList div:nth-child(3),
   .scoreNote {
     display: none;
   }
-  .scoreList {
-    grid-template-columns: 1fr 1fr;
-    gap: 6px;
+  .scoreList dt {
+    font-size: 0.8125rem;
   }
-  .scoreList div:nth-child(3) {
-    display: none;
-  }
-  .scoreList dd b {
-    font-size: 18px;
+  .scoreList dd b,
+  .scoreList div[data-win] dd b {
+    font-size: 1.875rem;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .a,
   .a sup,
+  .aFoot,
   .srcList li,
   .row,
   .meter span,
   .val,
   .verdict,
-  .ckpt,
-  .score {
+  .ckpt {
     transition: none;
   }
 }

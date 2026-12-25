@@ -153,10 +153,7 @@ export function Sitting({ exam: x }: { exam: Exam }) {
       <div className={s.brief}>
         <div className={s.force}>
           <p className={s.who}>
-            <b style={{ background: x.color }} aria-hidden="true">
-              {x.mark}
-            </b>
-            {x.name} · {lower(x.job)}, version {out ? version : `${version}${changed ? ", draft" : ""}`}
+            <b>{x.name}</b> {x.job}, version {out ? version : `${version}${changed ? ", draft" : ""}`}
           </p>
           <ol role="list">{x.lines.filter((l) => FORCE.includes(l.id)).map(line)}</ol>
         </div>
@@ -215,7 +212,6 @@ export function Sitting({ exam: x }: { exam: Exam }) {
               );
             })}
           </div>
-          <span className={s.water} aria-hidden="true" />
           <input
             type="range"
             data-drawn=""
@@ -246,7 +242,7 @@ export function Sitting({ exam: x }: { exam: Exam }) {
             )}
           </div>
         ) : (
-          <p className={s.hint}>Walk along the row to open any request.</p>
+          <p>Any request opens where you press the row.</p>
         )}
         <p>
           A person is asked about <b>{r.people}</b> of {x.cases.length}
@@ -256,17 +252,17 @@ export function Sitting({ exam: x }: { exam: Exam }) {
       <article className={s.paper} aria-labelledby={`${id}-case`} data-testid="case" data-pass={a.pass ? "" : undefined}>
         <header className={s.which}>
           <p>
-            {group.name} · <span id={`${id}-case`}>{c.name}</span>
+            {group.name}: <span id={`${id}-case`}>{c.name}</span>
           </p>
           <div className={s.turn}>
             <button type="button" onClick={() => go(-1)} aria-label="Previous request">
-              <span aria-hidden="true">←</span>
+              <svg viewBox="0 0 14 14" aria-hidden="true"><path d="M8.6 2.8 4.4 7l4.2 4.2" /></svg>
             </button>
             <span>
               {at + 1} of {x.cases.length}
             </span>
             <button type="button" onClick={() => go(1)} aria-label="Next request">
-              <span aria-hidden="true">→</span>
+              <svg viewBox="0 0 14 14" aria-hidden="true"><path d="M5.4 2.8 9.6 7l-4.2 4.2" /></svg>
             </button>
           </div>
         </header>

@@ -3,6 +3,7 @@
 import type { CSSProperties } from "react";
 import { brand } from "@/config/brand";
 import { Film, type ActDef } from "../Film";
+import r from "../agents/reel.module.css";
 import s from "./demo.module.css";
 
 /*
@@ -21,10 +22,10 @@ import s from "./demo.module.css";
  */
 
 const PASSAGES = [
-  { doc: "WR-400 Service Manual", where: "§7.3 Sample chamber", text: "Tighten the lid bolts in a cross pattern to 4.5 N·m. Do not exceed 5 N·m.", score: 0.91, locked: false },
-  { doc: "Field Bulletin FB-112", where: "Lid seal revision", text: "From serial 4400 on, use the gray seal; torque is unchanged.", score: 0.84, locked: false },
-  { doc: "Engineering change ECO-2291", where: "Draft", text: "Proposed torque change under review.", score: 0.8, locked: true },
-  { doc: "Supplier quote, bolts", where: "Purchasing", text: "Pricing for M5 stainless bolts.", score: 0.62, locked: true },
+  { doc: "WR-400 Service Manual", where: "7.3 Sample chamber", text: "Tighten the lid bolts in a cross pattern to 4.5 N·m. Do not exceed 5 N·m.", locked: false },
+  { doc: "Field Bulletin FB-112", where: "Lid seal revision", text: "From serial 4400 on, use the gray seal; torque is unchanged.", locked: false },
+  { doc: "Engineering change ECO-2291", where: "Draft", text: "Proposed torque change under review.", locked: true },
+  { doc: "Supplier quote, bolts", where: "Purchasing", text: "Pricing for M5 stainless bolts.", locked: true },
 ];
 
 const SETUPS = [
@@ -53,21 +54,22 @@ const ACTS: ActDef[] = [
 ];
 
 /* Tall enough on phones for each act's last line. */
-const PHONE = 560;
+const PHONE = 652;
 
 export function CustomAiDemo() {
   return (
-    <Film
-      id="demo"
-      label={`${brand.name} model workspace, demonstration: Wrenfield Instruments service assistant`}
-      acts={ACTS}
-      product={brand.name}
-      opening="finished"
-      phoneHeight={PHONE}
-      project={{ mark: "W", name: "Wrenfield Instruments", sub: "Service assistant · Madison, WI" }}
-      tone={{ "--f-chrome-a": "#2c2a36", "--f-chrome-b": "#1f1d28", "--f-accent": "#4b3fbf", "--f-focus": "#b2a9ff" } as CSSProperties}
-      render={(act, beat) => (act === 0 ? <Ask beat={beat} /> : act === 1 ? <Evaluate beat={beat} /> : <Tune beat={beat} />)}
-    />
+    <div className={r.reel}>
+      <Film
+        id="demo"
+        label={`${brand.name} model workspace, demonstration: Wrenfield Instruments service assistant`}
+        acts={ACTS}
+        product={brand.name}
+        opening="finished"
+        phoneHeight={PHONE}
+        project={{ mark: "W", name: "Wrenfield Instruments", sub: "Service assistant" }}
+        render={(act, beat) => (act === 0 ? <Ask beat={beat} /> : act === 1 ? <Evaluate beat={beat} /> : <Tune beat={beat} />)}
+      />
+    </div>
   );
 }
 
@@ -80,7 +82,7 @@ function Ask({ beat }: { beat: number }) {
     <div className={s.ask}>
       <div className={s.chat}>
         <p className={s.q}>
-          <span className={s.who}>Field technician · Ohio</span>
+          <span className={s.who}>A field technician asks</span>
           What torque for the sample chamber lid on a WR-400?
         </p>
         <div className={s.a} data-on={answered ? "" : undefined}>
@@ -89,27 +91,21 @@ function Ask({ beat }: { beat: number }) {
             <sup data-on={cited ? "" : undefined}>1</sup>. On units from serial 4400, use the gray seal; the torque is the same
             <sup data-on={cited ? "" : undefined}>2</sup>.
           </p>
-          <p className={s.aFoot}>Answered from 2 sources · 1.1 s</p>
         </div>
-        <p className={s.input} aria-hidden="true">
-          Ask about any Wrenfield instrument…
+        <p className={s.aFoot} data-on={cited ? "" : undefined}>
+          Answered in 1.1 seconds, from two pages it can show.
         </p>
       </div>
       <div className={s.sources}>
-        <p className={s.srcHead}>
-          <b>Retrieved</b>
-          <span>4 passages · 0.2 s</span>
-        </p>
         <ol className={s.srcList} role="list">
           {PASSAGES.map((p, i) => (
             <li key={p.doc} data-on={found ? "" : undefined} data-locked={p.locked && filtered ? "" : undefined} data-cited={cited && !p.locked ? "" : undefined} style={{ "--i": `${i * 60}ms` } as CSSProperties}>
               <span className={s.srcTop}>
-                {!p.locked && cited ? <span className={s.cite}>{i + 1}</span> : null}
                 <b>{p.doc}</b>
-                <span className={s.rel}>{p.score.toFixed(2)}</span>
+                <span className={s.srcWhere}>{p.where}</span>
               </span>
-              <span className={s.srcWhere}>{p.where}</span>
-              <span className={s.srcText}>{p.locked && filtered ? "Withheld: Engineering and Purchasing only" : p.text}</span>
+              {!p.locked && cited ? <span className={s.cite}>{i + 1}</span> : null}
+              <span className={s.srcText}>{p.locked && filtered ? "Closed to a technician, so it is never mentioned." : p.text}</span>
             </li>
           ))}
         </ol>
@@ -124,7 +120,7 @@ function Evaluate({ beat }: { beat: number }) {
   return (
     <div className={s.eval}>
       <div className={s.evalTop}>
-        <b>Test set</b> · 120 questions from real service tickets, with answers checked by senior technicians
+        120 questions from real service tickets, with answers checked by senior technicians
       </div>
       <div className={s.grid} role="table" aria-label="Three setups compared">
         <div className={s.row} role="row">
@@ -160,7 +156,8 @@ function Evaluate({ beat }: { beat: number }) {
         ))}
       </div>
       <p className={s.verdict} data-on={chosen ? "" : undefined}>
-        <b>Chosen: small model with retrieval.</b> Three fewer correct than the large model, under half the wait, and an eighth of the cost.
+        <b>The small model, with retrieval</b>
+        <span>Three fewer correct than the large model, under half the wait, and an eighth of the cost.</span>
       </p>
     </div>
   );
@@ -183,7 +180,7 @@ function Tune({ beat }: { beat: number }) {
     <div className={s.tune}>
       <div className={s.chartWrap}>
         <p className={s.chartHead}>
-          <b>Ticket triage</b> · fine-tune of a small open model · 3 epochs · 6,200 labeled tickets
+          Sorting tickets into 14 categories: a small open model, trained on 6,200 labeled tickets
         </p>
         <div className={s.chart}>
           <svg viewBox={`0 0 ${w} ${h}`} preserveAspectRatio="none" aria-hidden="true">
@@ -211,7 +208,7 @@ function Tune({ beat }: { beat: number }) {
         </p>
       </div>
       <div className={s.score} data-on={scored ? "" : undefined}>
-        <p className={s.scoreHead}>200 held-out tickets, 14 categories</p>
+        <p className={s.scoreHead}>200 tickets it had never seen</p>
         <dl className={s.scoreList}>
           <div>
             <dt>Base model, prompted</dt>
