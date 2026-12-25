@@ -77,22 +77,26 @@
   font-size: clamp(1.75rem, 6cqw, 3rem);
 }
 /* What stands on the table has a long shadow, away from the upper left. */
+.thing img {
+  display: block;
+  width: auto;
+  max-width: none;
+}
 .vase,
 .second,
 .besideIt {
   position: absolute;
-  overflow: visible;
   filter: drop-shadow(26px 14px 22px rgb(40 38 96 / 0.34)) drop-shadow(4px 3px 4px rgb(30 28 70 / 0.3));
 }
 .vase {
-  bottom: -5cqh;
+  bottom: 4cqh;
   left: 38cqw;
-  height: 90cqh;
+  height: 84cqh;
 }
 .second {
-  bottom: 9cqh;
+  bottom: 11cqh;
   left: 67cqw;
-  height: 76cqh;
+  height: 72cqh;
 }
 .besideIt {
   bottom: 5cqh;
@@ -186,11 +190,10 @@
     opacity 500ms var(--e-fade),
     filter 500ms var(--e-fade);
 }
-.shelf svg {
-  display: block;
+.shelf img {
   height: 27cqh;
 }
-.shelf [data-carafe] svg {
+.shelf [data-carafe] img {
   height: 17cqh;
 }
 .shelf [data-mine] {
@@ -208,7 +211,7 @@
 .shelves[data-back] .shelf > div {
   height: 62cqh;
 }
-.shelves[data-back] svg {
+.shelves[data-back] img {
   height: 56cqh;
 }
 
@@ -217,63 +220,59 @@
   position: absolute;
   inset: 0;
 }
+/* The carton keeps the proportions of its photograph; what stands in it is measured by it. */
 .carton {
+  --wide: min(88cqw, 126cqh);
   position: absolute;
-  bottom: -6cqh;
-  left: 21cqw;
-  width: 64cqw;
-  height: 66cqh;
+  bottom: 3cqh;
+  left: calc(50% - var(--wide) / 2);
+  width: var(--wide);
+  aspect-ratio: 1200 / 678;
   filter: drop-shadow(26px 18px 26px rgb(40 38 96 / 0.34));
 }
-.carton > svg:not(.inBox) {
+/* The vase stands behind the photographed carton, and so behind its tissue. */
+.carton .box {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
-  overflow: visible;
 }
 .carton .inBox {
   position: absolute;
-  bottom: 34%;
-  left: 21%;
-  height: 78cqh;
-  max-width: 60%;
+  bottom: 38%;
+  left: 30%;
+  height: 92%;
 }
-.carton .inBox:nth-child(2) {
-  bottom: 62%;
+.carton .small {
+  bottom: 54%;
   left: 54%;
-  height: 38cqh;
+  height: 54%;
+}
+.carton picture:first-child .small {
+  left: 40%;
+}
+.carton .behind {
+  bottom: 44%;
+  left: 41%;
+  height: 82%;
 }
 .carton p {
   position: absolute;
-  left: 9%;
-  bottom: 22%;
-  max-width: 60%;
-  padding: 0.75rem 1rem;
-  border-radius: 2px;
-  background: #fff;
+  left: 25%;
+  bottom: 9%;
+  width: 50%;
+  color: var(--ink-2);
   font-size: 1.0625rem;
   line-height: 1.3;
-  box-shadow: 0 1px 3px rgb(60 40 20 / 0.4);
+  text-align: center;
 }
 .cartons[data-n="2"] .carton {
-  left: 4cqw;
-  width: 48cqw;
+  --wide: min(58cqw, 126cqh);
+  left: -2cqw;
 }
 .cartons[data-n="2"] .carton + .carton {
-  left: 57cqw;
-  width: 40cqw;
-  height: 46cqh;
-}
-.cartons[data-n="2"] .carton .inBox {
-  bottom: 40%;
-  left: 24%;
-  height: 74cqh;
-}
-.cartons[data-n="2"] .carton + .carton .inBox {
-  left: 30%;
-  bottom: 56%;
-  height: 38cqh;
+  --wide: min(50cqw, 108cqh);
+  left: 50cqw;
 }
 
 /* ---- The label, the slip, the letter, the sum ------------------------------- */
@@ -330,7 +329,6 @@
 .slip .small,
 .letter .tall {
   position: absolute;
-  overflow: visible;
   filter: drop-shadow(20px 14px 18px rgb(40 38 96 / 0.34));
 }
 .slip .small {
@@ -638,9 +636,19 @@
   .label .to {
     font-size: 1.125rem;
   }
-  .carton p,
   .shelf p {
     font-size: 0.9375rem;
+  }
+  /* The name printed on a small carton leaves no room: what is inside is seen, and still read out. */
+  .carton p {
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .cartons[data-n="2"] .carton {
+    bottom: 16cqh;
   }
 }
 @media (prefers-reduced-motion: reduce) {

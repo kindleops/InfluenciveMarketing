@@ -1,24 +1,19 @@
 "use client";
 
-import {
-  useEffect,
-  useRef,
-  useState,
-  type CSSProperties,
-  type ReactNode,
-} from "react";
-import { HERO_SERIFS } from "@/components/pages/fonts";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { Slider, Switch } from "../../controls";
 import { Transport, useFilm, type Act } from "../../film";
 import o from "../../optic.module.css";
-import { clock, light, openAt, PIER, saysOpen, SHOPS } from "./shops";
+import { clock, daylight, openAt, PIER, saysOpen, SHOPS } from "./shops";
 import s from "./street.module.css";
 
 /*
- * One day over a street of eight shops that share a name. A window is lit
- * while the shop is open; what the map tells people stands over its roof. In
- * the evening one of the two is wrong. The visitor moves the hour, picks a
- * door, and puts all eight on one record.
+ * One day over the street of the page's opening, seen from the front: eight
+ * plaster shops that share a name. They were photographed once, with a lamp
+ * of its own in every shop and three suns, so a window is lit exactly while
+ * its shop is open, and the hour moves the daylight. Above each roof stands
+ * what the map tells people. In the evening one of the two is wrong. The
+ * visitor moves the hour, picks a door, and puts all eight on one record.
  */
 const DAWN = 6;
 const DUSK = 18;
@@ -54,11 +49,11 @@ const SAYS = [
 ];
 
 export function Street() {
-  const film = useFilm("street", ACT, { opening: "finished", starts: 0.45 });
+  const film = useFilm("doors", ACT, { opening: "finished", starts: 0.45 });
   const [hand, setHand] = useState<number>();
   const [at, setAt] = useState(PIER);
   const [synced, setSynced] = useState(false);
-  const row = useRef<HTMLUListElement>(null);
+  const row = useRef<HTMLDivElement>(null);
   const h = film.playing || hand === undefined ? DAWN + film.beat / 2 : hand;
   const shop = SHOPS[at];
   const open = SHOPS.filter((x) => openAt(x, h)).length;
@@ -67,9 +62,10 @@ export function Street() {
   /* On a phone the street is wider than the screen: it begins at the door that matters. */
   useEffect(() => {
     const el = row.current;
-    const door = el?.children[PIER] as HTMLElement | undefined;
-    if (el && door && el.scrollWidth > el.clientWidth)
-      el.scrollLeft = door.offsetLeft - (el.clientWidth - door.offsetWidth) / 2;
+    if (el && el.scrollWidth > el.clientWidth)
+      el.scrollLeft =
+        ((DOORS[PIER][0] + DOORS[PIER][1]) / 200) * el.scrollWidth -
+        el.clientWidth / 2;
   }, []);
 
   const move = (n: number) => {
@@ -82,39 +78,62 @@ export function Street() {
       {...film.rootProps}
       aria-label="One day over eight shops of an invented coffee company"
       className={s.street}
-      style={{ ...HERO_SERIFS, ...light(h) } as CSSProperties}
     >
-      <div className={s.scene}>
-        <ul ref={row} className={s.row} role="list" tabIndex={-1}>
-          {SHOPS.map((x, i) => {
-            const lit = openAt(x, h);
-            const says = saysOpen(x, h, synced);
-            return (
-              <li key={x.street}>
-                <button
-                  type="button"
-                  className={s.door}
-                  aria-pressed={at === i}
-                  data-lit={lit ? "" : undefined}
-                  data-wrong={lit !== says ? "" : undefined}
-                  onClick={() => setAt(i)}
+      <div ref={row} className={s.scene}>
+        <div className={s.strip}>
+          <div className={s.photo} aria-hidden="true">
+            <Print of="street" />
+            {SUNS.map(([name, x, y, w, ht], i) => (
+              <Print
+                key={name}
+                of={`street-${name}`}
+                at={[x, y, w, ht]}
+                light={daylight(h)[i]}
+              />
+            ))}
+            {LAMPS.map((at, i) => (
+              <Print
+                key={i}
+                of={`street-s${i + 1}`}
+                at={at}
+                light={openAt(SHOPS[i], h) ? 1 : 0}
+                lamp
+              />
+            ))}
+          </div>
+          <ul className={s.row} role="list">
+            {SHOPS.map((x, i) => {
+              const says = saysOpen(x, h, synced);
+              const [left, right, top, foot] = DOORS[i];
+              return (
+                <li
+                  key={x.street}
+                  style={
+                    {
+                      "--l": left,
+                      "--w": right - left,
+                      "--t": top,
+                      "--f": foot,
+                    } as CSSProperties
+                  }
                 >
-                  <span className={s.says}>
-                    <span>
-                      <svg viewBox="0 0 20 26" aria-hidden="true">
-                        <path d="M10 25C6 18.500 1.500 15 1.500 9.500a8.500 8.500 0 0 1 17 0C18.500 15 14 18.500 10 25z" />
-                        <circle cx="10" cy="9.500" r="3" />
-                      </svg>
-                      {says ? "Open" : "Closed"}
+                  <button
+                    type="button"
+                    className={s.door}
+                    aria-pressed={at === i}
+                    data-wrong={openAt(x, h) !== says ? "" : undefined}
+                    onClick={() => setAt(i)}
+                  >
+                    <span className={s.says}>{says ? "Open" : "Closed"}</span>
+                    <span className="sr-only">
+                      <span> on the map, {x.street}</span>
                     </span>
-                  </span>
-                  <Front i={i} />
-                  <span className={s.name}>{x.street}</span>
-                </button>
-              </li>
-            );
-          })}
-        </ul>
+                  </button>
+                </li>
+              );
+            })}
+          </ul>
+        </div>
       </div>
 
       <div className={`${o.wrap} ${s.under}`}>
@@ -197,123 +216,69 @@ const List = ({ title, items }: { title: string; items: string[] }) => (
   </div>
 );
 
-/* ---- A shopfront ------------------------------------------------------------ */
-/* What stands in each window: the one part of the front that is the shop's own. */
-const WINDOW: ReactNode[] = [
-  <path
-    key="0"
-    d="M34 384v-15h20v15zM60 384v-22h16v22zM82 384v-15h20v15zM40 320v14m-7 7a7 7 0 0 1 14 0zM78 320v20m-7 7a7 7 0 0 1 14 0zM112 320v14m-7 7a7 7 0 0 1 14 0z"
-  />,
-  <path
-    key="1"
-    d="M38 384l-3-13h18l-3 13zM44 371c-14-6-13-20-10-27 6 4 9 9 10 15 0-9 3-17 9-22 5 8 3 24-9 34zM84 384v-26h32v26zM90 358v-8h20v8z"
-  />,
-  <path
-    key="2"
-    d="M62 384v-17c0-9 5-12 11-12s11 3 11 12v17zM73 352a7.500 7.500 0 1 0 0-15 7.500 7.500 0 0 0 0 15zM96 384v-28h22v28zM32 384v-12h22v12z"
-  />,
-  <path
-    key="3"
-    d="M36 384v-32h4v16h16v16h-4v-12H40v12zM68 384v-14h40v3H90v11h-4v-11H68zM76 366h7v-8h-7zM92 366h9v-5h-9z"
-  />,
-  <path
-    key="4"
-    d="M30 340h92v2.500H30zM34 340v-9h7v9zM46 340v-13h6v13zM58 340v-9h8v9zM84 340v-13h6v13zM96 340v-9h9v9zM40 384v-20h26v20zM78 384v-12h34v12z"
-  />,
-  <path
-    key="5"
-    d="M30 384v-14c8-9 22-9 30 0v14zM66 384v-20c8-9 22-9 30 0v20zM102 384v-14c5-6 13-6 18 0v14zM30 344h90v2H30z"
-  />,
-  <path
-    key="6"
-    d="M50 384a13 13 0 1 1 .1 0zM98 384a13 13 0 1 1 .1 0zM50 369l13-17h22l13 19-20 0-13-17M63 352l-3-7h-7"
-    fill="none"
-    stroke="currentColor"
-    strokeWidth="2.600"
-  />,
-  <path
-    key="7"
-    d="M24 326c30 14 68 14 100 0l-6 13-7-9-7 12-8-10-8 12-8-11-8 11-8-11-8 10-8-11-8 8zM44 384v-20h14v20zM70 384c-6-14 0-24 8-24s14 10 8 24z"
-  />,
+/* ---- The photograph ---------------------------------------------------------- */
+type Place = [x: number, y: number, w: number, h: number];
+/** Where the light of each sun and of each shop's lamp falls, in hundredths of the picture. */
+const SUNS: [name: string, ...Place][] = [
+  ["morning", 4.69, 25.1, 95.31, 73.33],
+  ["noon", 7.11, 25.1, 92.89, 73.23],
+  ["evening", 7.19, 25.21, 92.81, 73.75],
+];
+const LAMPS: Place[] = [
+  [7.19, 36.98, 16.09, 59.06],
+  [13.79, 37.81, 19.41, 59.69],
+  [23.32, 38.54, 19.65, 59.48],
+  [34.84, 39.38, 20, 59.06],
+  [44.49, 40.21, 22.3, 58.44],
+  [55.59, 41.04, 21.45, 57.5],
+  [67.07, 41.88, 21.6, 56.98],
+  [79.73, 42.71, 19.53, 56.15],
+];
+/** Each shop's place in it: left, right, the tip of its roof, the foot of its step. */
+const DOORS: [left: number, right: number, top: number, foot: number][] = [
+  [7.4, 16.9, 31.7, 73.3],
+  [17.6, 27.4, 32.5, 74.6],
+  [27.9, 37.9, 33.2, 75.8],
+  [38.6, 48.9, 33.9, 77.1],
+  [49.6, 60.2, 34.6, 78.4],
+  [61, 71.8, 35.4, 79.8],
+  [72.4, 83.5, 36.2, 81.1],
+  [84.4, 95.9, 36.9, 82.5],
 ];
 
-function Front({ i }: { i: number }) {
+/** The night, or what one light adds to it. */
+function Print({
+  of,
+  at,
+  light,
+  lamp,
+}: {
+  of: string;
+  at?: Place;
+  light?: number;
+  lamp?: boolean;
+}) {
   return (
-    <svg viewBox="0 0 200 408" className={s.front} aria-hidden="true">
-      <defs>
-        <linearGradient id={`st-w${i}`} x1="0" y1="0" x2="1" y2="0.35">
-          <stop offset="0" style={{ stopColor: "var(--wall)" }} />
-          <stop offset="0.62" style={{ stopColor: "var(--wall)" }} />
-          <stop offset="1" style={{ stopColor: "var(--shade)" }} />
-        </linearGradient>
-        <linearGradient id={`st-l${i}`} x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#ffe9c9" />
-          <stop offset="0.5" stopColor="#fcc894" />
-          <stop offset="1" stopColor="#ee9c66" />
-        </linearGradient>
-      </defs>
-      <path d="M142 92V26h26v90z" fill="var(--shade)" />
-      <path d="M138 20h34v9h-34z" fill="var(--wall)" />
-      <path d="M3 158 100 34l97 124v242H3z" fill={`url(#st-w${i})`} />
-      <path d="M100 22 0 150v18L100 42l100 126v-18z" fill="var(--roof)" />
-      <path d="M100 22 0 150v3L100 27z" fill="#fff" opacity="0.32" />
-      <path
-        d="M3 170 100 48l97 122v9L100 58 3 179z"
-        fill="#0d0d28"
-        opacity="0.14"
+    <picture>
+      <source type="image/avif" srcSet={`/optic/industry/${of}.avif`} />
+      <img
+        src={`/optic/industry/${of}.webp`}
+        alt=""
+        loading="lazy"
+        decoding="async"
+        className={at && s.light}
+        data-lamp={lamp ? "" : undefined}
+        style={
+          at &&
+          ({
+            "--x": at[0],
+            "--y": at[1],
+            "--w": at[2],
+            "--h": at[3],
+            opacity: light,
+          } as CSSProperties)
+        }
       />
-      <g className={s.glass}>
-        <circle cx="100" cy="112" r="11" />
-        <path d="M46 168h34v52H46zM120 168h34v52h-34z" />
-        <path d="M20 316h108v68H20zM142 312h40v88h-40z" />
-      </g>
-      <g className={s.lamp} fill={`url(#st-l${i})`}>
-        <circle cx="100" cy="112" r="11" opacity="0.7" />
-        <path d="M46 168h34v52H46zM120 168h34v52h-34z" opacity="0.72" />
-        <path d="M20 316h108v68H20zM142 312h40v66h-40z" />
-      </g>
-      <g className={s.inside}>{WINDOW[i]}</g>
-      <g fill="none" stroke="var(--wall)">
-        <circle cx="100" cy="112" r="12.500" strokeWidth="4" />
-        <path d="M100 100v24M88 112h24" strokeWidth="2" />
-        <path d="M46 168h34v52H46zM120 168h34v52h-34z" strokeWidth="4" />
-        <path d="M63 168v52M46 194h34M137 168v52M120 194h34" strokeWidth="2" />
-        <path d="M20 316h108v68H20z" strokeWidth="5" />
-        <path d="M74 316v68" strokeWidth="2.500" />
-        <path d="M142 312h40v88h-40z" strokeWidth="5" />
-      </g>
-      <path d="M142 378h40v22h-40z" fill="var(--shade)" />
-      <path d="M41 221h44v5H41zM115 221h44v5h-44z" fill="var(--wall)" />
-      <path
-        d="M41 226h44v3H41zM115 226h44v3h-44z"
-        fill="#0d0d28"
-        opacity="0.2"
-      />
-      {/* The sign, the same on every door. */}
-      <path d="M3 240h194v32H3z" fill="var(--roof)" />
-      <path d="M0 235h200v6H0z" fill="var(--wall)" />
-      <path d="M0 241h200v3H0z" fill="#0d0d28" opacity="0.3" />
-      <text x="100" y="263" textAnchor="middle" className={s.sign}>
-        Okenfold
-      </text>
-      <g>
-        {[0, 1, 2, 3, 4, 5, 6, 7].map((k) => (
-          <path
-            key={k}
-            d={`M${14 + k * 21.5} 272h21.500l${(k - 3) * 0.9} 32c-3 6-18 6-21.500 0z`}
-            fill={k % 2 ? "var(--wall)" : "rgb(98 104 196)"}
-          />
-        ))}
-        <path d="M14 272h172v7H14z" fill="#0d0d28" opacity="0.18" />
-        <path
-          d="M20 308h108v8H20zM142 308h40v6h-40z"
-          fill="#0d0d28"
-          opacity="0.32"
-        />
-      </g>
-      <path d="M3 158v242h5V152z" fill="#fff" opacity="0.2" />
-      <path d="M190 148v252h7V158z" fill="#0d0d28" opacity="0.2" />
-      <path d="M0 398h200v10H0z" fill="var(--shade)" />
-    </svg>
+    </picture>
   );
 }

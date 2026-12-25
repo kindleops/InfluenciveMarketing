@@ -47,7 +47,7 @@ const TOLD = [
   },
   {
     title: "Fifteen more, and it holds",
-    text: "Setting up takes 11 minutes where it took 27, and support hears less from the accounts that have it.",
+    text: "94 trial users now, and the time has come down again. Support hears less from the accounts that have it.",
   },
   {
     title: "Everybody but nine",
@@ -126,8 +126,8 @@ export function Experience() {
               </span>
             </p>
             <p className={o.small}>
-              Of a hundred trial users, how many share a plan with a teammate
-              within seven days
+              Minutes from the first visit to a finished setup, for the trial
+              user in the middle
             </p>
           </div>
           <ol

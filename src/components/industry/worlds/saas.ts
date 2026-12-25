@@ -7,35 +7,12 @@
 export const ACCOUNTS = 180;
 export type Wave = "w1" | "w2" | "w3" | "hold";
 
-type Count = { users: number; reached: number };
-const add = (...c: Count[]): Count => ({
-  users: c.reduce((a, x) => a + x.users, 0),
-  reached: c.reduce((a, x) => a + x.reached, 0),
-});
-/** Of a hundred trial users, how many shared a plan within seven days. */
-const inHundred = (c: Count) => Math.round((c.reached / c.users) * 100);
-
-/** Trial users since the change went out, with it and without it, after each wave. */
-const COUNTS = [
-  { on: add({ users: 24, reached: 11 }), off: { users: 696, reached: 217 } },
-  {
-    on: add({ users: 52, reached: 24 }, { users: 42, reached: 19 }),
-    off: { users: 1130, reached: 351 },
-  },
-  {
-    on: add(
-      { users: 80, reached: 36 },
-      { users: 84, reached: 37 },
-      { users: 409, reached: 176 },
-    ),
-    off: { users: 1155, reached: 359 },
-  },
+/** After each wave: the trial users who set up with the new checklist, and the minutes a setup took with it and without it, by the median. */
+export const READ = [
+  { users: 24, on: 13, off: 27 },
+  { users: 94, on: 11, off: 27 },
+  { users: 573, on: 11, off: 27 },
 ];
-export const READ = COUNTS.map((c) => ({
-  on: inHundred(c.on),
-  off: inHundred(c.off),
-  users: c.on.users,
-}));
 export const OUT = [10, 25, 171];
 
 /** Which wave each account is in: a fixed shuffle, so it is the same board for everybody. The first account of the first wave is the one that is followed. */

@@ -587,8 +587,28 @@
 .tocPhone[open] summary svg {
   transform: rotate(180deg);
 }
+.tocPhone summary:active {
+  opacity: 0.68;
+}
+/* The list comes out from under its line, and the text below makes room for it. */
+.tocPhone::details-content {
+  display: grid;
+  grid-template-rows: minmax(0, 0fr);
+  overflow-y: clip;
+}
+.tocPhone[open]::details-content {
+  grid-template-rows: minmax(0, 1fr);
+}
 .tocPhone ol {
+  min-height: 0;
   padding-bottom: 0.9rem;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .tocPhone::details-content {
+    transition:
+      grid-template-rows var(--m-interface) var(--e-settle),
+      content-visibility var(--m-interface) allow-discrete;
+  }
 }
 .sheet .tocPhone a {
   display: flex;

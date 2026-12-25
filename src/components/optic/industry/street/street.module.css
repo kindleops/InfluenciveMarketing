@@ -1,163 +1,99 @@
 /*
- * Eight fronts under one sky (Street.tsx). The scene runs from edge to edge;
- * its colors come from the hour (./shops.ts). On a phone the street is walked
- * along with a finger.
+ * Eight shops at night (Street.tsx): one photograph from edge to edge, and the
+ * lights that are laid on it. On a phone the street is walked along with a
+ * finger.
  */
 .street {
   min-width: 0;
 }
 .scene {
-  position: relative;
   overflow: hidden;
-  isolation: isolate;
-  background: linear-gradient(
-    180deg in oklab,
-    var(--top),
-    var(--mid) 46%,
-    var(--low) 92%
-  );
+  color: #fff;
+  background: #08080b;
 }
-/* The pavement. */
-.scene::after {
-  content: "";
+.strip {
+  position: relative;
+  aspect-ratio: 8 / 3;
+  isolation: isolate;
+}
+.photo,
+.photo picture > img:not(.light) {
   position: absolute;
-  inset: auto 0 0;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.photo {
   z-index: -1;
-  height: 5.5rem;
-  background: linear-gradient(
-    180deg,
-    var(--shade),
-    var(--walk) 16%,
-    var(--walk)
-  );
+  isolation: isolate;
+}
+/* What one light adds, laid exactly where it falls. */
+.light {
+  position: absolute;
+  top: calc(var(--y) * 1%);
+  left: calc(var(--x) * 1%);
+  width: calc(var(--w) * 1%);
+  height: calc(var(--h) * 1%);
+  mix-blend-mode: plus-lighter;
+}
+.light[data-lamp] {
+  transition: opacity 420ms var(--e-fade);
 }
 .row {
-  display: grid;
-  grid-template-columns: repeat(8, minmax(0, 1fr));
   margin: 0;
   padding: 0;
   list-style: none;
 }
+.row li {
+  position: absolute;
+  top: calc(var(--t) * 1% - 4.1rem);
+  bottom: calc((100 - var(--f)) * 1% - 0.7rem);
+  left: calc(var(--l) * 1%);
+  width: calc(var(--w) * 1%);
+}
 .door {
   position: relative;
   display: grid;
+  align-content: start;
   justify-items: center;
   width: 100%;
-  color: var(--over);
+  height: 100%;
+  color: inherit;
   cursor: pointer;
 }
 .door:focus-visible {
-  outline-offset: -4px;
+  outline-offset: -2px;
 }
-.front {
-  display: block;
-  width: 100%;
-  height: auto;
-  overflow: visible;
-}
-.glass {
-  fill: #11111f;
-}
-.lamp {
-  opacity: 0;
-  transition: opacity 420ms var(--e-fade);
-}
-.inside {
-  color: #5c3524;
-  fill: #5c3524;
-  opacity: 0.22;
-  transition: opacity 420ms var(--e-fade);
-}
-.door[data-lit] .lamp {
-  opacity: 1;
-}
-.door[data-lit] .inside {
-  opacity: 0.86;
-}
-.sign {
-  fill: #f6f3ff;
-  font-family: var(--font-newsreader), serif;
-  font-size: 21px;
-  font-weight: 560;
-  letter-spacing: 0.01em;
-}
-/* What falls out of the window onto the pavement. */
-.door::after {
-  content: "";
-  position: absolute;
-  inset: auto -12% -0.4rem;
-  height: 5.8rem;
-  z-index: 0;
-  pointer-events: none;
-  background: radial-gradient(
-    50% 100% at 46% 0%,
-    rgb(252 200 148 / 0.62),
-    rgb(238 156 102 / 0.16) 56%,
-    transparent 74%
-  );
-  opacity: 0;
-  transition: opacity 420ms var(--e-fade);
-}
-.door[data-lit]::after {
-  opacity: 1;
-}
+/* What the map tells people, over the roof. The one that is wrong has a line down to its door. */
 .says {
-  display: grid;
-  align-items: center;
-  height: 2.6rem;
-}
-.says > span {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
-  padding: 0.45rem 0.8rem 0.45rem 0.65rem;
+  padding: 0.35rem 0.7rem;
   border-radius: 999px;
-  font-size: var(--t-small);
-  font-weight: 540;
+  color: rgb(255 255 255 / 0.78);
+  font-size: var(--t-body);
+  font-weight: 500;
   line-height: 1.2;
-  letter-spacing: -0.012em;
-  transition: background 300ms var(--e-fade);
+  letter-spacing: -0.014em;
+  transition:
+    background 300ms var(--e-fade),
+    color 300ms var(--e-fade);
 }
-.says svg {
-  width: 13px;
-  height: 17px;
-  fill: currentColor;
-}
-.says circle {
-  fill: var(--mid);
-}
-.door[data-wrong] .says > span {
+.door[data-wrong] .says {
   background: rgb(250 190 160);
   color: #2a1520;
 }
-.door[data-wrong] .says circle {
-  fill: rgb(250 190 160);
-}
-.name {
-  position: relative;
-  z-index: 1;
-  display: grid;
-  place-items: center;
-  height: 5rem;
-  color: #fff;
-  font-size: var(--t-body);
-  font-weight: 500;
-  letter-spacing: -0.014em;
-  text-shadow: 0 1px 3px rgb(10 10 34 / 0.7);
-}
 /* The door whose particulars are read below. */
-.name::after {
+.door::after {
   content: "";
   position: absolute;
-  right: 0;
-  bottom: 1.35rem;
-  left: 0;
+  right: 4%;
+  bottom: 0;
+  left: 4%;
   height: 2px;
   background: #fff;
   transform: scaleX(0);
   transition: transform 420ms var(--e-settle);
 }
-.door[aria-pressed="true"] .name::after {
+.door[aria-pressed="true"]::after {
   transform: none;
 }
 
@@ -214,8 +150,9 @@
 }
 
 @media (min-width: 60em) {
-  .scene {
-    padding: clamp(2.25rem, 6svh, 4.5rem) clamp(0px, 1.5vw, 2rem) 0;
+  /* The empty sky over the roofs is the picture's, and the page needs less of it. */
+  .strip {
+    margin-top: -4vw;
   }
   .under {
     display: grid;
@@ -228,21 +165,17 @@
   }
 }
 @media (max-width: 59.9375em) {
-  .row {
-    display: flex;
+  .scene {
     overflow-x: auto;
+    overflow-y: hidden;
     overscroll-behavior-x: contain;
     scrollbar-width: none;
   }
-  .row::-webkit-scrollbar {
+  .scene::-webkit-scrollbar {
     display: none;
   }
-  .scene {
-    padding-top: 1.25rem;
-  }
-  .row li {
-    flex: none;
-    width: clamp(9.5rem, 41vw, 13rem);
+  .strip {
+    height: clamp(23rem, 58svh, 30rem);
   }
   .under {
     display: grid;
@@ -265,11 +198,9 @@
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .lamp,
-  .inside,
-  .name::after,
+  .light[data-lamp],
   .door::after,
-  .says > span {
+  .says {
     transition: none;
   }
 }

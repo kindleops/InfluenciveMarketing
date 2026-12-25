@@ -1,221 +1,112 @@
 /*
- * One search in front of one house (RealEstateWorld.tsx). The scene runs from
- * edge to edge and is always lit by the day; the season is in the sky, the
- * lawn and the tree. The words stand in the open sky at the left, the thing
- * that was sent lies in front of the house.
+ * One search in front of one house at night (RealEstateWorld.tsx). The
+ * photograph stands on the page's own black and has no edge; what was written
+ * that month stands beside it in large type, and what it meant is told below,
+ * under the line of the fourteen months.
  */
 .search {
   min-width: 0;
 }
 .scene {
-  --ink: #111122;
-  --ink-2: rgb(17 17 34 / 0.76);
-  --sky-a: #c5cbf6;
-  --sky-b: #efeefb;
-  --sky-c: #fdf0ea;
-  --lawn-a: #d9dcf2;
-  --lawn-b: #c3c8e9;
-  --leaf-1: #fffafa;
-  --leaf-2: #f9dfe2;
-  --leaf-3: #e3b0be;
   position: relative;
   overflow: hidden;
   isolation: isolate;
-  color: var(--ink);
-  background: var(--sky-b);
-}
-.scene[data-season="summer"] {
-  --leaf-1: #a6ace4;
-  --leaf-2: #7c83cb;
-  --leaf-3: #545aa6;
-}
-.scene[data-season="autumn"] {
-  --leaf-1: #ffd8b0;
-  --leaf-2: #f0a679;
-  --leaf-3: #cc7050;
-}
-/* The sky and the lawn of all four seasons lie on one another, and one is shown. */
-.scene::before,
-.scene::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-}
-.scene::before {
-  background:
-    linear-gradient(
-      180deg,
-      transparent 88%,
-      rgb(150 158 214 / 0.42) 88%,
-      rgb(176 182 226 / 0.55)
-    ),
-    radial-gradient(
-      60% 60% at 96% 82%,
-      rgb(252 210 178 / 0.85),
-      transparent 72%
-    ),
-    linear-gradient(176deg, var(--sky-a), var(--sky-b) 52%, var(--sky-c));
-}
-.scene::after {
-  opacity: 0;
-  background:
-    linear-gradient(
-      180deg,
-      transparent calc(100% - var(--lawn)),
-      #fff calc(100% - var(--lawn))
-    ),
-    linear-gradient(176deg, #9da6de, #cfd3f1 56%, #eeeaf6);
-  transition: opacity 1200ms var(--e-fade);
-}
-.scene[data-season="winter"]::after {
-  opacity: 1;
 }
 .house {
   position: absolute;
-  z-index: 0;
-  overflow: visible;
+  z-index: -1;
+  mask-image: linear-gradient(#000 90%, transparent);
 }
-.glass {
-  fill: #23244f;
+.house img {
+  display: block;
+  width: 100%;
+  height: 100%;
 }
+/* What one lamp adds, laid exactly where it falls. Light adds up, so the sum is the photograph with that lamp on. */
 .lamp {
-  fill: url(#re-lamp);
+  --x: var(--wx);
+  --y: var(--wy);
+  --w: var(--ww);
+  --h: var(--wh);
+  position: absolute;
+  top: calc(var(--y) * 1%);
+  left: calc(var(--x) * 1%);
+  width: calc(var(--w) * 1%);
+  height: calc(var(--h) * 1%);
   opacity: 0;
-  transition: opacity 700ms var(--e-fade);
+  mix-blend-mode: plus-lighter;
+  transition: opacity 900ms var(--e-fade);
 }
-/* One window is lit while the two are in touch; at the end all are. */
-.lamp[data-first] {
+.lamp[data-on] {
   opacity: 1;
-}
-.scene[data-quiet] .lamp[data-first] {
-  opacity: 0;
-}
-.scene[data-end] .lamp {
-  opacity: 1;
-}
-.bars {
-  fill: none;
-  stroke: #fff;
-  stroke-width: 5;
-}
-.hall {
-  fill: url(#re-lamp);
-}
-.door {
-  transform-box: fill-box;
-  transform-origin: 0 50%;
-  transition: transform 1100ms var(--e-settle);
-}
-.scene[data-end] .door {
-  transform: scaleX(0.24);
-}
-.leaves ellipse {
-  fill: var(--leaf-2);
-  transition: fill 900ms var(--e-fade);
-}
-.leaves [data-tone="1"] {
-  fill: var(--leaf-1);
-}
-.leaves [data-tone="3"] {
-  fill: var(--leaf-3);
-}
-.leaves > g {
-  transform-box: fill-box;
-  transform-origin: 50% 80%;
-  transition:
-    transform 1100ms var(--e-settle) calc(var(--i) * 35ms),
-    opacity 700ms var(--e-fade) calc(var(--i) * 35ms);
-}
-.scene[data-season="winter"] .leaves > g {
-  opacity: 0;
-  transform: translateY(40px) scale(0.7);
-}
-.snow,
-.drift {
-  opacity: 0;
-  transition: opacity 1200ms var(--e-fade);
-}
-.scene[data-season="winter"] :is(.snow, .drift) {
-  opacity: 1;
+  transition: opacity 1300ms 260ms var(--e-fade);
 }
 
-/* ---- What is told ----------------------------------------------------------- */
-.front {
-  position: relative;
-  z-index: 1;
-}
-.told,
-.notes {
+/* ---- What was written that month -------------------------------------------- */
+.front,
+.told {
   display: grid;
   min-width: 0;
 }
-.tell,
-.note {
+.said,
+.tell {
   grid-area: 1 / 1;
   align-self: start;
+  min-width: 0;
   opacity: 0;
   visibility: hidden;
   transition:
     opacity 180ms linear,
     visibility 0s 180ms;
 }
-.tell[data-state="now"],
-.note[data-state="now"] {
+.said[data-state="now"],
+.tell[data-state="now"] {
   opacity: 1;
   visibility: visible;
   transition:
     opacity 420ms 200ms linear,
-    transform 900ms 160ms var(--e-settle),
     visibility 0s 160ms;
 }
 .month {
   margin: 0;
-  font-size: clamp(3.75rem, 1.6rem + 6.6vw, 9rem);
+  font-size: clamp(3.5rem, 1.6rem + 6.2vw, 8.5rem);
   font-weight: 460;
   line-height: 0.92;
   letter-spacing: -0.058em;
 }
-.tell h3 {
-  margin-top: clamp(0.7rem, 1.6vw, 1.5rem);
-}
-.tell h3 + p {
-  margin-top: 0.5rem;
-  max-width: 19em;
-}
-.note {
-  width: 100%;
-  padding: 1.5rem 1.6rem 1.6rem;
-  border-radius: 3px;
-  background: linear-gradient(158deg, #fff, #fdfcff 50%, #f1eff8);
-  box-shadow:
-    0 1px 2px rgb(30 28 70 / 0.2),
-    18px 26px 46px -18px rgb(40 38 96 / 0.5);
-}
-.note[data-state="next"] {
-  transform: translateY(2.5rem) rotate(1.4deg);
-}
-.words {
-  margin: 0.45rem 0 0;
-  font-size: clamp(1.25rem, 1.05rem + 0.6vw, 1.625rem);
-  font-weight: 500;
-  line-height: 1.24;
-  letter-spacing: -0.026em;
+.words,
+.nothing {
+  margin: clamp(1.1rem, 2.4vw, 2.4rem) 0 0;
+  font-size: clamp(1.375rem, 1.02rem + 1.35vw, 2.375rem);
+  font-weight: 470;
+  line-height: 1.14;
+  letter-spacing: -0.034em;
   text-wrap: pretty;
 }
-.reply {
-  margin: 1.1rem 0 0;
-  padding-top: 0.9rem;
-  border-top: 1px solid rgb(17 17 34 / 0.16);
-  font-size: var(--t-body);
-  line-height: 1.4;
-}
-.reply span {
-  margin-right: 0.35em;
+.words span {
+  display: block;
+  margin-bottom: 0.35rem;
   color: var(--ink-2);
+  font-size: var(--t-body);
+  font-weight: 450;
+  line-height: 1.3;
+  letter-spacing: -0.014em;
+}
+/* Her answer, in the color of the window. */
+.words[data-reply] {
+  color: rgb(252 206 170);
+}
+.words + .words {
+  margin-top: clamp(0.9rem, 1.6vw, 1.6rem);
+}
+.nothing {
+  color: var(--ink-3);
 }
 
 /* ---- The months ------------------------------------------------------------- */
+.way {
+  position: relative;
+}
 .months {
   position: relative;
   margin: 0;
@@ -276,11 +167,14 @@
 .months [aria-current] {
   color: var(--ink);
 }
+.tell h3 + p {
+  margin-top: 0.5rem;
+  max-width: 27em;
+}
 .hand {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  justify-content: space-between;
   gap: 0.75rem 1.5rem;
 }
 .keys {
@@ -290,39 +184,31 @@
 
 @media (min-width: 60em) {
   .scene {
-    --high: clamp(32rem, 70svh, 46rem);
-    --w: min(65vw, 64rem, var(--high) * 1.46);
-    --lawn: calc(var(--w) * 0.0768);
-    height: var(--high);
+    height: clamp(33rem, 76svh, 54rem);
+    margin-top: clamp(-3.5rem, -3vw, -1.5rem);
   }
   .house {
-    right: max(1.5rem, (100vw - var(--wide)) / 2 + 1.75rem);
+    right: max(0px, (100vw - 110rem) / 2);
     bottom: 0;
-    width: var(--w);
-    aspect-ratio: 1120 / 720;
+    height: 100%;
+    aspect-ratio: 5 / 3;
   }
   .front {
-    display: grid;
-    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-    height: 100%;
-    padding-block: clamp(2.25rem, 6svh, 4.25rem) 0;
+    padding-top: clamp(5.5rem, 13svh, 9rem);
   }
-  .notes {
-    align-self: end;
-    justify-self: end;
-    width: min(22.5rem, 28vw);
-    margin-bottom: clamp(1.75rem, 5svh, 3rem);
-  }
-  .note {
-    align-self: end;
+  .said {
+    width: min(38vw, 32rem);
   }
   .way {
     display: grid;
-    gap: 1.1rem;
-    padding-top: 1.75rem;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: start;
+    gap: 1.5rem clamp(2rem, 5vw, 5rem);
+    padding-top: 0.5rem;
   }
   .months {
     --run: calc(100% - 4.5rem);
+    grid-column: 1 / -1;
     height: 50px;
   }
   .months li {
@@ -335,37 +221,28 @@
   }
 }
 @media (max-width: 59.9375em) {
+  .lamp {
+    --x: var(--tx);
+    --y: var(--ty);
+    --w: var(--tw);
+    --h: var(--th);
+  }
   .scene {
-    --w: 128vw;
-    --foot: 11.5rem;
-    --lawn: calc(var(--foot) + var(--w) * 0.0768);
-    min-height: 45rem;
+    display: grid;
+    padding-top: 0.25rem;
   }
   .house {
-    right: -30vw;
-    bottom: var(--foot);
-    width: var(--w);
-    height: auto;
-    aspect-ratio: 1120 / 720;
-  }
-  .front {
-    display: grid;
-    grid-template-rows: auto 1fr;
-    min-height: 45rem;
-    padding-block: 1.75rem 1.5rem;
-  }
-  .notes {
-    align-self: end;
-    max-width: 30rem;
-  }
-  .note {
-    align-self: end;
-    padding: 1.2rem 1.25rem 1.3rem;
+    position: relative;
+    grid-row: 2;
+    width: 100%;
+    max-width: 40rem;
+    margin: -23vw auto 0;
+    aspect-ratio: 5 / 6;
   }
   .way {
     display: grid;
-    gap: 1rem;
-    padding-top: 1.25rem;
+    gap: 1.25rem;
+    padding-top: 0.75rem;
   }
   .months {
     height: 14px;
@@ -375,38 +252,19 @@
     display: none;
   }
 }
-@media (min-width: 40em) and (max-width: 59.9375em) {
-  .scene,
-  .front {
-    min-height: 50rem;
-  }
-  .scene {
-    --w: 92vw;
-    --foot: 5rem;
-  }
-  .house {
-    right: -8vw;
-  }
-  .notes {
-    justify-self: end;
-  }
-}
 @media (prefers-reduced-motion: reduce) {
-  .scene::after,
-  .scene :is(.lamp, .door, .snow, .drift, .leaves > g),
+  .lamp,
+  .lamp[data-on],
+  .said,
+  .said[data-state="now"],
   .tell,
   .tell[data-state="now"],
-  .note,
-  .note[data-state="now"],
   .months::after,
   .months li:first-child::before {
     transition: none;
   }
 }
 @media (forced-colors: active) {
-  .scene {
-    forced-color-adjust: none;
-  }
   .months::after,
   .months li:first-child::before {
     forced-color-adjust: none;
