@@ -1,4 +1,4 @@
-/* The title is a question in quotation marks, a little smaller than other titles; the close keeps to it. */
+/* The title is a little smaller than other titles; the close keeps to it. */
 .way h1,
 .close h2 {
   font-size: min(calc(clamp(2.75rem, 1.4rem + 4vw, 5.75rem) * var(--loose, 1)), 13.2vw);
@@ -42,7 +42,7 @@
   position: absolute;
   inset: 0;
 }
-.table > li:hover a {
+.table > li:hover .name a {
   text-decoration-color: color-mix(in oklab, currentColor 45%, transparent);
 }
 .table p {
@@ -52,12 +52,43 @@
 @media (min-width: 53.75em) {
   .table > li {
     display: grid;
-    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    grid-template-columns: minmax(0, 5fr) minmax(0, 4fr) minmax(0, 3fr);
     column-gap: var(--gap);
     align-items: baseline;
   }
   .table p {
     margin-top: 0;
+  }
+}
+/* The services stand above the row's own link. */
+.services {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.25rem;
+  margin: 0.35rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+.services a {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  text-decoration: underline color-mix(in oklab, currentColor 32%, transparent) 1px;
+  text-underline-offset: 0.24em;
+  transition: text-decoration-color var(--m-micro) var(--e-fade);
+}
+.services a:hover {
+  text-decoration-color: currentColor;
+}
+@media (min-width: 53.75em) {
+  .services {
+    display: grid;
+    margin-top: 0;
+  }
+  .services a {
+    min-height: 32px;
   }
 }
 .unsure {
@@ -66,5 +97,6 @@
 @media (min-width: 53.75em) {
   .unsure {
     margin-left: calc((100% + var(--gap)) * 5 / 12);
+    max-width: 30em;
   }
 }

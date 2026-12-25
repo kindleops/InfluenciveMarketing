@@ -8,35 +8,40 @@ import s from "./services.module.css";
 
 /*
  * Fourteen services as one large table in three groups: the service, what is
- * looked at on every round, how often, and what it includes. On a phone a
- * service is its name and a sentence, and the rest opens under it; a link to
- * a service finds it open, and without script they all stand open.
+ * watched and what it includes. The rhythm is the same for all of them, so it
+ * is said once, above. On a phone a service is its name and a sentence, and
+ * the rest opens under it; a link to a service finds it open, and without
+ * script they all stand open.
  */
 
-type Group = { id: string; title: string; lead: string; services: string[] };
+type Group = { id: string; title: string; services: string[] };
 
 const GROUPS: Group[] = [
   {
     id: "build",
     title: "Software that stays current and secure",
-    lead: "Hosting, releases, errors, dependencies and access: the work that keeps a delivered application safe to change.",
     services: ["edge-operations", "application-care", "security-care"],
   },
   {
     id: "automate",
-    title: "Automations and AI, watched every day",
-    lead: "Runs that recover, agents that stay inside their permissions, and spend that stays under the cap you set.",
+    title: "Automations and AI that keep working",
     services: ["automation-operations", "ai-operations", "managed-agents"],
   },
   {
     id: "grow",
     title: "Growth channels, worked every month",
-    lead: "Search, campaigns, tests, messages and the numbers behind them, each with a written monthly account.",
     services: ["seo-program", "ai-visibility-monitoring", "local-listings", "paid-media-management", "conversion-program", "lifecycle-program", "content-social", "analytics-reporting"],
   },
 ];
 
-const HEADS = ["What we watch", "Cadence", "What it includes"];
+const HEADS = ["What we watch", "What it includes"];
+
+/** What the common rhythm does not say. */
+const TERMS: Record<string, string> = {
+  "seo-program": "Starts with a fixed-scope audit.",
+  "paid-media-management": "A monthly retainer.",
+  "conversion-program": "A monthly retainer.",
+};
 
 function Service({ m }: { m: ManagedService }) {
   const [open, setOpen] = useState<boolean>();
@@ -57,6 +62,7 @@ function Service({ m }: { m: ManagedService }) {
           {m.name}
         </h3>
         <p className={o.body}>{m.summary}</p>
+        {TERMS[m.slug] && <p className={o.body}>{TERMS[m.slug]}</p>}
         {byArrangement && (
           <p className={s.terms}>
             {READINESS_LABEL[m.readiness]}. {m.dependsOn}
@@ -77,12 +83,6 @@ function Service({ m }: { m: ManagedService }) {
           <dt>
             <span>{HEADS[1]}</span>
           </dt>
-          <dd>{m.cadence}</dd>
-        </div>
-        <div>
-          <dt>
-            <span>{HEADS[2]}</span>
-          </dt>
           {m.includes.map((x) => (
             <dd key={x}>{x}</dd>
           ))}
@@ -95,14 +95,12 @@ function Service({ m }: { m: ManagedService }) {
 export function Services() {
   return (
     <div className={o.wrap}>
+      <p className={`${o.title} ${s.rhythm}`}>Automatic checks run all month and alert a named person when one fails. The work follows a monthly schedule, and every month ends with a written report.</p>
       {GROUPS.map((g) => (
         <section key={g.id} id={g.id} className={s.group} aria-labelledby={`${g.id}-title`}>
-          <header>
-            <h2 id={`${g.id}-title`} className={o.headline}>
-              {g.title}
-            </h2>
-            <p className={o.body}>{g.lead}</p>
-          </header>
+          <h2 id={`${g.id}-title`} className={o.headline}>
+            {g.title}
+          </h2>
           <p className={s.heads} aria-hidden="true">
             {HEADS.map((h) => (
               <span key={h}>{h}</span>

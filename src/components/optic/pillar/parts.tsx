@@ -161,6 +161,26 @@ export function Together({ id, className }: { id: PillarId; className?: string }
   );
 }
 
+/** What the pillar covers: a table on a desktop, one line to open on a phone, where the photographs above have named the services. */
+export function Covers({ id, title, set }: { id: PillarId; title: string; set: "table" | "beside" }) {
+  const { covers, footing } = PILLAR_PAGES[id];
+  return (
+    <div className={`${o.wrap} ${s.covers}`} data-set={set}>
+      <Fold id="covers" title={title} className={o.headline} bare>
+        <ul role="list" className={s.areas}>
+          {covers.map((c) => (
+            <li key={c.title}>
+              <h3 className={o.title}>{c.title}</h3>
+              <p className={o.body}>{c.text}</p>
+            </li>
+          ))}
+        </ul>
+        <p className={`${o.body} ${s.footing}`}>{footing}</p>
+      </Fold>
+    </div>
+  );
+}
+
 export type Stage = { title: string; hold: string; detail: string };
 export const stages = (id: PillarId): Stage[] => PILLAR_PAGES[id].process;
 

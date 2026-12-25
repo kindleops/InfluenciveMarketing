@@ -271,3 +271,48 @@
     scale: none;
   }
 }
+
+/* ---- What it covers -------------------------------------------------------- */
+.areas {
+  margin: clamp(0.75rem, 0.4rem + 2vw, 3rem) 0 0;
+  padding: 0;
+  list-style: none;
+}
+.areas > li {
+  padding-block: clamp(1.15rem, 0.9rem + 0.9vw, 1.75rem);
+  border-top: 1px solid var(--line);
+}
+.areas p {
+  max-width: 38em;
+  margin-top: 0.45rem;
+}
+.footing {
+  max-width: 38em;
+  margin-top: clamp(1.25rem, 0.8rem + 1.6vw, 2.5rem);
+}
+@media (min-width: 53.75em) {
+  .covers[data-set="table"] .areas > li {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    column-gap: clamp(2.5rem, 6vw, 6.5rem);
+    align-items: baseline;
+  }
+  .covers[data-set="table"] .areas p {
+    margin-top: 0;
+  }
+  .covers[data-set="table"] .footing {
+    margin-left: calc((100% - clamp(2.5rem, 6vw, 6.5rem)) * 5 / 12 + clamp(2.5rem, 6vw, 6.5rem));
+  }
+  .covers[data-set="beside"] > * {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    column-gap: clamp(2.5rem, 6vw, 6.5rem);
+  }
+  .covers[data-set="beside"] .areas {
+    margin-top: 0;
+  }
+  .covers[data-set="beside"] .areas > li:first-child {
+    padding-top: 0.55rem;
+    border-top: 0;
+  }
+}

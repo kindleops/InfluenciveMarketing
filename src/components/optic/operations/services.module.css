@@ -1,13 +1,14 @@
 /* The services as one table on porcelain (Services.tsx). */
+.rhythm {
+  max-width: 30em;
+  margin-bottom: var(--room-tight);
+  text-wrap: pretty;
+}
 .group {
   scroll-margin-top: calc(var(--header-h) + 2rem);
 }
 .group + .group {
   margin-top: var(--room);
-}
-.group header {
-  display: grid;
-  gap: 1rem var(--gap);
 }
 .heads {
   display: none;
@@ -47,18 +48,14 @@
   margin-top: 0.3rem;
 }
 
-/* ---- Wide: four columns under one line of heads --------------------------------- */
+/* ---- Wide: three columns under one line of heads --------------------------------- */
 @media (min-width: 60em) {
-  .group header {
-    grid-template-columns: minmax(0, 8fr) minmax(0, 4fr);
-    align-items: end;
-  }
   .heads,
   .service {
     display: grid;
     grid-template-columns:
-      minmax(0, 40fr) minmax(0, 27fr) minmax(0, 16fr)
-      minmax(0, 32fr);
+      minmax(0, 5fr) minmax(0, 3fr)
+      minmax(0, 4fr);
     column-gap: clamp(1.5rem, 2.6vw, 3rem);
   }
   .heads {
@@ -89,8 +86,8 @@
 
 /* ---- Narrow: the name and its sentence, the rest under them ------------------------ */
 @media (max-width: 59.9375em) {
-  .group header {
-    margin-bottom: 2rem;
+  .group h2 {
+    margin-bottom: 1.75rem;
   }
   .service {
     padding-block: 1.35rem 1.5rem;
@@ -113,7 +110,7 @@
 }
 @media (min-width: 40.0625em) and (max-width: 59.9375em) {
   .more {
-    grid-template-columns: minmax(0, 5fr) minmax(0, 3fr) minmax(0, 6fr);
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
   }
 }
 @media (max-width: 40em) {

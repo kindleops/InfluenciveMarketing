@@ -1,7 +1,6 @@
-import { PILLAR_PAGES } from "@/content/pillars";
-import { Optic, Room, Scope } from "../Optic";
+import { Optic, Room } from "../Optic";
 import o from "../optic.module.css";
-import { Asks, Last, PillarLd, Scene, service, stages, StageText, step, Talk, Together, Way } from "./parts";
+import { Asks, Covers, Last, PillarLd, Scene, service, stages, StageText, step, Talk, Together, Way } from "./parts";
 import s from "./automate.module.css";
 
 /*
@@ -12,7 +11,6 @@ import s from "./automate.module.css";
  * person approves.
  */
 export function AutomatePage() {
-  const copy = PILLAR_PAGES.automate;
   return (
     <>
       <PillarLd id="automate" />
@@ -42,10 +40,8 @@ export function AutomatePage() {
           </div>
         </Room>
 
-        <Room ground="porcelain" id="what" tight className={s.covers} aria-labelledby="scope-title">
-          <Scope title="What Automate covers" areas={copy.covers} set="beside">
-            <p className={o.body}>{copy.footing}</p>
-          </Scope>
+        <Room ground="porcelain" id="what" tight className={s.covers} aria-labelledby="covers-title">
+          <Covers id="automate" title="What Automate covers" set="beside" />
         </Room>
 
         <Room id="process" aria-labelledby="process-title" className={s.process}>
@@ -73,7 +69,7 @@ export function AutomatePage() {
           <Asks id="automate" set="right" />
         </Room>
 
-        <Last id="automate" title="Which task would you hand over first?" sun={30} />
+        <Last id="automate" title="Start with the task you would hand over first" sun={30} />
       </Optic>
     </>
   );

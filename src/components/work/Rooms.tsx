@@ -9,11 +9,12 @@ import s from "./rooms.module.css";
 /*
  * The work page's scenes: one product across the whole width, each on its own
  * ground and set its own way. SignPro is a photograph, Reivesti its own
- * drawing, AGNTEI one large window, Biluxr two phones. An entry without a
- * scene here is set as a line in the list instead.
+ * drawing, AGNTEI one large window, Biluxr two phones, and this website the
+ * portal behind it. A concept is shown on the shelf (optic/cases/Shelf.tsx),
+ * and any other entry without a scene is set as a line in a list.
  */
 
-type Scene = { line: string; ground: "void" | "porcelain"; className?: string; picture: (item: WorkItem) => ReactNode };
+type Scene = { line: string; see?: string; ground: "void" | "porcelain"; className?: string; picture: (item: WorkItem) => ReactNode };
 
 /** A capture as the scene's picture: the whole scene is a link, so nothing opens on top of it. */
 const cut = (item: WorkItem, ...at: Parameters<ReturnType<typeof cutsOf>>) => ({ ...cutsOf(item)(...at), look: false });
@@ -66,6 +67,19 @@ const SCENES: Record<string, Scene> = {
       </div>
     ),
   },
+  "this-website": {
+    ground: "porcelain",
+    line: "Behind these pages is the system we run on: every inquiry is saved before anyone is told, and a client reads and approves the work in one portal.",
+    see: "How this website is built",
+    picture: () => (
+      <Capture
+        className={s.portal}
+        wide={{ src: "/work/this-website/portal-approvals-desktop.webp", alt: "", w: 2880, h: 1800, at: [560, 130, 2320, 1420] }}
+        hand={{ src: "/work/this-website/portal-approvals-mobile.webp", alt: "", w: 1170, h: 1992, at: [0, 196, 1170, 1400] }}
+        alt="The client portal on demo data: a list of decisions, and one of them open with the reason it matters and a button to approve it."
+      />
+    ),
+  },
 };
 
 /** The entries with a scene, in the order the scenes are shown. */
@@ -85,7 +99,7 @@ export function WorkRoom({ item }: { item: WorkItem }) {
         </h3>
         <p className={o.lede}>{scene.line}</p>
         <Link href={`/work/${item.slug}`} className={cx(o.link, s.see)}>
-          See {name}
+          {scene.see ?? `See ${name}`}
         </Link>
       </div>
       {scene.picture(item)}

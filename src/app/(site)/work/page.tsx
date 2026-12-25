@@ -5,6 +5,7 @@ import o from "@/components/optic/optic.module.css";
 import { plan } from "@/components/optic/cases/parts";
 import { ProofSection } from "@/components/proof/Proof";
 import { JsonLd } from "@/components/seo/JsonLd";
+import { Shelf } from "@/components/optic/cases/Shelf";
 import { WorkLines, WorkRoom, staged } from "@/components/work/Rooms";
 import { breadcrumbLd, collectionLd } from "@/seo/jsonld";
 import { pageMetadata } from "@/seo/site";
@@ -19,14 +20,15 @@ export const metadata: Metadata = pageMetadata({ title: "Work: Own Products, Int
 const HEADING: Record<WorkKind, string> = {
   client: "Client work",
   product: "Own products",
-  internal: "Internal builds",
+  internal: "Internal build",
   showcase: "Engineering showcases",
   concept: "Engagement concepts",
 };
 
 /**
- * /work: the products first, a scene to each, then everything that is told in
- * words. A kind with nothing published has no heading.
+ * /work: the products first and the system behind this website, a scene to
+ * each, then the four concepts by the piece each one works with. A kind with
+ * nothing published has no heading.
  */
 export default function WorkPage() {
   const groups = WORK_KIND_ORDER.map((kind) => ({ kind, items: workOfKind(kind) })).filter((g) => g.items.length);
@@ -55,11 +57,14 @@ export default function WorkPage() {
         .filter((g) => shown.has(g.kind))
         .map((g) => (
           <section key={g.kind} aria-labelledby={`work-${g.kind}`}>
-            <div className={`${o.wrap} ${s.kind}`}>
+            <div className={`${o.wrap} ${s.kind}`} data-kind={g.kind}>
               <h2 id={`work-${g.kind}`} className={o.sub}>
                 {HEADING[g.kind]}
               </h2>
-              <p className={o.small}>{WORK_KIND[g.kind].note} Every screen was captured on synthetic data.</p>
+              <p className={o.small}>
+                {WORK_KIND[g.kind].note}
+                {g.kind === "product" && " Every screen was captured on synthetic data."}
+              </p>
             </div>
             {rooms
               .filter((w) => w.kind === g.kind)
@@ -70,19 +75,25 @@ export default function WorkPage() {
         ))}
 
       <Room ground="porcelain" as="div">
-        <div className={`${o.wrap} ${s.told}`}>
-          {lines.map((g) => (
-            <section key={g.kind} aria-labelledby={`lines-${g.kind}`}>
-              <div className={s.toldHead}>
-                <h2 id={`lines-${g.kind}`} className={o.sub}>
-                  {HEADING[g.kind]}
-                </h2>
-                <p className={o.body}>{WORK_KIND[g.kind].note}</p>
+        {lines.map((g) => (
+          <section key={g.kind} aria-labelledby={`lines-${g.kind}`}>
+            <div className={`${o.wrap} ${s.toldHead}`}>
+              <h2 id={`lines-${g.kind}`} className={o.headline}>
+                {HEADING[g.kind]}
+              </h2>
+              <p className={o.lede}>{WORK_KIND[g.kind].note}</p>
+            </div>
+            {g.kind === "concept" ? (
+              <Shelf />
+            ) : (
+              <div className={o.wrap}>
+                <WorkLines items={g.items} />
               </div>
-              <WorkLines items={g.items} />
-            </section>
-          ))}
-          <p className={o.body}>Client work appears here only with the client’s approval and results they have verified.</p>
+            )}
+          </section>
+        ))}
+        <div className={o.wrap}>
+          <p className={`${o.body} ${s.client}`}>Client work appears here only with the client’s approval and results they have verified.</p>
         </div>
       </Room>
 

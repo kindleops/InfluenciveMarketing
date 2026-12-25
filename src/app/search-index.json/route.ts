@@ -33,7 +33,7 @@ const CORE: Hit[] = [
   { t: "Use cases", k: "Page", p: "/use-cases", s: "Situations companies bring us into: launches, migrations, traffic drops and more." },
   { t: "Compare", k: "Page", p: "/compare", s: "The choices behind marketing spend, side by side.", w: "comparison|comparisons|versus" },
   { t: "Alternatives", k: "Page", p: "/alternatives", s: "Other ways to get the work done, with the trade-offs of each." },
-  { t: "Capabilities", k: "Page", p: "/capabilities", s: "Twelve capabilities across six layers, from brand to intelligence." },
+  { t: "Capabilities", k: "Page", p: "/capabilities", s: "Twelve capabilities in six groups, from brand to customer research." },
   { t: "Approach", k: "Page", p: "/approach", s: "How engagements run.", w: "process|how we work|method" },
   { t: "About", k: "Page", p: "/about", s: "Who we are and how the team is put together.", w: "about us|company|team|who we are|careers|jobs" },
   { t: "Start a project", k: "Page", p: "/start", s: "Tell us what you need. It takes about three minutes.", w: "contact|contact us|get in touch|get started|hire|hire us|quote|get a quote|estimate|inquiry|email us|call|book a call|talk to us" },

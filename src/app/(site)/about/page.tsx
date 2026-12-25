@@ -36,9 +36,9 @@ const fits = [
 ];
 
 /**
- * /about: the "and" between design and engineering, our own products from
- * both sides as the evidence for it, then the disciplines, the rules and
- * where we fit, in type.
+ * /about: the "and" between design and engineering, the team that does both,
+ * two of our own products as the evidence for it, then the rules and where we
+ * fit, in type.
  */
 export default function AboutPage() {
   const photo = photograph("about-ampersand");
@@ -55,8 +55,6 @@ export default function AboutPage() {
   return (
     <Optic>
       {photo ? <Opening {...photo} {...words} place="high" measure={11} className={s.open} /> : <FilmOpening {...words}>{null}</FilmOpening>}
-
-      <Products />
 
       <Room ground="porcelain" aria-labelledby="nature-title">
         <div className={o.wrap}>
@@ -78,6 +76,8 @@ export default function AboutPage() {
           </dl>
         </div>
       </Room>
+
+      <Products />
 
       <Room aria-labelledby="pov-title">
         <div className={o.wrap}>

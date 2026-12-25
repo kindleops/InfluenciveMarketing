@@ -15,20 +15,24 @@ header.open[data-bleed] {
   gap: 0.35rem var(--gap);
   padding-top: clamp(2rem, 1.4rem + 1.8vw, 3.5rem);
 }
-/* ---- What is told in words -------------------------------------------------- */
-.told {
-  display: grid;
-  gap: clamp(4rem, 3rem + 4vw, 7rem);
+/* The products begin with a photograph that comes out of the dark; what follows them has an edge. */
+.kind:not([data-kind="product"]) {
+  padding-bottom: clamp(1.5rem, 1.1rem + 1.4vw, 2.5rem);
 }
+/* ---- The concepts, and the last word ---------------------------------------- */
 .toldHead {
   display: grid;
-  gap: 0.35rem var(--gap);
-  margin-bottom: 1.25rem;
+  gap: 0.9rem;
+  margin-bottom: clamp(2rem, 1.4rem + 2.2vw, 3.75rem);
+}
+.toldHead > p {
+  max-width: 34em;
+}
+.client {
+  margin-top: clamp(3rem, 2.2rem + 2.6vw, 5rem);
 }
 @media (min-width: 53.75em) {
-  .head,
-  .kind,
-  .toldHead {
+  .head {
     grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
   }
   .head > p {

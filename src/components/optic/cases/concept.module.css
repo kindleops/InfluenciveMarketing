@@ -23,7 +23,8 @@ header.open[data-concept] {
 }
 /* One line on every phone, before and after the typeface arrives. */
 @media (max-width: 35em) {
-  .open h1 {
+  .open .words h1 {
+    font-size: min(var(--t-display), (100vw - 2.6rem) / 8.3);
     white-space: nowrap;
   }
 }
@@ -43,8 +44,85 @@ header.open[data-concept] {
 }
 
 /* ---- One sentence in three places --------------------------------------------------------- */
+/* Its name and its reason are small, because the sentence is the title. */
+.corner :is(p:first-child) {
+  font-size: var(--t-body);
+  line-height: 1.5;
+}
+@media (min-width: 53.75em) {
+  .corner {
+    display: grid !important;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    column-gap: var(--gap);
+  }
+  .corner > nav {
+    grid-column: 1 / -1;
+  }
+  .corner > :last-child {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 0.5rem var(--gap);
+    align-items: start;
+    margin-top: 0;
+    padding-top: 0.4rem;
+  }
+  .corner > :last-child > div {
+    grid-area: 1 / 2 / span 2;
+    margin-top: 0;
+  }
+  .corner > :last-child > p {
+    max-width: 32em;
+    margin-top: 0;
+  }
+}
+[data-concept="the-relaunch"] .scene {
+  padding-top: clamp(1.75rem, 1.2rem + 1.6vw, 3rem);
+}
 .write {
-  margin-bottom: clamp(1.75rem, 1.2rem + 1.8vw, 3rem);
+  margin-bottom: clamp(1.25rem, 0.9rem + 1.2vw, 2.25rem);
+}
+.write h2 {
+  max-width: none;
+  color: var(--ink-2);
+  font-weight: 400;
+}
+.line {
+  display: grid;
+  max-width: 13.5em;
+  margin-top: 0.7rem !important;
+  text-wrap: wrap !important;
+}
+.line::after,
+.line textarea {
+  grid-area: 1 / 1;
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+  padding: 0 0 0.12em;
+  border: 0;
+  border-bottom: 2px solid var(--ink);
+  border-radius: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  text-wrap: wrap;
+  white-space: pre-wrap;
+  overflow-wrap: break-word;
+}
+.line::after {
+  content: attr(data-line);
+  visibility: hidden;
+}
+.line textarea {
+  height: 100%;
+  resize: none;
+  overflow: hidden;
+}
+.write textarea:focus-visible {
+  border-bottom-color: #3a45c4;
+  outline: 0;
+  box-shadow: 0 2px 0 #3a45c4;
 }
 .places {
   position: relative;
@@ -449,8 +527,7 @@ header.open[data-concept] {
   padding-block: 1.05rem 1.15rem;
   border-top: 1px solid var(--line);
 }
-.steps p,
-.system p {
+.steps p {
   margin: 0.4rem 0 0;
   color: var(--ink-2);
   line-height: 1.55;
@@ -477,42 +554,26 @@ header.open[data-concept] {
   }
 }
 
-/* ---- The plan and its measures --------------------------------------------------------------------------------- */
-.plan {
+/* ---- The rest of the plan, to open ------------------------------------------------------------------------------ */
+.more {
+  margin-top: clamp(2.5rem, 1.8rem + 2.6vw, 4.5rem);
+}
+.more dl {
   display: grid;
-  gap: 3rem clamp(2rem, 7vw, 8rem);
-}
-.system ul,
-.measure ul {
+  gap: 1.1rem var(--gap);
   margin: 0;
-  padding: 0;
-  list-style: none;
+  padding-bottom: 1.6rem;
 }
-.system ul {
-  margin-top: clamp(1.5rem, 1.1rem + 1.6vw, 2.75rem);
+.more dt {
+  font-weight: 540;
 }
-.system li {
-  padding-block: 1.05rem 1.2rem;
-  border-top: 1px solid var(--line);
-}
-.measure > .support {
-  margin-top: 2.25rem;
-}
-.measure p {
-  margin-top: 0.7rem;
-}
-.measure ul {
-  margin-top: 1.25rem;
-}
-.measure li {
-  padding-block: 0.6rem;
-  border-top: 1px solid var(--line);
+.more dd {
+  margin: 0.2rem 0 0;
+  color: var(--ink-2);
+  line-height: 1.55;
 }
 @media (min-width: 53.75em) {
-  .plan {
-    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-  }
-  .measure {
-    align-self: end;
+  .more dl {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 }

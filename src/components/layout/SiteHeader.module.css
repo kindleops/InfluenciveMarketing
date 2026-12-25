@@ -116,6 +116,17 @@
 .header[data-hidden] .material {
   opacity: 0;
 }
+/* Asked to keep still, the bar takes its new place at once and only its glass fades in. */
+@media (prefers-reduced-motion: reduce) {
+  .header,
+  .bar {
+    transition: none;
+  }
+  .material {
+    transform: none;
+    transition: opacity var(--dur-ui) var(--ease-soft);
+  }
+}
 
 .brand {
   justify-self: start;

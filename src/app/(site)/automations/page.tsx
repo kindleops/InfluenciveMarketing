@@ -109,7 +109,7 @@ export default function AutomationsPage() {
         </div>
       </Room>
 
-      <Close title="Which one would you run first?" lead="Tell us the tools it starts and ends in. We will sketch how it could run." href="/start?from=automations">
+      <Close title="Pick the one you would run first" lead="Tell us the tools it starts and ends in. We will sketch how it could run." href="/start?from=automations">
         <Link href="/architect" className={o.link}>
           Plan it with Project Architect
         </Link>

@@ -137,10 +137,10 @@ function Reading({ id }: { id: DisciplineId }) {
           <Lines
             label="Releases this month"
             rows={[
-              ["Release v42.1", "Live"],
-              ["Release v42", "Rolled back"],
-              ["Release v41", "Superseded"],
-              ["Release v40", "Superseded"],
+              ["Release 42, corrected", "Live"],
+              ["Release 42", "Taken back"],
+              ["Release 41", "Replaced"],
+              ["Release 40", "Replaced"],
             ]}
           />
           <Days name="Health checks" note="one alert in 14 days" days="ooooooooaooooo" />
@@ -153,7 +153,7 @@ function Reading({ id }: { id: DisciplineId }) {
             ["Quote form fails on older Safari", "Closed day 8"],
             ["Slow gallery page", "Fixed day 12"],
             ["Timeout on a partner API", "Watching"],
-            ["Dependencies behind latest", "1 held for review"],
+            ["Library updates", "1 held for review"],
           ]}
         />
       );
@@ -161,9 +161,9 @@ function Reading({ id }: { id: DisciplineId }) {
       return (
         <Lines
           rows={[
-            ["Dependency advisories", "1 patched, 1 unreachable"],
-            ["Secrets in code", "None exposed"],
-            ["Access review", "1 unused key revoked"],
+            ["Security warnings", "1 fixed, 1 does not apply"],
+            ["Exposed keys", "None"],
+            ["Access review", "1 unused key switched off"],
             ["Backup restore test", "Planned day 18"],
           ]}
         />
@@ -171,16 +171,16 @@ function Reading({ id }: { id: DisciplineId }) {
     case "automation":
       return (
         <>
-          <Days name="Invoice sync" note="412 runs, 3 retried" days="oooroooooooooo" />
+          <Days name="Invoice sync" note="412 runs, 3 tried again" days="oooroooooooooo" />
           <Days name="Order to fulfillment" note="1,208 runs, all clean" days="oooooooooooooo" />
-          <Days name="New client onboarding" note="96 runs, 1 replayed" days="ooooooodoooooo" />
+          <Days name="New client onboarding" note="96 runs, 1 run again" days="ooooooodoooooo" />
         </>
       );
     case "ai":
       return (
         <>
-          <Amount label="Golden set, release gate at 45" value={47} max={50} at={45} note="47 of 50 pass" />
-          <Amount label="Model spend, on course for 88" value={41} max={100} at={88} note="41 of 100 units" />
+          <Amount label="Test cases right, 45 required" value={47} max={50} at={45} note="47 of 50" />
+          <Amount label="AI spend this month, on course for 88" value={41} max={100} at={88} note="41 of 100 dollars" />
           <Lines rows={[["Actions waiting for a person", "3", "person"]]} />
         </>
       );
@@ -189,8 +189,8 @@ function Reading({ id }: { id: DisciplineId }) {
         <Lines
           rows={[
             ["Indexed pages", "212 of 218"],
-            ["Largest paint, location pages", "1.9 s"],
-            ["Cited in assistant answers", "7 of 24 prompts"],
+            ["Location pages load in", "1.9 seconds"],
+            ["Named by AI assistants", "7 of 24 questions"],
             ["Listing mismatches", "2 open"],
           ]}
         />
@@ -198,11 +198,11 @@ function Reading({ id }: { id: DisciplineId }) {
     case "growth":
       return (
         <>
-          <Amount label="Experiment 07, shorter quote form" value={9} max={21} note="Day 9 of 21" />
+          <Amount label="Test of a shorter quote form" value={9} max={21} note="Day 9 of 21" />
           <Lines
             rows={[
               ["Paid campaigns, spend pacing", "On plan"],
-              ["Email deliverability", "Passed"],
+              ["Email reaching the inbox", "Passed"],
               ["Content calendar", "6 of 8 approved"],
             ]}
           />
@@ -212,7 +212,7 @@ function Reading({ id }: { id: DisciplineId }) {
       return (
         <Lines
           rows={[
-            ["Release v42.1 to production", "Approved by you, day 10"],
+            ["Release 42, corrected", "Approved by you, day 10"],
             ["Budget move between campaigns", "Within agreed rules, day 7"],
             ["Saved filters for the staff list", "Awaiting your approval", "person"],
             ["Monthly report", "Draft due day 26"],
@@ -325,7 +325,7 @@ export function Round() {
         </ul>
       </div>
 
-      <p className={`${o.fine} ${s.terms}`}>An invented business at example.com, not customer data. Response times, monitoring scope and terms are written into each agreement; nothing here is a service level.</p>
+      <p className={`${o.fine} ${s.terms}`}>An invented business at example.com, not customer data. What is monitored, how fast we respond and the terms are written into each agreement.</p>
     </div>
   );
 }

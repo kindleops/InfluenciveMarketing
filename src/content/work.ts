@@ -193,7 +193,7 @@ export const WORK_KIND: Record<WorkKind, { label: string; tag: string; plural: s
     label: "Internal build",
     tag: "Internal build · made for our own use",
     plural: "Internal builds",
-    note: "Systems we built for ourselves. Each claim says how it was checked; where the source is public, you can check it too.",
+    note: "Systems we built for ourselves. Each claim was checked against the source.",
     measure: "What is checked, and where",
   },
   showcase: {
@@ -258,83 +258,69 @@ export const allWork: WorkItem[] = [
     published: true,
     title: "This website",
     archetype: "The studio’s own marketing site, built and run in-house",
-    engagement: "Next.js app · content registry · intake · CRM and proposals · client portal · project delivery",
+    engagement: "Website · intake · sales records and proposals · client portal",
     disciplines: ["Engineering", "SEO", "Automation", "Accessibility"],
-    duration: "Ongoing · maintained in its own repository",
+    duration: "Ongoing",
     summary:
-      "The site you are reading, and the operating system behind it: a typed content registry that refuses to publish thin pages, an intake that saves every brief before notifying anyone, a CRM with provenance-labeled qualification, versioned proposals behind approval, and a tenant-isolated client portal for delivery.",
+      "The site you are reading and the system behind it. Every brief sent here is saved before anyone is notified, a person approves each proposal, and clients follow the work in a portal of their own.",
     metaDescription:
-      "How this site and its operating system are built: Next.js 16, a content publish gate, a saved-first intake, CRM, versioned proposals and a tenant-isolated client portal.",
+      "How this site and the system behind it are built: a client portal, an intake that saves every brief first, sales records and proposals a person approves.",
     challenge:
-      "A studio that sells software, automation and growth work should be able to show its own. We wanted a site where the structure enforces the rules we would set for a client: no thin pages, no unlabeled example data, no form that quietly loses a lead, and accessibility checked by tests rather than by eye. This page describes what is in the source, and every claim on it points to a file you could read. It makes no claim about traffic, rankings or revenue.",
+      "A studio that sells software, automation and growth work should be able to show its own. So we built this for ourselves, to the rules we would set for a client: no inquiry goes missing, no example is passed off as a result, and accessibility is tested. This page describes how the system works. It makes no claim about traffic, rankings or revenue.",
     approach: [
       {
-        step: "Model the content",
-        detail:
-          "Every search-facing page is typed data, not hand-written markup. One registry decides what is published and where it lives, and the routes, hubs, sitemap and tests all read from it, so a page is either fully live or not there at all.",
+        step: "Save first",
+        detail: "Every brief is saved, then sent to the team. If a notification fails, the brief is still there, and the visitor is told what happened.",
       },
       {
-        step: "Gate what publishes",
-        detail:
-          "A quality gate runs over each page before it can render: a word minimum per page type, a meta title of at most 60 characters, a description between 110 and 165, at least three FAQs on commercial pages, and stricter rules for answers and research.",
+        step: "Check before publishing",
+        detail: "Each page passes an automatic check for missing text and unanswered questions before it can be shown, and tests confirm that its links work. One that fails is not shown, linked or listed.",
       },
       {
-        step: "Show the work, labeled",
-        detail:
-          "The automation theater replays example flows across recreated screens of third-party tools. Every value on screen is marked as an example, playback stops when it scrolls out of view, and with reduced motion each flow is shown complete and still.",
+        step: "Label every example",
+        detail: "Demonstrations run on made-up data and say so. They stop when they scroll out of view, and stand still for people who ask for less motion.",
       },
       {
-        step: "Fail honestly",
-        detail:
-          "The project intake validates each field, delivers to a webhook, an email provider or both, and tells the visitor to email directly when no delivery is configured or every delivery fails, instead of showing a success it didn’t earn.",
-      },
-      {
-        step: "Test it in a browser",
-        detail:
-          "Playwright suites load every sitemap route, run axe accessibility audits on the home page, interior routes and the portal, and enforce the content rules: no broken related links, no near-duplicate pages, no invented statistics.",
+        step: "Test it like a visitor",
+        detail: "Automated tests open every page in a browser, on a desk and on a phone, and check it for accessibility, broken links and made-up statistics.",
       },
     ],
     system: [
       {
-        name: "Content registry",
-        detail: "One typed list of every service, industry, comparison, guide and answer page, with related links resolved against what is actually live.",
-      },
-      {
-        name: "Publish gate",
-        detail: "Word minimums by page type, meta length limits, FAQ counts and methodology checks for research. A page that fails is not rendered, linked or listed.",
-      },
-      {
-        name: "Automation theater",
-        detail: "Example flows replayed step by step across recreated app screens, with the moments a model decides and a person approves shown in place.",
+        name: "Client portal",
+        detail: "Onboarding, approvals, deliverables, files and messages in one place. Each account sees only its own company, and the server enforces it.",
       },
       {
         name: "Project intake",
-        detail: "A guided brief posted to an API route with server-side validation, a honeypot, webhook and email delivery, and distinct errors for misconfiguration and failed delivery.",
+        detail: "A guided brief that is saved before anyone is notified. Every answer is checked again on the server.",
       },
       {
-        name: "Commercial operating system",
-        detail: "Companies, contacts and opportunities with stage entry checks, qualification that labels every fact provided, verified, inferred or unknown, a bounded public-website audit, and proposals that are versioned, approved under an authority policy and shared by expiring link.",
+        name: "Sales records",
+        detail: "Companies, contacts and opportunities. Every fact about a prospect is marked as provided, verified, inferred or unknown.",
       },
       {
-        name: "Client portal",
-        detail: "Each account sees only its own company: onboarding, approvals, deliverables, files and messages, enforced on the server. A separate public demo runs on fixture data, is marked as demo data on every screen and is never indexed.",
+        name: "Proposals",
+        detail: "Each version is kept, a person approves it before it leaves, and the client opens it through a link that expires.",
       },
       {
-        name: "Account security",
-        detail: "Hashed sessions, scrypt passwords, single-use reset links, required two-step verification for privileged roles, and a fetcher for prospect websites that checks every address it connects to.",
+        name: "Accounts",
+        detail: "Two-step verification is required for people with wide access, and a password reset link works once.",
       },
       {
-        name: "Regression suite",
-        detail: "Playwright end-to-end tests with axe audits, a reduced-motion check on the portal and a phone-width check for sideways overflow.",
+        name: "Content library",
+        detail: "Every service, industry, comparison, guide and answer comes from one list, so a page is either complete and linked or not there at all.",
+      },
+      {
+        name: "Automation examples",
+        detail: "Example flows replayed step by step across the tools they connect, showing where a model decides and where a person approves.",
       },
     ],
     signals: [
-      "Every authored page clears the publish gate",
-      "Every related link resolves to a live page",
-      "No two pages are near-duplicates",
-      "No serious or critical axe violations",
-      "Every sitemap route renders without errors",
-      "Portal screens are marked as demo data and not indexed",
+      "Every link leads to a live page",
+      "Example figures are labeled as examples",
+      "Accessibility tests find no serious problem",
+      "The page fits a phone without sliding sideways",
+      "No two pages say the same thing",
       "One client can never read another client’s records",
       "Test records never count toward revenue or reports",
     ],
@@ -343,7 +329,7 @@ export const allWork: WorkItem[] = [
       { claim: "A typed registry decides what is published", support: "Source in this repository", ref: "src/seo/registry.ts" },
       { claim: "A quality gate with word, meta and FAQ checks", support: "Source in this repository", ref: "src/seo/quality.ts" },
       { claim: "Example flows replayed across recreated app screens", support: "Source in this repository", ref: "src/components/flows · src/content/flows.ts" },
-      { claim: "Intake delivery by webhook or email, with honest failure states", support: "Source in this repository", ref: "src/app/api/inquiry/route.ts" },
+      { claim: "Every brief is saved before anyone is notified, and a failure is told to the visitor", support: "Source in this repository", ref: "src/app/api/inquiry/route.ts" },
       { claim: "A client portal on fixture data, marked as demo and not indexed", support: "Source in this repository", ref: "src/app/portal · src/components/portal · src/portal/source" },
       { claim: "Commercial lifecycle: CRM, qualification, audit, proposals, agreements, onboarding", support: "Source and domain tests in this repository", ref: "src/server · tests/domain/lifecycle.cjs" },
       { claim: "Tenant isolation, MFA, recovery and SSRF protection", support: "Test suites in this repository", ref: "e2e/security.spec.ts · tests/domain/account-security.cjs · tests/domain/ssrf.cjs" },
@@ -421,8 +407,8 @@ export const allWork: WorkItem[] = [
     published: true,
     title: "The Operating Layer",
     archetype: "Services firm or marketplace running on manual operations",
-    engagement: "Automation + AI + Intelligence",
-    disciplines: ["Automation", "AI", "Analytics", "Intelligence"],
+    engagement: "Automation + AI + Analytics",
+    disciplines: ["Automation", "AI", "Analytics"],
     summary:
       "For companies whose growth is capped by manual work. We design the workflows, AI systems and dashboards that take the routine steps off the team.",
     challenge:

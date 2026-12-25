@@ -110,15 +110,11 @@
 .rules dd {
   margin: 0.9rem 0 0;
 }
+/* The reason stands under its sentence, in from the edge. */
 @media (min-width: 53.75em) {
-  .rules > div {
-    display: grid;
-    grid-template-columns: minmax(0, 8fr) minmax(0, 4fr);
-    column-gap: var(--gap);
-    align-items: end;
-  }
   .rules dd {
-    margin: 0 0 0.35rem;
+    max-width: 34em;
+    margin: 1.1rem 0 0 calc((100% + var(--gap)) * 5 / 12);
   }
 }
 

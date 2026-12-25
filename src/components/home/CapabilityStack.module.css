@@ -1,13 +1,13 @@
 /*
- * Six questions at the right, the picture of the chosen one at the left edge
- * of the page, its work underneath. A phone opens each question in place.
+ * Six groups at the right, the picture of the chosen one at the left edge
+ * of the page, its work underneath. A phone opens each group in place.
  */
 .stack {
   --edge-in: max(var(--edge), (100vw - var(--wide)) / 2);
   margin-top: clamp(1.75rem, 1.2rem + 2vw, 3.25rem);
 }
 
-/* ---- The questions ------------------------------------------------------- */
+/* ---- The groups ---------------------------------------------------------- */
 .row {
   position: relative;
 }
@@ -20,15 +20,15 @@
   cursor: pointer;
   transition: color var(--m-interface) var(--e-fade);
 }
-.question {
+.name {
   display: block;
-  font-size: clamp(1.625rem, 1.15rem + 1.5vw, 2.5rem);
+  font-size: clamp(1.75rem, 1.2rem + 1.7vw, 2.875rem);
   font-weight: 500;
   line-height: 1.1;
   letter-spacing: -0.034em;
   text-wrap: balance;
 }
-.name {
+.about {
   display: block;
   margin-top: 0.3rem;
   font-size: var(--t-body);
@@ -116,7 +116,7 @@
     display: grid;
     grid-template-rows: 0fr;
   }
-  /* A question opens in its own time and closes at once: the one under the finger stays there (CapabilityStack, choose). */
+  /* A group opens in its own time and closes at once: the one under the finger stays there (CapabilityStack, choose). */
   .row[data-active] .inline {
     grid-template-rows: 1fr;
     transition: grid-template-rows 520ms var(--e-settle);

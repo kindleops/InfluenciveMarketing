@@ -9,7 +9,7 @@ import { capabilityLayers } from "@/content/capabilities";
 import styles from "./CapabilityStack.module.css";
 
 /**
- * The six questions, one open at a time: the picture that stands for it, what
+ * The six groups, one open at a time: the picture that stands for it, what
  * each kind of work is, and what you hold at the end. Beside the list on a
  * desktop; on a phone the list itself opens in place.
  */
@@ -66,8 +66,7 @@ export function CapabilityStack({ pictures }: { pictures: Record<string, Plate |
                   if (e.pointerType === "mouse") setActive(i);
                 }}
               >
-                <span className={styles.question}>{l.question}</span>{" "}
-                <span className={styles.name}>{l.layer}</span>
+                <span className={styles.name}>{l.layer}</span> <span className={styles.about}>{l.question}</span>
               </button>
 
               {/* Mobile: detail expands inline under the active row. Without

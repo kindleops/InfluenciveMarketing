@@ -26,14 +26,18 @@
   position: absolute;
   inset: -100vh -100vw;
 }
-.photo,
-.house,
+/* What stands in the scene comes a little closer under the pointer. A window or a phone grows from the edge that cuts it. */
 .window,
+.portal,
 .phones {
+  transform-origin: 100% 100%;
   transition: scale 1.1s var(--e-settle);
 }
+.phones {
+  transform-origin: 50% 100%;
+}
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .scene:has(.see:hover) :is(.photo img, .house img) {
+  .scene:has(.see:hover) :is(.photo img, .house img, .window, .portal, .phones) {
     scale: 1.015;
   }
 }
@@ -221,6 +225,36 @@
     top: 13vw;
     left: 76.5vw;
     border-radius: 40px 0 0 0;
+  }
+}
+
+/* ---- This website: the side a client signs in to -------------------------------------------------------- */
+.scene[data-work="this-website"] {
+  background: linear-gradient(176deg, #e4e0f7, #c3bfec 60%, #f0c9b4);
+}
+.portal {
+  border-radius: 14px 0 0 0;
+  background: #0b0b0f;
+  box-shadow:
+    0 0 0 1px rgb(26 24 60 / 0.4),
+    0 60px 120px -30px rgb(40 34 100 / 0.7);
+}
+@media (max-width: 53.6875em) {
+  .portal {
+    margin: 2rem 0 0 var(--edge);
+  }
+}
+@media (min-width: 53.75em) {
+  .scene[data-work="this-website"] .words {
+    padding-top: clamp(3rem, 5.4vw, 6rem);
+  }
+  .scene[data-work="this-website"] .words p {
+    max-width: 36em;
+  }
+  .scene > .portal {
+    width: auto;
+    margin: clamp(2rem, 3.4vw, 4rem) 0 0 max(var(--edge), (100vw - var(--wide)) / 2);
+    aspect-ratio: 2320 / 1180;
   }
 }
 

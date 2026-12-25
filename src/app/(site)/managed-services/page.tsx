@@ -23,13 +23,13 @@ const TRAIL = [
   { name: "Managed services", path: "/managed-services" },
 ];
 const TITLE = "Managed services for everything we build";
-const LEAD = "Most of what we build keeps earning only if someone watches it. These fourteen services do the watching.";
+const LEAD = "Software, automations and campaigns need someone looking after them once they are live. These fourteen services do that.";
 const START = "/start?from=managed-services";
 
 const RULES = [
   "Nothing changes in your systems outside the agreed process, and anything outbound or binding waits for a person.",
   "What is monitored, how fast a problem gets a response, the term and the price are written into your agreement before work starts.",
-  "Every month ends with a short written report: what happened, what changed, what is next.",
+  "The monthly report is short: what happened, what changed, what is next.",
   "Reports, approvals and invoices sit in your private client workspace.",
 ];
 
@@ -85,7 +85,7 @@ export default function ManagedServices() {
         </div>
       </Room>
 
-      <Close title="Something already built that needs looking after?" lead="Tell us what it is and how it runs today. We will say what we would watch first." href={START}>
+      <Close title="Hand over something already built" lead="Tell us what it is and how it runs today. We will say what we would watch first." href={START}>
         <Link href="/architect" className={o.link}>
           Plan it with Project Architect
         </Link>

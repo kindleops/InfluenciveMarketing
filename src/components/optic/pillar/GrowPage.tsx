@@ -1,12 +1,13 @@
 import { PILLAR_PAGES } from "@/content/pillars";
+import { Fold } from "../Fold";
 import { Optic, Room } from "../Optic";
 import o from "../optic.module.css";
 import { Asks, Last, PillarLd, Scene, service, stages, StageText, step, Talk, Together, Way } from "./parts";
 import s from "./grow.module.css";
 
 /*
- * Grow. Six disciplines, so the pictures are cut like a street at night:
- * wide, narrow, a morning in between. The project runs along one arc, the
+ * Grow. Six disciplines, so the pictures are cut like a street at night, and
+ * two of them are mornings, each on a row of its own. The project runs along one arc, the
  * outermost ring of the lens the page opens with.
  */
 export function GrowPage() {
@@ -16,23 +17,6 @@ export function GrowPage() {
       <PillarLd id="grow" />
       <Optic>
         <Way id="grow" still="grow-lens" alt="The lens of a lighthouse, close: rings of glass prisms in a brass frame with a warm lamp behind them. Engraved around the frame: found, chose, stayed, returned." note="Found, chose, stayed, returned: engraved around the lens, the way a customer takes." />
-
-        <Room ground="porcelain" id="what" tight aria-labelledby="scope-title">
-          <div className={o.wrap}>
-            <h2 id="scope-title" className={o.title}>
-              What Grow covers
-            </h2>
-            <ul role="list" className={s.covers}>
-              {copy.covers.map((c) => (
-                <li key={c.title}>
-                  <h3 className={o.headline}>{c.title}</h3>
-                  <p className={o.body}>{c.text}</p>
-                </li>
-              ))}
-            </ul>
-            <p className={`${o.lede} ${s.footing}`}>{copy.footing}</p>
-          </div>
-        </Room>
 
         <Room bleed id="services" aria-labelledby="services-title">
           <div className={s.first}>
@@ -45,11 +29,25 @@ export function GrowPage() {
             <Scene of={service("grow", "paid-media", "paid-lightbox", "How we run paid media")} className={s.poster} />
             <Scene of={service("grow", "local-seo", "local-town", "How we work on local search")} className={s.town} />
           </div>
-          <div className={s.morning}>
-            <Scene of={service("grow", "cro", "cro-crowd", "How we test and improve pages")} className={s.crowd} ground="porcelain" />
-            <Scene of={service("grow", "marketing-automation", "automation-pigeonholes", "How we set up the follow-up")} className={s.holes} ground="porcelain" />
+          <Scene of={service("grow", "cro", "cro-crowd", "How we test and improve pages")} className={`${s.whole} ${s.crowd}`} ground="porcelain" />
+          <Scene of={service("grow", "marketing-analytics", "analytics-prism", "How we measure marketing")} className={`${s.whole} ${s.prism}`} />
+          <Scene of={service("grow", "marketing-automation", "automation-pigeonholes", "How we set up the follow-up")} className={`${s.whole} ${s.holes}`} ground="porcelain" />
+        </Room>
+
+        <Room id="what" tight aria-labelledby="covers-title">
+          <div className={o.wrap}>
+            <Fold id="covers" title="What Grow covers" className={o.title} bare>
+              <ul role="list" className={s.covers}>
+                {copy.covers.map((c) => (
+                  <li key={c.title}>
+                    <h3 className={o.title}>{c.title}</h3>
+                    <p className={o.body}>{c.text}</p>
+                  </li>
+                ))}
+              </ul>
+              <p className={`${o.lede} ${s.footing}`}>{copy.footing}</p>
+            </Fold>
           </div>
-          <Scene of={service("grow", "marketing-analytics", "analytics-prism", "How we measure marketing")} className={s.prism} />
         </Room>
 
         <Room ground="porcelain" id="process" tight aria-labelledby="process-title" className={s.process}>
@@ -81,7 +79,7 @@ export function GrowPage() {
           <Asks id="grow" set="under" />
         </Room>
 
-        <Last id="grow" title="What would you like to be found for?" sun={56} />
+        <Last id="grow" title="Start with what you want to be found for" sun={56} />
       </Optic>
     </>
   );

@@ -1,0 +1,194 @@
+/* The four concepts on /work (Shelf.tsx): two rows from edge to edge, cut unevenly. */
+.shelf {
+  display: grid;
+  gap: clamp(2.75rem, 2rem + 2.4vw, 4.5rem) 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.shelf > li {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+.piece {
+  position: relative;
+  height: clamp(19rem, 34vw, 33rem);
+  overflow: hidden;
+}
+.words {
+  padding: 1.35rem var(--edge) 0;
+}
+.words p {
+  max-width: 32em;
+  margin-top: 0.45rem;
+}
+.words a {
+  text-decoration: underline transparent 1px;
+  text-underline-offset: 0.16em;
+  transition: text-decoration-color var(--m-micro) var(--e-fade);
+}
+.words a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+.shelf > li:hover a {
+  text-decoration-color: color-mix(in oklab, currentColor 50%, transparent);
+}
+
+/* ---- One sentence, on the site and in the ad ---------------------------------- */
+.places {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 4fr);
+  height: 100%;
+}
+.places p {
+  margin: 0;
+  padding: clamp(1.4rem, 2.8vw, 3rem) clamp(1.1rem, 2vw, 2rem);
+  font-weight: 510;
+  letter-spacing: -0.045em;
+  line-height: 1;
+  text-wrap: balance;
+}
+.places p:first-child {
+  padding-left: var(--from);
+  color: #f1f0fb;
+  background: linear-gradient(150deg, #2e36a0, #1c1f55 70%, #17193f);
+  font-size: clamp(2rem, 0.9rem + 4.1vw, 5.25rem);
+}
+.places p:last-child {
+  align-content: end;
+  color: #2b1420;
+  background: linear-gradient(165deg, #fbdcb8, #f3ae92);
+  font-size: clamp(1.25rem, 0.8rem + 1.5vw, 2.25rem);
+}
+
+/* ---- Orders, counted once and twice ------------------------------------------- */
+[data-piece="the-growth-engine"] .piece {
+  background: #0a0a0f;
+}
+.tracks {
+  display: grid;
+  grid-auto-rows: 1fr;
+  gap: clamp(1rem, 1.8vw, 1.75rem);
+  height: 100%;
+  padding: clamp(1.6rem, 3vw, 3.25rem) 0;
+}
+.tracks svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.tracks rect {
+  fill: rgb(200 204 255 / 0.13);
+}
+.tracks rect[data-on] {
+  fill: rgb(196 200 255);
+}
+.tracks rect[data-twice] {
+  fill: rgb(246 164 124);
+}
+
+/* ---- Requests, and the ones that wait for a person ------------------------------ */
+.requests {
+  display: grid;
+  grid-auto-rows: 1fr;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  color: #111118;
+  background: #fff;
+  list-style: none;
+}
+.requests li {
+  display: flex;
+  flex-wrap: wrap;
+  align-content: center;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0 1.5rem;
+  padding-inline: var(--from) clamp(1.1rem, 2vw, 2rem);
+  border-top: 1px solid rgb(17 17 34 / 0.1);
+  font-size: clamp(1.125rem, 0.85rem + 1.1vw, 1.875rem);
+  font-weight: 500;
+  letter-spacing: -0.032em;
+  line-height: 1.15;
+}
+.requests li:first-child {
+  border: 0;
+}
+.requests li[data-waits] {
+  border-color: transparent;
+  color: #3f1c10;
+  background: linear-gradient(90deg, #f6bb9d, #fbdcba);
+}
+.requests span {
+  flex-basis: 100%;
+  font-size: var(--t-body);
+  font-weight: 400;
+  letter-spacing: -0.006em;
+}
+
+/* ---- Fourteen buttons ------------------------------------------------------------ */
+[data-piece="the-product-surface"] .piece {
+  color: #16161c;
+  background: #dfdfe6;
+}
+.piece > .wall {
+  height: 100%;
+  min-height: 0;
+  padding: 1rem;
+  gap: clamp(0.8rem, 1.4vw, 1.6rem) clamp(0.7rem, 1.6vw, 1.75rem);
+}
+.piece > .wall span {
+  font-size: clamp(0.9375rem, 0.7rem + 0.72vw, 1.375rem);
+}
+
+@media (min-width: 40em) {
+  .piece > .wall {
+    padding-inline: clamp(1rem, 9%, 6.5rem);
+  }
+}
+@media (max-width: 23.4375em) {
+  .piece > .wall {
+    gap: 0.65rem 0.6rem;
+  }
+  .piece > .wall span {
+    font-size: 0.8125rem;
+  }
+}
+
+.shelf {
+  --from: var(--edge);
+}
+@media (min-width: 53.75em) {
+  .shelf {
+    --from: max(var(--edge), (100vw - var(--wide)) / 2);
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+  }
+  .shelf > li:nth-child(4n + 1),
+  .shelf > li:nth-child(4n) {
+    grid-column: span 7;
+  }
+  .shelf > li:nth-child(4n + 2),
+  .shelf > li:nth-child(4n + 3) {
+    grid-column: span 5;
+  }
+  .shelf > li:nth-child(odd) .words {
+    padding-left: var(--from);
+  }
+  .shelf > li:nth-child(even) .words {
+    padding-left: clamp(1.1rem, 2vw, 2rem);
+  }
+}
+@media (max-width: 53.6875em) {
+  .piece {
+    height: clamp(17rem, 72vw, 28rem);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .words a {
+    transition: none;
+  }
+}

@@ -4,6 +4,7 @@ import { Close, Optic, Room, type Ground } from "../Optic";
 import o from "../optic.module.css";
 import { Buttons } from "./Buttons";
 import { Claims } from "./Claims";
+import { Plus } from "../Plus";
 import { Next, Words, cx, plan } from "./parts";
 import { Sentence } from "./Sentence";
 import { Threshold } from "./Threshold";
@@ -20,6 +21,8 @@ type Scene = {
   scene: ReactNode;
   title: string;
   says: string;
+  /** The example is the title: the name and the reason stand in the corner above it. */
+  corner?: boolean;
   lead: string;
   /** How the approach is set: along one line, or as rows. */
   steps: "line" | "rows";
@@ -30,10 +33,11 @@ type Scene = {
 const SCENES: Record<string, Scene> = {
   "the-relaunch": {
     ground: "porcelain",
-    title: "One sentence, wherever a buyer meets it",
-    says: "Rewrite it. The website, the sales deck and the ad take it from the same place.",
+    title: "Rewrite the sentence. The website, the sales deck and the ad take it from the same place.",
+    says: "",
+    corner: true,
     lead: "For companies whose product has outgrown its brand. We rebuild positioning, identity and the marketing site as one system, so the story sales tells is the story the market sees.",
-    scene: <Sentence />,
+    scene: null,
     steps: "line",
     next: "A concept for companies that spend more to grow less. Measurement comes first, because the numbers disagree.",
     close: { title: "Tell us what your product has become", lead: "What it does now, who buys it, and what the old site still says about it.", sun: 28 },
@@ -78,15 +82,21 @@ export function Concept({ item }: { item: WorkItem }) {
   return (
     <Optic>
       <Room as="header" ground={c.ground} bleed className={s.open} data-daylight={c.ground === "porcelain" ? "" : undefined} data-concept={item.slug} aria-labelledby="page-title">
-        <Words item={item} className={cx(o.wrap, s.words)} size={o.display} lead={c.lead} note={`${WORK_KIND.concept.label}. No client is named and no result is claimed. The example below is made up.`} />
+        <Words item={item} className={cx(o.wrap, c.corner ? s.corner : s.words)} size={c.corner ? o.title : o.display} lead={c.lead} note={`${WORK_KIND.concept.label}. No client is named and no result is claimed. The example below is made up.`} />
         <section className={s.scene} aria-labelledby="scene-title">
-          <div className={cx(o.wrap, s.says)}>
-            <h2 id="scene-title" className={o.title}>
-              {c.title}
-            </h2>
-            <p className={o.body}>{c.says}</p>
-          </div>
-          {c.scene}
+          {c.corner ? (
+            <Sentence title={c.title} />
+          ) : (
+            <>
+              <div className={cx(o.wrap, s.says)}>
+                <h2 id="scene-title" className={o.title}>
+                  {c.title}
+                </h2>
+                <p className={o.body}>{c.says}</p>
+              </div>
+              {c.scene}
+            </>
+          )}
         </section>
       </Room>
 
@@ -117,43 +127,44 @@ export function Concept({ item }: { item: WorkItem }) {
               </li>
             ))}
           </ol>
+          <div className={s.more}>
+            <details className={o.ask}>
+              <summary>
+                The system we would build
+                <Plus />
+              </summary>
+              <dl>
+                {item.system.map((a) => (
+                  <div key={a.name}>
+                    <dt>{a.name}</dt>
+                    <dd>{a.detail}</dd>
+                  </div>
+                ))}
+              </dl>
+            </details>
+            <details className={o.ask}>
+              <summary>
+                How it would be measured
+                <Plus />
+              </summary>
+              <p>
+                {item.signals.map((x, i) => (i ? x.replace(/^[A-Z](?=[a-z])/, (m) => m.toLowerCase()) : x)).join(", ")}. Each one would be baselined before work begins and reported against throughout, so the system is judged on what it changes.
+              </p>
+            </details>
+            <details className={o.ask}>
+              <summary>
+                What supports this
+                <Plus />
+              </summary>
+              <p>
+                {proof?.claim}: {proof?.support.replace(/^An/, "an")}
+              </p>
+            </details>
+          </div>
         </div>
       </Room>
 
-      <Room ground={c.ground} tight aria-labelledby="system-title">
-        <div className={cx(o.wrap, s.plan)}>
-          <div className={s.system}>
-            <h2 id="system-title" className={o.headline}>
-              The system we would build
-            </h2>
-            <ul role="list">
-              {item.system.map((a) => (
-                <li key={a.name}>
-                  <h3 className={o.sub}>{a.name}</h3>
-                  <p>{a.detail}</p>
-                </li>
-              ))}
-            </ul>
-          </div>
-          <div className={s.measure}>
-            <h2 className={o.title}>How it would be measured</h2>
-            <p className={o.body}>Each signal would be baselined before work begins and reported against throughout, so the system is judged on what it changes.</p>
-            <ul role="list">
-              {item.signals.map((x) => (
-                <li key={x} className={o.sub}>
-                  {x}
-                </li>
-              ))}
-            </ul>
-            <h2 className={cx(o.sub, s.support)}>What supports this</h2>
-            <p className={o.small}>
-              {proof?.claim}: {proof?.support.replace(/^An/, "an")}
-            </p>
-          </div>
-        </div>
-      </Room>
-
-      <Next item={item} ground={other} line={c.next} />
+      <Next item={item} ground={c.ground} line={c.next} />
       <Close title={c.close.title} lead={c.close.lead} href="/start?from=work" sun={c.close.sun}>
         {plan}
       </Close>

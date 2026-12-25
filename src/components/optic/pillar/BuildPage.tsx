@@ -1,7 +1,6 @@
-import { PILLAR_PAGES } from "@/content/pillars";
-import { Optic, Room, Scope } from "../Optic";
+import { Optic, Room } from "../Optic";
 import o from "../optic.module.css";
-import { Asks, Last, PillarLd, Scene, service, stages, StageText, step, Talk, Together, Way } from "./parts";
+import { Asks, Covers, Last, PillarLd, Scene, service, stages, StageText, step, Talk, Together, Way } from "./parts";
 import s from "./build.module.css";
 
 /*
@@ -10,7 +9,6 @@ import s from "./build.module.css";
  * stair that ends as the ground the page stands on.
  */
 export function BuildPage() {
-  const copy = PILLAR_PAGES.build;
   return (
     <>
       <PillarLd id="build" />
@@ -31,10 +29,8 @@ export function BuildPage() {
           <Scene of={service("build", "web-design", "web-design-caret", "How we design sites")} className={s.type} />
         </Room>
 
-        <Room ground="porcelain" id="what" tight className={s.covers} aria-labelledby="scope-title">
-          <Scope title="What Build covers" areas={copy.covers}>
-            <p className={o.body}>{copy.footing}</p>
-          </Scope>
+        <Room ground="porcelain" id="what" tight className={s.covers} aria-labelledby="covers-title">
+          <Covers id="build" title="What Build covers" set="table" />
         </Room>
 
         <Room id="process" aria-labelledby="process-title" className={s.process}>
