@@ -36,7 +36,7 @@ const RULES = [
 /** The round: a watchman's clock, one month of it on a dial, then every service it covers. */
 export default function ManagedServices() {
   const photo = photograph("managed-watchclock");
-  const aside = { label: "Business systems", href: "/solutions" };
+  const aside = { label: "The systems", href: "/solutions" };
   return (
     <Optic>
       <JsonLd data={breadcrumbLd(TRAIL)} />

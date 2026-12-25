@@ -51,6 +51,8 @@ type OpeningProps = {
   shift?: number;
   /** Hundredths of its height it stands lower there. */
   drop?: number;
+  /** Hundredths of the tall frame that are bare above the object. */
+  rise?: number;
   /** Where the words stand beside the object. */
   place?: "middle" | "low" | "high";
   id?: string;
@@ -71,10 +73,10 @@ type OpeningProps = {
   className?: string;
 };
 
-export function Opening({ still, alt, light = "night", shift, drop, place = "middle", id = "page-title", title, measure = 11, long, lead, trail, href, action = "Start a project", aside, note, over, className }: OpeningProps) {
+export function Opening({ still, alt, light = "night", shift, drop, rise = 14, place = "middle", id = "page-title", title, measure = 11, long, lead, trail, href, action = "Start a project", aside, note, over, className }: OpeningProps) {
   return (
     <section className={`${o.room} ${s.opening}${className ? ` ${className}` : ""}`} data-ground={light === "morning" ? "porcelain" : "void"} data-light={light} data-place={place} data-daylight={light === "morning" ? "" : undefined} aria-labelledby={id}>
-      <div className={s.scene} style={shift || drop ? ({ "--shift": `${shift ?? 0}%`, "--drop": `${drop ?? 0}%` } as CSSProperties) : undefined}>
+      <div className={s.scene} style={{ "--shift": shift ? `${shift}%` : undefined, "--drop": drop ? `${drop}%` : undefined, "--rise": rise } as CSSProperties}>
         <Still still={still} alt={alt} first className={s.still} />
         {over}
       </div>

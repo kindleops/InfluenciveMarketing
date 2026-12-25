@@ -19,7 +19,7 @@ import type { Demo } from "./types";
 export const LOCAL_DEMOS: Record<string, Demo> = {
   /* A personal injury firm with two offices: the county grid, a careful review reply, then the consult in intake. */
   "local-seo/law-firms": {
-    tagline: "On the shortlist.",
+    film: "One law firm on the county map",
     label: "Local SEO demonstration: a law firm’s map visibility, its profile and a consultation in intake",
     identity: { mark: "V", name: "Vantreece & Orme", line: "Personal injury · Atlanta and Marietta", color: "#4a2f2a" },
     scenes: [
@@ -100,7 +100,7 @@ export const LOCAL_DEMOS: Record<string, Demo> = {
 
   /* A dental practice: categories that match the chairs, implants visible on the grid, then calls and bookings from the profile. */
   "local-seo/dental-medical-practices": {
-    tagline: "Checkups and implants.",
+    film: "A practice that shows up for implants",
     label: "Local SEO demonstration: a dental practice’s profile, implant visibility on the grid and profile performance",
     identity: { mark: "M", name: "Mirabeck Dental", line: "North Park, San Diego", color: "#2c6e8f" },
     scenes: [
@@ -194,7 +194,7 @@ export const LOCAL_DEMOS: Record<string, Demo> = {
 
   /* Fourteen auto service shops: one source of truth for location data, the grid for one market, then every location's actions. */
   "local-seo/multi-location": {
-    tagline: "Fourteen shops, one truth.",
+    film: "Fourteen shops kept current from one sheet",
     label: "Local SEO demonstration: an auto service chain’s location data, a market grid and performance by location",
     identity: { mark: "G", name: "Gearloft Auto Service", line: "14 shops across Texas", color: "#3d4a5c" },
     scenes: [
@@ -293,7 +293,7 @@ export const LOCAL_DEMOS: Record<string, Demo> = {
 
   /* A foundation repair contractor: a finished job published as a page, the service area it lifts, then the profile's calls. */
   "local-seo/home-services": {
-    tagline: "Before the paid lead.",
+    film: "A finished job becomes the next call",
     label: "Local SEO demonstration: a foundation contractor’s project page, its service area and profile performance",
     identity: { mark: "S", name: "Steadfoot Foundation Repair", line: "Kansas City metro", color: "#5a4632" },
     scenes: [

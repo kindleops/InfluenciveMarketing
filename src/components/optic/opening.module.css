@@ -159,11 +159,15 @@
     grid-area: 1 / 1;
     padding-top: calc(var(--header-h) + clamp(0.5rem, 2vw, 2.5rem));
   }
-  /* The upper fifth of the tall frame is its ground: the last lines may stand on it. */
+  .words > .title {
+    max-width: none;
+  }
+  /* The words stand on the bare upper part of the tall frame, and the object begins where they end. */
   .scene {
     grid-area: 2 / 1;
     aspect-ratio: 5 / 6;
-    margin-top: clamp(-9rem, -11vw, -2rem);
+    margin-top: calc(1.25rem - var(--rise) * 1.2vw);
+    mask-image: linear-gradient(transparent, #000 calc(var(--rise) * 0.8%));
   }
   .still img {
     transform-origin: 50% 70%;
@@ -174,11 +178,13 @@
 }
 /* An upright tablet has the width for a larger title than a phone's. */
 @media (min-width: 43.75em) and (max-width: 69.9375em) {
-  .title {
+  .words > .title {
     max-width: 14ch;
   }
+  /* The square cuts ten hundredths of the width from the frame's head. */
   .scene {
     aspect-ratio: 1 / 1;
+    margin-top: calc(1.5rem + 10vw - var(--rise) * 1.2vw);
   }
 }
 /* A phone on its side: words and picture stand beside each other. */

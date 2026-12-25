@@ -24,7 +24,7 @@ import type { Demo } from "./types";
 export const AI_DEMOS: Record<string, Demo> = {
   /* An estate planning firm: intake to cleared conflicts, the engagement letter drafted for review, then the matter record. */
   "ai-automation/law-firms": {
-    tagline: "Around the lawyering.",
+    film: "An estate plan inquiry becomes an open matter",
     label: "AI automation demonstration: an estate planning firm’s intake, a drafted engagement letter and the matter record",
     identity: { mark: "Q", name: "Quorrel Estate Law", line: "Portland, Oregon", color: "#3f3a5a" },
     scenes: [
@@ -117,7 +117,7 @@ export const AI_DEMOS: Record<string, Demo> = {
 
   /* A brokerage team: the lead answered mid-showing, the run behind that reply, then a nurture that follows the person. */
   "ai-automation/real-estate": {
-    tagline: "Answered mid-showing.",
+    film: "A buyer texts while the agent is showing a home",
     label: "AI automation demonstration: a brokerage team’s lead record and text thread, the run behind the first reply, and the nurture flow",
     identity: { mark: "O", name: "Orlinde Realty", line: "Charlotte, North Carolina", color: "#2e5a4c" },
     scenes: [
@@ -208,7 +208,7 @@ export const AI_DEMOS: Record<string, Demo> = {
 
   /* A dental office: a routine call handled, tomorrow's insurance checked tonight, then the schedule with its holes filled. */
   "ai-automation/dental-medical-practices": {
-    tagline: "Back to the patient.",
+    film: "What the front desk finds done by 8 AM",
     label: "AI automation demonstration: a dental office’s phone agent, overnight eligibility and tomorrow’s schedule",
     identity: { mark: "O", name: "Ovenden Dental", line: "Plano, Texas", color: "#2f6f8f" },
     scenes: [
@@ -308,7 +308,7 @@ export const AI_DEMOS: Record<string, Demo> = {
 
   /* An outdoor apparel store: an exchange handled inside policy, catalog gaps drafted, then the desk's queue. */
   "ai-automation/ecommerce": {
-    tagline: "The repeats, handled.",
+    film: "An exchange and a product page, both drafted",
     label: "AI automation demonstration: an outdoor store’s support desk, an exchange workflow and catalog drafts",
     identity: { mark: "F", name: "Fernwyke Outfitters", line: "fernwyke.example", color: "#4d5b3a" },
     scenes: [
@@ -382,7 +382,7 @@ export const AI_DEMOS: Record<string, Demo> = {
 
   /* An electrical contractor: the dispatch board filled while crews worked, an estimate followed up into a job, then an emergency routed after hours. */
   "ai-automation/home-services": {
-    tagline: "Answered from the job site.",
+    film: "Jobs booked while the crews are out",
     label: "AI automation demonstration: an electrician’s dispatch board, an estimate followed up into a job, and an after-hours emergency call",
     identity: { mark: "T", name: "Tarnby Electric", line: "Tampa and St. Petersburg", color: "#b45309" },
     scenes: [
@@ -496,7 +496,7 @@ export const AI_DEMOS: Record<string, Demo> = {
 
   /* A pediatric practice: overnight messages sorted for the nurses, a sick visit booked, then the day's schedule. */
   "ai-agent-development/healthcare": {
-    tagline: "Built to know its limits.",
+    film: "Overnight messages, sorted before the clinic opens",
     label: "AI agent demonstration: a pediatric practice’s overnight messages filed for the right people, a checkup moved by phone, and the day’s schedule",
     identity: { mark: "L", name: "Larkmoor Pediatrics", line: "Nashville, Tennessee", color: "#2f6d6a" },
     scenes: [

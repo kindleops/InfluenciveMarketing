@@ -67,7 +67,7 @@ const social = (nav = ["Planner", "Inbox", "Insights"]) => ({ name: "Meta Busine
 export const COMBOS_D: Record<string, Demo> = {
   /* A 22-room inn in wine country: the wedding page through the events team, a planner's search won, then direct bookings in analytics. */
   "seo/hospitality-luxury": {
-    tagline: "Booked direct.",
+    film: "A wedding page that brings direct bookings",
     label: "SEO demonstration: an inn’s wedding page in review with its events team, a results page and direct bookings from organic search",
     identity: { mark: "E", name: "Evenhallow Inn", line: "22 rooms · Healdsburg, California", color: "#5a4a32" },
     scenes: [
@@ -196,7 +196,7 @@ export const COMBOS_D: Record<string, Demo> = {
 
   /* A savings app: an explainer through compliance, a question answered and cited, then sign-ups followed to funded accounts. */
   "seo/fintech": {
-    tagline: "Cleared before it ranks.",
+    film: "A savings explainer, from compliance to search",
     label: "SEO demonstration: a savings app’s explainer in compliance review, a results page that cites it and funded accounts from organic search",
     identity: { mark: "Y", name: "Yardlow", line: "Savings app · yardlow.example", color: "#1f5a7a" },
     scenes: [
@@ -303,7 +303,7 @@ export const COMBOS_D: Record<string, Demo> = {
 
   /* A Sacramento brokerage: a listing Reel through fair housing and license checks, the DM it brings in, then a buyer in the CRM. */
   "social-media/real-estate": {
-    tagline: "Captions, cleared.",
+    film: "A listing Reel and the buyer who answered it",
     label: "Social media demonstration: a brokerage’s listing Reel through fair housing and license checks, a DM routed to the agent and the buyer in the CRM",
     identity: { mark: "Q", name: "Quaymont Realty", line: "Sacramento, California", color: "#2f4d6b" },
     scenes: [
@@ -458,7 +458,7 @@ export const COMBOS_D: Record<string, Demo> = {
 
   /* A family practice: a smile story held until the authorization is signed, a review answered without confirming a patient, then tomorrow's book. */
   "social-media/dental-medical-practices": {
-    tagline: "Consent first.",
+    film: "A smile story that waits for written consent",
     label: "Social media demonstration: a dental practice’s patient post held for HIPAA authorization, a review reply checked for privacy and new patients on tomorrow’s schedule",
     identity: { mark: "U", name: "Umberfield Dental", line: "Fort Collins, Colorado", color: "#2b6a6f" },
     scenes: [
@@ -615,7 +615,7 @@ export const COMBOS_D: Record<string, Demo> = {
 
   /* A Richmond brokerage: a past-client anniversary flow, a market report through broker review, then a reply that became a listing appointment. */
   "email-marketing/real-estate": {
-    tagline: "Remembered.",
+    film: "An anniversary email and the listing it starts",
     label: "Email demonstration: a brokerage’s past-client anniversary flow, a market report in broker review and a seller’s reply in the CRM",
     identity: { mark: "D", name: "Dovecraig Realty", line: "Richmond, Virginia", color: "#5a3d2e" },
     scenes: [

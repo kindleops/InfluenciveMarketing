@@ -75,7 +75,7 @@ export function AutomationPage() {
     lead: "Marketing automation and CRM rules that give each inquiry an owner, written so your whole team can read them.",
     trail: serviceTrail(SLUG),
     href: startHref(SLUG),
-    aside: { label: "Play last month again", href: "#demo" },
+    aside: { label: "See it run", href: "#demo" },
   };
 
   return (

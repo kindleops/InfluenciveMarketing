@@ -23,7 +23,7 @@ import type { Demo } from "./types";
 export const SEO_MORE: Record<string, Demo> = {
   /* AP automation software: decision-stage pages first, then the integration page that climbs, then pipeline in the CRM. */
   "seo/b2b-saas": {
-    tagline: "Found before the shortlist.",
+    film: "An integration page and the deal it starts",
     label: "SEO demonstration: a software company’s keyword map, a results page and the deal it sourced",
     identity: { mark: "T", name: "Tallyroot", line: "tallyroot.example", color: "#1f5f4a" },
     scenes: [
@@ -116,7 +116,7 @@ export const SEO_MORE: Record<string, Demo> = {
 
   /* Four clinics: provider pages reviewed by clinicians, then visibility on the map, then search performance by clinic page. */
   "seo/healthcare": {
-    tagline: "Accurate, then visible.",
+    film: "A provider page, reviewed by a clinician first",
     label: "SEO demonstration: a clinic group’s provider page, the map and Search Console",
     identity: { mark: "A", name: "Ashcombe Health", line: "Columbus, Ohio · four clinics", color: "#2f5d7c" },
     scenes: [
@@ -215,7 +215,7 @@ export const SEO_MORE: Record<string, Demo> = {
 
   /* A CPA firm: a practice page written by the partner who does the work, then page one, then the clicks that became inquiries. */
   "seo/professional-services": {
-    tagline: "Expertise, on the page.",
+    film: "A practice page, written with the partner",
     label: "SEO demonstration: a CPA firm’s practice page in review, a results page and Search Console",
     identity: { mark: "B", name: "Brask & Weller CPAs", line: "Denver and Boulder", color: "#3b3f6b" },
     scenes: [
@@ -307,7 +307,7 @@ export const SEO_MORE: Record<string, Demo> = {
 
   /* A plumber in three towns: town pages built from real jobs, a complete profile, then the dispatch board. */
   "seo/home-services": {
-    tagline: "Booked, not ranked.",
+    film: "A town page that puts jobs on the board",
     label: "SEO demonstration: a plumber’s town page, Business Profile and tomorrow’s dispatch board",
     identity: { mark: "D", name: "Dunmarra Plumbing", line: "Mesa, Chandler and Gilbert, Arizona", color: "#1d4e89" },
     scenes: [

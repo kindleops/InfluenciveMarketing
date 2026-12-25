@@ -1,189 +1,131 @@
-/* The growth pages' hero film: a graphite chrome that carries the client's
-   account and the tools the work runs in, over a canvas where each tool is
-   drawn as itself, light, on the dark page. The chrome is the page's night
-   with light on its top edge; its tools sit in the kit's groove and the open
-   one is the kit's bead (components/optic/controls.module.css). */
+/* The growth pages' film: the tools the work runs in, each drawn as itself, in
+   the light, across the whole width of a dark page. No window around it. */
 .stage {
   position: relative;
-  animation: arrive 600ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
-}
-@keyframes arrive {
-  from {
-    transform: translateY(12px);
-  }
+  display: grid;
+  min-width: 0;
 }
 
 .film {
   --f-ease: cubic-bezier(0.2, 0.7, 0.2, 1);
   position: relative;
-  display: flex;
-  flex-direction: column;
-  height: 560px;
-  border-radius: 20px;
+  display: grid;
+  grid-template: auto minmax(0, 1fr) / minmax(0, 1fr);
+  min-width: 0;
+  height: 600px;
   color: #1f1f1f;
-  background: #f5f5f6;
-  box-shadow:
-    inset 0 1px 0 rgb(255 255 255 / 0.7),
-    0 1px 1px rgb(0 0 0 / 0.35),
-    0 24px 60px -28px rgb(0 0 0 / 0.6),
-    28px 48px 90px -44px rgb(0 0 0 / 0.7);
   font-family: var(--font-sans);
   font-feature-settings: "tnum" 1, "cv11" 1;
 }
 
+/* Above the tool, on the page's own night: whose account it is, the three
+   tools as words under the line that fills while each one plays, and the
+   film's own control. */
 .bar {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
-  align-items: center;
-  gap: 16px;
-  min-height: 66px;
-  padding: 8px 12px 8px 18px;
-  border-radius: 20px 20px 0 0;
-  background: linear-gradient(180deg, #24242f, #15151f);
-  box-shadow: inset 0 1px 0 rgb(222 212 252 / 0.28);
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  align-items: start;
+  column-gap: clamp(20px, 2.4vw, 40px);
+  padding: 0 var(--inset, 16px) 18px;
   color: #f0f0f8;
 }
 .account {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  min-width: 0;
+  grid-column: 2;
+  grid-row: 1;
+  padding-top: 13px;
+  text-align: right;
 }
 .favicon {
-  display: grid;
-  place-items: center;
-  flex: none;
-  width: 28px;
-  height: 28px;
-  border-radius: 8px;
-  background: var(--tint);
-  font-size: 13px;
-  font-weight: 650;
-  color: #fff;
+  display: none;
 }
 .accountText {
   display: grid;
   min-width: 0;
-  line-height: 1.25;
+  line-height: 1.35;
 }
 .accountName {
-  font-size: 13px;
-  font-weight: 560;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  font-size: 15px;
+  font-weight: 530;
+  letter-spacing: -0.008em;
 }
 .accountHost {
-  font-size: 13px;
-  color: rgb(240 240 248 / 0.72);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  font-size: 15px;
+  color: rgb(240 240 248 / 0.66);
 }
 
-/* The tools: a groove, and the open one a bead of porcelain in it. */
 .tabs {
-  display: flex;
-  padding: 3px;
-  border-radius: 999px;
-  background: #0b0b11;
-  box-shadow:
-    inset 0 2px 5px rgb(0 0 0 / 0.7),
-    inset 0 -1px 0 rgb(222 212 252 / 0.16);
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(16px, 1.8vw, 28px);
+  grid-column: 1;
+  grid-row: 1;
+  max-width: 920px;
 }
 .tab {
   position: relative;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  min-width: 170px;
+  display: block;
   min-height: 46px;
-  padding: 5px 22px 8px 14px;
-  border-radius: 999px;
+  padding: 13px 0 0;
   text-align: left;
-  color: rgb(240 240 248 / 0.76);
-  transition:
-    background-color 200ms var(--f-ease),
-    color 200ms var(--f-ease);
+  color: rgb(240 240 248 / 0.66);
+  transition: color 200ms var(--f-ease);
   -webkit-tap-highlight-color: transparent;
 }
-.tab:hover {
-  color: #fff;
-}
+.tab:hover,
 .tab[aria-selected="true"] {
-  color: #17181c;
-  background: linear-gradient(180deg, #fff, #e9e8f2);
-  box-shadow:
-    inset 0 1px 0 #fff,
-    0 5px 14px -4px rgb(0 0 0 / 0.75);
+  color: #fff;
 }
 .tab:focus-visible {
   outline: 2px solid #cfcdfb;
-  outline-offset: 2px;
+  outline-offset: 6px;
+  border-radius: 2px;
 }
 .tabMark {
-  display: grid;
-  place-items: center;
-  flex: none;
-  width: 26px;
-  height: 26px;
-  border-radius: 50%;
-  background: #fff;
+  display: none;
 }
 .tabText {
   display: grid;
-  gap: 1px;
   min-width: 0;
+  line-height: 1.35;
 }
 .tabLabel {
-  font-size: 13px;
-  font-weight: 600;
+  font-size: 15px;
+  font-weight: 560;
+  letter-spacing: -0.008em;
   white-space: nowrap;
 }
 .short {
   display: none;
 }
 .tabCaption {
-  font-size: 13px;
+  font-size: 15px;
   white-space: nowrap;
-  opacity: 0.86;
-}
-.tab[aria-selected="true"] .tabCaption {
-  color: #55575e;
-  opacity: 1;
+  color: rgb(240 240 248 / 0.66);
 }
 .tabTrack {
   position: absolute;
-  left: 50px;
-  right: 24px;
-  bottom: 4px;
+  inset: 0 0 auto;
   height: 2px;
-  border-radius: 999px;
-  background: rgb(255 255 255 / 0.1);
+  background: rgb(222 212 252 / 0.2);
   overflow: hidden;
-}
-.tab[aria-selected="true"] .tabTrack {
-  background: rgb(0 0 0 / 0.07);
 }
 .tabTrack span {
   display: block;
   height: 100%;
-  background: #b9b6ee;
+  background: #f3f1fa;
   transform-origin: left;
   transition: transform 220ms var(--f-ease);
 }
-.tab[aria-selected="true"] .tabTrack span {
-  background: #303896;
-}
-.film[data-still] .tabTrack {
-  display: none;
+.film[data-still] .tab[aria-selected="true"] .tabTrack {
+  background: #f3f1fa;
 }
 
 .controls {
+  grid-column: 3;
+  grid-row: 1;
   display: flex;
   justify-content: flex-end;
-  align-items: center;
-  min-width: 0;
+  padding-top: 11px;
 }
 .play {
   display: grid;
@@ -192,27 +134,28 @@
   width: 44px;
   height: 44px;
   border-radius: 999px;
-  color: rgb(240 240 248 / 0.8);
+  color: rgb(240 240 248 / 0.86);
+  background: rgb(222 212 252 / 0.1);
   transition:
     background-color 180ms var(--f-ease),
     color 180ms var(--f-ease);
   -webkit-tap-highlight-color: transparent;
 }
 .play:hover {
-  background: rgb(255 255 255 / 0.08);
+  background: rgb(222 212 252 / 0.2);
   color: #fff;
 }
 .play:focus-visible {
   outline: 2px solid #cfcdfb;
-  outline-offset: -2px;
+  outline-offset: 2px;
 }
 
+/* The tool itself, from edge to edge and larger than life. */
 .canvas {
   position: relative;
-  flex: 1;
   min-height: 0;
   overflow: hidden;
-  border-radius: 0 0 20px 20px;
+  background: #f5f5f6;
 }
 .layer {
   position: absolute;
@@ -222,6 +165,21 @@
 }
 .layer[data-on] {
   visibility: visible;
+}
+@media (min-width: 80em) {
+  .layer {
+    zoom: 1.12;
+  }
+}
+@media (min-width: 100em) {
+  .layer {
+    zoom: 1.26;
+  }
+}
+@media (min-width: 118em) {
+  .layer {
+    zoom: 1.42;
+  }
 }
 
 /* The pointer: a person's hand on the controls, never a spotlight. */
@@ -251,31 +209,15 @@
   }
 }
 
-@media (max-width: 1239px) {
-  .tab {
-    min-width: 0;
-    padding-right: 12px;
-  }
-  .tabCaption {
+@media (max-width: 1099px) {
+  .account {
     display: none;
   }
-  .tab {
-    padding-top: 8px;
-    padding-bottom: 10px;
-  }
-  .tabTrack {
-    left: 24px;
-    right: 24px;
-    bottom: 3px;
+  .controls {
+    grid-column: 2;
   }
 }
-@media (max-width: 900px) {
-  .bar {
-    grid-template-columns: minmax(0, 1fr) auto auto;
-  }
-}
-
-/* Phone: the account and the play button share the top line; the tools take a row of their own. */
+/* A phone: three names in a row, and the film's control at the end of it. */
 @media (max-width: 640px) {
   .film {
     height: 540px;
@@ -284,36 +226,27 @@
     height: 584px;
   }
   .bar {
-    grid-template-columns: minmax(0, 1fr) auto;
-    grid-template-areas:
-      "account controls"
-      "tabs tabs";
-    gap: 2px 8px;
-    padding: 4px 4px 8px 12px;
-  }
-  .account {
-    grid-area: account;
-  }
-  .controls {
-    grid-area: controls;
+    column-gap: 8px;
+    padding-bottom: 6px;
   }
   .tabs {
-    grid-area: tabs;
-    justify-self: stretch;
-    margin-right: 8px;
+    gap: 10px;
   }
   .tab {
-    flex: 1;
-    justify-content: center;
-    gap: 7px;
-    padding: 8px 6px 10px;
-  }
-  .tabMark {
-    width: 22px;
-    height: 22px;
+    padding-top: 11px;
   }
   .tabLabel {
-    font-size: 13px;
+    font-size: 15px;
+  }
+  .tabCaption {
+    display: none;
+  }
+  .controls {
+    padding-top: 2px;
+    margin-right: -10px;
+  }
+  .play {
+    background: none;
   }
   .long {
     display: none;
@@ -326,22 +259,14 @@
   }
 }
 
-/* The narrowest phones: three tool names need the whole row, so the marks
-   step aside and each name keeps its own room. */
-@media (max-width: 360px) {
-  .tab {
-    min-width: 0;
-    padding-inline: 4px;
-  }
-  .tabMark {
-    display: none;
+@media (min-width: 60em) {
+  .film {
+    height: auto;
+    min-height: 560px;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .stage {
-    animation: none;
-  }
   .tabTrack span,
   .cursor {
     transition: none;

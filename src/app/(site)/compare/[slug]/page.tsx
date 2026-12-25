@@ -78,7 +78,7 @@ export default async function ComparePage({ params }: Props) {
       <JsonLd data={articleLd({ title: p.metaTitle, description: p.metaDescription, path, published: p.updated, updated: p.updated })} />
       <JsonLd data={breadcrumbLd([{ name: "Home", path: "/" }, ...trail])} />
       <Page hour="nightfall">
-        <Hero crumbs={trail} title={p.hero.title} lead={p.hero.lead} primary={{ label: "See the comparison", href: "#compare" }} secondary={{ label: "Skip to our view", href: "#verdict" }} photo={decisionStill("compare", p.slug)}>
+        <Hero crumbs={trail} title={p.hero.title} lead={p.hero.lead} primary={{ label: "See the comparison", href: "#compare" }} secondary={{ label: "Skip to our view", href: "#verdict" }} film={demo.film} photo={decisionStill("compare", p.slug)}>
           <Stage id="demo" scenes={demo.scenes} label={demo.label} />
         </Hero>
 

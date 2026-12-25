@@ -11,10 +11,8 @@ export const solutionPages: SolutionPage[] = [
     secondaryQueries: ["website redesign services", "website redesign company", "b2b website redesign", "redesign website without losing seo"],
     updated: "2026-12-25",
     hero: {
-      eyebrow: "Website Redesign",
-      title: ["A new site should do more", "than look newer."],
-      lead:
-        "Most redesigns change the surface and keep the problems. We start from what the site needs to do for buyers, for search and for the team that runs it, and design from there. The migration is planned long before launch day.",
+      title: "A new site should do more than look newer",
+      lead: "We start from what the site has to do for buyers, for search and for the team that runs it. The move from the old site is planned long before launch day.",
     },
     outcome:
       "A site that explains your business to the people you want and converts the traffic it already gets, launched with a plan to keep the search visibility you’ve earned. Your own team can update it without a developer ticket for every change. The redesign is judged after launch on qualified conversions and organic performance against the old site, not on how the homepage looked in the final review. Behind it sits a design system and a set of templates that let the site keep improving, so the next redesign is a long way off.",
@@ -111,10 +109,8 @@ export const solutionPages: SolutionPage[] = [
     secondaryQueries: ["rebranding services", "brand refresh agency", "corporate rebrand", "b2b rebranding agency"],
     updated: "2026-12-25",
     hero: {
-      eyebrow: "Rebrand",
-      title: ["Change what people understand,", "as well as what they see."],
-      lead:
-        "A rebrand works when it resolves a real mismatch between what the company has become and how it’s perceived. We start with positioning, design an identity that expresses it, and plan the rollout so the change lands everywhere at once.",
+      title: "Change what people understand, as well as what they see",
+      lead: "A rebrand should close the gap between what the company has become and how people see it. We settle the positioning first, then the identity, then the rollout.",
     },
     outcome:
       "A brand that says clearly who you serve, what you do differently and why it matters, in a verbal and visual identity your teams can apply without guessing. It launches in a coordinated rollout across the website, product, sales material and channels, with the recognition and search equity you’ve already built carried forward rather than thrown away. Internally, people can explain the company the same way, and customers hear one story whoever they talk to.",
@@ -211,10 +207,8 @@ export const solutionPages: SolutionPage[] = [
     secondaryQueries: ["b2b lead generation services", "b2b demand generation agency", "lead generation company", "b2b pipeline generation"],
     updated: "2026-12-25",
     hero: {
-      eyebrow: "Lead Generation",
-      title: ["Fewer leads that go nowhere.", "More that become pipeline."],
-      lead:
-        "Lead volume is easy to inflate and hard to turn into revenue. We build lead generation around the accounts that can buy, the moments they’re ready to talk and a handoff to sales that doesn’t waste their interest.",
+      title: "Leads your sales team wants to call",
+      lead: "We build around the accounts that can buy, the moment they’re ready to talk, and a handoff to sales that doesn’t waste their interest.",
     },
     outcome:
       "Inquiries from companies that match your ideal customer profile, reaching sales quickly and with enough context for a useful first conversation. Reporting shows which programs create opportunities and revenue, not just form fills, so spend and effort move toward what produces pipeline and away from what only produces volume. Marketing and sales work from one set of definitions, so an argument about lead quality has something to settle it.",
@@ -314,10 +308,8 @@ export const solutionPages: SolutionPage[] = [
     secondaryQueries: ["how to lower cac", "lower customer acquisition cost", "reduce cac", "improve marketing efficiency"],
     updated: "2026-12-25",
     hero: {
-      eyebrow: "Lower Acquisition Cost",
-      title: ["Spend less per customer.", "Without starving growth."],
-      lead:
-        "Cutting budget is the fastest way to lower acquisition cost for a quarter and the surest way to stall growth after it. We find where acquisition is wasteful, fix the conversion and measurement problems underneath, and rebalance toward sources that keep working.",
+      title: "Spend less to win each new customer",
+      lead: "Cutting the budget lowers the cost for a quarter and slows growth after it. We find the waste, fix what stops buyers converting, and move money to what keeps working.",
     },
     outcome:
       "A lower, steadier cost to acquire a customer, measured as one blended figure across channels and set against what those customers are worth. You see clearly which spend is incremental, which pages and steps leak, and which channels are over-credited. Growth continues because the savings come from removing waste and converting better, not from switching off the programs that create demand. Finance and marketing agree on the number, so budget conversations start from the same place.",
@@ -414,10 +406,8 @@ export const solutionPages: SolutionPage[] = [
     secondaryQueries: ["marketing attribution consultant", "multi-touch attribution services", "attribution modeling", "marketing measurement agency"],
     updated: "2026-12-25",
     hero: {
-      eyebrow: "Marketing Attribution",
-      title: ["Know what’s working.", "Well enough to move budget."],
-      lead:
-        "No attribution model is true. Some are useful. We build measurement that combines clean tracking, CRM data and controlled tests, and turn it into decisions about where the next dollar goes.",
+      title: "Know which marketing brings in the sale",
+      lead: "We combine clean tracking, CRM data and controlled tests, and turn them into decisions about where the next dollar goes.",
     },
     outcome:
       "A measurement setup the leadership team trusts: consistent tracking across site, product and CRM; an attribution view that fits your sales motion; periodic incrementality tests that check what the model claims; and a regular review where budget moves on the evidence. Marketing, sales and finance look at the same numbers and argue about strategy instead of data. Where the numbers are uncertain, the reporting says so rather than hiding it.",
@@ -518,10 +508,8 @@ export const solutionPages: SolutionPage[] = [
     secondaryQueries: ["go to market strategy agency", "gtm strategy consulting", "go to market plan", "b2b go to market strategy"],
     updated: "2026-09-29",
     hero: {
-      eyebrow: "Go-to-Market Strategy",
-      title: ["A plan your teams can run", "from the first week."],
-      lead:
-        "Launching a product, entering a market or moving into a new segment forces decisions about who to sell to, what to say, how to price and which channels to use. We help you make those decisions with evidence, then turn them into a plan marketing and sales can execute.",
+      title: "A plan your teams can run from the first week",
+      lead: "Who to sell to, what to say, how to price and which channels to use. We help you decide with evidence, then write the plan marketing and sales work from.",
     },
     outcome:
       "A go-to-market plan built on clear choices: the segment and buyer you’re targeting first, the positioning that wins them, and the self-serve, sales-led or partner motion that fits how they buy. It also sets which channels to test and in what order, and the metrics that decide whether to scale, adjust or stop. Owners, timelines and budgets are attached, and the first programs are already live. When the market answers differently than expected, the plan has a mechanism for changing course.",

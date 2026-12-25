@@ -1,21 +1,17 @@
 import type { ReactNode } from "react";
 import { Opening } from "@/components/optic/Opening";
-import { Crumbs } from "@/components/optic/Optic";
+import { Crumbs, type Ground } from "@/components/optic/Optic";
 import o from "@/components/optic/optic.module.css";
 import type { Photograph } from "@/components/optic/stills";
 import { Button } from "@/components/ui/Button";
 import s from "./page.module.css";
-import { keepWhole, sentence } from "./words";
+import { keepWhole } from "./words";
 
 /*
- * The decision pages' opening: the page's words, then its film. The words
- * stand together (headline, deck, paragraph, the way in) on the dark; under
- * them the sky begins, and the software stands in it at the page's full
- * width, its foot on the horizon. Only the software, the trade it shows and
- * the hour of the sky differ from page to page.
- *
- * A page with a photograph of its trade opens on that instead, and the film
- * has the next room to itself, under the second part of the title.
+ * The decision pages' opening: one sentence, a short paragraph and the way
+ * in, beside a photograph of the page's object; then the film, in the next
+ * room, on a plain ground. A page whose photograph is still to come opens on
+ * the film itself, standing in the evening sky.
  */
 
 export function Hero({
@@ -25,41 +21,43 @@ export function Hero({
   primary,
   secondary,
   photo,
-  film: filmTitle,
+  film,
+  ground,
   children,
   id = "hero-title",
 }: {
   crumbs: { name: string; path: string }[];
-  title: [string, string];
+  /** One sentence, no period. */
+  title: string;
   lead: string;
   primary: { label: string; href: string };
   secondary?: { label: string; href: string };
   photo?: Photograph;
-  /** What the film shows, for a title that is one sentence and leaves it no name. */
-  film?: string;
+  /** What the film shows: the heading of its room. */
+  film: string;
+  /** The film's own ground after a photograph: never the one of the room that follows it. */
+  ground?: Ground;
   children: ReactNode;
   id?: string;
 }) {
-  // A title whose first part is a sentence of its own has a deck under it;
-  // one that runs on is one headline.
-  const whole = /[.?!]$/.test(title[0].trim());
-  const named = whole ? title[1] : filmTitle;
-  if (photo && named)
+  const trail = [{ name: "Home", path: "/" }, ...crumbs];
+  if (photo)
     return (
       <>
         <Opening
           {...photo}
           id={id}
           className={s.opening}
-          title={whole ? sentence(title[0]) : <>{keepWhole(title[0])} {sentence(title[1])}</>}
+          title={keepWhole(title)}
+          long={title.length > 40}
           measure={13}
           lead={lead}
-          trail={[{ name: "Home", path: "/" }, ...crumbs]}
+          trail={trail}
           href={primary.href}
           action={primary.label}
           aside={secondary}
         />
-        <Film id={`${id}-film`} title={named}>
+        <Film id={`${id}-film`} title={film} ground={ground}>
           {children}
         </Film>
       </>
@@ -67,15 +65,15 @@ export function Hero({
   return (
     <section className={s.hero} aria-labelledby={id}>
       <div className={`${o.wrap} ${s.words}`}>
-        <Crumbs trail={[{ name: "Home", path: "/" }, ...crumbs]} />
+        <Crumbs trail={trail} />
         <div className={s.head}>
-          <h1 id={id} className={s.h1} data-length={lengthOf(whole ? title[0] : title.join(" "))}>
-            <span className={s.line}>{whole ? sentence(title[0]) : keepWhole(title[0])}</span> <span className={whole ? s.deck : s.line}>{sentence(title[1])}</span>
+          <h1 id={id} className={s.h1} data-length={lengthOf(title)}>
+            {keepWhole(title)}
           </h1>
           <div className={s.way}>
             <p className={s.lead}>{lead}</p>
             <div className={o.actions}>
-              <Button href={primary.href} arrow>
+              <Button href={primary.href} size="lg" arrow>
                 {primary.label}
               </Button>
               {secondary && (
@@ -92,19 +90,23 @@ export function Hero({
   );
 }
 
-/** The film in the room after the opening, under a heading of its own. */
-export function Film({ id, title, children }: { id: string; title: string; children: ReactNode }) {
+/** The film in the room after the opening, on a plain ground: what it shows, what it is, and the software itself down to the room's end. */
+export function Film({ id, title, ground = "void", children }: { id: string; title: string; ground?: Ground; children: ReactNode }) {
   return (
-    <section className={`${s.hero} ${s.film}`} aria-labelledby={id}>
-      <div className={o.wrap}>
+    <section className={`${o.room} ${s.film}`} data-ground={ground} aria-labelledby={id}>
+      <div className={`${o.wrap} ${s.filmHead}`}>
         <h2 id={id} className={o.headline}>
-          {sentence(title)}
+          {keepWhole(title)}
         </h2>
+        <p className={`${o.fine} ${s.filmNote}`}>{NOTE}</p>
       </div>
-      <Scene>{children}</Scene>
+      {children}
     </section>
   );
 }
+
+/* Every film is set at an invented business, and some show real software: said once, in view, at each. */
+const NOTE = "Example business, simulated data. Products named are illustrative; no integration, partnership or endorsement is implied.";
 
 /** The sky, the film standing in it, and the line that says what it is. */
 function Scene({ children }: { children: ReactNode }) {
@@ -114,11 +116,8 @@ function Scene({ children }: { children: ReactNode }) {
         <div className={s.sky} aria-hidden="true" />
         {children}
       </div>
-      {/* Every film is set at an invented business, and some show real software: said once, in view, under each. */}
       <div className={s.shore}>
-        <p className={`${o.wrap} ${s.note}`}>
-          Example business, simulated data. Products named are illustrative; no integration, partnership or endorsement is implied.
-        </p>
+        <p className={`${o.wrap} ${s.note}`}>{NOTE}</p>
       </div>
     </>
   );

@@ -20,7 +20,7 @@ import type { Demo } from "./types";
 export const OTHER_DEMOS: Record<string, Demo> = {
   /* A product analytics company: pages marketing can edit, a landing page without an engineer, then launch with its events verified. */
   "web-design/b2b-saas": {
-    tagline: "The product, made legible.",
+    film: "A landing page that marketing builds itself",
     label: "Web design demonstration: a software company’s page system, a landing page build and launch tracking",
     identity: { mark: "G", name: "Gantrywise", line: "gantrywise.example", color: "#4338ca" },
     scenes: [
@@ -137,7 +137,7 @@ export const OTHER_DEMOS: Record<string, Demo> = {
 
   /* A kitchen and tableware store: the leak by device, a test on delivery cost, then the admin. */
   "cro/ecommerce": {
-    tagline: "Evidence before fixes.",
+    film: "A leak in the checkout, found and tested",
     label: "Conversion demonstration: a tableware store’s funnel by device, a delivery cost test, and the decision posted to the team",
     identity: { mark: "S", name: "Saltmere", line: "saltmere.example", color: "#6b4f3f" },
     scenes: [
@@ -217,7 +217,7 @@ export const OTHER_DEMOS: Record<string, Demo> = {
 
   /* A coffee roaster: a reorder flow by behavior, then a holdout that shows what it adds, on a clean list. */
   "email-marketing/ecommerce": {
-    tagline: "The channel you own.",
+    film: "A reorder email, measured against a holdout",
     label: "Email demonstration: a coffee roaster’s reorder flow and the holdout test that shows what it adds",
     identity: { mark: "O", name: "Okenfold Coffee", line: "okenfold.example", color: "#5b3a29" },
     scenes: [

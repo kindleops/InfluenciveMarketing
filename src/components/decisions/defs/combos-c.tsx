@@ -52,7 +52,7 @@ function Linen({ bg = "#ece7df", tones = ["#c9bfae", "#8e9b87", "#e9e3d8", "#b7a
 export const COMBOS_C: Record<string, Demo> = {
   /* An orthopedic group with four clinics: profiles fed by the provider records, an accessibility and tag review, then online bookings in the clinic schedule. */
   "web-design/healthcare": {
-    tagline: "Every profile current.",
+    film: "A provider directory that updates from the records",
     label: "Web design demonstration: an orthopedic group’s provider directory fed from its records, an accessibility and tracking review, and online bookings in a clinic schedule",
     identity: { mark: "B", name: "Brayholt Orthopedics", line: "Orthopedics · Greenville, SC", color: "#24566b" },
     scenes: [
@@ -193,7 +193,7 @@ export const COMBOS_C: Record<string, Demo> = {
 
   /* A roofing contractor: pages for the jobs it wants and towns it works, a replacement page that books on a phone, then the estimate in field service. */
   "web-design/home-services": {
-    tagline: "Built to book.",
+    film: "A roof estimate, booked from the service page",
     label: "Web design demonstration: a roofing contractor’s service pages in the CMS, a roof replacement page with online booking in the site editor, and the estimate request in its field service software",
     identity: { mark: "D", name: "Darrowfield Roofing", line: "Roofing · Sacramento, CA", color: "#2f4858" },
     scenes: [
@@ -305,7 +305,7 @@ export const COMBOS_C: Record<string, Demo> = {
 
   /* A linen brand moving to Shopify: one product template built from data, every old URL redirected, then sales on phones. */
   "web-design/ecommerce": {
-    tagline: "Product pages first.",
+    film: "A linen store moves to one product template",
     label: "Web design demonstration: a linen brand’s product template in the Shopify theme editor, its redirect map from WooCommerce, and sales after launch",
     identity: { mark: "S", name: "Selvane", line: "Linen · selvane.example", color: "#55634f" },
     scenes: [
@@ -418,7 +418,7 @@ export const COMBOS_C: Record<string, Demo> = {
 
   /* An urgent care network: copy through the health ad rules, campaigns with no health-based audiences, then tonight's check-ins following the waits. */
   "paid-media/healthcare": {
-    tagline: "Ads follow the wait.",
+    film: "Urgent care ads that follow the wait time",
     label: "Paid media demonstration: an urgent care network’s ad copy in health-policy review, its Google Ads campaigns without health audiences, and tonight’s online check-ins by clinic",
     identity: { mark: "B", name: "Bexmoor Urgent Care", line: "Urgent care · San Antonio, TX", color: "#1f5a73" },
     scenes: [
@@ -532,7 +532,7 @@ export const COMBOS_C: Record<string, Demo> = {
 
   /* A pilates franchise: budgets by studio from the ad fund and open slots, one account for the brand, then each studio's results for its owner. */
   "paid-media/multi-location": {
-    tagline: "Studio by studio.",
+    film: "One ad account for 31 studios",
     label: "Paid media demonstration: a pilates franchise’s budget sheet by studio, its Google Ads account across 31 studios, and results by studio shared with each owner",
     identity: { mark: "K", name: "Kinroth Pilates", line: "31 studios · TX and OK", color: "#6e4256" },
     scenes: [

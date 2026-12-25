@@ -32,7 +32,7 @@ const editor = { name: "Site editor", mark: <Icon name="layers" size={16} />, na
 export const COMBOS_B: Record<string, Demo> = {
   /* A criminal defense and DUI firm: ad copy through the bar rules, campaigns bid on signed cases, then a night call in intake. */
   "paid-media/law-firms": {
-    tagline: "Judged by retainers.",
+    film: "A night call from an ad becomes a signed case",
     label: "Paid media demonstration: a defense firm’s ad copy in bar-rule review, its Google Ads campaigns and a paid call through intake",
     identity: { mark: "C", name: "Cassomere Defense", line: "DUI defense · Tampa, Florida", color: "#3b3550" },
     scenes: [
@@ -137,7 +137,7 @@ export const COMBOS_B: Record<string, Demo> = {
 
   /* An implant and family practice: a booking sent to the ad platform without health details, campaigns on consults, then the chairs. */
   "paid-media/dental-medical-practices": {
-    tagline: "Consults, not clicks.",
+    film: "Implant ads, judged by the consults they book",
     label: "Paid media demonstration: a dental practice’s server-side conversion, its Google Ads campaigns and the day’s chair schedule",
     identity: { mark: "H", name: "Halberwick Dental", line: "Implants · Columbus, Ohio", color: "#1f6f78" },
     scenes: [
@@ -241,7 +241,7 @@ export const COMBOS_B: Record<string, Demo> = {
 
   /* An immigration firm in Queens: the bar's statements in every template, a practice page in three languages, then launch into intake. */
   "web-design/law-firms": {
-    tagline: "Before the first call.",
+    film: "A practice page, from template to launch",
     label: "Web design demonstration: an immigration firm’s page templates, a practice page in the site editor and the launch check with intake",
     identity: { mark: "I", name: "Ivelstone Immigration Law", line: "Queens, New York", color: "#2d4a5a" },
     scenes: [
@@ -355,7 +355,7 @@ export const COMBOS_B: Record<string, Demo> = {
 
   /* A family practice with two offices: a new-patient page the front desk owns, health data kept out of forms and tags, then bookings. */
   "web-design/dental-medical-practices": {
-    tagline: "Booked without a call.",
+    film: "A new patient books online",
     label: "Web design demonstration: a dental practice’s new-patient page in the site editor, its forms and tags reviewed, and online bookings after launch",
     identity: { mark: "S", name: "Sorvanne Family Dentistry", line: "Edina and Richfield, Minnesota", color: "#2f6d5a" },
     scenes: [
@@ -478,7 +478,7 @@ export const COMBOS_B: Record<string, Demo> = {
 
   /* A Boise brokerage: a neighborhood guide through fair housing review, IDX search on its own domain, then a saved search reaching an agent. */
   "web-design/real-estate": {
-    tagline: "Local, fast and fair.",
+    film: "A neighborhood guide and the buyer it brings in",
     label: "Web design demonstration: a brokerage’s neighborhood guide in fair housing review, an IDX search page in the site editor and a lead in the CRM",
     identity: { mark: "P", name: "Prandell Realty", line: "Brokerage · Boise, Idaho", color: "#6b4f2a" },
     scenes: [

@@ -7,11 +7,13 @@ import { SearchAct } from "./SearchAct";
 import { TrackAct } from "./TrackAct";
 import { ISSUES, SITE } from "./model";
 import { Held, reduced } from "./motion";
+import f from "@/components/growth/film/film.module.css";
 import s from "./console.module.css";
 
 /*
- * The /services/seo hero: our search workspace, open on one site, played as
- * a short film in three acts that the visitor can take over at any point.
+ * The /services/seo opening: our search workspace, open on one site, from one
+ * edge of the screen to the other, played as a short film in three acts that
+ * the visitor can take over at any point.
  *
  *   Crawl     the crawl is done: the site map with its problems flagged and
  *             the health score. The fixes ship, biggest first.
@@ -179,25 +181,21 @@ export function Console({ id }: { id: string }) {
       <div
         ref={root}
         id={id}
-        className={s.console}
+        className={`${f.film} ${s.console}`}
         data-act={ACTS[film.act].key}
         data-playing={playing ? "" : undefined}
         data-still={still ? "" : undefined}
         aria-label={`${brand.name} search workspace, demonstration: ${SITE.name}, ${SITE.city}`}
         role="region"
       >
-        <div className={s.bar}>
-          <div className={s.site}>
-            <span className={s.product}>{brand.name}</span>
-            <span className={s.favicon} aria-hidden="true">
-              {SITE.initial}
-            </span>
-            <span className={s.siteText}>
-              <span className={s.siteName}>{SITE.name}</span>
-              <span className={s.siteHost}>{SITE.host}</span>
+        <div className={f.bar}>
+          <div className={f.account}>
+            <span className={f.accountText}>
+              <span className={f.accountName}>{SITE.name}</span>
+              <span className={f.accountHost}>{SITE.host}</span>
             </span>
           </div>
-          <div className={s.tabs} role="tablist" aria-label="Acts" onKeyDown={onKey}>
+          <div className={f.tabs} role="tablist" aria-label="Acts" onKeyDown={onKey}>
             {ACTS.map((a, i) => (
               <button
                 key={a.key}
@@ -210,22 +208,24 @@ export function Console({ id }: { id: string }) {
                 aria-selected={film.act === i}
                 aria-controls={`${id}-${a.key}`}
                 tabIndex={film.act === i ? 0 : -1}
-                className={s.tab}
+                className={f.tab}
                 onClick={() => choose(i as Act)}
               >
-                <span className={s.tabLabel}>{a.label}</span>
-                <span className={s.tabCaption} aria-hidden="true">
-                  {a.caption}
+                <span className={f.tabText}>
+                  <span className={f.tabLabel}>{a.label}</span>
+                  <span className={f.tabCaption} aria-hidden="true">
+                    {a.caption}
+                  </span>
                 </span>
-                <span className={s.tabTrack} aria-hidden="true">
+                <span className={f.tabTrack} aria-hidden="true">
                   <span style={{ transform: `scaleX(${progress(film, i as Act)})` }} />
                 </span>
               </button>
             ))}
           </div>
-          <div className={s.controls}>
+          <div className={f.controls}>
             {!still && (
-              <button type="button" className={s.play} onClick={toggle} aria-label={playing ? "Pause" : ended ? "Replay" : "Play"}>
+              <button type="button" className={f.play} onClick={toggle} aria-label={playing ? "Pause" : ended ? "Replay" : "Play"}>
                 {playing ? (
                   <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true">
                     <path d="M3.5 2.5v7M8.5 2.5v7" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
@@ -244,7 +244,7 @@ export function Console({ id }: { id: string }) {
           </div>
         </div>
 
-        <div className={s.canvas}>
+        <div className={`${f.canvas} ${s.canvas}`}>
           {ACTS.map((a, i) => {
             const on = film.act === i;
             return (
@@ -256,7 +256,7 @@ export function Console({ id }: { id: string }) {
                 id={`${id}-${a.key}`}
                 role="tabpanel"
                 aria-labelledby={`${id}-tab-${a.key}`}
-                className={s.layer}
+                className={`${f.layer} ${s.layer}`}
                 data-on={on ? "" : undefined}
                 aria-hidden={on ? undefined : true}
                 inert={!on}

@@ -31,7 +31,7 @@ const tracker = (nav = ["Board", "Timeline", "Docs"]) => ({ name: "Projects", ma
 export const SOLUTION_DEMOS: Record<string, Demo> = {
   /* An industrial pump maker: what the old site earns, a page system, then the index after launch. */
   "website-redesign": {
-    tagline: "Keep what it earns.",
+    film: "An industrial site, counted, rebuilt and moved",
     label: "Website redesign demonstration: an industrial company’s content inventory, page system and index after launch",
     identity: { mark: "V", name: "Velloran Pumps", line: "velloran.example", color: "#1e4f7a" },
     scenes: [
@@ -138,7 +138,7 @@ export const SOLUTION_DEMOS: Record<string, Demo> = {
 
   /* A mutual insurer: the identity leads, the messaging is rewritten with the people who say it, then the rollout. */
   rebrand: {
-    tagline: "Then what they see.",
+    film: "An insurer’s new identity, from the mark to the rollout",
     label: "Rebrand demonstration: an insurer’s new identity, its messaging in review and the rollout",
     identity: { mark: "C", name: "Cradwell Mutual", line: "Home and auto insurance", color: "#21463d" },
     scenes: [
@@ -220,7 +220,7 @@ export const SOLUTION_DEMOS: Record<string, Demo> = {
 
   /* HR software: qualified, then routed, then the record sales works from. */
   "lead-generation": {
-    tagline: "More become pipeline.",
+    film: "A demo request, from the form to the deal",
     label: "Lead generation demonstration: an HR software company’s routing, a deal record and pipeline by program",
     identity: { mark: "C", name: "Cindral", line: "cindral.example", color: "#7c3aed" },
     scenes: [
@@ -314,7 +314,7 @@ export const SOLUTION_DEMOS: Record<string, Demo> = {
 
   /* A meal kit brand: the real number in finance's model, spend that adds nothing, then a holdout. */
   "lower-acquisition-cost": {
-    tagline: "Without starving growth.",
+    film: "One brand’s cost per customer, worked out and tested",
     label: "Acquisition cost demonstration: a direct-to-consumer brand’s cost model, wasted spend and a holdout test",
     identity: { mark: "T", name: "Thimbleway", line: "thimbleway.example", color: "#9a3412" },
     scenes: [
@@ -397,7 +397,7 @@ export const SOLUTION_DEMOS: Record<string, Demo> = {
 
   /* A furniture retailer online and in nine stores: events checked as they fire, credit redrawn, then a geo test. */
   "marketing-attribution": {
-    tagline: "Enough to move budget.",
+    film: "One furniture sale and the channels that claim it",
     label: "Attribution demonstration: a furniture retailer’s tracking checked in the debug stream, credit by model and a geo test",
     identity: { mark: "T", name: "Tamsell Home", line: "Furniture · online and 9 stores", color: "#5b4636" },
     scenes: [
@@ -488,7 +488,7 @@ export const SOLUTION_DEMOS: Record<string, Demo> = {
 
   /* Construction finance software entering a new segment: the positioning document, the plan, then the first read. */
   "go-to-market-strategy": {
-    tagline: "Run from the first week.",
+    film: "A launch plan, from positioning to the first results",
     label: "Go-to-market demonstration: a software company’s positioning document, launch plan and first read",
     identity: { mark: "L", name: "Ledgerpine", line: "ledgerpine.example", color: "#166534" },
     scenes: [

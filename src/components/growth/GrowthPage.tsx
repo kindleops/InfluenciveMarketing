@@ -58,7 +58,7 @@ export function GrowthPage({ def }: { def: GrowthDef }) {
       // Without the picture the grounds change places, so no two neighbors share one.
       asks={photo ? "void" : "porcelain"}
       opening={
-        <FilmOpening title={def.title} lead={def.lead} aside={{ label: def.toolLink, href: "#tool" }} href={start}>
+        <FilmOpening edges title={def.title} lead={def.lead} aside={{ label: def.toolLink, href: "#tool" }} href={start}>
           {def.film}
         </FilmOpening>
       }

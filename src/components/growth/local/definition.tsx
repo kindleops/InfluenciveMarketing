@@ -13,7 +13,7 @@ export const LOCAL: GrowthDef = {
   lead: "We work on what decides who shows in the map results, and on what makes searchers pick you.",
   film: <LocalFilm id="demo" />,
   feature: <LocalIntelligence service="local-seo" industry="service" identity={{ mark: ACCOUNT.initial, name: ACCOUNT.name, color: ACCOUNT.tint }} />,
-  toolLink: "Check your listings",
+  toolLink: "Check listings",
   tool: {
     title: "Do your listings agree?",
     lead: "Enter your details as your Business Profile shows them, then as a directory does, and see what reads as a mismatch.",

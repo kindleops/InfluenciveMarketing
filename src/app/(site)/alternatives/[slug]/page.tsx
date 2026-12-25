@@ -30,12 +30,6 @@ import { pageMetadata } from "@/seo/site";
  * decision step and FAQ, and the related links.
  */
 
-/** What the film shows, where the title is one sentence and gives it no name. */
-const FILM: Record<string, string> = {
-  "in-house-marketing-team": "A year of marketing work, and who covers it",
-  "traditional-marketing-agency": "Last year’s agency work, handed out again",
-};
-
 type Props = { params: Promise<{ slug: string }> };
 const get = (slug: string) => published.alternatives.find((p) => p.slug === slug);
 
@@ -67,7 +61,7 @@ export default async function AlternativesPage({ params }: Props) {
       <JsonLd data={articleLd({ title: p.metaTitle, description: p.metaDescription, path, published: p.updated, updated: p.updated })} />
       <JsonLd data={breadcrumbLd([{ name: "Home", path: "/" }, ...trail])} />
       <Page>
-        <Hero crumbs={trail} title={p.hero.title} lead={p.hero.lead} primary={{ label: "Compare the routes", href: "#options" }} secondary={{ label: "How to decide", href: "#decide" }} photo={decisionStill("alternatives", p.slug)} film={FILM[p.slug]}>
+        <Hero crumbs={trail} title={p.hero.title} lead={p.hero.lead} primary={{ label: "See options", href: "#options" }} secondary={{ label: "How to decide", href: "#decide" }} film={demo.film} photo={decisionStill("alternatives", p.slug)}>
           <Stage id="demo" scenes={demo.scenes} label={demo.label} />
         </Hero>
 

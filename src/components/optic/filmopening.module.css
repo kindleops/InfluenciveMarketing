@@ -74,7 +74,23 @@
 }
 /* On a phone the film takes the whole width of the screen. */
 @media (max-width: 40em) {
-  .film {
+  .grid > .film {
     margin-inline: calc(var(--edge) * -1 + 0.5rem);
+  }
+}
+/* From edge to edge: the words take the head of the screen, the film all the rest of it. */
+.opening[data-edges] {
+  --inset: max(var(--edge), calc((100% - var(--wide)) / 2));
+  padding-bottom: 0;
+}
+@media (min-width: 60em) {
+  .opening[data-edges] {
+    display: grid;
+    grid-template: auto minmax(0, 1fr) / minmax(0, 1fr);
+    min-height: min(calc(100svh - 1px), 64rem);
+  }
+  .opening[data-edges] > .film {
+    display: grid;
+    grid-area: 2 / 1;
   }
 }

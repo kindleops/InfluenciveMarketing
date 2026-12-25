@@ -21,10 +21,8 @@ export const alternativePages: AlternativePage[] = [
     ],
     updated: "2026-09-29",
     hero: {
-      eyebrow: "Alternatives",
-      title: ["Before you build a team,", "know what shape it needs."],
-      lead:
-        "A full in-house marketing team is a big, fixed commitment. Here are the realistic alternatives, including ones that don’t involve us, and what each is good for.",
+      title: "What to do instead of hiring a marketing team",
+      lead: "A full in-house team is a large, fixed commitment. These are the realistic alternatives, including ones that don’t involve us, and what each is good for.",
     },
     replacing: {
       heading: "Why companies look for another way before hiring a department.",
@@ -129,10 +127,8 @@ export const alternativePages: AlternativePage[] = [
     ],
     updated: "2026-09-29",
     hero: {
-      eyebrow: "Alternatives",
-      title: ["Some problems need", "something other than an agency."],
-      lead:
-        "Frustration with an agency usually comes from something specific: seniority, speed, reporting or fragmentation. Each points to a different alternative. We’re one of them, and not always the right one.",
+      title: "When a traditional agency is the wrong fit",
+      lead: "Frustration with an agency usually comes from something specific: seniority, speed, reporting or fragmentation. Each points to a different alternative.",
     },
     replacing: {
       heading: "What people are usually trying to get away from.",
@@ -243,10 +239,8 @@ export const alternativePages: AlternativePage[] = [
     ],
     updated: "2026-09-29",
     hero: {
-      eyebrow: "Alternatives",
-      title: ["Outgrowing your builder?", "Rebuilding isn’t the only answer."],
-      lead:
-        "Hosted website builders are the right tool for many businesses. When the site’s job grows past what they allow, there are several ways forward, from using the builder better to a fully custom build.",
+      title: "What to do when you outgrow your website builder",
+      lead: "Website builders are the right tool for many businesses. When the site’s job outgrows them there are several ways forward, from using the builder better to a custom build.",
     },
     replacing: {
       heading: "Builders are good at what they’re for. The limits show as the job grows.",
@@ -354,10 +348,8 @@ export const alternativePages: AlternativePage[] = [
     ],
     updated: "2026-09-29",
     hero: {
-      eyebrow: "Alternatives",
-      title: ["Hiring is the easy part.", "Connecting the work isn’t."],
-      lead:
-        "Freelance marketplaces make it quick to find people. Getting consistent quality and a connected program out of them is harder. Here are the realistic alternatives, and what each trades away.",
+      title: "Where to find help beyond freelance marketplaces",
+      lead: "Marketplaces make it quick to find people. Getting steady quality and work that fits together is harder, and each alternative gives something up.",
     },
     replacing: {
       heading: "Marketplaces make hiring fast. Managing the work is another matter.",

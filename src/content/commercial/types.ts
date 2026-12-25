@@ -27,6 +27,12 @@ export interface SeoMeta {
   updated: string;
 }
 
+/** A decision page opens on one sentence. */
+export interface Statement {
+  title: string;
+  lead: string;
+}
+
 export interface Hero {
   eyebrow: string;
   /** Two lines; the second is set in the quieter tone. */
@@ -96,7 +102,7 @@ export interface IndustryPage extends SeoMeta {
 /* ---- /solutions/[slug] — an outcome, packaged ------------------------- */
 export interface SolutionPage extends SeoMeta {
   name: string;
-  hero: Hero;
+  hero: Statement;
   outcome: string;
   signs: string[];
   plan: Item[];
@@ -109,7 +115,7 @@ export interface SolutionPage extends SeoMeta {
 /* ---- /use-cases/[slug] — a situation a company is in ------------------ */
 export interface UseCasePage extends SeoMeta {
   name: string;
-  hero: Hero;
+  hero: Statement;
   situation: { heading: string; body: string[] };
   risks: Item[];
   plan: Item[];
@@ -121,7 +127,7 @@ export interface UseCasePage extends SeoMeta {
 /* ---- /compare/[slug] — two ways of doing something -------------------- */
 export interface ComparePage extends SeoMeta {
   name: string;
-  hero: Hero;
+  hero: Statement;
   options: [{ name: string; summary: string }, { name: string; summary: string }];
   criteria: { criterion: string; a: string; b: string }[];
   chooseA: string[];
@@ -135,7 +141,7 @@ export interface ComparePage extends SeoMeta {
 /* ---- /alternatives/[slug] --------------------------------------------- */
 export interface AlternativePage extends SeoMeta {
   name: string;
-  hero: Hero;
+  hero: Statement;
   /** What people are looking to replace, and why. */
   replacing: { heading: string; body: string[] };
   reasons: string[];

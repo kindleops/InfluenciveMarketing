@@ -22,7 +22,7 @@ export const metadata: Metadata = pageMetadata({
   path: "/solutions",
 });
 
-const LEAD = "Each of the ten is assembled from services you can inspect, and says what it fixes, what it is made of, and whether it is available now or by arrangement.";
+const LEAD = "Ten systems, each put together from services you can look at one by one. Every entry says what it fixes, what is in it, and whether it is available now or by arrangement.";
 
 /*
  * The Solutions index, in the decision family's form: an open watch, its own
@@ -42,7 +42,7 @@ export default function SolutionsHub() {
       <JsonLd data={collectionLd({ name: "Solutions", description: LEAD, path: "/solutions", items: outcomes.map((e) => ({ name: e.title, path: e.path })) })} />
       <JsonLd data={breadcrumbLd([{ name: "Home", path: "/" }, { name: "Solutions", path: "/solutions" }])} />
       <Page>
-        <Hero id="page-title" crumbs={[{ name: "Solutions", path: "/solutions" }]} title={["Business systems,", "built and run."]} lead={LEAD} primary={{ label: "See the systems", href: "#systems" }} secondary={{ label: "Managed services", href: "/managed-services" }} photo={photograph("solutions-movement")} film="An inquiry, matched to the system that fixes it">
+        <Hero id="page-title" crumbs={[{ name: "Solutions", path: "/solutions" }]} title="Business systems we build and keep running" lead={LEAD} primary={{ label: "See the systems", href: "#systems" }} secondary={{ label: "Managed services", href: "/managed-services" }} photo={photograph("solutions-movement")} film={SOLUTIONS_HUB.film}>
           <Stage id="demo" scenes={SOLUTIONS_HUB.scenes} label={SOLUTIONS_HUB.label} />
         </Hero>
         <Block id="systems" ground="porcelain" title="Ten systems, by what they fix">

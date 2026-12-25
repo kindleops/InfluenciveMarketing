@@ -29,13 +29,6 @@ import { pageMetadata } from "@/seo/site";
  * deliverable, measure and FAQ, and the related links.
  */
 
-/** What the film shows, where the title is one sentence and gives it no name. */
-const FILM: Record<string, string> = {
-  "go-to-market-strategy": "Positioning, the launch plan and the first results",
-  rebrand: "An insurer’s identity, its words and the rollout",
-  "website-redesign": "Every page counted before the new ones are built",
-};
-
 type Props = { params: Promise<{ slug: string }> };
 const get = (slug: string) => published.solutions.find((p) => p.slug === slug);
 
@@ -67,7 +60,7 @@ export default async function SolutionLanding({ params }: Props) {
       <JsonLd data={serviceLd({ name: p.name, description: p.metaDescription, path, serviceType: p.name })} />
       <JsonLd data={breadcrumbLd([{ name: "Home", path: "/" }, ...trail])} />
       <Page>
-        <Hero crumbs={trail} title={p.hero.title} lead={p.hero.lead} primary={{ label: "Start a project", href: start }} secondary={{ label: "See the plan", href: "#plan" }} photo={decisionStill("solution", p.slug)} film={FILM[p.slug]}>
+        <Hero crumbs={trail} title={p.hero.title} lead={p.hero.lead} primary={{ label: "Start a project", href: start }} secondary={{ label: "See the plan", href: "#plan" }} film={demo.film} photo={decisionStill("solution", p.slug)}>
           <Stage id="demo" scenes={demo.scenes} identity={demo.identity} label={demo.label} />
         </Hero>
 

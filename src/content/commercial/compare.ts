@@ -11,10 +11,8 @@ export const comparePages: ComparePage[] = [
     secondaryQueries: ["seo or ppc", "seo vs paid search", "organic vs paid search", "should i invest in seo or ppc"],
     updated: "2026-12-25",
     hero: {
-      eyebrow: "Compare",
-      title: ["SEO vs. PPC.", "Speed or compounding."],
-      lead:
-        "Paid search buys attention today. Organic search earns it over time. The right mix depends on how fast you need results, how much your market searches, and how long you can wait for a return.",
+      title: "SEO vs. PPC: which to fund first",
+      lead: "Paid search buys attention today. Organic search earns it over time. The right mix depends on how soon you need results and how much your market searches.",
     },
     options: [
       {
@@ -91,10 +89,8 @@ export const comparePages: ComparePage[] = [
     ],
     updated: "2026-09-29",
     hero: {
-      eyebrow: "Compare",
-      title: ["Agency vs. in-house.", "Range or continuity."],
-      lead:
-        "An agency gives you a bench of specialists you couldn’t justify hiring one by one. An in-house team gives you people who live inside your business every day. Neither is the grown-up choice. The right answer depends on how steady your marketing work is, how specialized it needs to be, and who inside will own it.",
+      title: "Agency vs. in-house: who should do your marketing",
+      lead: "An agency gives you specialists you couldn’t justify hiring one by one. An in-house team gives you people who live inside your business every day.",
     },
     options: [
       {
@@ -179,10 +175,8 @@ export const comparePages: ComparePage[] = [
     ],
     updated: "2026-09-29",
     hero: {
-      eyebrow: "Compare",
-      title: ["Agency vs. freelancers.", "Who does the coordinating?"],
-      lead:
-        "A good freelancer can match an agency specialist skill for skill. The real difference is who joins the pieces together, checks the work, and covers when someone becomes unavailable. When you hire freelancers, that job moves to you.",
+      title: "Agency vs. freelancers: who joins up the work",
+      lead: "A good freelancer can match an agency specialist skill for skill. The difference is who joins the pieces, checks the work and covers when someone is away.",
     },
     options: [
       {
@@ -265,10 +259,8 @@ export const comparePages: ComparePage[] = [
     ],
     updated: "2026-09-29",
     hero: {
-      eyebrow: "Compare",
-      title: ["Full-service vs. specialist.", "Integration or depth."],
-      lead:
-        "A full-service agency promises one team across brand, web, content and paid. A specialist promises to be excellent at one thing. Both promises can be true, and both can hide a weakness. The deciding question is whether your problem lives inside one channel or in the gaps between channels.",
+      title: "Full-service vs. specialist agency: how to choose",
+      lead: "One promises a single team across brand, web, content and paid. The other promises to be excellent at one thing. What decides is where your problem sits.",
     },
     options: [
       {
@@ -351,10 +343,8 @@ export const comparePages: ComparePage[] = [
     ],
     updated: "2026-09-29",
     hero: {
-      eyebrow: "Compare",
-      title: ["Retainer vs. project.", "Ongoing or finished."],
-      lead:
-        "Some work has an end: a new site, a rebrand, a migration. Some work only improves if it keeps going: search, paid media, conversion testing. The engagement model should match the shape of the work rather than an agency’s preference for predictable revenue or a buyer’s reflex to avoid commitment.",
+      title: "Retainer vs. project: how to buy the work",
+      lead: "Some work has an end: a new site, a rebrand, a migration. Some only improves if it keeps going: search, paid media, conversion testing.",
     },
     options: [
       {
@@ -441,10 +431,8 @@ export const comparePages: ComparePage[] = [
     ],
     updated: "2026-09-29",
     hero: {
-      eyebrow: "Compare",
-      title: ["Fractional CMO vs. agency.", "Direction or capacity."],
-      lead:
-        "A fractional CMO is a senior marketing leader working part-time inside your company. An agency is a team that ships work. One decides what to do; the other does it. Choosing between them starts with an honest question: is your problem knowing what to do, or getting it done?",
+      title: "Fractional CMO vs. agency: which role is missing",
+      lead: "A fractional CMO is a senior leader who works part-time inside your company. An agency is a team that ships work. One decides what to do, the other does it.",
     },
     options: [
       {

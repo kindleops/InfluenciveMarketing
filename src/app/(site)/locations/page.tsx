@@ -62,6 +62,7 @@ export default function MarketsHub() {
           title={`Marketing in ${markets.length} US markets, city by city`}
           measure={[10, 9]}
           shift={3}
+          rise={24}
           lead="Each page covers the city’s economy, how people search there, its main industries and the state rules that shape the marketing."
           href="/start"
           aside={{ label: "See the cities", href: "#index" }}

@@ -24,7 +24,7 @@ const tracker = (nav = ["Board", "Timeline", "Docs"]) => ({ name: "Projects", ma
 export const USE_CASE_DEMOS: Record<string, Demo> = {
   /* A home energy app's new feature: launched in waves, wave two by behavior, then the read in the launch channel. */
   "product-launch": {
-    tagline: "Week six is what counts.",
+    film: "An energy app, launched in waves",
     label: "Product launch demonstration: a home energy app’s launch waves, its email and the launch channel’s read",
     identity: { mark: "O", name: "Ondrel", line: "Home energy app · ondrel.example", color: "#0f766e" },
     scenes: [
@@ -123,7 +123,7 @@ export const USE_CASE_DEMOS: Record<string, Demo> = {
 
   /* An outdoor gear store moving platforms: every URL mapped, staging checked, then Search Console after launch. */
   "website-migration": {
-    tagline: "Keep the traffic.",
+    film: "An outdoor store moves every address",
     label: "Website migration demonstration: an outdoor store’s redirect map, staging checks and Search Console after launch",
     identity: { mark: "F", name: "Fenlowe Outdoor", line: "fenlowe.example", color: "#365314" },
     scenes: [
@@ -223,7 +223,7 @@ export const USE_CASE_DEMOS: Record<string, Demo> = {
 
   /* An eyewear brand: budget raised in steps, then the marginal cost guardrail. */
   "scaling-paid-media": {
-    tagline: "Better inputs are.",
+    film: "An eyewear budget, raised in steps",
     label: "Scaling demonstration: an eyewear brand’s ad account raised in steps and its cost guardrail",
     identity: { mark: "T", name: "Trovella", line: "trovella.example", color: "#1e3a8a" },
     scenes: [
@@ -308,7 +308,7 @@ export const USE_CASE_DEMOS: Record<string, Demo> = {
 
   /* A recipe publisher: where it fell in Search Console, each hypothesis tested in the team's channel, then the recovery. */
   "organic-traffic-drop": {
-    tagline: "Find out why first.",
+    film: "A recipe site’s drop, traced and fixed",
     label: "Traffic drop demonstration: a recipe site’s fall located in Search Console, the causes tested and the recovery",
     identity: { mark: "H", name: "Hearthwick", line: "Recipes · hearthwick.example", color: "#9f1239" },
     scenes: [
@@ -412,7 +412,7 @@ export const USE_CASE_DEMOS: Record<string, Demo> = {
 
   /* A payroll API after its Series A: channels tested, then payback in finance's model. */
   "post-funding-growth": {
-    tagline: "Build what repeats.",
+    film: "A payroll API finds the channel that repeats",
     label: "Post-funding demonstration: a payroll API’s channel tests and payback by channel in the finance model",
     identity: { mark: "N", name: "Nimbrel", line: "Payroll API · nimbrel.example", color: "#4338ca" },
     scenes: [
@@ -488,7 +488,7 @@ export const USE_CASE_DEMOS: Record<string, Demo> = {
 
   /* A credit union's team of four: gaps mapped, then the runbook handed over. */
   "in-house-team-support": {
-    tagline: "The team you already have.",
+    film: "Who covers what, and a runbook the team keeps",
     label: "Team support demonstration: a credit union’s coverage map and a runbook handed over to the team",
     identity: { mark: "Q", name: "Quenlow Credit Union", line: "Marketing team of four", color: "#0e7490" },
     scenes: [

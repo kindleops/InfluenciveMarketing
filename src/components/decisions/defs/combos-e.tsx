@@ -86,7 +86,7 @@ const hubspot = { name: "HubSpot", mark: <Mark slug="hubspot" size={16} />, colo
 export const COMBOS_E: Record<string, Demo> = {
   /* Warehouse software for third-party logistics: the editorial board fed by sales calls, a guide through expert review, then pipeline in the CRM. */
   "content-marketing/b2b-saas": {
-    tagline: "Written with experts.",
+    film: "A guide that starts in a sales call",
     label: "Content marketing demonstration: a warehouse software company’s editorial board, a guide in review with its sales engineer, and pipeline from content in the CRM",
     identity: { mark: "T", name: "Trundlewick", line: "Warehouse software for 3PLs", color: "#8f3f17" },
     scenes: [
@@ -212,7 +212,7 @@ export const COMBOS_E: Record<string, Demo> = {
 
   /* A feature-flag tool for engineering teams: onboarding that branches on the SDK, consent sorted by country, then trials to paid. */
   "email-marketing/b2b-saas": {
-    tagline: "Triggered by usage.",
+    film: "Onboarding email that follows what the user does",
     label: "Email demonstration: a developer tool’s trial onboarding triggered by product events, consent for sign-ups by country, and trials followed to paid workspaces",
     identity: { mark: "L", name: "Lanyx", line: "Feature flags · lanyx.example", color: "#0f6b5e" },
     scenes: [
@@ -320,7 +320,7 @@ export const COMBOS_E: Record<string, Demo> = {
 
   /* Help desk software: where larger teams leave the sign-up, a card test judged on paid workspaces, then the pricing page after the changes. */
   "cro/b2b-saas": {
-    tagline: "Paid, not sign-ups.",
+    film: "A trial test, judged on paid accounts",
     label: "Conversion demonstration: a help desk company’s pricing-to-paid funnel by team size, a trial test judged on paid workspaces, and the results with security reviews",
     identity: { mark: "Q", name: "Quelby", line: "Help desk software", color: "#9d1f4f" },
     scenes: [
@@ -406,7 +406,7 @@ export const COMBOS_E: Record<string, Demo> = {
 
   /* Fleet maintenance software: a score with fit and usage apart, routing that checks the account first, then the handoff a rep accepts. */
   "marketing-automation/b2b-saas": {
-    tagline: "Handoffs with context.",
+    film: "A trial lead reaches the right owner",
     label: "Marketing automation demonstration: a fleet software company’s lead score, the routing run that hands a trial to sales, and the accepted handoff in the CRM",
     identity: { mark: "K", name: "Kerfield", line: "Fleet maintenance software", color: "#7a4e0e" },
     scenes: [
@@ -505,7 +505,7 @@ export const COMBOS_E: Record<string, Demo> = {
 
   /* A credit-builder card with savings: rates and the partner bank placed in the builder, an accessibility audit of the application, then launch with no personal data in analytics. */
   "web-design/fintech": {
-    tagline: "Disclosures by design.",
+    film: "A card page with its rates beside the claim",
     label: "Web design demonstration: a fintech’s card page built with its rates, terms and partner bank, an accessibility audit of the application and a launch checked in analytics",
     identity: { mark: "R", name: "Renwyck", line: "Card and savings app", color: "#2b4c7e" },
     scenes: [

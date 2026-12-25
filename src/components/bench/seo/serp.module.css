@@ -6,13 +6,13 @@
 .act {
   position: relative;
   height: 100%;
-  padding: 22px 0 0 28px;
+  padding: 22px 0 0 var(--side);
   background: radial-gradient(70% 90% at 30% -10%, rgb(255 255 255 / 0.6), transparent 70%);
 }
 .sheet {
   position: relative;
   height: 100%;
-  margin-right: 196px;
+  margin-right: calc(168px + var(--side));
   border-radius: 8px 8px 0 0;
   background: #fff;
   color: #1f1f1f;
@@ -245,7 +245,7 @@
 .tracker {
   position: absolute;
   top: 44px;
-  right: 18px;
+  right: var(--side);
   width: 238px;
   padding: 14px 16px 10px;
   border-radius: 14px;
@@ -362,14 +362,14 @@
 
 @media (max-width: 1159px) {
   .act {
-    padding-left: 20px;
+    padding-left: var(--side);
   }
   .sheet {
-    margin-right: 176px;
+    margin-right: calc(150px + var(--side));
   }
   .tracker {
     width: 214px;
-    right: 14px;
+    right: var(--side);
   }
   .head {
     padding-left: 18px;

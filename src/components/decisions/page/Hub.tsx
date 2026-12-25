@@ -27,20 +27,17 @@ export function DecisionsHub({
   lead,
   entries,
   demo,
-  film,
   still,
   close,
   hour,
 }: {
   path: string;
   name: string;
-  title: [string, string];
+  title: string;
   lead: string;
   entries: Entry[];
   /** The index's own film. */
   demo: Demo;
-  /** The heading over the film once the photographs have the first screen. */
-  film: string;
   /** The id of a page's photograph, by its address. */
   still: (path: string) => string;
   close: { title: string; body: string; href: string; cta?: string };
@@ -62,16 +59,16 @@ export function DecisionsHub({
           <>
             <Plates plates={plates} opening labelledby="hero-title">
               <Crumbs trail={[{ name: "Home", path: "/" }, { name, path }]} />
-              <h1 id="hero-title">{sentence(title.join(" "))}</h1>
+              <h1 id="hero-title">{sentence(title)}</h1>
               <p>{lead}</p>
             </Plates>
-            <Film id="film-title" title={film}>
+            <Film id="film-title" title={demo.film} ground="porcelain">
               {stage}
             </Film>
           </>
         ) : (
           <>
-            <Hero crumbs={[{ name, path }]} title={title} lead={lead} primary={{ label: "See every page", href: "#index" }} secondary={{ label: "Start a project", href: close.href }}>
+            <Hero crumbs={[{ name, path }]} title={title} film={demo.film} lead={lead} primary={{ label: "See every page", href: "#index" }} secondary={{ label: "Start a project", href: close.href }}>
               {stage}
             </Hero>
             <Block id="index" ground="porcelain" title="Every page, and what it covers">

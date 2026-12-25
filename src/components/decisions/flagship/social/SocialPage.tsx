@@ -72,7 +72,7 @@ export function SocialPage() {
     lead: "Social media marketing planned as one program: organic posts, creator partnerships and paid support, each given the job it does best.",
     trail: serviceTrail(SLUG),
     href: startHref(SLUG),
-    aside: { label: "Open the contact sheet", href: "#demo" },
+    aside: { label: "See the shoot", href: "#demo" },
   };
 
   return (

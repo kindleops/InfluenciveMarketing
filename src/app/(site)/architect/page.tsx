@@ -59,6 +59,7 @@ export default function ArchitectPage() {
         title="Plan the project before the first call"
         measure={[11, 7]}
         shift={6}
+        rise={19}
         lead="Answer five questions, and fixed rules draft the blueprint we would discuss on a first call."
         trail={[
           { name: "Home", path: "/" },
@@ -66,7 +67,7 @@ export default function ArchitectPage() {
         ]}
         href="#planner"
         action="Start planning"
-        aside={{ label: "Skip to the intake", href: "/start" }}
+        aside={{ label: "Use the form", href: "/start" }}
       />
 
       <Room id="planner" ground="porcelain" className={t.planner} aria-labelledby="planner-title">

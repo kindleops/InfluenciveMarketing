@@ -26,7 +26,7 @@ import type { Demo } from "./types";
 export const COMBOS_A: Record<string, Demo> = {
   /* A family law firm: a custody page through the ethics review, a state-law question won, then the inquiry in intake. */
   "seo/law-firms": {
-    tagline: "Read before the call.",
+    film: "A custody page, from ethics review to intake",
     label: "SEO demonstration: a family law firm’s custody page in ethics review, a results page and the inquiry in intake",
     identity: { mark: "R", name: "Redlowe Family Law", line: "Pittsburgh, Pennsylvania", color: "#3d3550" },
     scenes: [
@@ -147,7 +147,7 @@ export const COMBOS_A: Record<string, Demo> = {
 
   /* A general practice that places implants: the page reviewed by the dentist, page one, then consults on tomorrow's schedule. */
   "seo/dental-medical-practices": {
-    tagline: "Implants, explained.",
+    film: "An implant page, reviewed by the dentist first",
     label: "SEO demonstration: a dental practice’s implant page in review, a results page and tomorrow’s schedule",
     identity: { mark: "C", name: "Corvessa Dental", line: "Madison, Wisconsin", color: "#2a6f78" },
     scenes: [
@@ -247,7 +247,7 @@ export const COMBOS_A: Record<string, Demo> = {
 
   /* A Boise brokerage: a community page through fair housing review, IDX cleaned up in the index, then a seller in the CRM. */
   "seo/real-estate": {
-    tagline: "Beyond the portals.",
+    film: "A community page and the seller it brings in",
     label: "SEO demonstration: a brokerage’s community page in fair housing review, its index and a seller lead in the CRM",
     identity: { mark: "W", name: "Wickbury Realty", line: "Boise, Idaho", color: "#3b5a40" },
     scenes: [
@@ -382,7 +382,7 @@ export const COMBOS_A: Record<string, Demo> = {
 
   /* Twenty-three animal hospitals: a location page from the database, an acquired hospital's site redirected, then requests by location. */
   "seo/multi-location": {
-    tagline: "Every location, findable.",
+    film: "One page template for every animal hospital",
     label: "SEO demonstration: an animal hospital group’s location page, an acquired hospital’s redirect map and appointment requests by location",
     identity: { mark: "K", name: "Kelderwick Veterinary", line: "23 hospitals · TN and KY", color: "#6a4a2c" },
     scenes: [
@@ -519,7 +519,7 @@ export const COMBOS_A: Record<string, Demo> = {
 
   /* A Tampa Bay brokerage: ad copy through a fair housing check, campaigns inside the housing category, then a signed buyer in the CRM. */
   "paid-media/real-estate": {
-    tagline: "Housing rules first.",
+    film: "Housing ads, written and run inside the rules",
     label: "Paid media demonstration: a brokerage’s ad copy in fair housing review, campaigns under the housing category and a signed buyer in the CRM",
     identity: { mark: "H", name: "Halsetter Realty", line: "Tampa Bay, Florida", color: "#24566e" },
     scenes: [

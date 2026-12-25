@@ -75,8 +75,6 @@
 .bar {
   /* The names stand on one line, under the line that runs over the scenes. */
   --drop: 0.875rem;
-  /* These words stand in the sky itself, so their quieter ink is a strong one. */
-  --ink-2: rgb(243 242 252 / 0.88);
   display: flex;
   align-items: flex-start;
   gap: clamp(1.25rem, 3vw, 3rem);
@@ -146,7 +144,7 @@
   position: absolute;
   inset: 0 0 auto;
   height: 2px;
-  background: rgb(246 244 255 / 0.26);
+  background: color-mix(in srgb, var(--ink) 20%, transparent);
 }
 .track span {
   position: absolute;
@@ -170,13 +168,13 @@
   margin-top: var(--drop);
   border: 0;
   border-radius: 50%;
-  background: rgb(246 244 255 / 0.14);
+  background: color-mix(in srgb, var(--ink) 9%, transparent);
   color: var(--ink);
   cursor: pointer;
   transition: background-color 160ms var(--st-ease);
 }
 .play:hover {
-  background: rgb(246 244 255 / 0.24);
+  background: color-mix(in srgb, var(--ink) 16%, transparent);
 }
 /* Without script the film is its first scene, finished: the names say what it holds, and nothing offers to play. */
 @media (scripting: none) {

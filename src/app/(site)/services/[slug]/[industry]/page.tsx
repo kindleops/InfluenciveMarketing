@@ -123,11 +123,13 @@ export default async function ComboLanding({ params }: Props) {
       <Page hour={hourOf(c.service)}>
         <Hero
           crumbs={trail}
-          title={[`${serviceWord} for ${industryWord}.`, demo.tagline]}
+          title={`${serviceWord} for ${industryWord}`}
+          film={demo.film}
           lead={c.lead}
           primary={{ label: "Start a project", href: start }}
           secondary={{ label: "Where we start", href: "#priorities" }}
           photo={photograph(INDUSTRY_STILL[c.industry])}
+          ground="porcelain"
         >
           <Stage
             id="demo"

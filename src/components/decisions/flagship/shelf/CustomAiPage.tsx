@@ -41,7 +41,7 @@ export function CustomAiPage() {
       slug="custom-ai-development"
       h1="Models built on your data and tested before launch"
       lead="Assistants and search that answer from your own documents, respect who may read what, and are scored on your own questions before anyone depends on them."
-      aside={{ label: "Try the access rules", href: "#access" }}
+      aside={{ label: "Try the rules", href: "#access" }}
       still={photo && { ...photo, measure: 10 }}
       watch={{ title: "An answer, and the page it came from", lead: "A technician asks in plain words. The reply cites the manual, and the same questions are scored before every release." }}
       demo={<CustomAiDemo />}

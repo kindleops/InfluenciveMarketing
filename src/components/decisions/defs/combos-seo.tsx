@@ -18,7 +18,7 @@ export const analytics = (nav = ["Reports", "Explore"]) => ({ name: "Reporting",
 export const SEO_DEMOS: Record<string, Demo> = {
   /* A cookware store: thousands of filter URLs, collections that should rank, products that share a manufacturer's copy. */
   "seo/ecommerce": {
-    tagline: "Won in the template.",
+    film: "A collection climbs into the top three",
     label: "SEO demonstration: a cookware store’s index, a results page and its sales from search",
     identity: { mark: "B", name: "Brenning & Lusk", line: "brenninglusk.example", color: "#7a3b2a" },
     scenes: [

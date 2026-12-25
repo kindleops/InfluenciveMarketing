@@ -17,12 +17,11 @@ export default function CompareHub() {
     <DecisionsHub
       path="/compare"
       name="Compare"
-      title={["Choices,", "compared honestly."]}
+      title="Compare your options before you hire"
       lead="Side-by-side comparisons of the decisions companies make about how to grow, including the ones where the answer isn’t an agency."
       entries={entries}
       hour="nightfall"
       demo={COMPARE_HUB}
-      film="Give each point its weight, then add it up"
       still={(path) => `compare-${path.split("/").pop()}`}
       close={{ title: "Still weighing it up?", body: "Tell us what you’re deciding between and what matters most to you. The honest answer is sometimes not an agency.", href: "/start?need=unsure&from=/compare", cta: "Get a straight answer" }}
     />

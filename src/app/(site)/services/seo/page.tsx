@@ -78,6 +78,7 @@ export default function SeoServicePage() {
       <JsonLd data={faqLd(p.faqs)} />
       <Optic>
         <FilmOpening
+          edges
           id="seo-title"
           title={["Show up in search", "and in the answer"]}
           lead="We fix what stops search engines reading your site, then build the pages that rank and get quoted in AI answers."

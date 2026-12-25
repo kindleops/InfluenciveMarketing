@@ -23,14 +23,16 @@ type Props = {
   light?: "night" | "morning";
   /** The film stands on a lit stage; a film that brings its own ground does not. */
   stage?: boolean;
+  /** The film runs from one edge of the screen to the other and down to its foot, without a stage. */
+  edges?: boolean;
   /** The film. */
   children: ReactNode;
   className?: string;
 };
 
-export function FilmOpening({ id = "page-title", title, lead, trail, href, action = "Start a project", aside, light = "night", stage = true, children, className }: Props) {
+export function FilmOpening({ id = "page-title", title, lead, trail, href, action = "Start a project", aside, light = "night", stage = true, edges, children, className }: Props) {
   return (
-    <section className={`${o.room} ${s.opening}${className ? ` ${className}` : ""}`} data-ground={light === "morning" ? "porcelain" : "void"} data-daylight={light === "morning" ? "" : undefined} aria-labelledby={id}>
+    <section className={`${o.room} ${s.opening}${className ? ` ${className}` : ""}`} data-edges={edges ? "" : undefined} data-ground={light === "morning" ? "porcelain" : "void"} data-daylight={light === "morning" ? "" : undefined} aria-labelledby={id}>
       <div className={`${o.wrap} ${s.grid}`}>
         {trail && (
           <div className={s.trail}>
@@ -56,8 +58,9 @@ export function FilmOpening({ id = "page-title", title, lead, trail, href, actio
             </a>
           )}
         </div>
-        <div className={s.film}>{stage ? <Stage>{children}</Stage> : children}</div>
+        {!edges && <div className={s.film}>{stage ? <Stage>{children}</Stage> : children}</div>}
       </div>
+      {edges && <div className={s.film}>{children}</div>}
     </section>
   );
 }

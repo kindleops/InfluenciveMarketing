@@ -94,7 +94,7 @@ const buffer = (nav = ["Publish", "Engage", "Analyze"]) => ({ name: "Buffer", ma
 export const COMBOS_H: Record<string, Demo> = {
   /* An employment firm for workers: an explainer Reel through the bar-rules check, a public comment moved to private intake, then a conflict-checked consultation. */
   "social-media/law-firms": {
-    tagline: "Within bar rules.",
+    film: "An explainer video, checked against the bar rules",
     label: "Social media demonstration: an employment law firm’s explainer video checked against attorney advertising rules, a comment moved to private intake, and the consultation in the intake system",
     identity: { mark: "O", name: "Oxenhurst Law", line: "Employment law · Milwaukee", color: "#3a3f5c" },
     scenes: [
@@ -249,7 +249,7 @@ export const COMBOS_H: Record<string, Demo> = {
 
   /* A painting contractor: a porch before-and-after held for permission and lead-safe practice, a Nextdoor thread answered, then the estimate calendar. */
   "social-media/home-services": {
-    tagline: "Shown with permission.",
+    film: "A before-and-after and the estimates it brings",
     label: "Social media demonstration: a painting contractor’s before-and-after checked for the homeowner’s permission and lead-safe work, a Nextdoor thread answered by the owner, and estimates booked from social",
     identity: { mark: "G", name: "Gildmere Painting", line: "Painting · Cincinnati, Ohio", color: "#7a4e24" },
     scenes: [
@@ -408,7 +408,7 @@ export const COMBOS_H: Record<string, Demo> = {
 
   /* A sleep clinic: front-desk questions on the board, a CPAP article through the sleep physician's review, then appointment requests with no ad pixels. */
   "content-marketing/healthcare": {
-    tagline: "Clinician-reviewed.",
+    film: "A sleep article, edited by the physician",
     label: "Content marketing demonstration: a sleep clinic’s editorial board built from front-desk questions, an article in clinician review, and appointment requests from readers measured without ad pixels",
     identity: { mark: "K", name: "Kellingrove Sleep Medicine", line: "Omaha, Nebraska", color: "#2d4f6e" },
     scenes: [
@@ -534,7 +534,7 @@ export const COMBOS_H: Record<string, Demo> = {
 
   /* A brokerage: a portal lead routed by area and requested language with consent checked, a saved-search flow with a fair housing check, then lead response by source. */
   "marketing-automation/real-estate": {
-    tagline: "Consent-first routing.",
+    film: "A portal lead reaches the right agent",
     label: "Marketing automation demonstration: a brokerage’s portal lead routed to the right agent with texting consent checked, a saved-search nurture reviewed for fair housing, and lead response in the CRM",
     identity: { mark: "G", name: "Galebrook Realty", line: "Spokane, Washington", color: "#35575f" },
     scenes: [
@@ -638,7 +638,7 @@ export const COMBOS_H: Record<string, Demo> = {
 
   /* An accounting firm in tax season: client uploads sorted and chased, the bank feed's suggestions reviewed by staff, then the season's board by who each return waits on. */
   "ai-automation/professional-services": {
-    tagline: "Professionals sign off.",
+    film: "Tax documents, sorted as clients upload them",
     label: "AI automation demonstration: an accounting firm’s client uploads classified and matched to the organizer, bank feed suggestions reviewed by staff, and the tax season board by who each return is waiting on",
     identity: { mark: "C", name: "Calvermoor Accounting", line: "Grand Rapids, Michigan", color: "#4a5a2c" },
     scenes: [

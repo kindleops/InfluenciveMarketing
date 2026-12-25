@@ -94,7 +94,7 @@ const omnisend = (nav = ["Automations", "Audience", "Reports"]) => ({ name: "Omn
 export const COMBOS_G: Record<string, Demo> = {
   /* Dog walking gear: a creator's Reel checked before it posts, the creator roster with rights and disclosure, then orders from social. */
   "social-media/ecommerce": {
-    tagline: "Posts that sell.",
+    film: "A creator’s Reel, from first check to orders",
     label: "Social media demonstration: a dog gear store’s creator Reel checked for claims and disclosure, its creator roster with ad rights, and orders from social by post",
     identity: { mark: "B", name: "Burrowell", line: "Dog walking gear · Asheville, NC", color: "#8a4b24" },
     scenes: [
@@ -239,7 +239,7 @@ export const COMBOS_G: Record<string, Demo> = {
 
   /* Water filters: an order read for when the filters run out, a reminder that checks consent, then the reorder on the customer's profile. */
   "marketing-automation/ecommerce": {
-    tagline: "The second order.",
+    film: "A reminder that goes out when the filter is due",
     label: "Marketing automation demonstration: a water filter store’s order workflow that works out when filters run out, a reminder flow split by SMS consent, and the reorder on the customer’s profile",
     identity: { mark: "R", name: "Rillmont", line: "Water filters · Duluth, Minnesota", color: "#1d5d7a" },
     scenes: [
@@ -334,7 +334,7 @@ export const COMBOS_G: Record<string, Demo> = {
 
   /* Swimwear: one purchase counted once with consent respected, platform claims reconciled to orders net of returns, then contribution by channel. */
   "marketing-analytics/ecommerce": {
-    tagline: "Net of returns.",
+    film: "One purchase, counted once and net of returns",
     label: "Marketing analytics demonstration: a swimwear store’s purchase event deduplicated with consent respected, ad platform claims reconciled to orders net of returns, and contribution by channel in a dashboard",
     identity: { mark: "K", name: "Kelpmoor Swim", line: "Swimwear · San Diego", color: "#3b6b4f" },
     scenes: [
@@ -436,7 +436,7 @@ export const COMBOS_G: Record<string, Demo> = {
 
   /* Bill pay for contractors: payee bank changes designed against fraud, the release pipeline for payment code, then a fraud attempt stopped in the product's own admin. */
   "web-app-development/fintech": {
-    tagline: "Money moved safely.",
+    film: "A fake bank change, caught before money moves",
     label: "Web app development demonstration: a bill pay app’s design doc for payee bank changes, its release pipeline for payment code, and a fraudulent bank change stopped in the app’s audit trail",
     identity: { mark: "Q", name: "Quarlen", line: "Contractor bill pay · Charlotte", color: "#3c3f8f" },
     scenes: [
@@ -522,7 +522,7 @@ export const COMBOS_G: Record<string, Demo> = {
 
   /* Small-business 401(k) plans: the content board with compliance on every card, a guide published with its approval and archive, then a CPA partner's referrals. */
   "content-marketing/fintech": {
-    tagline: "Clear and cleared.",
+    film: "A 401(k) guide, from compliance to publication",
     label: "Content marketing demonstration: a 401(k) provider’s content board with compliance review, a state mandate guide published with its disclosure, approval and archive, and plans referred by an accounting firm",
     identity: { mark: "B", name: "Brimvale", line: "401(k) plans · Milwaukee", color: "#7a2f45" },
     scenes: [

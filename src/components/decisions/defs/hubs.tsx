@@ -23,7 +23,7 @@ const THIRD = "#e3d6e8";
 
 /* /solutions: an inquiry matched to a system, then that system's outline. */
 export const SOLUTIONS_HUB: Demo = {
-  tagline: "",
+  film: "An inquiry, matched to the system that fixes it",
   label: "Solutions demonstration: an inquiry matched to the system that fixes it, then that system’s parts in build order",
   scenes: [
     {
@@ -95,7 +95,7 @@ export const SOLUTIONS_HUB: Demo = {
 
 /* /use-cases: situations arriving in a team channel, then the first look at one of them. */
 export const USE_CASES_HUB: Demo = {
-  tagline: "",
+  film: "Six situations, and what to check first",
   label: "Use cases demonstration: four situations arriving in a team channel, then the first look at one of them",
   scenes: [
     {
@@ -162,7 +162,7 @@ export const USE_CASES_HUB: Demo = {
 
 /* /compare: a weighted sheet whose answer moves with the weights, then the decision in the leadership channel. */
 export const COMPARE_HUB: Demo = {
-  tagline: "",
+  film: "Give each point its weight, then add it up",
   label: "Comparisons demonstration: a weighted decision sheet whose answer changes with the weights, then the decision posted to the leadership channel",
   scenes: [
     {
@@ -227,7 +227,7 @@ export const COMPARE_HUB: Demo = {
 
 /* /alternatives: the four arrangements, each in the tool it is run from. */
 export const ALTERNATIVES_HUB: Demo = {
-  tagline: "",
+  film: "One week of marketing, handled four ways",
   label: "Alternatives demonstration: one marketer’s week, an agency’s scope, a site builder’s settings and a roster of freelancers",
   scenes: [
     {

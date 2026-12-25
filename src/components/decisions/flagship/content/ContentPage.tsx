@@ -108,7 +108,7 @@ export function ContentPage() {
     lead: "Content marketing from short interviews with your own people, placed where buyers read and measured against the pipeline it influences.",
     trail: serviceTrail(SLUG),
     href: startHref(SLUG),
-    aside: { label: "Edit the article yourself", href: "#manuscript" },
+    aside: { label: "Edit an article", href: "#manuscript" },
   };
 
   return (

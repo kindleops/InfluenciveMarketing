@@ -30,7 +30,7 @@ export function WorkflowsPage() {
       slug="workflow-automation"
       h1="Map the process first, then let it run"
       lead="Workflows across the tools you already pay for, in n8n, Make, Zapier or code, with retries, safe repeats and an owner for every failure."
-      aside={{ label: "Which platform?", href: "#platform" }}
+      aside={{ label: "The platforms", href: "#platform" }}
       still={photo && { ...photo, measure: 10, over: photograph("workflow-tube", "base", "capsule", "front") && <Arriving /> }}
       watch={{ title: "A no-heat call, handled by itself", lead: "A request comes in at night. The workflow finds the customer, pages the technician and drafts the estimate, and tries again when a system is busy." }}
       demo={<WorkflowDemo />}

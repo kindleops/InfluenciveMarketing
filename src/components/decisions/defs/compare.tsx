@@ -33,7 +33,7 @@ const card = (title: string, owner: string, color: string, more: Partial<BoardCa
 
 export const COMPARE_DEMOS: Record<string, Demo> = {
   "seo-vs-ppc": {
-    tagline: "Rented, or owned.",
+    film: "One results page, before and after the budget stops",
     label: "SEO and PPC demonstration: a results page with paid and organic listings, and what happens to each when spend stops",
     scenes: [
       {
@@ -98,7 +98,7 @@ export const COMPARE_DEMOS: Record<string, Demo> = {
   },
 
   "agency-vs-in-house": {
-    tagline: "Context, or breadth.",
+    film: "The same quarter, planned twice",
     label: "Agency and in-house demonstration: the same quarter planned with an in-house team, then run with an agency in a shared channel",
     scenes: [
       {
@@ -156,7 +156,7 @@ export const COMPARE_DEMOS: Record<string, Demo> = {
   },
 
   "agency-vs-freelancers": {
-    tagline: "Who holds the handoffs.",
+    film: "One campaign, coordinated two ways",
     label: "Agency and freelancer demonstration: the same campaign coordinated by you across freelancers, then by one agency lead",
     scenes: [
       {
@@ -216,7 +216,7 @@ export const COMPARE_DEMOS: Record<string, Demo> = {
   },
 
   "full-service-vs-specialist-agency": {
-    tagline: "Depth, or the whole picture.",
+    film: "One channel in depth, then all of them together",
     label: "Full-service and specialist demonstration: one channel worked in depth, then every channel read together",
     scenes: [
       {
@@ -283,7 +283,7 @@ export const COMPARE_DEMOS: Record<string, Demo> = {
   },
 
   "retainer-vs-project": {
-    tagline: "A finish line, or a flow.",
+    film: "A change request, under a project and a retainer",
     label: "Retainer and project demonstration: a scoped project meeting a change request, then a retainer’s hours re-planned",
     scenes: [
       {
@@ -354,7 +354,7 @@ export const COMPARE_DEMOS: Record<string, Demo> = {
   },
 
   "fractional-cmo-vs-agency": {
-    tagline: "Who decides, who does.",
+    film: "The leader’s decisions, then the agency’s work",
     label: "Fractional CMO and agency demonstration: a leader’s decisions in a plan document, then an agency’s work on a board",
     scenes: [
       {
@@ -407,7 +407,7 @@ export const COMPARE_DEMOS: Record<string, Demo> = {
 
 export const ALTERNATIVE_DEMOS: Record<string, Demo> = {
   "in-house-marketing-team": {
-    tagline: "Coverage, without the org chart.",
+    film: "A year of marketing work, and who covers it",
     label: "Alternatives demonstration: the year’s marketing work mapped to who covers it, then a month of it on the calendar",
     scenes: [
       {
@@ -473,7 +473,7 @@ export const ALTERNATIVE_DEMOS: Record<string, Demo> = {
   },
 
   "traditional-marketing-agency": {
-    tagline: "Other shapes of help.",
+    film: "Last year’s agency work, handed out again",
     label: "Alternatives demonstration: a team thread on what the next arrangement has to fix, then last year’s agency work reassigned",
     scenes: [
       {
@@ -519,7 +519,7 @@ export const ALTERNATIVE_DEMOS: Record<string, Demo> = {
   },
 
   "diy-website-builders": {
-    tagline: "When the builder runs out.",
+    film: "A studio site, up to the builder’s limits",
     label: "Alternatives demonstration: a studio site built well in a hosted builder, then where it runs out",
     scenes: [
       {
@@ -584,7 +584,7 @@ export const ALTERNATIVE_DEMOS: Record<string, Demo> = {
   },
 
   "freelance-marketplaces": {
-    tagline: "Beyond the marketplace.",
+    film: "Three marketplace hires in one channel",
     label: "Alternatives demonstration: freelancers from a marketplace coordinated in one channel, then the checks that replace ratings",
     scenes: [
       {

@@ -12,7 +12,7 @@ export const PAID: GrowthDef = {
   lead: "We run search, social and shopping as one budget, and move spend toward what your own sales confirm.",
   film: <PaidFilm id="demo" />,
   feature: <Paid industry="service" />,
-  toolLink: "Work out your bid ceiling",
+  toolLink: "Price a click",
   tool: {
     title: "What can you pay for a click?",
     lead: "Put in your numbers to see the most a click can cost before a new customer loses you money.",

@@ -37,7 +37,7 @@ export default function ApproachPage() {
       { name: "Approach", path: "/approach" },
     ],
     href: "/start",
-    aside: { label: "The stages in detail", href: "#process-stages" },
+    aside: { label: "See the stages", href: "#process-stages" },
   };
   const title = (
     <>

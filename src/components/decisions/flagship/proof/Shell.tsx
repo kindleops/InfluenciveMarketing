@@ -38,7 +38,7 @@ export function Shell({ of, asks, children }: { of: Definition; /** The ground o
       close={of.close}
       asks={asks}
       opening={
-        <FilmOpening title={of.title} lead={of.lead} aside={{ label: of.toolLink, href: "#tool" }} href={start}>
+        <FilmOpening edges title={of.title} lead={of.lead} aside={{ label: of.toolLink, href: "#tool" }} href={start}>
           {of.film}
         </FilmOpening>
       }

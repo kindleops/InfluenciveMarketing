@@ -201,7 +201,7 @@ export function WebDesignPage() {
   const p = serviceBySlug(SLUG);
   if (!p) notFound();
   const title = p.hero.title.join(" ");
-  const aside = { label: "What you are handed", href: "#included" };
+  const aside = { label: "What you get", href: "#included" };
   const photo = photograph("web-design-caret");
   return (
     <ServicePage
@@ -213,7 +213,7 @@ export function WebDesignPage() {
           <Opening
             {...photo}
             className={s.way}
-            measure={9}
+            measure={[11, 8.8]}
             title={title}
             lead={LEAD}
             trail={serviceTrail(SLUG)}

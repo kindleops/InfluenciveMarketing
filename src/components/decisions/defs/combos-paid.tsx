@@ -23,7 +23,7 @@ import type { Demo } from "./types";
 export const PAID_DEMOS: Record<string, Demo> = {
   /* A running-shoe store: labels in the feed, campaigns split by margin, then revenue read for new customers only. */
   "paid-media/ecommerce": {
-    tagline: "Feed first, then bids.",
+    film: "Shoe campaigns, split by margin",
     label: "Paid media demonstration: a shoe store’s product feed, its campaigns, and revenue by campaign type for new customers only",
     identity: { mark: "W", name: "Wendle", line: "wendle.example", color: "#c2410c" },
     scenes: [
@@ -140,7 +140,7 @@ export const PAID_DEMOS: Record<string, Demo> = {
 
   /* Freight audit software: CRM stages back to the platforms, campaigns bid on opportunities, then the deal record. */
   "paid-media/b2b-saas": {
-    tagline: "Optimized to the deal.",
+    film: "An ad click, followed to the deal",
     label: "Paid media demonstration: a software company’s CRM signals, campaigns and an opportunity record",
     identity: { mark: "S", name: "Stackmoor", line: "stackmoor.example", color: "#334e9e" },
     scenes: [
@@ -229,7 +229,7 @@ export const PAID_DEMOS: Record<string, Demo> = {
 
   /* An HVAC company: repair and replacement apart, every call matched, then the dispatch board. */
   "paid-media/home-services": {
-    tagline: "Paid by the booked job.",
+    film: "Ad calls, matched to the jobs they booked",
     label: "Paid media demonstration: an HVAC company’s campaigns, call matching and tomorrow’s dispatch board",
     identity: { mark: "C", name: "Corbel Heating & Air", line: "Raleigh and Durham, North Carolina", color: "#a3361f" },
     scenes: [
@@ -320,7 +320,7 @@ export const PAID_DEMOS: Record<string, Demo> = {
 
   /* A business checking app: claims reviewed with compliance, campaigns on funded accounts, then the cohorts. */
   "paid-media/fintech": {
-    tagline: "Growth inside the lines.",
+    film: "Bank ads, judged by the accounts that were funded",
     label: "Paid media demonstration: a business banking app’s ad copy in compliance review, campaigns and cohorts",
     identity: { mark: "P", name: "Penmoss", line: "penmoss.example", color: "#1f4f46" },
     scenes: [

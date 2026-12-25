@@ -21,10 +21,8 @@ export const useCasePages: UseCasePage[] = [
     ],
     updated: "2026-09-29",
     hero: {
-      eyebrow: "Use case",
-      title: ["Launch day is loud.", "Week six is what counts."],
-      lead:
-        "A launch should answer one question as fast as possible: who wants this, and why now? We plan positioning, assets, channels and measurement so the answer arrives in days, not after the budget is gone.",
+      title: "A launch plan that runs past launch day",
+      lead: "A launch should show who wants the product, and why. We plan the positioning, assets, channels and measurement so you keep learning after the first week.",
     },
     situation: {
       heading: "Most launches are planned around a date, not a question.",
@@ -144,10 +142,8 @@ export const useCasePages: UseCasePage[] = [
     ],
     updated: "2026-12-25",
     hero: {
-      eyebrow: "Use case",
-      title: ["Change the site.", "Keep the traffic."],
-      lead:
-        "Replatforms, redesigns and domain moves ask search engines to relearn your site. We map every URL, check the new build before it goes live and watch it closely afterward, so organic search carries through the change.",
+      title: "Move your website and keep its search traffic",
+      lead: "New platforms, redesigns and domain moves ask search engines to relearn your site. We map every URL, check the new build first, and watch it closely after launch.",
     },
     situation: {
       heading: "A migration is an SEO event, whether you plan it as one or not.",
@@ -265,10 +261,8 @@ export const useCasePages: UseCasePage[] = [
     ],
     updated: "2026-12-24",
     hero: {
-      eyebrow: "Use case",
-      title: ["More budget isn’t scale.", "Better inputs are."],
-      lead:
-        "Every paid program reaches a point where extra spend buys less. We work on the creative, conversion signal, landing pages and measurement that ad platforms depend on, so the next dollar is worth spending.",
+      title: "Raise ad spend without overpaying for customers",
+      lead: "Every paid program reaches a point where extra spend buys less. We work on the creative, conversion data and landing pages that decide what the next dollar buys.",
     },
     situation: {
       heading: "The point where extra spend stops paying back.",
@@ -385,10 +379,8 @@ export const useCasePages: UseCasePage[] = [
     ],
     updated: "2026-09-29",
     hero: {
-      eyebrow: "Use case",
-      title: ["Traffic fell.", "Find out why before you fix it."],
-      lead:
-        "A drop in organic traffic has a small number of possible causes, and each leaves a different fingerprint in the data. We work through them in order until the cause is clear, then fix that cause rather than everything at once.",
+      title: "Find out why your organic traffic dropped",
+      lead: "There are only a few possible causes, and each leaves its own mark in the data. We work through them in order, then fix the one that did it.",
     },
     situation: {
       heading: "Diagnose first. Most damage comes from fixing the wrong thing.",
@@ -504,10 +496,8 @@ export const useCasePages: UseCasePage[] = [
     ],
     updated: "2026-09-29",
     hero: {
-      eyebrow: "Use case",
-      title: ["You raised the round.", "Now build what repeats."],
-      lead:
-        "New capital raises expectations overnight. We help post-funding teams do the foundational work on positioning, measurement and disciplined channel tests first, so spending accelerates what works instead of hiding what doesn’t.",
+      title: "Turn a funding round into repeatable growth",
+      lead: "New capital raises expectations overnight. We settle positioning and measurement first and test channels one by one, so the money goes to what has been shown to work.",
     },
     situation: {
       heading: "Capital changes the question from “does it work” to “does it repeat.”",
@@ -624,10 +614,8 @@ export const useCasePages: UseCasePage[] = [
     ],
     updated: "2026-09-29",
     hero: {
-      eyebrow: "Use case",
-      title: ["More capacity for the team", "you already have."],
-      lead:
-        "In-house teams hold context no outside partner can match. We add the specialist depth and capacity they don’t have, work in their tools and to their priorities, and leave capability behind.",
+      title: "More capacity for the team you already have",
+      lead: "Your team knows things no outside partner can. We add the specialists and hours it is missing, work in its tools, and leave it able to carry on without us.",
     },
     situation: {
       heading: "Your team knows the business. It can’t cover every specialty.",
