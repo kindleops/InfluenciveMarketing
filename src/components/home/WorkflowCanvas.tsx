@@ -1,8 +1,9 @@
 "use client";
 
-import { useCallback, useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type KeyboardEvent } from "react";
+import { useCallback, useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from "react";
 import { BrandLogo } from "@/components/ui/BrandLogo";
 import { SlackMark } from "@/components/flows/SlackMark";
+import { Segments } from "@/components/optic/controls";
 import { LOGOS, type LogoSlug } from "@/content/logos";
 import { useReducedMotion } from "@/lib/useReducedMotion";
 import s from "./canvas.module.css";
@@ -292,20 +293,6 @@ function Approval({ st, you, onApprove }: { st: Status; you: boolean; onApprove:
   );
 }
 
-/* Where each node sits on the board, for the minimap: left and width as a
-   share of the board, top and height in board pixels. */
-const MAP: Record<Id, [number, number]> = {
-  trigger: [1.4, 214],
-  enrich: [21, 214],
-  classify: [40.6, 214],
-  review: [60.2, 26],
-  deal: [79.8, 26],
-  draft: [60.2, 364],
-  send: [79.8, 364],
-};
-const BOARD_H = 592;
-const ZOOMS = [0.8, 0.9, 1, 1.1, 1.2];
-
 type Past = { id: number; route: Route; res: "ok" | "retry" | "stop"; t: string };
 const SAMPLE: Record<Route, string> = { high: "High-value lead", routine: "Routine question" };
 const took = (route: Route, you: boolean) => (route === "routine" ? "4.7 s" : you ? "5.8 s" : "45 s");
@@ -321,12 +308,10 @@ export function WorkflowCanvas() {
     { id: 4810, route: "high", res: "ok", t: "1m 52s" },
     { id: 4809, route: "routine", res: "retry", t: "6.9 s" },
   ]);
-  const [zoom, setZoom] = useState(2);
   const [live, setLive] = useState(false);
   const [paused, setPaused] = useState(false);
   const begun = useRef(false);
   const wrap = useRef<HTMLDivElement>(null);
-  const samples = useRef<Partial<Record<Route, HTMLButtonElement | null>>>({});
   const board = useRef<HTMLDivElement>(null);
   const [paths, setPaths] = useState<Record<string, string>>({});
 
@@ -401,15 +386,6 @@ export function WorkflowCanvas() {
   const pick = (r: Route) => {
     if (r !== route) restart(r);
   };
-  // Two samples: any arrow key moves to the other one, as in any set of radios.
-  const onSample = (e: KeyboardEvent) => {
-    if (!e.key.startsWith("Arrow")) return;
-    e.preventDefault();
-    const other: Route = route === "high" ? "routine" : "high";
-    pick(other);
-    samples.current[other]?.focus();
-  };
-
   const beat = BEATS[route][pos];
   const path = PATH[route];
   // The owner's approval continues the run; a visitor can give it too.
@@ -514,26 +490,13 @@ export function WorkflowCanvas() {
           <span className={s.tag}>Test mode</span>
         </div>
         <div className={s.tools}>
-          <span className={s.toolLabel} aria-hidden="true">
-            Test with
-          </span>
-          <div className={s.switch} role="radiogroup" aria-label="Run the workflow with" onKeyDown={onSample}>
-            {(["high", "routine"] as const).map((v) => (
-              <button
-                key={v}
-                ref={(el) => {
-                  samples.current[v] = el;
-                }}
-                type="button"
-                role="radio"
-                aria-checked={route === v}
-                tabIndex={route === v ? 0 : -1}
-                onClick={() => pick(v)}
-              >
-                {SAMPLE[v]}
-              </button>
-            ))}
-          </div>
+          <Segments
+            label="Run the workflow with"
+            className={s.samples}
+            options={(["high", "routine"] as const).map((key) => ({ key, label: SAMPLE[key] }))}
+            value={route}
+            onChange={pick}
+          />
           <button type="button" className={s.runTest} onClick={() => (over ? restart(route) : setPaused(!paused))}>
             <svg viewBox="0 0 16 16" aria-hidden="true">
               <path d={over || paused ? "M5 3.5v9l7-4.5z" : "M4.5 3.5h2.6v9H4.5zM8.9 3.5h2.6v9H8.9z"} />
@@ -545,7 +508,7 @@ export function WorkflowCanvas() {
 
       <div className={s.scroller}>
         <div className={s.canvas} data-route={route}>
-          <div ref={board} className={s.board} style={{ "--z": ZOOMS[zoom] } as CSSProperties}>
+          <div ref={board} className={s.board}>
             <p className={s.note} aria-hidden="true">
               Runs on every new Intercom conversation. Leads worth a call wait for their owner.
             </p>
@@ -553,7 +516,7 @@ export function WorkflowCanvas() {
               {EDGES.map(([a, b, r]) => {
                 const d = paths[a + b];
                 if (!d) return null;
-                return <path key={a + b} d={d} className={s.edge} data-e={edgeOn(a, b)} data-route={r} />;
+                return <path key={a + b} d={d} className={s.edge} data-e={edgeOn(a, b)} data-route={r} data-to={b} />;
               })}
             </svg>
             {tokenPath && <i key={`${run}-${pos}`} className={s.token} style={{ offsetPath: `path("${tokenPath}")` } as CSSProperties} aria-hidden="true" />}
@@ -582,34 +545,6 @@ export function WorkflowCanvas() {
                 );
               })}
             </ol>
-          </div>
-
-          <div className={s.zoom} role="group" aria-label="Zoom">
-            <button type="button" aria-label="Zoom out" disabled={zoom === 0} onClick={() => setZoom((z) => Math.max(0, z - 1))}>
-              <svg viewBox="0 0 16 16" aria-hidden="true">
-                <path d="M3.5 8h9" />
-              </svg>
-            </button>
-            <button type="button" aria-label="Fit to view" disabled={zoom === 2} onClick={() => setZoom(2)}>
-              <svg viewBox="0 0 16 16" aria-hidden="true">
-                <path d="M2.5 6V2.5H6M10 2.5h3.5V6M13.5 10v3.5H10M6 13.5H2.5V10" />
-              </svg>
-            </button>
-            <button type="button" aria-label="Zoom in" disabled={zoom === ZOOMS.length - 1} onClick={() => setZoom((z) => Math.min(ZOOMS.length - 1, z + 1))}>
-              <svg viewBox="0 0 16 16" aria-hidden="true">
-                <path d="M3.5 8h9M8 3.5v9" />
-              </svg>
-            </button>
-          </div>
-          <div className={s.minimap} aria-hidden="true">
-            {NODES.map((n) => (
-              <i
-                key={n.id}
-                data-st={status(n.id)}
-                style={{ left: `${MAP[n.id][0]}%`, top: `${(MAP[n.id][1] / BOARD_H) * 100}%` } as CSSProperties}
-              />
-            ))}
-            <b style={{ "--z": ZOOMS[zoom] } as CSSProperties} />
           </div>
 
           <p className={s.skipNote} aria-hidden="true">

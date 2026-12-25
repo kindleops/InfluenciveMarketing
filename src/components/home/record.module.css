@@ -295,7 +295,7 @@
     gap: 0.75rem;
     padding: 1.15rem 1.2rem 1.35rem;
     border-radius: 4px;
-    background: #fffefc;
+    background: #fefeff;
     box-shadow:
       0 1px 1px rgb(12 12 30 / 0.12),
       0 12px 26px -16px rgb(12 12 30 / 0.3);
@@ -369,12 +369,12 @@
     position: absolute;
     inset: 0 calc(var(--note) + var(--gutter)) 0 0;
     border-radius: 4px;
-    background: linear-gradient(176deg, #fff, #fffefb 40%, #fdfbf6);
+    background: linear-gradient(176deg, #fff, #fefeff 40%, #fbfbfd);
     box-shadow:
       0 1px 1px rgb(12 12 30 / 0.14),
-      0 3px 0 -1px #faf9f5,
+      0 3px 0 -1px #f9f9fa,
       0 4px 1px -1px rgb(12 12 30 / 0.16),
-      0 7px 0 -3px #f6f4ef,
+      0 7px 0 -3px #f4f4f6,
       0 8px 1px -3px rgb(12 12 30 / 0.14),
       0 26px 44px -22px rgb(24 24 60 / 0.3),
       0 70px 110px -60px rgb(24 24 60 / 0.4);
