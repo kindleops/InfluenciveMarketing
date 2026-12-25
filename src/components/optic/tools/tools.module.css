@@ -6,9 +6,7 @@
 .planner.planner:has(article) {
   padding-bottom: 0;
 }
-.tool {
-  display: grid;
-  gap: 0.6rem 3rem;
+.tool.tool {
   margin-bottom: clamp(2.5rem, 2rem + 3vw, 4.5rem);
 }
 .describe {
@@ -20,11 +18,6 @@
   max-width: 30em;
 }
 @media (min-width: 62em) {
-  .tool {
-    grid-template-columns: minmax(0, 6fr) minmax(0, 6fr);
-    column-gap: clamp(3.5rem, 6vw, 7rem);
-    align-items: baseline;
-  }
   .describe {
     grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
     align-items: end;

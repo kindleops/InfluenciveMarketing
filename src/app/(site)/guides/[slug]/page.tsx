@@ -13,12 +13,27 @@ type Props = { params: Promise<{ slug: string }> };
 const get = (slug: string) => published.guides.find((g) => g.slug === slug);
 
 /** The last word of each guide: what its reader would do next. */
-const CLOSE: Record<string, string> = {
-  "technical-seo-audit": "Have us run your audit",
-  "website-migration-seo-checklist": "Move your site with us",
-  "how-to-choose-a-marketing-agency": "Ask us these questions first",
-  "marketing-attribution-models": "Settle which numbers to trust",
-  "landing-page-optimization": "Show us the page you send ads to",
+const CLOSE: Record<string, { title: string; lead: string }> = {
+  "technical-seo-audit": {
+    title: "Have us run your audit",
+    lead: "Send your address. We reply with what we would check first, and why.",
+  },
+  "website-migration-seo-checklist": {
+    title: "Move your site with us",
+    lead: "Tell us what is moving and when. We reply with what we would look at first, and why.",
+  },
+  "how-to-choose-a-marketing-agency": {
+    title: "Ask us these questions first",
+    lead: "Send us the questions from this guide. A person writes back.",
+  },
+  "marketing-attribution-models": {
+    title: "Settle which numbers to trust",
+    lead: "Tell us which reports disagree. We reply with what we would check first, and why.",
+  },
+  "landing-page-optimization": {
+    title: "Show us the page you send ads to",
+    lead: "Send the page and the ad that leads to it. We reply with what we would look at first, and why.",
+  },
 };
 
 export function generateStaticParams() {
@@ -62,7 +77,7 @@ export default async function GuidePage({ params }: Props) {
         faqs={g.faqs}
         related={resolveRelated(g.related, path)}
         contentsLabel="In this guide"
-        close={{ title: CLOSE[g.slug] ?? "Have this done on your site", lead: "Tell us where things stand. We reply with what we would do first, and why." }}
+        close={CLOSE[g.slug] ?? { title: "Have this done on your site", lead: "Tell us where things stand. We reply with what we would do first, and why." }}
       />
     </>
   );

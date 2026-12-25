@@ -8,6 +8,14 @@
   /* The margin beside the text, and with it the first column of every table. */
   --side: calc((min(100vw - 2 * var(--edge), var(--wide)) + var(--gap)) / 3);
 }
+@media (max-width: 43.6875em) {
+  .page {
+    --read: 1.125rem;
+  }
+  .page .sheet > :is(p, ul, ol) {
+    line-height: 1.52;
+  }
+}
 /* A hyphenated word in a heading stays on one line. */
 .unbroken {
   white-space: nowrap;
@@ -625,18 +633,9 @@
   align-items: center;
   min-height: 44px;
 }
-.page .close {
-  min-height: min(42rem, 84svh);
-}
 /* The title of the piece stays the largest line of the page. */
 .page .close h2 {
   font-size: calc(min(clamp(2.125rem, 1.1rem + 3.7vw, 4.875rem), 10.4vw) * var(--loose, 1));
-}
-@media (max-width: 43.6875em) {
-  .page .close {
-    min-height: 0;
-    padding-block: 4.75rem 9rem;
-  }
 }
 @media (prefers-reduced-motion: reduce) {
   .toc,
@@ -655,4 +654,51 @@
 /* ---- The search page: the field stands straight under the title ----------- */
 .page .search {
   padding-top: 0;
+}
+
+/* ---- The rest of the library, beside its photograph ----------------------- */
+.page .shelf {
+  overflow: hidden;
+}
+.shelfPicture img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.shelf nav ul {
+  columns: auto;
+}
+@media (max-width: 69.9375em) {
+  .shelfPicture {
+    display: block;
+    margin-bottom: 1.5rem;
+    -webkit-mask: linear-gradient(transparent, #000 14%, #000 92%, transparent);
+    mask: linear-gradient(transparent, #000 14%, #000 92%, transparent);
+  }
+}
+@media (min-width: 70em) {
+  .page .shelf {
+    display: grid;
+    align-items: center;
+    min-height: min(60vw, 62rem);
+    padding-block: 3rem;
+  }
+  .shelfPicture {
+    position: absolute;
+    inset: 0 0 0 auto;
+    z-index: 0;
+    width: min(100%, 130rem);
+    -webkit-mask: linear-gradient(transparent, #000 16%, #000 88%, transparent);
+    mask: linear-gradient(transparent, #000 16%, #000 88%, transparent);
+  }
+  .shelfPicture img {
+    height: 100%;
+    object-fit: cover;
+    object-position: 100% 50%;
+  }
+  .shelf nav {
+    position: relative;
+    z-index: 1;
+    width: min(35rem, 37%);
+  }
 }

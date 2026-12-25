@@ -1,15 +1,4 @@
 /* The contents page of a collection (Pieces.tsx). */
-.figure {
-  --ground: #fff;
-  --ink: #111118;
-  --ink-2: rgb(17 17 24 / 0.72);
-  --ink-3: rgb(17 17 24 / 0.62);
-  --line: rgb(17 17 34 / 0.13);
-  padding-inline: max(var(--edge), (100% - var(--wide)) / 2);
-  padding-block: clamp(1.75rem, 1rem + 3.4vw, 5rem);
-  background: #fff;
-  color: var(--ink);
-}
 .pieces.pieces {
   padding-top: clamp(2.5rem, 1.8rem + 2.6vw, 4.5rem);
 }
@@ -36,17 +25,20 @@
   line-height: 1.5;
   text-wrap: pretty;
 }
-.group ul {
+.group ul,
+.list ul {
   margin: 0;
   padding: 0;
   list-style: none;
 }
-.group li {
+.group li,
+.list li {
   position: relative;
   padding-block: clamp(1.35rem, 1rem + 1.3vw, 2.25rem) clamp(1.5rem, 1.1rem + 1.5vw, 2.5rem);
   border-top: 1px solid var(--line);
 }
-.group h3 {
+.group h3,
+.list h3 {
   max-width: 21ch;
   margin: 0;
   font-size: min(clamp(1.875rem, 1.3rem + 1.9vw, 3.25rem), 9.4vw);
@@ -60,17 +52,20 @@
   font-size: min(clamp(2.125rem, 1.3rem + 3vw, 4.5rem), 10.4vw);
 }
 /* The whole line is the link. */
-.group h3 a::after {
+.group h3 a::after,
+.list h3 a::after {
   content: "";
   position: absolute;
   inset: 0;
 }
-.group h3 a {
+.group h3 a,
+.list h3 a {
   text-decoration: underline transparent 0.05em;
   text-underline-offset: 0.12em;
   transition: text-decoration-color 340ms var(--e-fade);
 }
-.group li:hover h3 a {
+.group li:hover h3 a,
+.list li:hover h3 a {
   text-decoration-color: currentColor;
 }
 .dek {
@@ -102,8 +97,130 @@
     padding-top: 0.5rem;
   }
 }
+
+/* ---- The page that opens on its list -------------------------------------- */
+.contents.contents {
+  padding-block: calc(var(--header-h) + clamp(0.5rem, 1.6vw, 1.75rem)) clamp(4rem, 3rem + 4vw, 7.5rem);
+}
+.title h1 {
+  max-width: 13ch;
+  margin-top: clamp(0.35rem, 1.5vw, 1.5rem);
+}
+.about p {
+  max-width: 27em;
+  margin: 0;
+  color: var(--ink-2);
+  font-size: var(--t-body);
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+.about p + p {
+  margin-top: 0.6rem;
+}
+.about .meta {
+  margin-top: 1rem;
+  color: var(--ink-3);
+  font-size: var(--t-small);
+}
+.list section {
+  scroll-margin-top: calc(var(--header-h) + 1.5rem);
+}
+.list section + section {
+  margin-top: clamp(2.5rem, 2rem + 2vw, 4.25rem);
+}
+.list h2:not(:global(.sr-only)) {
+  margin: 0;
+  font-size: var(--t-body);
+  font-weight: 530;
+  letter-spacing: -0.012em;
+  line-height: 1.5;
+}
+.note {
+  margin: 0 0 1rem;
+  color: var(--ink-2);
+  font-size: var(--t-body);
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+.list .dek {
+  margin-top: 0.7rem;
+  font-size: clamp(1.125rem, 1.08rem + 0.2vw, 1.25rem);
+}
+.list h3 {
+  max-width: 22ch;
+  font-size: min(clamp(1.75rem, 1.25rem + 1.55vw, 2.875rem), 8.8vw);
+}
+.list li {
+  padding-block: clamp(1.25rem, 1rem + 0.8vw, 1.85rem) clamp(1.35rem, 1.1rem + 0.9vw, 2rem);
+}
+.list section:last-child li:last-child {
+  border-bottom: 1px solid var(--line);
+}
+@media (max-width: 61.9375em) {
+  .title h1 {
+    max-width: 15ch;
+  }
+  .list {
+    margin-top: 2.25rem;
+  }
+  .about {
+    order: 3;
+    margin-top: 2rem;
+  }
+  .columns {
+    display: flex;
+    flex-direction: column;
+  }
+}
+@media (min-width: 62em) {
+  .columns {
+    display: grid;
+    grid-template: auto 1fr / minmax(0, 5fr) minmax(0, 7fr);
+    column-gap: clamp(3rem, 6vw, 7rem);
+  }
+  .title {
+    grid-area: 1 / 1;
+    position: sticky;
+    top: calc(var(--header-h) + 1.5rem);
+  }
+  .about {
+    grid-area: 2 / 1;
+    margin-top: clamp(1.5rem, 1rem + 1.4vw, 2.5rem);
+  }
+  .list {
+    grid-area: 1 / 2 / span 2;
+    /* The first title stands level with the page's own. */
+    padding-top: calc(44px + clamp(0.35rem, 1.5vw, 1.5rem));
+  }
+  .list section:first-child:has(> .note) {
+    margin-top: -0.35rem;
+  }
+  .list section:first-child:not(:has(> .note)) li:first-child {
+    padding-top: 0;
+    border-top: 0;
+  }
+}
+/* A figure from one of them, across the page on white. */
+.extract {
+  --ground: #fff;
+  --ink: #111118;
+  --ink-2: rgb(17 17 24 / 0.72);
+  --ink-3: rgb(17 17 24 / 0.62);
+  --line: rgb(17 17 34 / 0.13);
+  padding-inline: max(var(--edge), (100% - var(--wide)) / 2);
+  padding-block: clamp(2.5rem, 1.6rem + 3.4vw, 5.5rem) clamp(1.5rem, 1rem + 1.6vw, 2.5rem);
+  background: #fff;
+  color: var(--ink);
+}
+.extract > p {
+  margin: clamp(1.75rem, 1.2rem + 1.6vw, 3rem) 0 0;
+  color: var(--ink-2);
+  font-size: var(--t-body);
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .group h3 a {
+  .group h3 a,
+  .list h3 a {
     transition: none;
   }
 }

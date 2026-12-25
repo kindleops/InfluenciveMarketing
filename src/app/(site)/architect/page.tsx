@@ -31,7 +31,7 @@ const RULES = [
  *   1. Rules-based (default, always available): five short questions map,
  *      through rules written out in content/architect.ts, to a blueprint.
  *      No model, no network call.
- *   2. Project Architect 2.0 (only when an AI provider is configured): the
+ *   2. Project Architect 2.0 (its room is there only when an AI provider is configured): the
  *      visitor describes the business in their own words; /api/architect
  *      drafts a labelled, editable preliminary architecture with a canvas.
  * Either can be sent with the inquiry; the CRM records which one it was.
@@ -60,7 +60,7 @@ export default function ArchitectPage() {
         measure={[11, 7]}
         shift={6}
         rise={19}
-        lead="Answer five questions, and fixed rules draft the blueprint we would discuss on a first call."
+        lead="Answer five questions and get a first plan: what to build first, in what order, and what we would ask you."
         trail={[
           { name: "Home", path: "/" },
           { name: "Project Architect", path: "/architect" },
@@ -72,31 +72,14 @@ export default function ArchitectPage() {
 
       <Room id="planner" ground="porcelain" className={t.planner} aria-labelledby="planner-title">
         <div className={o.wrap}>
-          <header className={t.tool}>
-            <h2 id="planner-title" className={o.title}>
-              Five questions, then a blueprint
-            </h2>
-            <p className={o.body}>It says what to build first, the components and phases we would propose, the guardrails, and the questions we would ask. Nothing leaves this browser unless you send it.</p>
-          </header>
+          <h2 id="planner-title" className={`${o.title} ${t.tool}`}>
+            Five questions, then a blueprint
+          </h2>
           <ProjectArchitect />
         </div>
       </Room>
 
-      <Room id="describe" ground="void" aria-labelledby="describe-title">
-        <div className={o.wrap}>
-          <header className={t.describe}>
-            <h2 id="describe-title" className={o.headline}>
-              Or describe it in your own words
-            </h2>
-            <p className={o.lede}>
-              An AI model can draft a first architecture from your description: systems, agents, workflows, data and the people who approve. Every statement is labeled as provided, assumption, recommendation or unknown, and you can edit all of it before sending.
-            </p>
-          </header>
-          <AiArchitect />
-        </div>
-      </Room>
-
-      <Room id="how" ground="porcelain" aria-labelledby="scope-title">
+      <Room id="how" ground="void" aria-labelledby="scope-title">
         <Scope title="How the rules decide" areas={RULES} set="table">
           <p className={o.body}>
             See the{" "}
@@ -115,6 +98,19 @@ export default function ArchitectPage() {
           </p>
         </Scope>
       </Room>
+
+      <AiArchitect
+        head={
+          <header className={t.describe}>
+            <h2 id="describe-title" className={o.headline}>
+              Or describe it in your own words
+            </h2>
+            <p className={o.lede}>
+              An AI model can draft a first architecture from your description: systems, agents, workflows, data and the people who approve. Every statement is labeled as provided, assumption, recommendation or unknown, and you can edit all of it before sending.
+            </p>
+          </header>
+        }
+      />
 
       <Close title="Bring the drawing to a first call" lead="Send the blueprint with your inquiry, or start with a few lines of your own." href="/start" sun={30} />
     </Optic>

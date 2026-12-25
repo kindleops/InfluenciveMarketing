@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { JsonLd } from "@/components/seo/JsonLd";
-import { Library, Masthead, ReadingClose, ReadingPage } from "@/components/reading/Parts";
-import { Pieces } from "@/components/reading/Pieces";
+import { Library, ReadingClose, ReadingPage } from "@/components/reading/Parts";
+import { Contents, Extract } from "@/components/reading/Pieces";
 import { fmtDate } from "@/components/reading/Prose";
 import { plateFor } from "@/components/reading/plates";
 import { breadcrumbLd, collectionLd } from "@/seo/jsonld";
@@ -9,7 +9,7 @@ import { allEntries, published } from "@/seo/registry";
 import { textOf, wordCount } from "@/seo/quality";
 import { pageMetadata } from "@/seo/site";
 
-const description = "Practical guides to SEO, migrations, attribution, landing pages and choosing an agency, written by the people who do the work.";
+const description = "Practical guides to SEO audits, site migrations, attribution, landing pages and choosing an agency, with the checks and questions worth keeping.";
 const lead = "What to do, in what order, and why, so you can make better decisions whether or not you work with us.";
 
 export const metadata: Metadata = pageMetadata({ title: "Guides to SEO, Landing Pages and Attribution", description, path: "/guides" });
@@ -20,7 +20,7 @@ const LEVELS = [
   { level: "Advanced", note: "For specialists running the system day to day." },
 ] as const;
 
-/** Stands first, under its own figure. A guide that opens on an instrument can't: on a contents page it would be a control that does nothing. */
+/** Stands first, and lends the page its figure. A guide that opens on an instrument can't: on a contents page it would be a control that does nothing. */
 const FIRST = "landing-page-optimization";
 
 export default function GuidesHub() {
@@ -46,10 +46,12 @@ export default function GuidesHub() {
     <ReadingPage>
       <JsonLd data={collectionLd({ name: "Guides", description: lead, path: "/guides", items: published.guides.map((g) => ({ name: g.title, path: `/guides/${g.slug}` })) })} />
       <JsonLd data={breadcrumbLd(trail)} />
-      <Masthead trail={trail} title="Guides to SEO, landing pages, attribution and choosing an agency" dek={lead} meta={[`${guides.length} guides`, ...(updated ? [`Updated ${fmtDate(updated)}`] : [])]} />
-      <Pieces label="Guides by level" groups={groups} figure={first && plateFor("guide", first.slug, true)} />
-      <Library entries={library.filter((e) => e.kind === "playbook" || e.kind === "research")} />
-      <ReadingClose title="Rather have it done for you" lead="Tell us where things stand. We reply with what we would do first, and why." />
+      <Contents trail={trail} title="Guides to SEO, landing pages, attribution and choosing an agency" about={[lead]} meta={[`${guides.length} guides`, ...(updated ? [`Updated ${fmtDate(updated)}`] : [])]} groups={groups} />
+      {first && (
+        <Extract from={first}>{plateFor("guide", first.slug, true)}</Extract>
+      )}
+      <Library pictured entries={library.filter((e) => e.kind === "playbook" || e.kind === "research")} />
+      <ReadingClose day title="Rather have it done for you" lead="Tell us what you would hand over. We reply with what we would do first, and why." />
     </ReadingPage>
   );
 }

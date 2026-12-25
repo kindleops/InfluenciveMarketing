@@ -257,9 +257,6 @@
   font-size: var(--t-fine);
   line-height: 1.5;
 }
-.tab {
-  display: none;
-}
 
 /* ---- At a desk ------------------------------------------------------------ */
 @media (min-width: 62em) {
@@ -272,82 +269,14 @@
   }
 }
 
-/* ---- On a phone: its upper edge, and the whole of it at a tap ------------- */
+/* ---- On a phone: a sheet of its own, opened from the bar ------------------ */
 @media (max-width: 61.9375em) {
-  :global([data-stage="ask"]) > .aside {
-    position: sticky;
-    bottom: 0;
-    z-index: 2;
-    height: calc(5.5rem + env(safe-area-inset-bottom));
-    margin-inline: calc(-1 * var(--edge) + 0.5rem);
-    clip-path: inset(-3rem -1rem 0);
-    transition: translate 420ms var(--e-settle);
+  :global([data-stage="ask"]) > .aside:not([data-up]) {
+    display: none;
   }
-  /* While something is typed it makes room for the keyboard. */
-  :global([data-stage="ask"]):has(textarea:focus, input:is([type="text"], [type="email"], [type="url"]):focus) > .aside:not([data-up]) {
-    translate: 0 110%;
-    visibility: hidden;
-  }
-  :global([data-stage="ask"]) .tab {
+  .aside[data-up] {
     position: relative;
-    z-index: 3;
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
-    align-content: center;
-    gap: 0.1rem 1rem;
-    width: 100%;
-    height: 5.5rem;
-    padding-inline: calc(var(--edge) - 0.5rem);
-    color: #14141c;
-    text-align: left;
-  }
-  .tabName {
-    font-size: var(--t-sub);
-    font-weight: 530;
-    letter-spacing: -0.02em;
-  }
-  .tabDo {
-    color: rgb(17 17 24 / 0.72);
-    font-size: var(--t-small);
-    text-decoration: underline;
-    text-decoration-color: rgb(17 17 24 / 0.3);
-    text-underline-offset: 0.28em;
-  }
-  .tabLine {
-    grid-column: 1 / -1;
-    overflow: hidden;
-    color: rgb(17 17 24 / 0.66);
-    font-size: var(--t-small);
-    text-overflow: ellipsis;
-    white-space: nowrap;
-  }
-  :global([data-stage="ask"]) .letterhead {
-    display: none;
-  }
-  :global([data-stage="ask"]) .paper {
-    margin-top: -5.5rem;
-    padding: 6.25rem calc(var(--edge) - 0.5rem) 2rem;
-  }
-  .aside[data-up] .tab.tab {
-    height: 4.5rem;
-  }
-  .aside[data-up] .tabLine {
-    display: none;
-  }
-  .aside[data-up] .paper.paper {
-    margin-top: -4.5rem;
-    padding-top: 5.25rem;
-  }
-  :global([data-stage="ask"]) .objective {
-    margin-top: 0;
-  }
-  /* What is off the screen is out of reach too. */
-  :global([data-stage="ask"]) > .aside:not([data-up]) :is(.edit, .blueprint) {
-    visibility: hidden;
-  }
-  .aside[data-up][data-up] {
     z-index: calc(var(--z-overlay) + 1);
-    clip-path: none;
   }
   .scrim {
     position: fixed;
@@ -358,14 +287,40 @@
   .aside[data-up] .tray {
     position: fixed;
     inset: auto 0.5rem 0;
-    max-height: calc(100svh - 4rem);
+    max-height: calc(100svh - 3rem);
     overflow-y: auto;
     overscroll-behavior: contain;
     border-radius: 3px 3px 0 0;
     animation: rise 620ms var(--e-settle) both;
   }
   .aside[data-up] .paper {
-    min-height: calc(100svh - 8rem);
+    min-height: calc(100svh - 7rem);
+    padding: 1.4rem 1.25rem 2rem;
+  }
+  .aside[data-up] .letterhead {
+    min-height: 44px;
+    padding-right: 4.5rem;
+  }
+  .aside[data-up] .letterhead .mark {
+    display: none;
+  }
+  .close {
+    position: sticky;
+    top: 1.4rem;
+    z-index: 3;
+    float: right;
+    min-width: 44px;
+    height: 44px;
+    margin: 1.4rem 1.25rem -5rem 0;
+    padding-inline: 0.75rem;
+    margin-right: 0.5rem;
+    border-radius: 22px;
+    background: rgb(255 255 255 / 0.86);
+    color: #14141c;
+    font-size: var(--t-body);
+    text-decoration: underline;
+    text-decoration-color: rgb(17 17 24 / 0.3);
+    text-underline-offset: 0.28em;
   }
   .row {
     grid-template-columns: 7rem minmax(0, 1fr);
@@ -375,21 +330,14 @@
   }
 }
 @media (min-width: 40em) and (max-width: 61.9375em) {
-  :global([data-stage="ask"]) > .aside,
   .aside[data-up] .tray {
     width: 36rem;
     margin-inline: auto;
   }
 }
-/* A phone on its side has no room to spare: the brief waits under the question. */
-@media (max-width: 61.9375em) and (max-height: 30em) {
-  :global([data-stage="ask"]) > .aside:not([data-up]) {
-    position: relative;
-  }
-}
 @keyframes rise {
   from {
-    transform: translateY(calc(100% - 5.5rem));
+    transform: translateY(100%);
   }
 }
 @keyframes dim {
@@ -399,7 +347,6 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .line::after,
-  .aside,
   .edit span {
     transition: none;
   }
@@ -416,18 +363,9 @@
     background: Highlight;
   }
 }
-/* On a very short screen only the name of the sheet looks over the edge. */
-@media (max-width: 61.9375em) and (max-height: 42em) {
-  :global([data-stage="ask"]) > .aside:not([data-up]) {
-    height: calc(3.5rem + env(safe-area-inset-bottom));
-  }
-  :global([data-stage="ask"]) .aside:not([data-up]) .tab {
-    height: 3.5rem;
-  }
-  .aside:not([data-up]) .tabLine {
-    display: none;
-  }
-  :global([data-stage="ask"]) .aside:not([data-up]) .paper.paper {
-    margin-top: -3.5rem;
+@media (max-width: 22.4375em) {
+  .row {
+    grid-template-columns: 5.25rem minmax(0, 1fr);
+    column-gap: 0.75rem;
   }
 }

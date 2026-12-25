@@ -9,7 +9,7 @@ import s from "./library.module.css";
 
 type Item = { slug: string; question: string; topic: string; lead: string };
 
-/** Questions a phone shows of a topic before the rest is asked for. */
+/** Questions a phone or a tablet shows of a topic before the rest is asked for. */
 const LIMIT = 2;
 /** A list folds only when that puts away more than one row. */
 const folds = (n: number) => n > LIMIT + 1;
@@ -19,8 +19,8 @@ const plain = (t: string) => t.toLowerCase().replace(/[‘’]/g, "'").replace(/
 
 /**
  * Every question by topic, found by typing or by topic. The full list is in
- * the server-rendered HTML; the search only hides rows, and a phone folds the
- * longer topics. Arriving at a topic's anchor opens that topic in full.
+ * the server-rendered HTML; the search only hides rows, and phones and
+ * tablets fold the longer topics. Arriving at a topic's anchor opens that topic in full.
  */
 export function AnswersLibrary({ items, topics }: { items: Item[]; topics: string[] }) {
   const [query, setQuery] = useState("");
@@ -59,7 +59,17 @@ export function AnswersLibrary({ items, topics }: { items: Item[]; topics: strin
       </p>
       <div className={s.by} role="group" aria-label="Filter by topic">
         {["All", ...topics].map((t) => (
-          <button key={t} type="button" aria-pressed={topic === t} onClick={() => setTopic(t)}>
+          <button
+            key={t}
+            type="button"
+            aria-pressed={topic === t}
+            onClick={(e) => {
+              setTopic(t);
+              // On a phone the topics are one shelf: the chosen one comes to its middle.
+              const shelf = e.currentTarget.parentElement;
+              if (shelf && shelf.scrollWidth > shelf.clientWidth) shelf.scrollTo({ left: e.currentTarget.offsetLeft - (shelf.clientWidth - e.currentTarget.offsetWidth) / 2, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+            }}
+          >
             {t}
           </button>
         ))}

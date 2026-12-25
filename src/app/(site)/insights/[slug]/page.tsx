@@ -13,10 +13,19 @@ import { allEntries } from "@/seo/registry";
 type Props = { params: Promise<{ slug: string }> };
 
 /** The last word of each essay: what its reader would do next. */
-const CLOSE: Record<string, string> = {
-  "connected-systems": "Tell us which tools should talk",
-  "ai-is-infrastructure": "Show us one daily workflow",
-  "website-as-operating-system": "Show us what your site should do",
+const CLOSE: Record<string, { title: string; lead: string }> = {
+  "connected-systems": {
+    title: "Tell us which tools should talk",
+    lead: "List the tools you pay for. We reply with where we would start, and why.",
+  },
+  "ai-is-infrastructure": {
+    title: "Show us one daily workflow",
+    lead: "Describe it step by step. We reply with whether it is worth automating.",
+  },
+  "website-as-operating-system": {
+    title: "Show us what your site should do",
+    lead: "Tell us what happens after somebody fills in your form. We reply with where we would start.",
+  },
 };
 
 export function generateStaticParams() {
@@ -73,7 +82,7 @@ export default async function InsightPage({ params }: Props) {
         blocks={a.body}
         related={more}
         contentsLabel="In this essay"
-        close={{ title: CLOSE[a.slug] ?? "Talk it through with us", lead: "Tell us what you are weighing. We reply with how we would think about it for your business." }}
+        close={CLOSE[a.slug] ?? { title: "Talk it through with us", lead: "Tell us what you are weighing. We reply with how we would think about it for your business." }}
       />
     </>
   );

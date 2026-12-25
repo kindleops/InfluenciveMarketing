@@ -406,7 +406,12 @@ export function ProjectArchitect() {
             {step + 1} of {STEPS.length}
           </p>
         </div>
-        <p className={s.promise}>A rules-based planner — not an AI. Your answers stay in this browser until you choose to send them.</p>
+        <p className={s.promise}>
+          A rules-based planner — not an AI. Your answers stay in this browser until you choose to send them. Rather write it in your own words?{" "}
+          <Link href="/intelligence" className={o.link}>
+            Ask Intelligence
+          </Link>
+        </p>
       </form>
 
       {/* The plan grows while the questions are answered. */}

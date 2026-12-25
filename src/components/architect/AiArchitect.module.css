@@ -1,16 +1,4 @@
 /* The second way in: the business in the visitor's own words. The result is drawn on the same blueprint paper (drawing.module.css). */
-.loading {
-  min-height: 9rem;
-}
-.off {
-  display: grid;
-  gap: 0.75rem;
-  padding-top: 1.75rem;
-  border-top: 1px solid var(--line);
-}
-.off p:last-child {
-  max-width: 34em;
-}
 .form {
   display: grid;
   gap: clamp(2.5rem, 2rem + 2vw, 4rem) clamp(3rem, 7vw, 8rem);
@@ -53,7 +41,7 @@
 }
 .error {
   margin: 0;
-  color: #ffb99a;
+  color: #9a3412;
   font-size: var(--t-body);
   line-height: 1.5;
 }

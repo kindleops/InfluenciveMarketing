@@ -352,7 +352,6 @@ export function Report({ report, questions }: { report: Research; questions: Rea
             <time dateTime={report.published}>Published {fmtDate(report.published)}</time>
           </p>
           <p>{minutes} min read</p>
-          <p>Written by the people who do this work</p>
           <p>
             <Link href="/research#standards" className={o.link}>
               How we publish

@@ -10,7 +10,6 @@ import { photograph } from "@/components/optic/stills";
 import { FORMAT_LABEL } from "@/components/reading/labels";
 import { Library, Masthead, ReadingClose, ReadingPage } from "@/components/reading/Parts";
 import { Pieces } from "@/components/reading/Pieces";
-import { plateFor } from "@/components/reading/plates";
 import { fmtDate } from "@/components/reading/Prose";
 import { curly, heading } from "@/components/reading/typeset";
 import { breadcrumbLd, collectionLd } from "@/seo/jsonld";
@@ -78,7 +77,6 @@ export default function ResearchHub() {
       {reports.length > 0 && (
         <Pieces
           label="All reports"
-          figure={plateFor("research", ordered[0].slug, true)}
           groups={[{ id: "reports", title: "Reports", note: photo && updated ? `Updated ${fmtDate(updated)}. Each says what kind of piece it is and what it rests on.` : "Each says what kind of piece it is and what it rests on.", items }]}
         />
       )}

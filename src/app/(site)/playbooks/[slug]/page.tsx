@@ -15,10 +15,19 @@ type Props = { params: Promise<{ slug: string }> };
 const get = (slug: string) => published.playbooks.find((p) => p.slug === slug);
 
 /** The last word of each playbook: what its reader would do next. */
-const CLOSE: Record<string, string> = {
-  "creative-testing-system": "Run your next test with us",
-  "speed-to-lead": "Let us build your lead routing",
-  "topic-cluster-program": "Map your first topic with us",
+const CLOSE: Record<string, { title: string; lead: string }> = {
+  "creative-testing-system": {
+    title: "Run your next test with us",
+    lead: "Send two ads you run now. We reply with where we would start.",
+  },
+  "speed-to-lead": {
+    title: "Let us build your lead routing",
+    lead: "Tell us where your leads arrive and who answers them. We reply with where we would start.",
+  },
+  "topic-cluster-program": {
+    title: "Map your first topic with us",
+    lead: "Name one subject you want to be found for. We reply with where we would start, and why.",
+  },
 };
 
 export function generateStaticParams() {
@@ -80,7 +89,7 @@ export default async function PlaybookPage({ params }: Props) {
         faqs={p.faqs}
         related={resolveRelated(p.related, path)}
         contentsLabel="In this playbook"
-        close={{ title: CLOSE[p.slug] ?? "Have this set up for your team", lead: "Tell us where things stand. We reply with where we would start, and why." }}
+        close={CLOSE[p.slug] ?? { title: "Have this set up for your team", lead: "Tell us where things stand. We reply with where we would start, and why." }}
       />
     </>
   );

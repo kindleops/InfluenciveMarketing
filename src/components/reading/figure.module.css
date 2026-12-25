@@ -116,8 +116,63 @@
 .matrix {
   margin-top: clamp(2.5rem, 1.6rem + 3vw, 5rem);
 }
-.matrix > p {
+.heads {
   display: none;
+}
+/* The figure on a phone: four fields, what they are called, and where each lies between the two axes. */
+.map p {
+  margin: 0;
+  color: var(--ink-2);
+  font-size: var(--t-small);
+  line-height: 1.4;
+}
+.map > div {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin-block: 0.7rem;
+}
+.map > div > span {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.5rem;
+  min-height: 9.5rem;
+  padding: 0.9rem 0.75rem 0.9rem 0;
+}
+.map > div > span:nth-child(even) {
+  padding-inline: 0.9rem 0;
+  border-left: 1px solid var(--ink);
+}
+.map > div > span:nth-child(-n + 2) {
+  border-bottom: 1px solid var(--ink);
+}
+.matrix .map b {
+  margin: 0;
+  font-size: 1.1875rem;
+  letter-spacing: -0.024em;
+  line-height: 1.15;
+}
+.map i {
+  color: var(--ink-2);
+  font-size: var(--t-body);
+  font-style: normal;
+  line-height: 1.3;
+}
+.map i::first-letter {
+  text-transform: uppercase;
+}
+.map .across {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin-top: 1.1rem;
+  padding-top: 0.7rem;
+  border-top: 1px solid var(--line);
+}
+.across span:last-child {
+  padding-left: 0.9rem;
+}
+.map + .heads + ul {
+  margin-top: 2.25rem;
 }
 .matrix ul {
   margin: 0;
@@ -163,17 +218,23 @@
   .stack td:last-child {
     grid-column: 3;
   }
-  .matrix > p,
+  .map {
+    display: none;
+  }
+  .matrix .map + .heads + ul {
+    margin-top: 0;
+  }
+  .heads,
   .matrix ul {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-  .matrix > p {
+  .heads {
     margin: 0 0 1rem;
     color: var(--ink-3);
     font-size: var(--t-small);
   }
-  .matrix > p span:last-child {
+  .heads span:last-child {
     padding-left: clamp(2rem, 4vw, 4.5rem);
   }
   .matrix small span {

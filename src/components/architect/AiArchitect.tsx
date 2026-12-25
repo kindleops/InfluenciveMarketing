@@ -15,8 +15,9 @@ import s from "./AiArchitect.module.css";
 /**
  * Project Architect 2.0: describe the business in your own words; a model
  * drafts a preliminary architecture with every statement labelled. The
- * visitor can edit it, then send it with the inquiry. Shown only when the
- * site has an AI provider; the test provider is labelled as such.
+ * visitor can edit it, then send it with the inquiry. The whole room, heading
+ * included, is there only when the site has an AI provider (or a draft was
+ * kept from earlier); the test provider is labelled as such.
  */
 type Mode = "ai" | "test";
 type Fields = { description: string; objectives: string; industry: string; size: string; systems: string };
@@ -37,7 +38,7 @@ const ERRORS: Record<string, string> = {
   too_fast: "That was quicker than a person types. Please try again.",
 };
 
-export function AiArchitect() {
+export function AiArchitect({ head }: { /** The room's heading and what it says about the draft. */ head: ReactNode }) {
   const router = useRouter();
   const [avail, setAvail] = useState<{ available: boolean; mode: "ai" | "test" | "none" } | null>(null);
   const [f, setF] = useState<Fields>(EMPTY);
@@ -130,26 +131,27 @@ export function AiArchitect() {
     } catch {}
   };
 
-  if (!avail) return <div className={s.loading} aria-hidden="true" />;
-  if (!avail.available && !result)
-    return (
-      <div className={s.off}>
-        <p className={o.title}>The AI draft is switched off right now</p>
-        <p className={o.body}>
-          The five questions above give you a blueprint without it. To talk it through instead,{" "}
-          <Link href="/intelligence" className={o.link}>
-            ask in a conversation
-          </Link>{" "}
-          that ends in a brief you can edit and send.
-        </p>
+  // Nothing is said about a draft that cannot be had.
+  const open = Boolean(avail?.available || (avail && result));
+  // A link to the room arrives before the room does.
+  useEffect(() => {
+    if (open && window.location.hash === "#describe") document.getElementById("describe")?.scrollIntoView();
+  }, [open]);
+  if (!avail || !open) return null;
+  const room = (body: ReactNode) => (
+    <section id="describe" className={o.room} data-ground="porcelain" aria-labelledby="describe-title">
+      <div className={o.wrap}>
+        {head}
+        {body}
       </div>
-    );
+    </section>
+  );
 
   const test = (result?.mode ?? avail.mode) === "test";
   const origin = test ? "Test provider, not AI analysis" : "AI-assisted, preliminary";
 
   if (!result)
-    return (
+    return room(
       <form className={s.form} onSubmit={submit} noValidate aria-busy={pending}>
         <div className={s.main}>
           <Field label="Your business and what isn't working" large bad={Boolean(error)}>
@@ -195,7 +197,7 @@ export function AiArchitect() {
     );
 
   const bp = result.blueprint;
-  return (
+  return room(
     <div className={`${d.paper} ${d.sheet}`}>
       <article aria-labelledby="ai-result-title">
         <header className={d.head}>

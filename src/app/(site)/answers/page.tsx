@@ -36,7 +36,7 @@ export default function AnswersHub() {
           <AnswersLibrary items={items.map((a) => ({ slug: a.slug, question: a.question, topic: a.topic, lead: firstSentence(a.shortAnswer) }))} topics={topics} />
         </div>
       </Room>
-      <ReadingClose title="Ask us a question that isn’t here" lead="Tell us what you are weighing. We reply with a straight answer, and the reasoning behind it." />
+      <ReadingClose day title="Ask us a question that isn’t here" lead="Tell us what you are weighing. We reply with a straight answer, and the reasoning behind it." />
     </ReadingPage>
   );
 }

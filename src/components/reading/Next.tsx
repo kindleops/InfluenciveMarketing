@@ -2,8 +2,10 @@ import Link from "next/link";
 import { Room } from "@/components/optic/Optic";
 import o from "@/components/optic/optic.module.css";
 import { KIND_LABEL, type Entry } from "@/seo/registry";
+import { ShowAll } from "./ShowAll";
 import { curly, heading } from "./typeset";
 import s from "./next.module.css";
+import f from "./showall.module.css";
 
 /*
  * What to read next: one piece as a large title with its first sentence, and
@@ -12,6 +14,8 @@ import s from "./next.module.css";
 type Item = Pick<Entry, "kind" | "path" | "title" | "summary"> & { label?: string };
 
 const READS = ["guide", "playbook", "research", "insight", "answer"];
+/** Links a phone shows of an index before the rest is asked for. */
+const LINKS = 4;
 export const firstSentence = (t: string) => t.split(/(?<=[.!?])\s/)[0];
 
 export function Next({ entries, title = "Read next", rest = "Related", id = "related" }: { entries: Item[]; title?: string; rest?: string; id?: string }) {
@@ -36,12 +40,13 @@ export function Next({ entries, title = "Read next", rest = "Related", id = "rel
 
 /** Links by title, in two columns, each with a word for what it is. */
 export function Index({ title, entries, large }: { title: string; entries: Item[]; /** A room of its own: its title is the heading. */ large?: boolean }) {
+  const long = entries.length > LINKS + 2;
   return (
-    <nav className={s.index} aria-label={title} data-large={large ? "" : undefined}>
+    <nav className={long ? `${s.index} ${f.long}` : s.index} aria-label={title} data-large={large ? "" : undefined}>
       {large ? <h2 className={o.headline}>{title}</h2> : <h3 className={s.label}>{title}</h3>}
       <ul role="list">
-        {entries.map((e) => (
-          <li key={e.path}>
+        {entries.map((e, i) => (
+          <li key={e.path} className={long && i >= LINKS ? f.rest : undefined}>
             <Link href={e.path}>
               <span>{heading(e.title)}</span>
               <small>{e.label ?? KIND_LABEL[e.kind]}</small>
@@ -49,6 +54,7 @@ export function Index({ title, entries, large }: { title: string; entries: Item[
           </li>
         ))}
       </ul>
+      {long && <ShowAll label={`Show all ${entries.length}`} name={title} />}
     </nav>
   );
 }

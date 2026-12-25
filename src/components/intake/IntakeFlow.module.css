@@ -297,11 +297,19 @@
 .text:hover {
   color: var(--ink);
 }
+.where {
+  margin-left: auto;
+}
 .count {
-  margin: 0 0 0 auto;
+  margin: 0;
   color: var(--ink-3);
   font-size: var(--t-body);
   font-variant-numeric: tabular-nums;
+}
+@media (min-width: 62em) {
+  .read {
+    display: none;
+  }
 }
 .done {
   margin-top: clamp(2.25rem, 7vw, 3.5rem);
@@ -337,6 +345,7 @@
 @media (max-width: 61.9375em) {
   .shell[data-stage="review"] > section {
     order: 1;
+    margin-top: 1.25rem;
   }
   .shell[data-stage="review"] > .form {
     order: 2;
@@ -344,12 +353,97 @@
   .shell[data-stage]:not([data-stage="ask"]) {
     padding-bottom: 4rem;
   }
+  /*
+   * While it asks, the way on stands at the foot of the screen: back, how
+   * far, the brief, and Continue. It is the end of the form, held in view,
+   * so it never covers an answer that cannot be scrolled clear of it.
+   */
   .shell[data-stage="ask"] > .form {
-    padding-bottom: 3rem;
-    min-height: calc(100svh - var(--header-h) - 15rem);
+    display: flex;
+    flex-direction: column;
+    min-height: calc(100svh - var(--header-h) - 7rem);
+  }
+  .shell[data-stage="ask"] .step {
+    padding-bottom: 1.5rem;
+  }
+  .shell[data-under-way] .form {
+    margin-top: 1.5rem;
+    min-height: calc(100svh - 88px);
+  }
+  .shell[data-under-way] > header p {
+    display: none;
+  }
+  .shell[data-stage="ask"] .actions {
+    position: sticky;
+    bottom: 0;
+    z-index: 2;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    gap: 0 1.25rem;
+    margin: auto calc(-1 * var(--edge)) 0;
+    padding: 0.75rem var(--edge) calc(0.75rem + env(safe-area-inset-bottom));
+    border-top: 1px solid var(--line);
+    background: var(--ground);
+  }
+  .shell[data-stage="ask"] .actions > :global(button):first-child {
+    grid-area: 1 / 3;
+  }
+  .shell[data-stage="ask"] .text {
+    grid-area: 1 / 1;
+    justify-self: start;
+  }
+  .shell[data-stage="ask"] .where {
+    grid-area: 1 / 2;
+    display: grid;
+    margin: 0;
+  }
+  .shell[data-stage="ask"]:not([data-under-way]) .where {
+    grid-column: 1 / 3;
+  }
+  .where > * {
+    grid-area: 1 / 1;
+  }
+  .count {
+    align-self: center;
+    font-size: var(--t-small);
+    line-height: 1.4;
+  }
+  .where:has(.read) .count {
+    align-self: start;
+    padding-top: 0.2rem;
+  }
+  .read {
+    display: flex;
+    align-items: flex-end;
+    justify-self: start;
+    min-width: 44px;
+    height: 48px;
+    padding-bottom: 0.25rem;
+    color: var(--ink);
+    font-size: var(--t-small);
+    line-height: 1.4;
+    text-decoration: underline;
+    text-decoration-color: color-mix(in oklab, currentColor 34%, transparent);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.28em;
   }
   .shell[data-stage="done"] > section {
     margin-top: 3rem;
+  }
+}
+.read {
+  white-space: nowrap;
+}
+/* The narrowest phones have room for one word of it. */
+@media (max-width: 22.4375em) {
+  .shell[data-stage="ask"] .actions {
+    column-gap: 0.9rem;
+  }
+  .read > span {
+    text-transform: capitalize;
+  }
+  .read > span > span {
+    display: none;
   }
 }
 @media (prefers-reduced-motion: reduce) {

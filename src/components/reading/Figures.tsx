@@ -80,7 +80,27 @@ function draw(f: FigureSpec): ReactNode {
       const [tl, tr, bl, br] = f.quadrants;
       return (
         <div className={s.matrix}>
-          <p aria-hidden="true">
+          {/* On a phone the four names keep their places between the axes, and what each means follows below. */}
+          <div className={s.map} aria-hidden="true">
+            <p>{curly(f.y[1])}</p>
+            <div>
+              {[tl, tr, bl, br].map((q) => {
+                const [name, plan] = curly(q.label).split(": ");
+                return (
+                  <span key={q.label}>
+                    <b>{name}</b>
+                    {plan && <i>{plan}</i>}
+                  </span>
+                );
+              })}
+            </div>
+            <p>{curly(f.y[0])}</p>
+            <p className={s.across}>
+              <span>{curly(f.x[0])}</span>
+              <span>{curly(f.x[1])}</span>
+            </p>
+          </div>
+          <p className={s.heads} aria-hidden="true">
             <span>{curly(f.x[0])}</span>
             <span>{curly(f.x[1])}</span>
           </p>

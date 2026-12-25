@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
+import { useEffect, useRef, type KeyboardEvent, type ReactNode } from "react";
 import { BrandMark } from "@/components/brand/BrandMark";
 import { companySizes, labelOf, needs, scopes, stackOptions, timelines, type BlueprintHandoff } from "@/content/intake";
 import { PILLARS, type PillarId } from "@/content/pillars";
@@ -10,8 +10,7 @@ import s from "./sheet.module.css";
 /*
  * The brief, written on paper as the questions are answered. Every line is
  * the way back to its question. At a desk it lies beside the form; on a
- * phone its upper edge looks out from the bottom of the screen and it is
- * pulled up with a tap. A blueprint that was brought along lies under it.
+ * phone it is a sheet of its own, opened from the bar under the question. A blueprint that was brought along lies under it.
  */
 
 const pillarName = (id: PillarId) => PILLARS.find((p) => p.id === id)?.name ?? id;
@@ -26,23 +25,30 @@ type Props = {
   blueprint: BlueprintHandoff | null;
   /** Sent, or not awake yet: to read only. */
   locked?: boolean;
+  /** Open over the page, on a phone. */
+  up?: boolean;
+  onClose?: () => void;
   onGo?: (step: number) => void;
   onRemoveBlueprint?: () => void;
 };
 
-export function BriefSheet({ answers: a, now, furthest, steps, startedFrom, blueprint, locked, onGo, onRemoveBlueprint }: Props) {
-  const [up, setUp] = useState(false);
+export function BriefSheet({ answers: a, now, furthest, steps, startedFrom, blueprint, locked, up = false, onClose, onGo, onRemoveBlueprint }: Props) {
   const root = useRef<HTMLElement>(null);
-  const tab = useRef<HTMLButtonElement>(null);
+  const close = useRef<HTMLButtonElement>(null);
+  const shut = useRef(onClose);
+  useEffect(() => {
+    shut.current = onClose;
+  }, [onClose]);
 
-  // Pulled up on a phone it is the only thing on the screen.
+  // On a phone it is the only thing on the screen while it is open.
   useEffect(() => {
     if (!up) return;
     const html = document.documentElement;
     const before = html.style.overflow;
     html.style.overflow = "hidden";
+    close.current?.focus({ preventScroll: true });
     const wide = window.matchMedia("(min-width: 62em)");
-    const down = () => wide.matches && setUp(false);
+    const down = () => wide.matches && shut.current?.();
     wide.addEventListener("change", down);
     return () => {
       html.style.overflow = before;
@@ -52,10 +58,7 @@ export function BriefSheet({ answers: a, now, furthest, steps, startedFrom, blue
 
   const onKey = (e: KeyboardEvent) => {
     if (!up) return;
-    if (e.key === "Escape") {
-      setUp(false);
-      tab.current?.focus();
-    }
+    if (e.key === "Escape") onClose?.();
     if (e.key !== "Tab") return;
     const stops = [...(root.current?.querySelectorAll<HTMLElement>("button:not([disabled])") ?? [])].filter((x) => x.offsetParent);
     const edge = e.shiftKey ? stops[0] : stops[stops.length - 1];
@@ -76,10 +79,7 @@ export function BriefSheet({ answers: a, now, furthest, steps, startedFrom, blue
             type="button"
             className={s.edit}
             aria-label={`Edit ${steps[i].label.toLowerCase()}`}
-            onClick={() => {
-              setUp(false);
-              onGo?.(i);
-            }}
+            onClick={() => onGo?.(i)}
           >
             <span aria-hidden="true">Edit</span>
           </button>
@@ -114,15 +114,13 @@ export function BriefSheet({ answers: a, now, furthest, steps, startedFrom, blue
 
   return (
     <section ref={root} className={s.aside} data-up={up ? "" : undefined} aria-label="Your brief" {...(up ? { role: "dialog", "aria-modal": true } : {})} onKeyDown={onKey}>
-      {up && <div className={s.scrim} onClick={() => setUp(false)} />}
-      <div className={s.tray} id="brief-sheet" data-lenis-prevent={up ? "" : undefined}>
-        <button ref={tab} type="button" className={s.tab} aria-expanded={up} aria-controls="brief-sheet" onClick={() => setUp(!up)}>
-          <span className={s.tabName}>Project brief</span>
-          <span className={s.tabDo}>{up ? "Close" : "Read"}</span>
-          <span className={s.tabLine} aria-hidden="true">
-            {a.building.trim() || "Your answers are written here"}
-          </span>
-        </button>
+      {up && <div className={s.scrim} onClick={onClose} />}
+      <div className={s.tray} data-lenis-prevent={up ? "" : undefined}>
+        {up && (
+          <button ref={close} type="button" className={s.close} onClick={onClose}>
+            Close
+          </button>
+        )}
         <article className={s.paper}>
           <header className={s.letterhead}>
             <h2>Project brief</h2>

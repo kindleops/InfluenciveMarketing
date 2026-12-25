@@ -1,9 +1,8 @@
 import type { Metadata } from "next";
 import { JsonLd } from "@/components/seo/JsonLd";
-import { Library, Masthead, ReadingClose, ReadingPage } from "@/components/reading/Parts";
-import { Pieces } from "@/components/reading/Pieces";
+import { Library, ReadingClose, ReadingPage } from "@/components/reading/Parts";
+import { Contents } from "@/components/reading/Pieces";
 import { fmtDate } from "@/components/reading/Prose";
-import { plateFor } from "@/components/reading/plates";
 import { breadcrumbLd, collectionLd } from "@/seo/jsonld";
 import { allEntries, published } from "@/seo/registry";
 import { textOf, wordCount } from "@/seo/quality";
@@ -30,21 +29,21 @@ export default function PlaybooksHub() {
     <ReadingPage>
       <JsonLd data={collectionLd({ name: "Playbooks", description: lead, path: "/playbooks", items: playbooks.map((p) => ({ name: p.title, path: `/playbooks/${p.slug}` })) })} />
       <JsonLd data={breadcrumbLd(trail)} />
-      <Masthead trail={trail} title="The playbooks we work from, free to run yourself" dek={lead} meta={[`${playbooks.length} playbooks`, ...(updated ? [`Updated ${fmtDate(updated)}`] : [])]} />
-      <Pieces
-        label="Every playbook"
-        figure={playbooks[0] && plateFor("playbook", playbooks[0].slug, true)}
+      <Contents
+        trail={trail}
+        title="The playbooks we work from, free to run yourself"
+        about={[lead, "Each one sets out the phases, who is involved, the tools and what you end up with."]}
+        meta={[`${playbooks.length} playbooks`, ...(updated ? [`Updated ${fmtDate(updated)}`] : [])]}
         groups={[
           {
             id: "index",
             title: "Playbooks",
-            note: "Each one sets out the phases, who is involved, the tools and what you end up with.",
             items: playbooks.map((p) => ({ href: `/playbooks/${p.slug}`, title: p.title, dek: p.dek, meta: [`${minutes(p)} min read`, `Updated ${fmtDate(p.updated)}`] })),
           },
         ]}
       />
-      <Library entries={library.filter((e) => e.kind === "guide" || e.kind === "research")} />
-      <ReadingClose title="Have one running in your business" lead="Tell us which system matters most. We reply with how we would set it up for your team." />
+      <Library pictured entries={library.filter((e) => e.kind === "guide" || e.kind === "research")} />
+      <ReadingClose day title="Have one running in your business" lead="Tell us which system matters most. We reply with how we would set it up for your team." />
     </ReadingPage>
   );
 }

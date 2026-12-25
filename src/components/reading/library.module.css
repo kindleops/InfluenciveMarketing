@@ -124,7 +124,45 @@
     column-gap: clamp(2.5rem, 5vw, 5.5rem);
   }
 }
-@media (max-width: 43.6875em) and (scripting: enabled) {
+/* On a phone the topics are one shelf, moved sideways, that runs out at the screen's edge. */
+@media (max-width: 43.6875em) {
+  .by {
+    flex-wrap: nowrap;
+    gap: 0 1.35rem;
+    margin-inline: calc(-1 * var(--edge));
+    padding-inline: var(--edge);
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-padding-inline: var(--edge);
+    scrollbar-width: none;
+    -webkit-mask: linear-gradient(90deg, #000 calc(100% - 4.5rem), transparent);
+    mask: linear-gradient(90deg, #000 calc(100% - 4.5rem), transparent);
+  }
+  .by::-webkit-scrollbar {
+    display: none;
+  }
+  .by button {
+    flex: none;
+    white-space: nowrap;
+  }
+}
+/* Between a phone and a desk two questions stand beside each other. */
+@media (min-width: 43.75em) and (max-width: 69.9375em) {
+  .topic ul {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: clamp(2rem, 5vw, 3.5rem);
+  }
+  .topic.topic li a {
+    grid-template-columns: minmax(0, 1fr);
+    align-content: start;
+    height: 100%;
+  }
+  .topic li:last-child a {
+    border-bottom: 0;
+  }
+}
+@media (max-width: 69.9375em) and (scripting: enabled) {
   .topic li[data-extra] {
     display: none;
   }

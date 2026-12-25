@@ -1,0 +1,25 @@
+/* What a phone folds of a long table or list (ShowAll.tsx). */
+.all {
+  display: none;
+}
+@media (max-width: 43.6875em) and (scripting: enabled) {
+  .long:not([data-open]) .rest.rest {
+    display: none;
+  }
+  .long .rest:focus {
+    outline: none;
+  }
+  .all {
+    display: flex;
+    align-items: center;
+    min-height: 56px;
+    color: var(--ink);
+    font-size: var(--t-body);
+    font-weight: 510;
+    letter-spacing: -0.012em;
+    text-decoration: underline;
+    text-decoration-color: color-mix(in oklab, currentColor 38%, transparent);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.28em;
+  }
+}

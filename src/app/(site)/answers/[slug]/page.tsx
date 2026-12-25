@@ -28,20 +28,20 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return pageMetadata({ title: p.metaTitle, description: p.metaDescription, path: `/answers/${p.slug}`, type: "article", updated: p.updated });
 }
 
-/** The last word, by what the reader came to ask about. */
-const CLOSE: Record<AnswerTopic, string> = {
-  "AI & automation": "Bring us one task to automate",
-  Development: "Tell us what you need built",
-  SEO: "Have us look at your search",
-  "Local SEO": "Have us look at your local search",
-  "AI search": "See where AI search finds you",
-  "Paid media": "Show us your ad account",
-  "Websites & CRO": "Show us your website",
-  Agencies: "Ask us the hard questions",
-  Brand: "Tell us what you want to be known for",
-  Measurement: "Bring us your numbers",
-  "Content & email": "Show us what you send",
-  Industries: "Tell us about your business",
+/** The last word, by what the reader came to ask about: what to send, and what comes back. */
+const CLOSE: Record<AnswerTopic, { title: string; lead: string }> = {
+  "AI & automation": { title: "Bring us one task to automate", lead: "Describe a task your team does by hand today. We reply with whether it is worth automating." },
+  Development: { title: "Tell us what you need built", lead: "A few lines are enough: who will use it, and what it has to do. We reply with where we would start." },
+  SEO: { title: "Have us look at your search", lead: "Send your address and the search you want to win. We reply with what we would look at first, and why." },
+  "Local SEO": { title: "Have us look at your local search", lead: "Send your address and the towns you serve. We reply with where we would start." },
+  "AI search": { title: "See where AI search finds you", lead: "Send your address and a question your customers ask. We reply with what we would look at first, and why." },
+  "Paid media": { title: "Show us your ad account", lead: "Tell us what you spend and what it has to return. We reply with where we would start." },
+  "Websites & CRO": { title: "Show us your website", lead: "Send the address of the page that matters most. We reply with what we would look at first, and why." },
+  Agencies: { title: "Ask us the hard questions", lead: "Ask who does the work, who owns the accounts and how you can leave. A person writes back." },
+  Brand: { title: "Tell us what you want to be known for", lead: "Send your homepage and the two competitors you meet most. We reply with where we would start." },
+  Measurement: { title: "Bring us your numbers", lead: "Tell us which reports disagree. We reply with what we would check first." },
+  "Content & email": { title: "Show us what you send", lead: "Send one recent email or article. We reply with where we would start." },
+  Industries: { title: "Tell us about your business", lead: "Tell us what you sell and who buys it. We reply with where we would start, and why." },
 };
 
 /**
@@ -112,7 +112,7 @@ export default async function AnswerPage({ params }: Props) {
 
       <Asks title="Related questions" faqs={p.faqs} />
       <Next entries={onward} rest={`More about ${p.topic}`} />
-      <ReadingClose title={CLOSE[p.topic]} lead="Tell us where you are and what you’re weighing. We reply with a first view, specific to your situation." />
+      <ReadingClose {...CLOSE[p.topic]} />
     </ReadingPage>
   );
 }

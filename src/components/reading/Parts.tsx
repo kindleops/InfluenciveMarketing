@@ -1,6 +1,8 @@
 import type { ReactNode } from "react";
 import { Close, Crumbs, Optic, Questions, Room } from "@/components/optic/Optic";
+import { Still } from "@/components/optic/Opening";
 import o from "@/components/optic/optic.module.css";
+import { photograph } from "@/components/optic/stills";
 import { Index } from "./Next";
 import { curly, heading, setFaqs } from "./typeset";
 import s from "./reading.module.css";
@@ -83,10 +85,20 @@ export function Asks({ title = "Questions", faqs, ask = "Ask us yours" }: { titl
   );
 }
 
-/** The rest of the library, as an index: at the foot of a collection. */
-export function Library({ title = "Also in the library", entries }: { title?: string; entries: Parameters<typeof Index>[0]["entries"] }) {
+/** The rest of the library, as an index: at the foot of a collection. `pictured` sets it beside the photograph of the library itself. */
+export function Library({ title = "Also in the library", entries, pictured }: { title?: string; entries: Parameters<typeof Index>[0]["entries"]; pictured?: boolean }) {
+  const photo = pictured ? photograph("reading-booklets") : null;
+  if (!photo)
+    return (
+      <Room id="library">
+        <div className={o.wrap}>
+          <Index title={title} entries={entries} large />
+        </div>
+      </Room>
+    );
   return (
-    <Room id="library">
+    <Room id="library" ground="porcelain" bleed className={s.shelf}>
+      <Still still={photo.still} alt={photo.alt} className={s.shelfPicture} />
       <div className={o.wrap}>
         <Index title={title} entries={entries} large />
       </div>
@@ -94,6 +106,7 @@ export function Library({ title = "Also in the library", entries }: { title?: st
   );
 }
 
-export function ReadingClose({ title, lead }: { title: string; lead: string }) {
-  return <Close className={s.close} title={curly(title)} lead={curly(lead)} href="/start" />;
+/** The last word. A page that is daylight to its end closes at daybreak. */
+export function ReadingClose({ title, lead, day }: { title: string; lead: string; day?: boolean }) {
+  return <Close className={day ? undefined : s.close} title={curly(title)} lead={curly(lead)} href="/start" />;
 }

@@ -49,9 +49,8 @@ export function ArticleTemplate({
         <Masthead trail={trail} title={title} dek={dek} meta={meta} figure={plate} />
         <Text blocks={blocks} before={before} contentsLabel={contentsLabel}>
           <p className={s.signoff}>
-            Written by the people who do this work.{" "}
             <Link href="/start" className={o.link}>
-              Ask us about it
+              Ask us about this
             </Link>
           </p>
         </Text>

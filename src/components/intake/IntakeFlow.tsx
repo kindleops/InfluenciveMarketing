@@ -182,7 +182,7 @@ function validate(id: StepId, a: Answers): Errors | null {
     case "building":
       return a.building.trim().length < 3 ? { step: "A short description helps us prepare." } : null;
     case "needs":
-      return a.needs.length ? null : { step: "Choose at least one. “Multiple / Not sure” is fine." };
+      return a.needs.length ? null : { step: "Choose at least one. “Not sure” is fine." };
     case "size":
       return a.size ? null : { step: "Choose the closest range." };
     case "scope":
@@ -309,6 +309,9 @@ export function IntakeFlow({ services = NO_SERVICES, head }: { services?: Intake
   const [noteHidden, setNoteHidden] = useState(false);
   const [open, setOpen] = useState<Set<DetailKey>>(new Set());
   const [copied, setCopied] = useState(false);
+  /** On a phone the brief is a sheet of its own, opened from the bar. */
+  const [reading, setReading] = useState(false);
+  const readRef = useRef<HTMLButtonElement>(null);
   const headingRef = useRef<HTMLHeadingElement>(null);
   const formRef = useRef<HTMLFormElement>(null);
   const resultRef = useRef<HTMLHeadingElement>(null);
@@ -583,8 +586,15 @@ export function IntakeFlow({ services = NO_SERVICES, head }: { services?: Intake
       startedFrom={carryLines}
       blueprint={blueprint}
       locked={sent}
+      up={reading}
+      onClose={() => {
+        setReading(false);
+        // The sheet leaves the page with its own close button: the focus goes back to where it was opened.
+        requestAnimationFrame(() => readRef.current?.focus({ preventScroll: true }));
+      }}
       onGo={(i) => {
         if (outcome.kind === "unsent") setOutcome({ kind: "idle" });
+        setReading(false);
         go(i);
       }}
       onRemoveBlueprint={removeBlueprint}
@@ -693,7 +703,7 @@ export function IntakeFlow({ services = NO_SERVICES, head }: { services?: Intake
   const showNote = !noteHidden && carryLines.length > 0;
 
   return (
-    <div className={styles.shell} data-stage={current.id === "review" ? "review" : "ask"}>
+    <div className={styles.shell} data-stage={current.id === "review" ? "review" : "ask"} data-under-way={step > 0 ? "" : undefined}>
       {head}
 
       <form ref={formRef} className={styles.form} onSubmit={submit} onKeyDown={onKeyDown} noValidate aria-labelledby="intake-question">
@@ -981,10 +991,19 @@ export function IntakeFlow({ services = NO_SERVICES, head }: { services?: Intake
               Back
             </button>
           )}
-          <p className={styles.count}>
-            <span className="sr-only">Question </span>
-            {step + 1} of {STEPS.length}
-          </p>
+          <div className={styles.where}>
+            <p className={styles.count}>
+              <span className="sr-only">Question </span>
+              {step + 1} of {STEPS.length}
+            </p>
+            {current.id !== "review" && (furthest > 0 || blueprint) && (
+              <button ref={readRef} type="button" className={styles.read} aria-haspopup="dialog" onClick={() => setReading(true)}>
+                <span>
+                  <span>Read </span>brief
+                </span>
+              </button>
+            )}
+          </div>
         </div>
       </form>
 

@@ -2,8 +2,10 @@ import c from "@/components/optic/controls.module.css";
 import o from "@/components/optic/optic.module.css";
 import type { ArticleBlock } from "@/content/library/types";
 import { Figure } from "./Figures";
+import { ShowAll } from "./ShowAll";
 import { curly, heading } from "./typeset";
 import s from "./reading.module.css";
+import f from "./showall.module.css";
 
 export { curly } from "./typeset";
 
@@ -23,10 +25,14 @@ export const headingId = (t: string) =>
 
 export const fmtDate = (iso: string) => new Intl.DateTimeFormat("en-US", { month: "long", day: "numeric", year: "numeric", timeZone: "UTC" }).format(new Date(`${iso}T12:00:00Z`));
 
-/** Ruled across the page, the first column as each row's name. On a phone every row is a record of its own. */
+/** Rows a phone shows of a table before the rest is asked for. */
+const ROWS = 2;
+
+/** Ruled across the page, the first column as each row's name. On a phone every row is a record of its own, and a long table shows its first two. */
 export function Table({ caption, columns, rows }: { caption: string; columns: string[]; rows: string[][] }) {
+  const long = rows.length > ROWS + 1;
   return (
-    <div className={s.tableRoom} data-wide="">
+    <div className={long ? `${s.tableRoom} ${f.long}` : s.tableRoom} data-wide="">
       <table className={s.table} data-columns={columns.length}>
         <caption>{curly(caption)}</caption>
         <thead>
@@ -40,7 +46,7 @@ export function Table({ caption, columns, rows }: { caption: string; columns: st
         </thead>
         <tbody>
           {rows.map((r, i) => (
-            <tr key={i}>
+            <tr key={i} className={long && i >= ROWS ? f.rest : undefined}>
               {r.map((cell, j) =>
                 j === 0 ? (
                   <th key={j} scope="row">
@@ -56,6 +62,7 @@ export function Table({ caption, columns, rows }: { caption: string; columns: st
           ))}
         </tbody>
       </table>
+      {long && <ShowAll label={`Show all ${rows.length}`} name={curly(caption)} />}
     </div>
   );
 }
