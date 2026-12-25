@@ -83,13 +83,14 @@ export function PillarsMoment() {
       </div>
 
       <div ref={scene} className={s.scene} data-phase={phase} aria-hidden="true">
-        <div hidden={p.id !== "build"}>
+        {/* A new key when it is chosen: its movement starts from the beginning. */}
+        <div key={`build ${p.id === "build"}`} hidden={p.id !== "build"}>
           <Board />
         </div>
-        <div hidden={p.id !== "automate"}>
+        <div key={`automate ${p.id === "automate"}`} hidden={p.id !== "automate"}>
           <Mail />
         </div>
-        <div hidden={p.id !== "grow"}>
+        <div key={`grow ${p.id === "grow"}`} hidden={p.id !== "grow"}>
           <Search />
         </div>
       </div>

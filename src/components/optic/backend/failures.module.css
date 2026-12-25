@@ -53,10 +53,12 @@
 
 .stage {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
 }
 .act {
   grid-area: 1 / 1;
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: clamp(2rem, 1rem + 4vw, 5rem);
   opacity: 0;
   visibility: hidden;
@@ -201,13 +203,23 @@
     padding-inline: 0;
   }
 }
+/* The title always has the room its longest words need, so nothing below it moves while the film runs. */
 .verdict {
+  display: grid;
   margin: 0;
   font-size: var(--t-headline);
   font-weight: 490;
   line-height: 1.02;
   letter-spacing: -0.042em;
   transition: color var(--m-interface) var(--e-fade);
+}
+.verdict > span,
+.verdict::after {
+  grid-area: 1 / 1;
+}
+.verdict::after {
+  content: attr(data-longest);
+  visibility: hidden;
 }
 .verdict[data-bad] {
   color: var(--trouble);
@@ -483,5 +495,23 @@
   }
   .run {
     outline: 2px solid Highlight;
+  }
+  /* The chosen run is the outlined one; an underline would be drawn on both. */
+  .runs button {
+    padding-inline: 0.75rem;
+    text-decoration: none;
+  }
+}
+
+/* Text twice its size on a phone: the three films stand in as many lines as they need. */
+@media (max-width: 18em) {
+  .tabs,
+  .card p,
+  .card li {
+    flex-wrap: wrap;
+  }
+  .card p,
+  .card li {
+    gap: 0 1rem;
   }
 }

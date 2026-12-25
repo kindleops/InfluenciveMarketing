@@ -733,3 +733,24 @@
     transition: none;
   }
 }
+
+/* Text twice its size on a phone: what stood side by side stands in two lines. */
+@media (max-width: 18em) {
+  /* Eight days share the width, so their letters may only take an eighth of it. */
+  .days {
+    font-size: min(0.8125rem, 3.1vw);
+  }
+  .days b {
+    font-size: min(0.9375rem, 4vw);
+  }
+  .track > span {
+    font-size: min(0.8125rem, 4.4vw);
+  }
+  .cardHead,
+  .askFoot {
+    flex-wrap: wrap;
+  }
+  .cardHead > b {
+    white-space: normal;
+  }
+}

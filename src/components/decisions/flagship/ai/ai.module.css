@@ -550,7 +550,7 @@
   color: var(--a-ink-2);
 }
 .axisUp i:nth-of-type(1) {
-  top: 29px;
+  top: calc(12px + 1.308em);
 }
 .axisUp i:nth-of-type(2) {
   top: 30%;
@@ -591,7 +591,8 @@
   display: flex;
   flex-direction: column;
   width: var(--sw);
-  height: var(--sh);
+  /* Taller only where a reader's own spacing asks for it. */
+  min-height: var(--sh);
   padding: 11px 14px 11px 15px;
   border: 0;
   border-radius: 5px;
@@ -659,6 +660,7 @@
   margin-right: 10px;
 }
 .scrapTitle {
+  flex: none;
   margin-top: 7px;
   font-size: min(1.0625rem, 18px);
   font-weight: 530;
@@ -671,8 +673,12 @@
   /* Room for the last line's descenders inside the clamp. */
   padding-bottom: 2px;
 }
+:global([data-spaced]) .scrapTitle {
+  display: block;
+}
 .state {
   margin-top: auto;
+  padding-top: 4px;
   display: flex;
   align-items: center;
   gap: 7px;
@@ -1461,7 +1467,7 @@
     top: -20px;
   }
   .axisUp i:nth-of-type(1) {
-    left: 88px;
+    left: 6.77em;
   }
   .axisUp i:nth-of-type(2) {
     display: none;
@@ -1477,7 +1483,7 @@
   .ruleCol .scrap {
     flex: 1 1 0;
     width: auto;
-    height: 108px;
+    min-height: 108px;
     padding: 9px 10px 9px 11px;
   }
   .bandRow .scrapTitle,
@@ -1628,6 +1634,27 @@
   }
 }
 
+/* A reader's own spacing: the day's sentence and the words on the scale get the room they then need. */
+:global([data-spaced]) .day {
+  --says-h: calc(4.5 * var(--says));
+}
+@media (max-width: 68.75em) {
+  :global([data-spaced]) .day {
+    --says-h: calc(6 * var(--says));
+  }
+}
+@media (max-width: 43.75em) {
+  :global([data-spaced]) .day {
+    --says-h: calc(12 * var(--says));
+  }
+  :global([data-spaced]) .axisUp i:nth-of-type(1) {
+    left: 9.2em;
+  }
+  :global([data-spaced]) .field .scrapTop {
+    display: none;
+  }
+}
+
 /* ---- Preferences --------------------------------------------------------------------------- */
 
 @media (prefers-reduced-motion: reduce) {
@@ -1647,5 +1674,117 @@
   }
   .sheen {
     background: none;
+  }
+}
+
+/* A reader's own contrast theme: the drawing gives way to lines. Paper, glass and light have no colors of their own here. */
+@media (forced-colors: active) {
+  .dim,
+  .sheen,
+  .stage[data-open]::before {
+    display: none;
+  }
+  .sky,
+  .scrap[data-scrap],
+  .sheet[data-kind] {
+    background: Canvas;
+  }
+  /* The picture under it all. */
+  .sky > [aria-hidden]:first-child {
+    display: none;
+  }
+  .scrap[data-scrap],
+  .sheet[data-kind] {
+    border: 1px solid CanvasText;
+    clip-path: none;
+  }
+  .scrap[data-tone="bad"][data-scrap] {
+    border: 3px solid CanvasText;
+  }
+  .state i,
+  .gauge i,
+  .notes span,
+  .block {
+    background: CanvasText;
+    forced-color-adjust: none;
+  }
+  .notes span {
+    color: Canvas;
+  }
+  .gauge {
+    background: linear-gradient(CanvasText, CanvasText) 0 50% / 100% 1px no-repeat;
+    forced-color-adjust: none;
+  }
+  .gauge em {
+    background: Highlight;
+    opacity: 1;
+  }
+  .ref {
+    color: CanvasText;
+    line-height: 1;
+  }
+  .scrap[data-tone="gone"] i {
+    background: Canvas;
+    border: 1.5px solid CanvasText;
+  }
+  .pane,
+  .pane[data-pane] {
+    background: none;
+    border: 3px solid Highlight;
+    border-bottom-width: 1px;
+  }
+  .stage[data-docked] .tally {
+    background: Canvas;
+    border: 1px solid CanvasText;
+  }
+  .corner {
+    background: Canvas;
+    border: 2px solid Highlight;
+    color: CanvasText;
+  }
+  .stakeRange::-webkit-slider-runnable-track,
+  .sureRange::-webkit-slider-runnable-track {
+    background: CanvasText;
+  }
+  .stakeRange::-moz-range-track,
+  .sureRange::-moz-range-track {
+    background: CanvasText;
+  }
+  .stakeRange::-webkit-slider-thumb,
+  .sureRange::-webkit-slider-thumb {
+    background: linear-gradient(Highlight, Highlight) padding-box;
+    forced-color-adjust: none;
+  }
+  .stakeRange::-moz-range-thumb,
+  .sureRange::-moz-range-thumb {
+    background: linear-gradient(Highlight, Highlight) padding-box;
+    forced-color-adjust: none;
+  }
+  .play,
+  .quiet,
+  .move,
+  .radios,
+  .dot,
+  .track {
+    border: 1px solid ButtonBorder;
+  }
+  .move {
+    color: ButtonText !important;
+    background: ButtonFace;
+  }
+  .dot {
+    height: 18px;
+    background: Canvas;
+  }
+  .dot::after {
+    background: CanvasText;
+    forced-color-adjust: none;
+  }
+  .system[aria-checked="true"] .dot {
+    background: Highlight;
+    forced-color-adjust: none;
+  }
+  .system[aria-checked="true"] .dot::after {
+    background: HighlightText;
   }
 }

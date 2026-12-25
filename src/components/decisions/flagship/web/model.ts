@@ -206,7 +206,7 @@ export function blocked(site: Site, job: JobKey, d: State, live: State): string 
   if (job === "back") return d.back === live.back ? "Choose the version to go back to." : null;
   if (job === "head") {
     const r = readHead(site, d.head);
-    if (r.over) return `${r.over} characters too long for three lines.`;
+    if (r.over) return `${r.over} ${r.over === 1 ? "character" : "characters"} too long. The limit is ${LIMIT}.`;
     if (r.flagged) return "Held by the language check.";
     if (r.empty) return "The page needs a headline.";
     return d.head === live.head ? "Paste one of theirs, or write your own." : null;

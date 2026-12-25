@@ -141,6 +141,16 @@ Write like a firm that knows its subject and is not trying to impress anyone.
 
 What stays without question: the home page's structure and hero, the logo, the signature light, the optical glass, and the instruments listed in `AUDIT.md` under "Protect".
 
+## A reader's own settings
+
+A page is composed for the default settings and stays whole when a reader changes them.
+
+- **A larger default text size.** Width conditions are written in `em`: the width in pixels divided by 16. Large text then gets the layout of a narrower screen before its columns become too tight. At the default size nothing changes.
+- **Wider letters and words.** `Optic` ends with two invisible letters (`Spacing.tsx`). When a reader's style sheet spreads them, the page gets `data-spaced` and a value for `--loose`. A line fitted to its place multiplies its size by `var(--loose, 1)`, and a line that is kept whole may break under `[data-spaced]`.
+- **A phone that enlarges the text.** Type already fitted to the screen, such as a title or a figure that fills the width, holds its size (`text-size-adjust: 100%`). Everything meant for reading grows.
+- **A contrast theme.** Whatever carries meaning by color alone gets a system color in `forced-colors`. A picture keeps the dark it was made for.
+- **Less motion.** See Motion.
+
 ## Limits every page keeps
 
 - One `h1`, the same title, description, canonical address, structured data and internal links it had before, or better.

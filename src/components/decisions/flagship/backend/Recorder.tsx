@@ -1,12 +1,12 @@
 "use client";
 
-import { memo, useCallback, useEffect, useId, useMemo, useRef, useState, useSyncExternalStore, type CSSProperties, type KeyboardEvent, type PointerEvent, type ReactNode } from "react";
+import { memo, useCallback, useEffect, useId, useMemo, useRef, useState, useSyncExternalStore, type CSSProperties, type FocusEvent, type KeyboardEvent, type PointerEvent, type ReactNode } from "react";
 import { busyText, clock, num, sampling, settled, verdict } from "./copy";
 import { Magnifier, OrderHead } from "./Magnifier";
 import { hit, paint, queueScale, type Geometry, type Lane, type LaneKey, type Paint } from "./paint";
 import { stillTape, type Mark } from "./still";
 import {
-  advance, lost, migrate, migrating, nextToStop, opening, openingOrder, replayDead, sendTwice, setAuto, setCrm, setTraffic, stopWorker,
+  advance, lost, migrate, migrating, nextToStop, opening, openingOrder, reading, replayDead, sendTwice, setAuto, setCrm, setTraffic, startingAt, stopWorker,
   KEEP, MAX_W, MIN_W, POOL, type Order, type Sim,
 } from "./sim";
 import s from "./backend.module.css";
@@ -320,10 +320,12 @@ export function Recorder({ head }: { head: ReactNode }) {
     }
   };
 
-  /* What the lanes read, at the time the tape shows. */
-  const sampleAt = back ? (sim.samples.find((x) => x.t >= T) ?? sim.samples[sim.samples.length - 1]) : sim.samples[sim.samples.length - 1];
-  const say = verdict(sim);
-  const starting = sim.workers.filter((w) => w.state === "boot").length;
+  /* What the sentence and the lanes read, all at the time the tape shows. */
+  const sampleAt = back ? (sim.samples.find((x) => x.t >= T) ?? sim.samples[sim.samples.length - 1]) : reading(sim);
+  const say = verdict(sim, sampleAt);
+  const starting = startingAt(sim, sampleAt.t);
+  const passed = sim.migration?.locks.filter((k) => k.b <= sampleAt.t).pop();
+  const lock = back ? (passed ? Math.round(passed.b - passed.a) : 0) : sim.lastLock;
   const stopAt = nextToStop(sim);
   const moving = migrating(sim);
   const inFlight = sim.sent - sim.answered;
@@ -333,9 +335,13 @@ export function Recorder({ head }: { head: ReactNode }) {
   const seen = settled(open, view.t) ? Infinity : view.t;
   const rev = `${open.tries.length}.${open.job.tries.length}.${open.job.state}`;
   const onStep = useCallback((k: string) => { take(); setStep(k); }, [take]);
+  /** A visitor who works by keyboard has the recorder in hand as soon as they are in it: its own show would take the control away. */
+  const onFocus = (e: FocusEvent) => {
+    if (!touchedRef.current && e.target.matches(":focus-visible")) take();
+  };
 
   return (
-    <div ref={root} className={s.recorder} data-live={live ? "" : undefined} data-touched={touched ? "" : undefined} data-playing={live && playing && !still ? "" : undefined} data-still={still ? "" : undefined} onKeyDown={onKey}>
+    <div ref={root} className={s.recorder} data-live={live ? "" : undefined} data-touched={touched ? "" : undefined} data-playing={live && playing && !still ? "" : undefined} data-still={still ? "" : undefined} onKeyDown={onKey} onFocus={onFocus}>
       <div className={s.light} aria-hidden="true" />
       <div className={s.desk}>
       <div className={s.top}>
@@ -368,8 +374,12 @@ export function Recorder({ head }: { head: ReactNode }) {
       </div>
 
       <div className={s.say}>
-        <p className={s.verdict} data-tone={say.tone} aria-live="polite" data-testid="verdict">
+        <p className={s.verdict} data-tone={say.tone} data-testid="verdict">
           {say.text}
+        </p>
+        {/* Read out in a few words, without the counts that move by themselves, and only once a visitor has done something. */}
+        <p className="sr-only" role="status">
+          {touched ? say.short : ""}
         </p>
         <div className={s.transport}>
           {still ? (
@@ -420,7 +430,7 @@ export function Recorder({ head }: { head: ReactNode }) {
           </p>
         </div>
 
-        <LaneRow k="edge" name="Edge" still={tape0.edge} read={<>{sampleAt.shed ? <b data-tone="bad">{num(sampleAt.shed)} a second turned away</b> : <span>None turned away</span>}<span className={s.drawn}> · one order drawn in {sampling(sim.rps)}</span></>}>
+        <LaneRow k="edge" name="Edge" still={tape0.edge} read={<>{sampleAt.shed ? <b data-tone="bad">{num(sampleAt.shed)} a second turned away</b> : <span>None turned away</span>}<span className={s.drawn}> · one order drawn in {sampling(sampleAt.rps)}</span></>}>
           <div className={s.slide}>
             <label htmlFor={`${uid}-rps`}>
               Requests a second <output htmlFor={`${uid}-rps`}>{num(sim.rps)}</output>
@@ -446,7 +456,7 @@ export function Recorder({ head }: { head: ReactNode }) {
           </p>
         </LaneRow>
 
-        <LaneRow k="db" name="Postgres" still={tape0.db} read={<><b>{sampleAt.conns}</b> of {POOL} connections{sim.lastLock ? ` · last schema lock ${sim.lastLock} ms` : ""}</>}>
+        <LaneRow k="db" name="Postgres" still={tape0.db} read={<><b>{sampleAt.conns}</b> of {POOL} connections{lock ? ` · last schema lock ${lock} ms` : ""}</>}>
           <button type="button" className={s.key} disabled={moving} onClick={() => act(migrate)}>
             {moving ? "Migrating" : "Run a migration"}
           </button>

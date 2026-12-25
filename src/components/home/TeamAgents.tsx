@@ -484,7 +484,27 @@ export function TeamAgents({ children }: { children: ReactNode }) {
     return () => clearTimeout(t);
   }, [leaving]);
 
-  const approve = (key: string) => {
+  /** What a screen reader is told once an approval has gone through. */
+  const [said, setSaid] = useState("");
+  // Approved by keyboard, the button goes and must not take the focus with it: it passes to the control that stops
+  // the work now under way, and waits in its row while nothing moves yet.
+  const handOn = useRef<string | null>(null);
+  useEffect(() => {
+    if (!handOn.current) return;
+    const row = feed.current?.querySelector<HTMLElement>(`[data-k="${CSS.escape(handOn.current)}"]`);
+    const at = document.activeElement;
+    if (at && at !== document.body && at !== row) {
+      handOn.current = null;
+      return;
+    }
+    const pause = surface.current?.querySelector<HTMLElement>("[data-pause]");
+    if (pause) handOn.current = null;
+    (pause ?? row)?.focus({ preventScroll: true });
+  }, [rows, still]);
+  const approve = (key: string, button?: HTMLElement) => {
+    const done = rows.find((r) => r.key === key)?.item;
+    if (done) setSaid(`Approved. ${done.who}: ${done.to.replace(/ · /g, ", ")}.`);
+    if (button?.matches(":focus-visible")) handOn.current = key;
     // An approval sets the work going again, whether it was held or had ended.
     setPlaying(true);
     // A held row already at the end of the line counts as handled once approved.
@@ -586,6 +606,7 @@ export function TeamAgents({ children }: { children: ReactNode }) {
               {!still && (
                 <button
                   type="button"
+                  data-pause=""
                   className={s.pause}
                   onClick={() => (ended ? reset(active, jobIdx) : setPlaying((p) => !p))}
                   aria-label={ended ? "Replay the example" : playing ? "Pause the example" : "Play the example"}
@@ -613,7 +634,7 @@ export function TeamAgents({ children }: { children: ReactNode }) {
                 const holding = !!r.item.hold && !r.approved && r.stage >= 3;
                 const status = r.stage < 1 ? "Arrived" : r.stage < 2 ? "Reading" : r.stage < 3 ? "Enriching" : holding ? "Waiting for a person" : r.stage < 4 ? "Routing" : r.approved ? "Approved" : "Done";
                 return (
-                  <li key={r.key} data-k={r.key} className={s.row} data-stage={r.stage} data-hold={holding || undefined} data-approved={r.approved || undefined}>
+                  <li key={r.key} tabIndex={r.approved ? -1 : undefined} data-k={r.key} className={s.row} data-stage={r.stage} data-hold={holding || undefined} data-approved={r.approved || undefined}>
                     <div className={s.rowMain}>
                       <span className={s.who}>{r.item.who}</span>
                       <span className={s.what}>{r.item.what}</span>
@@ -630,7 +651,7 @@ export function TeamAgents({ children }: { children: ReactNode }) {
                       {holding ? (
                         <>
                           <span className={s.holdNote}>{r.item.hold}</span>
-                          <button type="button" className={s.approve} onClick={() => approve(r.key)}>
+                          <button type="button" className={s.approve} onClick={(e) => approve(r.key, e.currentTarget)}>
                             Approve
                           </button>
                         </>
@@ -649,6 +670,9 @@ export function TeamAgents({ children }: { children: ReactNode }) {
               })}
             </ol>
             <p className={s.foot}>Touches {systems.join(", ")}.</p>
+            <p className="sr-only" role="status">
+              {said}
+            </p>
           </div>
 
           <div className={s.desk} aria-hidden="true">

@@ -128,7 +128,12 @@ export const REALTY: WorkDay = {
       minutes: 11,
       person: "Cuts the family line and the school, and describes the porch.",
       lesson: "Describe the property. Never the buyer, the school’s rating or the street’s character.",
-      after: { sure: 99 },
+      after: {
+        sure: 99,
+        reads: "A draft that describes a buyer.",
+        would: "Cut the family line, the school and the quiet street, then publish.",
+        risk: "A listing that says less than it could.",
+      },
     },
     {
       id: "dates",
@@ -175,7 +180,12 @@ export const REALTY: WorkDay = {
       patience: 60,
       gone: "Saw one house and drove home.",
       lesson: "An occupied home needs the notice in its showing notes.",
-      after: { sure: 99 },
+      after: {
+        sure: 99,
+        reads: "A second showing, in a home that is occupied.",
+        would: "Ask the listing agent for a time that gives the sellers their two hours.",
+        risk: "A buyer who has to come back another day.",
+      },
     },
     {
       id: "value",
@@ -196,7 +206,12 @@ export const REALTY: WorkDay = {
       minutes: 9,
       person: "Calls, and books a walkthrough for Tuesday.",
       lesson: "An owner who asks what it is worth gets a call the same day.",
-      after: { sure: 76 },
+      after: {
+        sure: 76,
+        reads: "An owner who wants to know what the house is worth.",
+        would: "Set up a call with an agent for the same day.",
+        risk: "A call to someone who was only curious.",
+      },
     },
     {
       id: "lender",

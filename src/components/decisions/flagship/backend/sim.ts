@@ -59,7 +59,7 @@ export type Order = {
 };
 export type Worker = { state: "off" | "boot" | "up"; since: number; /** periods it ran: [from, to | null, how it ended] */ runs: { boot: number; from: number; to: number | null; lost: boolean }[] };
 export type Flag = { t: number; label: string; tone: "bad" | "ok" | "info" };
-export type Sample = { t: number; rps: number; up: number; busy: number; shed: number; p95: number; depth: number; dead: number; crm: boolean; conns: number };
+export type Sample = { t: number; rps: number; auto: boolean; up: number; busy: number; shed: number; p95: number; depth: number; dead: number; crm: boolean; conns: number };
 export type Migration = { start: number; steps: { k: "add" | "fill" | "index" | "check" | "validate"; a: number; b: number }[]; locks: { a: number; b: number }[]; end: number };
 
 export type Sim = {
@@ -382,11 +382,7 @@ function tick(s: Sim) {
 
   // Twice a tick is enough for the read-outs.
   if (Math.round(t / TICK) % 2 === 0) {
-    const waiting = s.cohorts.reduce((n, c) => n + c.n, 0);
-    s.samples.push({
-      t, rps: s.rps, up: l.up, busy: l.busy, shed: l.shed, p95: p95(s, t), depth: Math.round(waiting), dead: Math.round(s.dead), crm: s.crm,
-      conns: Math.min(POOL, Math.max(1, Math.round(l.served * 0.0125) + (migrating(s) ? 1 : 0))),
-    });
+    s.samples.push(reading(s));
     if (s.samples.length > KEEP / 100 + 60) s.samples.splice(0, s.samples.length - (KEEP / 100 + 40));
   }
   // An order that is over and out of the window leaves the tape.
@@ -395,6 +391,19 @@ function tick(s: Sim) {
     if (s.orders[0].tries[0].at < cut - 8000) s.orders = s.orders.filter((o) => o.tries[0].at >= cut || (o.answered === null && o.retryAt !== null));
   }
   if (s.flags.length > 40) s.flags.splice(0, 10);
+}
+
+/** Workers still starting at t. */
+export const startingAt = (s: Sim, t: number) => s.workers.filter((w) => w.runs.some((r) => r.boot <= t && r.from > t && (r.to === null || r.to > t))).length;
+
+/** What every read-out shows, taken from the system as it stands. */
+export function reading(s: Sim): Sample {
+  const l = load(s);
+  return {
+    t: s.t, rps: s.rps, auto: s.auto, up: l.up, busy: l.busy, shed: l.shed, p95: p95(s, s.t),
+    depth: Math.round(s.cohorts.reduce((n, c) => n + c.n, 0)), dead: Math.round(s.dead), crm: s.crm,
+    conns: Math.min(POOL, Math.max(1, Math.round(l.served * 0.0125) + (migrating(s) ? 1 : 0))),
+  };
 }
 
 export const migrating = (s: Sim) => !!s.migration && s.t < s.migration.end;

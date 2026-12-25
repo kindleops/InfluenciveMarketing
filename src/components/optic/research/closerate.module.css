@@ -122,7 +122,7 @@ div.room {
 /* ---- The number in the hand ------------------------------------------------- */
 /* It hangs under the wall and stays inside its ends; the post marks the place. */
 .grip {
-  --g: 11.75rem;
+  --g: min(11.75rem, 100%);
   position: absolute;
   top: 100%;
   left: clamp(0px, var(--at) * 100% - var(--g) / 2, 100% - var(--g));
@@ -359,5 +359,15 @@ div.room {
   .marks button[aria-pressed="true"] b {
     text-decoration: underline;
     text-underline-offset: 0.2em;
+  }
+}
+
+/* Text twice its size on a phone: the capsule is as wide as the drawing, and its words fit it. */
+@media (max-width: 18em) {
+  .grip {
+    font-size: min(var(--t-small), 5vw);
+  }
+  .field {
+    font-size: min(1.25rem, 6.6vw);
   }
 }

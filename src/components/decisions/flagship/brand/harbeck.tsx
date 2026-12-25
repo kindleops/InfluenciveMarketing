@@ -175,6 +175,7 @@ const HULL = "M118 296C300 306 620 306 820 282C930 268 1020 244 1090 222C1088 29
 /* First light, low and off the bow: everything that faces right is warm, everything aft is the sky's. */
 const TUG: Thing = {
   id: "tug",
+  alone: true,
   name: "Tug No. 4",
   about: "A harbor tug in side view at first light: black hull, red oxide below the waterline, white deckhouse, and the mark on a yellow funnel",
   w: 1200,

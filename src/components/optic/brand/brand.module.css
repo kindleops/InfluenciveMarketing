@@ -138,6 +138,7 @@
   position: relative;
   isolation: isolate;
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   align-content: end;
   height: clamp(38rem, 100svh, 84rem);
   overflow: hidden;

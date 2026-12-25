@@ -139,7 +139,11 @@ export const LAW: WorkDay = {
       patience: 420,
       gone: "The consultation was held before anyone checked.",
       lesson: "Any match in an old file goes to a lawyer, whatever role they had.",
-      after: { sure: 48 },
+      after: {
+        sure: 48,
+        reads: "A match in an old file.",
+        would: "Nothing. The match goes to a lawyer, with the 2019 file.",
+      },
     },
     {
       id: "letter",
@@ -160,7 +164,12 @@ export const LAW: WorkDay = {
       minutes: 12,
       person: "Narrows the scope to the house, then signs and sends.",
       lesson: "Retirement accounts pass by beneficiary form. Leave them out of the scope.",
-      after: { sure: 76 },
+      after: {
+        sure: 76,
+        reads: "The standard letter, with accounts that do not belong in it.",
+        would: "Take the retirement accounts out of the scope, then send it for both signatures.",
+        risk: "A scope narrower than the clients asked for.",
+      },
     },
     {
       id: "reminder",
@@ -200,7 +209,12 @@ export const LAW: WorkDay = {
       minutes: 9,
       person: "Explains how the husband can sign, and arranges a notary in Denver.",
       lesson: "A signer in another state goes to the paralegal before the checklist.",
-      after: { sure: 99 },
+      after: {
+        sure: 99,
+        reads: "A signer in another state.",
+        would: "Hand it to the paralegal before any checklist goes out.",
+        risk: "A paralegal’s time on a routine question.",
+      },
     },
     {
       id: "fee",
@@ -221,7 +235,12 @@ export const LAW: WorkDay = {
       minutes: 8,
       person: "Replies that the second fee was for the rental, with the receipt.",
       lesson: "Count the properties on the matter before calling a fee a duplicate.",
-      after: { sure: 76 },
+      after: {
+        sure: 76,
+        reads: "Two fees, for two properties.",
+        would: "Reply that the second fee was for the rental, with the receipt.",
+        risk: "A client who gets the wrong explanation.",
+      },
     },
     {
       id: "grief",

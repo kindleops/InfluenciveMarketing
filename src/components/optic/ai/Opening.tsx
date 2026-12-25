@@ -162,7 +162,9 @@ export function Opening({ lead, start, children }: { lead: string; start: string
    * the desk has all the height they do not use, and nothing after the film ever moves.
    */
   const settle = useCallback(() => {
-    const box = words.current!;
+    const box = words.current;
+    // A late frame, after the visitor has gone to another page.
+    if (!box || !stage.current) return;
     const overlaid = getComputedStyle(box).getPropertyValue("--pan").trim() === "1";
     let used = 0;
     for (const panel of box.querySelectorAll<HTMLElement>("[role=tabpanel]")) {
@@ -173,7 +175,7 @@ export function Opening({ lead, start, children }: { lead: string; start: string
       used = Math.max(used, tall);
       panel.style.setProperty("--sunk", overlaid ? `${Math.max(0, panel.offsetHeight - tall)}px` : "0px");
     }
-    desk.current?.under(overlaid ? stage.current!.getBoundingClientRect().bottom - box.getBoundingClientRect().bottom + used + 20 : 0);
+    desk.current?.under(overlaid ? stage.current.getBoundingClientRect().bottom - box.getBoundingClientRect().bottom + used + 20 : 0);
   }, []);
 
   /* The desk, once: it measures the layout the page already has. */
@@ -208,7 +210,8 @@ export function Opening({ lead, start, children }: { lead: string; start: string
     const wide = window.matchMedia(NARROW);
     titled.current = !wide.matches;
     const scroll = () => {
-      const t = Math.min(1, Math.max(0, (el.getBoundingClientRect().top - open.current!.getBoundingClientRect().top) / (el.clientHeight * 0.86)));
+      if (!open.current) return;
+      const t = Math.min(1, Math.max(0, (el.getBoundingClientRect().top - open.current.getBoundingClientRect().top) / (el.clientHeight * 0.86)));
       d.retreat(t * t * (3 - 2 * t));
       const title = !wide.matches && t < (titled.current ? 0.18 : 0.1);
       if (title === titled.current) return;

@@ -50,7 +50,7 @@
   margin-top: 1.5rem;
 }
 .keys button:not(:has(svg)) {
-  height: 44px;
+  min-height: 44px;
   padding: 0 1.05rem;
   border-radius: var(--r-control);
   background: var(--key);
@@ -510,6 +510,19 @@ p.note {
   .app ul {
     height: 16.4em;
   }
+  /* Twice the size, the name takes the whole line and Send stands below it. */
+  .app[data-large] .compose {
+    flex-wrap: wrap;
+    height: auto;
+  }
+  .app[data-large] .compose span {
+    flex: 1 0 100%;
+    height: 2.65em;
+  }
+  .app[data-large] .compose button {
+    flex: 1;
+    height: 2.65em;
+  }
   .app[data-large] ul {
     height: 13rem;
   }
@@ -554,5 +567,12 @@ p.note {
   .path span {
     animation: none;
     transition: none;
+  }
+}
+
+/* Text twice its size on a phone: the app grows as far as a row still holds a name and its state. */
+@media (max-width: 18em) {
+  .app {
+    --u: min(1rem, 4.7vw);
   }
 }

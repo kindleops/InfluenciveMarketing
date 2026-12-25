@@ -93,6 +93,7 @@ export function Retries({ title, basis }: { title: string; basis: string }) {
         </div>
         <input
           type="range"
+          data-drawn=""
           className={s.range}
           min={0}
           max={DAY}

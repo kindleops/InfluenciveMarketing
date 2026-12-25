@@ -768,3 +768,10 @@
     color: CanvasText;
   }
 }
+
+/* Without scripts the bar can neither darken nor step aside as the page moves under it, so it stays at the top of the page. */
+@media (scripting: none) {
+  .header {
+    position: absolute;
+  }
+}

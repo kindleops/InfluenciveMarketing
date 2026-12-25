@@ -202,3 +202,11 @@ p.note {
     display: block;
   }
 }
+
+/* Text twice its size on a phone: what a line is called stands above what it says. */
+@media (max-width: 18em) {
+  .list dl > div {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.15rem;
+  }
+}

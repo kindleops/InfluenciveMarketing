@@ -451,3 +451,10 @@
     --strength: 0.95;
   }
 }
+
+/* Text twice its size on a phone: the table grows as far as its three columns fit. */
+@media (max-width: 18em) {
+  .trace {
+    font-size: min(0.875rem, 4.6vw);
+  }
+}

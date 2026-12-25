@@ -105,6 +105,7 @@ export function TrackAct({ month, onMonth }: { month: number; onMonth: (m: numbe
           <input
             id={scrubId}
             type="range"
+            data-drawn=""
             min={0}
             max={11}
             step={1}

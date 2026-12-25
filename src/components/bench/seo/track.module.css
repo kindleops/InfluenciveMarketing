@@ -424,3 +424,15 @@
     animation: none;
   }
 }
+@media (forced-colors: active) {
+  .scrub::before {
+    background: CanvasText;
+  }
+  .scrub::after,
+  .range::-webkit-slider-thumb {
+    background: Highlight;
+  }
+  .range::-moz-range-thumb {
+    background: Highlight;
+  }
+}

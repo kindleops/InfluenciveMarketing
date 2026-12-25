@@ -151,7 +151,11 @@ export const CLINIC: WorkDay = {
       minutes: 9,
       person: "Sees the note, tells him nothing and informs the practice manager.",
       lesson: "A number that is not on the account is never verified by a birthday alone.",
-      after: { sure: 48 },
+      after: {
+        sure: 48,
+        reads: "A caller who is not on the account.",
+        would: "Nothing. It tells him who will call back, and tells a person why.",
+      },
     },
     {
       id: "form",
@@ -178,7 +182,12 @@ export const CLINIC: WorkDay = {
       patience: 430,
       gone: "Nobody had looked at it by closing.",
       lesson: "Read the date it is needed by, and the date of the last visit.",
-      after: { sure: 96 },
+      after: {
+        sure: 96,
+        reads: "A form due tomorrow, and a physical that is out of date.",
+        would: "Book the 4:10 visit and set the form out for the provider.",
+        risk: "A visit the child did not need.",
+      },
     },
     {
       id: "bill",
@@ -199,7 +208,12 @@ export const CLINIC: WorkDay = {
       minutes: 8,
       person: "Passes it to billing with both visits noted.",
       lesson: "Money questions are filed for billing. It never promises an amount.",
-      after: { sure: 70 },
+      after: {
+        sure: 70,
+        reads: "Two copays, from two visits.",
+        would: "File the question for billing with both visits noted, and promise nothing.",
+        risk: "A parent who waits a day for the answer.",
+      },
     },
     {
       id: "confirm",

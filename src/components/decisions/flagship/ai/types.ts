@@ -48,9 +48,9 @@ export type Work = {
   /** Minutes before the sender gives up, and what happens then. */
   patience?: number;
   gone?: string;
-  /** What a correction teaches it, and how the same work reads tomorrow. */
+  /** What a correction teaches it, and how the same work reads the next day: what it was wrong about, it now reads and does another way. */
   lesson?: string;
-  after?: { sure: number };
+  after?: { sure: number; reads?: string; would?: string; risk?: string };
 };
 
 export type System = { id: string; name: string };

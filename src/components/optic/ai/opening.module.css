@@ -366,8 +366,16 @@
 .whole {
   white-space: nowrap;
 }
-:global([data-spaced]) .panel :is(.whole, .tie) {
+/* A reader's own spacing: smaller type, so the sentence still ends inside the picture; a value keeps its stop. */
+:global([data-spaced]) .panel .tie {
   white-space: normal;
+}
+:global([data-spaced]) .panel > p:first-child {
+  font-size: calc(var(--t-title) * 0.92);
+}
+:global([data-spaced]) .panel .sum {
+  font-size: calc((100cqw - 2 * var(--l)) / 7.2);
+  white-space: nowrap;
 }
 .value {
   position: relative;
@@ -596,6 +604,17 @@ p.quiet {
     margin-top: 1.9rem;
     font-size: calc(var(--col) / 4.02);
   }
+  :global([data-spaced]) .panel .sum {
+    font-size: calc(var(--col) / 8);
+  }
+  /* Where the words are then longer than the screen, the picture waits beside them. */
+  :global([data-spaced]) .open {
+    grid-template-rows: var(--screen) minmax(var(--screen), auto);
+  }
+  :global([data-spaced]) .film {
+    grid-template-rows: auto auto minmax(0, 1fr);
+    align-items: end;
+  }
   .answers {
     margin-top: 1.6rem;
   }
@@ -684,5 +703,12 @@ p.quiet {
   }
   .note {
     margin-top: 2.5rem;
+  }
+}
+
+/* Text twice its size on a phone: the steps stand in as many lines as they need. */
+@media (max-width: 18em) {
+  .tabs {
+    flex-wrap: wrap;
   }
 }

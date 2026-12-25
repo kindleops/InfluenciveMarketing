@@ -291,10 +291,16 @@
   }
   .desk {
     grid-template-columns: minmax(0, 32rem) minmax(0, 1fr);
-    /* Its last edge falls between two filed names. */
-    height: 42.3rem;
-    overflow: hidden;
+    /* Its last edge falls between two filed names. Long names make the record longer: the sheet goes with it, and only the index runs off its foot. */
+    min-height: 42.3rem;
+    overflow: clip;
     padding: 2.5rem 0 0 3.25rem;
+  }
+  .index {
+    contain: size;
+  }
+  .suppose {
+    margin-bottom: 1rem;
   }
 }
 

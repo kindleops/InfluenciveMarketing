@@ -132,7 +132,10 @@
   color: var(--text-secondary);
   text-wrap: pretty;
 }
+/* In front of the light that rises from the frame below. */
 .ctas {
+  position: relative;
+  z-index: 1;
   display: flex;
   flex-wrap: wrap;
   justify-content: center;

@@ -14,6 +14,7 @@
 }
 .inner {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   justify-items: center;
 }
 .inner h2 {
@@ -165,5 +166,12 @@ div.ask::before {
 @media (prefers-reduced-motion: reduce) {
   .choices a {
     transition: none;
+  }
+}
+
+/* Text twice its size on a phone: one answer to a line. */
+@media (max-width: 18em) {
+  .choices {
+    grid-template-columns: minmax(0, 1fr);
   }
 }

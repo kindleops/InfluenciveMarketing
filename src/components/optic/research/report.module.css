@@ -167,6 +167,7 @@
 }
 .formula dl > div {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 0.2rem var(--gap);
   padding-block: clamp(0.85rem, 0.55rem + 1vw, 1.6rem);
   border-top: 1px solid var(--line);
@@ -623,4 +624,11 @@
 }
 .asks summary {
   text-wrap: balance;
+}
+
+/* Text twice its size on a phone: a formula may break inside its last term. */
+@media (max-width: 18em) {
+  .expr span + span {
+    white-space: normal;
+  }
 }

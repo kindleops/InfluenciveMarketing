@@ -56,7 +56,13 @@ function openAt(letters: string, held: string[]) {
   return [...letters.slice(from, from + 7)];
 }
 
-const letterOf = (text: string) => (/^[a-z]/i.test(text) ? text[0].toUpperCase() : "A");
+/** Letters that are not another one with an accent, and where a card index puts them. */
+const FILED: Record<string, string> = { "Æ": "A", "Đ": "D", "Ð": "D", "Ł": "L", "Ø": "O", "Œ": "O", "Þ": "T" };
+/** The first letter of a name, without its accent: Élan is filed under E. */
+const letterOf = (text: string) => {
+  for (const c of text.normalize("NFD").toUpperCase()) if (/[A-Z]/.test(c) || FILED[c]) return FILED[c] ?? c;
+  return "A";
+};
 
 type Props = { inquiry: Inquiry; matters: { en: string[]; es: string[] }; words: IntakeWords };
 

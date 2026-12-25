@@ -421,7 +421,7 @@
   bottom: 9px;
   margin: 0;
   font-family: var(--font-mono);
-  font-size: 12px;
+  font-size: 0.75rem;
   color: var(--b-ink);
   white-space: nowrap;
 }
@@ -575,7 +575,7 @@
   flex-wrap: wrap;
   gap: 2px 16px;
   font-family: var(--font-mono);
-  font-size: 13px;
+  font-size: 0.8125rem;
   color: var(--b-ink-3);
 }
 .req b {
@@ -607,7 +607,7 @@
   bottom: 6px;
   transform: translateX(-50%);
   font-family: var(--font-mono);
-  font-size: 12px;
+  font-size: 0.75rem;
   color: var(--b-ink-3);
   white-space: nowrap;
 }
@@ -628,7 +628,7 @@
   list-style: none;
 }
 .row {
-  --rh: 46px;
+  --rh: 2.875rem;
 }
 .rowBtn {
   position: relative;
@@ -761,7 +761,7 @@
   margin: 0;
   padding: 18px 0;
   font-family: var(--font-mono);
-  font-size: 12.5px;
+  font-size: 0.78125rem;
   line-height: 1.68;
   white-space: pre-wrap;
   overflow-wrap: anywhere;
@@ -796,7 +796,7 @@
 }
 .afterBtn {
   display: grid;
-  grid-template-columns: 200px minmax(0, 1fr) auto;
+  grid-template-columns: 12.5rem minmax(0, 1fr) auto;
   align-items: center;
   gap: 24px;
   width: 100%;
@@ -859,7 +859,7 @@
     --gap: 24px;
   }
   .afterBtn {
-    grid-template-columns: 170px minmax(0, 1fr);
+    grid-template-columns: 10.625rem minmax(0, 1fr);
   }
   .afterSay {
     grid-column: 1 / -1;
@@ -1129,5 +1129,58 @@
 @media (prefers-reduced-transparency: reduce) {
   .light {
     display: none;
+  }
+}
+/* A contrast theme: edges for what is pressed, solid bars for the steps, and the tape on its own dark ground. */
+@media (forced-colors: active) {
+  .key {
+    border: 1px solid ButtonText;
+  }
+  .key:disabled {
+    border-color: GrayText;
+  }
+  .check i {
+    border: 1px solid CanvasText;
+  }
+  .check input:checked + i {
+    border-color: Highlight;
+    background: Highlight;
+  }
+  .now,
+  .bar,
+  .parts i {
+    background: CanvasText;
+  }
+  .row[data-on] .bar,
+  .row[data-on] .parts i:not([data-cut]) {
+    background: Highlight;
+  }
+  .parts i[data-cut] {
+    background: none;
+  }
+  .row[data-on] .what b,
+  .after[data-on] .what b {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+  .canvas {
+    forced-color-adjust: none;
+    background: #0b0b0f;
+  }
+  .afterRail {
+    border-block: 1px solid;
+  }
+  .afterRail i {
+    background: CanvasText;
+  }
+}
+
+/* Text twice its size on a phone: nothing holds two things on one line. */
+@media (max-width: 18em) {
+  .lane[data-k="edge"] .controls {
+    flex-wrap: wrap;
+  }
+  .where.where {
+    white-space: normal;
   }
 }

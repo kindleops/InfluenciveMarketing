@@ -1206,6 +1206,10 @@
 .room :is(button, label, input, h3) {
   scroll-margin-block: 96px 88px;
 }
+/* The tray itself is always in view: pressing it must not move the page. */
+.docket :is(button, label, input) {
+  scroll-margin-block: 0;
+}
 @media (max-height: 30em) {
   .docket {
     position: relative;
@@ -1351,7 +1355,7 @@
 }
 @media (max-width: 56.25em) {
   .head {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
   .sheet {
     aspect-ratio: 420 / 680;
@@ -1437,9 +1441,19 @@
     outline: 2px solid #fff;
     outline-offset: 3px;
   }
+  /* A reader's larger text grows these words as far as the space beside the mark goes. */
+  .h2 {
+    font-size: min(clamp(2.125rem, 1.2rem + 3.4vw, 4.25rem), 11.6vw);
+  }
   .sheetWords {
     max-width: 54%;
     padding: 18px 0 0 18px;
+  }
+  .sheetWords b {
+    font-size: min(1.375rem, 6.9vw);
+  }
+  .sheetWords > span {
+    font-size: min(0.9375rem, 6.4vw);
   }
   .sheetTick {
     display: none;
@@ -1543,20 +1557,35 @@
   .stops span {
     font-size: 0.75rem;
   }
+  /* It grows with a reader's own text size, and so does the room the words stand in. */
   .band {
     --unit: calc((100vw - 40px) / 6);
-    height: 580px;
+    height: max(580px, 36.25rem);
+  }
+  .speech {
+    font-size: min(2.125rem, 10.8vw);
   }
   .band[data-id="saggar"] .speech {
     top: calc(var(--unit) * 3 + 0.1em);
   }
+  @supports (top: round(up, 1px, 1px)) {
+    .band[data-id="saggar"] .speech {
+      top: calc(round(up, max(var(--unit) * 3, 9.5rem), var(--unit)) + 0.1em);
+    }
+  }
   .bandH {
     max-width: none;
   }
+  /* Three alike in a row, or fewer to a row where larger text needs it. */
   .onBrand {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    display: flex;
+    flex-wrap: wrap;
     width: 100%;
+    border-radius: 25px;
+  }
+  .onBrand label {
+    flex: 1 1 0;
+    min-width: max-content;
   }
   .bandFoot {
     display: grid;
@@ -1588,10 +1617,10 @@
     width: 84px;
   }
   .sample b {
-    font-size: 1.5rem;
+    font-size: min(1.5rem, 7.4vw);
   }
   .motion {
-    grid-template-columns: minmax(0, 9.5rem) minmax(0, 1fr);
+    grid-template-columns: minmax(0, 152px) minmax(0, 1fr);
   }
   .rules {
     display: grid;
@@ -1644,6 +1673,16 @@
   .docketWords span {
     padding: 0 6px;
     font-size: 0.8125rem;
+  }
+}
+
+/* Text twice its size on a phone: what the mark does stands under it, not in a strip beside it. */
+@media (max-width: 18em) {
+  .motion {
+    grid-template: "head" auto "mark" auto "text" auto "play" auto / minmax(0, 1fr);
+  }
+  .motionStage svg {
+    max-width: 200px;
   }
 }
 

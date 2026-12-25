@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
+import { useCallback, useEffect, useRef, useState, type CSSProperties, type MouseEvent, type ReactNode } from "react";
 import o from "@/components/optic/optic.module.css";
 import { prefersReducedMotion as still } from "@/lib/motion";
 import s from "./product.module.css";
@@ -142,7 +142,10 @@ export function ProductMoment({ children }: { children: ReactNode }) {
     if (at[i] === 0) send(i);
     else setFocus(SLIPS[i].zone);
   };
-  const approve = () => {
+  const foot = useRef<HTMLDivElement>(null);
+  const approve = (e: MouseEvent<HTMLButtonElement>) => {
+    // The button goes with the approval: a keyboard keeps its place, on the answer.
+    if (e.currentTarget.matches(":focus-visible")) requestAnimationFrame(() => foot.current?.focus({ preventScroll: true }));
     taken.current = true;
     setPlaying(false);
     put(2, 2);
@@ -295,7 +298,7 @@ export function ProductMoment({ children }: { children: ReactNode }) {
                     </span>
                   </span>
                 </p>
-                <div className={s.askFoot} role="status">
+                <div ref={foot} className={s.askFoot} role="status" tabIndex={approved ? -1 : undefined}>
                   {approved ? (
                     <span className={s.done}>
                       <svg width="14" height="14" viewBox="0 0 12 12" aria-hidden="true">

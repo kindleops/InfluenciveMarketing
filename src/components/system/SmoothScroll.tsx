@@ -22,7 +22,8 @@ export function SmoothScroll() {
       wheelMultiplier: 0.95,
       smoothWheel: true,
       syncTouch: false,
-      anchors: { offset: -88 },
+      // It reads scroll-padding-top and scroll-margin-top itself: a pressed link lands where the same address opened directly does.
+      anchors: true,
     });
     lenis = instance;
     let raf = requestAnimationFrame(function loop(time) {

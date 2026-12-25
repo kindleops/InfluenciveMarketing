@@ -78,7 +78,7 @@ export type DayResult = {
 /** The work as it reads today: yesterday's corrections applied. */
 export function asRead(w: Work, taught: readonly string[]): Work {
   if (!w.after || !taught.includes(w.id)) return w;
-  return { ...w, sure: w.after.sure, right: true };
+  return { ...w, ...w.after, right: true };
 }
 
 export function route(w: Work, l: Limits): Why {
