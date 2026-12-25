@@ -4,7 +4,9 @@ import Link from "next/link";
 import { useEffect, useRef, useState, type CSSProperties, type KeyboardEvent, type ReactNode } from "react";
 import { Arrow } from "@/components/ui/Button";
 import { PILLARS } from "@/content/pillars";
+import { Still } from "@/components/optic/Opening";
 import o from "@/components/optic/optic.module.css";
+import type { Photograph } from "@/components/optic/stills";
 import { prefersReducedMotion } from "@/lib/motion";
 import s from "./pillars.module.css";
 
@@ -22,7 +24,7 @@ import s from "./pillars.module.css";
 
 type Phase = "done" | "armed" | "play";
 
-export function PillarsMoment() {
+export function PillarsMoment({ photos }: { photos?: Photograph[] }) {
   const [active, setActive] = useState(1);
   // Served, without scripts and without motion: finished.
   const [phase, setPhase] = useState<Phase>("done");
@@ -64,7 +66,7 @@ export function PillarsMoment() {
   };
 
   return (
-    <div className={s.moment}>
+    <div className={s.moment} data-shot={photos ? "" : undefined}>
       <div className={s.words} role="tablist" aria-label="Pillars" aria-orientation="vertical" onKeyDown={onKey}>
         {PILLARS.map((x, i) => (
           <button
@@ -82,6 +84,15 @@ export function PillarsMoment() {
         ))}
       </div>
 
+      {photos ? (
+        <div className={s.prints}>
+          {photos.map((x, i) => (
+            <div key={x.still} className={s.print} data-on={i === active ? "" : undefined} aria-hidden={i !== active || undefined}>
+              <Still still={x.still} alt={x.alt} tall="(max-width: 59.9375em)" />
+            </div>
+          ))}
+        </div>
+      ) : (
       <div ref={scene} className={s.scene} data-phase={phase} aria-hidden="true">
         {/* A new key when it is chosen: its movement starts from the beginning. */}
         <div key={`build ${p.id === "build"}`} hidden={p.id !== "build"}>
@@ -94,6 +105,7 @@ export function PillarsMoment() {
           <Search />
         </div>
       </div>
+      )}
 
       <div id="pillar-panel" role="tabpanel" aria-labelledby={`pillar-tab-${p.id}`} className={s.panel}>
         {PILLARS.map((x) => (

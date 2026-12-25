@@ -37,6 +37,14 @@ const SERIES: Record<string, Omit<Photograph, "still">> = {
     light: "night",
     alt: "A clear badge on a lavender lanyard, as an employee would wear it: Support agent, Quarrow Outfitters. Decides alone: refunds up to $150. On a peach strip, asks a person first: refunds over $150.",
   },
+  "automate-cards": {
+    light: "night",
+    alt: "A chain of punched pattern cards from a loom, laced together with cord and running over a wooden roller. Each card carries a step: Agent, Check. The one in peach has no holes and reads: A person signs, nothing is sent before.",
+  },
+  "grow-lens": {
+    light: "night",
+    alt: "The lens of a lighthouse, close: rings of cut glass in a brass frame, violet at the rim and warm where the lamp stands behind them.",
+  },
   "build-joint": {
     light: "night",
     alt: "Three machined parts of a joint a moment before they close, each with its name engraved: Interface in steel, API in pale oak, Data in steel. Warm light stands in the gap between the first two.",

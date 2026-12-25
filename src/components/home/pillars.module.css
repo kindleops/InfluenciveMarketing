@@ -6,6 +6,8 @@
   overflow: clip;
 }
 .head {
+  position: relative;
+  z-index: 1;
   padding-inline: max(var(--edge), (100% - var(--wide)) / 2);
 }
 .moment {
@@ -47,6 +49,98 @@
 }
 .words button[aria-selected="true"] {
   color: var(--ink);
+}
+
+/* ---- The photographs --------------------------------------------------------- */
+/*
+ * One object for each word, as wide as the screen, the words in its quiet
+ * part. The room's black takes the picture's upper and lower edge.
+ */
+.prints {
+  position: absolute;
+  z-index: 0;
+  inset: 0 0 auto;
+  height: var(--print);
+  pointer-events: none;
+}
+.prints::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, var(--ground), transparent 24%, transparent 62%, var(--ground) 98%);
+}
+.print {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 560ms var(--e-fade),
+    visibility 0s 560ms;
+}
+.print[data-on] {
+  z-index: 1;
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 760ms var(--e-fade);
+}
+.prints::after {
+  z-index: 2;
+}
+.print picture,
+.print img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.print img {
+  object-fit: cover;
+  object-position: 100% 50%;
+  transform: scale(1.04);
+  transform-origin: 78% 55%;
+  transition: transform 1.8s var(--e-settle);
+}
+.print[data-on] img {
+  transform: none;
+}
+.moment[data-shot] {
+  --print: min(60vw, 62rem);
+}
+.moment[data-shot] :is(.words, .panel) {
+  position: relative;
+  z-index: 1;
+}
+/* The longest word needs a little more room beside these two objects; their left side is the room's own black. */
+@media (min-width: 60em) {
+  /* On a wide screen the picture begins where the words do, so its quiet part stays under them. */
+  .print {
+    left: max(0px, (100% - var(--wide)) / 2 - var(--edge));
+  }
+  .print:nth-child(2) picture {
+    transform: translateX(5%);
+  }
+  .print:nth-child(3) picture {
+    transform: translateX(10.5%);
+  }
+  /* The words take the picture's height, less what stands above them, and the text begins where the picture ends. */
+  .moment[data-shot] .words {
+    grid-column: 1 / -1;
+    justify-self: start;
+    align-content: center;
+    min-height: calc(var(--print) - var(--room) - clamp(4rem, 3rem + 3vw, 6.5rem));
+  }
+}
+@media (max-width: 59.9375em) {
+  .prints {
+    position: relative;
+    inset: auto;
+    height: auto;
+    aspect-ratio: 5 / 6;
+    margin-top: -16vw;
+  }
+  .prints::after {
+    background: linear-gradient(180deg, var(--ground), transparent 12%, transparent 80%, var(--ground) 99%);
+  }
 }
 
 /* ---- The sheet -------------------------------------------------------------- */
@@ -425,8 +519,16 @@
   display: grid;
   gap: 2rem clamp(2rem, 6vw, 7rem);
 }
+/* All three stand in one place, so the page below does not move when another is chosen. */
+.panel {
+  display: grid;
+}
+.pillar {
+  grid-area: 1 / 1;
+}
 .pillar[hidden] {
-  display: none;
+  display: grid;
+  visibility: hidden;
 }
 .plain p {
   max-width: 42ch;
@@ -578,7 +680,10 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .words button {
+  .words button,
+  .print,
+  .print[data-on],
+  .print img {
     transition: none;
   }
 }
