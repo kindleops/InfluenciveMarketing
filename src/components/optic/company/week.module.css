@@ -1,0 +1,157 @@
+/* The working week (Week.tsx): five days, Friday the wide one. */
+.week {
+  position: relative;
+  margin-top: clamp(2.5rem, 1.6rem + 3.4vw, 5rem);
+}
+.days,
+.notes {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.team {
+  color: #f4f4f7;
+  background: linear-gradient(172deg, #34343f, #191920 46%, #0c0c11);
+  --ink: #f4f4f7;
+  --ink-2: rgb(240 240 248 / 0.78);
+}
+.targets {
+  background: linear-gradient(172deg, #dcd6fb, #c3c1f3);
+}
+.open {
+  background: linear-gradient(172deg, #fbd9c0, #f1b394);
+}
+.targets,
+.open {
+  --ink-2: rgb(17 17 24 / 0.82);
+}
+.over {
+  background: #fdfdff;
+}
+.team,
+.targets,
+.open,
+.over {
+  box-shadow:
+    0 1px 2px rgb(30 30 70 / 0.16),
+    0 22px 40px -22px rgb(30 30 70 / 0.38);
+}
+
+/* Five days across, their lines running down behind everything that happens. */
+.week {
+  --from: max(var(--edge), (100vw - var(--wide)) / 2);
+  --cols: 1fr 1fr 1fr 1fr 1.5fr;
+}
+.week .days {
+  position: absolute;
+  inset: 0 var(--from);
+  display: grid;
+  grid-template-columns: var(--cols);
+}
+.week .days li {
+  padding-left: 0.6rem;
+  border-left: 1px solid var(--line);
+  font-size: var(--t-small);
+  font-weight: 510;
+  letter-spacing: -0.012em;
+}
+.week .days li:first-child {
+  padding-left: 0;
+  border-left: 0;
+}
+.week .notes {
+  position: relative;
+  display: grid;
+  gap: 0.75rem 0;
+  padding-block: 2.5rem 0;
+}
+.week .notes > li {
+  padding: 1.35rem var(--from);
+}
+.notes p {
+  margin-top: 0.4rem;
+}
+.week .notes > .open {
+  margin: 0 var(--from) 0 max(18vw, var(--from));
+  padding-inline: 1.35rem;
+  border-radius: var(--r-paper);
+}
+.week .notes > .over {
+  margin: 1rem 0 0 var(--from);
+  padding-inline: 1.35rem var(--edge);
+  border-radius: var(--r-paper) 0 0 var(--r-paper);
+}
+.week .open h3 {
+  font-size: var(--t-headline);
+  font-weight: 490;
+  line-height: 1.02;
+  letter-spacing: -0.04em;
+}
+.week .open p {
+  margin-top: 3rem;
+}
+@media (max-width: 53.6875em) {
+  .days span {
+    display: none;
+  }
+  /* Friday's own color runs down to what is on Friday. */
+  .week .days li:last-child {
+    height: 55%;
+    border-left: 0;
+    background: #f7c9ad;
+  }
+}
+
+@media (min-width: 53.75em) {
+  .week {
+    --cols: 1fr 1fr 1fr 1fr 2.1fr;
+  }
+  .week .days li {
+    padding-left: 1rem;
+    font-size: var(--t-sub);
+    letter-spacing: -0.017em;
+  }
+  .week .notes {
+    grid-template-columns: var(--from) var(--cols) var(--from);
+    padding-top: 3.75rem;
+  }
+  .week .notes p {
+    margin-top: 0;
+  }
+  .week .notes > li {
+    padding: clamp(1.4rem, 1rem + 1vw, 2.1rem);
+  }
+  .week .notes > :is(.team, .targets) {
+    display: grid;
+    grid-column: 1 / -1;
+    grid-template-columns: var(--from) var(--cols) var(--from);
+    align-items: baseline;
+    padding-inline: 0;
+  }
+  .week :is(.team, .targets) > h3 {
+    grid-column: 2 / span 3;
+  }
+  .week :is(.team, .targets) > p {
+    grid-column: 5 / span 2;
+    padding-left: 1rem;
+  }
+  .week .notes > .open {
+    display: flex;
+    flex-direction: column;
+    grid-column: 6;
+    grid-row: 3;
+    gap: 3.5rem;
+    justify-content: space-between;
+    min-height: clamp(15rem, 21vw, 23rem);
+    margin: 0 0 0 1rem;
+  }
+  .week .notes > .over {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-column: 2 / -1;
+    grid-row: 4;
+    align-items: baseline;
+    margin: 1.25rem 0 0;
+    padding-right: var(--from);
+  }
+}

@@ -1,8 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
 import { clients, testimonials, type Testimonial } from "@/content/proof";
-import { Eyebrow } from "@/components/ui/Typography";
-import { Section } from "@/components/ui/Surface";
+import { Room } from "@/components/optic/Optic";
+import o from "@/components/optic/optic.module.css";
 import styles from "./Proof.module.css";
 
 /**
@@ -14,7 +14,7 @@ export function Quote({ t }: { t: Testimonial }) {
   return (
     <figure className={styles.quote}>
       <blockquote>
-        <p>“{t.quote}”</p>
+        <p className={o.headline}>“{t.quote}”</p>
       </blockquote>
       <figcaption>
         <span className={styles.qName}>{t.name}</span>
@@ -22,7 +22,7 @@ export function Quote({ t }: { t: Testimonial }) {
           {t.role}, {t.company}
         </span>
         {t.work && (
-          <Link href={`/work/${t.work}`} className={styles.qLink}>
+          <Link href={`/work/${t.work}`} className={o.link}>
             Read the case study
           </Link>
         )}
@@ -47,17 +47,18 @@ export function LogoWall() {
 export function ProofSection() {
   if (!testimonials.length && !clients.length) return null;
   return (
-    <Section tone="dark" labelledBy="proof-title">
-      <Eyebrow>In their words</Eyebrow>
-      <h2 id="proof-title" className="sr-only">
-        Client testimonials
-      </h2>
-      <LogoWall />
-      <div className={styles.quotes}>
-        {testimonials.map((t) => (
-          <Quote key={t.name + t.company} t={t} />
-        ))}
+    <Room aria-labelledby="proof-title">
+      <div className={o.wrap}>
+        <h2 id="proof-title" className={o.title}>
+          In their words
+        </h2>
+        <LogoWall />
+        <div className={styles.quotes}>
+          {testimonials.map((t) => (
+            <Quote key={t.name + t.company} t={t} />
+          ))}
+        </div>
       </div>
-    </Section>
+    </Room>
   );
 }
