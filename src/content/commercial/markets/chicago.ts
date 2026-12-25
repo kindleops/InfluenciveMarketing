@@ -12,7 +12,7 @@ export const chicago: LocationPage = {
     "chicago b2b marketing agency",
     "chicago growth marketing agency",
   ],
-  updated: "2026-09-29",
+  updated: "2026-12-24",
   city: "Chicago",
   region: "Illinois",
   regionCode: "IL",
@@ -83,7 +83,7 @@ export const chicago: LocationPage = {
     {
       title: "Consumer Fraud and Deceptive Business Practices Act",
       detail:
-        "Illinois prohibits deceptive advertising and unfair practices, with enforcement by the Attorney General and through private suits. Pricing, comparisons and origin claims need backing before they run.",
+        "Illinois prohibits deceptive advertising and unfair practices, with enforcement by the Attorney General and through private suits. Pricing, comparisons and origin claims need backing before they run. From January 1, 2027, a price shown to buyers has to include every mandatory fee before taxes, with separate rules for some industries.",
     },
     {
       title: "Automatic renewal disclosures",

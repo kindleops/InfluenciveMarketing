@@ -152,7 +152,7 @@ export const servicePages: ServicePage[] = [
       "Paid search, paid social and shopping run against incremental revenue, not platform ROAS — with creative testing and weekly budget pacing built in.",
     primaryQuery: "paid media agency",
     secondaryQueries: ["ppc agency", "paid social agency", "google ads agency", "performance marketing agency", "paid search management"],
-    updated: "2026-09-29",
+    updated: "2026-12-24",
     hero: {
       eyebrow: "Paid Media",
       title: ["Spend that answers to revenue.", "Counted in your own CRM."],
@@ -171,7 +171,7 @@ export const servicePages: ServicePage[] = [
       {
         title: "Paid search",
         detail:
-          "Google Ads and Microsoft Ads structured around intent, not keyword volume. Brand, non-brand and competitor terms are separated so each is judged on its own economics, and search term reports are read weekly, not once a quarter.",
+          "Google Ads and Microsoft Advertising, structured around intent rather than keyword volume. Brand, non-brand and competitor terms are separated so each is judged on its own economics, and search term reports are read weekly, not once a quarter.",
       },
       {
         title: "Paid social",
@@ -692,7 +692,7 @@ export const servicePages: ServicePage[] = [
       "Brand strategy, positioning, identity and messaging built as a living system, with guidelines your team actually uses instead of a PDF sitting in a drive.",
     primaryQuery: "branding agency",
     secondaryQueries: ["brand strategy agency", "brand identity agency", "b2b branding agency", "brand positioning agency"],
-    updated: "2026-09-29",
+    updated: "2026-12-24",
     hero: {
       eyebrow: "Branding",
       title: ["Know what you stand for.", "Then look like it everywhere."],
@@ -802,7 +802,7 @@ export const servicePages: ServicePage[] = [
       },
       {
         q: "What do we receive at the end of a branding project?",
-        a: "Strategy and positioning, the messaging framework, the full identity system with source files, living guidelines, templates for your most-used materials and a rollout plan. All of it is yours to use and extend.",
+        a: "Strategy and positioning, the messaging framework, the full identity system with source files, living guidelines, templates for your most-used materials and a rollout plan. All of it is yours to use and extend; fonts and stock photography keep their makers’ licenses.",
       },
       {
         q: "Can you carry the new brand through our website and product?",

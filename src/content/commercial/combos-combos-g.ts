@@ -15,7 +15,7 @@ export const combosG: ComboPage[] = [
     metaDescription:
       "Social media marketing for ecommerce: creator and customer video, tagged products, disclosures done right, and every post followed to orders and revenue.",
     primaryQuery: "social media marketing for ecommerce",
-    updated: "2026-12-18",
+    updated: "2026-12-24",
     lead:
       "For an online store, social is where many shoppers first see a product used by someone like them. Social media marketing for ecommerce makes that content with creators and customers, tags the products in it, and follows each post to orders rather than likes.",
     angle: [
@@ -95,12 +95,12 @@ export const combosG: ComboPage[] = [
     metaDescription:
       "Ecommerce marketing automation that times reminders from orders, records consent for email and SMS, routes business buyers to sales and proves repeat revenue.",
     primaryQuery: "ecommerce marketing automation",
-    updated: "2026-12-18",
+    updated: "2026-12-24",
     lead:
       "An online store’s second order is usually cheaper to win than its next first one. Ecommerce marketing automation connects the store, the email and SMS platform and the people who sell, so each customer hears from you when their own order says they should.",
     angle: [
       "Timing belongs to the product, not the calendar. Consumables run out at a rate the store can work out: a water filter after so many gallons, a bag of dog food after so many weeks, a refill after so many uses. Automation reads the line items and quantities on each order, works out when that customer is likely to run low, and suppresses the reminder for anyone who has already reordered or subscribed. When a customer orders early, the next reminder moves with them. The data usually exists already: order lines in BigCommerce, Shopify or WooCommerce, a usage life stored on each product, and a household or team size from a sign-up quiz.",
-      "Each channel carries its own consent. For marketing texts sent with automated tools, FCC rules under the Telephone Consumer Protection Act call for the customer’s prior express written consent, opt-outs such as STOP must be honored, and some states, such as Florida and Oklahoma, add their own limits on the hours and frequency of marketing texts. Email falls under CAN-SPAM, with a working unsubscribe and a postal address on marketing messages. Order confirmations and shipping notices are treated differently from promotions. Consent is stored per channel with its source and date, so every automation can check it before it sends.",
+      "Each channel carries its own consent. For marketing texts sent with automated tools, FCC rules under the Telephone Consumer Protection Act call for the customer’s prior express written consent, opt-outs such as STOP must be honored, and some states, Florida and Oklahoma among them, add telemarketing laws of their own. Email falls under CAN-SPAM, with a working unsubscribe and a postal address on marketing messages. Order confirmations and shipping notices are treated differently from promotions. Consent is stored per channel with its source and date, so every automation can check it before it sends.",
       "Much of the value sits outside the email platform. An office manager ordering twenty filters is a business account and belongs with a salesperson, not in a consumer reminder flow. A customer with an open return or complaint should not get a cheerful upsell the same afternoon. Review requests work better after delivery than after purchase. These rules connect the store, the support desk, the CRM and the messaging platform through native integrations or a workflow tool such as n8n, and each one is documented, owned and tested against a holdout group so it earns its place.",
     ],
     priorities: [
@@ -171,7 +171,7 @@ export const combosG: ComboPage[] = [
     metaDescription:
       "Ecommerce marketing analytics that reconciles ad platforms to orders, sends server-side events with consent, nets out returns and tests what each channel adds.",
     primaryQuery: "ecommerce marketing analytics",
-    updated: "2026-12-18",
+    updated: "2026-12-24",
     lead:
       "Every ad platform, the analytics tool and the store’s own back office report a different revenue figure for the same week. Ecommerce marketing analytics decides which figure answers which question, and builds the data so the answers still hold after returns.",
     angle: [
@@ -228,7 +228,7 @@ export const combosG: ComboPage[] = [
     faqs: [
       {
         q: "Why don’t our ad platforms agree with Google Analytics?",
-        a: "They measure differently. Platforms use their own attribution windows, count views as well as clicks and add modeled conversions; analytics usually credits the last channel before a purchase. Neither is wrong. They answer different questions, and the order system is the tiebreaker on what was actually sold.",
+        a: "They measure differently. Platforms use their own attribution windows, count views as well as clicks and add modeled conversions; Google Analytics, depending on the report, shares credit among several visits or gives it all to the last one that was not direct. Neither is wrong. They answer different questions, and the order system is the tiebreaker on what was actually sold.",
       },
       {
         q: "Do we need server-side tracking?",

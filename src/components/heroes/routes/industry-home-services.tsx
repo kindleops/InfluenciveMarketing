@@ -25,7 +25,7 @@ const INQ: Inq[] = [
   { ch: "CALL", what: "Burst pipe under sink", where: "Station", tag: "Dispatched · Marco L.", x: 300, y: 292 },
   { ch: "CALL", what: "Duct cleaning, 2 floors", where: "Orchard", tag: "Booked Fri 8 am", x: 430, y: 230 },
   { ch: "FORM", what: "Thermostat install", where: "North", tag: "Booked Thu 2 pm", x: 95, y: 120 },
-  { ch: "LSA", what: "Out of area", where: "—", tag: "Lead disputed", x: 500, y: 320 },
+  { ch: "LSA", what: "Out of area", where: "—", tag: "Rated a mismatch", x: 500, y: 320 },
 ];
 const SLOTS = 7;
 const at = (n: number) => INQ[((n % INQ.length) + INQ.length) % INQ.length];

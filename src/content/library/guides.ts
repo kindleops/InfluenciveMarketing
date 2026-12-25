@@ -13,7 +13,7 @@ export const guides: Guide[] = [
     topic: "organic",
     level: "Intermediate",
     published: "2026-09-29",
-    updated: "2026-09-29",
+    updated: "2026-12-24",
     body: [
       { type: "p", text: "An audit tool will happily give you hundreds of warnings for any site. Very few of them matter. The point of a technical audit is to answer three questions in order: can search engines find the pages you care about, can they understand them, and is anything causing them to distrust or ignore what they find? Everything else is housekeeping." },
       { type: "callout", title: "What you'll need", text: "A crawler (any desktop or cloud crawler that can render JavaScript), access to Google Search Console, your XML sitemaps, and — if you can get them — a few weeks of server logs. Logs show what search engines actually request, which is often very different from what you assume." },
@@ -45,7 +45,7 @@ export const guides: Guide[] = [
       { type: "table", caption: "Core Web Vitals thresholds for a good experience", columns: ["Metric", "Measures", "Good"], rows: [
         ["Largest Contentful Paint (LCP)", "Loading — when the main content appears", "2.5 seconds or less"],
         ["Interaction to Next Paint (INP)", "Responsiveness to taps, clicks and key presses", "200 milliseconds or less"],
-        ["Cumulative Layout Shift (CLS)", "Visual stability while the page loads", "0.1 or less"],
+        ["Cumulative Layout Shift (CLS)", "Visual stability for as long as the page is open", "0.1 or less"],
       ] },
       { type: "p", text: "Group failures by template, not by URL. One slow product template affects every product page; fixing it once fixes all of them." },
       { type: "h2", text: "7. Validate structured data against what's on the page" },

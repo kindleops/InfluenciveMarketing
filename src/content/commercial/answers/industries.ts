@@ -10,7 +10,7 @@ export const industryAnswers: AnswerPage[] = [
       "Lawyers get clients through referrals from past clients and other attorneys, and through search, maps and ads. How the mix changes by practice and career stage.",
     primaryQuery: "how do lawyers get clients",
     secondaryQueries: ["how do law firms get clients", "how do new lawyers get clients", "how do personal injury lawyers get clients"],
-    updated: "2026-09-30",
+    updated: "2026-12-24",
     shortAnswer:
       "Lawyers get clients mainly through referrals, from former clients, other attorneys and professionals such as accountants, and by being found online when someone searches for a lawyer nearby. The mix depends on the practice area: injury and criminal defense lean on search, maps and advertising because clients need help fast, while estate, business and family work lean more on reputation and referral networks.",
     keyPoints: [
@@ -49,7 +49,7 @@ export const industryAnswers: AnswerPage[] = [
           "Join the court-appointment lists in your county and your bar’s lawyer referral panel.",
           "Tell every lawyer you know which matters you take; established attorneys need somewhere to send small or conflicted cases.",
           "Build a complete Google Business Profile and a site with one clear page per practice area.",
-          "Ask satisfied clients for reviews, within what your state’s rules allow.",
+          "Ask every client for a review when a matter closes, within what your state’s rules allow.",
           "Go where referrers gather: bar sections, chambers of commerce, accountant and realtor groups.",
         ],
       },
@@ -94,7 +94,7 @@ export const industryAnswers: AnswerPage[] = [
       "Dentists get new patients from local search and maps, patient word of mouth, insurance directories and specialist referrals. What works, and how to set a budget.",
     primaryQuery: "how do dentists get patients",
     secondaryQueries: ["how do dentists get new patients", "how much does dental marketing cost"],
-    updated: "2026-09-30",
+    updated: "2026-12-24",
     shortAnswer:
       "Dentists get new patients mostly from people searching nearby on Google and Maps, word of mouth from existing patients, and insurance network directories. Which matters most depends on the practice: an in-network general office lives on proximity, reviews and plan listings; a fee-for-service or cosmetic practice depends more on search, reputation and financing; specialists depend on referrals from general dentists.",
     keyPoints: [
@@ -131,10 +131,10 @@ export const industryAnswers: AnswerPage[] = [
         list: [
           "Answer the phone live over lunch and early evening, when working adults call.",
           "Offer online booking for new-patient visits, not only for existing patients.",
-          "Ask for reviews after appointments that went well, the same way every time.",
-          "Keep Business Profile hours, services and accepted plans current.",
+          "Ask every patient for a review after the visit, the same way every time.",
+          "Keep your Business Profile hours and services current, and list accepted plans on your website.",
           "Ask how each new patient heard of you at check-in and compare it with call tracking.",
-          "Make it easy for patients to refer family, and check state board rules before offering any reward.",
+          "Make it easy for patients to refer family, and check state law, board rules and the federal kickback statute before offering any reward.",
         ],
       },
       {
@@ -264,7 +264,7 @@ export const industryAnswers: AnswerPage[] = [
       "Contractors get leads from referrals, search and maps, lead marketplaces and, for commercial work, bid lists and plan rooms. How each works and what it costs.",
     primaryQuery: "how do contractors get leads",
     secondaryQueries: ["how do general contractors get leads", "how to get construction leads"],
-    updated: "2026-09-30",
+    updated: "2026-12-24",
     shortAnswer:
       "Contractors get leads from referrals and repeat customers, relationships with architects, designers and real estate agents, Google search and Maps, and lead marketplaces. For commercial and public work, leads come from bid invitations, plan rooms and procurement portals. Residential remodelers rely more on reviews, portfolios and search; general contractors on larger projects rely on relationships, prequalification and bidding.",
     keyPoints: [
@@ -327,7 +327,7 @@ export const industryAnswers: AnswerPage[] = [
       },
       {
         q: "How can a small contractor get leads without spending much?",
-        a: "Ask every satisfied client for a review and a referral, photograph each finished project, keep your Business Profile complete and active, and stay in touch with the designers, realtors and suppliers who meet homeowners first.",
+        a: "Ask every client for a review and a referral, photograph each finished project, keep your Business Profile complete and active, and stay in touch with the designers, realtors and suppliers who meet homeowners first.",
       },
       {
         q: "How do subcontractors get work from general contractors?",
@@ -350,14 +350,14 @@ export const industryAnswers: AnswerPage[] = [
       "Financial advisors get clients through referrals, CPAs and estate attorneys, a clear niche, seminars and content. How new advisors start, and the rules that apply.",
     primaryQuery: "how do financial advisors get clients",
     secondaryQueries: ["how do new financial advisors get clients", "how do financial advisors find clients"],
-    updated: "2026-09-30",
+    updated: "2026-12-24",
     shortAnswer:
       "Financial advisors get clients mostly through referrals from existing clients and from professionals such as CPAs and estate attorneys, then through niche marketing, seminars, online content and advisor-matching services. What works depends on stage: new advisors start with their personal network and steady prospecting, while established practices grow by specializing and asking satisfied clients for specific introductions.",
     keyPoints: [
       "Client referrals remain the main source for most practices, and they arrive more often when advisors ask for them directly.",
       "Accountants and estate attorneys meet people at money moments, which makes them the strongest professional referrers.",
       "A narrow niche, such as a profession, an employer or a life event, makes both marketing and referrals easier.",
-      "Adviser marketing falls under the SEC Marketing Rule; broker-dealer communications fall under FINRA rules.",
+      "SEC-registered advisers follow the SEC Marketing Rule, state-registered advisers their own state’s rule, and broker-dealers FINRA’s communications rules.",
       "Trust builds over several contacts, so new advisors need a prospecting routine and patience.",
     ],
     sections: [
@@ -408,7 +408,7 @@ export const industryAnswers: AnswerPage[] = [
       },
       {
         q: "Can financial advisors use testimonials?",
-        a: "Registered investment advisers can under the SEC Marketing Rule, provided they meet its disclosure and oversight conditions and have written agreements with paid promoters. Brokerage representatives follow FINRA’s communications rules. Your compliance department has the final say.",
+        a: "SEC-registered advisers can under the SEC Marketing Rule, provided they meet its disclosure and oversight conditions and have a written agreement with anyone paid more than $1,000 in twelve months for a testimonial. State-registered advisers follow their own state’s rule, and some states may still restrict testimonials. Brokerage representatives follow FINRA’s communications rules. Your compliance department has the final say.",
       },
       {
         q: "Do seminars still work for financial advisors?",

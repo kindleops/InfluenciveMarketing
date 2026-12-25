@@ -73,7 +73,7 @@ export const COMBOS_B: Record<string, Demo> = {
             columns={["Goal", "Signed", "Cost"]}
             total={{ label: "Cost per signed case", value: 1180, from: 2140, prefix: "$", at: 2200 }}
             campaigns={[
-              { name: "Search: DUI lawyer, Tampa", type: "Search · call ads", on: true, budget: "$380/day", goal: "Calls", result: "41", cost: "$11,900", edit: { at: 1000, field: "goal", to: "Signed cases" }, note: "Bids now learn from cases signed in intake, not every call that rang." },
+              { name: "Search: DUI lawyer, Tampa", type: "Search · call assets", on: true, budget: "$380/day", goal: "Calls", result: "41", cost: "$11,900", edit: { at: 1000, field: "goal", to: "Signed cases" }, note: "Bids now learn from cases signed in intake, not every call that rang." },
               { name: "Search: felony and drug defense", type: "Search · exact and phrase", on: true, budget: "$260/day", goal: "Signed cases", result: "17", cost: "$7,400" },
               { name: "Local Services Ads: DUI, criminal", type: "Local Services · per lead", on: true, budget: "$200/day", goal: "Signed cases", result: "23", cost: "$5,600" },
               { name: "Search: lawyer near me", type: "Search · broad", on: true, budget: "$300/day", goal: "Calls", result: "3", cost: "$8,700", flip: 1700 },
@@ -173,7 +173,7 @@ export const COMBOS_B: Record<string, Demo> = {
             total={{ label: "Cost per booked consult", value: 212, from: 388, prefix: "$", at: 2200 }}
             campaigns={[
               { name: "Search: dental implants Columbus", type: "Search · exact and phrase", on: true, budget: "$240/day", goal: "Form fills", result: "38", cost: "$7,900", edit: { at: 1000, field: "goal", to: "Consults booked" }, note: "Implant bids learn from booked consults, then from treatment accepted." },
-              { name: "Search: emergency dentist", type: "Search · call ads", on: true, budget: "$90/day", goal: "Calls, office hours", result: "64", cost: "$2,300" },
+              { name: "Search: emergency dentist", type: "Search · call assets", on: true, budget: "$90/day", goal: "Calls, office hours", result: "64", cost: "$2,300" },
               { name: "Search: new patients near me", type: "Search", on: true, budget: "$70/day", goal: "New-patient visits", result: "51", cost: "$1,900" },
               { name: "Remarketing: implant page visitors", type: "Display · audience list", on: true, budget: "$60/day", goal: "Form fills", result: "2", cost: "$1,700", flip: 1700 },
             ]}

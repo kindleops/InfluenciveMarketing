@@ -9,7 +9,7 @@ export const comparePages: ComparePage[] = [
       "How SEO and pay-per-click compare on speed, cost, control and durability — and how to decide which to fund first, or how to run both without wasting budget.",
     primaryQuery: "seo vs ppc",
     secondaryQueries: ["seo or ppc", "seo vs paid search", "organic vs paid search", "should i invest in seo or ppc"],
-    updated: "2026-09-29",
+    updated: "2026-12-24",
     hero: {
       eyebrow: "Compare",
       title: ["SEO vs. PPC.", "Speed or compounding."],
@@ -25,17 +25,17 @@ export const comparePages: ComparePage[] = [
       {
         name: "PPC",
         summary:
-          "Paying for placement in search results, usually per click. Fast, precise and fully controllable — and it stops the moment you stop paying.",
+          "Paying for placement in search results, usually per click. Fast, measurable and easy to adjust, and it stops the moment you stop paying.",
       },
     ],
     criteria: [
       { criterion: "Time to first results", a: "Months for new content; weeks for technical fixes on an established site", b: "Days, once campaigns and tracking are set up" },
       { criterion: "Cost structure", a: "Mostly fixed: people, content and development", b: "Mostly variable: you pay for every click, plus management" },
       { criterion: "What happens when you stop", a: "Traffic declines slowly; pages keep ranking for a while", b: "Traffic stops immediately" },
-      { criterion: "Control over message and landing page", a: "Partial — search engines choose which page and snippet to show", b: "Full — you choose the query, the ad and the page" },
+      { criterion: "Control over message and landing page", a: "Partial — search engines choose which page and snippet to show", b: "High: you set keywords, ads and pages, and the platform decides which searches match" },
       { criterion: "Best at", a: "Research-stage and informational queries; building authority", b: "High-intent, commercial queries; testing offers quickly" },
       { criterion: "Measurement", a: "Slower feedback; best read by section and over quarters", b: "Fast, granular feedback on queries, ads and conversion" },
-      { criterion: "Competitive exposure", a: "Rivals can’t buy their way past a strong page, but a better page can overtake it", b: "Rivals with deeper budgets can outbid you on the queries that matter most" },
+      { criterion: "Competitive exposure", a: "Rivals can’t pay to outrank a strong page, but their ads can sit above it and a better page can overtake it", b: "Rivals with deeper budgets can outbid you on the queries that matter most" },
       { criterion: "What you own at the end", a: "Pages, authority and content that keep working", b: "Data about which queries and messages convert — valuable, but not an asset that keeps producing traffic" },
     ],
     chooseA: [

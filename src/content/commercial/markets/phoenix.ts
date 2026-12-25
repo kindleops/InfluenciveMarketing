@@ -12,7 +12,7 @@ export const phoenix: LocationPage = {
     "phoenix digital marketing agency",
     "arizona marketing agency",
   ],
-  updated: "2026-09-29",
+  updated: "2026-12-24",
   city: "Phoenix",
   region: "Arizona",
   regionCode: "AZ",
@@ -38,7 +38,7 @@ export const phoenix: LocationPage = {
     {
       title: "Summer turns HVAC into emergency search",
       detail:
-        "When air conditioning fails in July, people call whoever answers first. Paid search, Local Services Ads and call handling for cooling companies have to be budgeted and staffed for that peak, including nights and weekends.",
+        "When air conditioning fails in July, people call whoever answers first. Paid search, Local Services Ads (which Google is moving into Performance Max as pay-per-lead campaigns) and call handling for cooling companies have to be budgeted and staffed for that peak, including nights and weekends.",
     },
     {
       title: "East Valley and West Valley are separate searches",
@@ -118,7 +118,7 @@ export const phoenix: LocationPage = {
     },
     {
       q: "How do you prepare for the summer HVAC rush?",
-      a: "In spring. Budgets and bids get set for peak, after-hours call routing is tested, listings and Local Services Ads are cleaned up, and reporting ties calls to booked jobs so spend follows revenue rather than clicks.",
+      a: "In spring. Budgets and bids get set for peak, after-hours call routing is tested, listings and pay-per-lead campaigns are cleaned up, and reporting ties calls to booked jobs so spend follows revenue rather than clicks.",
     },
     {
       q: "Can you market a law firm that operates as an ABS?",

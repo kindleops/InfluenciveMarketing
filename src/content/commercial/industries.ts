@@ -386,7 +386,7 @@ export const industryPages: IndustryPage[] = [
       "Local SEO, Google Business Profile, Local Services Ads and call tracking for trades and home services — built to win the job before a competitor calls back.",
     primaryQuery: "home services marketing agency",
     secondaryQueries: ["home service marketing", "contractor marketing agency", "hvac marketing agency", "plumbing marketing agency", "local services ads management"],
-    updated: "2026-09-29",
+    updated: "2026-12-24",
     hero: {
       eyebrow: "Home services",
       title: ["Win the call.", "Then win the job."],
@@ -397,7 +397,7 @@ export const industryPages: IndustryPage[] = [
       heading: "Most jobs are decided in the first few minutes",
       body: [
         "When a water heater fails or the air conditioning stops, the homeowner searches, scans the map results and calls two or three businesses. The ones that answer, give a clear next step and turn up when promised get the job. Marketing that stops at the click misses where the money is actually won or lost.",
-        "Local visibility is its own discipline. Map rankings lean heavily on the Google Business Profile — primary category, services, service area, reviews, photos and how actively it’s maintained — alongside service and area pages on the website. For many trades, Local Services Ads sit above everything else in the results, charge per lead rather than per click, require Google’s background and license screening, and reward businesses that respond quickly and dispute invalid leads.",
+        "Local visibility is its own discipline. Map rankings lean heavily on the Google Business Profile — primary category, services, service area, reviews, photos and how actively it’s maintained — alongside service and area pages on the website. For many trades, Local Services Ads sit above everything else in the results, charge per lead rather than per click, require Google’s background and license screening, and reward businesses that respond quickly and keep their services and areas exact. Google is moving them into Performance Max campaigns on a schedule that runs into 2027, still billed by the lead.",
         "Then there is the calendar. Demand swings with weather and season — heating in winter, cooling and roofing in summer, gutters in the fall. A good plan shifts budget and messaging ahead of those swings, and uses slower months to sell maintenance plans, replacements and planned projects.",
       ],
     },
@@ -415,7 +415,7 @@ export const industryPages: IndustryPage[] = [
       {
         title: "Paying for leads that were never real",
         detail:
-          "Shared lead marketplaces and loosely built campaigns bring in wrong-area, wrong-service and duplicate inquiries. Unless someone filters and disputes them, cost per job climbs quietly.",
+          "Shared lead marketplaces and loosely built campaigns bring in wrong-area, wrong-service and duplicate inquiries. Unless someone filters them, and disputes them where the seller still allows it, cost per job climbs quietly.",
       },
       {
         title: "Seasonality handled by panic",
@@ -425,7 +425,7 @@ export const industryPages: IndustryPage[] = [
     ],
     channels: [
       { channel: "Google Business Profile", role: "Categories, services, service areas, photos, posts and review replies managed every week, for every location." },
-      { channel: "Local Services Ads", role: "Setup and screening, service and area selection, lead disputes and budget pacing, with response time watched closely." },
+      { channel: "Local Services Ads", role: "Setup and screening, service and area selection, lead feedback and budget pacing, with response time watched closely." },
       { channel: "Paid search", role: "Service-plus-area campaigns for emergency and high-value work, scheduled around business hours and crew capacity." },
       { channel: "Local SEO & service pages", role: "A page for each core service and the areas served, with real project photos and plain answers to common cost and timing questions." },
       { channel: "Call tracking & follow-up", role: "Tracking numbers by source, call recording where permitted and disclosed, and text or email follow-up on missed calls and open estimates." },
@@ -440,7 +440,7 @@ export const industryPages: IndustryPage[] = [
     firstNinetyDays: [
       { title: "Weeks 1–2: Track every call", detail: "Install call tracking by source, connect it to the scheduling system or CRM, and listen to a sample of calls to hear where jobs are lost." },
       { title: "Weeks 2–5: Fix the profile and listings", detail: "Correct categories, services and service areas, clean up directory listings, add real photos and start a review request after every job." },
-      { title: "Weeks 4–9: Rebuild paid around booked jobs", detail: "Restructure Local Services Ads and search campaigns by service and area, schedule them around capacity and start disputing invalid leads." },
+      { title: "Weeks 4–9: Rebuild paid around booked jobs", detail: "Restructure Local Services Ads and search campaigns by service and area, schedule them around capacity and start rating poor leads in Google’s lead survey." },
       { title: "Weeks 8–13: Response speed and the season ahead", detail: "Set response targets, add missed-call text-back and estimate follow-up, and plan budget and messaging for the next seasonal shift." },
     ],
     faqs: [

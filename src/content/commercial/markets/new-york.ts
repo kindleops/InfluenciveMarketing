@@ -12,7 +12,7 @@ export const newYork: LocationPage = {
     "new york digital marketing agency",
     "manhattan marketing agency",
   ],
-  updated: "2026-09-29",
+  updated: "2026-12-24",
   city: "New York City",
   region: "New York",
   regionCode: "NY",
@@ -83,7 +83,7 @@ export const newYork: LocationPage = {
     {
       title: "Deceptive practices and false advertising",
       detail:
-        "Sections 349 and 350 of the New York General Business Law prohibit deceptive acts and false advertising aimed at consumers. Claims about price, availability or outcomes should have support on file before they run.",
+        "Sections 349 and 350 of the New York General Business Law prohibit deceptive acts and false advertising, and since February 2026 the Attorney General can also act against unfair and abusive business practices. Claims about price, availability or outcomes should have support on file before they run.",
     },
     {
       title: "Brokerage names in real estate ads",
@@ -93,7 +93,7 @@ export const newYork: LocationPage = {
     {
       title: "The SHIELD Act and marketing data",
       detail:
-        "New York’s SHIELD Act sets security safeguards and breach notification duties for businesses holding private information about New York residents, wherever the business sits. Form submissions, call recordings and CRM records all fall inside that perimeter.",
+        "New York’s SHIELD Act sets security safeguards and breach notification duties for businesses holding private information about New York residents, wherever the business sits. Form submissions, call recordings and CRM records fall inside that perimeter when they hold items such as Social Security numbers, account numbers, medical or health insurance details, or login credentials.",
     },
   ],
   serviceArea: [

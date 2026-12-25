@@ -14,12 +14,12 @@ export const combosC: ComboPage[] = [
     metaDescription:
       "Healthcare website design with a provider directory fed from your records, online scheduling, WCAG 2.1 AA accessibility, and tracking kept off patient data.",
     primaryQuery: "healthcare website design",
-    updated: "2026-12-18",
+    updated: "2026-12-24",
     lead:
       "Patients choosing a specialist check three things on the website: whether the doctor takes their insurance, whether they are seeing new patients, and how soon. A healthcare site that answers those from live data gets the appointment.",
     angle: [
       "The provider directory is the center of a medical group’s site and the hardest part to keep true. Physicians join and leave, close their panels to new patients, add a clinic day at a second location or stop taking a plan, and a directory typed by hand falls behind within months. Built from the same provider records the group keeps for credentialing and scheduling, each profile shows board certification, the conditions and procedures the physician treats, the locations and days they see patients, the plans accepted and whether they are taking new patients, and it changes when the record changes. Search engines read those profiles too, with Physician markup tied to each location.",
-      "A health website also carries duties a retail site does not. HHS’s Section 504 rule makes WCAG 2.1 AA the standard for the websites and apps of providers that receive HHS funding, Medicaid included; HHS moved the compliance dates back in 2026, which buys time rather than an exemption. The Section 1557 rule asks covered providers to post a notice that free language assistance is available, in English and in at least the fifteen languages most spoken in their state, the website included. And HHS’s guidance on tracking technologies, though a federal court vacated part of it in 2024, still describes the real risk: a scheduling or condition page that tells an ad platform what a visitor did. Scheduling, forms and portal links are built with the privacy officer, and patient PDFs give way to accessible pages and forms.",
+      "A health website also carries duties a retail site does not. HHS’s Section 504 rule makes WCAG 2.1 AA the standard for the websites and apps of providers that receive HHS funding, Medicaid included; HHS moved the compliance dates back in 2026, which buys time rather than an exemption. The Section 1557 rule asks covered providers to post a notice that free language assistance is available, in English and in at least the fifteen languages most spoken in their state, the website included. And HHS’s guidance on tracking technologies still covers patient portals and the forms patients fill in, where a tag can tell an ad platform what was entered. A federal court in 2024 vacated the part about visits to public condition pages, though state health privacy laws and the FTC look at the same data. Scheduling, forms and portal links are built with the privacy officer, and patient PDFs give way to accessible pages and forms.",
     ],
     priorities: [
       {
@@ -82,7 +82,7 @@ export const combosC: ComboPage[] = [
       },
       {
         q: "Which parts of a healthcare website fall under HIPAA?",
-        a: "The parts that collect or pass on patient information: scheduling, forms, portal links and the vendors behind them. Pages that only describe services carry less risk, but tags on them are still reviewed, because a visit to a condition page tied to a device is what HHS’s tracking guidance was about. Your privacy officer decides, with a full map of what goes where.",
+        a: "The parts that collect or pass on patient information: scheduling, forms, portal links and the vendors behind them. Pages that only describe services carry less risk, since a federal court in 2024 vacated the part of HHS’s guidance that reached a device’s visit to a public condition page. Tags on them are still reviewed, because state health privacy laws and the FTC look at the same data. Your privacy officer decides, with a full map of what goes where.",
       },
     ],
   },
@@ -251,7 +251,7 @@ export const combosC: ComboPage[] = [
     metaDescription:
       "Healthcare PPC inside Google’s and Meta’s health ad policies: campaigns by service line and clinic, no remarketing on health pages, conversions without PHI.",
     primaryQuery: "healthcare ppc",
-    updated: "2026-12-18",
+    updated: "2026-12-24",
     lead:
       "Healthcare ads run under rules most advertisers never meet: no audiences built on health, no patient details in conversions, and no copy that implies the viewer is ill. What is left is search intent, each clinic’s location and capacity, and honest creative.",
     angle: [
@@ -308,7 +308,7 @@ export const combosC: ComboPage[] = [
     faqs: [
       {
         q: "Can we retarget people who visited our website?",
-        a: "Not on the strength of a health interest. Google’s personalized advertising policy bars remarketing lists built around health conditions, and lists from condition or treatment pages fall under it. A list from non-clinical pages, such as careers or locations, may be allowed, but most clinics gain little from it and we usually leave it off.",
+        a: "Rarely. Google’s personalized advertising policy bars remarketing lists in ads for services in its health category, which covers chronic conditions, mental health and invasive procedures, whichever pages the list came from. Ads for other services may be able to use one, but most clinics gain little from it and we usually leave it off.",
       },
       {
         q: "Is tracking ad conversions a HIPAA problem?",
@@ -316,7 +316,7 @@ export const combosC: ComboPage[] = [
       },
       {
         q: "Do we need LegitScript certification?",
-        a: "Only for certain services. Google and Meta require it for addiction treatment and online pharmacies, among others. Most urgent care, primary care and specialty clinic ads need no certification but still fall under each platform’s healthcare policies.",
+        a: "Only for certain services. Google and Meta both require it for addiction treatment. For online pharmacies and prescription telehealth, Meta requires it, while Google accepts it or accreditation from the National Association of Boards of Pharmacy. Most urgent care, primary care and specialty clinic ads need no certification but still fall under each platform’s healthcare policies.",
       },
       {
         q: "Should our ads mention wait times?",

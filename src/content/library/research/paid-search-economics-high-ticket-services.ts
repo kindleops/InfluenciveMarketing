@@ -17,7 +17,7 @@ export const paidSearchEconomics: Research = {
   ],
   topic: "growth",
   published: "2026-09-29",
-  updated: "2026-09-29",
+  updated: "2026-12-24",
   format: "model",
   number: 2,
   keyPoints: [
@@ -60,13 +60,13 @@ export const paidSearchEconomics: Research = {
       { label: "Two in five won", value: 43.2 },
     ] } },
     { type: "p", text: "Sales capacity and speed of follow-up belong in the same model. A qualified rate is not a fixed property of the traffic; it depends on how quickly and how well someone picks up the lead. Assume slow follow-up drops the qualified rate from two in five to one in four. With nothing else changed, the allowable cost per lead falls from $540 to about $338, and the allowable cost per click from $27 to about $17." },
-    { type: "p", text: "That is why buying more leads than the team can work quickly is not growth. Past a certain volume, each extra lead waits longer, qualifies less often, and quietly lowers the ceiling for every lead before it. The right paid search budget is partly a question of how many conversations the sales team can hold well each week." },
     { type: "pullquote", text: "The same click is worth $27 when sales follows up quickly, and about $17 when it does not." },
+    { type: "p", text: "That is why buying more leads than the team can work quickly is not growth. Past a certain volume, each extra lead waits longer, qualifies less often, and quietly lowers the ceiling for every lead before it. The right paid search budget is partly a question of how many conversations the sales team can hold well each week." },
 
     { type: "h2", text: "Don't let the platform optimize on raw leads" },
     { type: "p", text: "Automated bidding optimizes toward whatever conversion you tell it counts. If that is a form submission, it will get very good at finding people who submit forms. In high-ticket services, many of those people are students, job seekers, vendors, people outside the service area, or buyers with a fraction of the budget." },
     { type: "p", text: "Volume makes this worse. A business closing a handful of deals a month cannot give bidding enough won-deal signals to learn from directly. The workable answer is a ladder: optimize toward a qualified-lead event that happens often enough to learn from, and pass won deals and their value back as well, so the account can be judged, and eventually bid, on revenue." },
-    { type: "p", text: "Google's documentation describes this as offline conversion import: outcomes recorded in a CRM are uploaded and matched to the original ad click, either by the click identifier captured with the lead or, through enhanced conversions for leads, by hashed contact details. Timing limits what counts. An imported conversion must fall within the conversion window set for that action, and Google imports nothing uploaded more than 90 days after the last click, or 63 days with enhanced conversions for leads. A longer sale needs an earlier stage, such as the qualified lead, as its conversion." },
+    { type: "p", text: "Google's documentation describes this as offline conversion import: outcomes recorded in a CRM are uploaded and matched to the original ad click by the click identifier captured with the lead. Google now calls that route a legacy feature and recommends enhanced conversions for leads, which also matches on hashed contact details. Timing limits what counts. An imported conversion must fall within the conversion window set for that action, and Google imports nothing uploaded more than 90 days after the last click, or 63 days with enhanced conversions for leads. A longer sale needs an earlier stage, such as the qualified lead, as its conversion." },
     { type: "steps", items: [
       { title: "Capture the click", detail: "Store the click identifier and source with every lead in the CRM, from the first form or call onward." },
       { title: "Define the stages", detail: "Agree in writing on what makes a lead qualified and what counts as won, so sales records them consistently." },

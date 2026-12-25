@@ -12,7 +12,7 @@ export const houston: LocationPage = {
     "bilingual marketing agency houston",
     "the woodlands marketing agency",
   ],
-  updated: "2026-09-29",
+  updated: "2026-12-24",
   city: "Houston",
   region: "Texas",
   regionCode: "TX",
@@ -29,8 +29,8 @@ export const houston: LocationPage = {
   market: {
     heading: "Energy money, medical depth and a very wide map.",
     body: [
-      "Houston’s economy still turns on energy — upstream and midstream oil and gas, refining and petrochemicals along the Ship Channel, and a growing set of companies working on carbon capture, hydrogen and power. The Port of Houston makes it a trade and logistics hub, and the Texas Medical Center gives it an unusually deep concentration of hospitals, specialists and research.",
-      "The metro is famously spread out and has no conventional zoning, so homes, clinics, businesses and industry sit close together in patterns that do not follow neat district lines. Communities like Katy, Sugar Land, The Woodlands and Pearland function as cities in their own right. Its population is remarkably diverse, with a very large Spanish-speaking community and many other languages spoken at home.",
+      "Houston’s economy still turns on energy — upstream and midstream oil and gas, refining and petrochemicals along the Ship Channel, and companies working on carbon capture, hydrogen and power. The Port of Houston makes it a trade and logistics hub, and the Texas Medical Center gives it an unusually deep concentration of hospitals, specialists and research.",
+      "The metro is famously spread out, and the city of Houston has no zoning, so homes, clinics, businesses and industry there sit close together in patterns that do not follow neat district lines. Some suburbs, Sugar Land among them, do zone. Communities like Katy, Sugar Land, The Woodlands and Pearland function as cities in their own right. Its population is remarkably diverse, with a very large Spanish-speaking community and many other languages spoken at home.",
       "For a growth plan, that means three decisions come first: which language each audience should meet you in, how far across the map your offer really travels, and whether you are selling to an engineer with a procurement process or to a family choosing a surgeon, lawyer or contractor.",
     ],
   },

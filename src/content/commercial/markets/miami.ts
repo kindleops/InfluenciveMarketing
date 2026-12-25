@@ -12,7 +12,7 @@ export const miami: LocationPage = {
     "spanish language marketing agency miami",
     "fort lauderdale marketing agency",
   ],
-  updated: "2026-09-29",
+  updated: "2026-12-24",
   city: "Miami",
   region: "Florida",
   regionCode: "FL",
@@ -83,7 +83,7 @@ export const miami: LocationPage = {
     {
       title: "The Florida Bar’s advertising rules",
       detail:
-        "Florida regulates lawyer advertising closely, including rules on testimonials, past results and how practice areas are described, and requires many advertisements to be filed with the Bar for review. We build review time into launch plans for legal clients.",
+        "Florida regulates lawyer advertising closely, including rules on testimonials, past results and how practice areas are described, and requires many advertisements to be filed with the Bar for review. Text-only sponsored search results have been exempt from filing since October 2026, but the content rules still apply to them. We build review time into launch plans for legal clients.",
     },
     {
       title: "Brokerage names in real estate ads",
@@ -93,7 +93,7 @@ export const miami: LocationPage = {
     {
       title: "Florida’s privacy law has narrow reach",
       detail:
-        "The Florida Digital Bill of Rights applies mainly to very large companies, so most mid-sized businesses are not directly covered. Many still follow other states’ privacy rules because their audience is national and international.",
+        "The Florida Digital Bill of Rights applies mainly to very large companies, so its full duties do not reach most mid-sized businesses. One part does: a for-profit company operating in Florida generally needs consent before it sells sensitive personal data, such as a health diagnosis or precise location. Many still follow other states’ privacy rules because their audience is national and international.",
     },
   ],
   serviceArea: [

@@ -12,7 +12,7 @@ export const charlotte: LocationPage = {
     "charlotte nc marketing agency",
     "fort mill marketing agency",
   ],
-  updated: "2026-09-29",
+  updated: "2026-12-24",
   city: "Charlotte",
   region: "North Carolina",
   regionCode: "NC",
@@ -83,7 +83,7 @@ export const charlotte: LocationPage = {
     {
       title: "No blind real estate ads in North Carolina",
       detail:
-        "The North Carolina Real Estate Commission prohibits advertising that fails to identify the broker or firm. Agent-branded social accounts and landing pages need that information as clearly as yard signs do.",
+        "The North Carolina Real Estate Commission requires a broker’s advertising to include the name of the firm or sole proprietorship the broker is affiliated with. On agent-branded social accounts and landing pages, that name has to appear in the ad itself, because a mention in the profile does not count.",
     },
     {
       title: "State telemarketing laws on both sides",

@@ -14,12 +14,12 @@ export const paidAnswers: AnswerPage[] = [
     ],
     metaTitle: "How Much Does Google Ads Cost? Clicks, Budget and Fees",
     metaDescription:
-      "Google Ads costs what you choose to spend. There’s no minimum; click prices come from a live auction. Here’s what sets them and how to find your ceiling.",
-    updated: "2026-09-30",
+      "Google Ads costs what you choose to spend. Most campaigns have no minimum; click prices come from a live auction. Here’s what sets them and how to find yours.",
+    updated: "2026-12-24",
     shortAnswer:
-      "Google Ads costs whatever you decide to spend: there is no minimum, and you set an average daily budget that Google paces across the month. The price of each click is set in a live auction and depends on how contested your keywords are, how relevant Google judges your ad and page, and where and when people search. Management, landing pages and tracking cost extra.",
+      "Google Ads costs whatever you decide to spend: most campaigns have no minimum, and you set an average daily budget that Google paces across the month. The price of each click is set in a live auction and depends on how contested your keywords are, how relevant Google judges your ad and page, and where and when people search. Management, landing pages and tracking cost extra.",
     keyPoints: [
-      "There is no minimum spend. You set an average daily budget and Google keeps monthly spend within it.",
+      "Most campaigns have no minimum spend; Demand Gen campaigns need at least $5 a day. You set an average daily budget and Google keeps monthly spend within it.",
       "Each click’s price comes from an auction, so it varies by keyword, location, device, time of day and ad quality.",
       "The full cost is media plus management plus the landing pages and tracking that make clicks worth buying.",
       "Your ceiling on cost per click should come from what a customer is worth to you, not from what competitors pay.",
@@ -28,7 +28,7 @@ export const paidAnswers: AnswerPage[] = [
       {
         heading: "What makes up the monthly cost of Google Ads?",
         body: [
-          "Google’s invoice covers only the media. Search campaigns are normally charged per click, and over a month you won’t be billed more than your average daily budget times the average number of days in a month. Individual days can run above the daily figure to catch busier periods, then even out.",
+          "Google’s invoice covers only the media. Search campaigns are normally charged per click, and over a month you won’t be billed more, before any tax, than your average daily budget times the average number of days in a month. Individual days can run above the daily figure to catch busier periods, then even out.",
           "Everything else sits outside that invoice. Someone has to build and tend the campaigns, the clicks need a page that turns visitors into inquiries, and you need tracking that tells you which searches produced customers. Leave those out and the media is the cheapest part of a failing account.",
         ],
         table: {
@@ -45,7 +45,7 @@ export const paidAnswers: AnswerPage[] = [
       {
         heading: "What decides the cost per click?",
         body: [
-          "You never pay more than your maximum bid, and you usually pay less. The auction charges roughly what it takes to hold your position above the next advertiser, so a well-rated ad can outrank a higher bidder and pay less for the privilege.",
+          "If you set bids by hand, a click normally costs no more than your maximum bid, and often less; automated strategies set the bids for you. The auction charges roughly what it takes to hold your position above the next advertiser, so a well-rated ad can outrank a higher bidder and pay less for the privilege.",
           "Click prices for the same business can differ by an order of magnitude between keywords. The quickest honest estimate comes from the bid ranges in Google’s Keyword Planner, refined by a few weeks of real data.",
         ],
         list: [
@@ -103,7 +103,7 @@ export const paidAnswers: AnswerPage[] = [
     metaTitle: "How Much Should I Spend on Google Ads? Set Your Budget",
     metaDescription:
       "Spend what your numbers support: enough to buy the searches that matter at a cost per customer you can afford. Work it back from customers and clicks.",
-    updated: "2026-09-30",
+    updated: "2026-12-24",
     shortAnswer:
       "You should spend on Google Ads what your own numbers can carry: enough to buy the searches that matter at a cost per customer you can afford, and no more than your team can follow up. Calculate it from how many customers you want, your close rate, your landing page conversion rate and the local cost per click, then start with a test budget and scale while extra spend still pays back.",
     keyPoints: [
@@ -163,7 +163,7 @@ export const paidAnswers: AnswerPage[] = [
       },
       {
         q: "How much do I need to spend on Google Ads?",
-        a: "Google sets no minimum, but a test needs enough spend to buy a meaningful number of clicks on the terms that matter over one to three months. Work out that figure from your expected cost per click and conversion rate. If it’s more than you can risk, start with your highest-intent keywords only.",
+        a: "Google sets no minimum for most campaigns, but a test needs enough spend to buy a meaningful number of clicks on the terms that matter over one to three months. Work out that figure from your expected cost per click and conversion rate. If it’s more than you can risk, start with your highest-intent keywords only.",
       },
       {
         q: "Should I spend my whole marketing budget on Google Ads?",
@@ -281,7 +281,7 @@ export const paidAnswers: AnswerPage[] = [
     metaTitle: "What Is a Good Cost per Lead? How to Find Your Number",
     metaDescription:
       "A good cost per lead is one below what a lead is worth to you: gross profit per customer, times your acquisition allowance, times your close rate.",
-    updated: "2026-09-30",
+    updated: "2026-12-24",
     shortAnswer:
       "A good cost per lead is one below the most a lead is worth to you. Calculate that as gross profit per customer, times the share of it you’ll spend to win a customer, times the fraction of leads that become customers. There’s no universal good number: a cost per lead that’s cheap for a law firm would sink a café. Judge leads by cost per customer, not cost per form.",
     keyPoints: [
@@ -308,7 +308,7 @@ export const paidAnswers: AnswerPage[] = [
           "Gross profit per customer: average sale value times gross margin.",
           "Acquisition allowance: the share of that profit you choose to spend winning a customer.",
           "Allowable cost per customer: gross profit times allowance.",
-          "Lead-to-customer rate: how many leads it takes to produce one customer.",
+          "Lead-to-customer rate: the fraction of leads that become customers, such as one in eight.",
           "Allowable cost per lead: allowable cost per customer times that rate.",
         ],
       },
@@ -442,12 +442,12 @@ export const paidAnswers: AnswerPage[] = [
     metaTitle: "Why Are My Google Ads Not Converting? Four Places to Look",
     metaDescription:
       "Google Ads usually fail to convert because of wrong searches, a weak landing page, broken tracking or a mismatched offer. Here’s how to find which one.",
-    updated: "2026-09-30",
+    updated: "2026-12-24",
     shortAnswer:
       "Google Ads usually fail to convert for one of four reasons: they’re buying the wrong searches, the landing page loses visitors, conversion tracking is broken, or the offer doesn’t match what searchers want yet. Check them in that order. Start with the search terms report and a test conversion, because irrelevant searches and tracking faults are the quickest to confirm and the cheapest to fix.",
     keyPoints: [
       "First confirm tracking works: submit a test lead and see it recorded.",
-      "Read the search terms report to see what people actually typed before clicking.",
+      "Read the search terms report to see which searches led to clicks. It leaves out low-volume terms and approximates some AI searches.",
       "Match each landing page to the search that led there, and make the next step obvious.",
       "If searches and page are right, the offer or the price may be the problem.",
     ],
@@ -472,7 +472,7 @@ export const paidAnswers: AnswerPage[] = [
       {
         heading: "What’s wrong with the traffic?",
         body: [
-          "Broad match and loose keyword themes can match your ads to searches only distantly related to what you sell. The search terms report shows the real queries; add irrelevant ones as negative keywords every week, and move strong ones into their own ad groups.",
+          "Broad match and loose keyword themes can match your ads to searches only distantly related to what you sell. The search terms report shows many of the searches behind your clicks, though Google leaves out low-volume terms and approximates those made in AI Mode, AI Overviews and Lens. Add irrelevant ones as negative keywords every week, and move strong ones into their own ad groups.",
           "Check the less visible settings too. Location targeting can include people merely interested in an area, not in it. Search partners, display expansion and automated campaign types can all send traffic you didn’t intend. If the traffic is right and conversions still don’t come, look at the page: speed on a phone, whether the headline matches the search, and how much the form demands.",
         ],
       },
@@ -503,7 +503,7 @@ export const paidAnswers: AnswerPage[] = [
       },
       {
         q: "How long before Google Ads start converting?",
-        a: "With tracking working and relevant keywords, leads can arrive within days. Automated bidding strategies take a few weeks to settle after launch or a major change, so avoid judging or restructuring during that period unless something is clearly broken.",
+        a: "With tracking working and relevant keywords, leads can arrive within days. Google says Smart Bidding can take one to two conversion cycles, the usual time from click to conversion, to settle after launch or a major change. Avoid judging or restructuring during that period unless something is clearly broken.",
       },
       {
         q: "Why am I getting clicks but no calls?",
@@ -531,13 +531,13 @@ export const paidAnswers: AnswerPage[] = [
     metaTitle: "How Does Google Ads Bidding Work? The Auction Explained",
     metaDescription:
       "Google runs an auction for every search, combining your bid with ad quality and context into Ad Rank. Here’s how pricing, strategies and smart bidding work.",
-    updated: "2026-09-30",
+    updated: "2026-12-24",
     shortAnswer:
       "Google Ads bidding works through an auction held every time someone searches. Each eligible advertiser’s bid is combined with Google’s assessment of ad quality and the search’s context to produce an Ad Rank, which decides whether and where each ad appears. You usually pay less than your maximum bid. Smart bidding sets a bid for each auction automatically, aiming at the conversions or conversion value you tell it to pursue.",
     keyPoints: [
       "An auction runs for every search where ads are eligible to show.",
       "Ad Rank combines bid, ad quality, thresholds and search context. The highest bid doesn’t automatically win.",
-      "You pay what’s needed to hold your position, never more than your maximum bid.",
+      "You pay roughly what’s needed to hold your position. With manual bids, your maximum bid is normally the ceiling.",
       "Smart bidding is only as good as the conversions and values you feed it.",
     ],
     sections: [
@@ -583,7 +583,7 @@ export const paidAnswers: AnswerPage[] = [
     faqs: [
       {
         q: "How does Google Ads smart bidding work?",
-        a: "It uses machine learning to set a bid in each auction based on the predicted chance of a conversion, using signals like device, location, time and query. It needs a steady flow of accurate conversion data to learn, and typically takes a few weeks to settle after a change.",
+        a: "It uses machine learning to set a bid in each auction based on the predicted chance of a conversion, using signals like device, location, time and query. It needs a steady flow of accurate conversion data to learn, and Google says it can take one to two conversion cycles to settle after a major change.",
       },
       {
         q: "How does value-based bidding work in Google Ads?",
@@ -620,7 +620,7 @@ export const paidAnswers: AnswerPage[] = [
     metaTitle: "Are Facebook Ads Worth It? When Meta Ads Pay Back",
     metaDescription:
       "Facebook ads are worth it when you can show people something they want before they search for it, and keep creative fresh. Here’s how to tell.",
-    updated: "2026-09-30",
+    updated: "2026-12-24",
     shortAnswer:
       "Facebook ads, run through Meta across Facebook and Instagram, are worth it when you can show people something they’ll want before they go looking for it: a product that sells visually, an offer with broad appeal, or a service for a clearly defined audience. They’re a harder fit for urgent needs people search for, very narrow B2B buyers, and businesses that can’t keep producing fresh creative.",
     keyPoints: [
@@ -659,7 +659,7 @@ export const paidAnswers: AnswerPage[] = [
         heading: "Is boosting a Facebook post worth it?",
         body: [
           "Boosting turns an existing post into an ad in a few clicks, with fewer choices over objective, placement and audience than Ads Manager. It’s fine for giving a well-performing post more reach, such as an event announcement.",
-          "For sales or leads, build campaigns in Ads Manager, where you can pick a conversion objective, test several creatives and measure results against your tracking. Boosts optimize for engagement by default, which rarely lines up with revenue.",
+          "For sales or leads, build campaigns in Ads Manager, where you can pick a conversion objective, test several creatives and measure results against your tracking. Boosts are often run for engagement, which rarely lines up with revenue.",
         ],
       },
     ],
@@ -698,7 +698,7 @@ export const paidAnswers: AnswerPage[] = [
     metaTitle: "What Is Offline Conversion Import? CRM Data Back to Ads",
     metaDescription:
       "Offline conversion import sends outcomes from your CRM, like qualified leads and closed deals, back to ad platforms so campaigns are judged on real customers.",
-    updated: "2026-09-30",
+    updated: "2026-12-24",
     shortAnswer:
       "Offline conversion import is sending outcomes that happen outside your website, such as qualified leads, signed contracts and closed deals with their values, from your CRM back into an ad platform, matched to the ad click that started them. It lets you judge campaigns by real customers rather than form fills, and lets automated bidding learn to find people who buy.",
     keyPoints: [
@@ -712,7 +712,7 @@ export const paidAnswers: AnswerPage[] = [
         heading: "How does offline conversion import work?",
         body: [
           "When someone clicks a Google ad, the landing page URL carries a click identifier, the GCLID. Capture it in a hidden form field, store it with the lead in your CRM, and when that lead reaches a stage you care about, upload the outcome with the identifier and timestamp.",
-          "Google also accepts matches on hashed email addresses and phone numbers through enhanced conversions for leads, which helps when click identifiers go missing. Uploads can be a scheduled file, an API connection, or a built-in integration offered by some CRMs.",
+          "Google now treats import by click identifier alone as a legacy method and recommends enhanced conversions for leads, which also matches on hashed email addresses and phone numbers and helps when identifiers go missing. Uploads can be a scheduled file, a built-in integration offered by some CRMs, or an API connection; since June 2026, new API setups go through Google’s Data Manager API.",
         ],
         list: [
           "Capture the click identifier and source with every lead.",
@@ -734,7 +734,7 @@ export const paidAnswers: AnswerPage[] = [
             ["Click-ID upload", "CRM stages after a Google ad click", "Stored GCLID"],
             ["Enhanced conversions for leads", "CRM stages for form leads", "Hashed email or phone"],
             ["Call conversion tracking", "Calls from ads or site numbers", "Call details and duration"],
-            ["Meta Conversions API", "Leads and sales sent server-side", "Hashed customer data and event IDs"],
+            ["Meta Conversions API", "Leads and sales sent server-side", "Hashed contact details, plus Meta’s click or browser ID"],
           ],
         },
       },
@@ -761,7 +761,7 @@ export const paidAnswers: AnswerPage[] = [
       },
       {
         q: "Is offline conversion import compliant with privacy rules?",
-        a: "Contact details are hashed before upload, but you still need a lawful basis and appropriate consent under the rules that apply to you. Check your privacy notice and consent setup before sending customer data to any ad platform.",
+        a: "Contact details are matched in hashed form, though with some import methods the platform’s own tool does the hashing after it reads your data. Either way, you still need a lawful basis and appropriate consent under the rules that apply to you. Check your privacy notice and consent setup before sending customer data to any ad platform.",
       },
     ],
     related: {

@@ -102,7 +102,7 @@ export const PILLARS: Pillar[] = [
     character: "Compounding, open, measured. Curves that keep rising.",
     light: "cyan",
     capabilities: [
-      { name: "SEO and answer engines", detail: "Technical SEO, content architecture and structured data for search and AI answers." },
+      { name: "SEO and answer engines", detail: "Technical SEO, content architecture and direct answers for search engines and AI assistants." },
       { name: "Paid media", detail: "Search and social campaigns with tracking you can audit." },
       { name: "Conversion", detail: "Testing pages, forms and offers against your own numbers." },
       { name: "Lifecycle automation", detail: "Onboarding, nurture and win-back sequences triggered by real behavior." },
@@ -190,7 +190,7 @@ export const PILLAR_PAGES: Record<PillarId, PillarPageCopy> = {
       { title: "Prototype", detail: "A working slice of the riskiest flow, on real data where we can get it. It exists to be wrong cheaply, before the expensive decisions are made." },
       { title: "Evaluate", detail: "Sessions with real users, an accessibility audit, load tests on the endpoints that matter and a review of the data model against the questions the business will ask of it." },
       { title: "Launch", detail: "A staged release behind feature flags, with redirects, monitoring and a rollback plan written before go-live rather than during it." },
-      { title: "Operate", detail: "Planned releases, dependency updates and a backlog ranked with you. The code and the accounts are yours from the first commit." },
+      { title: "Operate", detail: "Planned releases, dependency updates and a backlog ranked with you. The code and the accounts sit in your organization from the first commit." },
     ],
     serviceNotes: {
       "/services/web-app-development": "When the product is the software: a SaaS app, a portal or an internal tool with real users and roles.",
@@ -230,7 +230,7 @@ export const PILLAR_PAGES: Record<PillarId, PillarPageCopy> = {
       },
       {
         q: "Do we own the code?",
-        a: "Yes. The repository, the cloud accounts and the domain sit in your organization from the first commit. We work in them as collaborators, so ending the engagement never requires a migration.",
+        a: "Yes, under the agreement we sign: US copyright law generally needs that assignment in writing. The repository, the cloud accounts and the domain sit in your organization from the first commit. We work in them as collaborators, so ending the engagement never requires a migration.",
       },
       {
         q: "Can you work alongside our engineering team?",
@@ -343,13 +343,13 @@ export const PILLAR_PAGES: Record<PillarId, PillarPageCopy> = {
       title: ["Demand that builds", "on what came before"],
       body: [
         "Growth work fails quietly when it is disconnected from everything else. Traffic lands on a page that wasn’t built for it, leads sit in a form tool nobody checks, and the reporting can’t say which channel paid for itself. Grow is where we connect demand to the system that has to serve it.",
-        "We favor channels that compound: content and structured data that keep being found, lifecycle sequences that keep working after launch, and conversion fixes that raise the yield of every visitor who comes after. Paid media earns its place by being measured honestly against the rest.",
+        "We favor channels that compound: content that keeps being found, lifecycle sequences that keep working after launch, and conversion fixes that raise the yield of every visitor who comes after. Paid media earns its place by being measured honestly against the rest.",
         "Every number we report comes from your own analytics and your own CRM, with the tracking documented so anyone can audit it. If we can’t measure a channel well enough to judge it, we say so before spending on it.",
       ],
     },
     capabilityNotes: {
       "SEO and answer engines":
-        "We build topic architecture around the questions buyers actually ask, with pages that answer them directly and markup that search engines and AI assistants can read and cite.",
+        "We build topic architecture around the questions buyers actually ask, with pages that answer them directly in text search engines and AI assistants can read and cite, plus structured data where it can earn a rich result.",
       "Paid media":
         "Campaigns start from what a customer is worth, not from a budget someone picked. Outcomes flow back from the CRM, so bidding learns from closed deals rather than form fills.",
       Conversion:
@@ -420,7 +420,7 @@ export const PILLAR_PAGES: Record<PillarId, PillarPageCopy> = {
       },
       {
         q: "Do you write content for AI search?",
-        a: "We write for people with real questions, structured so search engines and AI assistants can read and cite it: direct answers, clear headings, schema markup and honest sourcing. There is no separate trick for AI answers.",
+        a: "We write for people with real questions, structured so search engines and AI assistants can read and cite it: direct answers, clear headings and honest sourcing. Schema markup helps a page qualify for rich results, but Google says its AI answers don’t require it. There is no separate trick.",
       },
     ],
   },

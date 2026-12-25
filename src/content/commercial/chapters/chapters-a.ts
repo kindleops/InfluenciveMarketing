@@ -52,7 +52,7 @@ export const chaptersA: ChapterSet = {
         outcomes: [
           { label: "Its own page", line: "Steady searches for enameled ovens", tone: "good", tag: "Indexed" },
           { label: "noindex, follow", line: "Combinations nobody looks for", tone: "hold", tag: "Excluded" },
-          { label: "Canonical tag", line: "Sort orders and paginated views", tone: "info", tag: "Merged" },
+          { label: "Canonical tag", line: "Sort orders, pointed at the main collection", tone: "info", tag: "Merged" },
         ],
       },
     },
@@ -84,7 +84,7 @@ export const chaptersA: ChapterSet = {
       title: "The product feed writes most of the ad",
       body: [
         "Shopping, Performance Max and Meta’s catalog ads assemble every ad from product data. A title that reads like a warehouse code, an empty GTIN field or availability a day out of date caps reach before a single bid is set.",
-        "So a large share of the work happens in Merchant Center: titles rebuilt around the words shoppers type, every attribute filled in, and a supplemental feed that patches whatever the store platform exports badly.",
+        "So a large share of the work happens in Merchant Center: titles rebuilt around the words shoppers type, every attribute filled in, and a supplemental data source that patches whatever the store platform exports badly.",
       ],
       visual: {
         type: "compare",
@@ -333,7 +333,7 @@ export const chaptersA: ChapterSet = {
       kicker: "Consent per channel",
       title: "Texts and emails each need their own permission",
       body: [
-        "Each channel answers to its own rules, so permission is recorded separately for text and email, noting where and when it was given. FCC rules under the TCPA call for the customer’s prior express written consent before automated marketing texts, a STOP reply ends them, and a few states, Florida and Oklahoma included, restrict their timing and frequency.",
+        "Each channel answers to its own rules, so permission is recorded separately for text and email, noting where and when it was given. FCC rules under the TCPA call for the customer’s prior express written consent before automated marketing texts, a STOP reply ends them, and some states, Florida and Oklahoma among them, have telemarketing laws of their own.",
         "Email follows CAN-SPAM. Shipping updates sit apart from promotions, and every flow reads the record before anything goes out.",
       ],
       visual: {
@@ -471,7 +471,7 @@ export const chaptersA: ChapterSet = {
         title: "Product feed · what the apps can sell",
         labels: ["Catalog", "Synced through", "In the apps"],
         sources: ["No-pull harness", "Trail leash", "Rain shell"],
-        decision: { label: "Commerce Manager feed", line: "Prices and stock from the store" },
+        decision: { label: "Store product feed", line: "Prices and stock from the store" },
         outcomes: [
           { label: "Tagged in Reels", line: "Price matches the site", tone: "good", tag: "Live" },
           { label: "Harness, size M", line: "Sold out, hidden in TikTok Shop", tone: "hold", tag: "Hidden" },
@@ -670,7 +670,7 @@ export const chaptersA: ChapterSet = {
       kicker: "Who owns what",
       title: "Head office holds the name; managers supply the photos",
       body: [
-        "Google gives chains tools a single shop never needs: bulk verification, location groups for shared access, bulk uploads keyed by store code, and an API for syncing from one central record. They only help once ownership is settled.",
+        "Google gives chains tools a single shop never needs: bulk verification, business groups for shared access, bulk uploads keyed by store code, and an API for syncing from one central record. They only help once ownership is settled.",
         "Head office controls names and categories, matched to what each shop actually services. Each shop manager sends in photos and holiday closures, and that split is written down. Access runs through the brand’s own account, so no profile leaves with a departing operator.",
       ],
       visual: {

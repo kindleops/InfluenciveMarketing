@@ -80,7 +80,7 @@ const RULES: [RegExp, Tool][] = [
 /** Which way is better: a few measures name a gain in words that would otherwise read as a cost. */
 const UP = /calls answered|escalated|reactivated|refilled|converted|resolved without/i;
 const DOWN = /core web vitals|cost|disapprov|complaint|disputed|time from|time to|response time|abandon|denied|delayed|outstanding|non-billable|spent|returns|missed|got them wrong|errors|edit rate|edits needed|duplicate or unverified|policy-issue/i;
-const READ = /by reason|named in|disputed and credited|exceptions reviewed/i;
+const READ = /by reason|named in|credited as invalid|exceptions reviewed/i;
 
 export function measureItems(service: string, measures: string[]): MeasureItem[] {
   return measures.map((text) => {

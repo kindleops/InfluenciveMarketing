@@ -56,7 +56,7 @@ export const PAID_DEMOS: Record<string, Demo> = {
         aside: (
           <Note
             app={{ name: "Merchant Center", icon: "cart", color: "#1a73e8" }}
-            title="Supplemental feed processed"
+            title="Supplemental source processed"
             lines={[
               { k: "Products updated", v: "1,312", at: 2400 },
               { k: "custom_label_0", v: "4 values", at: 2700 },
@@ -245,7 +245,7 @@ export const PAID_DEMOS: Record<string, Demo> = {
             account="Corbel · Triangle"
             columns={["Goal", "Booked jobs", "Cost"]}
             campaigns={[
-              { name: "Repair: AC not cooling", type: "Search · call ads", on: true, budget: "$420/day", goal: "Calls", result: "212", cost: "$9,800", edit: { at: 1000, field: "goal", to: "Booked jobs" }, note: "Calls count once the job is booked in the field service system." },
+              { name: "Repair: AC not cooling", type: "Search · call assets", on: true, budget: "$420/day", goal: "Calls", result: "212", cost: "$9,800", edit: { at: 1000, field: "goal", to: "Booked jobs" }, note: "Calls count once the job is booked in the field service system." },
               { name: "Replacement: new AC system", type: "Search", on: true, budget: "$300/day", goal: "Booked estimates", result: "46", cost: "$7,100", edit: { at: 1600, field: "budget", to: "$520/day" } },
               { name: "Local Services Ads", type: "Local Services", on: true, budget: "$250/day", goal: "Booked jobs", result: "88", cost: "$5,400" },
               { name: "Search: brand", type: "Search", on: true, budget: "$60/day", goal: "Calls", result: "141", cost: "$900" },
@@ -270,7 +270,7 @@ export const PAID_DEMOS: Record<string, Demo> = {
               { icon: <Icon name="flag" size={14} />, label: "Check the other leads", detail: "Local Services lead: wrong service area", at: 2000, tone: "warn", done: "Flagged" },
             ]}
             result={{ app: <Icon name="list" size={14} />, label: "Field service", title: "Job #48213 · AC repair", fields: [{ k: "Scheduled", v: "Today, 2 to 4 pm" }, { k: "Ticket", v: "$640" }, { k: "Source", v: "Paid search, repair", at: 2600 }] }}
-            approve={{ who: "Office manager", action: "Dispute lead", done: "Dispute filed", rule: "Disputes need a recording that shows it was not a job", at: 3000 }}
+            approve={{ who: "Office manager", action: "Rate lead", done: "Lead rated", rule: "A lead is rated only after someone has heard the recording", at: 3000 }}
           />
         ),
       },

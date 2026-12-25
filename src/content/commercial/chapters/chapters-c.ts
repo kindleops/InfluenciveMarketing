@@ -297,7 +297,7 @@ export const chaptersC: ChapterSet = {
       title: "Teaching ad platforms which clicks became deals",
       body: [
         "Ad platforms optimize toward whatever conversion they’re given. Fed raw form fills, they get very good at finding students, competitors, vendors and job seekers.",
-        "Importing qualified-pipeline stages from HubSpot or Salesforce into Google Ads, LinkedIn and Meta as offline conversions points the bidding at the kind of accounts that buy. It works only if the click ID is captured when the form is submitted, so each deal can be matched to the ad that started it.",
+        "Importing qualified-pipeline stages from HubSpot or Salesforce into Google Ads, LinkedIn and Meta as offline conversions points the bidding at the kind of accounts that buy. Each deal has to be matched to the ad that started it, by a click ID saved when the form is submitted or, on Google Ads, by the lead’s hashed email address.",
       ],
       visual: {
         type: "ledger",

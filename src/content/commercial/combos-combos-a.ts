@@ -93,12 +93,12 @@ export const combosA: ComboPage[] = [
     metaDescription:
       "Dental SEO for procedure pages patients research, dentist bios that match the license, claims your state board allows, and tracking that keeps PHI out of tags.",
     primaryQuery: "dental seo",
-    updated: "2026-12-17",
+    updated: "2026-12-24",
     lead:
       "A patient choosing a dentist for a cleaning looks at the map. A patient weighing implants or aligners reads the website, often for weeks, and compares several practices before asking for a consult.",
     angle: [
       "Dental SEO earns most where the decision is long and the fee is high. Implants, full-arch cases, clear aligners, veneers, sleep apnea appliances and sedation are researched in depth: what the visits involve, how long healing takes, what changes the cost, whether insurance pays anything. A procedure page that answers those questions honestly, reviewed by the dentist who does the work, keeps a patient reading on the practice’s own site instead of a national publisher’s.",
-      "Dental advertising has its own rules. Most state dental boards limit the word “specialist” to dentists trained in one of the twelve specialties the American Dental Association recognizes, and implant dentistry and cosmetic dentistry are not among them, so a general dentist who places implants says exactly that. Claims such as “painless” have to be true and provable under the FTC Act, and before-and-after photos need the patient’s written HIPAA authorization.",
+      "Dental advertising has its own rules. Many state dental boards limit the word “specialist” to dentists trained in one of the twelve specialties recognized by the National Commission on Recognition of Dental Specialties and Certifying Boards, and implant dentistry and cosmetic dentistry are not among them. Boards differ, so a general dentist who places implants says exactly that and checks the state’s rule before using the word. Claims such as “painless” have to be true and provable under the FTC Act, and before-and-after photos need the patient’s written HIPAA authorization.",
       "Measurement carries the same care. Online scheduling and contact forms are where advertising pixels most easily pick up health information, so the tracking is designed with the practice’s privacy officer before conversions are counted.",
     ],
     priorities: [
@@ -153,7 +153,7 @@ export const combosA: ComboPage[] = [
       },
       {
         q: "Can a general dentist rank for implant searches?",
-        a: "Yes. Ranking depends on the page and the practice’s authority, not the dentist’s title. The page has to describe the dentist’s real training and experience with implants without calling them a specialist, which most state boards reserve for the recognized specialties.",
+        a: "Yes. Ranking depends on the page and the practice’s authority, not the dentist’s title. The page has to describe the dentist’s real training and experience with implants without calling them a specialist unless the state’s rule allows it. Many boards reserve the word for the recognized specialties.",
       },
       {
         q: "Can we show before-and-after photos?",
@@ -172,7 +172,7 @@ export const combosA: ComboPage[] = [
     metaDescription:
       "Real estate SEO for brokerages and teams: community pages agents write, IDX search engines can read, seller pages, and copy checked for fair housing.",
     primaryQuery: "real estate seo",
-    updated: "2026-12-17",
+    updated: "2026-12-24",
     lead:
       "Zillow, Realtor.com, Redfin and Homes.com own most searches for homes for sale in a city. A brokerage’s site earns its search traffic elsewhere: in neighborhoods its agents know, from sellers and from people looking for an agent by name.",
     angle: [
@@ -236,7 +236,7 @@ export const combosA: ComboPage[] = [
       },
       {
         q: "What can community pages say about schools and safety?",
-        a: "Facts with their sources, not characterizations. Link to the district’s boundary maps and the state’s school data, and to the police department’s published crime maps, and let readers judge. Describing an area as safe or good for families can be read as steering under fair housing law.",
+        a: "Facts with their sources, not characterizations. Link to the district’s boundary maps and the state’s school data, and to the police department’s published crime maps, and let readers judge. HUD said in April 2026 that sharing crime and school data does not by itself violate the Fair Housing Act, but state laws can be stricter, and opinions about who an area suits can still be used as evidence of steering.",
       },
       {
         q: "Should each agent have a separate website?",
@@ -330,13 +330,13 @@ export const combosA: ComboPage[] = [
     metaDescription:
       "Real estate PPC inside Meta’s housing ad category and Google’s housing policy: seller and buyer campaigns apart, bids on signed agreements, fair housing copy.",
     primaryQuery: "real estate ppc",
-    updated: "2026-12-17",
+    updated: "2026-12-24",
     lead:
       "Real estate ads run under housing rules that remove most of the targeting other advertisers rely on. What is left to work with is the place, the offer, the creative and what the brokerage’s CRM says happened after the click.",
     angle: [
       "Housing is a special ad category on both major platforms. On Meta, ads for listings, rentals, mortgages and other housing services must be declared under the Housing category, which removes age, gender and ZIP code targeting, sets a minimum radius of fifteen miles around a location, limits detailed targeting and excludes lookalike audiences. Google’s personalized advertising policy for housing in the United States and Canada likewise bars targeting by age, gender, parental status, marital status or ZIP code. Copy and images fall under the Fair Housing Act, so an ad cannot say or show who a home is for.",
       "Buyer and seller leads behave differently. Searches for homes for sale arrive in volume, months or years before a move, and compete with the portals. Seller searches, for a home’s value or a listing agent, are fewer and worth more. Running them as separate campaigns, with separate budgets and follow-up, stops cheap buyer form fills from absorbing the seller budget.",
-      "Since August 2024, under the rules that followed the NAR settlement, MLS participants working with a buyer need a written agreement before touring a home. That signed agreement, along with listing appointments and signed listings, is a clear signal of a real client, and sending it from the CRM back to the platforms teaches bidding to find more of them.",
+      "Since August 2024, under the rules that followed the NAR settlement, MLS participants working with a buyer generally need a written agreement before touring a home, although a few states, Alabama and Mississippi among them, now let a buyer tour first and sign before an offer. That signed agreement, along with listing appointments and signed listings, is a clear signal of a real client, and sending it from the CRM back to the platforms teaches bidding to find more of them.",
     ],
     priorities: [
       {

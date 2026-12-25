@@ -14,7 +14,7 @@ export const lawFirms: IndustryPage = {
     "lawyer advertising agency",
     "local services ads for lawyers",
   ],
-  updated: "2026-09-29",
+  updated: "2026-12-24",
   hero: {
     eyebrow: "Law firms",
     title: ["A lead is a phone call.", "A case is a signed agreement."],
@@ -52,7 +52,7 @@ export const lawFirms: IndustryPage = {
     },
   ],
   channels: [
-    { channel: "Local Services Ads", role: "Pay-per-lead placements above the results for many legal categories, behind Google’s screening and license checks, managed for response rate and lead disputes." },
+    { channel: "Local Services Ads", role: "Pay-per-lead placements above the results for many legal categories, behind Google’s screening and license checks, managed for response rate and for practice and area settings that match the firm, because Google no longer accepts lead disputes." },
     { channel: "Google Business Profile", role: "Accurate categories, hours, attorney photos and a steady flow of reviews, which together shape map visibility near the firm." },
     { channel: "Paid search", role: "Practice-area campaigns split by matter type and urgency, with bids informed by retained-case value imported from the case management system." },
     { channel: "Practice-area and attorney pages", role: "Plain answers on process, timeline and fees for each matter type, and profiles showing who will handle the case." },
@@ -78,7 +78,7 @@ export const lawFirms: IndustryPage = {
     },
     {
       q: "Are Local Services Ads worth it for a law firm?",
-      a: "For many practice areas they hold the most visible spot and charge per lead, not per click. Whether they pay depends on answer speed, screening and disputing invalid leads.",
+      a: "For many practice areas they hold the most visible spot and charge per lead, not per click. Whether they pay depends on answer speed, screening, and practice and area settings that match the firm, because Google now credits invalid leads on its own and gives no credit for matters or places the firm doesn’t cover.",
     },
     {
       q: "Can you promise a certain number of cases each month?",

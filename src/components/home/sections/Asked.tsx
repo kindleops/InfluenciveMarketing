@@ -26,7 +26,7 @@ const FAQS = [
   },
   {
     q: "Who owns the code and the workflows?",
-    a: "You do. Code lives in your repository, workflows in your accounts, with documentation your team can run from. We can keep operating and improving the system, or hand it over.",
+    a: "You do, under the agreement we sign. Code lives in your repository, workflows in your accounts, with documentation your team can run from. We can keep operating and improving the system, or hand it over.",
   },
   {
     q: "How does an engagement start?",

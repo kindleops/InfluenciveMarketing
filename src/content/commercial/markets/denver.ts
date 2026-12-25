@@ -12,7 +12,7 @@ export const denver: LocationPage = {
     "boulder marketing agency",
     "colorado marketing agency",
   ],
-  updated: "2026-09-29",
+  updated: "2026-12-24",
   city: "Denver",
   region: "Colorado",
   regionCode: "CO",
@@ -24,13 +24,13 @@ export const denver: LocationPage = {
     eyebrow: "Denver · Colorado",
     title: ["Denver marketing for companies", "that sell past the Front Range"],
     lead:
-      "Denver companies sell to a well-educated, fast-growing region and, more and more, to the rest of the country. We build the positioning, search and paid media that make a high-ticket offer easy to choose, and we plan measurement around Colorado’s privacy rules from the start.",
+      "Denver companies sell to a well-educated region and, more and more, to the rest of the country. We build the positioning, search and paid media that make a high-ticket offer easy to choose, and we plan measurement around Colorado’s privacy rules from the start.",
   },
   market: {
     heading: "A diversified economy along the Front Range.",
     body: [
       "The metro’s economy spreads across several strong sectors: aerospace and satellite companies from the Denver Tech Center to Boulder County and Colorado Springs, energy firms old and new, a growing set of B2B software and fintech startups, large health systems, and an outdoor and consumer products community with deep roots in Boulder.",
-      "People keep moving to the Front Range and bring buying habits from elsewhere. That sustains demand for housing, home improvement, legal and health services, and it means a reputation built over decades counts for less than being findable and credible right now.",
+      "Years of newcomers brought buying habits from elsewhere to the Front Range, although growth has slowed sharply and Colorado now loses more residents to other states than it gains. With so many households that did not grow up here, a reputation built over decades counts for less in housing, home improvement, legal and health services than being findable and credible right now.",
       "Many B2B companies here sell nationally from a Denver base. Their marketing leaders weigh local strength against the same national competition any coastal startup faces, usually with leaner budgets and more pressure to show efficiency.",
     ],
   },
@@ -63,7 +63,7 @@ export const denver: LocationPage = {
     },
     {
       industry: "home-services",
-      note: "Roofing, exterior, HVAC and remodeling firms riding storm cycles and steady population growth.",
+      note: "Roofing, exterior, HVAC and remodeling firms riding storm cycles and new building in Douglas, Larimer and Weld counties.",
     },
     {
       industry: "healthcare",

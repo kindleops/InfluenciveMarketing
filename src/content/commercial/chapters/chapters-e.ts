@@ -185,17 +185,17 @@ export const chaptersE: ChapterSet = {
       kicker: "The same-day clock",
       title: "Emergency ads that ring the front desk",
       body: [
-        "Emergencies run to a different clock. Someone with a cracked molar wants a chair today, so the campaign uses call ads, a tight radius around the office and a schedule that stops when the front desk can no longer fit anyone in.",
+        "Emergencies run to a different clock. Someone with a cracked molar wants a chair today, so the campaign uses search ads with call assets, a tight radius around the office and a schedule that stops when the front desk can no longer fit anyone in.",
         "It has its own budget and its own measures: same-day appointments from paid calls, and how many of those calls were answered. It never competes with the implant campaigns for the same dollars.",
       ],
       visual: {
         type: "map",
-        area: "Emergency call ads · a tight radius",
+        area: "Emergency ads with a call button · a tight radius",
         center: { label: "Halberwick Dental", x: 50, y: 46 },
         radius: 20,
         pins: [
           { label: "Commuter route", line: "Calls before the first patient", x: 36, y: 28 },
-          { label: "Apartments east", line: "Call ads on during office hours", x: 64, y: 28 },
+          { label: "Apartments east", line: "Call button on during office hours", x: 64, y: 28 },
           { label: "Campus housing", line: "Weekday lunch-hour calls", x: 58, y: 72 },
           { label: "Far suburb", line: "Outside the radius: no emergency ads", x: 88, y: 62, outside: true },
           { label: "Next town over", line: "Its own practices are closer", x: 12, y: 74, outside: true },

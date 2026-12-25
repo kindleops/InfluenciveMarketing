@@ -31,7 +31,7 @@ export const chaptersPilot: ChapterSet = {
       kicker: "Board-safe claims",
       title: "Words the dental board will read too",
       body: [
-        "Most state dental boards reserve “specialist” for dentists trained in a specialty the American Dental Association recognizes, and implant and cosmetic dentistry are not on that list. A general dentist who places implants says so, and the page describes the training instead.",
+        "Most state dental boards reserve “specialist” for the twelve specialties an ADA commission recognizes. Implant and cosmetic dentistry are not among them, though a few states, Iowa included, accept other certifying boards. A general dentist who places implants says so, and the page describes the training instead.",
         "“Painless” has to be true and provable under the FTC Act. Before-and-after photos need the patient’s written HIPAA authorization and show the practice’s own cases.",
       ],
       visual: {

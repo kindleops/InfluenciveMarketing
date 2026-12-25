@@ -12,7 +12,7 @@ export const localSeoCombos: ComboPage[] = [
     metaDescription:
       "Local SEO for law firms: practice-area categories, attorney profiles, review replies that protect confidentiality, and claims your state’s advertising rules allow.",
     primaryQuery: "local seo for law firms",
-    updated: "2026-09-29",
+    updated: "2026-12-24",
     lead:
       "Someone who needs a lawyer this week usually searches a practice area and a town, then reads reviews before dialing. For a firm, the map results decide whose names make that shortlist.",
     angle: [
@@ -33,7 +33,7 @@ export const localSeoCombos: ComboPage[] = [
       {
         title: "Review requests that fit the ethics rules",
         detail:
-          "Asking satisfied clients for a review is generally allowed. Offering anything in return usually isn’t, under Google’s policy and under rules on giving value for recommendations. Requests go out once a matter closes, never mid-dispute.",
+          "Asking clients for a review is generally allowed, as long as the request goes to every client, since Google’s policy bars asking only the happy ones. Offering anything in return usually isn’t, under Google’s policy and under rules on giving value for recommendations. Requests go out once a matter closes, never mid-dispute.",
       },
       {
         title: "Replies that disclose nothing",
@@ -160,12 +160,12 @@ export const localSeoCombos: ComboPage[] = [
     metaDescription:
       "Multi-location local SEO: Business Profiles managed at scale, a real page for every site, and reporting that ranks branches, clinics or stores against each other.",
     primaryQuery: "multi-location local seo",
-    updated: "2026-09-29",
+    updated: "2026-12-24",
     lead:
       "With one location, local SEO is a craft. With dozens, it becomes an operations problem: the same fields, pages and listings multiplied across sites, owned by different people, and drifting apart every month.",
     angle: [
       "At scale, the failures are rarely strategic. A branch changes its hours and nobody tells Google. A franchisee creates a second profile. A closed store still ranks and sends people to an empty lot. Each error is small; together they wear down how far Google trusts the brand’s data, and they surface as angry reviews long before they show up in a report.",
-      "Google offers chains tools a single-site business never needs: bulk verification for brands with many locations, location groups for sharing access, store codes in bulk uploads, and an API for syncing from a central system. Using them well means deciding who owns each field, with head office controlling names and categories while local managers supply photos and holiday hours, and writing that division down.",
+      "Google offers chains tools a single-site business never needs: bulk verification for brands with many locations, business groups for sharing access, store codes in bulk uploads, and an API for syncing from a central system. Using them well means deciding who owns each field, with head office controlling names and categories while local managers supply photos and holiday hours, and writing that division down.",
     ],
     priorities: [
       {

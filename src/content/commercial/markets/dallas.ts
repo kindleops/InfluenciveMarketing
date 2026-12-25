@@ -12,7 +12,7 @@ export const dallas: LocationPage = {
     "dallas digital marketing agency",
     "plano marketing agency",
   ],
-  updated: "2026-09-29",
+  updated: "2026-12-24",
   city: "Dallas–Fort Worth",
   region: "Texas",
   regionCode: "TX",
@@ -88,7 +88,7 @@ export const dallas: LocationPage = {
     {
       title: "Texas rules on calls and texts",
       detail:
-        "Texas expanded its telephone-solicitation law to cover text messages, and some businesses that market by phone or text must register with the state unless an exemption applies. Lead-generation funnels that end in outbound texting should be reviewed by counsel before they run.",
+        "Texas expanded its telephone-solicitation law to cover text messages in September 2025, and some businesses that market by phone or text must register with the state unless an exemption applies. State guidance now says a business that texts only with the consumer’s prior consent does not have to file. Lead-generation funnels that end in outbound texting should be reviewed by counsel before they run.",
     },
   ],
   serviceArea: [

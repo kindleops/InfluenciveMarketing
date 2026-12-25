@@ -170,7 +170,7 @@ export const engineeringServices: ServicePage[] = [
       "ai agent development cost",
       "custom ai agents for business",
     ],
-    updated: "2026-10-21",
+    updated: "2026-12-24",
     hero: {
       eyebrow: "AI Agents",
       title: ["Agents that finish the task.", "And stop when they should."],
@@ -290,7 +290,7 @@ export const engineeringServices: ServicePage[] = [
       },
       {
         q: "How do you keep an agent from doing something harmful?",
-        a: "By limiting what it can do in the first place. Each tool gets the narrowest permissions the task needs, irreversible actions require approval, runs have step and spend ceilings, and content the agent reads is treated as untrusted so instructions hidden in a document or email can’t redirect it.",
+        a: "By limiting what it can do in the first place. Each tool gets the narrowest permissions the task needs, irreversible actions require approval, and runs have step and spend ceilings. Content the agent reads is treated as untrusted. No known defense stops every instruction hidden in a document or an email, so those limits contain what one could do.",
       },
     ],
     related: {
@@ -462,7 +462,7 @@ export const engineeringServices: ServicePage[] = [
       "ai integration services",
       "ai chatbot development services",
     ],
-    updated: "2026-10-21",
+    updated: "2026-12-24",
     hero: {
       eyebrow: "Custom AI",
       title: ["Language models, grounded in your data.", "Tested before anyone depends on them."],
@@ -570,7 +570,7 @@ export const engineeringServices: ServicePage[] = [
       },
       {
         q: "Should we fine-tune a model on our data?",
-        a: "Usually not first. Fine-tuning changes how a model writes or behaves, but it is a poor way to teach it facts that change. Retrieval keeps answers current and traceable. Fine-tuning can help later for consistent formatting, tone or narrow classification tasks once there’s enough labeled data.",
+        a: "Usually not first. Fine-tuning changes how a model writes or behaves, but it is a poor way to teach it facts that change. Retrieval keeps answers current and traceable. Fine-tuning can help later for consistent formatting, tone or narrow classification tasks once there’s enough labeled data, on an open-weight model or with a provider that offers it.",
       },
       {
         q: "Can the model run in our own cloud?",
@@ -608,7 +608,7 @@ export const engineeringServices: ServicePage[] = [
       "mvp development services",
       "custom software development company",
     ],
-    updated: "2026-10-21",
+    updated: "2026-12-24",
     hero: {
       eyebrow: "Web App Development",
       title: ["Software your team can own.", "Long after it ships."],
@@ -724,7 +724,7 @@ export const engineeringServices: ServicePage[] = [
       },
       {
         q: "Who owns the code?",
-        a: "You do. The repository, infrastructure and accounts live in your organization from the start, and we work inside them. When the engagement ends, nothing needs to be transferred because it was always yours.",
+        a: "You do, under the agreement we sign: US copyright law generally needs ownership of an outside team’s code to be assigned in writing. The repository, infrastructure and accounts live in your organization from the start, so nothing has to move when the engagement ends.",
       },
       {
         q: "Can you take over an existing codebase?",
@@ -756,7 +756,7 @@ export const engineeringServices: ServicePage[] = [
       "front end web development agency",
       "front end development services company",
     ],
-    updated: "2026-10-21",
+    updated: "2026-12-24",
     hero: {
       eyebrow: "Front-End Development",
       title: ["Interfaces that feel fast.", "Code that stays easy to change."],
@@ -768,7 +768,7 @@ export const engineeringServices: ServicePage[] = [
       body: [
         "A front end usually starts clean. Then each deadline adds a one-off button, a copied modal, a slightly different shade of the brand color and another state library someone preferred. A year later there are four ways to show an error, the bundle has doubled, and changing a form means touching a dozen files with no tests to say what else broke.",
         "Performance and accessibility are usually the first casualties. Pages load heavy scripts users don’t need. Images arrive unoptimized. Data is fetched in the browser in waterfalls that could have run on the server. Custom dropdowns can’t be used with a keyboard, focus disappears after a dialog closes, and nobody notices because nobody tested with a screen reader.",
-        "A healthy front end has a design system that encodes decisions once, tokens for color, type and spacing, and components that are accessible by default. Rendering strategy is chosen per route: static where content rarely changes, server-rendered where it’s personal, client-side only where interaction demands it. Performance budgets are checked in CI, so regressions fail a build instead of reaching users.",
+        "A healthy front end has a design system that encodes decisions once, tokens for color, type and spacing, and components that are accessible by default. Rendering is chosen part by part, and one page can mix them: static where content rarely changes, server-rendered where it’s personal, client-side only where interaction demands it. Performance budgets are checked in CI, so regressions fail a build instead of reaching users.",
       ],
     },
     included: [
@@ -780,7 +780,7 @@ export const engineeringServices: ServicePage[] = [
       {
         title: "React and Next.js applications",
         detail:
-          "Routing, layouts, data fetching and rendering choices made per route, using server components and server rendering where they cut client JavaScript, and client components where interaction needs them.",
+          "Routing, layouts, data fetching and rendering choices made part by part, using server components and server rendering where they cut client JavaScript, and client components where interaction needs them.",
       },
       {
         title: "Accessibility",

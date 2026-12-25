@@ -12,7 +12,7 @@ export const seattle: LocationPage = {
     "bellevue marketing agency",
     "puget sound marketing agency",
   ],
-  updated: "2026-09-29",
+  updated: "2026-12-24",
   city: "Seattle",
   region: "Washington",
   regionCode: "WA",
@@ -88,7 +88,7 @@ export const seattle: LocationPage = {
     {
       title: "Email subject lines under CEMA",
       detail:
-        "Washington’s Commercial Electronic Mail Act prohibits false or misleading information in the subject line of commercial email to Washington residents, and the state Supreme Court has read it broadly. Fake deadlines and invented urgency are a legal exposure here, not just a tone problem.",
+        "Washington’s Commercial Electronic Mail Act prohibits false or misleading information in the subject line of commercial email to Washington residents, and the state Supreme Court has read it broadly. An amendment in force since June 2026 added a knowledge test, actual or fairly implied, and cut the set damages from $500 to $100 a message. Fake deadlines and invented urgency are a legal exposure here, not just a tone problem.",
     },
     {
       title: "Commercial text messages",

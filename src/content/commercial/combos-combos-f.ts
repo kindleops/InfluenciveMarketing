@@ -177,7 +177,7 @@ export const combosF: ComboPage[] = [
     metaDescription:
       "Hotel PPC across Google Hotel Ads, brand search and Meta: all-in prices that match the booking engine, bids on booked stays, and cost set against commissions.",
     primaryQuery: "hotel ppc",
-    updated: "2026-12-18",
+    updated: "2026-12-24",
     lead:
       "Every room night a hotel sells through an online travel agency carries a commission. Hotel PPC buys direct bookings for less than that, in Google’s hotel results, on the hotel’s own brand searches and on Meta, and proves it in the booking engine rather than in clicks.",
     angle: [
@@ -189,7 +189,7 @@ export const combosF: ComboPage[] = [
       {
         title: "Brand search defended first",
         detail:
-          "The hotel’s own name covered by ads that show the total price, a reason to book direct and links to rooms and offers, with trademark complaints filed where agencies use the name in their ad text.",
+          "The hotel’s own name covered by ads that show the total price, a reason to book direct and links to rooms and offers, with trademark complaints kept for ads that pose as the hotel’s own site, since Google generally lets a booking site name a hotel whose rooms it sells.",
       },
       {
         title: "Hotel Center prices that match the engine",
@@ -233,7 +233,7 @@ export const combosF: ComboPage[] = [
     faqs: [
       {
         q: "What is the difference between Google Hotel Ads and free booking links?",
-        a: "Both put the hotel’s direct rate in Google’s hotel results. Free booking links cost nothing and sit lower in the list of prices; Hotel Ads are paid placements, bid by click or by commission. Both need a Hotel Center account connected through the booking engine or a connectivity partner.",
+        a: "Both put the hotel’s direct rate in Google’s hotel results. Free booking links cost nothing and are listed under “All options” on the hotel’s page; Hotel Ads are paid placements with an “Ads” badge, charged by the click, since Google announced the end of commission bidding in 2024. Google is also moving hotel campaigns into Search campaigns for Travel, starting in late 2026. Both need a Hotel Center account connected through the booking engine or a connectivity partner.",
       },
       {
         q: "Should we bid on our own hotel name?",
@@ -256,13 +256,13 @@ export const combosF: ComboPage[] = [
     metaDescription:
       "Local SEO for brokerages and agents: Business Profiles Google will verify, agent profiles set up under its rules, and area pages that fair housing allows.",
     primaryQuery: "real estate local seo",
-    updated: "2026-12-18",
+    updated: "2026-12-24",
     lead:
       "Someone choosing an agent checks the map first, and a brokerage’s place there depends on rules most agents have never read. Real estate local SEO sets up each office and agent profile the way Google allows, keeps it within license and fair housing law, and earns the reviews and pages that move it up.",
     angle: [
       "Google treats a brokerage and its agents differently. An office staffed during business hours can have a verified Business Profile at its address. An agent who serves clients directly can have a practitioner profile under their own name, and where several agents work from one office, each agent’s profile carries only their name while the office keeps its own. A home for sale, a model home or an open house is not eligible for a profile at all, and an agent who works from home is a service-area business whose home address stays hidden. Profiles that break these rules get suspended, often in the middle of the spring market.",
       "License law decides what the profiles may say. In Texas, every advertisement has to include the broker’s name, at least half the size of the largest agent or team name in it; team names have to end in “team” or “group”, be registered with TREC before they are used, and avoid words like “company” or “brokerage”. Google, for its part, wants the profile name to be the business’s real-world name with no city or service keywords added. The name that satisfies both is the brokerage’s registered name on the office profile and the agent’s licensed name on theirs.",
-      "Fair housing applies to everything local SEO touches: the profile description, posts, replies to reviews and the neighborhood pages that help an office rank. “Great for families”, “safe area” or a remark about who lives nearby can state a preference under the Fair Housing Act. Area content that ranks and stays clean describes housing stock, recent prices, parks, commutes and shops, and points to the school district’s own attendance maps rather than rating schools.",
+      "Fair housing applies to everything local SEO touches: the profile description, posts, replies to reviews and the neighborhood pages that help an office rank. “Great for families” or a remark about who lives nearby can state a preference under the Fair Housing Act. HUD said in April 2026 that giving every client the same crime and school data does not break the Act, but courts and states may take a stricter view, and an opinion such as “safe area” still carries risk. Area content that ranks and stays clean describes housing stock, recent prices, parks, commutes and shops, and points to the school district’s own attendance maps rather than rating schools.",
     ],
     priorities: [
       {

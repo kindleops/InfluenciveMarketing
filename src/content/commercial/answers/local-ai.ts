@@ -96,7 +96,7 @@ export const localAiAnswers: AnswerPage[] = [
       "how to rank higher on google business profile",
       "how long does local seo take",
     ],
-    updated: "2026-09-30",
+    updated: "2026-12-24",
     question: "How do you rank higher on Google Maps?",
     topic: "Local SEO",
     shortAnswer:
@@ -135,7 +135,7 @@ export const localAiAnswers: AnswerPage[] = [
           "Choose the most specific accurate primary category, then add secondary ones that fit",
           "Make name, address, phone and hours match your website and signage exactly",
           "Link the profile to a dedicated location page with unique local detail, not your homepage",
-          "Ask every satisfied customer for a review and reply to the reviews you get",
+          "Ask every customer for an honest review and reply to the reviews you get",
           "Add real photos and keep services, products and holiday hours current",
           "Earn local links from associations, sponsorships, suppliers and local press",
         ],
@@ -182,7 +182,7 @@ export const localAiAnswers: AnswerPage[] = [
       "why is my business not showing up on google maps after verification",
       "why is my business profile not showing up on google maps",
     ],
-    updated: "2026-09-30",
+    updated: "2026-12-24",
     question: "Why is my business not showing on Google Maps?",
     topic: "Local SEO",
     shortAnswer:
@@ -212,7 +212,7 @@ export const localAiAnswers: AnswerPage[] = [
           rows: [
             ["Profile says verification needed", "Verification not completed", "Finish the verification method Google offers in the profile"],
             ["Verified, but not visible yet", "Profile or recent edits still being processed", "Wait, avoid repeated edits, then check again"],
-            ["Suspension or disabled notice", "Guideline problem, such as address or name", "Fix the issue and submit a reinstatement request"],
+            ["Suspension or disabled notice", "Guideline problem, such as address or name", "Fix the issue first, then submit one appeal with evidence in Google’s appeals tool"],
             ["Two listings for one location", "Duplicate profile splitting signals", "Request removal or merge of the duplicate"],
             ["Appears for name, not for services", "Weak relevance or prominence", "Review categories, location page, reviews and links"],
             ["Listing marked closed", "Status changed by you or a suggested edit", "Update the status and check who has access"],
@@ -238,11 +238,11 @@ export const localAiAnswers: AnswerPage[] = [
       },
       {
         q: "How do I know if my Business Profile is suspended?",
-        a: "Google shows a notice on the profile when you’re signed in and usually emails the owner. Some suspensions leave the listing visible but prevent you from managing it, while others remove it from Maps entirely until a reinstatement request is approved.",
+        a: "Google shows a notice on the profile when you’re signed in and usually emails the owner. Some suspensions leave the listing visible but prevent you from managing it, while others remove it from Maps entirely until Google approves an appeal.",
       },
       {
         q: "Can I show on Google Maps if I work from home?",
-        a: "Yes, if you serve customers in person. Set the profile up as a service-area business, list the areas you cover and hide your home address. You’ll still appear in results for those areas, just without a pin on your street.",
+        a: "Yes, if you serve customers in person. Set the profile up as a service-area business, list the areas you cover and hide your home address. You can still appear in results for those areas, just without a pin on your street.",
       },
     ],
     related: {
@@ -258,7 +258,7 @@ export const localAiAnswers: AnswerPage[] = [
       "Get more Google reviews by asking every customer at the right moment with a direct link, then replying to what you get. What to say, and what to avoid.",
     primaryQuery: "how to get more google reviews",
     secondaryQueries: ["how to get more google reviews for my business", "how to get more google reviews from customers"],
-    updated: "2026-09-30",
+    updated: "2026-12-24",
     question: "How do you get more Google reviews?",
     topic: "Local SEO",
     shortAnswer:
@@ -304,7 +304,8 @@ export const localAiAnswers: AnswerPage[] = [
           "Asking only customers you expect to be positive, or routing unhappy ones elsewhere first",
           "Writing reviews for your own business or having staff and family do it",
           "Buying reviews or using services that post them",
-          "Setting up review stations or devices at your premises so customers post from one place",
+          "Pressing customers to write a review on your premises, or asking for specific content",
+            "Giving staff a set number of reviews to collect",
         ],
       },
     ],
@@ -315,7 +316,7 @@ export const localAiAnswers: AnswerPage[] = [
       },
       {
         q: "How do I get more Google reviews from customers who say yes but never follow through?",
-        a: "Remove steps. Send the direct review link by text while they’re still with you or within the hour, rather than asking them to search for your business later. Customers who agreed in person usually need only the link and a reminder of what they liked.",
+        a: "Remove steps. Send the direct review link by text while they’re still with you or within the hour, rather than asking them to search for your business later. Customers who agreed in person usually need only the link.",
       },
       {
         q: "Should I reply to every Google review?",
@@ -337,17 +338,17 @@ export const localAiAnswers: AnswerPage[] = [
     slug: "how-to-manage-multiple-google-business-profiles",
     metaTitle: "How to Manage Multiple Google Business Profiles",
     metaDescription:
-      "Manage multiple Google Business Profiles from one account using location groups, clear roles and bulk tools, each linked to its own location page. Here’s how.",
+      "Manage multiple Google Business Profiles from one account using business groups, clear roles and bulk tools, each linked to its own location page. Here’s how.",
     primaryQuery: "how to manage multiple google business profiles",
     secondaryQueries: ["how to manage google my business account", "location pages seo"],
-    updated: "2026-09-30",
+    updated: "2026-12-24",
     question: "How do you manage multiple Google Business Profiles?",
     topic: "Local SEO",
     shortAnswer:
       "You manage multiple Google Business Profiles from one company-owned account in Business Profile Manager, grouping locations so the right people get access without sharing passwords. Keep naming, categories and hours consistent with a shared template, use bulk upload and bulk verification once you reach enough locations, and link each profile to its own location page on your website rather than the homepage.",
     keyPoints: [
       "Keep primary ownership on a company account, never on one employee’s personal login.",
-      "Location groups let you give managers access to some profiles without exposing all of them.",
+      "Business groups let you give managers access to some profiles without exposing all of them.",
       "Businesses with ten or more locations may qualify for bulk verification instead of verifying one by one.",
       "Every profile should link to a dedicated location page with details specific to that place.",
     ],
@@ -356,7 +357,7 @@ export const localAiAnswers: AnswerPage[] = [
         heading: "How should the account be set up?",
         body: [
           "The most common multi-location problem isn’t ranking; it’s access. Profiles get created by different staff over the years, ownership sits with someone who has left, and nobody can edit holiday hours. Fix structure first.",
-          "Google lets you organize profiles into location groups and assign users as owners or managers. Owners can add and remove people; managers can edit most profile details. Give regional or franchise managers access to their group only.",
+          "Google lets you organize profiles into business groups and assign users as owners or managers. Owners can add and remove people; managers can edit most profile details. Give regional or franchise managers access to their group only.",
         ],
         list: [
           "Create or choose a company-controlled Google account as primary owner",
@@ -376,7 +377,7 @@ export const localAiAnswers: AnswerPage[] = [
           columns: ["Portfolio", "Typical setup", "Useful tools"],
           rows: [
             ["A handful of locations", "One owner account, edits made directly in each profile", "Business Profile Manager, a shared checklist"],
-            ["Ten or more of the same brand", "Location groups, bulk verification, spreadsheet uploads", "Bulk upload templates, store codes for each location"],
+            ["Ten or more of the same brand", "Business groups, bulk verification, spreadsheet uploads", "Bulk upload templates, store codes for each location"],
             ["Large chains or franchises", "Central team sets standards, local managers handle reviews", "Business Profile APIs or a listings management platform"],
           ],
         },
@@ -396,7 +397,7 @@ export const localAiAnswers: AnswerPage[] = [
       },
       {
         q: "Should every location have its own Business Profile?",
-        a: "Each real location that serves customers in person during set hours should have its own profile. Offices without staff, virtual addresses and extra profiles for the same premises break Google’s guidelines and can lead to suspensions.",
+        a: "Each real location that serves customers in person during set hours should have its own profile. Offices without staff, virtual addresses and duplicate profiles for one business at the same address break Google’s guidelines and can lead to suspensions. Public-facing practitioners, such as dentists and lawyers, can generally have their own.",
       },
       {
         q: "What makes a location page good for SEO?",
@@ -421,11 +422,11 @@ export const localAiAnswers: AnswerPage[] = [
       "Google says there’s no special trick to rank in AI Overviews: pages must be indexed and eligible for a snippet. What that means, and what helps in practice.",
     primaryQuery: "how to rank in ai overviews",
     secondaryQueries: ["how to rank in google ai overviews", "how does ai overview affect seo", "how to rank content in ai overview"],
-    updated: "2026-09-30",
+    updated: "2026-12-24",
     question: "How do you rank in Google’s AI Overviews?",
     topic: "AI search",
     shortAnswer:
-      "To rank in AI Overviews, a page has to be indexed by Google and eligible to appear with a snippet in normal search results; Google says there are no extra technical requirements or special markup. Beyond that, the same fundamentals apply: crawlable text, clear answers to specific questions, content that covers the related sub-questions people ask, and signals that the source is knowledgeable and trustworthy.",
+      "To rank in AI Overviews, a page has to be indexed by Google, eligible to appear with a snippet in normal search results, and on a site that hasn’t opted out of AI features in Search Console; Google says no special markup is needed. Beyond that, the same fundamentals apply: crawlable text, clear answers to specific questions, content that covers the related sub-questions people ask, and signals that the source is knowledgeable and trustworthy.",
     keyPoints: [
       "Google’s documentation says AI Overviews draw on indexed pages that are eligible to show a snippet.",
       "No special schema, file or tag is required to be considered as a supporting link.",
@@ -436,7 +437,7 @@ export const localAiAnswers: AnswerPage[] = [
       {
         heading: "What has Google said about how AI Overviews choose sources?",
         body: [
-          "Google’s Search Central guidance on AI features is short and plain: the SEO practices that make a page eligible for regular search also apply to AI Overviews and AI Mode. A page must be indexed and eligible to be shown with a snippet. Google also describes issuing several related searches behind the scenes, which means a page can be cited for a sub-question even if it doesn’t rank for the main query.",
+          "Google’s guide to generative AI features in Search, published in May 2026, says the SEO practices that make a page eligible for regular search also apply to AI Overviews and AI Mode. A page must be indexed and eligible to be shown with a snippet, and its site must be included in the Search generative AI setting in Search Console, which is the default. Google also describes issuing several related searches behind the scenes, which means a page can be cited for a sub-question even if it doesn’t rank for the main query.",
           "Google has not published a ranking formula for which supporting links appear or in what order. Treat any precise checklist claiming otherwise as an opinion, not documentation.",
         ],
         table: {
@@ -445,15 +446,15 @@ export const localAiAnswers: AnswerPage[] = [
           rows: [
             ["You need special AI markup", "No special schema or files are required", "Use structured data only where it matches visible content"],
             ["Only the top result gets cited", "Related searches can surface a wider set of pages", "Cover the follow-up questions around your topic"],
-            ["Blocking Google-Extended removes you", "Google-Extended does not control inclusion in Search features", "Use snippet controls or noindex if you want out"],
-            ["AI Overview clicks are reported separately", "They are counted within Search Console’s web search totals", "Watch page-level clicks and conversions over time"],
+            ["Blocking Google-Extended removes you", "Google-Extended does not control inclusion in Search features", "Use the Search generative AI setting in Search Console if you want out"],
+            ["AI Overview clicks can’t be measured", "Search Console has had a report for AI Overviews and AI Mode since June 2026, with clicks added in December", "Read that report beside the conversions in your own analytics"],
           ],
         },
       },
       {
         heading: "What makes a page easy for an AI Overview to cite?",
         body: [
-          "Google hasn’t published an AI-specific checklist, but the traits that help a summary system lift an accurate passage are the same ones that help a person skimming a page. They’re worth doing regardless of AI.",
+          "Google’s own guide says you don’t need to write in a special way for its AI features or break pages into tiny pieces. The traits below help a person skimming a page, and they make an accurate passage easy to lift, so they’re worth doing regardless of AI.",
         ],
         list: [
           "Answer the question in the first sentence or two under a heading that asks it",
@@ -479,11 +480,11 @@ export const localAiAnswers: AnswerPage[] = [
       },
       {
         q: "How does AI Overview affect SEO traffic?",
-        a: "It can reduce clicks on simple factual searches while leaving commercial and complex searches less affected. The effect varies by query type and site, so compare page-level clicks, impressions and conversions in Search Console before and after overviews began appearing for your terms.",
+        a: "It can reduce clicks on simple factual searches while leaving commercial and complex searches less affected. The effect varies by query type and site, so compare page-level clicks and impressions in Search Console, including its generative AI performance report, and check conversions in your analytics, because Search Console doesn’t record them.",
       },
       {
         q: "Can I keep my content out of AI Overviews?",
-        a: "Yes, using the same controls that govern snippets. The nosnippet directive, data-nosnippet on specific elements, max-snippet limits or noindex restrict how Google shows your content, though they also affect how it appears in regular results.",
+        a: "Yes. The Search generative AI setting in Search Console, open to all sites since August 31, 2026, takes a site out of AI Overviews and AI Mode, and Google says it isn’t a ranking signal for the rest of Search. For single pages or passages, nosnippet, data-nosnippet and max-snippet still work, but they also cut your regular snippets.",
       },
       {
         q: "Do I need structured data to appear in AI Overviews?",
@@ -508,13 +509,13 @@ export const localAiAnswers: AnswerPage[] = [
       "how to get your brand mentioned in chatgpt",
       "how to show up in perplexity",
     ],
-    updated: "2026-09-30",
+    updated: "2026-12-24",
     question: "How do you get your business cited in ChatGPT?",
     topic: "AI search",
     shortAnswer:
-      "You get cited in ChatGPT by being findable when it searches the web and well described across the sources it learns from. Let OpenAI’s search crawler reach your site, publish pages that answer the exact questions buyers ask, and earn mentions on independent sites such as reviews, directories, trade press and comparisons. There is no submission form or paid route into its organic answers.",
+      "You get cited in ChatGPT by being findable when it searches the web and well described across the sources it learns from. Let OpenAI’s search crawler reach your site, publish pages that answer the exact questions buyers ask, and earn mentions on independent sites such as reviews, directories, trade press and comparisons. Eligible businesses can also claim a profile in ChatGPT’s Business Hub, in beta since November 2026. There is no paid route into its organic answers.",
     keyPoints: [
-      "ChatGPT mentions businesses from two places: what the model learned in training and what it finds by live search.",
+      "ChatGPT mentions businesses mainly from what the model learned in training and what it finds by live search; a claimed Business Hub profile adds details you supply.",
       "OpenAI documents a search crawler, OAI-SearchBot, separate from GPTBot, which gathers training data.",
       "Third-party mentions shape how assistants describe you, not just your own website.",
       "Answers vary between runs, so check a set of prompts repeatedly rather than once.",
@@ -538,7 +539,7 @@ export const localAiAnswers: AnswerPage[] = [
       {
         heading: "What can you actually do?",
         body: [
-          "No AI provider has published how it picks which sources to cite, so the useful work is the work that makes you easy to find and easy to describe correctly, wherever the answer comes from.",
+          "Google describes in outline how it selects supporting links, but no AI provider has published its full method. The useful work is the work that makes you easy to find and easy to describe correctly, wherever the answer comes from.",
         ],
         list: [
           "Check robots.txt allows OAI-SearchBot and PerplexityBot if you want to appear in their search results",
@@ -564,7 +565,7 @@ export const localAiAnswers: AnswerPage[] = [
       },
       {
         q: "How do I get my business listed in ChatGPT?",
-        a: "There’s no directory to submit to. For local and service businesses, accurate listings on major map and review platforms, a clear website and independent mentions give assistants the information they need when someone asks for a provider in your area.",
+        a: "Sign in to ChatGPT, open Business Hub and search for your business by name. Claims opened in beta in November 2026, and eligibility depends on your type of business, its location and how you can verify it. A claim lets you correct your details but doesn’t control recommendations, so accurate map and review listings, a clear website and independent mentions still matter.",
       },
       {
         q: "How do I get my brand mentioned in ChatGPT more often?",
@@ -676,7 +677,7 @@ export const localAiAnswers: AnswerPage[] = [
       "llms.txt is a proposed Markdown file at a site’s root that points AI tools to key content. It isn’t a standard, and adoption by major AI providers is unclear.",
     primaryQuery: "what is llms.txt",
     secondaryQueries: ["what does llms txt do", "what is llms txt in seo", "what is llms full txt"],
-    updated: "2026-09-30",
+    updated: "2026-12-24",
     question: "What is llms.txt?",
     topic: "AI search",
     shortAnswer:
@@ -698,7 +699,7 @@ export const localAiAnswers: AnswerPage[] = [
           "A short blockquote summarizing what it is",
           "Optional paragraphs with key details or context",
           "Sections with headings, each a list of links to important pages with a one-line note",
-          "An optional section for secondary links a tool can skip when space is short",
+          "An optional base URL line near the top, so links in the file can be written as relative paths",
         ],
       },
       {
@@ -736,7 +737,7 @@ export const localAiAnswers: AnswerPage[] = [
       },
       {
         q: "Can llms.txt block AI crawlers?",
-        a: "No. It is a guide, not an access control. To allow or block specific crawlers, such as OpenAI’s GPTBot or Google-Extended, use robots.txt directives, and enforce stricter limits at the server or firewall if needed.",
+        a: "No. It is a guide, not an access control. To allow or block a specific crawler, such as OpenAI’s GPTBot, or to set Google’s AI training token, Google-Extended, use robots.txt directives, and enforce stricter limits at the server or firewall if needed.",
       },
       {
         q: "Will llms.txt get my site cited in ChatGPT?",

@@ -96,7 +96,7 @@ export const combosH: ComboPage[] = [
     metaDescription:
       "Social media for home service contractors: job photos posted with the owner’s OK, Nextdoor and Facebook group threads answered, and estimates traced to posts.",
     primaryQuery: "social media marketing for home services",
-    updated: "2026-12-18",
+    updated: "2026-12-24",
     lead:
       "Homeowners choose a contractor the way they choose a dentist: they ask the neighbors. Social media for home services puts finished jobs where neighbors already talk, on Nextdoor, in local Facebook groups and on Instagram, and follows every question to a booked estimate.",
     angle: [
@@ -113,7 +113,7 @@ export const combosH: ComboPage[] = [
       {
         title: "Neighborhood threads answered by someone who knows the work",
         detail:
-          "Nextdoor recommendations, Facebook group threads and Instagram comments answered by the owner or the office, with prices kept for the estimate rather than guessed in public.",
+          "Nextdoor threads answered from the company’s Business Page, which Nextdoor now requires for promoting a business in its main feed, and Facebook group and Instagram comments answered by the owner or the office, with prices kept for the estimate rather than guessed in public.",
       },
       {
         title: "License numbers and claims checked on every post",
@@ -256,7 +256,7 @@ export const combosH: ComboPage[] = [
     metaDescription:
       "Real estate marketing automation that routes portal leads to the right agent, texts only with consent, and nurtures buyers on their own saved searches.",
     primaryQuery: "real estate marketing automation",
-    updated: "2026-12-18",
+    updated: "2026-12-24",
     lead:
       "A brokerage’s leads arrive from portals, the website, open houses and sign calls, at all hours, for agents who are often in a car. Real estate marketing automation decides who gets each lead, starts the follow-up the moment it lands, and keeps every message inside consent and fair housing rules.",
     angle: [
@@ -336,13 +336,13 @@ export const combosH: ComboPage[] = [
     metaDescription:
       "AI automation for accounting and advisory firms: client documents sorted, engagement admin drafted and time captured, with a professional reviewing each step.",
     primaryQuery: "ai automation for professional services",
-    updated: "2026-12-18",
+    updated: "2026-12-24",
     lead:
       "Professional firms sell judgment and lose much of the week to the work around it. AI automation for professional services takes over the chasing of documents, the renaming of files, the first drafts of engagement letters and the rebuilding of timesheets, and leaves every judgment with the professionals.",
     angle: [
       "The admin is predictable; the inputs are messy. Clients send documents as phone photos, forwarded emails and portal uploads with names like “scan 14”. A model can read each one, tell a W-2 from a 1099 or a signed contract from a draft, match it to the right client and engagement, and note what is still missing; plain rules then file it and send the reminder. The same pattern covers engagement letters drafted from the accepted proposal, time entries suggested from calendars and documents, and the status updates clients would otherwise phone in to ask for.",
       "Professional duties decide where the line sits. Accountants answer to the AICPA code and their state boards on confidentiality, tax preparers to federal rules on using and disclosing tax return information under section 7216 of the tax code, and consultants and engineers to their contracts and licensing boards. Client data stays in systems covered by the firm’s agreements, vendors that train models on it are ruled out, and anything that reaches a client or a regulator, whether advice, a return or a signed deliverable, is reviewed and released by a qualified person. The automation prepares; the professional decides.",
-      "Busy seasons show what does not scale. Tax deadlines, year-end audits and fiscal-year planning compress months of work into weeks, and the bottleneck is usually waiting on clients rather than doing the work. Automation earns its place by shortening that wait: requests that name exactly what is missing, reminders that stop the moment a document arrives, and a board that shows which engagements are held up by the client and which by the firm. Each workflow has an owner, a log of what it did and a way to switch it off, which also covers what the FTC’s Safeguards Rule expects tax and accounting firms to describe in a written information security program.",
+      "Busy seasons show what does not scale. Tax deadlines, year-end audits and fiscal-year planning compress months of work into weeks, and the bottleneck is usually waiting on clients rather than doing the work. Automation earns its place by shortening that wait: requests that name exactly what is missing, reminders that stop the moment a document arrives, and a board that shows which engagements are held up by the client and which by the firm. Each workflow has an owner, a log of what it did and a way to switch it off. Those records feed the written information security program the FTC’s Safeguards Rule requires of firms that prepare tax returns, which also has to cover risk assessment, access controls, staff training and service providers.",
     ],
     priorities: [
       {

@@ -457,7 +457,7 @@ export const aiDevAnswers: AnswerPage[] = [
       "how to build an ai agent with chatgpt",
       "how to build an ai agent for free",
     ],
-    updated: "2026-10-21",
+    updated: "2026-12-24",
     shortAnswer:
       "To build an AI agent, pick one narrow job with a clear finish line, write down how a person does it today, and give a language model the tools and instructions to do the same steps. Then test it against real past cases, limit what it can do without approval, and log every step. The model is the easy part. Tools, testing and guardrails decide whether the agent works.",
     keyPoints: [
@@ -524,7 +524,7 @@ export const aiDevAnswers: AnswerPage[] = [
       },
       {
         q: "How do I build an AI agent with Claude or ChatGPT?",
-        a: "Through the developer platforms rather than the chat apps. Both Anthropic and OpenAI let a model call tools you define, and both publish SDKs that run the agent loop for you. The chat apps’ custom projects and assistants are useful, but they behave more like assistants than agents.",
+        a: "There are two ways. ChatGPT’s Business, Enterprise and Edu plans let teams build workspace agents in plain language, and the Claude app can take on multi-step and scheduled tasks. For an agent tied to your own systems, use the developer platforms: Anthropic and OpenAI both let a model call tools you define, and both publish SDKs that run the agent loop for you.",
       },
       {
         q: "Can I build an AI agent for free?",
@@ -555,7 +555,7 @@ export const aiDevAnswers: AnswerPage[] = [
       "rag development meaning",
       "what is retrieval augmented generation",
     ],
-    updated: "2026-10-21",
+    updated: "2026-12-24",
     shortAnswer:
       "RAG, short for retrieval-augmented generation, is a way of getting a language model to answer from your own information. When a question comes in, the system searches your documents or data for the most relevant passages, adds them to the prompt, and tells the model to answer from them and cite them. It keeps answers current and checkable without retraining the model, but it’s only as good as its retrieval.",
     keyPoints: [
@@ -592,7 +592,7 @@ export const aiDevAnswers: AnswerPage[] = [
             ["Answers that must cite a source", "RAG", "The retrieved passages are the citations"],
             ["Different users may see different documents", "RAG", "Retrieval can filter by permission"],
             ["A consistent tone, format or output structure", "Fine-tuning, or strong prompting", "Behavior is taught by example"],
-            ["A narrow, repetitive task at high volume", "Fine-tuning a smaller model", "Can lower cost and delay per call"],
+            ["A narrow, repetitive task at high volume", "Fine-tuning a smaller open-weight model", "Can lower cost and delay per call"],
             ["A small, stable body of reference material", "Put it straight in the prompt", "Long context windows make retrieval unnecessary"],
           ],
         },
@@ -652,7 +652,7 @@ export const aiDevAnswers: AnswerPage[] = [
       "make vs n8n which is better",
       "make vs n8n self hosted",
     ],
-    updated: "2026-10-21",
+    updated: "2026-12-24",
     shortAnswer:
       "Choose Zapier for the widest catalog of ready-made app connections and the gentlest learning curve. Choose Make for visual, branching scenarios when you want more control per step for moderately complex work. Choose n8n when you need custom code, self-hosting or complex AI workflows, and have someone technical to run it. Zapier and Make are cloud services only; n8n can run on your own servers or in n8n’s cloud.",
     keyPoints: [
@@ -674,10 +674,10 @@ export const aiDevAnswers: AnswerPage[] = [
           rows: [
             ["Where it runs", "Zapier’s cloud only", "Make’s cloud only", "Your own servers, or n8n Cloud"],
             ["License", "Proprietary", "Proprietary", "Fair-code (Sustainable Use License); source available"],
-            ["Usage is metered by", "Tasks: each action step that runs", "Credits: usually one for each module that runs, more for some AI features", "Cloud: each workflow execution, whatever its length; self-hosted: no usage fee"],
+            ["Usage is metered by", "Tasks: one for each app action that runs, more for AI steps on advanced models", "Credits: usually one for each module that runs, more for some AI features", "Cloud and paid self-hosted plans: each workflow execution, whatever its length; free Community edition: no usage fee"],
             ["Prebuilt integrations", "Largest catalog", "Large catalog", "Smaller catalog; a generic HTTP node and community nodes fill gaps"],
             ["Custom code", "Code steps in JavaScript or Python, with limits", "Built-in functions, HTTP calls and custom apps; code support is more limited", "Code nodes in JavaScript and Python, plus custom nodes"],
-            ["AI features", "AI steps and a separate agents product", "AI modules and agents", "Agent and LangChain-based nodes, vector stores, many model providers"],
+            ["AI features", "AI by Zapier steps that can use tools; the older Zapier Agents product is being folded into them", "AI modules and agents", "Agent and LangChain-based nodes, vector stores, many model providers"],
             ["Learning curve", "Lowest", "Moderate", "Steepest, especially when self-hosted"],
             ["Best for", "Non-technical teams and simple app-to-app automations", "Operations teams building visual, multi-step flows", "Technical teams, data-sensitive work, complex or AI-heavy workflows"],
           ],
@@ -688,7 +688,7 @@ export const aiDevAnswers: AnswerPage[] = [
         body: [
           "Sticker prices change often and plans get reshuffled, so compare the unit each tool charges for, using your own volume. The units are where the real difference lies.",
           "For example, a workflow with a trigger and ten action steps that runs 1,000 times a month uses roughly 10,000 Zapier tasks, roughly 11,000 Make credits at one per module run, because Make also counts the trigger, and 1,000 executions on n8n Cloud. Long workflows favor n8n’s model; short, simple ones narrow the gap.",
-          "Self-hosted n8n has no per-execution charge from n8n, but it isn’t free to run. You pay for the server and database, and for the time to patch, back up and monitor it.",
+          "n8n’s free Community edition has no execution charge, while its paid self-hosted plans include a set number of executions a month. Neither is free to run. You pay for the server and database, and for the time to patch, back up and monitor it.",
         ],
       },
       {
@@ -1392,7 +1392,7 @@ export const aiDevAnswers: AnswerPage[] = [
       "react vs next js",
       "next js vs node js",
     ],
-    updated: "2026-10-21",
+    updated: "2026-12-24",
     shortAnswer:
       "React is a JavaScript library for building user interfaces from components. Next.js is a framework built on React that adds what a full application needs: file-based routing, server rendering and static generation, React Server Components, data fetching, server-side endpoints and build tooling. They aren’t rivals. If you use Next.js, you’re writing React; the question is whether you want the framework around it.",
     keyPoints: [
@@ -1414,7 +1414,7 @@ export const aiDevAnswers: AnswerPage[] = [
           rows: [
             ["What it is", "A library for building user interfaces", "A full-stack framework built on React"],
             ["Routing", "Not included; add a router library", "Built in, based on folders and files"],
-            ["Rendering", "In the browser by default; server rendering needs extra setup", "Server rendering, static generation or browser rendering, chosen per route"],
+            ["Rendering", "In the browser by default; server rendering needs extra setup", "Server rendering, static generation or browser rendering, which one page can combine"],
             ["Data fetching", "Your choice of library and pattern", "Built into Server Components, with caching and revalidation"],
             ["Server code", "Needs a separate back end", "Route handlers and server actions in the same project"],
             ["SEO", "Depends on setup; browser-only rendering can delay what crawlers see", "Real HTML in the first response, plus a metadata API"],

@@ -104,7 +104,7 @@ export const engineeringCombos: ComboPage[] = [
     metaDescription:
       "AI automation for real estate agents: instant lead replies, nurture matched to each buyer’s timeline, deal checklists and listing drafts screened for fair housing.",
     primaryQuery: "ai automation for real estate agents",
-    updated: "2026-10-21",
+    updated: "2026-12-24",
     lead:
       "An agent’s week is split between people who will transact soon and a much larger group who might in a year. AI is useful on both sides: it answers the new inquiry while the agent is in a showing, and it keeps the long list warm with messages that actually reflect what each person asked for.",
     angle: [
@@ -367,7 +367,7 @@ export const engineeringCombos: ComboPage[] = [
     metaDescription:
       "AI automation for home service businesses: answer every call, book jobs into your field service software, follow up on estimates and renew maintenance plans.",
     primaryQuery: "ai automation for home service businesses",
-    updated: "2026-10-21",
+    updated: "2026-12-24",
     lead:
       "In the trades, the owner and the techs are usually on a job when the phone rings. Every missed call is a homeowner dialing the next company on the map. AI automation earns its place here by answering, booking and following up while everyone else is under a sink or on a roof.",
     angle: [
@@ -397,9 +397,9 @@ export const engineeringCombos: ComboPage[] = [
           "Plan renewals and tune-up reminders timed to each customer’s equipment and last visit, sent before the busy season so the calendar fills on your terms.",
       },
       {
-        title: "Review requests and lead disputes",
+        title: "Review requests and lead checks",
         detail:
-          "Review requests sent when a job is marked complete, and paid leads checked for wrong area, wrong service or spam so the office can dispute them with the platform where that’s allowed.",
+          "Review requests sent to every customer when a job is marked complete, and paid leads checked for wrong area, wrong service or spam, then rated or disputed wherever the platform still allows it.",
       },
     ],
     pitfalls: [

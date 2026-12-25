@@ -131,7 +131,7 @@ export const chaptersD: ChapterSet = {
       kicker: "Reviews, carefully",
       title: "Review requests at closing, replies that confirm nothing",
       body: [
-        "Asking a satisfied client for a review is generally allowed. Offering something in return usually is not, under Google’s policy and under the rules on giving value for a recommendation, so requests go out plainly once a matter closes, and never while a dispute is open.",
+        "Asking clients for a review is generally allowed, as long as every client is asked, not only the happy ones. Offering something in return usually is not, under Google’s policy and under the rules on giving value for a recommendation, so requests go out plainly once a matter closes, and never while a dispute is open.",
         "A critical review gets a short reply that invites a call and never confirms the writer was a client. The duty of confidentiality, and ABA Formal Opinion 496, point the same way.",
       ],
       visual: {
@@ -164,7 +164,7 @@ export const chaptersD: ChapterSet = {
           { item: "Existing client, hearing date", left: "Paralegal", right: "No" },
           { item: "Question about a divorce", left: "Not our practice", right: "No" },
           { item: "Arrest in another state", left: "Referred out", right: "No" },
-          { item: "Call ad, Sunday 2:14 AM", left: "Rang out", right: "No", flag: "Nobody on the line. Night schedule fixed." },
+          { item: "Call from an ad, Sunday 2:14 AM", left: "Rang out", right: "No", flag: "Nobody on the line. Night schedule fixed." },
           { item: "Second-offense DUI", left: "Consult booked", right: "Yes · consult" },
         ],
         result: "2 counted · 3 filtered · 1 missed call",
@@ -174,7 +174,7 @@ export const chaptersD: ChapterSet = {
       kicker: "Sent back",
       title: "A signed engagement goes back to Google Ads, nothing else",
       body: [
-        "From the first ring onward, a paid inquiry carries its click ID: past the conflict check, into the consultation and onto the signed engagement. Only then does anything return to Google Ads, as an offline conversion with three fields: which click, which stage, and a fee value.",
+        "From the first ring onward, a paid inquiry carries its click ID: past the conflict check, into the consultation and onto the signed engagement. Only then does anything return to Google Ads, as an offline conversion with four fields: which click, which stage, when it was reached, and a fee value.",
         "Names, charges and the facts of the case never leave the firm. The import doesn’t need them, so nothing more is sent.",
       ],
       visual: {
@@ -184,9 +184,9 @@ export const chaptersD: ChapterSet = {
         sources: ["Call from an ad", "Landing-page form", "Local Services lead"],
         decision: { label: "Intake system", line: "Stage set after conflicts clear" },
         outcomes: [
-          { label: "Google Ads import", line: "Click ID, stage, fee value", tone: "good", tag: "Sent" },
+          { label: "Google Ads import", line: "Click ID, stage, time, fee value", tone: "good", tag: "Sent" },
           { label: "Charge and facts", line: "Stay in the matter file", tone: "stop", tag: "Kept" },
-          { label: "Other practices", line: "Lead disputed, credit requested", tone: "hold", tag: "Disputed" },
+          { label: "Other practices", line: "Rated a mismatch, not imported", tone: "hold", tag: "Filtered" },
         ],
       },
     },
@@ -194,17 +194,17 @@ export const chaptersD: ChapterSet = {
       kicker: "Platform gates",
       title: "Local Services Ads check the license before any lead",
       body: [
-        "Each platform adds a layer to the bar’s rules. Before a firm shows in Local Services Ads, Google checks each lawyer’s bar license and runs a background check; on Meta, the personal attributes policy forbids an ad that tells a viewer they’ve been arrested or injured.",
-        "After that the work is upkeep: categories held to the matters Cassomere takes, message leads answered promptly during intake hours, and wrong-practice leads disputed through the platform.",
+        "Each platform adds a layer to the bar’s rules. Before a firm shows in Local Services Ads, Google checks each lawyer’s state bar license and verifies the owner’s identity, with a business background check for some firms; on Meta, the personal attributes policy forbids an ad that tells a viewer they’ve been arrested or injured.",
+        "After that the work is upkeep: categories held to the matters Cassomere takes, message leads answered promptly during intake hours, and poor leads rated in the inbox, since Google now issues credits on its own and gives none for a practice the firm doesn’t offer.",
       ],
       visual: {
         type: "thread",
         channel: "Local Services Ads · Cassomere",
         items: [
-          { from: "Platform notice", text: "Bar licenses verified for both lawyers. Background checks complete.", tag: "Verified", tone: "good", when: "Mon" },
+          { from: "Platform notice", text: "Bar licenses verified for both lawyers. Owner’s identity confirmed.", tag: "Verified", tone: "good", when: "Mon" },
           { from: "Message lead", text: "Arrested last night, first time. Can someone call me today?", tag: "Replied", tone: "good", when: "6:52 AM" },
           { from: "Message lead", text: "I need help changing a custody schedule.", tag: "Outside practice", tone: "hold", when: "8:15 AM" },
-          { from: "Intake lead", text: "Custody lead disputed as outside our practice. Credit pending.", tag: "Disputed", tone: "info", when: "8:20 AM" },
+          { from: "Intake lead", text: "Custody lead rated a mismatch. Google gives no credit for these.", tag: "Rated", tone: "info", when: "8:20 AM" },
         ],
       },
     },
@@ -455,7 +455,7 @@ export const chaptersD: ChapterSet = {
       kicker: "Same number everywhere",
       title: "Call tracking that keeps every listing consistent",
       body: [
-        "Local rankings lean on the name, address and phone number matching wherever the business is listed, and tracking numbers pasted carelessly onto directories break that match. Where the Business Profile does carry a tracking number, Google’s guidelines describe keeping the main line as an additional phone, so the profile still agrees with every citation.",
+        "Local rankings lean on the name, address and phone number matching wherever the business is listed, and tracking numbers pasted carelessly onto directories break that match. Where the Business Profile does carry a tracking number, it has to be one the business controls, and the main line stays listed as an additional phone, so the profile still agrees with every citation.",
         "A regular audit catches the listing that drifted.",
       ],
       visual: {
@@ -542,7 +542,7 @@ export const chaptersD: ChapterSet = {
       title: "Local Services Ads screen the company before any lead",
       body: [
         "Few categories offer as many ad formats as home services. Where Google runs Local Services Ads, those badged units at the top bill by the lead, and Google usually checks background, license and insurance before they run. Ordinary search ads bill by the click and leave keywords, hours and landing pages under the company’s control.",
-        "Performance Max and Maps placements sit around both. Which mix suits depends on the trade, the towns and how many calls the office can field.",
+        "Google is moving Local Services Ads into Performance Max campaigns that still bill by the lead, on a schedule that runs into 2027. Which mix suits depends on the trade, the towns and how many calls the office can field.",
       ],
       visual: {
         type: "rulebook",
@@ -561,7 +561,7 @@ export const chaptersD: ChapterSet = {
       title: "Paid calls lost to voicemail at five o’clock",
       body: [
         "Plenty of home services ad spend is wasted after the click has been paid for. A phone that rings out, a callback that comes an hour late or a full voicemail box sends the lead to a competitor, and the account gets the blame.",
-        "So call recordings and logs are reviewed alongside the campaigns, call ads run only when someone can pick up, and calls from vendors, spammers and current customers no longer count as conversions.",
+        "So call recordings and logs are reviewed alongside the campaigns, call assets show only when someone can pick up, and calls from vendors, spammers and current customers no longer count as conversions.",
       ],
       visual: {
         type: "thread",
@@ -569,8 +569,8 @@ export const chaptersD: ChapterSet = {
         items: [
           { from: "Call tracking", text: "AC not cooling, from a search ad. Rang out.", tag: "Missed", tone: "stop", when: "5:52 PM" },
           { from: "Dispatcher", text: "Called back. They had already booked another company.", tag: "Lost", tone: "stop", when: "6:20 PM" },
-          { from: "Account manager", text: "Third evening this week. Call ads now stop at 6 PM unless someone is on call.", tag: "Schedule", tone: "hold", when: "6:45 PM" },
-          { from: "Office manager", text: "Answering service starts Monday. Evening call ads back on then.", tag: "Fixed", tone: "good", when: "Next day" },
+          { from: "Account manager", text: "Third evening this week. The call button now stops at 6 PM unless someone is on call.", tag: "Schedule", tone: "hold", when: "6:45 PM" },
+          { from: "Office manager", text: "Answering service starts Monday. The evening call button goes back on then.", tag: "Fixed", tone: "good", when: "Next day" },
         ],
       },
     },

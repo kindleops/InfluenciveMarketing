@@ -12,7 +12,7 @@ export const washingtonDc: LocationPage = {
     "association marketing agency dc",
     "northern virginia marketing agency",
   ],
-  updated: "2026-09-29",
+  updated: "2026-12-24",
   city: "Washington, D.C.",
   region: "District of Columbia",
   regionCode: "DC",
@@ -93,7 +93,7 @@ export const washingtonDc: LocationPage = {
     {
       title: "The District’s Consumer Protection Procedures Act",
       detail:
-        "D.C. law prohibits unfair and deceptive trade practices and allows suits by consumers and, in some cases, by public-interest organizations. Consumer-facing offers aimed at District residents need substantiation on file.",
+        "D.C. law prohibits unfair, deceptive and, since September 2026, abusive trade practices, and allows suits by consumers and, in some cases, by public-interest organizations. Prices shown to District residents must now include mandatory fees, apart from government taxes and actual shipping costs, and claims need substantiation on file.",
     },
   ],
   serviceArea: [

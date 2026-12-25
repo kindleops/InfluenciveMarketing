@@ -12,7 +12,7 @@ export const losAngeles: LocationPage = {
     "los angeles ppc agency",
     "los angeles growth marketing agency",
   ],
-  updated: "2026-09-29",
+  updated: "2026-12-24",
   city: "Los Angeles",
   region: "California",
   regionCode: "CA",
@@ -78,7 +78,7 @@ export const losAngeles: LocationPage = {
     {
       title: "Advertised prices must include mandatory fees",
       detail:
-        "Since mid-2024 California has banned drip pricing: a displayed price has to include every mandatory charge, with narrow exceptions such as government taxes and shipping. Ads, product pages and checkout for DTC brands, venues and hospitality need to show the same all-in number.",
+        "Since mid-2024 California has banned drip pricing: a displayed price has to include every mandatory charge, with narrow exceptions such as government taxes and shipping. Ads, product pages and checkout for DTC brands, event venues and hotels need to show the same all-in number. Restaurants and bars may add a mandatory fee if it is clearly displayed wherever prices are shown.",
     },
     {
       title: "Subscriptions and memberships",
@@ -88,7 +88,7 @@ export const losAngeles: LocationPage = {
     {
       title: "Real estate license numbers on marketing",
       detail:
-        "California licensees must show their name and Department of Real Estate license number on first-point-of-contact materials, which reaches ads and many digital placements. Short-form social and search ads need a plan for where that line lives.",
+        "California licensees must show their name, their Department of Real Estate license number and the responsible broker’s name on first-point-of-contact materials, which reaches ads and many digital placements. Short-form social and search ads need a plan for where that line lives.",
     },
     {
       title: "Health advertising and outcome claims",

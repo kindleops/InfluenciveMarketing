@@ -172,12 +172,12 @@ export const combosD: ComboPage[] = [
     metaDescription:
       "Social media for brokerages and agents: listing Reels within MLS and license rules, captions reviewed for fair housing, and every DM routed to the right agent.",
     primaryQuery: "real estate social media marketing",
-    updated: "2026-12-18",
+    updated: "2026-12-24",
     lead:
       "Homes sell on Instagram, Facebook and YouTube long before anyone calls. Real estate social media turns that attention into conversations an agent answers, without a caption breaking fair housing, MLS or license rules.",
     angle: [
       "Most of the reach sits with agents, not the brokerage. People follow the agent who sold their neighbor’s house, watch the walkthrough video, and send a direct message asking whether it is still available. The brokerage’s job is to give every agent content worth posting, a review step before it goes out, and a route that gets every message into the CRM with its source, because the buyer who waits until the next afternoon for an answer has often asked another agent by then.",
-      "Every post that markets a listing or an agent is advertising under real estate law. California requires the agent’s eight-digit DRE license number and the responsible broker’s name on first-point-of-contact materials, which the DRE applies to social accounts and video; most states require the brokerage’s name. Under the Clear Cooperation Policy most MLSs follow, publicly marketing a listing, on social media included, generally means submitting it to the MLS within one business day unless the seller chose an exempt option such as delayed marketing. Posting another brokerage’s listing needs that broker’s permission.",
+      "Every post that markets a listing or an agent is advertising under real estate law. California requires the agent’s eight-digit DRE license number and the responsible broker’s name on first-point-of-contact materials, which the DRE applies to social accounts and video; most states require the brokerage’s name. Under the Clear Cooperation Policy most MLSs follow, publicly marketing a listing, on social media included, generally means submitting it to the MLS within one business day. Delayed marketing only holds a listing back from the portals and other brokers’ sites; it is still filed with the MLS, and an office exclusive cannot be marketed publicly at all. Posting another brokerage’s listing needs that broker’s permission.",
       "The Fair Housing Act applies to captions as it does to any housing advertisement. Words about who a home suits or who lives nearby can read as a preference based on a protected class. And once a listing post is boosted, it is a housing ad: Meta requires the special ad category, which limits age, gender and location targeting.",
     ],
     priorities: [
@@ -236,7 +236,7 @@ export const combosD: ComboPage[] = [
       },
       {
         q: "Can we post a listing before it is in the MLS?",
-        a: "Usually not without care. Most MLSs follow NAR’s Clear Cooperation Policy, under which public marketing, social posts included, triggers submission to the MLS within one business day, unless the seller has chosen an exempt option. Check your MLS’s current rules.",
+        a: "Usually not without care. Most MLSs follow NAR’s Clear Cooperation Policy, under which public marketing, social posts included, triggers submission to the MLS within one business day. The exempt options do not change that: a delayed-marketing listing is still filed with the MLS, and an office exclusive may not be marketed publicly. Check your MLS’s current rules.",
       },
       {
         q: "Do our posts need license numbers?",
@@ -330,7 +330,7 @@ export const combosD: ComboPage[] = [
     metaDescription:
       "Email for brokerages and agents: past-client programs built on the home, listing alerts buyers asked for, and sends that meet CAN-SPAM and fair housing rules.",
     primaryQuery: "real estate email marketing",
-    updated: "2026-12-18",
+    updated: "2026-12-24",
     lead:
       "A brokerage’s next listing is usually someone it already knows: a past client, a neighbor of one, a buyer from years ago. Real estate email keeps the agent in that person’s inbox, with something about their own home, until they are ready to move.",
     angle: [

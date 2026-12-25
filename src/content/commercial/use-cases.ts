@@ -263,7 +263,7 @@ export const useCasePages: UseCasePage[] = [
       "scaling meta ads",
       "scaling google ads",
     ],
-    updated: "2026-09-29",
+    updated: "2026-12-24",
     hero: {
       eyebrow: "Use case",
       title: ["More budget isn’t scale.", "Better inputs are."],
@@ -309,7 +309,7 @@ export const useCasePages: UseCasePage[] = [
       {
         title: "Fix the signal",
         detail:
-          "Audit pixels, server-side events and conversion APIs, remove duplicate counting, and confirm consent handling. Pass lead quality or revenue back to Google Ads, Meta and LinkedIn through offline conversion imports or CRM integrations.",
+          "Audit pixels, server-side events and conversion APIs, remove duplicate counting, and confirm consent handling. Pass lead quality or revenue back to each platform: enhanced conversions for leads in Google Ads, the conversions APIs at Meta and LinkedIn, or a CRM integration that feeds them.",
       },
       {
         title: "Build creative volume",
@@ -343,7 +343,7 @@ export const useCasePages: UseCasePage[] = [
     faqs: [
       {
         q: "How fast can we increase ad spend?",
-        a: "There’s no universal safe rate. Gradual increases let the platforms adjust and let you read marginal results after each step; very large jumps can reset learning and make the data hard to interpret. Watch marginal acquisition cost, not the account average, after each change.",
+        a: "There’s no universal safe rate. Gradual increases let you read marginal results after each step. A very large jump makes the data hard to interpret and, on platforms such as TikTok, can restart learning; Google says budget changes don’t trigger its learning status. Watch marginal acquisition cost, not the account average, after each change.",
       },
       {
         q: "Why does our cost per acquisition rise when we spend more?",

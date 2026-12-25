@@ -686,11 +686,11 @@ export const measurementContentAnswers: AnswerPage[] = [
       "Email marketing is still worth it for most businesses with an opted-in list: you own the channel and sends cost little. How to judge it and what holds it back.",
     primaryQuery: "is email marketing worth it",
     secondaryQueries: ["is email marketing still effective", "what is a good email open rate"],
-    updated: "2026-09-30",
+    updated: "2026-12-24",
     shortAnswer:
       "Email marketing is still worth it for most businesses with an opted-in list, because you own the channel, each send costs little, and it reaches customers without paying for every impression. It pays when messages fit where each person is in their relationship with you, and underperforms as a weekly blast to everyone. Its value depends on list quality and relevance far more than list size.",
     keyPoints: [
-      "Email is an owned channel: no algorithm or bid price stands between you and subscribers who asked to hear from you.",
+      "Email is an owned channel: you pay no bid price to reach subscribers who asked to hear from you, though inbox providers still filter and sort what you send.",
       "Automated flows triggered by behavior usually outperform one-off campaigns sent to the whole list.",
       "Open rates became unreliable once Apple began preloading email content for privacy; judge clicks, revenue and replies instead.",
       "Deliverability depends on authentication, consent and engagement, not just what you write.",
@@ -700,7 +700,7 @@ export const measurementContentAnswers: AnswerPage[] = [
         heading: "Why does email still work?",
         body: [
           "Most channels rent attention: every click or impression is paid for again. Email reaches people who already chose to hear from you, for the cost of a platform and the time to write. For businesses that depend on repeat purchases, renewals or long consideration periods, that makes it one of the cheapest ways to stay in the conversation.",
-          "Consider a store with 20,000 subscribers whose automated flows bring in $6,000 a month and whose campaigns bring in $4,000. If the platform and a part-time specialist cost $2,500 a month, email pays for itself several times over, even after allowing for sales that would have happened anyway. The same store should still test that assumption with a holdout, because email platforms credit themselves generously.",
+          "Consider a store with 20,000 subscribers whose automated flows bring in $6,000 of gross profit a month and whose campaigns bring in $4,000. If the platform and a part-time specialist cost $2,500 a month, email covers its cost four times over, and still more than twice over if a third of those sales would have happened anyway. The same store should still test that assumption with a holdout, because email platforms credit themselves generously.",
         ],
       },
       {
@@ -729,7 +729,7 @@ export const measurementContentAnswers: AnswerPage[] = [
           "Sending the same message to every subscriber regardless of what they bought or did",
           "No automated welcome, post-purchase or win-back flows",
           "Buying or scraping lists, which damages sender reputation",
-          "Missing sender authentication, which major inbox providers now expect from bulk senders",
+          "Missing sender authentication, which Gmail, Yahoo and Outlook.com require from bulk senders",
           "Keeping unengaged addresses forever instead of re-engaging or removing them",
         ],
       },

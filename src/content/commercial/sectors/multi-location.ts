@@ -14,7 +14,7 @@ export const multiLocation: IndustryPage = {
     "location page seo",
     "franchise advertising fund reporting",
   ],
-  updated: "2026-09-29",
+  updated: "2026-12-24",
   hero: {
     eyebrow: "Multi-location & franchise",
     title: ["One brand, many front doors.", "Each one has to win its own street."],
@@ -58,7 +58,7 @@ export const multiLocation: IndustryPage = {
   ],
   channels: [
     { channel: "Location pages & locator", role: "A page per site generated from structured data, with required local fields that block publishing when empty, LocalBusiness markup and a crawlable locator." },
-    { channel: "Google Business Profile", role: "Every profile in a brand-controlled organization account, with bulk holiday-hour updates, category standards and alerts when anyone edits a listing." },
+    { channel: "Google Business Profile", role: "Every profile in a business group the brand owns, with bulk holiday-hour updates, category standards and alerts when anyone edits a listing." },
     { channel: "Listings & NAP data", role: "One master record per location synced to the main aggregators and directories, and a recurring sweep that merges duplicates." },
     { channel: "Reviews at scale", role: "Requests triggered by each site’s transactions, a reply playbook with escalation rules, and complaint themes rolled up for operations." },
     { channel: "Local paid media", role: "Search and social built on a deliberate pooled or per-location budget model, with location assets, radius targeting and offer templates a franchisee can switch on." },

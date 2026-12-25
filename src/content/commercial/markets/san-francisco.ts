@@ -12,7 +12,7 @@ export const sanFrancisco: LocationPage = {
     "silicon valley marketing agency",
     "san francisco saas marketing",
   ],
-  updated: "2026-09-29",
+  updated: "2026-12-24",
   city: "San Francisco Bay Area",
   region: "California",
   regionCode: "CA",
@@ -84,7 +84,7 @@ export const sanFrancisco: LocationPage = {
     {
       title: "Data brokers and the Delete Act",
       detail:
-        "California’s Delete Act requires data brokers to register with the California Privacy Protection Agency and to honor deletion requests made through a single state platform. Teams buying intent or contact data should expect lists to shrink and suppression to become mandatory.",
+        "California’s Delete Act requires data brokers to register with the California Privacy Protection Agency and to honor deletion requests made through a single state platform. Brokers have had to process those requests at least every 45 days since August 2026, and the interval drops to 30 days in 2027, so teams buying intent or contact data should expect lists to keep shrinking.",
     },
     {
       title: "Automated decision-making and risk assessments",

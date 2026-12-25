@@ -149,7 +149,7 @@ export const chaptersB: ChapterSet = {
       kicker: "Signed, then sent",
       title: "Bidding learns from signed agreements, not form fills",
       body: [
-        "Since August 2024, practice changes from the NAR settlement have meant an MLS participant signs a written agreement with a buyer before they tour a home together. That signature is a clean sign of a real client.",
+        "Since August 2024, practice changes from the NAR settlement have meant that in most states an MLS participant signs a written agreement with a buyer before they tour a home together. That signature is a clean sign of a real client.",
         "Halsetter’s CRM sends signed buyer agreements, listing appointments and signed listings back to Google Ads as offline conversions and to Meta through the Conversions API, and bidding starts looking for more people like them.",
       ],
       visual: {
@@ -277,7 +277,7 @@ export const chaptersB: ChapterSet = {
       title: "A listing Reel is advertising before it is content",
       body: [
         "In California, the DRE wants the agent’s eight-digit license number and the responsible broker’s name wherever a client first makes contact, and it counts social profiles and video; most states at least require the brokerage’s name.",
-        "Most MLSs follow the Clear Cooperation Policy, so a public post about a listing generally starts a one-business-day clock to submit it to the MLS, unless the seller picked an exempt option. Sharing another brokerage’s listing takes that broker’s permission.",
+        "Most MLSs follow the Clear Cooperation Policy, so a public post about a listing generally starts a one-business-day clock to submit it to the MLS. The exempt options don’t change that: a delayed-marketing listing is still filed there, and an office exclusive may not be marketed publicly. Sharing another brokerage’s listing takes that broker’s permission.",
       ],
       visual: {
         type: "rulebook",
@@ -397,7 +397,7 @@ export const chaptersB: ChapterSet = {
           { name: "Domain", line: "SPF, DKIM and DMARC on dovecraig.example", tag: "Authenticated" },
           { name: "Sender", line: "The agent’s name, with replies going to the agent", tag: "Reply-to" },
           { name: "Footer", line: "Brokerage name and a valid postal address", tag: "CAN-SPAM" },
-          { name: "Unsubscribe", line: "One click, honored within ten business days", tag: "Opt-out" },
+          { name: "Unsubscribe", line: "One click, honored within two days", tag: "Opt-out" },
           { name: "Suppression", line: "Bounces and long-silent addresses removed", tag: "Delivery" },
           { name: "Content", line: "Listing copy read for fair housing first", tag: "Reviewed" },
         ],
@@ -608,7 +608,7 @@ export const chaptersB: ChapterSet = {
       title: "Checks every automated message clears before sending",
       body: [
         "Under the Telephone Consumer Protection Act an automated text generally needs the recipient’s prior consent, the FCC’s consent rules have been in flux, and some states have telemarketing laws of their own. Each form stores the exact consent wording, a timestamp and the brokerage it covers.",
-        "Templates talk about property and the buyer’s criteria. And with NAR-affiliated MLSs requiring a written buyer agreement before a tour, no first showing is confirmed until one is signed.",
+        "Templates talk about property and the buyer’s criteria. And with NAR-affiliated MLSs in most states requiring a written buyer agreement before a tour, no first showing is confirmed until one is signed.",
       ],
       visual: {
         type: "layers",
@@ -682,7 +682,7 @@ export const chaptersB: ChapterSet = {
       kicker: "Contract dates",
       title: "Deadlines read from the contract, then confirmed by a person",
       body: [
-        "Transactions run on paperwork and dates: inspection and appraisal windows, financing deadlines, closing tasks. That suits automation that reads the executed contract, builds the checklist and reminds the agent, client, lender and title contact.",
+        "Transactions run on paperwork and dates: deposits, due diligence and inspection windows, financing, closing tasks. That suits automation that reads the executed contract, builds the checklist and reminds the agent, client, lender and title contact.",
         "The condition is that the agent or transaction coordinator checks every extracted date against the signed contract before a single reminder goes out, because one misread deadline costs more than all the reminders save.",
       ],
       visual: {
@@ -690,16 +690,16 @@ export const chaptersB: ChapterSet = {
         title: "Contract dates · Plaza Midwood purchase",
         columns: ["Extracted", "Contract"],
         rows: [
-          { item: "Earnest money due", left: "Mar 6", right: "Mar 6" },
-          { item: "Inspection window ends", left: "Mar 14", right: "Mar 14" },
-          { item: "Appraisal deadline", left: "Mar 21", right: "Mar 21" },
+          { item: "Due diligence fee due", left: "Mar 2", right: "Mar 2" },
+          { item: "Initial earnest money due", left: "Mar 6", right: "Mar 6" },
+          { item: "Additional earnest money due", left: "Mar 14", right: "Mar 14" },
           {
-            item: "Financing deadline",
+            item: "Due diligence period ends",
             left: "Mar 24",
             right: "Mar 28",
             flag: "Read from an earlier draft. Corrected by the coordinator.",
           },
-          { item: "Closing", left: "Apr 4", right: "Apr 4" },
+          { item: "Settlement date", left: "Apr 4", right: "Apr 4" },
         ],
         result: "4 matched · 1 corrected before reminders start",
       },

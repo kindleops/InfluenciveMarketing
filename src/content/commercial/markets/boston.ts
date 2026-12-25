@@ -12,7 +12,7 @@ export const boston: LocationPage = {
     "life sciences marketing agency boston",
     "cambridge ma marketing agency",
   ],
-  updated: "2026-09-29",
+  updated: "2026-12-24",
   city: "Boston",
   region: "Massachusetts",
   regionCode: "MA",
@@ -83,12 +83,12 @@ export const boston: LocationPage = {
     {
       title: "Written security programs under 201 CMR 17.00",
       detail:
-        "Businesses holding personal information about Massachusetts residents must maintain a written information security program. Your CRM, marketing automation platform and lead forms belong in that program, so we map where marketing data lives and who can reach it.",
+        "Businesses holding personal information about Massachusetts residents must maintain a written information security program. The rule counts a name combined with a Social Security, driver’s license, state ID or financial account number as personal information, so we map whether your CRM, marketing automation platform and lead forms hold any of that and who can reach it.",
     },
     {
       title: "Patient data and tracking pixels",
       detail:
-        "Providers covered by HIPAA face federal scrutiny over analytics and advertising tags on patient-facing pages. We design measurement so protected information never flows to ad platforms.",
+        "Providers covered by HIPAA face federal scrutiny over analytics and advertising tags on logged-in pages such as patient portals, and lawsuits over tags on public ones. We design measurement so protected information never flows to ad platforms.",
     },
     {
       title: "Up-front total pricing",

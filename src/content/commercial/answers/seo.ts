@@ -105,7 +105,7 @@ export const seoAnswers: AnswerPage[] = [
       "how long does seo take to kick in",
       "how long does seo take to rank",
     ],
-    updated: "2026-09-30",
+    updated: "2026-12-24",
     shortAnswer:
       "SEO usually takes several months to produce meaningful results, and often a year or more to reach its full effect. How long it takes depends on where your site starts: an established site fixing technical problems can see movement within weeks of Google recrawling it, while a new domain competing for crowded searches needs time to publish depth, earn links and build the trust that lets pages rank.",
     keyPoints: [
@@ -119,7 +119,7 @@ export const seoAnswers: AnswerPage[] = [
       {
         heading: "What determines how fast SEO works?",
         body: [
-          "Google’s own guidance on hiring an SEO describes a span of four months to a year to put improvements in place and start seeing benefit. That is a fair starting expectation, but your timeline depends on a handful of conditions you can assess up front.",
+          "A 2017 Google video on hiring an SEO says that in most cases it takes four months to a year to put improvements in place and then see a benefit. That is a fair starting expectation, but your timeline depends on a handful of conditions you can assess up front.",
         ],
         list: [
           "Starting authority: an older site with real links moves faster than a new one.",
@@ -194,7 +194,7 @@ export const seoAnswers: AnswerPage[] = [
       "is seo worth it for ecommerce",
       "why is seo important for business",
     ],
-    updated: "2026-09-30",
+    updated: "2026-12-24",
     shortAnswer:
       "SEO is worth it when people already search for what you sell, a new customer is worth enough to fund months of upfront work, and you can wait for results to compound. It usually isn’t worth it yet when search demand is tiny, when you need leads this month, or when thin margins can’t carry a slow payback. AI answers have changed which searches send clicks, not whether search matters.",
     keyPoints: [
@@ -226,7 +226,7 @@ export const seoAnswers: AnswerPage[] = [
         heading: "Does SEO still work now that AI answers questions?",
         body: [
           "Yes, with a different shape. Google’s AI Overviews and assistants like ChatGPT now answer many simple informational questions directly, so fewer of those searches end in a click. Searches where someone wants to compare, buy, book or hire still lead people to websites.",
-          "AI answers also draw on pages that are crawlable, clear and well regarded, which is what SEO has always built. A site that ranks and explains things plainly is the site those systems tend to cite.",
+          "AI answers also draw on pages that are crawlable, clear and well regarded, which is what SEO has always built. Ranking well and explaining things plainly both help, though an AI answer can also cite pages that don’t rank at the top for the same search.",
           "The practical change is in what you measure. Track inquiries and sales from organic search, not total traffic, because the informational clicks that are disappearing were rarely the ones that paid.",
         ],
       },
@@ -367,7 +367,7 @@ export const seoAnswers: AnswerPage[] = [
       "Yes, you can do SEO yourself on a small site in a modest market. The steps to follow, the free tools to use, and the jobs where outside help pays off.",
     primaryQuery: "can i do seo myself",
     secondaryQueries: ["how to do seo yourself", "can i do seo on my own", "can i do search engine optimization myself"],
-    updated: "2026-09-30",
+    updated: "2026-12-24",
     shortAnswer:
       "Yes, you can do SEO yourself, and for a small local business or a new site in a modest market the fundamentals are learnable: a site Google can crawl, pages that answer what customers search, a complete Google Business Profile and a steady stream of reviews. Doing it alone gets harder when the site is large, the searches are crowded, a migration is involved, or your hours are worth more than the cost of help.",
     keyPoints: [
@@ -389,7 +389,7 @@ export const seoAnswers: AnswerPage[] = [
           "List the searches a customer would type, in their words, not your industry’s.",
           "Give each distinct intent its own page, with a clear title and heading that match it.",
           "Link related pages to each other so visitors and crawlers can move between them.",
-          "If you serve a local area, complete your Google Business Profile and ask every happy customer for a review.",
+          "If you serve a local area, complete your Google Business Profile and ask every customer for a review. Google doesn’t allow asking only the happy ones.",
           "Earn mentions from local press, suppliers, associations and partners.",
           "Review Search Console monthly: which pages gain impressions, and which searches you nearly rank for.",
         ],
@@ -427,7 +427,7 @@ export const seoAnswers: AnswerPage[] = [
       },
       {
         q: "Can I do search engine optimization myself on WordPress, Wix or Squarespace?",
-        a: "Yes. These platforms handle much of the technical baseline, such as sitemaps and mobile layouts, and let you edit titles and descriptions. Your effort goes into page content, structure and internal links.",
+        a: "Yes. These platforms handle much of the technical baseline, such as sitemaps and mobile layouts. Wix and Squarespace have fields for titles and descriptions; WordPress usually needs a free SEO plugin for them. Your effort goes into page content, structure and internal links.",
       },
       {
         q: "What free tools do I need to do SEO myself?",
@@ -709,12 +709,12 @@ export const seoAnswers: AnswerPage[] = [
       "A website redesign can affect SEO in either direction. Which changes are low risk, which cause traffic drops, and how to redesign without losing rankings.",
     primaryQuery: "does website redesign affect seo",
     secondaryQueries: ["does changing website design affect seo", "does changing your website affect seo", "website redesign seo"],
-    updated: "2026-09-30",
+    updated: "2026-12-24",
     shortAnswer:
       "A website redesign can affect SEO significantly, in either direction. Changing only colors, fonts and layout rarely hurts rankings. Changing URLs, removing or merging pages, rewriting content, altering navigation, or moving to a new platform or domain can cause sharp traffic drops unless every old URL is redirected and the content that ranked is kept. Planned carefully, a redesign can also improve rankings.",
     keyPoints: [
       "Visual-only changes are low risk; URL, content and structure changes are where rankings move.",
-      "Every old URL needs a permanent 301 redirect to its closest new equivalent.",
+      "Every old URL with a new equivalent needs a permanent 301 redirect to it; pages you drop for good should return a 404 or 410.",
       "Keep content that currently ranks unless you are deliberately improving it.",
       "Crawl the staging site before launch and compare it with a crawl of the live one.",
       "Expect some movement for a few weeks while Google reprocesses the site.",
@@ -746,7 +746,7 @@ export const seoAnswers: AnswerPage[] = [
         list: [
           "Benchmark organic traffic, rankings and conversions by page before anything changes.",
           "Crawl the current site and export every URL, with its traffic and inbound links.",
-          "Map each old URL to its new equivalent, and redirect retired pages to the closest match.",
+          "Map each old URL to its new equivalent, and let retired pages with no real match return a 404 or 410.",
           "Carry over titles, descriptions, headings and structured data on pages that perform.",
           "Keep staging out of Google’s index, then remove that block at launch.",
           "Crawl staging to catch broken links, missing pages and redirect chains.",
@@ -795,7 +795,7 @@ export const seoAnswers: AnswerPage[] = [
       "Technical SEO makes a website easy for search engines to crawl, render and index. What it covers, a practical checklist, and how to prioritize the fixes.",
     primaryQuery: "what is technical seo",
     secondaryQueries: ["what is technical seo in simple words", "technical seo checklist"],
-    updated: "2026-09-30",
+    updated: "2026-12-24",
     shortAnswer:
       "Technical SEO is the work that makes a website easy for search engines to crawl, render, understand and index, so its content has a fair chance to rank. In simple words, it’s the plumbing behind the pages. It covers site structure, internal links, page speed, mobile rendering, redirects, canonical tags, structured data, sitemaps and robots rules, rather than the words on the page or the links pointing to it.",
     keyPoints: [
@@ -858,7 +858,7 @@ export const seoAnswers: AnswerPage[] = [
       },
       {
         q: "Does page speed affect Google rankings?",
-        a: "Page experience, including Core Web Vitals, is one of many signals Google uses, but relevance matters far more. Speed usually matters most when it is poor enough to frustrate visitors and hurt conversions.",
+        a: "Core Web Vitals are used by Google’s ranking systems, along with other signs of a good page experience, but relevance matters far more. Speed usually matters most when it is poor enough to frustrate visitors and hurt conversions.",
       },
       {
         q: "How often should you run a technical SEO audit?",

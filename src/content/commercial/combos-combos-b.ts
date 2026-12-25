@@ -13,12 +13,12 @@ export const combosB: ComboPage[] = [
     metaDescription:
       "PPC for law firms: Google Ads and Local Services Ads that bid on signed cases from intake, with every ad checked against your state bar’s advertising rules.",
     primaryQuery: "law firm ppc",
-    updated: "2026-12-17",
+    updated: "2026-12-24",
     lead:
       "Someone who needs a lawyer tonight calls one of the first firms they see. In legal search, the contest is decided after the click: who answers, who clears conflicts quickly, and who signs the case.",
     angle: [
       "Legal clicks are among the most expensive in search, and most of them never become a matter. Callers need a practice area the firm doesn’t handle, live in another state, or are existing clients asking about a hearing date. An account that bids on calls or form fills learns to buy more of all of them. The correction lives in intake: each paid inquiry carries its click identifier from the first call, through the conflict check and the consultation, to the signed engagement, which goes back to Google Ads as an offline conversion holding only the click, the stage and a fee value. Nothing about the matter leaves the firm.",
-      "Every ad is lawyer advertising, so every headline answers to the rules of each state where the firm’s lawyers are licensed. Most states, following the ABA Model Rules, prohibit misleading claims; many restrict “expert” and “specialist” to certified lawyers and limit how past results may be described, and some, Florida and Texas among them, require many advertisements to be filed with the bar for review. The platforms add their own layer. Local Services Ads verify bar licenses and run background checks before a firm can appear, and Meta’s personal attributes policy rules out ads that tell the viewer they have been arrested or injured.",
+      "Every ad is lawyer advertising, so every headline answers to the rules of each state where the firm’s lawyers are licensed. Most states, following the ABA Model Rules, prohibit misleading claims; many restrict “expert” and “specialist” to certified lawyers and limit how past results may be described, and some, Florida and Texas among them, require many advertisements to be filed with the bar for review, although Florida has exempted text-only search ads from filing since October 2026. The platforms add their own layer. Local Services Ads check the bar license of each lawyer in the practice advertised and verify the owner’s identity before a firm can appear, and Meta’s personal attributes policy rules out ads that tell the viewer they have been arrested or injured.",
     ],
     priorities: [
       {
@@ -29,7 +29,7 @@ export const combosB: ComboPage[] = [
       {
         title: "Campaigns by practice and urgency",
         detail:
-          "A DUI arrest at two in the morning and an estate plan someone has postponed for a year don’t share a budget. Each practice gets its own campaign, landing page and schedule, and call ads run only while a person or a trained answering service picks up.",
+          "A DUI arrest at two in the morning and an estate plan someone has postponed for a year don’t share a budget. Each practice gets its own campaign, landing page and schedule, and search ads show the phone number, through a call asset, only while a person or a trained answering service picks up.",
       },
       {
         title: "Ad copy reviewed against the bar rules",
@@ -39,7 +39,7 @@ export const combosB: ComboPage[] = [
       {
         title: "Local Services Ads worked as a lead source",
         detail:
-          "Practice categories limited to the matters the firm takes, hours that match the intake desk, quick replies to message leads, and leads for other practices or other states disputed through the platform.",
+          "Practice categories limited to the matters the firm takes, service areas limited to where it is licensed, hours that match the intake desk, and quick replies to message leads. Google now issues credits automatically and no longer credits a lead for the wrong practice or the wrong area, so the settings have to keep those out.",
       },
     ],
     pitfalls: [
@@ -51,12 +51,12 @@ export const combosB: ComboPage[] = [
       {
         title: "Remarketing in sensitive practices",
         detail:
-          "Following someone across the web after they read a DUI, bankruptcy or divorce page announces their situation to anyone near their screen. Most firms do better without remarketing in those practices.",
+          "Following someone across the web after they read a DUI, bankruptcy or divorce page announces their situation to anyone near their screen. Google’s personalized advertising policy also bars remarketing lists in ads for criminal defense, bankruptcy and divorce services, so in those practices remarketing stays off.",
       },
       {
         title: "Paid calls that reach voicemail",
         detail:
-          "Arrests and accidents happen at night and on weekends. A call ad that rings out at those hours hands the case to the next firm on the page and still costs the click.",
+          "Arrests and accidents happen at night and on weekends. A call from an ad that rings out at those hours hands the case to the next firm on the page and still costs the click.",
       },
     ],
     measures: [
@@ -64,7 +64,7 @@ export const combosB: ComboPage[] = [
       "Signed matters by campaign, recorded in intake",
       "Paid inquiries that reach a consultation, from intake",
       "Answer rate on paid calls, nights and weekends included",
-      "Local Services Ads leads outside the practice, disputed and credited",
+      "Local Services Ads leads outside the practice or the service area, and what they cost",
     ],
     faqs: [
       {
@@ -92,11 +92,11 @@ export const combosB: ComboPage[] = [
     metaDescription:
       "Dental PPC judged on booked consults and accepted treatment: implant and emergency campaigns kept apart, tracking without health details, no retargeting.",
     primaryQuery: "dental ppc",
-    updated: "2026-12-17",
+    updated: "2026-12-24",
     lead:
       "A dental ad account runs two businesses at once. Emergencies and new patients book within the hour; implant and aligner cases take weeks of thought and a consultation before anyone says yes.",
     angle: [
-      "The second business carries the economics. One full-arch implant case can be worth more than years of a family’s checkups, and the searches behind it are costly and contested. Judging those campaigns on form fills rewards the cheapest leads; judging them on booked consultations, and then on treatment accepted in the practice management system, shows which searches bring patients who go ahead. Emergency campaigns work to a different clock: call ads, a tight radius around the office, and a schedule that matches when the front desk can still fit someone in today.",
+      "The second business carries the economics. One full-arch implant case can be worth more than years of a family’s checkups, and the searches behind it are costly and contested. Judging those campaigns on form fills rewards the cheapest leads; judging them on booked consultations, and then on treatment accepted in the practice management system, shows which searches bring patients who go ahead. Emergency campaigns work to a different clock: search ads with call assets, a tight radius around the office, and a schedule that matches when the front desk can still fit someone in today.",
       "Tracking is where dental advertising most often goes wrong. HHS has warned that pixels on booking pages, forms and patient portals can pass protected health information to ad platforms, and although a federal court vacated part of that guidance in 2024, what a patient types into a booking form is still protected. Google’s personalized ads policy restricts targeting on health, and Meta limits the events some health advertisers can share and optimize toward. The setup we propose, for your counsel to approve, is a minimal signal sent from the server (a consultation was booked, with no reason for the visit) and no retargeting by treatment page. Ad copy answers to the state dental board, whose rules decide who may advertise as a specialist.",
     ],
     priorities: [
@@ -125,7 +125,7 @@ export const combosB: ComboPage[] = [
       {
         title: "Retargeting by treatment page",
         detail:
-          "A list built from visitors to the implant or sedation page follows people across the web on the strength of a health interest. It sits badly with platform policy and with patients, and the practice gains little from it.",
+          "A list built from visitors to the implant or sedation page follows people across the web on the strength of a health interest. Google’s personalized advertising policy bars remarketing lists in ads for surgical procedures, patients dislike being followed, and the practice would gain little from one.",
       },
       {
         title: "Coupon offers that fill the form queue",
@@ -141,7 +141,7 @@ export const combosB: ComboPage[] = [
     measures: [
       "Cost per booked consult, by treatment",
       "Paid patients who accept treatment at the consult appointment",
-      "Same-day new-patient appointments from call ads",
+      "Same-day new-patient appointments from calls on search ads",
       "Answer rate on paid calls during office hours",
       "Ad disapprovals and health-policy limits",
     ],
@@ -327,12 +327,12 @@ export const combosB: ComboPage[] = [
     metaDescription:
       "Real estate website design for brokerages and teams: IDX search within MLS rules, neighborhood pages written for fair housing, and leads sent to your CRM.",
     primaryQuery: "real estate website design",
-    updated: "2026-12-17",
+    updated: "2026-12-24",
     lead:
       "Buyers already carry Zillow, Realtor.com and Redfin in their pockets. A brokerage site earns a visit by knowing the local market better than a portal can, and by getting every inquiry to an agent while it is still warm.",
     angle: [
       "Listing search is expected, and its rules come from the MLS. An IDX feed may only show listings the way the MLS’s display rules allow: the listing brokerage credited on each one, data refreshed as the MLS requires, some fields and sold information held back where the rules say so. Within those limits, the design work is a search that stays quick on a phone despite heavy photos and maps, saved searches and alerts that bring buyers back, and listing pages served as real pages a search engine can read instead of a framed widget.",
-      "Everything written about a neighborhood falls under the Fair Housing Act. Describing who an area suits, such as young families or professionals, or calling a street safe, can read as steering buyers toward or away from protected groups, and HUD has pursued advertising that states a preference. Neighborhood pages describe the place itself (parks, commute times, recent sales, school boundaries linked to the district’s own lookup), carry the Equal Housing Opportunity logo, and get the same review a listing ad would. When the site’s campaigns run on Meta, they run in the housing special ad category, which removes age, gender and ZIP code targeting.",
+      "Everything written about a neighborhood falls under the Fair Housing Act. Describing who an area suits, such as young families or professionals, can read as steering buyers toward or away from protected groups, and HUD has pursued advertising that states a preference. HUD said in April 2026 that sharing crime data is not a violation by itself, but state law can be stricter, so opinions about safety stay off the page. Neighborhood pages describe the place itself (parks, commute times, recent sales, school boundaries linked to the district’s own lookup), carry the Equal Housing Opportunity logo, and get the same review a listing ad would. When the site’s campaigns run on Meta, they run in the housing special ad category, which removes age, gender and ZIP code targeting.",
     ],
     priorities: [
       {
@@ -387,7 +387,7 @@ export const combosB: ComboPage[] = [
       },
       {
         q: "Can we write about local schools?",
-        a: "You can link to official sources, such as the district’s boundary lookup and the state’s published school reports, and state facts like which district serves an address. Ranking or characterizing schools invites the kind of steering the fair housing rules forbid.",
+        a: "You can link to official sources, such as the district’s boundary lookup and the state’s published school reports, and state facts like which district serves an address. HUD said in April 2026 that discussing school quality does not by itself violate the Fair Housing Act, but state law can be stricter, and a comment on schools that reads as a comment on who lives there can still be used as evidence of discrimination.",
       },
       {
         q: "Do we need our own site if we pay for portal leads?",
@@ -395,7 +395,7 @@ export const combosB: ComboPage[] = [
       },
       {
         q: "Which CRM can the site send leads to?",
-        a: "Most real estate CRMs, including Follow Up Boss, Lofty and kvCORE, accept leads through an API or by email parsing. The connection carries the listings viewed and the search criteria, not only a name and number.",
+        a: "Most real estate CRMs, including Follow Up Boss, Lofty and BoldTrail (formerly kvCORE), accept leads through an API or by email parsing. The connection carries the listings viewed and the search criteria, not only a name and number.",
       },
     ],
   },
