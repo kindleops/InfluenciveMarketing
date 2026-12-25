@@ -503,6 +503,7 @@ header.open[data-concept] {
 }
 .what dd {
   margin: 0.15rem 0 0;
+  text-wrap: balance;
 }
 @media (min-width: 53.75em) {
   .what {

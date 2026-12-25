@@ -209,7 +209,7 @@
 }
 
 /* ---- Choices: lines of type, and the bead that drops into one of them ----- */
-.choices {
+:where(.choices) {
   min-width: 0;
   margin: 0;
   padding: 0;

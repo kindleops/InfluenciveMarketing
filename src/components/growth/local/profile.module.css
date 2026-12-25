@@ -316,8 +316,8 @@
   display: grid;
   place-items: center;
   flex: none;
-  width: 14px;
-  height: 14px;
+  width: 16px;
+  height: 16px;
   border-radius: 50%;
   border: 1px solid #9aa0a6;
   font-size: 12px;
@@ -330,7 +330,6 @@
   border-color: #188038;
   background: #188038;
   color: #fff;
-  font-size: 9px;
 }
 
 @media (max-width: 1159px) {

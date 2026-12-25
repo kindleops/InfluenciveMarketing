@@ -741,7 +741,7 @@
   .acts {
     margin-top: 0.4rem;
   }
-  .acts > * {
+  .acts.acts > * {
     flex: 1;
     padding-inline: 0.5rem;
     font-size: 0.875rem;
@@ -789,7 +789,7 @@
     display: none;
   }
   /* Five words in two rows of one groove; each carries its own bead. */
-  .segments {
+  .segments.segments {
     display: grid;
     grid-template-columns: repeat(6, minmax(0, 1fr));
     width: 100%;

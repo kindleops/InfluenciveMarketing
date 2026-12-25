@@ -1050,6 +1050,86 @@
   text-wrap: pretty;
 }
 
+/* ---- What waits behind its heading in a hand -------------------------------- */
+.behind {
+  position: relative;
+}
+.behind > button {
+  display: none;
+}
+@media (max-width: 43.6875em) and (scripting: enabled) {
+  .waits {
+    padding-block: 0;
+  }
+  .waits:has([data-open]) {
+    padding-bottom: var(--room-tight);
+  }
+  /* Closed, both rows lie on the night of the month above them; opening the first one turns its light on. */
+  .waits:not(:has([data-open])) {
+    --ground: #08080b;
+    --ink: #f4f3f8;
+    --ink-3: rgb(236 234 246 / 0.62);
+    --line: rgb(236 234 246 / 0.14);
+    --focus: #cfd2ff;
+  }
+  .waits:not(:has([data-open])) .behind {
+    border-top: 1px solid var(--line);
+  }
+  .behind {
+    display: flex;
+    align-items: center;
+    min-height: 72px;
+  }
+  .falloff .behind h3,
+  .behind h3 {
+    max-width: none;
+    padding-right: 2.5rem;
+    font-size: var(--t-title);
+    font-weight: 510;
+    line-height: 1.12;
+    letter-spacing: -0.028em;
+  }
+  .behind > button {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    cursor: pointer;
+  }
+  .behind svg {
+    flex: none;
+    width: 14px;
+    height: 14px;
+    color: var(--ink-3);
+    transition: transform var(--m-interface) var(--e-settle);
+  }
+  [data-open] .behind svg {
+    transform: rotate(45deg);
+  }
+  .waits > .repliesGrid {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+  }
+  .repliesGrid > div {
+    display: contents;
+  }
+  .repliesGrid .sub {
+    margin: 0.25rem 0 1.5rem;
+  }
+  .repliesGrid figure,
+  .repliesGrid .thread {
+    order: 1;
+  }
+  .repliesGrid:not([data-open]) > figure,
+  .repliesGrid:not([data-open]) :is(.sub, .thread),
+  .falloff > div:not([data-open]) > :is(.far, .pay) {
+    display: none;
+  }
+}
+
 /* ---- Narrower -------------------------------------------------------------- */
 @media (min-width: 1181px) and (max-width: 1360px) {
   .places label {

@@ -3,6 +3,7 @@
 import { useState, type CSSProperties } from "react";
 import c from "@/components/optic/controls.module.css";
 import o from "@/components/optic/optic.module.css";
+import { Behind } from "./Behind";
 import { place as fit, PLACES } from "./model";
 import { Crop } from "./parts";
 import type { Answer, Frames, Shoot } from "./types";
@@ -20,8 +21,9 @@ export function Replies({ shoot, frames }: { shoot: Shoot; frames: Frames }) {
   const x = shoot.setups.find((y) => y.key === key)!;
   const post = x.posts[job]!;
   const [chose, setChose] = useState<Answer[]>(list.map((r) => r.best));
+  const [open, setOpen] = useState(false);
   return (
-      <div className={`${o.wrap} ${s.repliesGrid}`}>
+      <div className={`${o.wrap} ${s.repliesGrid}`} data-open={open || undefined}>
         <figure>
           <span className={s.pinned} style={{ aspectRatio: "4 / 5" }}>
             <span className={s.whole} style={{ aspectRatio: "4 / 5" }}>
@@ -33,7 +35,7 @@ export function Replies({ shoot, frames }: { shoot: Shoot; frames: Frames }) {
           </figcaption>
         </figure>
         <div>
-          <h3 className={o.headline}>Then people answer back</h3>
+          <Behind id="replies-title" title="Then people answer back" className={o.headline} open={open} onTurn={() => setOpen(!open)} />
           <p className={`${o.lede} ${s.sub}`}>Three comments under one post, and what each way of handling them does.</p>
           <ol className={s.thread} role="list">
             {list.map((r, i) => (

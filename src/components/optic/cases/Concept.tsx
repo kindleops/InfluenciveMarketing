@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { keepWhole } from "@/components/decisions/page/words";
 import { WORK_KIND, type WorkItem } from "@/content/work";
 import { Close, Optic, Room, type Ground } from "../Optic";
 import o from "../optic.module.css";
@@ -106,7 +107,7 @@ export function Concept({ item }: { item: WorkItem }) {
             The challenge
           </h2>
           <div className={s.what}>
-            <p className={cx(o.title, s.challenge)}>{item.challenge}</p>
+            <p className={cx(o.title, s.challenge)}>{keepWhole(item.challenge)}</p>
             <dl>
               <div>
                 <dt>Who it is for</dt>

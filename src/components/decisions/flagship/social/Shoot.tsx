@@ -45,10 +45,10 @@ export function SocialShoot({ industry }: { industry?: string }) {
           </header>
         }
       />
-      <Room as="div" tight ground="porcelain" id="replies">
+      <Room as="div" tight ground="porcelain" id="replies" className={s.waits}>
         <Replies shoot={shoot} frames={frames} />
       </Room>
-      <Room as="div" tight id="reach" className={s.falloff}>
+      <Room as="div" tight id="reach" className={`${s.falloff} ${s.waits}`}>
         <Falloff shoot={shoot} />
       </Room>
     </section>

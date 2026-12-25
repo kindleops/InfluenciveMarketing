@@ -5,5 +5,5 @@
  */
 export const DETAILS: Record<string, { alt: string; at?: string }> = {
   ecommerce: { alt: "The Hollowfield packing slip against its carton: Tide vase, $68.00, bin A-04-4, ground service, 3 to 5 days.", at: "40% 40%" },
-  healthcare: { alt: "The intake form, close. Who may read this? The front desk is ticked in peach, and the box for an ad platform is empty.", at: "40% 60%" },
+  healthcare: { alt: "The intake form from the patient’s side. The front desk is ticked in peach, and the pen rests beside the empty box for an ad platform.", at: "36% 50%" },
 };

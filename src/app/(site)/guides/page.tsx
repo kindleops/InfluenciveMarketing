@@ -46,7 +46,7 @@ export default function GuidesHub() {
     <ReadingPage>
       <JsonLd data={collectionLd({ name: "Guides", description: lead, path: "/guides", items: published.guides.map((g) => ({ name: g.title, path: `/guides/${g.slug}` })) })} />
       <JsonLd data={breadcrumbLd(trail)} />
-      <Contents trail={trail} title="Guides to SEO, landing pages, attribution and choosing an agency" about={[lead]} meta={[`${guides.length} guides`, ...(updated ? [`Updated ${fmtDate(updated)}`] : [])]} groups={groups} />
+      <Contents trail={trail} title="Guides to SEO, landing pages and attribution" about={[lead]} meta={[`${guides.length} guides`, ...(updated ? [`Updated ${fmtDate(updated)}`] : [])]} groups={groups} />
       {first && (
         <Extract from={first}>{plateFor("guide", first.slug, true)}</Extract>
       )}

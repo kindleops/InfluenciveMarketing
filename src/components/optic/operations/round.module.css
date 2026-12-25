@@ -49,7 +49,7 @@
 .face text {
   fill: var(--ink-2);
   font-family: var(--font-sans);
-  font-size: 11.5px;
+  font-size: 12px;
   letter-spacing: -0.01em;
 }
 .tick {
