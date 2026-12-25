@@ -4,6 +4,7 @@ import { Opening } from "./Opening";
 import { ServicePage } from "./ServicePage";
 import { Watch } from "./Watch";
 import { serviceTrail, startHref } from "./service";
+import type { Photograph } from "./stills";
 
 /*
  * A service whose way in is a photographed object: the object, then the
@@ -17,7 +18,7 @@ type Props = {
   h1: string;
   lead: string;
   aside: { label: string; href: string };
-  still?: { id: string; alt: string; light: "night" | "morning"; place?: "middle" | "low" | "high"; measure?: number; note?: ReactNode; over?: ReactNode };
+  still?: Photograph & { place?: "middle" | "low" | "high"; measure?: number; note?: ReactNode; over?: ReactNode };
   /** The heading over the film, once the photograph has taken the first screen. */
   watch: { title: string; lead?: string; run?: "left" | "right" | "both" };
   /** The film. It keeps its #demo anchor. */
@@ -32,7 +33,7 @@ type Props = {
 export function DisciplinePage({ slug, h1, lead, aside, still, watch, demo, children, ...page }: Props) {
   const way = { title: h1, lead, aside, href: startHref(slug), trail: serviceTrail(slug) };
   return (
-    <ServicePage slug={slug} {...page} opening={still ? <Opening {...way} {...still} still={still.id} id="page-title" /> : <FilmOpening {...way}>{demo}</FilmOpening>}>
+    <ServicePage slug={slug} {...page} opening={still ? <Opening {...way} {...still} id="page-title" /> : <FilmOpening {...way}>{demo}</FilmOpening>}>
       {still && (
         <Watch {...watch} ground={still.light === "night" ? "porcelain" : "void"}>
           {demo}

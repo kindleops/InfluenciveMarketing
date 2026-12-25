@@ -6,9 +6,9 @@ import { Opening } from "@/components/optic/Opening";
 import { ServicePage } from "@/components/optic/ServicePage";
 import o from "@/components/optic/optic.module.css";
 import { serviceTrail, startHref } from "@/components/optic/service";
+import { photograph } from "@/components/optic/stills";
 import { serviceBySlug } from "@/seo/registry";
 import { Handed, type Piece } from "./Handed";
-import { shot } from "./shot";
 import { Web } from "./Web";
 import k from "./kit.module.css";
 import s from "./webpage.module.css";
@@ -202,17 +202,16 @@ export function WebDesignPage() {
   if (!p) notFound();
   const title = p.hero.title.join(" ");
   const aside = { label: "What you are handed", href: "#included" };
+  const photo = photograph("web-design-caret");
   return (
     <ServicePage
       slug={SLUG}
       reading={PLAN}
       close={{ title: "What can’t you change today?", lead: "Send the address of your site and the change you have been waiting on. We reply with why it is hard and what we would do.", sun: 76 }}
       opening={
-        shot("web-design-caret") ? (
+        photo ? (
           <Opening
-            still="web-design-caret"
-            alt='The words "Good tools, kept" pressed deep into heavy cotton paper, and after the last letter a thin upright bar of light, the text cursor, that rakes across them.'
-            light="night"
+            {...photo}
             className={s.way}
             measure={9}
             title={title}

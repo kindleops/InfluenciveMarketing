@@ -3,6 +3,7 @@ import { AgentDemo } from "@/components/bench/eng/agents/Demo";
 import { DisciplinePage } from "@/components/optic/DisciplinePage";
 import { Room } from "@/components/optic/Optic";
 import o from "@/components/optic/optic.module.css";
+import { photograph } from "@/components/optic/stills";
 import { Agents } from "./Agents";
 import s from "./page.module.css";
 
@@ -22,12 +23,14 @@ const TERMS: { name: string; area: string; text: string; items: string }[] = [
 ];
 
 export function AgentsPage() {
+  const photo = photograph("agent-badge");
   return (
     <DisciplinePage
       slug="ai-agent-development"
       h1="Agents that finish, and know when to stop"
       lead="Real work through your own tools, and a person on anything irreversible."
       aside={{ label: "Set the limits", href: "#limits" }}
+      still={photo && { ...photo, measure: 10 }}
       watch={{ title: "One refund, start to finish", lead: "A customer writes in. The agent reads the order and the policy, prepares the refund, and stops where a person has to sign." }}
       demo={<AgentDemo />}
       close={{ title: "Which job would you give it?", lead: "Tell us the task. We reply with whether an agent is the right tool, and what it would need to be trusted.", sun: 74 }}

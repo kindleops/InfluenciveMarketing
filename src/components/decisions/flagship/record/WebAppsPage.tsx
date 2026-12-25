@@ -3,7 +3,7 @@ import { WebAppDemo } from "@/components/bench/eng/webapp/Demo";
 import { DisciplinePage } from "@/components/optic/DisciplinePage";
 import { Room } from "@/components/optic/Optic";
 import o from "@/components/optic/optic.module.css";
-import { shot } from "../web/shot";
+import { photograph } from "@/components/optic/stills";
 import { WebApps } from "./WebApps";
 import s from "./page.module.css";
 
@@ -22,6 +22,7 @@ const STAGES: { title: string; text: string; keep: string }[] = [
 ];
 
 export function WebAppsPage() {
+  const photo = photograph("web-app-dock");
   return (
     <DisciplinePage
       className={s.page}
@@ -29,16 +30,7 @@ export function WebAppsPage() {
       h1="Software your team owns long after it ships"
       lead="Portals, SaaS products and internal tools, built front end to back end, shipped in small reviewed changes, and handed over complete."
       aside={{ label: "The handover", href: "#handover" }}
-      still={
-        shot("web-app-dock")
-          ? {
-              id: "web-app-dock",
-              alt: "A freight dock at dusk: a dark corrugated wall with the numeral 3 painted taller than a person, a loading door standing open on lit boxes, and beside it a screen that reads HF-20967, Door 3.",
-              light: "night",
-              measure: 9,
-            }
-          : undefined
-      }
+      still={photo && { ...photo, measure: 9 }}
       watch={{ title: "One change, on its way to your users", lead: "A pull request is checked, seen in a preview and shipped, and anyone on your team can follow it." }}
       demo={
         <div className={s.big}>

@@ -25,13 +25,29 @@ const SERIES: Record<string, Omit<Photograph, "still">> = {
     light: "night",
     alt: "A freight dock at dusk after rain: a dark corrugated wall with huge painted numerals, door 3 rolled up on warm light and stacked pallets, a wall display beside it, all of it mirrored in the wet yard.",
   },
+  "web-design-caret": {
+    light: "night",
+    alt: "The words “Good tools, kept” pressed deep into heavy cotton paper, and after the last letter a thin upright bar of light, the text cursor, that rakes across them.",
+  },
+  "frontend-button": {
+    light: "morning",
+    alt: "A single button as large as a table, in low morning sun: a glazed porcelain pill with “Check dates” inlaid in black, a slim peach collar around its foot, its long indigo shadow falling to the right.",
+  },
+  "agent-badge": {
+    light: "night",
+    alt: "A clear badge on a lavender lanyard, as an employee would wear it: Support agent, Quarrow Outfitters. Decides alone: refunds up to $150. On a peach strip, asks a person first: refunds over $150.",
+  },
+  "build-joint": {
+    light: "night",
+    alt: "Three machined parts of a joint a moment before they close, each with its name engraved: Interface in steel, API in pale oak, Data in steel. Warm light stands in the gap between the first two.",
+  },
 };
 
 /** Both frames of a picture are there. Read while the page is built. */
 const taken = (id: string) => ["wide", "tall"].every((frame) => existsSync(path.join(/* turbopackIgnore: true */ process.cwd(), "public/optic/still", `${id}-${frame}.avif`)));
 
-/** A picture of the series, once it is taken and described. */
-export const photograph = (id: string | undefined): Photograph | undefined => (id && SERIES[id] && taken(id) ? { still: id, ...SERIES[id] } : undefined);
+/** A picture of the series, once it is taken and described. "states" are the further frames a page lays over it. */
+export const photograph = (id: string | undefined, ...states: string[]): Photograph | undefined => (id && SERIES[id] && [id, ...states.map((x) => `${id}-${x}`)].every(taken) ? { still: id, ...SERIES[id] } : undefined);
 
 /** The object of a comparison, an alternative, a situation or a solution: each page has its own. */
 export const decisionStill = (kind: "compare" | "alternatives" | "case" | "solution", slug: string) => photograph(`${kind}-${slug}`);

@@ -3,7 +3,7 @@ import { FrontendDemo } from "@/components/bench/eng/frontend/Demo";
 import { DisciplinePage } from "@/components/optic/DisciplinePage";
 import { Room } from "@/components/optic/Optic";
 import o from "@/components/optic/optic.module.css";
-import { shot } from "../web/shot";
+import { photograph } from "@/components/optic/stills";
 import { Frontend } from "./Frontend";
 import { Pressed } from "./Pressed";
 import s from "./page.module.css";
@@ -33,6 +33,7 @@ const AREAS = [
 ];
 
 export function FrontendPage() {
+  const photo = photograph("frontend-button", "pressed", "focus", "pressed-focus");
   return (
     <DisciplinePage
       className={s.page}
@@ -40,18 +41,7 @@ export function FrontendPage() {
       h1="Fast interfaces that are easy to change later"
       lead="React, Next.js and TypeScript: a shared component system, pages that load fast on ordinary phones, and screens that work with a keyboard."
       aside={{ label: "Take it apart", href: "#viewport" }}
-      still={
-        shot("frontend-button", "frontend-button-pressed", "frontend-button-focus", "frontend-button-pressed-focus")
-          ? {
-              id: "frontend-button",
-              alt: 'A single button as large as a table, in low morning sun: a glazed porcelain pill with "Check dates" inlaid in black, a slim peach collar around its foot, its long indigo shadow falling to the right.',
-              light: "morning",
-              place: "high",
-              measure: 10,
-              over: <Pressed />,
-            }
-          : undefined
-      }
+      still={photo && { ...photo, place: "high", measure: 10, over: <Pressed /> }}
       watch={{
         title: "Every state, budget and key press, checked",
         lead: "A component in all its states, a pull request held to its speed limits, and an audit fixed while the keyboard walks the form.",
