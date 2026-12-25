@@ -351,3 +351,10 @@
     --dot: min(27px, 100%);
   }
 }
+/* On the narrowest phones each part of the profile stands under its name. */
+@container scene (max-width: 340px) {
+  .pRow {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 4px;
+  }
+}

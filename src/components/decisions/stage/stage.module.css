@@ -54,9 +54,11 @@
     --st-h: 596px;
   }
 }
+/* In a hand the film is most of a screen: a chart keeps its height, a list its rows. */
 @media (max-width: 720px) {
   .stage {
     --z: 1.1;
+    --st-h: 560px;
     --step: 0px;
   }
 }
@@ -454,9 +456,6 @@
   }
 }
 @media (max-width: 360px) {
-  .stage {
-    --st-h: 440px;
-  }
   .stage:has([data-comments]) {
     --st-h: 640px;
   }

@@ -60,8 +60,9 @@ function Snippet({ color }: { color: string }) {
 function Signup({ card, color }: { card: boolean; color: string }) {
   const fields = card ? 4 : 3;
   return (
-    <svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true" width="100%" height="100%">
-      <rect width="320" height="200" fill={card ? "#ece9ea" : "#e8ecea"} />
+    // The form is whole in a frame of any shape; its ground runs on past it.
+    <svg viewBox="76 0 168 200" preserveAspectRatio="xMidYMid meet" aria-hidden="true" width="100%" height="100%">
+      <rect x="-300" y="-300" width="920" height="800" fill={card ? "#ece9ea" : "#e8ecea"} />
       <rect x="86" y="16" width="148" height="176" rx="10" fill="#fbfbfa" stroke="#d9d6d7" />
       <rect x="102" y="30" width="72" height="8" rx="4" fill="#2a2c31" opacity="0.8" />
       {Array.from({ length: fields }, (_, i) => {

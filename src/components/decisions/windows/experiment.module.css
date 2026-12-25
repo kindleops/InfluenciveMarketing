@@ -332,3 +332,16 @@
     gap: 8px;
   }
 }
+/* A film without a card under it is a little lower: five steps and what they show still fit. */
+@container scene (max-width: 760px) and (min-height: 540px) and (max-height: 579px) {
+  .steps {
+    gap: 4px;
+  }
+  .step {
+    gap: 4px 12px;
+    padding-block: 7px;
+  }
+  .bar {
+    height: 9px;
+  }
+}

@@ -102,10 +102,12 @@ export function Record({
                   <Icon name={t.icon} size={13} />
                 </span>
                 <span className={s.itemText}>
-                  <span className={s.itemHead}>
+                  <span className={s.itemHead} data-tagged={t.tag ? "" : undefined}>
                     <span className={s.itemTitle}>{t.title}</span>
-                    {t.tag && <Status tone={t.tone ?? "info"}>{t.tag}</Status>}
-                    <span className={s.when}>{t.when}</span>
+                    <span className={s.itemMeta}>
+                      {t.tag && <Status tone={t.tone ?? "info"}>{t.tag}</Status>}
+                      <span className={s.when}>{t.when}</span>
+                    </span>
                   </span>
                   {t.body && <span className={s.itemBody}>{t.body}</span>}
                 </span>

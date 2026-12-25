@@ -237,7 +237,7 @@
   }
 }
 /* A tall phone window has room for the rest of the board: the later columns go under the first two. */
-@container scene (max-width: 600px) and (min-height: 540px) {
+@container scene (max-width: 600px) and (min-height: 460px) {
   .cols {
     grid-auto-rows: auto;
   }
