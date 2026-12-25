@@ -1,8 +1,7 @@
 # Chapters
 
-The section under the hero on a `/services/<service>/<industry>` page: the block's title, three chapters, then
-"What we measure" (the page's `measures`, as rows). A page with an entry in `CHAPTERS` shows chapters; a page
-without one keeps the old prose and measure chart, so pages convert in batches.
+The section under the film on a `/services/<service>/<industry>` page: the block's title, three chapters, then
+"What we measure" (the page's `measures`, as rows). `components/decisions/chapters` draws it.
 
 ## Adding a batch
 
@@ -15,7 +14,7 @@ without one keeps the old prose and measure chart, so pages convert in batches.
 
 | Field    | Rule                                                                                       |
 | -------- | ------------------------------------------------------------------------------------------ |
-| `kicker` | 1–3 words beside the number: "The long decision".                                          |
+| `kicker` | 1–3 words that open the paragraph: "The long decision".                                    |
 | `title`  | The h3. Under 10 words, specific to this service in this industry. No closing period.      |
 | `body`   | One or two paragraphs, 40–90 words in all.                                                 |
 | `visual` | One of the types below. The three chapters on a page use three different types.            |
@@ -26,8 +25,11 @@ industry's own artifacts, not a generic diagram.
 
 ## Visual types
 
-Every type sits in a dark glass panel with a window bar (its title, optional meta, and an "Example" chip). All
-text is server-rendered. Inline `Run`s: a plain string, `{ del }` struck, `{ ins }` inserted, `{ hi, n }`
+Each type is a piece of printed matter on the page's porcelain, drawn as the thing it would be: `journey` a
+timetable, `compare` a proof with a red pencil, `rulebook` a posted sheet, `annotate` a page with notes in its
+margin, `route` lines that meet and part, `map` a town plan, `thread` a script, `query` the question set large,
+`ledger` a page of an account book, `layers` plates of glass. No panel, no window bar. One line under the three
+says they are examples. All text is server-rendered. Inline `Run`s: a plain string, `{ del }` struck, `{ ins }` inserted, `{ hi, n }`
 highlighted (n points to an `annotate` note).
 
 | Type       | Fields                                                                                                   | Suits                                                                    |
