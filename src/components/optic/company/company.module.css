@@ -23,13 +23,6 @@
   }
 }
 
-/* A tablet on its side: the picture stands beside the words, not under the screen's edge. */
-@media (min-width: 53.75em) and (max-width: 69.9375em) and (min-height: 32.0625em) and (orientation: landscape) {
-  .open > div:first-child {
-    margin-top: -25rem;
-  }
-}
-
 /* The approach: two lines that end before the drawers begin. */
 .part {
   white-space: nowrap;
@@ -39,7 +32,12 @@
     font-size: calc(10.8vw * var(--loose, 1));
   }
 }
-/* A phone on its side: the title keeps to its half. */
+/* A tablet or a phone on its side: the title keeps to its half. */
+@media (min-width: 53.75em) and (max-width: 69.9375em) and (orientation: landscape) {
+  .chest h1 {
+    font-size: calc(5.4vw * var(--loose, 1));
+  }
+}
 @media (max-width: 69.9375em) and (orientation: landscape) and (max-height: 32em) {
   .chest h1 {
     font-size: calc(4.6vw * var(--loose, 1));

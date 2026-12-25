@@ -187,6 +187,29 @@
     grid-area: 1 / 2;
     aspect-ratio: auto;
     margin-top: 0;
+    mask-image: linear-gradient(to right, transparent, #000 32%);
+  }
+}
+/* A tablet on its side: the tall frame stands at the right, as high as the screen, and runs out under the words. */
+@media (min-width: 53.75em) and (max-width: 69.9375em) and (min-height: 32.0625em) and (orientation: landscape) {
+  .opening {
+    grid-template: minmax(min(100svh, 50rem), auto) / minmax(0, 1fr);
+  }
+  .scene {
+    grid-area: 1 / 1;
+    aspect-ratio: auto;
+    margin: 0 0 0 40%;
+    mask-image: linear-gradient(to right, transparent, #000 36%);
+  }
+  .words {
+    justify-content: center;
+    padding-bottom: 3rem;
+  }
+  .words > .title {
+    max-width: 45vw !important;
+  }
+  .words > .lead {
+    max-width: min(38vw, 21em);
   }
 }
 @media (forced-colors: active) {

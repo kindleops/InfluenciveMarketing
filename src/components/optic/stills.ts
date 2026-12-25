@@ -132,19 +132,19 @@ const SERIES: Record<string, Omit<Photograph, "still">> = {
   },
   "alternatives-diy-website-builders": {
     light: "night",
-    alt: "",
+    alt: "The upper left part of a round porcelain selector dial, its black pointer resting between the engraved words “Stay” and “Theme”.",
   },
   "alternatives-freelance-marketplaces": {
     light: "night",
-    alt: "",
+    alt: "The thick glazed rim of a porcelain selector dial at eye level, its black pointer resting between the engraved words “Network” and “Specialist”.",
   },
   "alternatives-in-house-marketing-team": {
     light: "night",
-    alt: "",
+    alt: "A black pointer knob on a white porcelain dial, seen low and close, resting between the engraved words “Senior hire” and “Fractional”.",
   },
   "alternatives-traditional-marketing-agency": {
     light: "night",
-    alt: "",
+    alt: "A round porcelain selector dial seen from above, its black pointer between the engraved words “Specialist” and “Fractional”.",
   },
   "case-organic-traffic-drop": {
     light: "night",
