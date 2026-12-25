@@ -64,9 +64,7 @@
   background: var(--warn-bg);
 }
 .sLabel {
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  line-height: 1.3;
 }
 .bars {
   display: grid;
@@ -136,15 +134,19 @@
 .tState > * {
   grid-area: 1 / 1;
 }
+/* The two names share a line, however long one of them is, so the two pictures are one size. */
 .variants {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 10px;
+  grid-template-rows: auto minmax(0, 1fr);
+  gap: 0 10px;
   min-height: 0;
 }
 .variant {
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  grid-row: span 2;
+  grid-template-rows: auto minmax(0, 1fr);
+  grid-template-rows: subgrid;
   padding: 8px;
   min-height: 0;
   overflow: hidden;
@@ -185,10 +187,8 @@
 }
 .rName {
   font-size: 0.75rem;
+  line-height: 1.3;
   color: var(--soft);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
 }
 .rTrack {
   position: relative;
@@ -235,6 +235,37 @@
   color: #33373e;
 }
 
+/* Beside the pictures the result has height: each range runs the width of its card, one under the other. */
+@container scene (min-width: 761px) or ((min-width: 661px) and (max-height: 539px)) {
+  .readout {
+    display: grid;
+    grid-template-rows: auto repeat(2, minmax(0, 1fr)) auto;
+  }
+  .rRow {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-content: center;
+    align-items: baseline;
+    gap: 8px 10px;
+    margin-top: 0;
+  }
+  .rVal {
+    grid-area: 1 / 2;
+    font-size: 1.0625rem;
+  }
+  .rTrack {
+    grid-area: 2 / 1 / auto / span 2;
+  }
+}
+/* On an upright tablet the result goes under the pictures, as it does in a hand. */
+@container scene (min-width: 661px) and (max-width: 760px) and (min-height: 540px) {
+  .tBody {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr) auto;
+  }
+  .rText {
+    margin-top: 12px;
+  }
+}
 @container scene (max-width: 660px) {
   .fBody {
     padding: 10px;
@@ -269,5 +300,48 @@
   .variants:has([data-map]) {
     grid-template-columns: minmax(0, 1fr);
     grid-template-rows: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .variants:has([data-map]) .variant {
+    grid-row: auto;
+    grid-template-rows: auto minmax(0, 1fr);
+  }
+}
+/* A tall window gives the steps their height, so the leak is seen as well as read. */
+@container scene (max-width: 760px) and (min-height: 540px) {
+  .steps {
+    gap: 8px;
+  }
+  .step {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 6px 12px;
+    padding: 9px 10px;
+  }
+  .bars {
+    grid-row: 2;
+    grid-column: 1 / -1;
+    gap: 4px;
+  }
+  .bar {
+    height: 11px;
+  }
+  .vals {
+    grid-row: 1;
+    grid-column: 2;
+    display: flex;
+    gap: 8px;
+  }
+}
+/* A film without a card under it is a little lower: five steps and what they show still fit. */
+@container scene (max-width: 760px) and (min-height: 540px) and (max-height: 579px) {
+  .steps {
+    gap: 4px;
+  }
+  .step {
+    gap: 4px 12px;
+    padding-block: 7px;
+  }
+  .bar {
+    height: 9px;
   }
 }

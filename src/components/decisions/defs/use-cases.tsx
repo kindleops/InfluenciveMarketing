@@ -42,14 +42,17 @@ export const USE_CASE_DEMOS: Record<string, Demo> = {
               { name: "Wave 1: beta users", cards: [
                 { title: "In-app note and walkthrough", owner: "Product", status: { text: "Sent" } },
                 { title: "Feedback calls, 12 users", owner: "Product", status: { text: "Done" } },
+                { title: "Fixes from the calls", owner: "Engineering", status: { text: "Done" }, more: true },
               ] },
               { name: "Wave 2: all users", cards: [
                 { title: "Email and push", owner: "Lifecycle", status: { text: "Scheduled", tone: "info" }, change: { at: 1500, text: "Sent" } },
+                { title: "Banner for homes with solar", owner: "Product", status: { text: "Live", tone: "good" }, more: true },
                 { title: "Help center article", owner: "Support", arrive: 1000, status: { text: "Published" } },
               ] },
               { name: "Wave 3: new buyers", cards: [
                 { title: "Installer partner kit", owner: "Partnerships", note: "After wave 2 numbers" },
                 { title: "Launch post and press", owner: "Comms", note: "Holds until adoption is clear" },
+                { title: "App store screenshots", owner: "Comms", note: "With the launch post", more: true },
               ] },
             ]}
             side={{ title: "Launch question", items: [{ k: "Not", v: "How loud?" }, { k: "But", v: "Who keeps using it?" }, { k: "Read at", v: "Week six" }] }}
@@ -85,7 +88,7 @@ export const USE_CASE_DEMOS: Record<string, Demo> = {
         key: "read",
         label: "Read",
         caption: "Who uses it, and why",
-        duration: 5200,
+        duration: 5900,
         view: (
           <Chat
             workspace="Ondrel"
@@ -98,7 +101,7 @@ export const USE_CASE_DEMOS: Record<string, Demo> = {
               { who: "Lifecycle", color: "#dde3f0", when: "9:20 AM", text: "Changing wave three’s email to lead with setting a window, not the forecast chart.", at: 2300, tag: { text: "Changed", tone: "good" } },
               { who: "Product lead", color: "#e4e2dc", when: "9:24 AM", text: "Agreed. Paid stays off until the window step holds.", at: 3300 },
             ]}
-            compose={{ text: "Shipping the new onboarding step to wave three", at: 3800 }}
+            compose={{ text: "Shipping the new onboarding step to wave three", at: 3900, who: "Engineer", color: "#d8dfe9", when: "9:27 AM" }}
           />
         ),
         aside: (
@@ -170,6 +173,7 @@ export const USE_CASE_DEMOS: Record<string, Demo> = {
                 { title: "Canonical tags", owner: "Developer", arrive: 1400, status: { text: "Pass", tone: "good" } },
                 { title: "Sitemap", owner: "Developer", arrive: 2000, status: { text: "Pass", tone: "good" } },
                 { title: "Analytics and purchase events", owner: "Analytics", status: { text: "Pass", tone: "good" } },
+                { title: "Forms and checkout", owner: "Developer", status: { text: "Pass", tone: "good" } },
               ] },
             ]}
             side={{ title: "Decision", items: [{ k: "Blocking issues", v: "0" }, { k: "Launch", v: "Approved" }, { k: "Rollback plan", v: "Written" }] }}
@@ -373,6 +377,7 @@ export const USE_CASE_DEMOS: Record<string, Demo> = {
         duration: 4200,
         view: (
           <Report
+            view="bars"
             scene="recover"
             app={{ name: "Search performance", mark: <Icon name="search" size={16} />, nav: ["Pages", "Queries", "Devices"] }}
             title="Recipes section after the fixes"
@@ -424,15 +429,18 @@ export const USE_CASE_DEMOS: Record<string, Demo> = {
             columns={[
               { name: "Running", cards: [
                 { title: "LinkedIn: HR tech founders", owner: "Paid media", note: "Stop if no signups by test end", status: { text: "Running", tone: "info" }, change: { at: 2100, text: "Stopped", tone: "bad" } },
+                { title: "Software review sites", owner: "Growth", note: "Stop if trials don’t go live", status: { text: "Running", tone: "info" }, more: true },
                 { title: "Developer docs search", owner: "Growth", status: { text: "Running", tone: "info" }, change: { at: 1500, text: "Earned it" }, leave: 2500 },
               ] },
               { name: "Scale", cards: [
                 { title: "Partner integrations listing", owner: "Partnerships", status: { text: "Scaling", tone: "good" } },
+                { title: "Referrals from accountants", owner: "Partnerships", status: { text: "Scaling", tone: "good" }, more: true },
                 { title: "Developer docs search", owner: "Growth", arrive: 2600, status: { text: "Scaling", tone: "good" } },
               ] },
               { name: "Next", cards: [
                 { title: "Payroll compliance guides", owner: "Content", note: "Queued behind the hire" },
                 { title: "Conference sponsorship", owner: "Founder", note: "Only with a meeting plan" },
+                { title: "Webinar with an HR platform", owner: "Partnerships", note: "Starts when a test ends", more: true },
               ] },
             ]}
             side={{ title: "Rules", items: [{ k: "Every test", v: "Has a stop rule" }, { k: "Measured on", v: "Paid accounts" }, { k: "Scale", v: "Only what earned it" }] }}
@@ -498,13 +506,17 @@ export const USE_CASE_DEMOS: Record<string, Demo> = {
               { name: "Team covers", cards: [
                 { title: "Member emails and branch events", owner: "In-house", ownerColor: "#cfe3e8" },
                 { title: "Social and community posts", owner: "In-house", ownerColor: "#cfe3e8" },
+                { title: "Rate pages and disclosures", owner: "In-house", ownerColor: "#cfe3e8", more: true },
+                { title: "Branch signs and flyers", owner: "In-house", ownerColor: "#cfe3e8", more: true },
               ] },
               { name: "Embedded specialist", cards: [
                 { title: "Paid search for auto loans", owner: "Specialist", ownerColor: "#e6dccb", arrive: 1000 },
                 { title: "Analytics and reporting setup", owner: "Specialist", ownerColor: "#e6dccb", arrive: 1500 },
+                { title: "Runbook, written as they work", owner: "Specialist", ownerColor: "#e6dccb", arrive: 1900, more: true },
               ] },
               { name: "Handed back", cards: [
                 { title: "Landing page testing", owner: "In-house", ownerColor: "#cfe3e8", status: { text: "Learning", tone: "info" }, change: { at: 2300, text: "Team owns it" } },
+                { title: "Monthly board report", owner: "In-house", ownerColor: "#cfe3e8", status: { text: "Learning", tone: "info" }, more: true },
               ] },
             ]}
             side={{ title: "Operating model", items: [{ k: "Decisions", v: "Marketing manager" }, { k: "Specialists", v: "Work in your tools" }, { k: "Goal", v: "Skills stay" }] }}

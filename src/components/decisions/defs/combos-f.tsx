@@ -204,6 +204,7 @@ export const COMBOS_F: Record<string, Demo> = {
         duration: 5000,
         view: (
           <Report
+            view="ledger"
             scene="bookings"
             app={analytics(["Reports", "Monetization", "Explore"])}
             title="Direct bookings across the three hotels"
@@ -473,7 +474,6 @@ export const COMBOS_F: Record<string, Demo> = {
             title="Ardosa · pickup and channel cost, March"
             head={["Channel", "Nights", "Revenue", "Cost", "Per night"]}
             widths={["minmax(0, 1.5fr)", "minmax(0, 0.6fr)", "minmax(0, 0.9fr)", "minmax(0, 0.8fr)", "minmax(0, 0.8fr)"]}
-            wide={[2]}
             rows={[
               ["Direct · Hotel Ads", "212", "$91,600", "$9,840", { v: "–", to: "$46", at: 1000, tone: "good", cue: true }],
               ["Direct · brand", "164", "$70,400", "$2,310", { v: "–", to: "$14", at: 1400, tone: "good" }],

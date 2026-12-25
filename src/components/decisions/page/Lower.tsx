@@ -1,126 +1,192 @@
-import type { CSSProperties, ReactNode } from "react";
-import { Faq, OnwardGroups } from "@/components/kit/Kit";
+import Link from "next/link";
+import type { ReactNode } from "react";
+import { Onward, Questions as Asked, Room, type Ground, type LinkGroup } from "@/components/optic/Optic";
+import o from "@/components/optic/optic.module.css";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { faqLd } from "@/seo/jsonld";
-import { Reveal } from "./Reveal";
+import { keepWhole } from "./Hero";
 import s from "./lower.module.css";
 
 /*
- * The decision pages' lower sections. Each is composed around one artefact
- * (a sheet, a scorecard, a plan, a table) with its own entry motion; the
- * interactive ones are in ./Interactive.tsx.
+ * The decision pages under their film: plain rooms of words on the grounds
+ * of the optical system. Everything is open and in the HTML; nothing is
+ * behind a tab, and nothing waits for a scroll. Only the checklist
+ * (./Checklist.tsx) and the paid search model need script.
  */
 
-/** A section: a heading (and at most one line) beside or above its artefact. */
-export function Block({
-  id,
-  title,
-  lead,
-  paper,
-  layout = "stack",
-  children,
-}: {
-  id: string;
-  title: ReactNode;
-  lead?: string;
-  paper?: boolean;
-  /** "split": heading column left, artefact right. "stack": heading above. */
-  layout?: "split" | "stack";
-  children: ReactNode;
-}) {
+/** A room: its heading, then what it says. `beside` keeps the heading in a column of its own while the text goes by. */
+export function Block({ id, title, lead, ground, beside, children }: { id: string; title: ReactNode; lead?: string; ground: Ground; beside?: boolean; children: ReactNode }) {
   return (
-    <section id={id} className={s.block} data-paper={paper ? "" : undefined} data-layout={layout} aria-labelledby={`${id}-title`}>
-      <div className={s.wrap}>
+    <Room id={id} ground={ground} aria-labelledby={`${id}-title`}>
+      <div className={`${o.wrap} ${s.block}`} data-beside={beside ? "" : undefined}>
         <header className={s.head}>
-          <h2 id={`${id}-title`} className={s.h2}>
+          <h2 id={`${id}-title`} className={o.headline}>
             {title}
           </h2>
-          {lead && <p className={s.lead}>{lead}</p>}
+          {lead && <p className={o.lede}>{lead}</p>}
         </header>
-        <Reveal className={s.body}>{children}</Reveal>
+        <div className={s.body}>{children}</div>
       </div>
-    </section>
+    </Room>
   );
 }
 
-/** The editorial case: one line set large in the serif, the reasoning under it. */
-export function Editorial({ line, body }: { line: string; body: string[] }) {
-  // A long first sentence reads as the paragraph's opening, not a serif pull quote.
-  const long = line.length > 110;
+/** A heading from the content, without the full stop it was written with. */
+export const unstopped = (t: string) => t.replace(/\.(?=['’]?$)/, "");
+
+/** The first sentence of a passage. */
+function firstSentence(t: string) {
+  const m = t.match(/^.+?[.!?](?=\s|$)/);
+  return (m ? m[0] : t).trim();
+}
+
+/** A passage: its first sentence set apart, then the reasoning. */
+export function Passage({ text }: { text: string[] }) {
+  const first = firstSentence(text[0]);
+  const rest = [text[0].slice(first.length).trim(), ...text.slice(1)].filter(Boolean);
   return (
-    <div className={s.editorial}>
-      <p className={long ? s.lede : s.pull}>{line}</p>
-      <div className={s.prose}>
-        {body.map((p) => (
-          <p key={p.slice(0, 40)}>{p}</p>
+    <div className={s.passage}>
+      <p className={first.length > 90 ? s.opens : o.title}>{first}</p>
+      <div>
+        {rest.map((p) => (
+          <p key={p.slice(0, 40)} className={o.body}>
+            {p}
+          </p>
         ))}
       </div>
     </div>
   );
 }
 
-/** Reasons as the cards of a team's retro board: each one a sticky card, dealt in on entry. */
-export function Retro({ title, items }: { title: string; items: string[] }) {
-  return (
-    <div className={s.retro}>
-      <p className={s.retroHead}>
-        <span className={s.retroApp}>Retro board</span>
-        {title}
-        <span className={s.retroCount}>{items.length} cards</span>
-      </p>
-      <ul role="list">
-        {items.map((it, i) => (
-          <li key={it} style={{ "--i": i } as CSSProperties} data-c={i % 3}>
-            {it}
-          </li>
-        ))}
-      </ul>
-    </div>
-  );
-}
+export type List = { title: string; items: (string | { title: string; detail: string })[] };
 
-/** Two lists side by side, each under its own short heading. */
-export function Pair({ a, b }: { a: { title: string; items: string[] }; b: { title: string; items: string[] } }) {
+/** Two lists that belong together, both open and each under its own name: side by side at a desk, one after the other in a hand. */
+export function Lists({ lists }: { lists: [List, List] }) {
   return (
-    <div className={s.pair}>
-      {[a, b].map((col, c) => (
-        <div key={col.title} className={s.pairCol}>
-          <h3>{col.title}</h3>
-          <ul role="list">
-            {col.items.map((it, i) => (
-              <li key={it} style={{ "--i": i + c * 2 } as CSSProperties}>
-                {it}
-              </li>
-            ))}
-          </ul>
+    <div className={s.lists}>
+      {lists.map((l) => (
+        <div key={l.title}>
+          <h3 className={o.title}>{l.title}</h3>
+          <Rows items={l.items} />
         </div>
       ))}
     </div>
   );
 }
 
-/** Questions, and the onward index beside them. Carries the FAQPage markup. */
-export function Questions({ faqs, groups }: { faqs: { q: string; a: string }[]; groups: { label: string; links: { label: string; href: string }[] }[] }) {
+/** A list in rows: a line each, or a name and its explanation. */
+export function Rows({ items }: { items: List["items"] }) {
+  return (
+    <ul className={s.rows} role="list">
+      {items.map((it) =>
+        typeof it === "string" ? (
+          <li key={it}>{it}</li>
+        ) : (
+          <li key={it.title}>
+            <h4 className={o.sub}>{it.title}</h4>
+            <p className={o.body}>{it.detail}</p>
+          </li>
+        ),
+      )}
+    </ul>
+  );
+}
+
+/** A plan in order: every step open, on one line down the page. */
+export function Steps({ steps }: { steps: { title: string; detail: string }[] }) {
+  return (
+    <ol className={s.steps} role="list">
+      {steps.map((st) => (
+        <li key={st.title}>
+          <h3 className={o.title}>{st.title}</h3>
+          <p className={o.body}>{st.detail}</p>
+        </li>
+      ))}
+    </ol>
+  );
+}
+
+/**
+ * A table of words: a row's name, then its two sides. In a hand the sides
+ * stay beside each other under the row's name, or, where the text is long
+ * (`stack`), follow each other. There every cell names its column, because
+ * the names at the head are out of sight after a row or two.
+ */
+export function Table({ columns, rows, stack }: { columns: { name: string; text?: string }[]; rows: { name: string; cells: string[] }[]; stack?: boolean }) {
+  return (
+    <table className={s.table} data-stack={stack ? "" : undefined} role="table">
+      <thead role="rowgroup">
+        <tr role="row">
+          <td role="cell" />
+          {columns.map((c) => (
+            <th key={c.name} scope="col" role="columnheader">
+              {c.name}
+            </th>
+          ))}
+        </tr>
+      </thead>
+      <tbody role="rowgroup">
+        {columns[0].text && (
+          <tr role="row" data-summary="">
+            <td role="cell" />
+            {columns.map((c) => (
+              <td key={c.name} role="cell">
+                <span className={s.col}>{c.name}</span>
+                {c.text}
+              </td>
+            ))}
+          </tr>
+        )}
+        {rows.map((r) => (
+          <tr key={r.name} role="row">
+            <th scope="row" role="rowheader">
+              {r.name}
+            </th>
+            {r.cells.map((c, i) => (
+              <td key={columns[i].name} role="cell">
+                <span className={s.col}>{columns[i].name}</span>
+                {c}
+              </td>
+            ))}
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  );
+}
+
+/** Pages to choose from: a name and what it covers, the whole row a link. */
+export function Index({ items }: { items: { href: string; title: string; text: string }[] }) {
+  return (
+    <ul className={s.index} role="list">
+      {items.map((it) => (
+        <li key={it.href}>
+          <Link href={it.href}>
+            <span className={o.title}>{keepWhole(it.title)}</span>
+            <span className={o.body}>{it.text}</span>
+          </Link>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+/** The page's questions, with their FAQPage markup, and every page it leads on to. */
+export function Asks({ ground, faqs, groups }: { ground: Ground; faqs: { q: string; a: string }[]; groups: LinkGroup[] }) {
   // Each page is listed once: a group leaves out what an earlier one already has.
   const onward = groups.map((g, i) => {
     const earlier = new Set(groups.slice(0, i).flatMap((x) => x.links.map((l) => l.href)));
     return { ...g, links: g.links.filter((l) => !earlier.has(l.href)) };
   });
   return (
-    <section id="faq" className={s.questions} aria-labelledby="faq-title">
+    <>
       <JsonLd data={faqLd(faqs)} />
-      <div className={`${s.wrap} ${s.qGrid}`}>
-        <h2 id="faq-title" className={s.h2}>
-          Questions
-        </h2>
-        <div className={s.qList}>
-          <Faq faqs={faqs} />
-        </div>
-      </div>
-      <div className={`${s.wrap} ${s.related}`}>
-        <h2 className={s.rTitle}>Keep reading</h2>
-        <OnwardGroups groups={onward} />
-      </div>
-    </section>
+      <Room id="faq" ground={ground} aria-labelledby="faq-title">
+        <Asked faqs={faqs} />
+      </Room>
+      <Room id="more" ground={ground} tight className={s.more} aria-labelledby="more-title">
+        <Onward groups={onward} />
+      </Room>
+    </>
   );
 }

@@ -15,16 +15,26 @@ import s from "./sheet.module.css";
 
 export type Cell = string | { v: string; to?: string; at?: number; tone?: Tone; bold?: boolean; cue?: boolean };
 
-/** An address wraps after its slashes. */
+/** Where a word without spaces may wrap: an address after its slashes, a site's name before its ending. */
+const SEAMS = /\/?[^/]+\/|\/?[^/.]+(?=\.com$)|\.com$|\/?[^/]+$/g;
 const atSlashes = (v: string): ReactNode =>
-  v.startsWith("/") && v.length > 1
-    ? v.match(/\/?[^/]+\/?/g)?.map((part, i) => (
+  /^\/.|^\w+\.com$/.test(v)
+    ? v.match(SEAMS)?.map((part, i) => (
         <Fragment key={i}>
           {i > 0 && <wbr />}
           {part}
         </Fragment>
       ))
     : v;
+
+/** An address inside a formula wraps after its slashes too. */
+const address = (v: string): ReactNode =>
+  v.split(/(?<=[^\s/]\/)(?=\S)/).map((part, i) => (
+    <Fragment key={i}>
+      {i > 0 && <wbr />}
+      {part}
+    </Fragment>
+  ));
 
 export function Sheet({
   title,
@@ -74,7 +84,7 @@ export function Sheet({
       return (
         <span key={key} className={`${cls} ${m.mark}`} {...kind} data-tone={o.tone ?? "info"} style={at(o.at, 600, { "--mark-from": "transparent" })} {...(o.cue ? cue(o.at - 250) : {})}>
           <span className={s.swapBox}>
-            <span className={`${s.was} ${m.out}`} style={at(o.at)}>
+            <span className={m.out} style={at(o.at)}>
               {atSlashes(o.v)}
             </span>
             <span className={m.swap} style={at(o.at + 60)}>
@@ -118,7 +128,7 @@ export function Sheet({
           <span className={s.fxText}>
             {formulas.map((f, i) => (
               <span key={f.text + i} className={i ? m.swap : undefined} style={i ? at(f.at) : undefined} data-layer={i}>
-                {f.text}
+                {address(f.text)}
               </span>
             ))}
           </span>
@@ -166,9 +176,9 @@ export function Sheet({
               ))}
             </div>
           )}
-          {/* A tall phone window has room under a short sheet: its empty rows carry on. */}
-          {Array.from({ length: 8 }, (_, i) => (
-            <div key={`e-${i}`} className={`${s.row} ${s.empty}`} aria-hidden="true">
+          {/* A sheet does not end at its last figure: its empty rows carry on to the tabs. */}
+          {Array.from({ length: 12 }, (_, i) => (
+            <div key={`e-${i}`} className={s.row} aria-hidden="true">
               <span className={s.rn}>{rows.length + (total ? 3 : 2) + i}</span>
               {head.map((_, ci) => (
                 <span key={ci} className={s.slot} data-wide={hide.has(ci) ? "" : undefined} />

@@ -1,1308 +1,366 @@
 /*
- * The decision pages' lower sections. Dark ground with hairlines; one
- * section per page on paper. Artefacts are light instruments with the one
- * frame shadow; entry motion is opacity and 8px, staggered, once.
+ * The decision pages' rooms (Lower.tsx, Checklist.tsx). Words
+ * on a ground, held by one hairline between rows; type, space and colour
+ * come from the optical system.
  */
-.wrap {
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 0 var(--k-gutter, 24px);
+
+/* ---- A room --------------------------------------------------------------- */
+.head h2 {
+  max-width: 17em;
 }
-.block {
-  --l-ink: var(--text-primary);
-  --l-ink-2: var(--text-secondary);
-  --l-ink-3: rgb(244 245 247 / 0.62);
-  --l-line: rgb(244 245 247 / 0.08);
-  --l-ease: cubic-bezier(0.2, 0.7, 0.2, 1);
-  padding: clamp(56px, 7vw, 104px) 0;
-  border-top: 1px solid var(--l-line);
-  color: var(--l-ink);
-}
-.block[data-paper] {
-  --l-ink: #15161a;
-  --l-ink-2: rgb(21 22 26 / 0.76);
-  --l-ink-3: rgb(21 22 26 / 0.64);
-  --l-line: rgb(21 22 26 / 0.1);
-  background: #f4f1ea;
-  border-top: 0;
-}
-.block[data-layout="split"] .wrap {
-  display: grid;
-  grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
-  gap: 32px 56px;
-  align-items: start;
-}
-.head {
-  max-width: 640px;
-}
-.block[data-layout="stack"] .head {
-  margin-bottom: clamp(26px, 3vw, 40px);
-}
-.block[data-layout="split"] .head {
-  position: sticky;
-  top: calc(var(--header-h) + 24px);
-}
-.h2 {
-  font-size: clamp(1.625rem, 1.2rem + 1.6vw, 2.5rem);
-  font-weight: 560;
-  letter-spacing: -0.03em;
-  line-height: 1.08;
-  text-wrap: balance;
-  color: var(--l-ink, var(--text-primary));
-}
-.h2 em {
-  font-style: normal;
-  color: var(--text-tone-solid);
-}
-.block[data-paper] .h2 em {
-  color: rgb(21 22 26 / 0.55);
-}
-.lead {
-  margin-top: 12px;
-  font-size: 1.0625rem;
-  line-height: 1.5;
-  color: var(--l-ink-2);
-  max-width: 52ch;
-  text-wrap: pretty;
+.head p {
+  margin-top: 1.125rem;
 }
 .body {
-  min-width: 0;
+  margin-top: clamp(2.25rem, 1.6rem + 2.2vw, 4rem);
 }
-/* ---- Entry motion ----------------------------------------------------- */
-.body[data-wait] [style*="--i"],
-.body[data-wait] .measure,
-.body[data-wait] .editorial {
-  opacity: 0;
-  translate: 0 8px;
-}
-.body[data-in] [style*="--i"],
-.body[data-in] .measure,
-.body[data-in] .editorial {
-  animation: enter 420ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
-  animation-delay: calc(var(--i, 0) * 45ms + 60ms);
-}
-@keyframes enter {
-  from {
-    opacity: 0;
-    translate: 0 8px;
+@media (min-width: 1000px) {
+  .block[data-beside] {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    column-gap: clamp(3rem, 6vw, 6.5rem);
+    align-items: start;
+  }
+  .block[data-beside] .head {
+    position: sticky;
+    top: calc(var(--header-h) + 2.5rem);
+  }
+  .block[data-beside] .body {
+    margin-top: 0.4rem;
   }
 }
 
-/* ---- Measure: the measure in the tool it is read in ------------------- */
-.measure {
-  display: grid;
-  border-radius: 14px;
-  overflow: hidden;
-  background: #fbfaf7;
-  color: #17191d;
-  box-shadow:
-    0 0 0 1px rgb(255 255 255 / 0.06),
-    0 24px 60px -28px rgb(0 0 0 / 0.6);
+/* ---- A passage ------------------------------------------------------------ */
+.passage > p {
+  max-width: 24em;
 }
-.mBar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  min-height: 46px;
-  padding: 0 16px;
-  background: #fff;
-  border-bottom: 1px solid #e3e2dd;
-  font-size: 0.875rem;
-}
-.mTool {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  font-weight: 600;
-  color: #2459d1;
-}
-.mTool svg {
-  flex: none;
-}
-.mAccount {
-  min-width: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-  font-size: 0.8125rem;
-  color: #5a5f69;
-}
-.mPanel {
-  padding: 14px 16px 8px;
-}
-.mDir {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 0.8125rem;
-  font-weight: 560;
-  color: #1e5b3a;
-}
-.mDir::before {
-  content: "";
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: currentColor;
-}
-.mDir[data-better="read"] {
-  color: #5a5f69;
-}
-.mChart {
-  display: block;
-  width: 100%;
-  height: 118px;
-  margin-top: 10px;
-  overflow: visible;
-}
-.mGrid {
-  stroke: #ecebe6;
-  stroke-width: 1;
-}
-.mBase {
-  stroke: #8b909a;
-  stroke-width: 1;
-  stroke-dasharray: 4 4;
-}
-.mArea {
-  fill: rgb(36 89 209 / 0.07);
-}
-.mLine {
-  fill: none;
-  stroke: #2459d1;
-  stroke-width: 2.2;
-  stroke-linejoin: round;
-  stroke-linecap: round;
-}
-/* The trend draws left to right: on entry, and again on each pick. */
-.mDraw {
-  animation: mDraw 1100ms cubic-bezier(0.4, 0, 0.2, 1) both;
-}
-.body[data-wait] .mDraw {
-  animation: none;
-  clip-path: inset(0 100% 0 0);
-}
-@keyframes mDraw {
-  from {
-    clip-path: inset(0 100% 0 0);
-  }
-  to {
-    clip-path: inset(0 0 0 0);
-  }
-}
-.mAxis {
-  display: flex;
-  justify-content: space-between;
-  margin-top: 6px;
-  font-size: 0.75rem;
-  color: #5a5f69;
-}
-.mList {
-  display: grid;
-  padding: 4px 8px 8px;
-  border-top: 1px solid #ecebe6;
-}
-.mTabs {
-  display: grid;
-}
-.mHead {
-  padding: 10px 8px 6px;
-  font-size: 0.8125rem;
-  font-weight: 600;
-}
-.mItem {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  align-items: center;
-  gap: 4px 12px;
-  min-height: 44px;
-  padding: 8px 10px 8px 12px;
-  border: 0;
-  border-radius: 8px;
-  background: transparent;
-  font: inherit;
-  font-size: 0.9375rem;
-  line-height: 1.35;
-  color: #17191d;
-  text-align: left;
-  cursor: pointer;
-  box-shadow: inset 3px 0 0 transparent;
-  transition:
-    background-color 160ms ease,
-    box-shadow 160ms ease;
-}
-.mItem:hover {
-  background: #f1efe9;
-}
-.mItem[aria-selected="true"] {
-  background: #fff;
-  box-shadow:
-    inset 3px 0 0 #2459d1,
-    0 0 0 1px #e3e2dd;
-}
-.mItem:focus-visible {
-  outline: 2px solid #2459d1;
-  outline-offset: 1px;
-}
-.mWhere {
-  font-size: 0.75rem;
-  color: #5a5f69;
-  white-space: nowrap;
-}
-@media (max-width: 640px) {
-  .mItem {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  .mWhere {
-    display: none;
-  }
-  .mChart {
-    height: 96px;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .mDraw {
-    animation: none;
-  }
-}
-
-/* ---- Retro: reasons as a retro board's cards ----------------------------- */
-.retro {
-  padding: 14px;
-  border-radius: 14px;
-  background: #f3f1ec;
-  color: #17191d;
-  box-shadow:
-    0 0 0 1px rgb(255 255 255 / 0.06),
-    0 24px 60px -28px rgb(0 0 0 / 0.6);
-}
-.retroHead {
-  display: flex;
-  align-items: baseline;
-  flex-wrap: wrap;
-  gap: 4px 10px;
-  padding: 2px 4px 12px;
-  font-size: 0.9375rem;
-  font-weight: 600;
-}
-.retroApp {
-  font-size: 0.75rem;
-  font-weight: 500;
-  color: #5a5f69;
-}
-.retroCount {
-  margin-left: auto;
-  font-size: 0.75rem;
-  font-weight: 400;
-  color: #5a5f69;
-}
-.retro ul {
+.passage .opens {
+  max-width: 30em;
   margin: 0;
-  padding: 0;
-  list-style: none;
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 8px;
-}
-.retro li {
-  padding: 12px 14px 14px;
-  border-radius: 8px;
-  background: #fff;
-  font-size: 0.9375rem;
-  line-height: 1.4;
-  box-shadow:
-    inset 0 3px 0 var(--rc, #d7c27a),
-    0 1px 2px rgb(23 25 29 / 0.08);
-}
-.retro li[data-c="1"] {
-  --rc: #9fb8d9;
-}
-.retro li[data-c="2"] {
-  --rc: #d9a99f;
-}
-@media (max-width: 640px) {
-  .retro ul {
-    grid-template-columns: minmax(0, 1fr);
-  }
-}
-
-/* ---- Editorial -------------------------------------------------------- */
-.editorial {
-  max-width: 680px;
-}
-.lede {
-  margin: 0 0 14px;
-  font-size: 1.1875rem;
-  font-weight: 500;
-  line-height: 1.5;
-  color: var(--l-ink);
-}
-.pull {
-  font-family: var(--font-serif);
-  font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem);
-  line-height: 1.22;
-  letter-spacing: -0.01em;
-  color: var(--l-ink);
-  text-wrap: balance;
-}
-.prose {
-  margin-top: 20px;
-  display: grid;
-  gap: 14px;
-}
-.prose p {
-  font-size: 1rem;
-  line-height: 1.65;
-  color: var(--l-ink-2);
-}
-
-/* ---- Scorecard -------------------------------------------------------- */
-.angle {
-  display: grid;
-  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
-  gap: 48px;
-  align-items: start;
-}
-
-/* ---- Sheet ------------------------------------------------------------ */
-.sheet {
-  border-radius: 14px;
-  background: #fffdf8;
-  box-shadow:
-    0 0 0 1px rgb(21 22 26 / 0.08),
-    0 24px 60px -32px rgb(21 22 26 / 0.35);
-  overflow: hidden;
-}
-.seg {
-  position: relative;
-  display: grid;
-  grid-auto-flow: column;
-  grid-auto-columns: minmax(0, 1fr);
-  margin: 14px;
-  padding: 3px;
-  border-radius: 10px;
-  background: #efebe2;
-  max-width: 440px;
-}
-.segBtn {
-  position: relative;
-  z-index: 1;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  min-height: 44px;
-  border: 0;
-  background: none;
-  font: inherit;
-  font-size: 0.9375rem;
-  font-weight: 560;
-  color: rgb(21 22 26 / 0.7);
-  cursor: pointer;
-  border-radius: 8px;
-  transition: color 200ms ease;
-}
-.segBtn[aria-selected="true"] {
-  color: #15161a;
-}
-.segBtn:focus-visible {
-  outline: 2px solid #2459d1;
-  outline-offset: -2px;
-}
-.segCount {
-  font-size: 0.75rem;
-  font-weight: 500;
-  color: rgb(21 22 26 / 0.62);
-  font-variant-numeric: tabular-nums;
-}
-.segThumb {
-  position: absolute;
-  top: 3px;
-  bottom: 3px;
-  left: 3px;
-  width: calc((100% - 6px) / var(--n));
-  border-radius: 8px;
-  background: #fff;
-  box-shadow: 0 1px 2px rgb(21 22 26 / 0.12), 0 0 0 1px rgb(21 22 26 / 0.04);
-  transform: translateX(calc(var(--i) * 100%));
-  transition: transform 260ms cubic-bezier(0.2, 0.7, 0.2, 1);
-}
-/* Two classes: the site-wide list reset (styles/base.css) outranks one. */
-.sheet .sheetRows {
-  margin: 0;
-  padding: 0 14px 6px;
-  list-style: none;
-}
-.sheetRow {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.9fr);
-  gap: 32px;
-  padding: 18px 10px;
-  border-top: 1px solid rgb(21 22 26 / 0.08);
-  animation: enter 360ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
-  animation-delay: calc(var(--i, 0) * 40ms);
-}
-.sheetTitle {
-  font-size: 1.0625rem;
-  font-weight: 560;
-  letter-spacing: -0.012em;
-  line-height: 1.35;
-  color: #15161a;
-}
-.sheetDetail {
-  font-size: 0.9375rem;
-  line-height: 1.6;
-  color: rgb(21 22 26 / 0.76);
-}
-
-/* ---- Checklist -------------------------------------------------------- */
-.check {
-  border-radius: 14px;
-  background: #fbfaf7;
-  color: #17191d;
-  box-shadow:
-    0 0 0 1px rgb(255 255 255 / 0.06),
-    0 24px 60px -28px rgb(0 0 0 / 0.6);
-  overflow: hidden;
-}
-.block[data-paper] .check {
-  background: #fffdf8;
-  box-shadow:
-    0 0 0 1px rgb(21 22 26 / 0.08),
-    0 24px 60px -32px rgb(21 22 26 / 0.35);
-}
-.checkHead {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  gap: 8px 12px;
-  padding: 16px 20px 14px;
-  border-bottom: 1px solid #e7e5df;
-  font-size: 0.9375rem;
-  font-weight: 600;
-}
-.checkCount {
-  font-size: 0.8125rem;
-  font-weight: 500;
-  color: #5a5f69;
-  font-variant-numeric: tabular-nums;
-}
-.checkBar {
-  grid-column: 1 / -1;
-  height: 3px;
-  border-radius: 3px;
-  background: #ebe8e1;
-  overflow: hidden;
-}
-.checkBar span {
-  display: block;
-  height: 100%;
-  background: #1d6b45;
-  transform-origin: left;
-  transition: transform 320ms cubic-bezier(0.2, 0.7, 0.2, 1);
-}
-.check .checkList {
-  margin: 0;
-  padding: 6px 8px;
-  list-style: none;
-  columns: 2;
-  column-gap: 8px;
-}
-.check .checkList li {
-  break-inside: avoid;
-}
-.checkRow {
-  position: relative;
-  display: grid;
-  grid-template-columns: 20px minmax(0, 1fr);
-  gap: 12px;
-  min-height: 44px;
-  padding: 11px 12px;
-  border-radius: 8px;
-  cursor: pointer;
-  transition: background-color 160ms ease;
-}
-.checkRow:hover {
-  background: rgb(21 22 26 / 0.035);
-}
-.checkRow input {
-  position: absolute;
-  opacity: 0;
-  inset: 0;
-  margin: 0;
-  cursor: pointer;
-}
-.checkRow:has(input:focus-visible) {
-  outline: 2px solid #2459d1;
-  outline-offset: -2px;
-}
-.box {
-  display: grid;
-  place-items: center;
-  width: 20px;
-  height: 20px;
-  margin-top: 1px;
-  border-radius: 6px;
-  border: 1.5px solid #9a9ea6;
-  color: transparent;
-  background: #fff;
-  transition: background-color 180ms ease, border-color 180ms ease, color 180ms ease, transform 180ms cubic-bezier(0.3, 1.3, 0.5, 1);
-}
-.checkRow[data-on] .box {
-  background: #1d6b45;
-  border-color: #1d6b45;
-  color: #fff;
-  transform: scale(1.04);
-}
-.checkText {
-  font-size: 0.9375rem;
-  line-height: 1.5;
-  color: #17191d;
-}
-.checkRow[data-on] .checkText {
-  color: #4a4f58;
-}
-
-/* ---- Plan ------------------------------------------------------------- */
-.plan {
-  display: grid;
-  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.3fr);
-  gap: 40px;
-  align-items: start;
-}
-.planList {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-}
-.planRail {
-  position: absolute;
-  left: 7px;
-  top: 22px;
-  bottom: 22px;
-  width: 1px;
-  background: var(--l-line);
-}
-.planRail span {
-  position: absolute;
-  inset: 0;
-  background: var(--l-ink);
-  transform-origin: top;
-  transform: scaleY(calc(var(--on) / (var(--n) - 1)));
-  transition: transform 360ms cubic-bezier(0.2, 0.7, 0.2, 1);
-}
-.planStep {
-  position: relative;
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  min-height: 48px;
-  padding: 0 8px 0 0;
-  border: 0;
-  background: none;
-  font: inherit;
-  font-size: 1.0625rem;
-  text-align: left;
-  color: var(--l-ink-3);
-  cursor: pointer;
-  transition: color 200ms ease;
-}
-.planStep:hover,
-.planStep[aria-selected="true"] {
-  color: var(--l-ink);
-}
-.planStep:focus-visible {
-  outline: 2px solid var(--brand-bright);
-  outline-offset: 2px;
-  border-radius: 8px;
-}
-.planDot {
-  position: relative;
-  z-index: 1;
-  flex: none;
-  width: 15px;
-  height: 15px;
-  border-radius: 50%;
-  border: 1.5px solid currentColor;
-  background: var(--l-bg, #08090a);
-  transition: background-color 200ms ease, transform 200ms ease;
-}
-.block[data-paper] .planDot {
-  --l-bg: #f4f1ea;
-}
-.planStep[data-past] .planDot,
-.planStep[aria-selected="true"] .planDot {
-  background: var(--l-ink);
-  border-color: var(--l-ink);
-}
-.planStep[aria-selected="true"] .planDot {
-  transform: scale(1.15);
-}
-.planDetail {
-  display: grid;
-}
-.planPanel {
-  grid-area: 1 / 1;
-  padding: 24px 26px 22px;
-  border-radius: 14px;
-  background: #fbfaf7;
-  color: #17191d;
-  box-shadow:
-    0 0 0 1px rgb(255 255 255 / 0.06),
-    0 24px 60px -28px rgb(0 0 0 / 0.6);
-  opacity: 0;
-  visibility: hidden;
-  translate: 0 6px;
-  transition: opacity 220ms ease, translate 260ms cubic-bezier(0.2, 0.7, 0.2, 1), visibility 0s 220ms;
-}
-.planPanel[data-on] {
-  opacity: 1;
-  visibility: visible;
-  translate: 0 0;
-  transition: opacity 260ms ease 60ms, translate 300ms cubic-bezier(0.2, 0.7, 0.2, 1) 60ms;
-}
-.planPanel h3 {
-  font-size: 1.25rem;
-  font-weight: 560;
+  font-size: clamp(1.25rem, 1.08rem + 0.6vw, 1.625rem);
+  font-weight: 460;
+  line-height: 1.36;
   letter-spacing: -0.02em;
+  text-wrap: pretty;
 }
-.planPanel p {
-  margin-top: 10px;
-  font-size: 1rem;
-  line-height: 1.6;
-  color: #43474f;
+.passage > div {
+  margin-top: 1.5rem;
 }
-.planNext {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  min-height: 44px;
-  margin-top: 12px;
-  padding: 0;
-  border: 0;
-  background: none;
-  font: inherit;
-  font-size: 0.9375rem;
-  font-weight: 560;
-  color: #2459d1;
-  cursor: pointer;
-}
-.planNext:focus-visible {
-  outline: 2px solid #2459d1;
-  outline-offset: 2px;
-  border-radius: 6px;
+.passage > div > p + p {
+  margin-top: 0.95rem;
 }
 
-/* ---- Versus ----------------------------------------------------------- */
-.versus {
-  border-radius: 14px;
-  background: #fffdf8;
-  color: #15161a;
-  box-shadow:
-    0 0 0 1px rgb(21 22 26 / 0.08),
-    0 24px 60px -32px rgb(21 22 26 / 0.35);
-  overflow: hidden;
+.verdict {
+  display: grid;
+  gap: clamp(3.25rem, 2.4rem + 2.6vw, 5.5rem);
 }
-.vsSwitch {
-  display: none;
-}
-.vsTable {
-  width: 100%;
-  border-collapse: collapse;
-}
-.vsTable thead th {
-  padding: 18px 20px 14px;
-  font-size: 1.0625rem;
-  font-weight: 600;
-  letter-spacing: -0.012em;
-  text-align: left;
-  border-bottom: 1px solid rgb(21 22 26 / 0.12);
-}
-.vsTable tbody th,
-.vsTable td {
-  padding: 16px 20px;
-  vertical-align: top;
-  text-align: left;
-  font-size: 0.9375rem;
-  line-height: 1.55;
-  border-top: 1px solid rgb(21 22 26 / 0.07);
-}
-.vsTable tbody tr:first-child > * {
-  border-top: 0;
-}
-.vsTable tbody th {
-  width: 24%;
-  font-weight: 560;
-  color: #15161a;
-}
-.vsTable td {
-  color: rgb(21 22 26 / 0.78);
-  width: 38%;
-}
-.vsTable tbody tr {
-  transition: background-color 160ms ease;
-}
-.vsTable tbody tr:hover {
-  background: rgb(21 22 26 / 0.025);
-}
-.srOnly {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip: rect(0 0 0 0);
-  white-space: nowrap;
+.after {
+  margin-top: 1.5rem;
 }
 
-/* ---- Routes ----------------------------------------------------------- */
-.routes {
+/* ---- Rows ----------------------------------------------------------------- */
+.lists {
   display: grid;
-  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.3fr);
-  gap: 32px;
-  align-items: start;
+  gap: 3.5rem clamp(3rem, 6vw, 6.5rem);
 }
-.routeList {
-  display: flex;
-  flex-direction: column;
-  border-top: 1px solid var(--l-line);
-}
-.route {
-  display: flex;
-  align-items: center;
-  min-height: 56px;
-  padding: 10px 8px 10px 16px;
-  border: 0;
-  border-bottom: 1px solid var(--l-line);
-  background: none;
-  font: inherit;
-  font-size: 1.0625rem;
-  text-align: left;
-  color: var(--l-ink-3);
-  cursor: pointer;
-  box-shadow: inset 2px 0 0 transparent;
-  transition: color 200ms ease, box-shadow 200ms ease;
-}
-.route:hover {
-  color: var(--l-ink);
-}
-.route[aria-selected="true"] {
-  color: var(--l-ink);
-  box-shadow: inset 2px 0 0 var(--l-ink);
-}
-.route:focus-visible {
-  outline: 2px solid var(--brand-bright);
-  outline-offset: -2px;
-}
-.routeDetail {
-  display: grid;
-}
-.routePanel {
-  grid-area: 1 / 1;
-  padding: 24px 26px;
-  border-radius: 14px;
-  background: #fbfaf7;
-  color: #17191d;
-  box-shadow:
-    0 0 0 1px rgb(255 255 255 / 0.06),
-    0 24px 60px -28px rgb(0 0 0 / 0.6);
-  opacity: 0;
-  visibility: hidden;
-  translate: 0 6px;
-  transition: opacity 220ms ease, translate 260ms ease, visibility 0s 220ms;
-}
-.routePanel[data-on] {
-  opacity: 1;
-  visibility: visible;
-  translate: 0 0;
-  transition: opacity 260ms ease 60ms, translate 300ms cubic-bezier(0.2, 0.7, 0.2, 1) 60ms;
-}
-.routePanel h3 {
-  font-size: 1.25rem;
-  font-weight: 560;
-  letter-spacing: -0.02em;
-}
-.routePanel dl {
-  margin: 14px 0 0;
-}
-.routePanel dl > div {
-  padding: 12px 0;
-  border-top: 1px solid #e7e5df;
-}
-.routePanel dt {
-  font-size: 0.8125rem;
-  font-weight: 600;
-  color: #5a5f69;
-}
-.routePanel dd {
-  margin: 4px 0 0;
-  font-size: 1rem;
-  line-height: 1.6;
-  color: #2b2e34;
-}
-
-/* ---- Pair ------------------------------------------------------------- */
-.pair {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 40px;
-}
-.pairCol h3 {
-  font-size: 1.125rem;
-  font-weight: 560;
-  letter-spacing: -0.015em;
-  padding-bottom: 12px;
-  border-bottom: 1px solid var(--l-line);
-}
-.pairCol ul {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-.pairCol li {
-  padding: 12px 0;
-  border-bottom: 1px solid var(--l-line);
-  font-size: 0.9375rem;
-  line-height: 1.55;
-  color: var(--l-ink-2);
-}
-
-/* ---- Questions and onward --------------------------------------------- */
-.questions {
-  padding: clamp(56px, 7vw, 104px) 0 clamp(48px, 5vw, 72px);
-  border-top: 1px solid rgb(244 245 247 / 0.08);
-}
-.qGrid {
-  display: grid;
-  grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
-  gap: 24px 56px;
-  align-items: start;
-}
-.qList {
-  min-width: 0;
-}
-/* Keep reading sits on the same two columns as the questions: its title
-   under theirs, the link groups two by two under the answers. */
-.related {
-  display: grid;
-  grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
-  gap: 16px 56px;
-  align-items: start;
-  margin-top: clamp(48px, 5vw, 72px);
-  padding-top: 28px;
-  border-top: 1px solid rgb(244 245 247 / 0.08);
-}
-@media (min-width: 901px) {
-  .related > :last-child:not([data-count="1"]) {
+@media (min-width: 860px) {
+  .lists {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
-.rTitle {
-  font-size: 0.9375rem;
-  font-weight: 560;
-  color: var(--text-primary);
-}
-
-/* ---- Tablet and phone ------------------------------------------------- */
-@media (max-width: 900px) {
-  .block[data-layout="split"] .wrap,
-  .qGrid,
-  .related,
-  .angle,
-  .plan,
-  .routes {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  .block[data-layout="split"] .head {
-    position: static;
-  }
-  .angle {
-    gap: 28px;
-  }
-  .plan {
-    gap: 18px;
-  }
-  .check .checkList {
-    columns: 1;
-  }
-}
-@media (max-width: 640px) {
-  .wrap {
-    padding: 0 20px;
-  }
-  .sheetRow {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 6px;
-    padding: 16px 6px;
-  }
-  .seg {
-    margin: 10px;
-  }
-  .sheet .sheetRows {
-    padding: 0 10px 4px;
-  }
-  .pair {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 28px;
-  }
-  .planPanel,
-  .routePanel {
-    padding: 20px;
-  }
-  /* The plan as a row of stages over its detail. */
-  .planList {
-    flex-direction: row;
-    overflow-x: auto;
-    scrollbar-width: none;
-    gap: 6px;
-    margin: 0 -20px;
-    padding: 0 20px;
-  }
-  .planList::-webkit-scrollbar {
-    display: none;
-  }
-  .planRail {
-    display: none;
-  }
-  .planStep {
-    flex: none;
-    gap: 8px;
-    padding: 0 14px;
-    border-radius: 999px;
-    font-size: 0.9375rem;
-    box-shadow: inset 0 0 0 1px var(--l-line);
-  }
-  .planStep[aria-selected="true"] {
-    box-shadow: inset 0 0 0 1px var(--l-ink);
-  }
-  .planDot {
-    width: 9px;
-    height: 9px;
-  }
-  /* Versus: one option at a time. */
-  .vsSwitch {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 3px;
-    margin: 10px;
-    padding: 3px;
-    border-radius: 10px;
-    background: #efebe2;
-  }
-  .vsSwitch button {
-    min-height: 44px;
-    border: 0;
-    border-radius: 8px;
-    background: none;
-    font: inherit;
-    font-size: 0.9375rem;
-    font-weight: 560;
-    color: rgb(21 22 26 / 0.7);
-    cursor: pointer;
-  }
-  .vsSwitch button[aria-pressed="true"] {
-    background: #fff;
-    color: #15161a;
-    box-shadow: 0 1px 2px rgb(21 22 26 / 0.12);
-  }
-  .vsSwitch button:focus-visible {
-    outline: 2px solid #2459d1;
-    outline-offset: -2px;
-  }
-  .vsTable thead {
-    display: none;
-  }
-  .vsTable tbody tr {
-    display: block;
-    padding: 14px 16px;
-    border-top: 1px solid rgb(21 22 26 / 0.07);
-  }
-  .vsTable tbody th,
-  .vsTable td {
-    display: block;
-    width: auto;
-    padding: 0;
-    border: 0;
-  }
-  .vsTable td {
-    margin-top: 4px;
-  }
-  .versus[data-side="a"] td[data-col="b"],
-  .versus[data-side="b"] td[data-col="a"] {
-    display: none;
-  }
-  .route {
-    min-height: 52px;
-  }
-}
-
-/* Comparison: the two options' summaries above the table. */
-.summaries {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 32px;
-  margin-bottom: 28px;
-  color: var(--l-ink-2);
-  line-height: 1.55;
-}
-.summaries b {
-  color: var(--l-ink);
-  font-weight: 600;
-}
-.verdict {
-  margin-top: 48px;
-  padding-top: 32px;
-  border-top: 1px solid var(--l-line);
-}
-.modelLink {
-  margin-top: 18px;
-}
-.modelLink a {
-  color: var(--l-ink);
-  font-weight: 560;
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
-@media (max-width: 720px) {
-  .summaries {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 14px;
-  }
-  .verdict {
-    margin-top: 32px;
-    padding-top: 24px;
-  }
-}
-
-/* A family index: a grid of pages, each a link with its first sentence. */
-.index {
+.rows {
+  margin: 1.5rem 0 0;
+  padding: 0;
   list-style: none;
+}
+.rows > li {
+  padding-block: 1.25rem;
+  border-top: 1px solid var(--line);
+}
+.rows > li:not(:has(h4)) {
+  padding-block: 0.95rem;
+  font-size: var(--t-sub);
+  font-weight: 450;
+  line-height: 1.35;
+  letter-spacing: -0.016em;
+  text-wrap: pretty;
+}
+.rows p {
+  margin-top: 0.4rem;
+}
+
+/* ---- A plan --------------------------------------------------------------- */
+/* One line runs down the plan; a step begins where the line is marked. */
+.steps {
   margin: 0;
   padding: 0;
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
-  gap: 12px;
+  list-style: none;
 }
-.index li {
-  display: flex;
-  border: 1px solid var(--l-line);
-  border-radius: 10px;
-  background: #faf8f3;
+.steps > li {
+  position: relative;
+  padding: 0 0 clamp(2.25rem, 1.8rem + 1.4vw, 3.25rem) clamp(1.75rem, 1.2rem + 2vw, 3rem);
 }
-.indexLink {
-  display: grid;
-  grid-template-rows: 1fr auto;
-  gap: 18px;
+.steps > li:last-child {
+  padding-bottom: 0;
+}
+.steps > li::before,
+.steps > li::after {
+  content: "";
+  position: absolute;
+  left: 4px;
+  top: 0.95rem;
+  bottom: -0.95rem;
+  width: 1px;
+  background: var(--line);
+}
+.steps > li:last-child::before {
+  display: none;
+}
+.steps > li::after {
+  left: 0;
+  bottom: auto;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--ink);
+}
+.steps p {
+  margin-top: 0.55rem;
+}
+
+/* ---- A table -------------------------------------------------------------- */
+.table {
   width: 100%;
-  min-height: 44px;
-  padding: 24px 24px 20px;
-  color: var(--l-ink);
-  text-decoration: none;
-  transition: background-color 200ms var(--l-ease);
+  border-collapse: collapse;
+  table-layout: fixed;
+  text-align: left;
 }
-.indexLink:hover {
-  background: rgb(0 0 0 / 0.025);
+.table thead td {
+  width: 28%;
 }
-.indexLink:focus-visible {
-  outline: 2px solid currentColor;
-  outline-offset: -4px;
+.table :is(th, td) {
+  padding: 1.1rem clamp(1.5rem, 3vw, 3rem) 1.1rem 0;
+  vertical-align: top;
 }
-.indexText {
-  display: grid;
-  align-content: start;
-  gap: 6px;
+.table :is(th, td):last-child {
+  padding-right: 0;
 }
-.indexText b {
-  font-size: 1.1875rem;
-  font-weight: 560;
-  letter-spacing: -0.015em;
+.table thead th {
+  padding-block: 0 1rem;
+  color: var(--ink);
+  font-size: var(--t-title);
+  font-weight: 510;
+  line-height: 1.12;
+  letter-spacing: -0.028em;
 }
-.indexText span {
-  color: var(--l-ink-2);
-  line-height: 1.5;
+.table tbody tr {
+  border-top: 1px solid var(--line);
 }
-.indexGo {
-  color: var(--l-ink-2);
-  transition: translate 200ms var(--l-ease);
+.table tbody tr[data-summary] {
+  border-top: 0;
 }
-.indexLink:hover .indexGo {
-  translate: 4px 0;
+.table tbody tr[data-summary] td {
+  padding-top: 0;
+  padding-bottom: 2.25rem;
 }
-@media (max-width: 720px) {
-  .index {
-    gap: 8px;
-  }
-  .indexLink {
-    grid-template-columns: minmax(0, 1fr) 20px;
-    grid-template-rows: auto;
-    align-items: center;
-    gap: 10px;
-    padding: 16px 14px;
-  }
-  .indexText b {
-    font-size: 1.0625rem;
-  }
+.table tbody th {
+  font-size: var(--t-sub);
+  font-weight: 530;
+  line-height: 1.3;
+  letter-spacing: -0.017em;
+}
+.table tbody td {
+  color: var(--ink-2);
+  font-size: var(--t-body);
+  line-height: 1.55;
+  letter-spacing: -0.006em;
+  text-wrap: pretty;
+}
+/* A cell's column, named in the cell itself: only where the head row can't be (below). */
+.col {
+  display: none;
 }
 
-
-/* /solutions: the ten systems, grouped, as compact entries. */
-.sysGroups {
-  display: grid;
-  gap: clamp(28px, 3vw, 44px);
-}
-.sysGroup {
-  display: grid;
-  grid-template-columns: minmax(0, 2fr) minmax(0, 10fr);
-  gap: 12px 32px;
-  align-items: start;
-}
-.sysGroupLabel {
+/* ---- Pages to choose from ------------------------------------------------- */
+.index {
   margin: 0;
-  padding-top: 20px;
-  font-size: 0.8125rem;
-  font-weight: 600;
-  letter-spacing: 0.02em;
-  color: var(--l-ink-2);
+  padding: 0;
+  list-style: none;
 }
-.sysList {
+.index a {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr));
-  gap: 12px;
+  gap: 0.4rem clamp(2.5rem, 6vw, 6.5rem);
+  padding-block: clamp(1.2rem, 0.9rem + 1vw, 1.75rem);
+  border-top: 1px solid var(--line);
 }
-.sys {
-  display: grid;
-  align-content: start;
-  gap: 8px;
-  padding: 20px 22px 22px;
-  border: 1px solid var(--l-line);
-  border-radius: 10px;
-  background: #faf8f3;
+.index li:last-child a {
+  border-bottom: 1px solid var(--line);
 }
-.sysHead {
+.index a > span:first-child {
+  text-decoration: underline transparent 1px;
+  text-underline-offset: 0.2em;
+  transition: text-decoration-color var(--m-micro) var(--e-fade);
+}
+.index a:hover > span:first-child {
+  text-decoration-color: currentColor;
+}
+@media (min-width: 860px) {
+  .index a {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    align-items: baseline;
+  }
+}
+
+/* ---- A checklist ---------------------------------------------------------- */
+.checkHead {
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
   justify-content: space-between;
-  gap: 4px 12px;
+  gap: 0.25rem 1.5rem;
+  padding-bottom: 0.9rem;
 }
-.sysHead h3 {
+.check ul {
   margin: 0;
-  font-size: 1.125rem;
-  font-weight: 580;
-  letter-spacing: -0.012em;
-  line-height: 1.25;
+  padding: 0;
+  list-style: none;
 }
-.sysReady {
-  font-size: 0.8125rem;
-  font-weight: 560;
-  color: #1f5e3a;
-  white-space: nowrap;
+.check li {
+  border-top: 1px solid var(--line);
+  break-inside: avoid;
 }
-.sysReady[data-r="by_arrangement"] {
-  color: #7a4a0c;
-}
-.sysProblem {
-  margin: 0;
-  color: var(--l-ink-2);
+.check label {
+  display: grid;
+  grid-template-columns: 24px minmax(0, 1fr);
+  gap: 1rem;
+  align-items: start;
+  min-height: 44px;
+  padding-block: 0.9rem;
+  font-size: var(--t-body);
   line-height: 1.5;
+  letter-spacing: -0.008em;
+  cursor: pointer;
 }
-.sysDepends {
-  margin: 0;
-  font-size: 0.875rem;
-  color: var(--l-ink-3);
-  line-height: 1.45;
+.check :is(input, svg) {
+  grid-area: 1 / 1;
+  align-self: start;
+  margin: 1px 0 0;
 }
-.sysParts {
-  margin: 0;
-  font-size: 0.875rem;
-  color: var(--l-ink);
+.check input {
+  width: 24px;
+  height: 24px;
+  border: 1.5px solid var(--ink-3);
+  border-radius: 7px;
+  background: transparent;
+  appearance: none;
+  cursor: pointer;
+  transition:
+    background-color var(--m-micro) var(--e-fade),
+    border-color var(--m-micro) var(--e-fade);
 }
-.sysBuilt {
-  margin: 0;
-  font-size: 0.875rem;
-  line-height: 1.7;
-  color: var(--l-ink-2);
+.check label:hover input {
+  border-color: var(--ink);
 }
-.sysBuilt a {
-  padding: 10px 0;
-  margin: -10px 0;
-  color: var(--l-ink);
-  text-decoration: underline;
-  text-decoration-color: rgb(23 25 29 / 0.3);
-  text-underline-offset: 3px;
-  text-decoration-thickness: 1px;
+.check input:checked {
+  border-color: var(--ink);
+  background: var(--ink);
 }
-.sysBuilt a:hover {
-  text-decoration-color: currentColor;
+.check svg {
+  justify-self: center;
+  margin-top: 7px;
+  color: var(--ground);
+  pointer-events: none;
 }
-.sysNext {
-  margin: 0;
-  font-size: 0.875rem;
-  color: var(--l-ink-2);
+.check input:not(:checked) + svg {
+  opacity: 0;
 }
-.sysNext a {
-  display: inline-block;
-  padding: 12px 0;
-  margin: -12px 0;
-  color: var(--l-ink);
-  text-decoration: underline;
-  text-underline-offset: 3px;
-  text-decoration-thickness: 1px;
+.check span {
+  text-wrap: pretty;
 }
-@media (max-width: 720px) {
-  .sysGroup {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 8px;
+@media (min-width: 860px) {
+  .check ul[data-wide] {
+    columns: 2;
+    column-gap: clamp(3rem, 6vw, 6.5rem);
   }
-  .sysGroupLabel {
-    padding-top: 0;
-  }
-  .sys {
-    padding: 16px 14px 18px;
-  }
-  .sysProblem {
-    font-size: 0.9375rem;
+}
+@media (forced-colors: active) {
+  .check input:checked {
+    background: Highlight;
   }
 }
 
-/* /solutions: the six outcome pages, as plain rows on the dark ground. */
-.outcomes {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0 40px;
+/* ---- Onward ---------------------------------------------------------------- */
+/* The same room goes on, so it takes no air above. */
+.more[data-tight][data-ground] {
+  padding-top: 0;
 }
-.outcomes li {
-  border-top: 1px solid var(--l-line);
-}
-.outcomeLink {
-  display: grid;
-  gap: 4px;
-  min-height: 44px;
-  padding: 16px 0 18px;
-  color: var(--l-ink);
-  text-decoration: none;
-}
-.outcomeLink b {
-  font-weight: 560;
-  font-size: 1.0625rem;
-}
-.outcomeLink span {
-  color: var(--l-ink-2);
-  font-size: 0.9375rem;
-  line-height: 1.45;
-}
-.outcomeLink:hover b {
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
-.outcomeLink:focus-visible {
-  outline: 2px solid currentColor;
-  outline-offset: 2px;
-}
-@media (max-width: 720px) {
-  .outcomes {
+
+/* ---- In a hand ------------------------------------------------------------- */
+@media (max-width: 719px) {
+  /* The row's name goes over its two sides, which stay beside each other, each under its column's name. */
+  .table,
+  .table tbody {
+    display: block;
+  }
+  .table thead {
+    display: none;
+  }
+  .table .col {
+    display: block;
+    color: var(--ink);
+    font-weight: 530;
+  }
+  /* The two names end on one line, however many lines each of them takes. */
+  .table tbody tr[data-summary] td:not(:first-child) {
+    display: grid;
+    grid-row: span 2;
+    grid-template-rows: subgrid;
+  }
+  .table tbody tr[data-summary] .col {
+    align-self: end;
+    font-size: var(--t-title);
+    font-weight: 510;
+    line-height: 1.12;
+    letter-spacing: -0.028em;
+  }
+  /* Two sides beside each other for as long as both have room for their words. */
+  .table tr {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), 1fr));
+    gap: 0.35rem 1.25rem;
+    padding-block: 1rem;
+  }
+  .table :is(th, td),
+  .table tbody tr[data-summary] td {
+    padding: 0;
+  }
+  .table tr > td:first-child {
+    display: none;
+  }
+  .table tbody th {
+    grid-column: 1 / -1;
+  }
+  .table tbody td {
+    font-size: var(--t-small);
+    line-height: 1.5;
+  }
+  .table tbody tr[data-summary] {
+    padding-block: 0 1.75rem;
+  }
+  /* Long text needs the whole width. */
+  .table[data-stack] tr {
     grid-template-columns: minmax(0, 1fr);
+    gap: 0.9rem;
+    padding-block: 1.4rem;
+  }
+  .table[data-stack] tbody td {
+    font-size: var(--t-body);
+    line-height: 1.55;
+  }
+  .table[data-stack] tbody th {
+    font-size: var(--t-title);
+    font-weight: 510;
+    line-height: 1.12;
+    letter-spacing: -0.028em;
   }
 }

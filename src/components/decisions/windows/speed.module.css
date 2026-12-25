@@ -219,6 +219,10 @@
   .gauges {
     display: flex;
     justify-content: space-between;
+    gap: 4px;
+  }
+  .gauge {
+    flex: none;
   }
   .gLabel {
     width: min-content;
@@ -231,5 +235,34 @@
   }
   .list li {
     padding: 7px 12px;
+  }
+}
+/* In a hand there is room for what each fix did, and the rows share the height that is left. */
+@container scene (max-width: 600px) and (min-height: 440px) {
+  .lText span {
+    display: inline;
+  }
+  .list li {
+    flex: 1 0 auto;
+  }
+}
+/* A tall window has room for the measures under the gauges as well. */
+@container scene (max-width: 600px) and (min-height: 540px) {
+  .vitals {
+    display: grid;
+  }
+  .list li {
+    padding: 10px 12px;
+  }
+}
+/* The narrowest phones: four gauges still stand inside their card. */
+@container scene (max-width: 320px) {
+  .gauge svg {
+    width: 40px;
+    height: 40px;
+  }
+  .score {
+    height: 40px;
+    font-size: 0.8125rem;
   }
 }

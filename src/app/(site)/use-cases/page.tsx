@@ -20,6 +20,7 @@ export default function UseCasesHub() {
       title={["The moment", "you’re in."]}
       lead="Some work is defined by timing more than discipline: a launch date, a migration, a round just closed. These pages cover what to watch for and how we run each."
       entries={entries}
+      hour="daybreak"
       demo={USE_CASES_HUB}
       close={{ title: "In the middle of one of these now?", body: "Tell us where things stand and what has to happen first.", href: "/start?from=/use-cases" }}
     />

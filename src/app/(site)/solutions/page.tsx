@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Close, Page } from "@/components/kit/Kit";
 import { SOLUTIONS_HUB } from "@/components/decisions/defs/hubs";
 import { Hero } from "@/components/decisions/page/Hero";
-import { Block } from "@/components/decisions/page/Lower";
+import { Block, Index } from "@/components/decisions/page/Lower";
+import { Page } from "@/components/decisions/page/Page";
 import { Systems } from "@/components/decisions/page/Systems";
-import s from "@/components/decisions/page/lower.module.css";
 import { Stage } from "@/components/decisions/stage/Stage";
+import { Close } from "@/components/optic/Optic";
+import o from "@/components/optic/optic.module.css";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { HUB_LINES } from "@/content/hub-lines";
 import { breadcrumbLd, collectionLd } from "@/seo/jsonld";
@@ -28,7 +29,6 @@ const LEAD = "Each of the ten is assembled from services you can inspect, and sa
  */
 export default function SolutionsHub() {
   const outcomes = allEntries().filter((e) => e.kind === "solution");
-  const start = { label: "Start a project", href: "/start?from=/solutions" };
   return (
     <>
       <JsonLd data={collectionLd({ name: "Solutions", description: LEAD, path: "/solutions", items: outcomes.map((e) => ({ name: e.title, path: e.path })) })} />
@@ -37,22 +37,17 @@ export default function SolutionsHub() {
         <Hero id="page-title" crumbs={[{ name: "Solutions", path: "/solutions" }]} title={["Business systems,", "built and run."]} lead={LEAD} primary={{ label: "See the systems", href: "#systems" }} secondary={{ label: "Managed services", href: "/managed-services" }}>
           <Stage id="demo" scenes={SOLUTIONS_HUB.scenes} label={SOLUTIONS_HUB.label} />
         </Hero>
-        <Block id="systems" paper title={<>Ten systems, <em>by what they fix.</em></>}>
+        <Block id="systems" ground="porcelain" title="Ten systems, by what they fix">
           <Systems />
         </Block>
-        <Block id="outcomes" title={<>Or start from <em>a single result.</em></>}>
-          <ul className={s.outcomes}>
-            {outcomes.map((e) => (
-              <li key={e.slug}>
-                <Link href={e.path} className={s.outcomeLink}>
-                  <b>{e.title}</b>
-                  <span>{HUB_LINES[e.path] ?? e.summary}</span>
-                </Link>
-              </li>
-            ))}
-          </ul>
+        <Block id="outcomes" ground="void" title="Or start from a single result">
+          <Index items={outcomes.map((e) => ({ href: e.path, title: e.title, text: HUB_LINES[e.path] ?? e.summary }))} />
         </Block>
-        <Close title="Not sure which system fits?" body="Describe the problem in your own words. The answer may be one part of a system, not all of it." href={start.href} secondary={{ label: "Ask Intelligence", href: "/intelligence" }} />
+        <Close title="Not sure which system fits?" lead="Describe the problem in your own words. The answer may be one part of a system, not all of it." href="/start?from=/solutions">
+          <Link href="/intelligence" className={o.link}>
+            Ask Intelligence
+          </Link>
+        </Close>
       </Page>
     </>
   );

@@ -9,8 +9,8 @@ import s from "./cms.module.css";
  * A content management system's page editor: the site's pages in a tree,
  * the page itself in the middle, and the settings panel where search and
  * structure are decided (the address, the title, the description, the
- * redirect, the schema). Fields change as the scene plays and the page is
- * published at the end.
+ * redirect, the schema). Fields change as the scene plays, and the page is
+ * published at the end: its state in the tree turns with the button.
  */
 
 export function Cms({
@@ -27,7 +27,8 @@ export function Cms({
   tree: { label: string; depth?: number; on?: boolean; status?: string; tone?: Tone }[];
   page: { kicker?: string; title: string; lines: string[]; blocks?: string[]; art?: ReactNode };
   fields: { k: string; v: string; to?: string; at?: number; mono?: boolean }[];
-  publish: { at: number; label?: string; done?: string };
+  /** `state` is what the open page's tag says afterward. */
+  publish: { at: number; label?: string; done?: string; state?: string };
 }) {
   return (
     <div className={w.app}>
@@ -63,11 +64,21 @@ export function Cms({
             <span key={t.label} className={s.node} data-on={t.on ? "" : undefined} style={{ paddingLeft: 8 + (t.depth ?? 0) * 14 }}>
               <Icon name="doc" size={13} />
               <span className={s.nodeLabel}>{t.label}</span>
-              {t.status && (
-                <Status tone={t.tone ?? "plain"} className={s.nodeStatus}>
-                  {t.status}
-                </Status>
-              )}
+              {t.status &&
+                (t.on ? (
+                  <span className={`${s.nodeStatus} ${s.swapBox}`}>
+                    <Status tone={t.tone ?? "plain"} className={m.out} style={at(publish.at + 160)}>
+                      {t.status}
+                    </Status>
+                    <Status tone="good" className={m.swap} style={at(publish.at + 240)}>
+                      {publish.state ?? "Live"}
+                    </Status>
+                  </span>
+                ) : (
+                  <Status tone={t.tone ?? "plain"} className={s.nodeStatus}>
+                    {t.status}
+                  </Status>
+                ))}
             </span>
           ))}
         </nav>
@@ -100,7 +111,7 @@ export function Cms({
           {fields.map((f) => (
             <div key={f.k} className={s.field}>
               <span className={s.fk}>{f.k}</span>
-              <span className={`${s.input} ${f.at !== undefined ? m.mark : ""}`} data-mono={f.mono ? "" : undefined} style={f.at !== undefined ? at(f.at, 500, { "--mark-from": "#fff" }) : undefined} data-changed={f.at !== undefined ? "" : undefined} {...(f.at !== undefined ? cue(f.at - 260) : {})}>
+              <span className={`${s.input} ${f.at !== undefined ? m.mark : ""}`} data-mono={f.mono ? "" : undefined} style={f.at !== undefined ? at(f.at, 500, { "--mark-from": "#fff", "--mark-line-from": "#c3c4c7" }) : undefined} data-changed={f.at !== undefined ? "" : undefined} {...(f.at !== undefined ? cue(f.at - 260) : {})}>
                 {f.to !== undefined && f.at !== undefined ? (
                   <span className={s.swapBox}>
                     <span className={m.out} style={at(f.at)}>

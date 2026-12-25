@@ -1,405 +1,266 @@
 /*
- * The decision pages' hero (docs/creative/VISUAL-SYSTEM.md): the headline
- * and the way in on one band, the demonstration under them at the
- * container's width. The ground is clean graphite with one faint neutral
- * lift; the colour is the canvas the demonstration sits on (../gradient),
- * the same as the chapters' visuals, with the film in a thin glass bezel.
+ * The decision pages: the family's scale and its three hours of light, and
+ * the opening (Hero.tsx). The words on the dark, the sky beginning under
+ * them, and the page's film standing in that sky at the page's full width
+ * with its foot on the horizon. The film's own styles are in
+ * ../stage/stage.module.css, the lower page's in ./lower.module.css.
  */
-.hero {
-  position: relative;
-  overflow: clip;
-  padding: calc(var(--header-h) + clamp(20px, 2.6vw, 36px)) 0 clamp(48px, 5vw, 72px);
-  isolation: isolate;
+
+/* ---- The family ---------------------------------------------------------- */
+/*
+ * Two classes to a rule: these change tokens that .page in the optical
+ * system sets, and the order the two sheets arrive in is not promised.
+ */
+:root .page {
+  /* The title and the page's last word are one size, by the title's length:
+     two lines at a desk, so the film starts at one height on every page. The
+     second value speaks on a phone set to much larger text: a title grows as
+     far as its longest words still fit. */
+  --t-display: min(clamp(2.5rem, 1.6rem + 3.1vw, 4.375rem), 13.2vw);
+  --t-headline: min(clamp(2rem, 1.35rem + 1.9vw, 3.125rem), 10.7vw);
+  --room: clamp(4rem, 2.7rem + 4.9vw, 7.75rem);
+  /* How far down the opening's sky the lavender lies, and where the warm light stands. */
+  --mid: 62%;
+  --sun: 78%;
+  --sun-h: 46%;
 }
-.hero::before {
-  content: "";
-  position: absolute;
-  z-index: -1;
-  inset: 0;
-  pointer-events: none;
-  background:
-    radial-gradient(60% 480px at 18% 0%, rgb(255 255 255 / 0.045), transparent 100%);
+:root .page:has(h1[data-length="short"]) {
+  --t-display: min(clamp(2.875rem, 1.75rem + 3.6vw, 5rem), 13.2vw);
 }
-.heroWrap {
-  display: grid;
-  /* The headline has the container's full width, so it sets in two lines; the lead and the way in sit under it. */
-  grid-template-columns: minmax(0, 1fr);
-  grid-template-areas:
-    "head"
-    "aside"
-    "product"
-    "note";
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 0 var(--k-gutter, 24px);
+:root .page:has(h1[data-length="long"]) {
+  --t-display: min(clamp(2.25rem, 1.65rem + 2vw, 3.5rem), 13.2vw);
 }
-.heroHead {
-  grid-area: head;
-  align-self: end;
-  min-width: 0;
+/* The hours: the same six lights in another balance. Dusk is the system's own. */
+.page.dusk {
+  --sun: 78%;
 }
-.crumbs ol {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 2px 0;
-  margin: 0 0 18px;
-  padding: 0;
-  list-style: none;
-  font-size: 0.8125rem;
-  color: rgb(244 245 247 / 0.62);
+.page.nightfall {
+  --sky-0: 18 20 48;
+  --sky-1: 50 60 156;
+  --sky-2: 112 120 218;
+  --sky-3: 226 158 142;
+  --sky-4: 246 200 172;
+  --sky-5: 178 170 236;
+  --mid: 66%;
+  --sun: 88%;
+  --sun-h: 34%;
 }
-.crumbs li {
-  display: inline-flex;
-  align-items: center;
+.page.daybreak {
+  --sky-0: 38 36 80;
+  --sky-1: 82 84 190;
+  --sky-2: 176 168 240;
+  --sky-3: 248 184 156;
+  --sky-4: 254 222 192;
+  --sky-5: 236 206 232;
+  --mid: 58%;
+  --sun: 18%;
+  --sun-h: 56%;
 }
-/* The slash ends its step, so a trail that wraps never starts a line with one. */
-.crumbs li:not(:last-child)::after {
-  content: "/";
-  margin: 0 9px;
-  color: rgb(244 245 247 / 0.34);
+/* An instrument kept from a service's page speaks in this family's voice. */
+:root .kept h2 {
+  font-size: var(--t-headline);
+  font-weight: 490;
+  line-height: 1.04;
+  letter-spacing: -0.04em;
 }
-.crumbs a {
+:root .kept h2 :is(em, span) {
   color: inherit;
-  text-decoration: none;
-  transition: color 160ms var(--k-ease, ease);
 }
-.crumbs a:hover {
-  color: #f4f5f7;
+
+/* The last word takes the height it needs and no more; in a hand that is the height of its words, with the sky under them. */
+:root .page [data-page-close] {
+  min-height: min(38rem, 84svh);
+  padding-block: clamp(4.5rem, 3rem + 5.6vw, 8.5rem) clamp(10rem, 7rem + 9vw, 15rem);
 }
-.crumbs a:focus-visible {
-  outline: 2px solid var(--brand-bright);
-  outline-offset: 2px;
-  border-radius: 4px;
+@media (max-width: 720px) {
+  :root .page [data-page-close] {
+    min-height: 0;
+    padding-block: 4rem 8.5rem;
+  }
 }
-.crumbs [aria-current] {
-  color: rgb(244 245 247 / 0.86);
+
+/* ---- The opening ---------------------------------------------------------- */
+.hero {
+  --ink-2: rgb(243 242 252 / 0.8);
+  --ink-3: rgb(243 242 252 / 0.66);
+  position: relative;
+  isolation: isolate;
+  padding-top: calc(var(--header-h) + 0.25rem);
+  background: var(--ground);
+  color: var(--ink);
+}
+
+/*
+ * What stands in for Inter until it arrives. The site's own stand-in is
+ * measured for text; Inter's Display cut is about a tenth narrower, so a
+ * title used to take another line and drop when the font came. These two are
+ * measured on this family's titles and paragraphs at ten widths, and nearly
+ * all of their lines break in the same places. (Liberation Sans is the same
+ * width as Arial, letter for letter, where there is no Arial.)
+ */
+@font-face {
+  font-family: "decision title stand-in";
+  src: local("Arial"), local("Liberation Sans");
+  size-adjust: 98.5%;
+  ascent-override: 98.35%;
+  descent-override: 24.49%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "decision lead stand-in";
+  src: local("Arial"), local("Liberation Sans");
+  size-adjust: 105.2%;
+  ascent-override: 92.09%;
+  descent-override: 22.93%;
+  line-gap-override: 0%;
+}
+
+/* ---- The words ----------------------------------------------------------- */
+.words {
+  position: relative;
+  z-index: 1;
+}
+.head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.5rem var(--gap);
+  margin-top: 0.5rem;
 }
 .h1 {
-  font-size: clamp(2.375rem, 1.7rem + 1.9vw, 3.5rem);
-  font-weight: 560;
-  letter-spacing: -0.042em;
-  line-height: 1.02;
+  margin: 0;
+  color: var(--ink);
+  /* "sans" is Inter's name in app/layout.tsx; its italic is declared under it too. */
+  font-family: sans, "decision title stand-in", var(--font-sans);
+  font-size: var(--t-display);
+  font-weight: 480;
+  line-height: 1.01;
+  letter-spacing: -0.044em;
   text-wrap: balance;
-  color: var(--text-primary);
 }
-.h1 span {
+.line:first-child:has(+ .deck) {
   display: block;
 }
-/* The second line, one quiet solid grey (no gradient). */
-.h1 .tone {
-  color: #a7a6c4;
+/* The second part of the title: the same voice, one step quieter in size. */
+.deck {
+  display: block;
+  margin-top: 0.65em;
+  font-size: clamp(1.375rem, 1.15rem + 0.8vw, 1.875rem);
+  font-weight: 400;
+  line-height: 1.2;
+  letter-spacing: -0.026em;
+  text-wrap: balance;
 }
-.heroAside {
-  grid-area: aside;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 12px 40px;
-  margin-top: 18px;
-}
-.heroAside .lead {
-  flex: 1 1 420px;
-  max-width: 62ch;
-}
-.heroAside .actions {
-  flex: none;
-  margin-top: 0;
+.way {
+  font-family: sans, "decision lead stand-in", var(--font-sans);
 }
 .lead {
-  font-size: clamp(1.0625rem, 1.03rem + 0.15vw, 1.1875rem);
+  max-width: 31em;
+  margin: 0;
+  color: var(--ink-2);
+  font-size: clamp(1.0625rem, 1.03rem + 0.12vw, 1.1875rem);
   line-height: 1.5;
-  letter-spacing: -0.01em;
-  color: var(--text-secondary);
+  letter-spacing: -0.012em;
   text-wrap: pretty;
 }
-.actions {
-  margin-top: 18px;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 10px 24px;
+.way > div {
+  margin-top: 1.375rem;
 }
-.textLink {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  font-size: 1rem;
-  color: var(--text-primary);
-  text-decoration: underline;
-  text-decoration-color: rgb(244 245 247 / 0.28);
-  text-underline-offset: 5px;
-  transition: text-decoration-color 160ms ease;
+/* In a reader's larger text a button takes a second line before it leaves the screen. */
+.hero .way a:first-child {
+  height: auto;
+  min-height: 46px;
+  padding-block: 0.5em;
+  white-space: normal;
 }
-.textLink:hover {
-  text-decoration-color: currentColor;
-}
-.textLink:focus-visible {
-  outline: 2px solid var(--brand-bright);
-  outline-offset: 3px;
-  border-radius: 8px;
-}
-.product {
-  grid-area: product;
-  margin-top: clamp(32px, 3.6vw, 52px);
-  min-width: 0;
-}
-/* The canvas, with even room around the window. */
-.note {
-  grid-area: note;
-  max-width: 78ch;
-  margin: 16px 0 0;
-  font-size: 0.8125rem;
-  line-height: 1.5;
-  color: rgb(244 245 247 / 0.62);
-  text-wrap: pretty;
-}
-.hero[data-align="center"] .note {
-  margin-inline: auto;
-  text-align: center;
-}
-/* Two classes, so the field's own corner and padding never win by loading later. */
-.product .canvas {
-  --g-r: 26px;
-  padding: clamp(12px, 3.6vw, 52px);
-}
-/* The window's bezel: a thin band of liquid glass around the film, its rim
-   bending the canvas (drawn by the canvas: data-pane). */
-.canvas .bezel {
-  --lg-r: 22px;
-  padding: 0 8px 8px;
-  box-shadow:
-    0 0 0 0.5px rgb(0 0 0 / 0.4),
-    0 1px 1px rgb(0 0 0 / 0.3),
-    0 16px 32px -14px rgb(0 0 0 / 0.5),
-    0 70px 110px -40px rgb(0 0 0 / 0.65);
-}
-.bezelIn {
-  min-width: 0;
-}
-/* The title bar: the window's three lights and a few quiet controls. */
-.chrome {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  height: 38px;
-  padding: 0 8px 0 7px;
-  color: rgb(245 246 247 / 0.6);
-}
-.lights {
-  display: inline-flex;
-  gap: 8px;
-}
-.lights i {
-  width: 11px;
-  height: 11px;
-  border-radius: 50%;
-  background: linear-gradient(180deg, rgb(255 255 255 / 0.3), rgb(255 255 255 / 0.16));
-  box-shadow:
-    inset 0 0.5px 0 rgb(255 255 255 / 0.35),
-    0 0 0 0.5px rgb(0 0 0 / 0.25);
-}
-.chromeEnd {
-  display: inline-flex;
-  gap: 14px;
-}
-
-@media (max-width: 900px) {
-  .heroWrap {
-    grid-template-columns: minmax(0, 1fr);
-    grid-template-areas:
-      "head"
-      "aside"
-      "product"
-      "note";
+/* The headline and the paragraph begin together: the tops of their first capitals stand on one line. */
+@media (min-width: 1000px) {
+  .head {
+    grid-template-columns: minmax(0, 13fr) minmax(0, 11fr);
+    align-items: start;
   }
   .lead {
-    max-width: 46ch;
-  }
-  .heroAside {
-    margin-top: 14px;
+    margin-top: calc(0.142 * var(--t-display) - 0.387em);
   }
 }
-@media (max-width: 640px) {
-  .hero {
-    padding-top: calc(var(--header-h) + 14px);
-    padding-bottom: 40px;
-  }
-  .heroWrap {
-    padding: 0 20px;
-  }
-  .crumbs ol {
-    margin-bottom: 12px;
-  }
-  .h1 {
-    font-size: clamp(2rem, 1.3rem + 3vw, 2.375rem);
-    letter-spacing: -0.032em;
-  }
-  .h1[data-long] {
-    font-size: clamp(1.75rem, 1.15rem + 2.6vw, 2.125rem);
-  }
-  /* On a phone the two tones run on as one sentence, so a headline takes two or three lines, not five. */
-  .h1 span {
-    display: inline;
-  }
-  .lead {
-    font-size: 1rem;
-  }
-  .heroAside {
-    margin-top: 10px;
-  }
-  .actions {
-    margin-top: 20px;
-  }
-  /* The way in takes the full row, so the second link wraps under the button instead of running off a narrow screen. */
-  .heroAside .actions {
-    flex: 1 1 100%;
-    min-width: 0;
-    column-gap: 20px;
-  }
-  .product {
-    margin: 22px -10px 0;
-  }
-  .product .canvas {
-    --g-r: 20px;
-    padding: 10px;
-  }
-  .canvas .bezel {
-    --lg-r: 19px;
-    padding: 0 5px 5px;
-  }
-  .chrome {
-    height: 30px;
-  }
-  .lights i {
-    width: 9px;
-    height: 9px;
-  }
-  .chromeEnd {
-    display: none;
+@media (min-width: 1400px) {
+  .head {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
   }
 }
-@media (max-width: 360px) {
-  .h1 {
-    font-size: 1.75rem;
-  }
-  .h1[data-long] {
-    font-size: 1.4375rem;
-  }
-  .lead {
-    font-size: 0.9375rem;
-  }
-}
+/* A phrase kept together moves to the next line as one; only where a line is shorter than the phrase does it break. */
 .whole {
-  white-space: nowrap;
-}
-.h1 .whole {
-  display: inline;
-  color: inherit;
+  display: inline-block;
+  max-width: 100%;
+  text-decoration: inherit;
 }
 
-/* Premium layer: the headline's first line keeps the primary tone. */
-.h1 .line {
-  display: block;
-  color: var(--text-primary);
+/* ---- The film, and the sky it stands in ---------------------------------- */
+.scene {
+  position: relative;
+  margin-top: clamp(1.75rem, 1.2rem + 1.4vw, 2.75rem);
+}
+.sky {
+  position: absolute;
+  inset: -13rem 0 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  background:
+    radial-gradient(74% var(--sun-h) at var(--sun) 100% in oklab, rgb(var(--sky-4)) 0%, rgb(var(--sky-3) / 0.94) 24%, rgb(var(--sky-3) / 0) 100%),
+    linear-gradient(180deg in oklab, var(--ground) 0%, rgb(var(--sky-0)) 20%, rgb(var(--sky-1)) 38%, rgb(var(--sky-2)) var(--mid), rgb(var(--sky-5)) 100%);
+}
+@supports not (background: linear-gradient(in oklab, #000, #fff)) {
+  .sky {
+    background:
+      radial-gradient(74% var(--sun-h) at var(--sun) 100%, rgb(var(--sky-4)) 0%, rgb(var(--sky-3) / 0.94) 24%, rgb(var(--sky-3) / 0) 100%),
+      linear-gradient(180deg, var(--ground) 0%, rgb(var(--sky-0)) 20%, rgb(var(--sky-1)) 38%, rgb(var(--sky-2)) var(--mid), rgb(var(--sky-5)) 100%);
+  }
+}
+.sky::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: 0.13;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.95' numOctaves='2' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 1.6 -0.92'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
-/* ---- Art direction (../material/direction.ts) ------------------------------
-   An environment class on the hero sets its ground and the field's colours;
-   data-frame, data-second, data-align and data-scale set the rest. */
-.hero {
-  --edge: max(var(--k-gutter, 24px), calc(50vw - 600px + var(--k-gutter, 24px)));
-  background: var(--env-page, transparent);
+/* ---- The ground in front ------------------------------------------------- */
+.shore {
+  position: relative;
+  padding-block: 1.5rem clamp(3.5rem, 2.5rem + 3vw, 5.5rem);
+  background: linear-gradient(180deg in oklab, color-mix(in oklab, rgb(var(--sky-2)) 26%, #0a0910) 0%, color-mix(in oklab, rgb(var(--sky-1)) 12%, #0a0910) 3.5rem, var(--ground) 11rem);
+}
+.note {
+  color: var(--ink-3);
+  font-size: var(--t-fine);
+  line-height: 1.5;
 }
 
-/* The second line: never the stock grey. */
-.hero[data-second="tint"] .h1 .tone {
-  color: var(--env-em, #a7a6c4);
-}
-/* One ink, two weights: the second line light. */
-.hero[data-second="light"] .h1 .tone {
-  color: var(--env-ink, var(--text-primary));
-  font-weight: 340;
-  letter-spacing: -0.036em;
-}
-/* A deck: the second line set smaller under the first, as a standfirst. */
-.hero[data-second="deck"] .h1 .tone {
-  margin-top: 0.42em;
-  font-size: 0.5em;
-  font-weight: 460;
-  letter-spacing: -0.022em;
-  line-height: 1.22;
-  color: var(--env-em, #a7a6c4);
-}
-.hero[data-second="deck"] .h1 {
-  line-height: 0.98;
-}
-
-/* Display scale for a short headline. */
-@media (min-width: 641px) {
-  .hero[data-scale="display"] .h1:not([data-long]) {
-    font-size: clamp(2.75rem, 1.7rem + 2.9vw, 4.5rem);
-    letter-spacing: -0.048em;
+/* In a hand the way in stays on one line, and nothing stands far from the film. */
+@media (max-width: 720px) {
+  .head {
+    gap: 1.25rem;
+  }
+  .way > div {
+    column-gap: 0.875rem;
+    margin-top: 1.25rem;
+  }
+  .hero .way a:not(:first-child) {
+    font-size: var(--t-small);
+  }
+  .scene {
+    margin-top: 1.5rem;
   }
 }
-
-/* Centred: the trail, the headline, the lead and the way in on one axis. */
-@media (min-width: 641px) {
-  .hero[data-align="center"] .heroHead {
-    text-align: center;
+/* A low screen keeps its height for the software. */
+@media (min-width: 1000px) and (max-height: 780px) {
+  .head {
+    margin-top: 0;
   }
-  .hero[data-align="center"] .crumbs ol {
-    justify-content: center;
+  .way > div {
+    margin-top: 1rem;
   }
-  .hero[data-align="center"] .h1 {
-    margin-inline: auto;
-    max-width: 20ch;
-  }
-  .hero[data-align="center"] .heroAside {
-    flex-direction: column;
-    align-items: center;
-    text-align: center;
-    margin-top: 22px;
-  }
-  .hero[data-align="center"] .heroAside .lead {
-    flex: none;
-    max-width: 58ch;
-  }
-  .hero[data-align="center"]::before {
-    background: radial-gradient(60% 480px at 50% 0%, rgb(255 255 255 / 0.045), transparent 100%);
-  }
-}
-
-/* Pane: no device, no title bar. The film in a thin, even band of glass,
-   lower and wider in a deeper field. */
-.hero[data-frame="pane"] .canvas {
-  --g-r: 32px;
-  padding: clamp(14px, 5vw, 72px) clamp(12px, 4.4vw, 64px) clamp(14px, 3.2vw, 48px);
-}
-.hero[data-frame="pane"] .canvas .bezel {
-  --lg-r: 20px;
-  padding: 7px;
-}
-
-/* Bleed: the field across the whole screen, square to its edges; the window
-   at the content's width in it. */
-@media (min-width: 641px) {
-  .hero[data-frame="bleed"] .product {
-    margin-inline: calc(50% - 50vw);
-  }
-  .hero[data-frame="bleed"] .canvas {
-    --g-r: 0px;
-    padding: clamp(40px, 5.4vw, 80px) var(--edge);
-  }
-  .hero[data-frame="bleed"] .canvas > :first-child {
-    box-shadow:
-      inset 0 1px 0 rgb(255 255 255 / 0.07),
-      inset 0 -1px 0 rgb(255 255 255 / 0.05);
-  }
-  .hero[data-frame="bleed"] .canvas > :first-child::after {
-    box-shadow: none;
-  }
-  .hero[data-frame="bleed"] {
-    padding-bottom: 0;
+  .scene {
+    margin-top: 1.375rem;
   }
 }

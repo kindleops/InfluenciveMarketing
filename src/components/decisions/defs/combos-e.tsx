@@ -60,8 +60,9 @@ function Snippet({ color }: { color: string }) {
 function Signup({ card, color }: { card: boolean; color: string }) {
   const fields = card ? 4 : 3;
   return (
-    <svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true" width="100%" height="100%">
-      <rect width="320" height="200" fill={card ? "#ece9ea" : "#e8ecea"} />
+    // The form is whole in a frame of any shape; its ground runs on past it.
+    <svg viewBox="76 0 168 200" preserveAspectRatio="xMidYMid meet" aria-hidden="true" width="100%" height="100%">
+      <rect x="-300" y="-300" width="920" height="800" fill={card ? "#ece9ea" : "#e8ecea"} />
       <rect x="86" y="16" width="148" height="176" rx="10" fill="#fbfbfa" stroke="#d9d6d7" />
       <rect x="102" y="30" width="72" height="8" rx="4" fill="#2a2c31" opacity="0.8" />
       {Array.from({ length: fields }, (_, i) => {
@@ -104,6 +105,7 @@ export const COMBOS_E: Record<string, Demo> = {
                 name: "Briefed",
                 cards: [
                   { title: "Cycle counts without stopping picking", owner: "Content lead", note: "From six support tickets" },
+                  { title: "Slotting fast movers", owner: "Content lead", note: "From a discovery call", more: true },
                   { title: "Billing for kitting and returns", owner: "Content lead", leave: 1100 },
                 ],
               },
@@ -111,6 +113,7 @@ export const COMBOS_E: Record<string, Demo> = {
                 name: "In draft",
                 cards: [
                   { title: "Dock scheduling tools, compared", owner: "Writer", note: "Interview done" },
+                  { title: "Lot and expiry tracking for food", owner: "Writer", note: "Outline approved", more: true },
                   { title: "Billing for kitting and returns", owner: "Writer", arrive: 1200, status: { text: "Drafting", tone: "info" } },
                 ],
               },
@@ -118,12 +121,14 @@ export const COMBOS_E: Record<string, Demo> = {
                 name: "Expert review",
                 cards: [
                   { title: "How 3PLs bill for storage", owner: "Sales engineer", status: { text: "In review", tone: "warn" }, change: { at: 2600, text: "Approved" } },
+                  { title: "EDI, before go-live", owner: "Onboarding lead", status: { text: "In review", tone: "warn" }, more: "desk" },
                 ],
               },
               {
                 name: "Ready",
                 cards: [
                   { title: "3PL client onboarding checklist", owner: "Customer success", note: "Template · ungated" },
+                  { title: "Dock schedule sheet", owner: "Writer", note: "Template · ungated", more: "desk" },
                 ],
               },
             ]}
@@ -172,6 +177,7 @@ export const COMBOS_E: Record<string, Demo> = {
         duration: 5000,
         view: (
           <Report
+            view="ledger"
             scene="pipeline"
             app={{ name: "HubSpot", mark: <Mark slug="hubspot" size={16} />, nav: ["Reports", "Attribution", "Content"] }}
             title="Content and pipeline"
@@ -245,7 +251,6 @@ export const COMBOS_E: Record<string, Demo> = {
             title="Sign-ups this week · marketing consent"
             head={["Team", "Country", "Marketing email", "Gets"]}
             widths={["minmax(0, 1.5fr)", "minmax(0, 0.9fr)", "minmax(0, 1.2fr)", "minmax(0, 1.3fr)"]}
-            wide={[1]}
             rows={[
               ["Payments startup, 12 engineers", "United States", "Opt-out link", "Onboarding, news"],
               ["Retail platform, 40 engineers", "Germany", { v: "Box pre-checked", to: "Unchecked, not given", at: 1300, tone: "warn", cue: true }, { v: "Onboarding, news", to: "Onboarding only", at: 1600 }],
@@ -280,6 +285,7 @@ export const COMBOS_E: Record<string, Demo> = {
         duration: 5000,
         view: (
           <Report
+            view="bars"
             scene="trials"
             app={analytics(["Cohorts", "Funnels", "Explore"])}
             title="Trials to paid workspaces"
@@ -462,6 +468,7 @@ export const COMBOS_E: Record<string, Demo> = {
         duration: 5000,
         view: (
           <Record
+            view="rail"
             app={hubspot}
             person={{ name: "Fleet manager", line: "Regional HVAC company · 140 vehicles", initials: "FM", color: "#8c6a3c" }}
             props={[

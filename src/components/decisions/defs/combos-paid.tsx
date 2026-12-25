@@ -37,7 +37,6 @@ export const PAID_DEMOS: Record<string, Demo> = {
             title="Wendle product feed · supplemental"
             head={["Product", "Margin band", "Return rate", "custom_label_0"]}
             widths={["minmax(0, 1.7fr)", "minmax(0, 0.9fr)", "minmax(0, 0.9fr)", "minmax(0, 1fr)"]}
-            wide={[2]}
             rows={[
               ["Trail Runner 4, women’s", "High", "Low", { v: "", to: "push", at: 1100, tone: "good", cue: true }],
               ["Road Tempo 2, men’s", "High", "Medium", { v: "", to: "push", at: 1500, tone: "good" }],
@@ -194,6 +193,7 @@ export const PAID_DEMOS: Record<string, Demo> = {
         duration: 5000,
         view: (
           <Record
+            view="file"
             app={{ name: "Salesforce", mark: <Icon name="globe" size={16} />, color: "#0b5cab" }}
             person={{ name: "Theo R.", line: "VP Logistics · regional grocer, 14 DCs", initials: "TR", color: "#3e5c8a" }}
             props={[
@@ -331,6 +331,7 @@ export const PAID_DEMOS: Record<string, Demo> = {
         duration: 5200,
         view: (
           <Doc
+            roomy
             title="Q3 ad copy · paid social and search"
             share="Share"
             blocks={[
@@ -387,6 +388,7 @@ export const PAID_DEMOS: Record<string, Demo> = {
         duration: 4200,
         view: (
           <Report
+            view="bars"
             scene="cohorts"
             app={analytics(["Cohorts", "Funnel"])}
             title="Paid cohorts after sign-up"

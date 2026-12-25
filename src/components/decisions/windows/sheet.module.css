@@ -114,6 +114,7 @@
   font-size: 0.75rem;
 }
 .row {
+  flex: none;
   min-height: 30px;
   border-bottom: 1px solid var(--line-2);
 }
@@ -144,9 +145,6 @@
 .b {
   font-weight: 650;
 }
-.empty {
-  display: none;
-}
 .row[data-total] {
   border-top: 1px solid #c9ccd1;
 }
@@ -175,9 +173,6 @@
   overflow: hidden;
   text-overflow: ellipsis;
 }
-.was {
-  text-decoration: line-through;
-}
 .tabs {
   display: flex;
   align-items: center;
@@ -199,10 +194,29 @@
   color: #174ea6;
   font-weight: 600;
 }
+/* Beside a card on a small laptop a name wraps in its cell; a figure stays on its line. */
+@container scene (max-width: 720px) {
+  .cell {
+    padding-inline: 6px;
+  }
+  .cell:not([data-figure]) {
+    line-height: 1.3;
+    white-space: normal;
+  }
+}
 @container scene (max-width: 560px) {
   .letters,
   .row {
     grid-template-columns: 26px var(--cols-narrow);
+  }
+  .top {
+    height: auto;
+    min-height: 50px;
+    padding-block: 7px;
+  }
+  .name {
+    line-height: 1.3;
+    white-space: normal;
   }
   .wide,
   .letters .wide,
@@ -213,9 +227,8 @@
     display: none;
   }
   /*
-   * Narrow columns wrap: a heading, a name or an address is read whole, never
-   * from its middle. The rows share one set of columns, wide enough for the
-   * longest figure in each.
+   * Narrow columns wrap between words. The rows share one set of columns,
+   * each wide enough for its longest word and its longest figure.
    */
   .sheet {
     display: grid;
@@ -228,20 +241,21 @@
     grid-column: 1 / -1;
     grid-template-columns: subgrid;
   }
-  .empty {
-    display: grid;
-  }
   .cell {
     padding: 5px 6px;
     line-height: 1.3;
     white-space: normal;
-    overflow-wrap: anywhere;
+    overflow-wrap: break-word;
   }
   .cell[data-figure] {
     white-space: nowrap;
   }
-  .h {
-    overflow-wrap: break-word;
+  .swapBox > span {
+    overflow: visible;
+  }
+  /* As tall as a finger needs: the figures carry the window, and few rows are left empty. */
+  .row {
+    min-height: 2.625rem;
   }
   .cell[data-text] {
     justify-content: flex-start;
@@ -257,5 +271,30 @@
   .fxText > span {
     align-content: center;
     white-space: normal;
+  }
+}
+/* In rem, so a reader's larger text counts as a narrower window: first the cells give up some air, and last a word may break. */
+@container scene (max-width: 23.5rem) {
+  .cell {
+    padding-inline: 4px;
+  }
+}
+@container scene (max-width: 19.75rem) {
+  .cell {
+    overflow-wrap: anywhere;
+  }
+}
+/* With a card under the window the rows sit closer, so the last of them is whole. */
+@container scene (max-width: 560px) and (max-height: 500px) {
+  .row {
+    min-height: 2.375rem;
+  }
+  .cell {
+    padding-block: 4px;
+  }
+}
+@container scene (max-width: 560px) and (min-height: 540px) {
+  .row {
+    min-height: 3rem;
   }
 }

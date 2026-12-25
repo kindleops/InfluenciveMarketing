@@ -163,6 +163,51 @@
   overflow: hidden;
   text-overflow: ellipsis;
 }
+/* A block of an hour and a half or more has room for its words; a shorter one ends in dots, as calendars do. */
+.slot[data-long] :is(.slotTitle, .slotSub) {
+  line-height: 1.3;
+  white-space: normal;
+}
+/* On a phone the hours are taller than on a desk: each block is measured, and one with the height for it wraps as well. */
+@container scene (max-width: 640px) {
+  .slot {
+    container: slot / size;
+    padding-block: 3px;
+  }
+}
+@container slot (max-height: 2.8rem) {
+  /* Two lines, and a long name takes both. */
+  .slotTitle[data-wordy] {
+    line-height: 1.15;
+    white-space: normal;
+  }
+  .slotTitle[data-wordy] + .slotSub {
+    display: none;
+  }
+}
+@container slot (min-height: 2.8rem) {
+  .slotTitle {
+    line-height: 1.2;
+  }
+  .slotSub {
+    margin-top: -1px;
+    line-height: 1.15;
+    white-space: normal;
+  }
+}
+@container slot (min-height: 3.25rem) {
+  .slotSub,
+  .slotTitle:only-child {
+    line-height: 1.3;
+    white-space: normal;
+  }
+}
+@container slot (min-height: 4.375rem) {
+  .slotTitle {
+    line-height: 1.3;
+    white-space: normal;
+  }
+}
 @container scene (max-width: 640px) {
   .views,
   .day {

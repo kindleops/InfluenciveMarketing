@@ -5,19 +5,20 @@ import s from "./stage.module.css";
 
 /*
  * The stage for the decision pages' demonstrations (service-by-industry,
- * solutions, use cases, comparisons and alternatives): one product frame
- * that plays a short film of two or three scenes, each a real kind of
- * software at work on the page's own scenario.
+ * solutions, use cases, comparisons and alternatives): a short film of two
+ * or three scenes, each a real kind of software at work on the page's own
+ * scenario. The software has no frame around it. It stands at the page's
+ * full width, drawn larger than life (--z in stage.module.css), under one
+ * line of words: whose account it is, the scenes, and pause or replay.
  *
  * Every scene is rendered on the server (its words are in the HTML); the
  * inactive ones are hidden. A scene's motion is CSS timed by --at delays
  * (industry-hub/motion.module.css), paused on its first frame until the
- * stage is on screen (data-run). The film plays once, scene after scene,
+ * software is on screen (data-run). The film plays once, scene after scene,
  * then rests on its last scene with a replay control; choosing a scene
  * plays that scene and rests, and choosing one already played brings it
- * back as it ended rather than rebuilding it. A cursor walks each scene's cues (data-cue,
- * data-at) so the clicking is visible. Interactive scenes (data-live) take
- * the visitor's own clicks once they have played. With reduced motion
+ * back as it ended rather than rebuilding it. A cursor walks each scene's
+ * cues (data-cue, data-at) so the clicking is visible. With reduced motion
  * nothing plays: each scene shows its finished state.
  */
 
@@ -49,6 +50,28 @@ export interface StageScene {
 export const PACE = 0.62;
 export const PACE_D = 0.8;
 
+/**
+ * How much of the software is in view, as a share of what the screen could
+ * show of it: enough for the film to begin by itself (a phone's first screen
+ * holds only the window's top, so there it waits for the reader), and enough
+ * for a film that has begun to go on.
+ */
+const BEGIN = 0.45;
+const GO_ON = 0.2;
+const STEPS = Array.from({ length: 21 }, (_, i) => i / 20);
+
+/**
+ * Brings the running scene to its end. Not only what still moves: the site
+ * pauses every section far off screen (styles/motion.css), which would hold
+ * half of a scene faded. A spinner has no end and is left alone.
+ */
+function settle(stage: Element) {
+  const scene = stage.querySelector("[role=tabpanel][data-run]");
+  for (const a of scene?.getAnimations({ subtree: true }) ?? []) {
+    if (Number.isFinite(Number(a.effect?.getComputedTiming().endTime))) a.finish();
+  }
+}
+
 type Ctx = { active: string; run: boolean; still: boolean; token: number; rest: boolean };
 const StageContext = createContext<Ctx>({ active: "", run: false, still: true, token: 0, rest: false });
 export const useStage = () => useContext(StageContext);
@@ -76,12 +99,12 @@ export function Stage({
   // Scenes that have played through once: chosen again, they come back as they ended instead of rebuilding.
   const [played, setPlayed] = useState<number[]>([]);
   const [rest, setRest] = useState(false);
-  const root = useRef<HTMLDivElement>(null);
+  const screen = useRef<HTMLDivElement>(null);
   const bars = useRef<(HTMLSpanElement | null)[]>([]);
   const tabs = useRef<(HTMLButtonElement | null)[]>([]);
   const elapsed = useRef(0);
   const touched = useRef(false);
-  const held = useRef({ hover: false, hidden: false });
+  const away = useRef(false);
   const uid = useId().replace(/:/g, "");
 
   useEffect(() => {
@@ -98,19 +121,25 @@ export function Stage({
     };
   }, []);
 
-  // Plays once when most of it is on screen; holds while off screen or in a background tab.
+  // Plays once when the software can be seen: its own height counts, not the
+  // names over it. Out of view its clock holds, and the scene it had begun
+  // stands finished.
   useEffect(() => {
-    const el = root.current;
+    const el = screen.current;
     if (!el) return;
     const io = new IntersectionObserver(
-      ([e]) => {
-        held.current.hidden = !e.isIntersecting;
-        if (e.isIntersecting && !seen) {
+      (entries) => {
+        const e = entries[entries.length - 1];
+        const most = Math.min(e.boundingClientRect.height, e.rootBounds?.height ?? window.innerHeight);
+        const share = most > 0 ? e.intersectionRect.height / most : 0;
+        away.current = share < GO_ON;
+        if (share >= BEGIN && !seen) {
           setSeen(true);
           if (!touched.current && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) setPlaying(true);
         }
+        if (!e.isIntersecting) settle(el);
       },
-      { threshold: 0.35 },
+      { threshold: STEPS },
     );
     io.observe(el);
     return () => io.disconnect();
@@ -137,7 +166,7 @@ export function Stage({
     const tick = (now: number) => {
       const dt = Math.min(64, now - last);
       last = now;
-      if (!held.current.hidden && !document.hidden) elapsed.current += dt;
+      if (!away.current && !document.hidden) elapsed.current += dt;
       paint();
       if (elapsed.current >= scenes[index].duration * PACE) {
         setPlayed((p) => (p.includes(index) ? p : [...p, index]));
@@ -151,8 +180,14 @@ export function Stage({
     return () => cancelAnimationFrame(frame);
   }, [playing, still, index, until, scenes, show]);
 
-  const choose = (i: number) => {
+  // A visitor who asks for the film gets it at once, however much of it is in view.
+  const act = () => {
     touched.current = true;
+    setSeen(true);
+  };
+
+  const choose = (i: number) => {
+    act();
     if (played.includes(i) && !still) {
       // Back to a scene already seen: it returns in its finished state, with its bar full.
       setPlaying(false);
@@ -167,7 +202,7 @@ export function Stage({
   };
 
   const toggle = () => {
-    touched.current = true;
+    act();
     if (playing) return setPlaying(false);
     if (index === scenes.length - 1) {
       setPlayed([]);
@@ -178,6 +213,12 @@ export function Stage({
     }
     setUntil(scenes.length - 1);
     setPlaying(true);
+  };
+
+  // As on any video, a press on the picture does what its button does (a keyboard has the button).
+  const press = () => {
+    // The press that ends a selection of text is not meant for the film.
+    if (!window.getSelection()?.toString()) toggle();
   };
 
   const onKey = (e: KeyboardEvent<HTMLDivElement>) => {
@@ -192,11 +233,12 @@ export function Stage({
 
   const run = seen && !still;
   const ctx: Ctx = { active: scenes[index].key, run, still, token, rest };
+  // In a hand, scenes share the line evenly while every name fits its share.
+  const byName = scenes.length > 3 || scenes.some((sc) => sc.label.length > 12);
 
   return (
     <StageContext.Provider value={ctx}>
       <div
-        ref={root}
         id={id}
         className={s.stage}
         role="region"
@@ -206,24 +248,15 @@ export function Stage({
         data-still={still ? "" : undefined}
         data-started={seen ? "" : undefined}
         data-bare={identity ? undefined : ""}
-        onPointerEnter={(e) => {
-          if (e.pointerType === "mouse") held.current.hover = true;
-        }}
-        onPointerLeave={() => (held.current.hover = false)}
       >
         <div className={s.bar}>
           {identity && (
-            <div className={s.identity}>
-              <span className={s.avatar} style={identity.color ? { background: identity.color } : undefined} aria-hidden="true">
-                {identity.mark}
-              </span>
-              <span className={s.idText}>
-                <span className={s.idName}>{identity.name}</span>
-                {identity.line && <span className={s.idLine}>{identity.line}</span>}
-              </span>
-            </div>
+            <p className={s.identity}>
+              <span className={s.idName}>{identity.name}</span>
+              {identity.line && <span className={s.idLine}>{identity.line}</span>}
+            </p>
           )}
-          <div className={s.tabs} role="tablist" aria-label="Scenes" onKeyDown={onKey} data-count={scenes.length}>
+          <div className={s.tabs} role="tablist" aria-label="Scenes" onKeyDown={onKey} data-names={byName ? "" : undefined}>
             {scenes.map((sc, i) => (
               <button
                 key={sc.key}
@@ -270,37 +303,40 @@ export function Stage({
           )}
         </div>
 
-        <div className={s.canvas}>
-          {scenes.map((sc, i) => {
-            const on = i === index;
-            return (
-              <div
-                key={sc.key}
-                role="tabpanel"
-                id={`${uid}-panel-${sc.key}`}
-                aria-labelledby={`${uid}-tab-${sc.key}`}
-                className={s.panel}
-                data-scene={sc.key}
-                data-on={on ? "" : undefined}
-                data-behind={i === index - 1 ? "" : undefined}
-                data-stacked={on && index > 0 ? "" : undefined}
-                data-run={on && run && playing ? "" : undefined}
-                data-rest={on && rest ? "" : undefined}
-                aria-hidden={!on || undefined}
-                inert={!on || undefined}
-              >
-                <div key={`v-${shows[i]}`} className={s.view} data-aside={sc.aside ? "" : undefined}>
-                  <div className={s.main}>{sc.view}</div>
-                  {sc.aside && (
-                    <div className={s.aside} style={{ "--aside-at": `${sc.asideAt ?? 900}ms` } as CSSProperties}>
-                      {sc.aside}
-                    </div>
-                  )}
+        <div ref={screen} className={s.screen} onClick={still ? undefined : press}>
+          <div className={s.canvas}>
+            {scenes.map((sc, i) => {
+              const on = i === index;
+              return (
+                <div
+                  key={sc.key}
+                  role="tabpanel"
+                  id={`${uid}-panel-${sc.key}`}
+                  aria-labelledby={`${uid}-tab-${sc.key}`}
+                  className={s.panel}
+                  data-scene={sc.key}
+                  data-on={on ? "" : undefined}
+                  data-behind={i === index - 1 ? "" : undefined}
+                  data-stacked={i > 0 ? "" : undefined}
+                  data-run={on && run && playing ? "" : undefined}
+                  data-rest={on && rest ? "" : undefined}
+                  aria-hidden={!on || undefined}
+                  inert={!on || undefined}
+                >
+                  {/* The first scene is standing there already; every later one arrives. */}
+                  <div key={`v-${shows[i]}`} className={s.view} data-aside={sc.aside ? "" : undefined} data-arrives={shows[i] ? "" : undefined}>
+                    <div className={s.main}>{sc.view}</div>
+                    {sc.aside && (
+                      <div className={s.aside} style={{ "--aside-at": `${sc.asideAt ?? 900}ms` } as CSSProperties}>
+                        {sc.aside}
+                      </div>
+                    )}
+                  </div>
+                  {on && run && !rest && <Cursor key={`c-${token}`} />}
                 </div>
-                {on && run && !rest && <Cursor key={`c-${token}`} />}
-              </div>
-            );
-          })}
+              );
+            })}
+          </div>
         </div>
       </div>
     </StageContext.Provider>
@@ -323,9 +359,8 @@ function Cursor() {
       .map((c) => ({ el: c, at: Number(c.dataset.at ?? 0) * PACE, hold: Number(c.dataset.hold ?? 0) * PACE }))
       .sort((a, b) => a.at - b.at);
     if (!cues.length) return;
-    const box = frame.getBoundingClientRect();
-    let x = box.width * 0.9;
-    let y = box.height * 1.02;
+    let x = frame.offsetWidth * 0.9;
+    let y = frame.offsetHeight * 1.02;
     const start = performance.now();
     let last = start;
     let raf = 0;
@@ -335,10 +370,12 @@ function Cursor() {
       const dt = Math.min(64, now - last);
       last = now;
       const f = frame.getBoundingClientRect();
+      // The scene is drawn larger than its own lengths; the pointer is placed in those.
+      const z = f.width / frame.offsetWidth || 1;
       const cue = cues.find((c) => t < c.at + c.hold + 220) ?? cues[cues.length - 1];
       const r = cue.el.getBoundingClientRect();
-      const tx = r.left - f.left + r.width * 0.5;
-      const ty = r.top - f.top + r.height * 0.58;
+      const tx = (r.left - f.left + r.width * 0.5) / z;
+      const ty = (r.top - f.top + r.height * 0.58) / z;
       const pressed = t >= cue.at && t < cue.at + Math.max(160, cue.hold);
       const k = 1 - Math.exp(-dt / (pressed && cue.hold ? 36 : 90));
       x += (tx - x) * k;

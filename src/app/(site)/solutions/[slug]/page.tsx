@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { SOLUTION_DEMOS } from "@/components/decisions/defs/solutions";
-import { Hero, firstSentence } from "@/components/decisions/page/Hero";
-import { Checklist, Plan } from "@/components/decisions/page/Interactive";
-import { Block, Editorial, Pair, Questions } from "@/components/decisions/page/Lower";
+import { Checklist } from "@/components/decisions/page/Checklist";
+import { Hero } from "@/components/decisions/page/Hero";
+import { Asks, Block, Lists, Passage, Steps } from "@/components/decisions/page/Lower";
+import { Page } from "@/components/decisions/page/Page";
 import lower from "@/components/decisions/page/lower.module.css";
 import { Stage } from "@/components/decisions/stage/Stage";
-import { Close, Page } from "@/components/kit/Kit";
+import { Close } from "@/components/optic/Optic";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { breadcrumbLd, serviceLd } from "@/seo/jsonld";
 import { published, resolveRelated } from "@/seo/registry";
@@ -15,11 +16,11 @@ import { pageMetadata } from "@/seo/site";
 /*
  * A solution (/solutions/<slug>): one outcome a company is after.
  *
- *   1. The hero: the outcome in two tones, and the work as a short film in
- *      the tools it happens in, set at a fictional business
+ *   1. The opening: the outcome, and the work as a short film in the tools
+ *      it happens in, set at a fictional business
  *      (components/decisions/defs/solutions).
- *   2. The outcome in one line, beside the signs a reader can tick.
- *   3. The plan, step by step, on paper.
+ *   2. The outcome, beside the signs a reader can tick.
+ *   3. The plan, every step open.
  *   4. What is delivered and what is tracked; questions; the close.
  *
  * Kept from the page this replaces: metadata and canonical, the Service,
@@ -62,22 +63,28 @@ export default async function SolutionLanding({ params }: Props) {
           <Stage id="demo" scenes={demo.scenes} identity={demo.identity} label={demo.label} />
         </Hero>
 
-        <Block id="outcome" title={<>What changes <em>when it&rsquo;s done.</em></>}>
-          <div className={lower.angle}>
-            <Editorial line={firstSentence(p.outcome)} body={[p.outcome.slice(firstSentence(p.outcome).length).trim()].filter(Boolean)} />
+        <Block id="outcome" ground="porcelain" title="What changes when it&rsquo;s done">
+          <div className={lower.lists}>
+            <Passage text={[p.outcome]} />
             <Checklist items={p.signs} storageKey={`solution-signs:${p.slug}`} label="Signs you need this" done="apply to you" />
           </div>
         </Block>
 
-        <Block id="plan" paper title={<>How we get <em>from here to there.</em></>}>
-          <Plan steps={p.plan} label="The plan" />
+        <Block id="plan" ground="void" beside title="How we get from here to there">
+          <Steps steps={p.plan} />
         </Block>
 
-        <Block id="deliverables" title={<>What you get, <em>and what we track.</em></>}>
-          <Pair a={{ title: "Deliverables", items: p.deliverables }} b={{ title: "Measures", items: p.measures }} />
+        <Block id="deliverables" ground="porcelain" title="What you get, and what we track">
+          <Lists
+            lists={[
+              { title: "Deliverables", items: p.deliverables },
+              { title: "Measures", items: p.measures },
+            ]}
+          />
         </Block>
 
-        <Questions
+        <Asks
+          ground="void"
           faqs={p.faqs}
           groups={[
             { label: "Solutions", links: published.solutions.filter((x) => x.slug !== p.slug).map((x) => ({ label: x.name, href: `/solutions/${x.slug}` })) },
@@ -85,7 +92,7 @@ export default async function SolutionLanding({ params }: Props) {
           ]}
         />
 
-        <Close title="Tell us what’s in the way." body="A person reads every brief and replies with a view on where to start, before anyone talks scope." href={start} />
+        <Close title="Tell us what’s in the way." lead="A person reads every brief and replies with a view on where to start, before anyone talks scope." href={start} />
       </Page>
     </>
   );

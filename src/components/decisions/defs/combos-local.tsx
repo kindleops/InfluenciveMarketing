@@ -1,8 +1,8 @@
-import { HouseDusk } from "../windows/Art";
 import { Invite, Note, Phone } from "../windows/Aside";
 import { Cms } from "../windows/Cms";
 import { Listing, RankGrid } from "../windows/Local";
 import { Perf } from "../windows/Perf";
+import { SplitLevel } from "../windows/Places";
 import { Record } from "../windows/Record";
 import { Sheet } from "../windows/Sheet";
 import { Icon, Mono } from "../windows/ui";
@@ -72,6 +72,7 @@ export const LOCAL_DEMOS: Record<string, Demo> = {
         duration: 5000,
         view: (
           <Record
+            view="rail"
             app={{ name: "Intake", mark: <Mono ch="V" color="#4a2f2a" />, color: "#3a2622" }}
             person={{ name: "Caller ending 0147", line: "Truck collision · Cobb County", initials: "07", color: "#7a5a52" }}
             props={[
@@ -206,8 +207,7 @@ export const LOCAL_DEMOS: Record<string, Demo> = {
           <Sheet
             title="Gearloft locations · source of truth"
             head={["Shop", "Hours (Sat)", "Primary category", "Phone"]}
-            widths={["minmax(0, 1.4fr)", "minmax(0, 1fr)", "minmax(0, 1.3fr)", "minmax(0, 1fr)"]}
-            wide={[3]}
+            widths={["minmax(0, 1.3fr)", "minmax(0, 1fr)", "minmax(0, 1.4fr)", "minmax(0, 1fr)"]}
             rows={[
               ["Austin · Burnet Rd", "8 AM–4 PM", "Auto repair shop", "(512) 555-0114"],
               ["Austin · South Lamar", { v: "Closed", to: "8 AM–4 PM", at: 1100, cue: true }, "Auto repair shop", "(512) 555-0126"],
@@ -317,7 +317,7 @@ export const LOCAL_DEMOS: Record<string, Demo> = {
               kicker: "Project · Overland Park, Kansas",
               title: "Settling corner on a 1978 split-level, stabilized with 11 steel piers",
               lines: ["Cracks over the garage door and a sticking back door. Piers driven to load-bearing strata, then the corner lifted back toward level.", "Crew of four, permit pulled with the city, done in three days."],
-              art: <HouseDusk glow="#e9b866" />,
+              art: <SplitLevel />,
             }}
             fields={[
               { k: "URL", v: "/projects/overland-park-piers", mono: true },

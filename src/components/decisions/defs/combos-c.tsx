@@ -2,6 +2,7 @@ import { Ads, SearchAd, SideList } from "../windows/Ads";
 import { HouseDusk } from "../windows/Art";
 import { Note, Phone } from "../windows/Aside";
 import { Builder } from "../windows/Builder";
+import { Knee } from "../windows/Clinical";
 import { Cms } from "../windows/Cms";
 import { Doc } from "../windows/Doc";
 import { Record } from "../windows/Record";
@@ -76,6 +77,7 @@ export const COMBOS_C: Record<string, Demo> = {
               kicker: "Physicians · Sports medicine",
               title: "Sports medicine: knees, shoulders and ACL care",
               lines: ["Board-certified orthopedic surgeons seeing new patients in Greer on Tuesdays and in Simpsonville on Thursdays. Referral not required."],
+              art: <Knee />,
               blocks: ["Physicians here", "Conditions treated", "Plans accepted", "Locations and days", "Book a visit"],
             }}
             fields={[
@@ -265,6 +267,7 @@ export const COMBOS_C: Record<string, Demo> = {
         duration: 5000,
         view: (
           <Record
+            view="file"
             app={{ name: "Field service", mark: <Icon name="list" size={16} />, color: "#2f4858" }}
             nav={["Schedule", "Requests", "Jobs", "Invoices"]}
             navOn={1}
@@ -426,6 +429,7 @@ export const COMBOS_C: Record<string, Demo> = {
         duration: 5200,
         view: (
           <Doc
+            roomy
             title="Winter ads · search and social"
             app="Docs · ad copy for review"
             blocks={[
@@ -542,7 +546,6 @@ export const COMBOS_C: Record<string, Demo> = {
             title="Kinroth · paid budget by studio, March"
             head={["Studio", "Ad fund", "Open intro slots", "Budget per day"]}
             widths={["minmax(0, 1.5fr)", "minmax(0, 0.8fr)", "minmax(0, 0.9fr)", "minmax(0, 0.9fr)"]}
-            wide={[2]}
             rows={[
               ["Frisco", "$1,400", "62", { v: "$48", to: "$61", at: 1100, tone: "good", cue: true }],
               ["Plano · Legacy", "$1,400", "9", { v: "$48", to: "$22", at: 1600, tone: "warn" }],

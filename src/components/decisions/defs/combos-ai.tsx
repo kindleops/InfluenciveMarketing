@@ -5,6 +5,7 @@ import { Cms } from "../windows/Cms";
 import { Desk } from "../windows/Chat";
 import { Doc } from "../windows/Doc";
 import { Flow } from "../windows/Flow";
+import { Bungalow } from "../windows/Places";
 import { Record } from "../windows/Record";
 import { Run } from "../windows/Run";
 import { Schedule } from "../windows/Schedule";
@@ -80,6 +81,7 @@ export const AI_DEMOS: Record<string, Demo> = {
         duration: 4800,
         view: (
           <Record
+            view="file"
             app={{ name: "Practice management", mark: <Mono ch="Q" color="#3f3a5a" />, color: "#2f2b45" }}
             person={{ name: "Client couple, Beaverton", line: "Estate plan · blended family", initials: "BF", color: "#6b6590" }}
             props={[
@@ -194,7 +196,7 @@ export const AI_DEMOS: Record<string, Demo> = {
             preview={{
               from: "Your agent at Orlinde Realty",
               subject: "Two new homes in NoDa under your budget",
-              art: <StillLife kind="bottle" bg="#e6ece8" accent="#2e5a4c" />,
+              art: <Bungalow siding="#a7a08c" door="#3f5f6d" />,
               lines: ["You saved a search for 3 beds near the light rail.", "Two came on this week; one has the yard you asked about."],
               cta: "See both homes",
             }}
@@ -363,7 +365,7 @@ export const AI_DEMOS: Record<string, Demo> = {
               kicker: "Product · Rain shell, men’s",
               title: "Packable rain shell with pit zips",
               lines: ["Fit note, from 12 reviews: runs small through the chest. Size up if you layer.", "Three-layer fabric, taped seams, hood adjusts one-handed."],
-              art: <StillLife kind="bag" bg="#e4e8de" accent="#4d5b3a" />,
+              art: <StillLife kind="shell" bg="#e4e8de" accent="#4d6b4a" />,
             }}
             fields={[
               { k: "Fabric weight", v: "Missing", to: "From the supplier sheet", at: 1200 },
@@ -371,7 +373,7 @@ export const AI_DEMOS: Record<string, Demo> = {
               { k: "Fit note", v: "None", to: "Drafted from reviews", at: 2600 },
               { k: "Approver", v: "Merchandising" },
             ]}
-            publish={{ at: 3500, label: "Send for approval", done: "Sent for approval" }}
+            publish={{ at: 3500, label: "Send for approval", done: "Sent for approval", state: "In review" }}
           />
         ),
       },

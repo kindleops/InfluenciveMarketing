@@ -54,13 +54,21 @@
   white-space: nowrap;
   flex: none;
 }
+/* Words that find no room go to a hidden second line, so none is cut through its middle. */
 .nav {
   display: flex;
-  gap: 16px;
+  flex-wrap: wrap;
+  gap: 1em 16px;
   min-width: 0;
+  height: 1.4em;
   overflow: hidden;
   color: var(--soft);
   white-space: nowrap;
+}
+/* Nothing, first in the line: when not even the first word fits, it too goes to the hidden line. */
+.nav::before {
+  content: "";
+  margin-right: -16px;
 }
 .nav span[data-on] {
   color: var(--ink);
@@ -210,16 +218,17 @@
     display: none !important;
   }
 }
-/* A phone-width window keeps its name and its status; the tab row goes first. */
+/* A phone-width window keeps its name whole; the tab row goes, and what stands on the right may take two lines. */
 @container scene (max-width: 420px) {
   .appbar .nav {
     display: none;
   }
-  .appName {
+  .appRight {
     flex: 0 1 auto;
     min-width: 0;
-    overflow: hidden;
-    text-overflow: ellipsis;
+    line-height: 1.25;
+    text-align: right;
+    white-space: normal;
   }
 }
 /* The narrowest phones: one step smaller (never under 12px), and the bar keeps only the app. */
@@ -229,8 +238,5 @@
   }
   .appbar .appRight {
     display: none;
-  }
-  .appName {
-    overflow: visible;
   }
 }

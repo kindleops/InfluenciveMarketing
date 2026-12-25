@@ -2,13 +2,14 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { COMPARE_DEMOS } from "@/components/decisions/defs/compare";
-import { Hero, Whole, firstSentence } from "@/components/decisions/page/Hero";
-import { Versus } from "@/components/decisions/page/Interactive";
-import { Block, Editorial, Pair, Questions } from "@/components/decisions/page/Lower";
+import { Hero, Whole } from "@/components/decisions/page/Hero";
+import { Asks, Block, Lists, Passage, Table } from "@/components/decisions/page/Lower";
+import { Page } from "@/components/decisions/page/Page";
 import { PaidModel } from "@/components/decisions/page/PaidModel";
 import lower from "@/components/decisions/page/lower.module.css";
 import { Stage } from "@/components/decisions/stage/Stage";
-import { Close, Page } from "@/components/kit/Kit";
+import { Close } from "@/components/optic/Optic";
+import o from "@/components/optic/optic.module.css";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { articleLd, breadcrumbLd } from "@/seo/jsonld";
 import { published, resolveRelated } from "@/seo/registry";
@@ -18,12 +19,11 @@ import { pageMetadata } from "@/seo/site";
  * A comparison (/compare/<slug>): two ways of doing the same thing, set
  * out fairly.
  *
- *   1. The hero: the question in two tones, and a short film of the same
- *      work under each option (components/decisions/defs/compare). No
- *      business is named and neither option is staged to lose.
- *   2. The two options criterion by criterion, on paper (one column at a
- *      time on a phone).
- *   3. When each is the right call, and our view.
+ *   1. The opening: the question, and a short film of the same work under
+ *      each option (components/decisions/defs/compare). No business is
+ *      named and neither option is staged to lose.
+ *   2. The two options criterion by criterion, always side by side.
+ *   3. Our view, then when each is the right call.
  *   4. For SEO against PPC, the paid search model to run your own numbers.
  *   5. Questions; the close.
  *
@@ -69,45 +69,52 @@ export default async function ComparePage({ params }: Props) {
   ];
   const start = `/start?need=unsure&from=${path}`;
   const related = resolveRelated(p.related, path);
+  const model = p.slug === "seo-vs-ppc";
 
   return (
     <>
       <JsonLd data={articleLd({ title: p.metaTitle, description: p.metaDescription, path, published: p.updated, updated: p.updated })} />
       <JsonLd data={breadcrumbLd([{ name: "Home", path: "/" }, ...trail])} />
-      <Page>
+      <Page hour="nightfall">
         <Hero crumbs={trail} title={p.hero.title} lead={p.hero.lead} primary={{ label: "See the comparison", href: "#compare" }} secondary={{ label: "Skip to our view", href: "#verdict" }}>
           <Stage id="demo" scenes={demo.scenes} label={demo.label} />
         </Hero>
 
-        <Block id="compare" paper title={<><Whole>{upperFirst(inSentence(a.name))}</Whole> and <Whole>{inSentence(b.name)},</Whole> <em>criterion by criterion.</em></>}>
-          <div className={lower.summaries}>
-            <p>
-              <b>{a.name}.</b> {a.summary}
-            </p>
-            <p>
-              <b>{b.name}.</b> {b.summary}
-            </p>
-          </div>
-          <Versus a={a.name} b={b.name} rows={p.criteria} />
+        <Block id="compare" ground="porcelain" title={<><Whole>{upperFirst(inSentence(a.name))}</Whole> and <Whole>{inSentence(b.name)},</Whole> criterion by criterion</>}>
+          <Table
+            columns={[
+              { name: a.name, text: a.summary },
+              { name: b.name, text: b.summary },
+            ]}
+            rows={p.criteria.map((c) => ({ name: c.criterion, cells: [c.a, c.b] }))}
+          />
         </Block>
 
-        <Block id="verdict" title={<>When each <em>is the right call.</em></>}>
-          <Pair a={{ title: `Choose ${inSentence(a.name)} when`, items: p.chooseA }} b={{ title: `Choose ${inSentence(b.name)} when`, items: p.chooseB }} />
+        <Block id="verdict" ground="void" title="When each is the right call">
           <div className={lower.verdict}>
-            <Editorial line={firstSentence(p.verdict)} body={[p.verdict.slice(firstSentence(p.verdict).length).trim()].filter(Boolean)} />
+            <Passage text={[p.verdict]} />
+            <Lists
+              lists={[
+                { title: `Choose ${inSentence(a.name)} when`, items: p.chooseA },
+                { title: `Choose ${inSentence(b.name)} when`, items: p.chooseB },
+              ]}
+            />
           </div>
         </Block>
 
-        {p.slug === "seo-vs-ppc" && (
-          <Block id="model" title={<>What can you afford <em>to pay for a click?</em></>} lead="Work backwards from what a customer is worth. Your numbers stay in your browser.">
+        {model && (
+          <Block id="model" ground="porcelain" title="What can you afford to pay for a click?" lead="Work backwards from what a customer is worth. Your numbers stay in your browser.">
             <PaidModel />
-            <p className={lower.modelLink}>
-              <Link href="/research/paid-search-economics-high-ticket-services">Read the report behind the model</Link>
+            <p className={`${o.body} ${lower.after}`}>
+              <Link href="/research/paid-search-economics-high-ticket-services" className={o.link}>
+                Read the report behind the model
+              </Link>
             </p>
           </Block>
         )}
 
-        <Questions
+        <Asks
+          ground={model ? "void" : "porcelain"}
           faqs={p.faqs}
           groups={[
             { label: "Other comparisons", links: published.compare.filter((x) => x.slug !== p.slug).map((x) => ({ label: x.name, href: `/compare/${x.slug}` })) },
@@ -115,7 +122,7 @@ export default async function ComparePage({ params }: Props) {
           ]}
         />
 
-        <Close title="Still weighing it up?" body="Tell us about the business and what you’re deciding between. We’ll give you our honest read, including when the answer isn’t us." href={start} cta="Get a straight answer" />
+        <Close title="Still weighing it up?" lead="Tell us about the business and what you’re deciding between. We’ll give you our honest read, including when the answer isn’t us." href={start} action="Get a straight answer" />
       </Page>
     </>
   );

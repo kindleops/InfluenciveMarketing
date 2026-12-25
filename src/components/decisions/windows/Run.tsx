@@ -99,7 +99,7 @@ export function Run({
               {result.fields.map((f) => (
                 <div key={f.k}>
                   <dt>{f.k}</dt>
-                  <dd className={f.at ? m.mark : undefined} style={f.at ? at(f.at, 400, { "--mark-from": "#fff6d6" }) : undefined}>
+                  <dd className={f.at ? s.filled : undefined} style={f.at ? at(f.at, 900) : undefined}>
                     {f.v}
                   </dd>
                 </div>

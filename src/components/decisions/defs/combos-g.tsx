@@ -171,7 +171,6 @@ export const COMBOS_G: Record<string, Demo> = {
             title="Creator program · spring"
             head={["Creator", "Paid with", "Disclosure", "Ad rights"]}
             widths={["minmax(0, 1.5fr)", "minmax(0, 1fr)", "minmax(0, 1.1fr)", "minmax(0, 1.1fr)"]}
-            wide={[1]}
             rows={[
               ["Dog trainer", "Fee and product", { v: "Label on", tone: "good" }, "To Jun 30"],
               ["Husky hikers", "Commission code", { v: "Caption only", to: "Label, spoken", at: 1300, tone: "warn", cue: true }, "Not granted"],
@@ -205,6 +204,7 @@ export const COMBOS_G: Record<string, Demo> = {
         duration: 5000,
         view: (
           <Report
+            view="bars"
             scene="orders"
             app={analytics(["Reports", "Acquisition", "Explore"])}
             title="Orders from social"
@@ -296,6 +296,7 @@ export const COMBOS_G: Record<string, Demo> = {
         duration: 5000,
         view: (
           <Record
+            view="file"
             app={{ name: "Omnisend", mark: <Icon name="mail" size={16} />, color: "#1d5d7a" }}
             nav={["Contacts", "Segments", "Automations", "Reports"]}
             navOn={0}
@@ -400,6 +401,7 @@ export const COMBOS_G: Record<string, Demo> = {
         duration: 5000,
         view: (
           <Report
+            view="ledger"
             scene="contribution"
             app={{ name: "Looker Studio", mark: <Icon name="chart" size={16} />, nav: ["Overview", "Channels", "Tests"] }}
             title="Contribution after returns"
@@ -492,6 +494,7 @@ export const COMBOS_G: Record<string, Demo> = {
         duration: 5000,
         view: (
           <Record
+            view="rail"
             app={{ name: "Quarlen admin", mark: <Mono ch="Q" color="#3c3f8f" />, color: "#3c3f8f" }}
             nav={["Payments", "Payees", "Approvals", "Audit log"]}
             navOn={1}
@@ -538,6 +541,7 @@ export const COMBOS_G: Record<string, Demo> = {
                 name: "Briefed",
                 cards: [
                   { title: "Safe harbor 401(k), in plain numbers", owner: "Content lead", note: "From twelve sales calls" },
+                  { title: "Moving a plan to a new provider", owner: "Content lead", note: "From support calls", more: true },
                   { title: "What payroll sync actually does", owner: "Content lead", leave: 1100 },
                 ],
               },
@@ -545,6 +549,7 @@ export const COMBOS_G: Record<string, Demo> = {
                 name: "Drafting",
                 cards: [
                   { title: "Tax credits for a new plan", owner: "Writer", note: "Interview: plan consultant" },
+                  { title: "Which employees are eligible", owner: "Writer", note: "Outline approved", more: true },
                   { title: "What payroll sync actually does", owner: "Writer", arrive: 1200, status: { text: "Drafting", tone: "info" } },
                 ],
               },
@@ -552,11 +557,15 @@ export const COMBOS_G: Record<string, Demo> = {
                 name: "Compliance review",
                 cards: [
                   { title: "Does your state require a retirement plan?", owner: "Chief compliance officer", status: { text: "In review", tone: "warn" }, change: { at: 2600, text: "Approved" } },
+                  { title: "Plan fees, line by line", owner: "Compliance", status: { text: "In review", tone: "warn" }, more: "desk" },
                 ],
               },
               {
                 name: "Live, archived",
-                cards: [{ title: "Accountant’s checklist for a first plan", owner: "Compliance", note: "Archived copy kept" }],
+                cards: [
+                  { title: "Accountant’s checklist for a first plan", owner: "Compliance", note: "Archived copy kept" },
+                  { title: "Deadlines for calendar-year plans", owner: "Compliance", note: "Archived copy kept", more: true },
+                ],
               },
             ]}
             side={{

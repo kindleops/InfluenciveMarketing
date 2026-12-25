@@ -9,7 +9,8 @@ import s from "./chat.module.css";
  * Three working views where people and agents talk: a team chat channel,
  * a support desk ticket with the customer's order beside it, and an
  * analytics debug stream where each event arrives with its parameters.
- * What is already there is on the first frame; new messages arrive.
+ * What is already there is on the first frame; new messages arrive, and
+ * one that is written during the scene leaves its box for the channel.
  */
 
 export type Msg = { who: string; color?: string; role?: string; when: string; text: ReactNode; at?: number; attach?: { icon: "doc" | "image" | "chart" | "link" | "calendar"; title: string; sub?: string }; tag?: { text: string; tone?: Tone } };
@@ -21,6 +22,7 @@ export function Chat({
   topic,
   msgs,
   compose,
+  roomy,
 }: {
   scene?: string;
   workspace: string;
@@ -28,8 +30,12 @@ export function Chat({
   channels: string[];
   topic?: string;
   msgs: Msg[];
-  compose?: { text: string; at: number };
+  /** A message written at `at` and sent when it is whole. */
+  compose?: { text: string; at: number; who: string; color?: string; when: string };
+  /** A short thread: set larger in a phone's tall window. */
+  roomy?: boolean;
 }) {
+  const sent = compose ? compose.at + 1000 : 0;
   return (
     <div className={w.app}>
       <div className={s.chatBody}>
@@ -47,23 +53,26 @@ export function Chat({
             <span className={s.roomName}># {channel}</span>
             {topic && <span className={s.topic}>{topic}</span>}
           </div>
-          <div className={s.msgs}>
+          <div className={s.msgs} data-roomy={roomy ? "" : undefined}>
             {msgs.map((g, i) => (
               <Message key={i} g={g} />
             ))}
+            {compose && <Message g={{ who: compose.who, color: compose.color, when: compose.when, text: compose.text, at: sent + 160 }} />}
           </div>
-          {compose && (
-            <div className={s.compose}>
-              <span className={s.draft}>
-                <span className={m.fade} style={at(compose.at, 900)}>
-                  {compose.text}
+          <div className={compose ? s.compose : `${s.compose} ${s.idle}`} aria-hidden="true">
+            <span className={s.draft}>
+              {compose && (
+                <span className={m.fade} style={at(compose.at, 700)}>
+                  <span className={m.out} style={at(sent + 60, 160)}>
+                    {compose.text}
+                  </span>
                 </span>
-              </span>
-              <span className={s.send} {...cue(compose.at + 1100)}>
-                <Icon name="arrow" size={14} stroke={2} />
-              </span>
-            </div>
-          )}
+              )}
+            </span>
+            <span className={s.send} {...(compose ? cue(sent) : {})}>
+              <Icon name="arrow" size={14} stroke={2} />
+            </span>
+          </div>
         </section>
       </div>
     </div>
@@ -185,15 +194,17 @@ export function Desk({
           </div>
         </div>
         <div className={s.cust}>
-          <span className={s.custHead}>{order.title}</span>
-          <dl className={s.custLines}>
-            {order.lines.map((l) => (
-              <div key={l.k}>
-                <dt>{l.k}</dt>
-                <dd>{l.v}</dd>
-              </div>
-            ))}
-          </dl>
+          <div className={s.custMain}>
+            <span className={s.custHead}>{order.title}</span>
+            <dl className={s.custLines}>
+              {order.lines.map((l) => (
+                <div key={l.k}>
+                  <dt>{l.k}</dt>
+                  <dd>{l.v}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
           {order.items.map((it) => (
             <span key={it} className={s.item}>
               <Icon name="box" size={13} />

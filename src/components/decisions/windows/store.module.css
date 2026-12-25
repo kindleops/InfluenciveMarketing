@@ -240,3 +240,29 @@
     display: none;
   }
 }
+/* A tall window in a hand has room for every figure and for the list. */
+@container scene (max-width: 560px) and (min-height: 540px) {
+  .kpi:nth-child(n + 3) {
+    display: flex;
+  }
+  .kpi:nth-child(3) {
+    grid-column: 1 / -1;
+    border-top: 1px solid #ebebeb;
+    border-right: 0;
+  }
+  .kpis {
+    flex: none;
+  }
+  /* The list runs on past the foot of the window, as a long page does. */
+  .cards {
+    grid-auto-rows: max-content;
+    gap: 8px;
+  }
+  .card {
+    gap: 6px;
+    padding-block: 10px;
+  }
+  .card[data-list] {
+    display: flex;
+  }
+}

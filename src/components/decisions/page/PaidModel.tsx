@@ -1,10 +1,12 @@
 "use client";
 
-import { useId, useState } from "react";
+import { useId, useRef, useState } from "react";
+import o from "@/components/optic/optic.module.css";
 import s from "./paidmodel.module.css";
 
 /*
- * The paid search model for /compare/seo-vs-ppc, as a light working window.
+ * The paid search model for /compare/seo-vs-ppc, set straight on the page:
+ * six numbers to change, and what follows from them beside them.
  * The same arithmetic as the report's model (components/editorial/
  * PaidSearchModel, left unchanged for the report): from what a customer is
  * worth back to the most a lead and a click can cost. Shares are entered
@@ -29,6 +31,7 @@ const fmt = (n: number) => n.toLocaleString("en-US", { maximumFractionDigits: 2 
 export function PaidModel() {
   const initial = Object.fromEntries((Object.keys(DEFAULTS) as Key[]).map((k) => [k, fmt(DEFAULTS[k])])) as Record<Key, string>;
   const [raw, setRaw] = useState(initial);
+  const first = useRef<HTMLInputElement>(null);
   const id = useId();
   const parse = (x: string) => {
     const n = Number(x.replace(/[^0-9.]/g, ""));
@@ -53,12 +56,10 @@ export function PaidModel() {
   ];
 
   return (
-    <figure className={s.window} aria-labelledby={`${id}-title`}>
-      <div className={s.bar}>
-        <span id={`${id}-title`} className={s.title}>
-          Allowable cost per lead and per click
-        </span>
-      </div>
+    <figure className={s.model} aria-labelledby={`${id}-title`}>
+      <h3 id={`${id}-title`} className={o.title}>
+        Allowable cost per lead and per click
+      </h3>
       <div className={s.body}>
         <fieldset className={s.inputs}>
           <legend className="sr-only">Your numbers</legend>
@@ -71,6 +72,7 @@ export function PaidModel() {
               <span className={s.control}>
                 {f.unit === "$" && <i aria-hidden="true">$</i>}
                 <input
+                  ref={f === FIELDS[0] ? first : undefined}
                   id={`${id}-${f.key}`}
                   inputMode="decimal"
                   autoComplete="off"
@@ -90,26 +92,34 @@ export function PaidModel() {
         </fieldset>
         <div className={s.outputs} aria-live="polite">
           <dl>
-            {out.map((o) => (
-              <div key={o.label}>
-                <dt>{o.label}</dt>
-                <dd>{o.value}</dd>
+            {out.map((x) => (
+              <div key={x.label}>
+                <dt>{x.label}</dt>
+                <dd>{x.value}</dd>
               </div>
             ))}
+            <div className={s.answer}>
+              <dt>Allowable cost per click</dt>
+              <dd>{usd(cpc, cpc < 100)}</dd>
+            </div>
           </dl>
-          <div className={s.answer}>
-            <span>Allowable cost per click</span>
-            <b>{usd(cpc, cpc < 100)}</b>
-            <small>The most an average click can cost while each customer costs no more than your allowance.</small>
-          </div>
+          <p className={o.small}>The most an average click can cost while each customer costs no more than your allowance.</p>
           {changed && (
-            <button type="button" className={s.reset} onClick={() => setRaw(initial)}>
+            <button
+              type="button"
+              className={`${o.link} ${s.reset}`}
+              onClick={(e) => {
+                setRaw(initial);
+                // The button leaves with the change it undoes: a keyboard goes on from the first number.
+                if (e.detail === 0) first.current?.focus();
+              }}
+            >
               Reset to the example
             </button>
           )}
         </div>
       </div>
-      <figcaption className={s.caption}>The defaults are an example, not a benchmark. Change any input and every output follows.</figcaption>
+      <figcaption className={o.small}>The defaults are an example, not a benchmark. Change any input and every output follows.</figcaption>
     </figure>
   );
 }
