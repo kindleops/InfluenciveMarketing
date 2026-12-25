@@ -1,0 +1,273 @@
+/*
+ * What the three pillar pages share: the size of the name, a scene's words,
+ * the conversation, the drawn line's text, the last room. Where a scene
+ * stands and how it is cropped is in each page's own stylesheet.
+ */
+
+/* ---- The way in ---------------------------------------------------------- */
+.way .name,
+.way .promise {
+  display: block;
+}
+.way .name {
+  margin-left: -0.045em;
+  font-size: min(calc(clamp(5rem, 12.6vw, 15rem) * var(--loose, 1)), 25vw);
+  letter-spacing: -0.056em;
+  line-height: 0.94;
+}
+.way .name[data-long] {
+  font-size: min(calc(clamp(4rem, 7.2vw, 8.75rem) * var(--loose, 1)), 20vw);
+}
+.way .promise {
+  max-width: 13em;
+  margin-top: 0.42em;
+  font-size: var(--t-title);
+  font-weight: 500;
+  line-height: 1.12;
+  letter-spacing: -0.03em;
+}
+.way h1 + p {
+  margin-top: clamp(0.9rem, 0.7rem + 0.7vw, 1.4rem);
+}
+@media (min-width: 70em) {
+  /* The ring of the lens comes far to the left. */
+  .way[data-place="middle"] .promise[data-narrow] {
+    max-width: 9.5em;
+  }
+  .way h1:has([data-narrow]) + p {
+    max-width: min(24vw, 21em);
+  }
+}
+@media (max-width: 43.6875em) {
+  .way h1 ~ div {
+    margin-top: 1.25rem;
+  }
+  /* The picture comes sooner; the project line is a thumb's way down. */
+  .way h1 ~ div > a[href^="#"] {
+    display: none;
+  }
+}
+
+/* Until its picture is taken: the name still has a line of its own. */
+.bare h1 > span {
+  display: block;
+}
+
+/* ---- A scene ------------------------------------------------------------- */
+.scene {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+}
+.photo {
+  display: block;
+  overflow: hidden;
+}
+.photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: scale 1.4s var(--e-settle);
+}
+@media (hover: hover) {
+  .scene:hover .photo img {
+    scale: 1.018;
+  }
+}
+.words {
+  position: relative;
+  color: var(--ink);
+}
+.words p {
+  max-width: 21em;
+  margin-top: clamp(0.8rem, 0.6rem + 0.6vw, 1.25rem);
+}
+.more {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-top: 0.7rem;
+  font-size: var(--t-body);
+}
+/* The whole scene is the link. */
+.more::after {
+  content: "";
+  position: absolute;
+  inset: -100vmax;
+}
+.scene[data-ground="porcelain"] {
+  --ground: #f2f1f6;
+  --ink: #111118;
+  --ink-2: rgb(17 17 24 / 0.72);
+  --ink-3: rgb(17 17 24 / 0.62);
+  --line: rgb(17 17 34 / 0.13);
+  --focus: #3a3f9e;
+  background: var(--ground);
+}
+
+/* ---- The conversation ---------------------------------------------------- */
+.said {
+  display: grid;
+  gap: clamp(2.75rem, 1.6rem + 3.6vw, 5rem);
+  margin: clamp(2.25rem, 1.4rem + 3vw, 4.5rem) 0 0;
+  padding: 0;
+  list-style: none;
+}
+.said h3 {
+  max-width: 17em;
+  /* The opening mark hangs in the margin. */
+  text-indent: -0.42em;
+  padding-left: 0.42em;
+}
+.said p {
+  max-width: 30em;
+  margin-top: 1rem;
+  padding-left: calc(0.42 * var(--t-headline));
+}
+@media (min-width: 62.5em) {
+  .talk[data-set="offset"] li,
+  .talk[data-set="beside"] li {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--gap);
+  }
+  .talk[data-set="offset"] h3 {
+    grid-column: 1 / 9;
+    grid-row: 1;
+  }
+  .talk[data-set="offset"] p {
+    grid-column: 8 / -1;
+    margin-top: 1.15rem;
+    padding: 0;
+  }
+  .talk[data-set="beside"] h3 {
+    grid-column: 1 / 8;
+  }
+  .talk[data-set="beside"] p {
+    grid-column: 8 / -1;
+    margin-top: 0.7rem;
+    padding: 0;
+  }
+  /* Each on one line, as it is said. */
+  .talk[data-set="under"] .said h3 {
+    max-width: none;
+    font-size: clamp(2rem, 3.3vw, 3.5rem);
+  }
+  .talk[data-set="under"] .said p {
+    max-width: 38em;
+    margin-left: calc((100% + var(--gap)) * 5 / 12);
+    padding: 0;
+  }
+}
+
+/* ---- With the other two -------------------------------------------------- */
+.together h2 {
+  color: var(--ink-2);
+}
+.together p {
+  max-width: 34em;
+  margin-top: 1rem;
+  text-wrap: pretty;
+}
+@media (max-width: 43.6875em) {
+  .together p {
+    font-size: 1.25rem;
+    letter-spacing: -0.02em;
+  }
+}
+.together p,
+.together p a {
+  font-weight: 480;
+  line-height: 1.32;
+}
+
+/* ---- The drawn line's text ----------------------------------------------- */
+.stage {
+  font-size: clamp(1.75rem, 1.2rem + 1.7vw, 2.75rem);
+}
+.told {
+  max-width: 34rem;
+}
+.hold {
+  text-wrap: balance;
+}
+.told > :last-child {
+  margin-top: 0.4rem;
+}
+
+/* ---- The last room ------------------------------------------------------- */
+.asks {
+  display: grid;
+  gap: clamp(1.75rem, 1.2rem + 2vw, 3rem) var(--gap);
+}
+.else {
+  margin-top: 1.5rem;
+}
+/* Beside its links the title would only repeat them; a phone folds the links behind it. */
+@media (min-width: 43.75em) {
+  .onward h2 {
+    display: none;
+  }
+}
+@media (min-width: 62.5em) {
+  .asks {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+  }
+  .asks[data-set="left"],
+  .asks[data-set="right"] {
+    grid-template-rows: auto 1fr;
+  }
+  .asks[data-set="left"] > h2,
+  .asks[data-set="left"] > .onward {
+    grid-column: 1 / 6;
+  }
+  .asks[data-set="left"] > .faqs {
+    grid-column: 6 / -1;
+    grid-row: 1 / span 2;
+  }
+  .asks[data-set="right"] > h2,
+  .asks[data-set="right"] > .onward {
+    grid-column: 9 / -1;
+  }
+  .asks[data-set="right"] > .faqs {
+    grid-column: 1 / 8;
+    grid-row: 1 / span 2;
+  }
+  .asks[data-set="left"] nav:last-child,
+  .asks[data-set="right"] nav:last-child {
+    margin-top: 2rem;
+  }
+  .asks:not([data-set="under"]) .onward div:has(> nav) {
+    display: block;
+  }
+  .asks[data-set="under"] > h2 {
+    grid-column: 1 / 5;
+  }
+  .asks[data-set="under"] > .faqs {
+    grid-column: 5 / -1;
+  }
+  .asks[data-set="under"] > .onward {
+    grid-column: 1 / -1;
+    margin-top: clamp(1.5rem, 3vw, 3rem);
+  }
+  .asks[data-set="under"] .onward div:has(> nav) {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  }
+  .asks[data-set="under"] nav:first-child ul {
+    columns: 2;
+    column-gap: var(--gap);
+  }
+}
+.last h2 {
+  text-wrap: balance;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .photo img {
+    transition: none;
+  }
+  .scene:hover .photo img {
+    scale: none;
+  }
+}

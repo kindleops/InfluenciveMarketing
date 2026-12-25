@@ -1,301 +1,204 @@
+/*
+ * Six questions at the right, the picture of the chosen one at the left edge
+ * of the page, its work underneath. A phone opens each question in place.
+ */
 .stack {
-  display: grid;
-  gap: var(--space-7);
-  margin-top: var(--space-9);
-}
-@media (min-width: 62.5em) {
-  .stack {
-    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
-    gap: clamp(2rem, 1rem + 3vw, 5rem);
-    align-items: start;
-  }
+  --edge-in: max(var(--edge), (100vw - var(--wide)) / 2);
+  margin-top: clamp(1.75rem, 1.2rem + 2vw, 3.25rem);
 }
 
-/* ---- Layer list: the machine, read top to bottom ----------------------- */
-.list {
-  position: relative;
-  display: grid;
-}
-/* Spine: the connection running through every layer. */
-.list::before {
-  content: "";
-  position: absolute;
-  left: 5px;
-  top: 2.2rem;
-  bottom: 2.2rem;
-  width: 1px;
-  background: linear-gradient(180deg, var(--border-default), var(--border-subtle));
-}
-.list::after {
-  content: "";
-  position: absolute;
-  left: 5px;
-  top: 2.2rem;
-  width: 1px;
-  height: calc((100% - 4.4rem) * var(--active) / (var(--count) - 1));
-  background: linear-gradient(180deg, rgb(255 255 255 / 0.1), var(--light));
-  box-shadow: 0 0 10px var(--light);
-  transition: height 700ms var(--ease-out);
-}
-
+/* ---- The questions ------------------------------------------------------- */
 .row {
   position: relative;
-  border-bottom: 1px solid var(--border-hairline);
 }
-.row:first-child {
-  border-top: 1px solid var(--border-hairline);
-}
-
 .tab {
-  position: relative;
-  display: grid;
-  grid-template-columns: 11px minmax(0, 1fr) auto;
-  grid-template-areas:
-    "node name question"
-    ". count count";
-  align-items: center;
-  column-gap: var(--space-4);
-  row-gap: 0.35rem;
+  display: block;
   width: 100%;
-  padding: 1.35rem 0;
+  padding-block: 1.05rem;
+  color: var(--ink-3);
   text-align: left;
-  color: var(--text-muted);
-  transition: color var(--dur-ui) var(--ease-soft);
-}
-.tab::before {
-  content: "";
-  position: absolute;
-  inset: 0 0 0 -1.2rem;
-  z-index: -1;
-  background: linear-gradient(90deg, rgb(255 255 255 / 0.04), transparent 70%);
-  opacity: 0;
-  transition: opacity 500ms var(--ease-soft);
-}
-.row[data-active] .tab {
-  color: var(--text-primary);
-}
-.row[data-active] .tab::before {
-  opacity: 1;
-}
-.tab:focus-visible {
-  outline-offset: -2px;
-}
-
-.node {
-  grid-area: node;
-  position: relative;
-  z-index: 1;
-  width: 11px;
-  height: 11px;
-  border-radius: 50%;
-  background: var(--color-background);
-  box-shadow: inset 0 0 0 1px var(--border-strong);
-  transition:
-    background 500ms var(--ease-soft),
-    box-shadow 500ms var(--ease-soft);
-}
-.row[data-passed] .node {
-  background: rgb(255 255 255 / 0.225);
-  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.3);
-}
-.row[data-active] .node {
-  background: var(--light);
-  box-shadow:
-    0 0 0 4px rgb(255 255 255 / 0.09),
-    0 0 16px var(--light);
-}
-
-.name {
-  grid-area: name;
-  font-size: clamp(1.7rem, 1.2rem + 1.4vw, 2.6rem);
-  line-height: 1;
-  letter-spacing: -0.04em;
-  font-weight: var(--weight-display);
+  cursor: pointer;
+  transition: color var(--m-interface) var(--e-fade);
 }
 .question {
-  grid-area: question;
-  font-size: var(--fs-small);
-  color: var(--text-muted);
-  text-align: right;
-  opacity: 0;
-  transform: translateX(-8px);
-  transition:
-    opacity var(--dur-ui) var(--ease-soft),
-    transform var(--dur-ui) var(--ease-out);
-}
-.row[data-active] .question {
-  opacity: 1;
-  transform: none;
-}
-.count {
-  grid-area: count;
-  font-size: var(--fs-small);
-  line-height: 1.4;
-  color: var(--text-muted);
-}
-
-/* ---- Detail panel -------------------------------------------------------- */
-.panel {
-  position: sticky;
-  top: calc(var(--header-h) + 2rem);
-  display: flex;
-  flex-direction: column;
-  min-height: 500px;
-  padding: clamp(1.5rem, 1rem + 1.5vw, 2.5rem);
-}
-.panelBody {
-  display: flex;
-  flex-direction: column;
-  flex: 1;
-  gap: var(--space-5);
-}
-.panelBody > * {
-  animation: panel-in 700ms var(--ease-out) both;
-}
-.panelBody > *:nth-child(2) {
-  animation-delay: 60ms;
-}
-.panelBody > *:nth-child(3) {
-  animation-delay: 120ms;
-}
-.panelBody > *:nth-child(4) {
-  animation-delay: 180ms;
-}
-@keyframes panel-in {
-  from {
-    opacity: 0;
-    transform: translate3d(0, 12px, 0);
-  }
-}
-
-.panelTitle {
-  font-size: var(--fs-display-3);
-  line-height: 1;
-  letter-spacing: -0.045em;
-  font-weight: var(--weight-display);
-}
-.panelSummary {
-  font-size: var(--fs-lead);
-  line-height: 1.5;
-  color: var(--text-secondary);
-  max-width: 40ch;
-}
-
-.caps {
-  display: grid;
-  gap: var(--space-6);
-  margin-top: var(--space-4);
-}
-@media (min-width: 80em) {
-  .caps {
-    grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
-  }
-}
-.cap {
-  display: grid;
-  gap: var(--space-3);
-  align-content: start;
-}
-.capName {
-  font-size: var(--fs-title);
+  display: block;
+  font-size: clamp(1.625rem, 1.15rem + 1.5vw, 2.5rem);
   font-weight: 500;
-  letter-spacing: -0.02em;
-  color: var(--text-primary);
+  line-height: 1.1;
+  letter-spacing: -0.034em;
+  text-wrap: balance;
 }
-.capRule {
-  flex: 1;
-  height: 1px;
-  background: linear-gradient(90deg, var(--border-default), transparent);
-}
-.capLine {
-  font-size: var(--fs-small);
-  line-height: 1.55;
-  color: var(--text-secondary);
-}
-.scope {
-  font-size: var(--fs-small);
-  line-height: 1.5;
-  color: var(--text-muted);
-}
-
-.output {
-  margin-top: auto;
-  padding-top: var(--space-5);
-  border-top: 1px solid var(--border-hairline);
-  font-size: var(--fs-title);
+.name {
+  display: block;
+  margin-top: 0.3rem;
+  font-size: var(--t-body);
   line-height: 1.4;
-  text-wrap: pretty;
-  color: var(--text-primary);
 }
-.output span {
-  color: var(--text-muted);
+.tab:hover,
+.row[data-active] .tab {
+  color: var(--ink);
 }
 
-/* ---- Mobile: accordion recomposition ----------------------------------- */
-.inline {
+/* ---- The picture and the work -------------------------------------------- */
+.panel {
   display: none;
 }
+.field {
+  position: relative;
+  overflow: hidden;
+  background: #0d0d14;
+}
+.field > div {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 620ms var(--e-fade);
+}
+.field > div[data-on] {
+  z-index: 1;
+  opacity: 1;
+}
+.field picture,
+.inlinePicture {
+  display: block;
+}
+.field picture {
+  height: 100%;
+}
+.field img,
+.inlinePicture img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 92% 50%;
+}
+.field > [data-layer="experience"] img {
+  object-position: 100% 60%;
+}
+.field > [data-layer="intelligence"] img {
+  object-position: 62% 50%;
+}
+.panelBody {
+  animation: arrive var(--m-interface) var(--e-fade);
+}
+@keyframes arrive {
+  from {
+    opacity: 0;
+  }
+}
+.caps {
+  display: grid;
+  gap: 1.25rem var(--gap);
+  margin-top: 1.5rem;
+}
+.caps > div > :last-child {
+  margin-top: 0.25rem;
+}
+.output {
+  margin-top: 1.5rem;
+}
+
+/* ---- A phone, and an upright tablet ----------------------------------------- */
 @media (max-width: 62.4375em) {
-  .panel {
-    display: none;
+  .list {
+    overflow-anchor: none;
+    width: min(100% - 2 * var(--edge), var(--wide));
+    margin-inline: auto;
   }
-  .question {
-    display: none;
+  .row {
+    border-top: 1px solid var(--line);
   }
-  .tab {
-    grid-template-columns: 11px minmax(0, 1fr);
-    grid-template-areas:
-      "node name"
-      ". count";
-    padding: 1.2rem 0;
+  .row:last-child {
+    border-bottom: 1px solid var(--line);
   }
   .inline {
     display: grid;
     grid-template-rows: 0fr;
-    transition: grid-template-rows 600ms var(--ease-out);
   }
+  /* A question opens in its own time and closes at once: the one under the finger stays there (CapabilityStack, choose). */
   .row[data-active] .inline {
     grid-template-rows: 1fr;
+    transition: grid-template-rows 520ms var(--e-settle);
   }
   .inlineInner {
+    display: grid;
+    gap: 1.15rem;
     overflow: hidden;
     /* Closed rows are out of reach of the keyboard and of screen readers. */
     visibility: hidden;
-    transition: visibility 0s 600ms;
-    display: grid;
-    gap: var(--space-4);
-    padding-left: calc(11px + var(--space-4));
   }
   .row[data-active] .inlineInner {
     visibility: visible;
-    transition: none;
-    padding-bottom: var(--space-6);
+    padding-bottom: 1.9rem;
   }
-  .inlineSummary {
-    font-size: var(--fs-small);
-    color: var(--text-secondary);
+  .inlinePicture {
+    aspect-ratio: 2 / 1;
+    margin-top: 0.35rem;
   }
-  .inlineCap {
-    display: grid;
-    gap: 0.25rem;
+  .inlineCap > :last-child {
+    margin-top: 0.2rem;
+  }
+}
+@media (max-width: 43.6875em) {
+  .row[data-active] .inlineInner {
+    overflow: visible;
+  }
+  .inlinePicture {
+    width: calc(100% + 2 * var(--edge));
+    max-width: none;
+    margin-inline: calc(-1 * var(--edge));
+    aspect-ratio: 5 / 4;
   }
 }
 
-/* ---- Without scripting: nothing can be selected, so nothing is held back -- */
-@media (scripting: none) {
+/* ---- A desk ------------------------------------------------------------------- */
+@media (min-width: 62.5em) and (scripting: enabled) {
   .stack {
-    grid-template-columns: minmax(0, 1fr);
+    display: grid;
+    grid-template-columns: minmax(0, 53fr) minmax(0, 47fr);
+    align-items: start;
   }
-  .panel,
-  .list::after {
+  .inline {
     display: none;
   }
-  .tab {
-    color: var(--text-primary);
+  .list {
+    grid-area: 1 / 2;
+    padding: 0 var(--edge-in) 0 clamp(2.5rem, 5vw, 6rem);
   }
-  .question {
-    opacity: 1;
-    transform: none;
+  .tab {
+    padding-block: clamp(0.95rem, 1.7vh, 1.3rem);
+  }
+  .row:first-child .tab {
+    padding-top: 0;
+  }
+  .panel {
+    display: block;
+    grid-area: 1 / 1;
+  }
+  .field {
+    height: clamp(24rem, 56svh, 40rem);
+  }
+  .panelBody {
+    min-height: 21rem;
+    padding: 1.75rem 0 0 var(--edge-in);
+  }
+  .caps {
+    grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+  }
+}
+
+/* ---- Without scripting nothing can be selected, so nothing is held back -------- */
+@media (scripting: none) {
+  .stack {
+    width: min(100% - 2 * var(--edge), var(--wide));
+    margin-inline: auto;
+  }
+  .list {
+    width: auto;
+  }
+  .tab {
+    color: var(--ink);
   }
   .inline,
   .row[data-active] .inline {
@@ -305,38 +208,21 @@
   .inlineInner,
   .row[data-active] .inlineInner {
     display: grid;
-    gap: var(--space-4);
-    padding-bottom: var(--space-6);
+    gap: 1.15rem;
+    padding-bottom: 1.9rem;
     visibility: visible;
   }
-}
-@media (scripting: none) and (max-width: 62.4375em) {
-  .question {
-    display: block;
-    text-align: left;
+  .inlinePicture {
+    display: none;
   }
+}
+@media (prefers-reduced-motion: reduce) {
+  .panelBody {
+    animation: none;
+  }
+  .field > div,
+  .row[data-active] .inline,
   .tab {
-    grid-template-areas:
-      "node name"
-      ". question"
-      ". count";
-  }
-}
-@media (scripting: none) and (min-width: 62.5em) {
-  .inlineInner,
-  .row[data-active] .inlineInner {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: var(--space-6);
-    padding-left: calc(11px + var(--space-4));
-  }
-  .inlineSummary {
-    font-size: var(--fs-small);
-    line-height: 1.55;
-    color: var(--text-secondary);
-  }
-  .inlineCap {
-    display: grid;
-    gap: 0.25rem;
-    align-content: start;
+    transition: none;
   }
 }

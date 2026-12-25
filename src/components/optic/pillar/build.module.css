@@ -1,0 +1,269 @@
+/* Build: scenes that meet on hard seams, and the stair. */
+
+/* ---- The dock: the whole screen ------------------------------------------- */
+.head {
+  padding-block: clamp(3.5rem, 9vh, 6rem) clamp(1.5rem, 4vh, 2.75rem);
+}
+.dock > div {
+  width: min(100% - 2 * var(--edge), var(--wide));
+  margin-inline: auto;
+}
+@media (min-width: 62.5em) {
+  .dock {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    height: clamp(36rem, 86svh, 60rem);
+    padding-bottom: clamp(3rem, 8vh, 5.5rem);
+  }
+  .dock > picture {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+  }
+  .dock img {
+    object-position: 100% 34%;
+  }
+}
+
+/* ---- Day against night, on one seam ---------------------------------------- */
+.day > div,
+.night > div {
+  padding-inline: var(--edge);
+}
+.day img {
+  object-position: 100% 50%;
+}
+@media (min-width: 62.5em) {
+  .seam {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    height: clamp(38rem, 88svh, 56rem);
+  }
+  .day > div {
+    padding-left: max(var(--edge), (100vw - var(--wide)) / 2);
+    padding-top: clamp(3rem, 7vh, 5rem);
+  }
+  /* The upper edge of the picture is its own ground: it may start under the words. */
+  .day > picture {
+    position: absolute;
+    inset: 23% 0 0;
+    z-index: -1;
+  }
+  .night {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding-bottom: clamp(3rem, 7vh, 5rem);
+  }
+  /* Neighbors never crop alike: here the glass comes in from above. */
+  .night > picture {
+    position: absolute;
+    inset: 0 0 31%;
+    z-index: -1;
+    -webkit-mask-image: linear-gradient(#000 74%, transparent);
+    mask-image: linear-gradient(#000 74%, transparent);
+  }
+  .night img {
+    object-position: 100% 42%;
+  }
+}
+
+/* ---- One line of type, one lamp ------------------------------------------- */
+.type > div {
+  width: min(100% - 2 * var(--edge), var(--wide));
+  margin-inline: auto;
+}
+@media (min-width: 62.5em) {
+  .type > picture {
+    height: clamp(24rem, 58svh, 38rem);
+  }
+  .type img {
+    object-position: 50% 90%;
+  }
+  .type > div {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--gap);
+    padding-block: clamp(2.25rem, 5vh, 3.5rem) clamp(4.5rem, 10vh, 7rem);
+  }
+  .type h3 {
+    grid-column: 1 / 7;
+    grid-row: 1 / span 2;
+  }
+  .type p {
+    grid-column: 7 / -1;
+    margin-top: 0.4rem;
+  }
+  .type a {
+    grid-column: 7 / -1;
+    justify-self: start;
+  }
+}
+
+/* ---- The phone: picture and words take turns -------------------------------- */
+@media (max-width: 62.4375em) {
+  .dock > picture {
+    aspect-ratio: 5 / 6;
+  }
+  .day {
+    margin-top: 3.5rem;
+    padding-top: 3rem;
+  }
+  .day {
+    display: flex;
+    flex-direction: column-reverse;
+  }
+  .day > picture {
+    aspect-ratio: 5 / 4;
+    margin-top: -1rem;
+  }
+  .night > picture {
+    aspect-ratio: 1 / 1;
+  }
+  .night img {
+    object-position: 100% 42%;
+  }
+  .type {
+    margin-top: 3.5rem;
+    padding-bottom: 4rem;
+  }
+  .type > picture {
+    aspect-ratio: 4 / 3;
+  }
+  .type img {
+    object-position: 82% 60%;
+  }
+  .dock > div,
+  .night > div,
+  .type > div {
+    margin-top: 1.25rem;
+  }
+}
+@media (min-width: 43.75em) and (max-width: 62.4375em) {
+  .dock > picture,
+  .night > picture {
+    aspect-ratio: 16 / 10;
+  }
+}
+
+/* ---- What it covers ------------------------------------------------------------ */
+.covers h3 {
+  font-size: clamp(1.75rem, 1.2rem + 1.7vw, 2.875rem);
+  letter-spacing: -0.034em;
+}
+
+/* ---- The stair -------------------------------------------------------------- */
+/*
+ * One line. It comes in from the right, runs along a tread, drops, runs on,
+ * and leaves the page at the left as the ground.
+ */
+.process {
+  overflow: clip;
+}
+.stair {
+  --run: 1.1rem;
+  margin: 2.5rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+.stair > li {
+  position: relative;
+  margin-left: calc((4 - var(--i)) * var(--run));
+  padding: 1.4rem 0 1.9rem 1.15rem;
+}
+.stair > li > div {
+  margin-top: 0.7rem;
+}
+.stair > li::before,
+.stair > li::after {
+  content: "";
+  position: absolute;
+  background: var(--ink);
+}
+/* The tread, as far as the riser above it; the riser, down to the next. */
+.stair > li::before {
+  top: 0;
+  left: 0;
+  width: calc(var(--run) + 1.5px);
+  height: 1.5px;
+  transform-origin: 100% 50%;
+}
+.stair > li:first-child::before {
+  width: 100vw;
+}
+.stair > li::after {
+  top: 0;
+  left: 0;
+  width: 1.5px;
+  height: calc(100% + 1.5px);
+  transform-origin: 50% 0;
+}
+.stair::after {
+  content: "";
+  display: block;
+  width: 100vw;
+  height: 1.5px;
+  margin-left: calc(1.5px - 100vw);
+  background: var(--ink);
+}
+@media (min-width: 62.5em) {
+  .process h2 {
+    position: absolute;
+    max-width: 7em;
+  }
+  .stair {
+    --run: 9.5%;
+    margin-top: 1rem;
+  }
+  .stair > li {
+    display: grid;
+    grid-template-columns: 13.5rem minmax(0, 34rem);
+    column-gap: clamp(1rem, 2vw, 2.5rem);
+    align-items: baseline;
+    padding: 1.5rem 0 2.5rem 1.75rem;
+  }
+  .stair > li > div {
+    margin-top: 0;
+  }
+  /* A share of the list is wider than a share of the step: the tread is measured on the list. */
+  .stair > li::before {
+    width: calc(var(--run) * 100 / (100 - (4 - var(--i)) * 9.5) + 1.5px);
+  }
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .stair > li::before {
+      animation: tread linear both;
+      animation-timeline: view();
+      animation-range: entry 10% entry 90%;
+    }
+    .stair > li::after {
+      animation: riser linear both;
+      animation-timeline: view();
+      animation-range: entry 90% cover 30%;
+    }
+  }
+}
+@keyframes tread {
+  from {
+    transform: scaleX(0);
+  }
+}
+@keyframes riser {
+  from {
+    transform: scaleY(0);
+  }
+}
+
+@media (min-width: 62.5em) {
+  .together {
+    margin-left: calc((100% + var(--gap)) * 5 / 12);
+    margin-top: clamp(4rem, 3rem + 4vw, 7rem);
+  }
+}
+@media (max-width: 62.4375em) {
+  .together {
+    margin-top: 3.5rem;
+  }
+}

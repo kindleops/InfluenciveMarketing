@@ -1,0 +1,304 @@
+/* Grow: names as large as the page, a street of pictures, and one arc. */
+
+/* ---- What it covers -------------------------------------------------------- */
+.covers {
+  display: grid;
+  gap: clamp(1.75rem, 1.2rem + 1.6vw, 2.75rem);
+  margin: clamp(2rem, 1.4rem + 2.2vw, 3.75rem) 0 0;
+  padding: 0;
+  list-style: none;
+}
+.covers p {
+  margin-top: 0.5rem;
+}
+.footing {
+  max-width: 40em;
+  margin-top: clamp(2.75rem, 2rem + 3vw, 5rem);
+  text-wrap: pretty;
+}
+@media (min-width: 62.5em) {
+  .covers > li {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--gap);
+  }
+  .covers h3 {
+    grid-column: 1 / 8;
+  }
+  .covers p {
+    grid-column: 8 / -1;
+    margin-top: 0.55rem;
+  }
+  .footing {
+    margin-left: calc((100% + var(--gap)) * 7 / 12);
+  }
+}
+
+/* ---- The services ------------------------------------------------------------ */
+.drawer img {
+  object-position: 100% 50%;
+}
+.poster img {
+  object-position: 100% 40%;
+}
+.town img {
+  object-position: 80% 50%;
+}
+.crowd img {
+  object-position: 86% 50%;
+}
+.holes img {
+  object-position: 80% 50%;
+}
+@media (min-width: 62.5em) {
+  /* The picture at the left, its words at the right: the opening turned round. */
+  .first {
+    position: relative;
+  }
+  .head {
+    position: absolute;
+    top: clamp(4rem, 10vh, 7rem);
+    left: 66%;
+    max-width: 11em;
+  }
+  .drawer {
+    display: grid;
+    grid-template-columns: 61% minmax(0, 1fr);
+    column-gap: 5%;
+    align-items: end;
+  }
+  .drawer > picture {
+    height: clamp(38rem, 90svh, 58rem);
+    -webkit-mask-image: linear-gradient(#000 82%, transparent);
+    mask-image: linear-gradient(#000 82%, transparent);
+  }
+  .drawer > div {
+    padding: 0 max(var(--edge), (100vw - var(--wide)) / 2) clamp(3rem, 8vh, 5.5rem) 0;
+  }
+  .street {
+    display: grid;
+    grid-template-columns: minmax(0, 60fr) minmax(0, 40fr);
+    padding-top: clamp(2rem, 5vh, 4rem);
+  }
+  .street picture {
+    height: clamp(26rem, 62svh, 40rem);
+  }
+  .street > article > div {
+    padding: clamp(1.75rem, 4vh, 2.75rem) var(--edge) clamp(4.5rem, 10vh, 7rem);
+  }
+  .poster > div {
+    margin-left: max(0px, (100vw - var(--wide)) / 2 - var(--edge));
+  }
+  .morning {
+    display: grid;
+    grid-template-columns: minmax(0, 42fr) minmax(0, 58fr);
+    background: #f2f1f6;
+  }
+  /* Words over words, pictures on one line. */
+  .morning > article {
+    display: grid;
+    grid-template-rows: subgrid;
+    grid-row: span 2;
+  }
+  .morning > article > div {
+    grid-row: 1;
+  }
+  .morning > article > div {
+    padding: clamp(4rem, 9vh, 6.5rem) var(--edge) clamp(1.5rem, 4vh, 2.5rem);
+  }
+  .crowd > div {
+    margin-left: max(0px, (100vw - var(--wide)) / 2 - var(--edge));
+  }
+  .morning picture {
+    grid-row: 2;
+    height: clamp(24rem, 56svh, 38rem);
+  }
+  .prism {
+    display: flex;
+    align-items: flex-start;
+    height: clamp(36rem, 82svh, 56rem);
+    padding-top: clamp(4rem, 11vh, 7.5rem);
+  }
+  .prism > picture {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+  }
+  .prism img {
+    object-position: 100% 62%;
+  }
+  .prism > div {
+    width: min(100% - 2 * var(--edge), var(--wide));
+    margin-inline: auto;
+  }
+  .prism h3 {
+    max-width: 6em;
+  }
+  .prism > div > p {
+    max-width: min(27vw, 21em);
+  }
+}
+@media (max-width: 62.4375em) {
+  .first {
+    display: flex;
+    flex-direction: column-reverse;
+    padding-top: 3.5rem;
+  }
+  .head {
+    padding-inline: var(--edge);
+  }
+  .first article > div,
+  .street article > div,
+  .morning article > div,
+  .prism > div {
+    padding: 1.35rem var(--edge) 0;
+  }
+  .drawer > picture {
+    aspect-ratio: 1 / 1;
+    margin-top: 1.5rem;
+  }
+  .street article {
+    margin-top: 3.5rem;
+  }
+  .poster > picture,
+  .prism > picture {
+    aspect-ratio: 5 / 4;
+  }
+  .town > picture {
+    aspect-ratio: 3 / 2;
+  }
+  .morning {
+    margin-top: 3.5rem;
+    background: #f2f1f6;
+  }
+  .morning article {
+    display: flex;
+    flex-direction: column-reverse;
+  }
+  .morning article > div {
+    padding-block: 3rem 0.75rem;
+  }
+  .morning picture {
+    aspect-ratio: 3 / 2;
+  }
+  .prism {
+    padding-bottom: 4rem;
+  }
+  .prism img {
+    object-position: 88% 50%;
+  }
+}
+
+/* ---- The arc ------------------------------------------------------------------- */
+.process {
+  overflow: clip;
+}
+.arc {
+  display: none;
+}
+.stages {
+  margin: 2.5rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+.stages > li {
+  position: relative;
+  padding: 0 0 2.25rem 1.75rem;
+}
+.stages > li::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  top: 0.75rem;
+  left: -5px;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: var(--ink);
+}
+.stages > li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  top: 1rem;
+  bottom: -1rem;
+  left: 0;
+  width: 1.5px;
+  background: var(--ink);
+}
+.stages > li:last-child {
+  padding-bottom: 0;
+}
+.stages > li > div {
+  margin-top: 0.5rem;
+}
+@media (min-width: 72em) {
+  .process > div {
+    --r: 27rem;
+    --row: 8.9rem;
+    position: relative;
+  }
+  .arc {
+    position: absolute;
+    display: block;
+    top: 50%;
+    left: calc(-1 * var(--edge));
+    width: var(--r);
+    height: calc(2 * var(--r));
+    margin-top: calc(-1 * var(--r));
+    fill: none;
+    stroke: var(--ink);
+    stroke-width: 1.8;
+    stroke-dasharray: 1;
+    overflow: visible;
+  }
+  .process h2 {
+    position: absolute;
+    top: 50%;
+    max-width: 6.2em;
+    translate: 0 -50%;
+  }
+  .stages {
+    display: grid;
+    grid-auto-rows: var(--row);
+    margin-top: 0;
+  }
+  /* Where the ring is at this height. */
+  .stages > li {
+    --k: calc((var(--i) - 2) * 8.9);
+    display: grid;
+    grid-template-columns: 12.5rem minmax(0, 34rem);
+    column-gap: clamp(1rem, 2vw, 2.5rem);
+    align-items: center;
+    padding: 0 0 0 2rem;
+    margin-left: calc(sqrt(729 - var(--k) * var(--k)) * 1rem - var(--edge));
+  }
+  .stages > li > div {
+    margin-top: 0;
+  }
+  .stages > li::before {
+    top: 50%;
+    left: 0;
+    translate: -50% -50%;
+  }
+  .stages > li:not(:last-child)::after {
+    display: none;
+  }
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .arc path {
+      animation: turn linear both;
+      animation-timeline: view();
+      animation-range: entry 45% cover 52%;
+    }
+  }
+}
+@keyframes turn {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+
+.together {
+  margin-bottom: clamp(4rem, 3rem + 4vw, 7rem);
+}

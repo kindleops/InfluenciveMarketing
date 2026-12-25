@@ -1,0 +1,206 @@
+/* Automate: two columns that never line up, and the laced cord. */
+
+/* ---- The services --------------------------------------------------------- */
+.head {
+  padding-inline: var(--edge);
+}
+.left > article > div,
+.right > article > div {
+  padding: clamp(1.5rem, 1.2rem + 0.8vw, 2.25rem) var(--edge) 0;
+}
+.badge img {
+  object-position: 90% 50%;
+}
+.tube img {
+  object-position: 100% 50%;
+}
+.lens img {
+  object-position: 62% 60%;
+}
+.binders img {
+  object-position: 74% 40%;
+}
+@media (min-width: 62.5em) {
+  .services {
+    display: grid;
+    grid-template-columns: minmax(0, 43fr) minmax(0, 50fr);
+    column-gap: 7vw;
+  }
+  .left,
+  .right {
+    display: grid;
+    align-content: start;
+    row-gap: clamp(4.5rem, 3rem + 5vw, 8.5rem);
+  }
+  .head,
+  .left > article > div {
+    padding-left: max(var(--edge), (100vw - var(--wide)) / 2);
+    padding-right: 0;
+  }
+  .right > article > div {
+    padding-left: 0;
+    padding-right: max(var(--edge), (100vw - var(--wide)) / 2);
+  }
+  .head {
+    max-width: 14em;
+  }
+  .badge > picture {
+    aspect-ratio: 1 / 1;
+  }
+  .tube > picture {
+    aspect-ratio: 11 / 9;
+  }
+  .lens > picture {
+    aspect-ratio: 13 / 9;
+  }
+  /* The narrowest of the four, standing in from the edge. */
+  .binders > picture {
+    aspect-ratio: 5 / 6;
+    margin-right: max(var(--edge), (100vw - var(--wide)) / 2);
+  }
+}
+@media (max-width: 62.4375em) {
+  .left,
+  .right,
+  .services {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 3.75rem;
+  }
+  .badge > picture {
+    aspect-ratio: 1 / 1;
+  }
+  .tube > picture {
+    aspect-ratio: 5 / 4;
+    margin-left: 12vw;
+  }
+  .lens > picture {
+    aspect-ratio: 6 / 5;
+  }
+  .binders > picture {
+    aspect-ratio: 5 / 4;
+    margin-right: 12vw;
+  }
+}
+
+/* ---- The cord ---------------------------------------------------------------- */
+.cord {
+  --at: 11px;
+  margin: clamp(2.25rem, 1.5rem + 2vw, 4rem) 0 0;
+  padding: 0;
+  list-style: none;
+}
+.cord > li {
+  position: relative;
+  padding: 0 0 clamp(2.5rem, 2rem + 1.4vw, 3.75rem) 3rem;
+}
+.cord > li > div {
+  margin-top: 0.5rem;
+}
+.cord > li:last-child {
+  padding-bottom: 0;
+}
+.cord > li::before {
+  content: "";
+  position: absolute;
+  top: 1.05rem;
+  bottom: -1.05rem;
+  left: var(--at);
+  width: 2px;
+  margin-left: -1px;
+  background: color-mix(in oklab, var(--ink) 62%, transparent);
+  transform-origin: 50% 0;
+}
+.cord > li:last-child::before {
+  display: none;
+}
+.cord svg {
+  position: absolute;
+  z-index: 1;
+  top: 0.35rem;
+  left: calc(var(--at) - 12px);
+  width: 24px;
+  height: 24px;
+}
+.cord path {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 3.4;
+  stroke-linecap: round;
+}
+.cord > li[data-person] path {
+  stroke: rgb(var(--sky-3));
+}
+@media (min-width: 62.5em) {
+  .cord {
+    --at: calc(50% - var(--gap) / 2);
+    margin-top: 0;
+  }
+  .process h2 {
+    position: absolute;
+    max-width: 5.6em;
+  }
+  .cord > li {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--gap);
+    align-items: baseline;
+    padding-left: 0;
+  }
+  .cord h3 {
+    grid-column: 1 / 7;
+    padding-right: 2.5rem;
+    text-align: right;
+  }
+  .cord > li > div {
+    grid-column: 7 / -1;
+    margin-top: 0;
+    padding-left: 2.5rem;
+  }
+  .cord > li::before {
+    top: 1.65rem;
+    bottom: -1.65rem;
+  }
+  .cord svg {
+    top: 0.95rem;
+  }
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .cord > li::before {
+      animation: run linear both;
+      animation-timeline: view();
+      animation-range: entry 70% cover 40%;
+    }
+  }
+}
+@keyframes run {
+  from {
+    transform: scaleY(0);
+  }
+}
+
+.together {
+  margin-bottom: var(--room);
+}
+@media (min-width: 62.5em) {
+  .together {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--gap);
+    align-items: baseline;
+  }
+  .together h2 {
+    grid-column: 1 / 5;
+    max-width: 12em;
+  }
+  .together p {
+    grid-column: 5 / -1;
+    margin-top: 0;
+  }
+}
+
+.covers h3 {
+  font-size: clamp(1.6rem, 1.2rem + 1.3vw, 2.5rem);
+  letter-spacing: -0.032em;
+}

@@ -76,7 +76,7 @@ const SERIES: Record<string, Omit<Photograph, "still">> = {
   },
   "grow-lens": {
     light: "night",
-    alt: "The lens of a lighthouse, close: rings of cut glass in a brass frame, violet at the rim and warm where the lamp stands behind them.",
+    alt: "The lens of a lighthouse, close: rings of cut glass, violet at the rim and warm where the lamp stands behind them, in a brass frame engraved with the words Chose and Stayed.",
   },
   "build-joint": {
     light: "night",
