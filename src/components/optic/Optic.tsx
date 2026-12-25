@@ -3,6 +3,7 @@ import type { CSSProperties, ElementType, HTMLAttributes, ReactNode } from "reac
 import { Button } from "@/components/ui/Button";
 import { Fold } from "./Fold";
 import { Plus } from "./Plus";
+import { AreaButton, More } from "./Reveal";
 import { Spacing } from "./Spacing";
 import o from "./optic.module.css";
 
@@ -82,7 +83,22 @@ export function Crumbs({ trail }: { trail: { name: string; path: string }[] }) {
   );
 }
 
-export type Area = { title: string; text: string };
+export type Area = { title: string; text: ReactNode };
+
+/** The areas themselves: name and text. On a phone each is one line that opens, the first of them open. */
+export function Areas({ areas }: { areas: Area[] }) {
+  return (
+    <ul className={o.areas} role="list">
+      {areas.map((a, i) => (
+        <li key={a.title} data-open={i ? undefined : ""}>
+          <h3 className={o.title}>{a.title}</h3>
+          <AreaButton title={a.title} open={!i} />
+          <p className={o.body}>{a.text}</p>
+        </li>
+      ))}
+    </ul>
+  );
+}
 
 /**
  * What the work covers: one heading, the areas, a sentence to each. `set` is
@@ -95,14 +111,7 @@ export function Scope({ title = "What the work covers", areas, set = "table", ch
       <h2 id="scope-title" className={cx(o.headline, o.scopeHead)}>
         {title}
       </h2>
-      <ul className={o.areas} role="list">
-        {areas.map((a) => (
-          <li key={a.title}>
-            <h3 className={o.title}>{a.title}</h3>
-            <p className={o.body}>{a.text}</p>
-          </li>
-        ))}
-      </ul>
+      <Areas areas={areas} />
       {children && <div className={o.last}>{children}</div>}
     </div>
   );
@@ -135,25 +144,36 @@ export function Questions({ title = "Questions", faqs, children }: { title?: str
 
 export type LinkGroup = { label: string; links: { label: string; href: string }[] };
 
-/** Where to go next: the internal links, in columns, without decoration. On a phone they wait behind their heading. */
+/** As many links as fill about two lines; a single one is never left behind. */
+const lines = (links: LinkGroup["links"]) => {
+  let n = 0;
+  for (let sum = 0; n < links.length; n++) if ((sum += links[n].label.length + 4) > 118 && n) break;
+  return links.length - n < 2 ? links.length : n;
+};
+
+/** Where to go next: a line or two of links to a group, set to be read, the rest of them one press away. On a phone all of it waits behind the heading. */
 export function Onward({ id = "more", title = "Keep reading", groups }: { id?: string; title?: string; groups: LinkGroup[] }) {
   const shown = groups.filter((g) => g.links.length > 0);
   return (
     <div className={o.wrap}>
       <Fold id={id} title={title} className={cx(o.title, o.onwardTitle)} bare>
         <div className={o.onward}>
-          {shown.map((g) => (
-            <nav key={g.label} aria-label={`${title}: ${g.label}`}>
-              <h3>{g.label}</h3>
-              <ul role="list">
-                {g.links.map((l) => (
-                  <li key={l.href}>
-                    <Link href={l.href}>{l.label}</Link>
-                  </li>
-                ))}
-              </ul>
-            </nav>
-          ))}
+          {shown.map((g) => {
+            const n = lines(g.links);
+            return (
+              <nav key={g.label} aria-label={`${title}: ${g.label}`}>
+                <h3>{g.label}</h3>
+                <ul role="list">
+                  {g.links.map((l, i) => (
+                    <li key={l.href} data-rest={i < n ? undefined : ""}>
+                      <Link href={l.href}>{l.label}</Link>
+                    </li>
+                  ))}
+                  {n < g.links.length && <More count={g.links.length - n} of={g.label} />}
+                </ul>
+              </nav>
+            );
+          })}
         </div>
       </Fold>
     </div>
@@ -162,10 +182,15 @@ export function Onward({ id = "more", title = "Keep reading", groups }: { id?: s
 
 type CloseProps = { title: string; lead?: string; href: string; action?: string; sun?: number; object?: ReactNode; className?: string; children?: ReactNode };
 
-/** The last word: one line, one action, and the sky it all happens under. `object` is the page's own, back once more in that light. */
+/**
+ * The last word: one line and one action. `object` is the page's own, back
+ * once more under the signature sky. A page without one ends in half the
+ * height, on a horizon: at night, or at daybreak where the page was shot in
+ * the morning.
+ */
 export function Close({ title, lead, href, action = "Start a project", sun, object, className, children }: CloseProps) {
   return (
-    <Room ground="sky" className={cx(o.close, className)} aria-labelledby="close-title" data-page-close="">
+    <Room ground="sky" className={cx(o.close, className)} aria-labelledby="close-title" data-page-close="" data-quiet={object ? undefined : ""}>
       <Sky sun={sun} />
       {object}
       <div className={o.wrap}>

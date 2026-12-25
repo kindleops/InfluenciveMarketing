@@ -221,7 +221,8 @@ const SERIES: Record<string, Omit<Photograph, "still">> = {
   },
   "solution-rebrand": {
     light: "night",
-    alt: "",
+    alt: "A brushed steel letter C, lit from behind in warm light, going up on a concrete wall over the pale outlines the old sign left behind.",
+    rise: 17,
   },
   "solution-website-redesign": {
     light: "night",
@@ -233,11 +234,13 @@ const SERIES: Record<string, Omit<Photograph, "still">> = {
   },
   "solution-go-to-market-strategy": {
     light: "morning",
-    alt: "",
+    alt: "A conductor’s score titled “Launch plan”. Product, Sales, Marketing and Finance each have a line of music, week by week, and a peach-handled baton lies across the page.",
+    rise: 18,
   },
   "solution-marketing-attribution": {
     light: "night",
-    alt: "",
+    alt: "A glass prism on a dark desk splits one beam of light into bands of indigo, white and peach. Each band falls on one row of a printed table: revenue by channel, counted two ways.",
+    rise: 18,
   },
   "about-ampersand": {
     light: "night",

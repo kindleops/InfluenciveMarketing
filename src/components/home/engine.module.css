@@ -175,6 +175,17 @@
   box-shadow: inset 0 0 0 1px var(--e-line);
   cursor: pointer;
 }
+/* A finger may miss by eight pixels all round. */
+@media (pointer: coarse) {
+  .playSm {
+    position: relative;
+  }
+  .playSm::after {
+    content: "";
+    position: absolute;
+    inset: -8px;
+  }
+}
 .playSm:hover {
   background: rgb(255 255 255 / 0.1);
 }

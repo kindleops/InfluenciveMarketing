@@ -15,7 +15,7 @@ export const needs = [
   { id: "seo", label: "SEO", pillar: "grow" },
   { id: "automation", label: "Automation", pillar: "automate" },
   { id: "ai", label: "AI", pillar: "automate" },
-  { id: "unsure", label: "Multiple / Not sure", pillar: null },
+  { id: "unsure", label: "Not sure", pillar: null },
 ] as const satisfies readonly { id: string; label: string; pillar: PillarId | null }[];
 
 /** The need a pillar deep link (?pillar=build) pre-selects. */

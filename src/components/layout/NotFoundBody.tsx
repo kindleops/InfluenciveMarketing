@@ -22,7 +22,7 @@ const PLACES = [
  */
 export function NotFoundBody() {
   return (
-    <section className={styles.page} aria-labelledby="nf-title">
+    <section className={styles.page} aria-labelledby="nf-title" data-page-close="">
       <div className={`container ${styles.inner}`}>
         <div className={styles.main}>
           <h1 id="nf-title" className={styles.title}>
@@ -41,9 +41,9 @@ export function NotFoundBody() {
             <Button href="/" arrow>
               Back to home
             </Button>
-            <Button href="/start" variant="secondary">
-              Start a Project
-            </Button>
+            <Link href="/start" className={styles.link}>
+              Start a project
+            </Link>
           </div>
         </div>
         <nav aria-label="Places to start" className={styles.places}>

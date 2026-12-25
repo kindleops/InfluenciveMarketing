@@ -99,8 +99,22 @@
 .actions {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--space-3);
+  align-items: center;
+  gap: 0.5rem 1.75rem;
   margin-top: 2.25rem;
+}
+.link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-weight: 500;
+  letter-spacing: -0.012em;
+  text-decoration: underline rgb(244 245 247 / 0.4) 1px;
+  text-underline-offset: 0.3em;
+  transition: text-decoration-color var(--dur-micro) var(--ease-soft);
+}
+.link:hover {
+  text-decoration-color: currentColor;
 }
 
 /* Five places, set as an index: the name, then what is there. */

@@ -326,6 +326,16 @@
   letter-spacing: -0.01em;
   transition: scale var(--m-micro) var(--e-fade);
 }
+@media (pointer: coarse) {
+  .approve {
+    position: relative;
+  }
+  .approve::after {
+    content: "";
+    position: absolute;
+    inset: -7px 0;
+  }
+}
 .approve:hover {
   background: #fff;
 }

@@ -112,7 +112,8 @@
 .room[data-bleed] {
   padding-block: 0;
 }
-.room[data-ground="porcelain"] {
+.room[data-ground="porcelain"],
+.page:has([data-daylight]) .close[data-quiet] {
   --ground: #f2f1f6;
   --ink: #111118;
   --ink-2: rgb(17 17 24 / 0.72);
@@ -492,6 +493,49 @@
   }
 }
 
+/* On a phone each area is a line with its text behind it. */
+.areaButton {
+  display: none;
+}
+@media (max-width: 43.6875em) and (scripting: enabled) {
+  .areas > li:has(> .areaButton) {
+    display: grid;
+    padding-block: 0;
+  }
+  .areas > li:has(> .areaButton) > h3 {
+    display: flex;
+    grid-area: 1 / 1;
+    align-items: center;
+    min-height: 62px;
+    padding: 0.8rem 2.5rem 0.8rem 0;
+    font-size: 1.3125rem;
+    letter-spacing: -0.02em;
+  }
+  .areaButton {
+    display: flex;
+    grid-area: 1 / 1;
+    align-items: center;
+    justify-content: flex-end;
+    cursor: pointer;
+  }
+  .areaButton svg {
+    width: 14px;
+    height: 14px;
+    color: var(--ink-3);
+    transition: transform var(--m-interface) var(--e-settle);
+  }
+  .areas > li[data-open] > .areaButton svg {
+    transform: rotate(45deg);
+  }
+  .areas > li:has(> .areaButton) > p {
+    margin-top: 0;
+    padding-bottom: 1.4rem;
+  }
+  .areas > li:has(> .areaButton):not([data-open]) > p {
+    display: none;
+  }
+}
+
 /* ---- Questions ----------------------------------------------------------- */
 .ask {
   border-top: 1px solid var(--line);
@@ -589,27 +633,12 @@
 .onwardTitle {
   margin-bottom: clamp(1.75rem, 1.2rem + 1.6vw, 3rem);
 }
-.onward {
-  display: grid;
-  gap: 2rem var(--gap);
-}
-@media (min-width: 43.75em) {
-  .onward {
-    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-  }
-}
-/* Four groups stand two and two until four fit in a row: none is left alone. */
-@media (min-width: 43.75em) and (max-width: 62.4375em) {
-  .onward:has(> :nth-child(4):last-child) {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
 .onward h3 {
-  margin: 0 0 0.7rem;
+  margin: 0;
   color: var(--ink-3);
-  font-size: var(--t-small);
+  font-size: var(--t-body);
   font-weight: 450;
-  letter-spacing: 0;
+  letter-spacing: -0.008em;
 }
 .onward ul {
   margin: 0;
@@ -618,9 +647,6 @@
 }
 .onward a {
   display: block;
-  padding-block: 0.32rem;
-  font-size: var(--t-small);
-  line-height: 1.4;
   text-decoration: underline transparent 1px;
   text-underline-offset: 0.28em;
   transition: text-decoration-color var(--m-micro) var(--e-fade);
@@ -628,13 +654,61 @@
 .onward a:hover {
   text-decoration-color: color-mix(in oklab, currentColor 60%, transparent);
 }
+.moreLinks {
+  display: none;
+}
+/* The name of a group at the left, its links beside it as running lines, large enough to be read as sentences. */
+@media (min-width: 43.75em) {
+  .onward nav {
+    display: grid;
+    grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+    column-gap: clamp(1.5rem, 4vw, 4rem);
+    align-items: baseline;
+    padding-block: 1.05rem;
+    border-top: 1px solid var(--line);
+  }
+  .onward ul {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    column-gap: 1.9rem;
+  }
+  .onward a {
+    padding-block: 0.3rem;
+    font-size: var(--t-sub);
+    font-weight: 480;
+    line-height: 1.35;
+    letter-spacing: -0.016em;
+  }
+}
+@media (min-width: 43.75em) and (scripting: enabled) {
+  .onward ul:not([data-open]) > [data-rest] {
+    display: none;
+  }
+  .moreLinks {
+    display: block;
+  }
+  .moreLinks button {
+    padding-block: 0.3rem;
+    color: var(--ink-3);
+    font-size: var(--t-body);
+    line-height: 1.35;
+    cursor: pointer;
+    text-decoration: underline color-mix(in oklab, currentColor 45%, transparent) 1px;
+    text-underline-offset: 0.28em;
+  }
+  .moreLinks button:hover {
+    color: var(--ink);
+  }
+}
 /* A finger gets a thumb's height for every link. */
 @media (pointer: coarse) {
-  .onward a {
+  .onward a,
+  .moreLinks button {
     display: flex;
     align-items: center;
     min-height: 44px;
-    padding-block: 0.55rem;
+    padding-block: 0;
   }
 }
 /* Folded, the title is the line itself; without script it stands over its links. */
@@ -646,10 +720,12 @@
 /* On a phone each group runs on as lines of links, still a thumb tall. */
 @media (max-width: 43.6875em) {
   .onward {
+    display: grid;
     gap: 1.6rem;
   }
   .onward h3 {
     margin-bottom: 0.1rem;
+    font-size: var(--t-small);
   }
   .onward ul {
     display: flex;
@@ -661,6 +737,8 @@
     align-items: center;
     min-height: 44px;
     padding-block: 0;
+    font-size: var(--t-small);
+    line-height: 1.4;
     text-decoration-color: color-mix(in oklab, currentColor 26%, transparent);
   }
 }
@@ -678,6 +756,54 @@
 }
 .close .actions {
   margin-top: clamp(1.75rem, 1.4rem + 1.2vw, 2.75rem);
+}
+/* Without an object of its own: half the height, and the light is only a horizon. */
+.close[data-quiet] {
+  justify-content: center;
+  min-height: 0;
+  padding-block: clamp(5rem, 3.4rem + 5vw, 8.5rem) clamp(8.5rem, 6rem + 7vw, 13rem);
+}
+@media (min-width: 60em) {
+  .close[data-quiet] > .wrap {
+    display: grid;
+    grid-template: "words lead" 1fr "words actions" auto / minmax(0, 1fr) minmax(0, 25.5rem);
+    column-gap: clamp(2.5rem, 6vw, 6.5rem);
+    align-items: end;
+  }
+  .close[data-quiet] h2 {
+    grid-area: words;
+  }
+  .close[data-quiet] .lede {
+    grid-area: lead;
+    margin-top: 0;
+  }
+  .close[data-quiet] .actions {
+    grid-area: actions;
+    padding-bottom: 0.4rem;
+  }
+}
+.close[data-quiet] > .sky {
+  background:
+    radial-gradient(74% 42% at var(--sun, 62%) 118%, rgb(var(--sky-4)) 0%, rgb(var(--sky-3)) 26%, rgb(var(--sky-3) / 0) 74%),
+    linear-gradient(180deg, #08080b 34%, rgb(var(--sky-0)) 66%, rgb(var(--sky-1)) 88%, rgb(var(--sky-2)) 104%);
+}
+/* A page shot in the morning ends at daybreak: porcelain, and the same light under it. */
+.page:has([data-daylight]) .close[data-quiet] > .sky {
+  background:
+    radial-gradient(74% 46% at var(--sun, 62%) 118%, rgb(var(--sky-3)) 0%, rgb(var(--sky-4)) 30%, rgb(var(--sky-4) / 0) 78%),
+    linear-gradient(180deg, #f2f1f6 34%, rgb(var(--sky-5)) 78%, rgb(var(--sky-2)) 108%);
+}
+@supports (background: linear-gradient(in oklab, red, red)) {
+  .close[data-quiet] > .sky {
+    background:
+      radial-gradient(74% 42% at var(--sun, 62%) 118% in oklab, rgb(var(--sky-4)) 0%, rgb(var(--sky-3)) 26%, rgb(var(--sky-3) / 0) 74%),
+      linear-gradient(180deg in oklab, #08080b 34%, rgb(var(--sky-0)) 66%, rgb(var(--sky-1)) 88%, rgb(var(--sky-2)) 104%);
+  }
+  .page:has([data-daylight]) .close[data-quiet] > .sky {
+    background:
+      radial-gradient(74% 46% at var(--sun, 62%) 118% in oklab, rgb(var(--sky-3)) 0%, rgb(var(--sky-4)) 30%, rgb(var(--sky-4) / 0) 78%),
+      linear-gradient(180deg in oklab, #f2f1f6 34%, rgb(var(--sky-5)) 78%, rgb(var(--sky-2)) 108%);
+  }
 }
 /* Nothing on a page is larger than its title: one that opens at headline size closes at headline size. */
 .page:has(h1.headline) .close .display {

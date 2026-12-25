@@ -131,6 +131,14 @@
 .link:hover {
   color: var(--text-primary);
 }
+/* An upright tablet has room for the four groups side by side under the brand. */
+@media (min-width: 45em) and (max-width: 56.24875em) {
+  .grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--space-7) var(--space-4);
+    padding-block: var(--space-7);
+  }
+}
 @media (min-width: 56.25em) {
   .grid {
     grid-template-columns: 1.6fr repeat(4, minmax(0, 1fr));
