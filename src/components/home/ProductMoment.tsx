@@ -23,7 +23,7 @@ type At = 0 | 1 | 2;
 const SLIPS: { kind: string; title: string; note: string; zone: Zone; now: string }[] = [
   { kind: "Email", title: "Re: re: re: launch dates?", note: "14 replies, 5 people", zone: "time", now: "A launch date on the timeline" },
   { kind: "Sheet", title: "Q4 tracker (FINAL v3)", note: "Last edited by someone", zone: "work", now: "Live progress on every workstream" },
-  { kind: "Chat", title: "can someone approve the ads", note: "Unanswered for 2 days", zone: "ask", now: "A decision with an owner and a due date" },
+  { kind: "Chat", title: "can someone approve the ads", note: "Unanswered for 2 days", zone: "ask", now: "A decision with an owner and a due\u00a0date" },
   { kind: "Drive", title: "Creative_round2_new.zip", note: "Which one is current?", zone: "files", now: "One current version, attached to it" },
   { kind: "Meeting", title: "Weekly status", note: "60 minutes to learn what changed", zone: "status", now: "Status that updates from the work" },
 ];

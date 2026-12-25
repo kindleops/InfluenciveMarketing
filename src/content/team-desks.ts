@@ -552,7 +552,7 @@ export const DESKS: Record<string, Desk[]> = {
         blocks: [
           "4.1 Travel is booked through the travel desk.",
           "4.2 Home-office equipment up to $150 a year, with a receipt.",
-          "4.3 Anything else needs a manager's approval.",
+          "4.3 Anything else needs a manager’s approval.",
         ],
         hl: [1],
       },
@@ -575,7 +575,7 @@ export const DESKS: Record<string, Desk[]> = {
       screen: {
         t: "chat",
         channel: "ask-legal",
-        text: "Ana asked whether a customer's logo can go in a sales deck. Not covered by policy, so it goes to counsel.",
+        text: "Ana asked whether a customer’s logo can go in a sales deck. Not covered by policy, so it goes to counsel.",
         actions: ["Take it", "Reassign"],
         approved: "Counsel answered in thread",
       },

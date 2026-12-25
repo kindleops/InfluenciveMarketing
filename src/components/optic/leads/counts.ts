@@ -28,15 +28,15 @@ export type Inquiry = {
 export const INQUIRIES: Inquiry[] = [
   { id: "student", asked: "Could I interview someone for my dissertation on shift work?", from: "Graduate student", people: 0, say: 0, ours: false },
   { id: "agency", asked: "We rank HR software on Google. Do you have ten minutes?", from: "Founder, marketing agency", people: 6, say: 2, ours: false },
-  { id: "office", asked: "Our finance director wants both plants on one timesheet.", from: "Office manager, parts maker", people: 340, say: 1, ours: true, buyer: "a finance director" },
+  { id: "office", asked: "Our finance director wants both plants on one timesheet.", from: "Office manager, parts maker", people: 340, say: 1, ours: true, buyer: "a\u00a0finance director" },
   { id: "cafe", asked: "Can I plan shifts for eleven people?", from: "Owner, café", people: 11, say: 2, ours: true },
   { id: "job", asked: "Are you hiring in customer support?", from: "Job seeker", people: 0, say: 0, ours: false },
-  { id: "bakery", asked: "We open a second bakery in March. How long is setup?", from: "HR director, bakery group", people: 240, say: 2, ours: true, buyer: "a bakery group opening its second site" },
+  { id: "bakery", asked: "We open a second bakery in March. How long is setup?", from: "HR director, bakery group", people: 240, say: 2, ours: true, buyer: "a\u00a0bakery group opening its second site" },
   { id: "rival", asked: "Could you send me the full price list?", from: "Product manager, HR software company", people: 90, say: 0, ours: true },
-  { id: "hospital", asked: "Can three unions each keep their own overtime rule?", from: "Payroll manager, hospital group", people: 880, say: 1, ours: true, buyer: "a hospital group with three unions" },
+  { id: "hospital", asked: "Can three unions each keep their own overtime rule?", from: "Payroll manager, hospital group", people: 880, say: 1, ours: true, buyer: "a\u00a0hospital group with three unions" },
   { id: "germany", asked: "Do you run payroll in Germany?", from: "HR manager, engineering firm", people: 1200, say: 1, ours: false },
-  { id: "courier", asked: "We go from 160 people to 260 by summer. Will it keep up?", from: "General manager, courier company", people: 160, say: 2, ours: true, buyer: "a growing courier" },
-  { id: "food", asked: "Can supervisors approve shift swaps from a phone?", from: "Operations director, food distributor", people: 640, say: 2, ours: true, buyer: "a food distributor with 640 people" },
+  { id: "courier", asked: "We go from 160 people to 260 by summer. Will it keep up?", from: "General manager, courier company", people: 160, say: 2, ours: true, buyer: "a\u00a0growing courier" },
+  { id: "food", asked: "Can supervisors approve shift swaps from a phone?", from: "Operations director, food distributor", people: 640, say: 2, ours: true, buyer: "a\u00a0food distributor with 640 people" },
   { id: "october", asked: "We signed with someone in October. How do you compare?", from: "HR director, retailer", people: 450, say: 2, ours: true },
 ];
 

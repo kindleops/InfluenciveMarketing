@@ -55,6 +55,7 @@
 }
 .copy h1 {
   max-width: 9ch;
+  margin-top: 0.12em;
 }
 .copy p {
   max-width: 21em;
@@ -171,7 +172,7 @@
     background: linear-gradient(180deg, #050509, transparent 16%, transparent 84%, #050509);
   }
   .copy {
-    padding-top: 7.5rem;
+    padding-top: 5.5rem;
     z-index: 1;
   }
   .copy h1 {

@@ -171,9 +171,9 @@
   transition: opacity var(--m-interface) var(--e-fade);
 }
 .home s {
-  color: var(--ink-3);
+  color: rgb(246 244 255 / 0.82);
   font-size: var(--t-small);
-  text-decoration-color: rgb(246 244 255 / 0.4);
+  text-decoration-color: rgb(246 244 255 / 0.5);
 }
 .home b {
   color: var(--ink);

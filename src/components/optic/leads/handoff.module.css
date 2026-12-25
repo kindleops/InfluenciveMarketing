@@ -742,14 +742,14 @@
 }
 .hours li {
   position: absolute;
-  top: calc(var(--top) - 0.75rem);
+  top: calc(var(--top) + 0.3rem);
   right: var(--x0);
   font-size: var(--t-body);
   line-height: 1.5rem;
   white-space: nowrap;
 }
 .hours li + li {
-  top: calc(var(--foot) - 0.75rem);
+  top: calc(var(--foot) + 0.3rem);
 }
 .note {
   position: absolute;

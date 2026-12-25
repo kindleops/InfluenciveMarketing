@@ -74,7 +74,7 @@ const TEAMS: { id: string; label: string; jobs: Job[] }[] = [
         items: [
           { who: "Ticket #5521", what: "Where is my order?", facts: "Order #1042 · tracking stale 3 days", out: "Shipping · medium", to: "Tier 1 queue, with reason" },
           { who: "Ticket #5522", what: "Charged twice", facts: "2 charges · same card · 4 min apart", out: "Billing · high", to: "Billing queue, flagged urgent" },
-          { who: "Ticket #5523", what: "Can't log in", facts: "SSO user · Okta error 400", out: "Access · high", to: "Tier 2, posted in #support" },
+          { who: "Ticket #5523", what: "Can’t log in", facts: "SSO user · Okta error 400", out: "Access · high", to: "Tier 2, posted in #support" },
         ],
       },
       {

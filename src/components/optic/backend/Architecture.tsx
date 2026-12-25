@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState, type CSSProperties } from "react";
+import { useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { Button } from "@/components/ui/Button";
 import { byHand } from "../film";
 import o from "../optic.module.css";
@@ -37,7 +37,7 @@ const Shot = ({ name, className, eager, on, style }: { name: string; className?:
   </picture>
 );
 
-export function Architecture({ title, lead, start }: { title: string; lead: string; start: string }) {
+export function Architecture({ title, lead, start, children }: { title: string; lead: string; start: string; children?: ReactNode }) {
   const [lit, setLit] = useState<number | null>(null);
   /* Once somebody has held the lamp, the trip is over for good. */
   const [held, setHeld] = useState(false);
@@ -58,6 +58,7 @@ export function Architecture({ title, lead, start }: { title: string; lead: stri
   return (
     <section className={s.hero} aria-labelledby="page-title">
       <div className={`${o.wrap} ${s.copy}`}>
+        {children}
         <h1 id="page-title" className={o.display}>
           {title}
         </h1>

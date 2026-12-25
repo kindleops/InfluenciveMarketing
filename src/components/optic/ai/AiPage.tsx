@@ -1,8 +1,8 @@
 import Link from "next/link";
 import { Orchestration } from "@/components/decisions/flagship/ai/Orchestration";
-import { Close, Onward, Optic, Questions, Room, Scope } from "../Optic";
+import { Close, Crumbs, Onward, Optic, Questions, Room, Scope } from "../Optic";
 import o from "../optic.module.css";
-import { ServiceLd, serviceLinks } from "../service";
+import { ServiceLd, serviceLinks, serviceTrail } from "../service";
 import { Opening } from "./Opening";
 import s from "./page.module.css";
 import { Worth } from "./Worth";
@@ -55,7 +55,9 @@ export function AiPage() {
     <>
       <ServiceLd slug={SLUG} />
       <Optic>
-        <Opening lead="AI automation for inboxes, invoices and forms, handled end&nbsp;to&nbsp;end, with a person on anything past your limits." start={start} />
+        <Opening lead="AI automation for inboxes, invoices and forms, handled end&nbsp;to&nbsp;end, with a person on anything past your limits." start={start}>
+          <Crumbs trail={serviceTrail(SLUG)} />
+        </Opening>
         <Orchestration industry="service" />
         <Room ground="porcelain" id="worth-it" tight aria-labelledby="worth-title">
           <Worth />

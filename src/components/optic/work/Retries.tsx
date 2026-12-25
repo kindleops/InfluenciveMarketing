@@ -25,7 +25,7 @@ const START = 3 * 3600;
 const some = (n: number, unit: string) => (n ? `${n}\u00a0${unit}${n === 1 ? "" : "s"}` : "");
 function span(t: number) {
   const parts = [some(Math.floor(t / 3600), "hour"), some(Math.floor((t % 3600) / 60), "minute"), some(t % 60, "second")].filter(Boolean);
-  return parts.length > 1 ? `${parts.slice(0, -1).join(" ")} and ${parts[parts.length - 1]}` : parts[0];
+  return parts.length > 1 ? `${parts.slice(0, -1).join(", ")} and ${parts[parts.length - 1]}` : parts[0];
 }
 function outcome(back: number) {
   const got = TRIES.findIndex((t) => t >= back);

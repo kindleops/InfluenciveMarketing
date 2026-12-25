@@ -94,7 +94,7 @@ export const FLOWS: Flow[] = [
       { sys: S.agent, kind: "ai", action: "score_risk(order)", says: "Low risk · ship", payload: '{ "risk": 0.08, "reasons": ["repeat customer"] }', ms: 640 },
       { sys: S.quickbooks, kind: "action", action: "SalesReceipt.create", says: "Sales receipt booked", payload: '{ "receipt": "SR-2291", "account": "Sales" }', ms: 380 },
       { sys: S.gmail, kind: "action", action: "messages.send", says: "Confirmation sent", payload: '{ "to": "customer", "template": "order-confirmed" }', ms: 290 },
-      { sys: S.slack, kind: "action", action: "chat.postMessage", says: "#orders · high-value order", payload: '{ "channel": "#orders", "threshold": 1000 }', ms: 180 },
+      { sys: S.slack, kind: "action", action: "chat.postMessage", says: "#orders · over $1,000", payload: '{ "channel": "#orders", "threshold": 1000 }', ms: 180 },
     ],
   },
   {

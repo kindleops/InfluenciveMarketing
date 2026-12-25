@@ -60,7 +60,7 @@
 }
 .words > nav {
   grid-row: 2;
-  --ink-3: rgb(246 244 255 / 0.76);
+  --ink-2: rgb(246 244 255 / 0.76);
 }
 .words h1 {
   grid-row: 3;
@@ -319,12 +319,14 @@ div.rest > :global(section) + :global(section) {
 /* ---- 7. Pressed paper ---------------------------------------------------------------- */
 /* The shared close, with a photograph where its sky would be. */
 .hall.hall {
+  --dusk: clamp(5rem, 11vw, 11rem);
   --crop: 100% 50%;
   justify-content: center;
   min-height: clamp(42rem, 100svh, 84rem);
   padding-block: 5.5rem;
   overflow: hidden;
-  background: #050507;
+  /* From the page's black into the hall's, and the picture comes up out of it. */
+  background: linear-gradient(#08080b, #050507 var(--dusk));
 }
 .hall > :first-child {
   display: none;
@@ -337,7 +339,7 @@ div.rest > :global(section) + :global(section) {
   /* Above the words: the wide picture down to the head of the ticket, the tall one whole. */
   --fit: 42.5vw;
   /* The table ends in the dark, not in a cut through the ticket. */
-  mask-image: linear-gradient(#000 88%, transparent);
+  mask-image: linear-gradient(transparent, rgb(0 0 0 / 0.5) calc(var(--dusk) * 0.45), #000 var(--dusk), #000 88%, transparent);
   transition: --brand-house var(--glide) cubic-bezier(0.45, 0, 0.2, 1);
 }
 .flat {

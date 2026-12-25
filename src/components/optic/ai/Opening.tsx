@@ -117,7 +117,7 @@ const lens = (paper: HTMLElement, i: number): Glazed => ({
 });
 const decoded = (...images: HTMLImageElement[]) => Promise.all(images.map((i) => i.decode()));
 
-export function Opening({ lead, start }: { lead: string; start: string }) {
+export function Opening({ lead, start, children }: { lead: string; start: string; children?: ReactNode }) {
   // On a narrow screen the words stand at the film's foot, so it waits until more of it is in view.
   const narrow = useMediaQuery(NARROW);
   const film = useFilm("demo", ACTS, { opening: "finished", between: 1700, starts: narrow ? 0.8 : 0.55 });
@@ -398,6 +398,7 @@ export function Opening({ lead, start }: { lead: string; start: string }) {
   return (
     <section ref={open} className={s.open} aria-labelledby="page-title">
       <div className={s.copy}>
+        {children}
         <h1 id="page-title" className={o.display}>
           Automate <span>the busywork</span> and keep <span>the judgment</span>
         </h1>
@@ -495,7 +496,7 @@ export function Opening({ lead, start }: { lead: string; start: string }) {
               <Said on={n(1) >= 1}>The goods match on the {read("invoice", at(0, 456, 426), ",", "wide")}</Said>{" "}
               <Said on={n(1) >= 2}>the {read("order", at(1, 456, 538), "", "wide")}</Said>{" "}
               <Said on={n(1) >= 3}>and the {read("receiving slip", at(2, 456, 538), ".", "wide")}</Said>{" "}
-              <Said on={n(1) >= 4}>The {read("freight", at(0, 662, 604), "", "near")} is on the invoice alone.</Said>
+              <Said on={n(1) >= 4}>The&nbsp;{read("freight", at(0, 662, 604), "", "near")} is on the invoice alone.</Said>
             </p>
             <p className={`${s.sum} ${o.num}`}>
               <Said on={n(1) >= 4}>$300.00</Said>

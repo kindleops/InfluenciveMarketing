@@ -178,7 +178,7 @@ export function LeadsPage() {
           <Onward groups={onward} />
         </Room>
         <div className={evening.last}>
-          <Close title="Tell us why sales refused the last ten leads" lead="The reasons are enough, without names. They usually show where to start." href={start} sun={84} object={<Evening />} />
+          <Close title="Why did sales refuse the last ten leads?" lead="The reasons are enough, without names. They usually show where to start." href={start} sun={84} object={<Evening />} />
         </div>
       </Optic>
     </>

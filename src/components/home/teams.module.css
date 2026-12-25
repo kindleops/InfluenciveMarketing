@@ -389,6 +389,16 @@
   color: var(--ink-2);
   font-size: 0.8125rem;
   line-height: 1.3;
+  white-space: nowrap;
+}
+/* Four tools stand level in the row: what each one says stays on one line. */
+@media (min-width: 1001px) and (max-width: 1365px) {
+  .dTab {
+    gap: 0.5rem;
+  }
+  .dTab small {
+    font-size: 0.75rem;
+  }
 }
 .dMark {
   display: grid;

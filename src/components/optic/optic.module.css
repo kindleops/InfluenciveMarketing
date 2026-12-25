@@ -354,7 +354,7 @@
 .crumbs li {
   display: flex;
   align-items: center;
-  color: var(--ink-3);
+  color: var(--ink-2);
   font-size: var(--t-small);
 }
 .crumbs li:not(:first-child, :last-child)::before {
@@ -442,6 +442,13 @@
   .scope[data-set="beside"] .areas > li:first-child {
     padding-top: 0.55rem;
     border-top: 0;
+  }
+  /* The heading goes along with its list. */
+  .scope[data-set="beside"]:not(:has(> .last)) .scopeHead {
+    position: sticky;
+    top: calc(var(--header-h) + 3rem);
+    grid-row: 1 / span 2;
+    align-self: start;
   }
   .scope[data-set="pairs"] .areas {
     display: grid;

@@ -616,8 +616,8 @@
 }
 .axis span[data-gap] {
   display: grid;
-  place-items: center;
-  transform: none;
+  justify-content: end;
+  transform: translateX(-14px);
   color: var(--b-bad);
 }
 .rows.rows {
@@ -1130,9 +1130,4 @@
   .light {
     display: none;
   }
-}
-
-/* A label and its value stay on one line. */
-.whole {
-  white-space: nowrap;
 }

@@ -1,6 +1,5 @@
 import { createHash } from "node:crypto";
 import Link from "next/link";
-import { brand } from "@/config/brand";
 import { getWork, workName, type WorkItem } from "@/content/work";
 import { published } from "@/seo/registry";
 import { Close, Optic, Room, Sky } from "../Optic";
@@ -255,7 +254,7 @@ export function SignProPage({ item }: { item: WorkItem }) {
               <h2 id="next-title" className={o.display}>
                 {workName(next)}
               </h2>
-              <p className={o.lede}>Our own product too: a command center for a workforce of AI agents.</p>
+              <p className={o.lede}>{"Our own product too: a command center for a\u00a0workforce of AI agents. The mission shown is paused, and nothing new starts until it is resumed."}</p>
               <Link href={`/work/${next.slug}`} className={`${o.link} ${s.see}`}>
                 See {workName(next)}
               </Link>
@@ -269,14 +268,7 @@ export function SignProPage({ item }: { item: WorkItem }) {
         </Room>
       )}
 
-      <Close className={s.end} title="Tell us about the product you want built" lead="What it has to do, who will use it, and what it replaces." href="/start?from=work" sun={57} object={<Dawn />}>
-        <Link href="/architect" className={o.link}>
-          Plan it with Project Architect
-        </Link>
-        <Link href="/intelligence" className={o.link}>
-          Ask {brand.name} Intelligence
-        </Link>
-      </Close>
+      <Close className={s.end} title="Tell us about the product you want built" lead="What it has to do, who will use it, and what it replaces." href="/start?from=work" sun={57} object={<Dawn />} />
     </Optic>
   );
 }

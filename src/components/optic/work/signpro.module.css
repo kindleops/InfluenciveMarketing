@@ -257,15 +257,6 @@ div.page .end {
     padding-block: 4.25rem calc(var(--desk) + 2.75rem);
   }
 }
-/* Where the quiet links stand under the button, they stand closer. */
-@media (max-width: 479px) {
-  .end a + a {
-    margin-top: -0.4rem;
-  }
-  .end a + a + a {
-    margin-top: -1rem;
-  }
-}
 /* On the reader's own ground the capture keeps its own: blended into white it would be gone. */
 @media (forced-colors: active) {
   .plan::before {

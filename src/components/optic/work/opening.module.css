@@ -28,7 +28,8 @@
 }
 .copy h1 + p {
   max-width: 27ch;
-  margin-top: clamp(1.25rem, 0.9rem + 1.2vw, 2.1rem);
+  /* From the foot of the title's g, which hangs far below its line. */
+  margin-top: clamp(1.6rem, 1.15rem + 2vw, 3.4rem);
 }
 .copy > div {
   margin-top: clamp(1.4rem, 1.1rem + 1vw, 2rem);

@@ -12,9 +12,13 @@
     display: block;
   }
 }
-/* A page's name hangs close under its own page, and never nearer to the next row than to that. */
+/* A page's name hangs from its own page, so that it cannot be read as the title of the one below. */
 .root [data-view]:not([data-lens="weight"]) [data-kind] > span:last-child:not(:first-child) {
-  top: calc(100% + min(4.5px / var(--k), 85px - 9.5px / var(--k)));
+  top: 100%;
+}
+.root [data-view]:not([data-lens="weight"]) [data-kind] > span:last-child > :is(b, i),
+.root [data-view]:not([data-lens="weight"]) [data-kind="entry"] > span:last-child::before {
+  border-radius: 0 0 calc(5px / var(--k)) calc(5px / var(--k));
 }
 /* These five pages carry a client's own question as their title. The name under them is the matter, short enough to be read whole. */
 .root [data-sheet="work-permits"] {

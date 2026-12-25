@@ -37,13 +37,14 @@
   grid-area: 1 / 1;
   position: relative;
   z-index: 2;
-  padding: calc(var(--header-h) + clamp(1.75rem, 5svh, 3.5rem)) var(--l) 0;
+  padding: calc(var(--header-h) + clamp(0.5rem, 2.4svh, 1.75rem)) var(--l) 0;
 }
 .copy h1 span {
   white-space: nowrap;
 }
 .copy h1 {
   max-width: 6.6em;
+  margin-top: 0.12em;
 }
 .copy p {
   max-width: 34ch;
@@ -535,12 +536,12 @@ p.quiet {
   }
   .copy p {
     max-width: 33ch;
-    margin-top: clamp(1rem, 2.4svh, 1.6rem);
+    margin-top: clamp(1.45rem, 2.6svh, 1.75rem);
   }
   .copy > div {
     margin-top: clamp(1.25rem, 3.4svh, 2.1rem);
   }
-  .copy > div > * {
+  .copy > :is(nav, div) > * {
     pointer-events: auto;
   }
   .film {

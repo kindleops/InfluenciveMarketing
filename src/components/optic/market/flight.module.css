@@ -553,8 +553,11 @@ p.maps {
     font-size: min(var(--t-display), 10.6svh);
   }
   p.lead {
-    max-width: 35rem;
+    max-width: 29em;
     margin-top: clamp(1.1rem, 0.8rem + 1vw, 1.75rem);
+    font-size: clamp(1.125rem, 0.55rem + 0.92vw, 1.375rem);
+    line-height: 1.5;
+    letter-spacing: -0.012em;
   }
   .actions {
     margin-top: clamp(1.25rem, 3.6svh, 2.25rem);

@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/Button";
 import { Fold } from "../Fold";
 import { Close, Crumbs, Onward, Optic, Questions, Room, Scope } from "../Optic";
 import o from "../optic.module.css";
-import { ServiceLd, serviceLinks } from "../service";
+import { ServiceLd, serviceLinks, serviceTrail } from "../service";
 import { Flood } from "./Flood";
 import { HouseLights } from "./HouseLights";
 import { Photo } from "./Photo";
@@ -56,7 +56,7 @@ const whole = (text: string) =>
   );
 
 export function BrandPage() {
-  const { p, path, start, groups } = serviceLinks(SLUG);
+  const { p, start, groups } = serviceLinks(SLUG);
   const plan = {
     label: "Plan it",
     links: [
@@ -76,13 +76,7 @@ export function BrandPage() {
             </Flood>
           </div>
           <div className={`${o.wrap} ${s.words}`}>
-            <Crumbs
-              trail={[
-                { name: "Home", path: "/" },
-                { name: "Services", path: "/services" },
-                { name: p.name, path },
-              ]}
-            />
+            <Crumbs trail={serviceTrail(SLUG)} />
             <h1 id="page-title" className={o.display}>
               Branding built on a sentence only you can say
             </h1>
@@ -143,15 +137,15 @@ export function BrandPage() {
               </p>
             </Fold>
             <Fold id="fit" title="Who it is for" className={o.headline} section={s.fold}>
-              <h3 className={o.sub}>Not the right fit</h3>
-              <ul role="list">
-                {p.fit.notFor.map((x) => (
-                  <li key={x}>{whole(x)}</li>
-                ))}
-              </ul>
               <h3 className={o.sub}>A good fit</h3>
               <ul role="list">
                 {p.fit.for.map((x) => (
+                  <li key={x}>{whole(x)}</li>
+                ))}
+              </ul>
+              <h3 className={o.sub}>Not the right fit</h3>
+              <ul role="list">
+                {p.fit.notFor.map((x) => (
                   <li key={x}>{whole(x)}</li>
                 ))}
               </ul>

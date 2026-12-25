@@ -184,6 +184,11 @@
   box-shadow: inset 0 0 0 1px rgb(214 212 244 / 0.14), 0 18px 34px -18px rgb(4 4 20 / 0.8);
   pointer-events: none;
   animation: dock 260ms ease;
+  transition: top 320ms ease;
+}
+/* The header slides away on the way down; the plate takes its place, so no card shows in a slit above it. */
+:global(body:has(header[data-hidden])) .stage[data-docked] .tally {
+  top: 12px;
 }
 @keyframes dock {
   from {

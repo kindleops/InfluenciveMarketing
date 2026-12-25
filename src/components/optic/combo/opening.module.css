@@ -151,6 +151,11 @@
   --x: 740px;
   --y: 300px;
   --s: 0.86;
+  /* It stands a little off the page behind: a dark line where they meet, and the shade it keeps. The sheets multiply, so the shade falls on lit paper and is lost on the wall. */
+  box-shadow:
+    0 0 2px rgb(34 24 58 / 0.62),
+    0 -4px 12px rgb(34 24 58 / 0.3),
+    0 -16px 54px -6px rgb(34 24 58 / 0.46);
 }
 /* The site's own language switch, in the gap of its own header. */
 .langs {

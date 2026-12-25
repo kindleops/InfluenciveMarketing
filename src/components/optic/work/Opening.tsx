@@ -34,7 +34,7 @@ export function Opening({ title, lead, note, trail, start }: { title: string; le
         </h1>
         <p className={o.lede}>{lead}</p>
         <div className={o.actions}>
-          <Button href={start} arrow>
+          <Button href={start} size="lg" arrow>
             Start a project
           </Button>
           <Link href="/work" className={o.link}>

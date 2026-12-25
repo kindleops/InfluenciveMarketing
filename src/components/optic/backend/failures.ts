@@ -174,7 +174,7 @@ export const FAILURES: Failure[] = [
   { key: "outage", label: "Outage", file: "orders/place.ts", lang: "ts", slots: OUTAGE, beats: outage, broke: 7, fixed: 8, verdict: (b) => {
     const n = placed(b.out);
     if (!n) return { text: "Taking orders" };
-    return b.phase === "before" ? { text: `${n} charged, then refused`, bad: true } : { text: `${n} charged and confirmed` };
+    return b.phase === "before" ? { text: `${n} charged, then\u00a0refused`, bad: true } : { text: `${n} charged and confirmed` };
   } },
   { key: "migration", label: "Migration", file: "migrations/0058_pickup_windows.sql", lang: "sql", slots: MIGRATION, beats: migration, broke: 7, fixed: 8, verdict: (b) => {
     const shut = 2 * Math.max(0, Math.min(b.out, LOCK[1]) - LOCK[0]);
