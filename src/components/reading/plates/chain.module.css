@@ -1,114 +1,51 @@
-.body {
-  padding: 16px 18px 18px;
-}
-.start {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  margin: 0 0 4px;
-  padding-bottom: 12px;
-  border-bottom: 1px solid var(--p-line-2);
-  font-size: 13px;
-  color: var(--p-ink-2);
-}
-.start b {
-  font-size: 24px;
-  font-weight: 600;
-  letter-spacing: -0.02em;
-  color: var(--p-ink);
-  font-variant-numeric: tabular-nums;
-}
+/* The bid ceiling: five amounts, each a rate smaller than the one above. */
 .steps {
   margin: 0;
   padding: 0;
   list-style: none;
 }
+.start,
 .steps li,
 .answer {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
-  grid-template-areas:
-    "by value"
-    "label value";
-  align-items: center;
-  gap: 1px 12px;
-  padding: 10px 0 10px 12px;
-  border-bottom: 1px solid var(--p-line);
-  box-shadow: inset 2px 0 0 var(--p-ink);
-  transition: box-shadow 300ms var(--p-ease) calc(var(--i) * 230ms + 120ms);
-}
-.by {
-  grid-area: by;
-  font-family: var(--font-text);
-  font-style: italic;
-  font-size: 14px;
-  color: var(--p-ink-3);
-}
-.label {
-  grid-area: label;
-  font-size: 13px;
-  font-weight: 560;
-  color: var(--p-ink);
-}
-.value {
-  grid-area: value;
-  font-size: 19px;
-  font-weight: 600;
-  letter-spacing: -0.02em;
-  color: var(--p-ink);
-  font-variant-numeric: tabular-nums;
+  align-items: end;
+  gap: 12px;
+  margin: 0;
+  padding: 7px 0 8px;
+  border-bottom: var(--p-hair) solid var(--p-line);
+  transition: opacity 420ms var(--p-ease) calc(var(--i, 0) * 260ms + 120ms);
 }
 .answer {
-  margin-top: 10px;
-  padding: 12px 14px;
   border: 0;
-  border-radius: 8px;
-  background: var(--p-ink);
-  box-shadow: none;
-  transition:
-    background-color 320ms var(--p-ease) calc(var(--i) * 230ms + 120ms),
-    box-shadow 320ms var(--p-ease) calc(var(--i) * 230ms + 120ms);
 }
-.answer .by,
-.answer .label,
-.answer .value {
-  transition: color 320ms var(--p-ease) calc(var(--i) * 230ms + 120ms);
+.words {
+  display: grid;
+  gap: 1px;
+  padding-bottom: 4px;
 }
-.answer .by {
-  color: rgb(251 251 252 / 0.72);
+.label {
+  font-size: 14px;
+  font-weight: 510;
+  line-height: 1.25;
 }
-.answer .label {
-  color: var(--p-paper);
-}
-.answer .value {
-  font-size: 30px;
-  color: var(--p-paper);
-}
-/* First frame: the whole chain, unweighted. Then each rate is applied in turn
-   (a rule marks the line) and the answer is set in ink. */
-[data-phase="a"] .steps li,
-[data-phase="r"] .steps li {
-  box-shadow: inset 2px 0 0 var(--p-line-2);
-}
-[data-phase="a"] .answer,
-[data-phase="r"] .answer {
-  background: transparent;
-  box-shadow: inset 0 0 0 1px var(--p-line-2);
-}
-[data-phase="a"] .answer .by,
-[data-phase="r"] .answer .by {
+.by {
   color: var(--p-ink-3);
+  font-size: 12.5px;
+  line-height: 1.35;
 }
-[data-phase="a"] .answer .label,
-[data-phase="r"] .answer .label,
-[data-phase="a"] .answer .value,
-[data-phase="r"] .answer .value {
-  color: var(--p-ink);
+.value {
+  font-size: clamp(38px, 12cqw, 50px);
+  font-weight: 460;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.055em;
+  line-height: 0.92;
 }
-[data-phase="r"] .steps li,
-[data-phase="r"] .answer,
-[data-phase="r"] .answer .by,
-[data-phase="r"] .answer .label,
-[data-phase="r"] .answer .value {
-  transition: none;
+.answer .value {
+  color: var(--p-indigo);
+}
+/* First frame: the value of a customer; then each rate is applied in turn. */
+[data-phase="a"] :is(.steps li, .answer),
+[data-phase="r"] :is(.steps li, .answer) {
+  opacity: 0.16;
 }

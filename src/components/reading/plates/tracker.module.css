@@ -1,84 +1,81 @@
-.table {
-  padding: 2px 16px 8px;
-  font-size: 13px;
-}
+/* Review day: each test, what it cost, and what the written rules say. */
 .head,
 .row {
   display: grid;
-  grid-template-columns: minmax(0, 1.3fr) 64px 72px minmax(0, 1.2fr);
+  grid-template-columns: minmax(0, 1.25fr) 70px 80px minmax(0, 1.1fr);
   align-items: center;
-  gap: 10px;
+  gap: 14px;
 }
 .head {
-  height: 32px;
-  font-size: 12px;
-  font-weight: 560;
+  padding-bottom: 7px;
+  border-bottom: var(--p-hair) solid var(--p-ink);
   color: var(--p-ink-3);
-  border-bottom: 1px solid var(--p-line-2);
+  font-size: 12.5px;
 }
-.head span:nth-child(2),
-.head span:nth-child(3) {
+.head span:is(:nth-child(2), :nth-child(3)) {
   text-align: right;
 }
 .row {
-  min-height: 50px;
-  border-bottom: 1px solid var(--p-line);
-  transition: background-color 200ms var(--p-ease);
-}
-.row:last-child {
-  border-bottom: 0;
-}
-.row:hover {
-  background: var(--p-sunk);
+  min-height: 54px;
+  border-bottom: var(--p-hair) solid var(--p-line);
 }
 .concept {
   display: grid;
   min-width: 0;
 }
 .concept b {
-  overflow: hidden;
-  white-space: nowrap;
-  text-overflow: ellipsis;
-  font-weight: 560;
+  font-size: 15px;
+  font-weight: 510;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
 }
 .concept span {
-  font-size: 12px;
   color: var(--p-ink-3);
+  font-size: 12.5px;
 }
 .num {
-  text-align: right;
+  font-size: 15px;
   font-variant-numeric: tabular-nums;
+  text-align: right;
   white-space: nowrap;
 }
 .decision {
   display: grid;
   min-width: 0;
+  padding-left: 14px;
 }
 .wait,
 .verdict {
   grid-area: 1 / 1;
   transition:
-    opacity 240ms var(--p-ease) calc(var(--i) * 130ms),
-    transform 240ms var(--p-ease) calc(var(--i) * 130ms);
+    opacity 240ms var(--p-ease) calc(var(--i) * 150ms),
+    transform 240ms var(--p-ease) calc(var(--i) * 150ms);
+}
+.head span:last-child {
+  padding-left: 14px;
 }
 .wait {
   align-self: center;
-  font-size: 12.5px;
   color: var(--p-ink-3);
+  font-size: 13.5px;
   opacity: 0;
 }
 .verdict {
   display: grid;
-  justify-items: start;
-  gap: 2px;
+}
+.verdict > span {
+  color: var(--p-ink);
+  font-size: 19px;
+  font-weight: 510;
+  letter-spacing: -0.034em;
+  line-height: 1.12;
+}
+.verdict > span[data-tone="ok"] {
+  color: var(--p-indigo);
 }
 .verdict small {
-  overflow: hidden;
-  max-width: 100%;
-  white-space: nowrap;
-  text-overflow: ellipsis;
-  font-size: 12px;
   color: var(--p-ink-3);
+  font-size: 12.5px;
 }
 [data-phase="a"] .wait,
 [data-phase="r"] .wait {
@@ -92,10 +89,28 @@
 @container (max-width: 420px) {
   .head,
   .row {
-    grid-template-columns: minmax(0, 1fr) 60px minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1fr) 62px minmax(0, 0.9fr);
+    gap: 10px;
   }
-  .head span:nth-child(2),
-  .row > span:nth-child(2) {
+  :is(.head, .row) > span:nth-child(2) {
     display: none;
+  }
+  .decision,
+  .head span:last-child {
+    padding-left: 4px;
+  }
+  .verdict small {
+    font-size: 12px;
+    line-height: 1.25;
+  }
+}
+@container (max-width: 330px) {
+  .head,
+  .row {
+    grid-template-columns: minmax(0, 1fr) 54px 88px;
+    gap: 8px;
+  }
+  .verdict > span {
+    font-size: 15px;
   }
 }

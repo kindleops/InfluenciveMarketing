@@ -11,7 +11,7 @@ export const metadata: Metadata = pageMetadata({
 
 export default function TermsPage() {
   return (
-    <LegalPage title="Terms of use" updated="September 2026">
+    <LegalPage title="Terms of use" path="/terms" updated="September 2026">
       <p>
         These terms govern your use of this website operated by {brand.legalName}. By using the site you agree to them.
       </p>

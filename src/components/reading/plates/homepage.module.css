@@ -1,54 +1,25 @@
+/* The same homepage twice, and the four things a buyer needs in five seconds. */
 .desk {
   display: grid;
   grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
-  gap: 14px;
-  align-items: start;
-}
-.browser {
-  overflow: hidden;
-  border-radius: 14px;
-  background: var(--p-paper);
-  color: var(--p-ink);
-  box-shadow:
-    inset 0 1px 0 rgb(255 255 255 / 0.9),
-    0 0 0 1px rgb(0 0 0 / 0.35),
-    0 24px 60px -28px rgb(0 0 0 / 0.6);
-}
-.url {
-  display: flex;
-  justify-content: center;
-  padding: 9px 12px;
-  background: var(--p-chrome);
-  border-bottom: 1px solid var(--p-line);
-}
-.url span {
-  min-width: 60%;
-  padding: 3px 10px;
-  border-radius: 8px;
-  background: var(--p-paper);
-  box-shadow: inset 0 0 0 1px var(--p-line);
-  font-size: 12px;
-  text-align: center;
-  color: var(--p-ink-3);
+  gap: 32px;
 }
 .page {
   display: grid;
-  gap: 10px;
-  padding: 14px 16px 0;
+  align-content: start;
+  gap: 14px;
+  min-height: 310px;
+  padding: 18px 22px 24px;
+  border-radius: 5px;
+  background: linear-gradient(170deg, #34343f, #14141b 46%, #0c0c11);
+  color: #fff;
 }
 .nav {
   display: flex;
-  align-items: center;
-  gap: 12px;
-  font-size: 12px;
-  color: var(--p-ink-3);
-}
-.nav i {
-  width: 34px;
-  height: 9px;
-  margin-right: auto;
-  border-radius: 8px;
-  background: var(--p-ink);
+  justify-content: flex-end;
+  gap: 16px;
+  color: rgb(255 255 255 / 0.72);
+  font-size: 12.5px;
 }
 .nav em {
   font-style: normal;
@@ -59,16 +30,17 @@
   display: grid;
 }
 .h {
-  margin-top: 8px;
-  font-size: 21px;
-  font-weight: 620;
-  line-height: 1.1;
-  letter-spacing: -0.025em;
+  margin-top: 22px;
+  font-size: 34px;
+  font-weight: 490;
+  letter-spacing: -0.042em;
+  line-height: 1.02;
 }
 .sub {
-  font-size: 13px;
+  max-width: 300px;
+  color: rgb(255 255 255 / 0.76);
+  font-size: 14px;
   line-height: 1.4;
-  color: var(--p-ink-2);
 }
 .hA,
 .hB,
@@ -84,12 +56,13 @@
 .ctaA,
 .ctaB {
   justify-self: start;
-  padding: 7px 12px;
+  margin-top: 6px;
+  padding: 9px 16px;
   border-radius: 999px;
-  background: var(--p-ink);
-  color: var(--p-paper);
-  font-size: 12px;
-  font-weight: 560;
+  background: #fff;
+  color: var(--p-ink);
+  font-size: 13px;
+  font-weight: 540;
 }
 .subB,
 .ctaB {
@@ -101,85 +74,36 @@
   opacity: 0;
   transform: translateY(-5px);
 }
-[data-phase="a"] .hA,
-[data-phase="r"] .hA,
-[data-phase="a"] .subA,
-[data-phase="r"] .subA,
-[data-phase="a"] .ctaA,
-[data-phase="r"] .ctaA {
+[data-phase="a"] :is(.hA, .subA, .ctaA),
+[data-phase="r"] :is(.hA, .subA, .ctaA) {
   opacity: 1;
   transform: none;
 }
-[data-phase="a"] .hB,
-[data-phase="r"] .hB,
-[data-phase="a"] .subB,
-[data-phase="r"] .subB,
-[data-phase="a"] .ctaB,
-[data-phase="r"] .ctaB {
+[data-phase="a"] :is(.hB, .subB, .ctaB),
+[data-phase="r"] :is(.hB, .subB, .ctaB) {
   opacity: 0;
   transform: translateY(5px);
 }
-.shot {
-  height: 70px;
-  margin-top: 6px;
-  border-radius: 8px 8px 0 0;
-  background:
-    linear-gradient(90deg, rgb(23 24 28 / 0.08) 0 22%, transparent 22%) 10px 12px / 100% 8px no-repeat,
-    linear-gradient(90deg, rgb(23 24 28 / 0.06) 0 60%, transparent 60%) 10px 28px / 100% 6px no-repeat,
-    linear-gradient(90deg, rgb(23 24 28 / 0.06) 0 45%, transparent 45%) 10px 40px / 100% 6px no-repeat,
-    var(--p-sunk);
-  box-shadow: inset 0 0 0 1px var(--p-line);
-}
-/* Doubled: outranks the global reset for lists with role="list". */
 .filter.filter {
+  display: grid;
+  align-content: space-between;
   margin: 0;
-  padding: 14px 14px 6px;
+  padding: 0;
   list-style: none;
-  border-radius: 14px;
-  background: var(--p-paper);
-  color: var(--p-ink);
-  box-shadow:
-    0 0 0 1px rgb(0 0 0 / 0.35),
-    0 24px 60px -28px rgb(0 0 0 / 0.6);
 }
 .filterHead {
-  padding-bottom: 8px;
-  font-size: 12px;
-  font-weight: 600;
   color: var(--p-ink-3);
-  border-bottom: 1px solid var(--p-line-2);
+  font-size: 12.5px;
 }
 .filter li:not(.filterHead) {
-  display: grid;
-  grid-template-columns: 16px minmax(0, 1fr);
-  gap: 1px 8px;
-  padding: 9px 0;
-  border-bottom: 1px solid var(--p-line);
-  font-size: 12.5px;
-  line-height: 1.35;
-}
-.filter li:last-child {
-  border-bottom: 0 !important;
-}
-.mark {
-  grid-row: span 2;
-  width: 14px;
-  height: 14px;
-  margin-top: 1px;
-  border-radius: 50%;
-  background: var(--p-green);
-  box-shadow: none;
-  transition:
-    background-color 220ms var(--p-ease) calc(var(--i) * 120ms + 300ms),
-    box-shadow 220ms var(--p-ease) calc(var(--i) * 120ms + 300ms);
-}
-[data-phase="a"] .mark,
-[data-phase="r"] .mark {
-  background: transparent;
-  box-shadow: inset 0 0 0 1.5px var(--p-red);
+  padding: 10px 0 11px;
+  border-top: var(--p-hair) solid var(--p-line);
 }
 .filter b {
-  font-weight: 560;
+  display: block;
+  color: var(--p-ink-2);
+  font-size: 13px;
+  font-weight: 450;
 }
 .ans {
   display: grid;
@@ -187,15 +111,15 @@
 .ansA,
 .ansB {
   grid-area: 1 / 1;
-  font-size: 12px;
-  transition: opacity 220ms var(--p-ease) calc(var(--i) * 120ms + 300ms);
+  font-size: 17px;
+  font-weight: 500;
+  letter-spacing: -0.028em;
+  line-height: 1.2;
+  transition: opacity 240ms var(--p-ease) calc(var(--i) * 160ms + 300ms);
 }
 .ansA {
-  color: var(--p-red);
-  opacity: 0;
-}
-.ansB {
   color: var(--p-ink-3);
+  opacity: 0;
 }
 [data-phase="a"] .ansA,
 [data-phase="r"] .ansA {
@@ -205,22 +129,18 @@
 [data-phase="r"] .ansB {
   opacity: 0;
 }
-@container (max-width: 440px) {
+@container (max-width: 560px) {
   .desk {
     grid-template-columns: minmax(0, 1fr);
-  }
-  .shot {
-    display: none;
+    gap: 18px;
   }
   .page {
-    padding-bottom: 14px;
+    min-height: 0;
+    gap: 11px;
+    padding: 14px 18px 20px;
   }
-  .filter {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    column-gap: 12px;
-  }
-  .filterHead {
-    grid-column: 1 / -1;
+  .h {
+    margin-top: 14px;
+    font-size: 27px;
   }
 }

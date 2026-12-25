@@ -1,16 +1,15 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import type { AnswerTopic } from "@/content/commercial/types";
 import type { ArticleBlock } from "@/content/library/types";
-import { Queries } from "@/components/bench/seo/Lower";
 import { JsonLd } from "@/components/seo/JsonLd";
-import { Brief } from "@/components/reading/Brief";
-import { Onward } from "@/components/reading/Onward";
-import { Band, Masthead, ReadingClose, ReadingPage, Sheet } from "@/components/reading/Parts";
-import s from "@/components/reading/reading.module.css";
-import { Prose, fmtDate, headingId } from "@/components/reading/Prose";
-import { Toc } from "@/components/reading/Toc";
+import { Text } from "@/components/reading/ArticleTemplate";
+import { Next, firstSentence } from "@/components/reading/Next";
+import { Asks, Masthead, ReadingClose, ReadingPage } from "@/components/reading/Parts";
+import { fmtDate } from "@/components/reading/Prose";
 import { topicId } from "@/components/reading/topics";
-import { curly, setFaqs } from "@/components/reading/typeset";
+import { curly } from "@/components/reading/typeset";
+import s from "@/components/reading/reading.module.css";
 import { articleLd, breadcrumbLd, faqLd } from "@/seo/jsonld";
 import { published, resolveRelated } from "@/seo/registry";
 import { textOf, wordCount } from "@/seo/quality";
@@ -29,13 +28,27 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return pageMetadata({ title: p.metaTitle, description: p.metaDescription, path: `/answers/${p.slug}`, type: "article", updated: p.updated });
 }
 
-const firstSentence = (t: string) => t.split(/(?<=[.!?])\s/)[0];
+/** The last word, by what the reader came to ask about. */
+const CLOSE: Record<AnswerTopic, string> = {
+  "AI & automation": "Bring us one task to automate",
+  Development: "Tell us what you need built",
+  SEO: "Have us look at your search",
+  "Local SEO": "Have us look at your local search",
+  "AI search": "See where AI search finds you",
+  "Paid media": "Show us your ad account",
+  "Websites & CRO": "Show us your website",
+  Agencies: "Ask us the hard questions",
+  Brand: "Tell us what you want to be known for",
+  Measurement: "Bring us your numbers",
+  "Content & email": "Show us what you send",
+  Industries: "Tell us about your business",
+};
 
 /**
- * One question, answered. The answer comes first — in the page's first
- * paragraph and in the FAQ markup — so a reader, a search result and an AI
- * answer can all take it without digging. The reasoning follows on the
- * paper sheet, then the related questions, then where to go next.
+ * One question, answered. The answer comes first, in the page's first
+ * paragraph and in the FAQ markup, so a reader, a search result and an AI
+ * answer can all take it without digging. It is set as the largest text
+ * after the question; the reasoning follows in the reading column.
  */
 export default async function AnswerPage({ params }: Props) {
   const p = get((await params).slug);
@@ -45,6 +58,7 @@ export default async function AnswerPage({ params }: Props) {
   const siblings = published.answers.filter((a) => a.topic === p.topic && a.slug !== p.slug).slice(0, 6);
   const others = published.answers.filter((a) => a.topic !== p.topic && (p.related.answers ?? []).includes(a.slug));
   const trail = [
+    { name: "Home", path: "/" },
     { name: "Answers", path: "/answers" },
     { name: p.question, path },
   ];
@@ -54,10 +68,9 @@ export default async function AnswerPage({ params }: Props) {
     ...(x.list ? [{ type: "list" as const, items: x.list }] : []),
     ...(x.table ? [{ type: "table" as const, ...x.table }] : []),
   ]);
-  const contents = [...p.sections.map((x) => ({ id: headingId(x.heading), label: x.heading })), ...(p.faqs.length ? [{ id: "faq-title", label: "Related questions" }] : [])];
   const onward = [
-    ...[...siblings, ...others].slice(0, 8).map((a) => ({ kind: "answer" as const, path: `/answers/${a.slug}`, title: a.question, summary: firstSentence(a.shortAnswer), label: a.topic === p.topic ? "Answer" : a.topic })),
-    ...resolveRelated({ ...p.related, answers: undefined }, path),
+    ...[...siblings, ...others].slice(0, 8).map((a) => ({ kind: "answer" as const, path: `/answers/${a.slug}`, title: a.question, summary: a.shortAnswer, label: a.topic === p.topic ? "Answer" : a.topic })),
+    ...resolveRelated({ ...p.related, answers: undefined }, path).map((e) => ({ ...e, summary: firstSentence(e.summary) })),
   ];
 
   return (
@@ -65,32 +78,41 @@ export default async function AnswerPage({ params }: Props) {
       <JsonLd data={articleLd({ title: p.question, description: p.metaDescription, path, published: p.updated, updated: p.updated })} />
       {/* The page's own question leads the FAQ markup, answered in full. */}
       <JsonLd data={faqLd([{ q: p.question, a: p.shortAnswer }, ...p.faqs])} />
-      <JsonLd data={breadcrumbLd([{ name: "Home", path: "/" }, ...trail])} />
+      <JsonLd data={breadcrumbLd(trail)} />
 
       <article aria-labelledby="page-title">
         <Masthead
-          trail={[{ name: "Home", path: "/" }, { name: "Answers", path: "/answers" }, { name: p.topic, path: `/answers#${topicId(p.topic)}` }]}
-          kicker={[p.topic]}
+          trail={[...trail.slice(0, 2), { name: p.topic, path: `/answers#${topicId(p.topic)}` }, trail[2]]}
           title={p.question}
-          titleSize={p.question.length > 56 ? "long" : undefined}
-          meta={[`${minutes} min read`, <time key="t" dateTime={p.updated}>Updated {fmtDate(p.updated)}</time>]}
-          figure={<Brief title="Key points" points={p.keyPoints} />}
+          meta={[
+            `${minutes} min read`,
+            <time key="t" dateTime={p.updated}>
+              Updated {fmtDate(p.updated)}
+            </time>,
+          ]}
         >
-          <p className={s.answerLabel}>The short answer</p>
           <p className={s.answer}>{curly(p.shortAnswer)}</p>
         </Masthead>
-        <Sheet side={contents.length > 2 ? <Toc label="In this answer" items={contents} /> : undefined} label="The reasoning">
-          <Prose blocks={blocks} />
-        </Sheet>
+        <Text
+          blocks={blocks}
+          contentsLabel="In this answer"
+          more={p.faqs.length ? [{ id: "faq-title", label: "Related questions" }] : []}
+          before={
+            <section className={s.short} aria-labelledby="points-title">
+              <h2 id="points-title">Key points</h2>
+              <ul role="list">
+                {p.keyPoints.map((k) => (
+                  <li key={k}>{curly(k)}</li>
+                ))}
+              </ul>
+            </section>
+          }
+        />
       </article>
 
-      {p.faqs.length > 0 && (
-        <Band id="faq" title="Related questions">
-          <Queries faqs={setFaqs(p.faqs)} ask="/start" />
-        </Band>
-      )}
-      <Onward entries={onward} title={`More about ${p.topic}`} />
-      <ReadingClose title="Want the answer for your business?" lead="Tell us where you are and what you’re weighing. We reply with a first view, specific to your situation." />
+      <Asks title="Related questions" faqs={p.faqs} />
+      <Next entries={onward} rest={`More about ${p.topic}`} />
+      <ReadingClose title={CLOSE[p.topic]} lead="Tell us where you are and what you’re weighing. We reply with a first view, specific to your situation." />
     </ReadingPage>
   );
 }

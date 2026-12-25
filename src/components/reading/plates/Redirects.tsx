@@ -21,8 +21,8 @@ export function RedirectsPlate({ bare }: { bare?: boolean }) {
   const unmapped = ROWS.filter((r) => r.a === "404").length;
   return (
     <Plate label="A migration’s redirect map, before and after it is finished" caption="Every old URL goes straight to its final new one: no dead ends, no chains." bare={bare}>
-      <Win title="Redirect map" meta="old site → new site" glyph={<Glyph />}>
-        <div className={s.table} role="table" aria-label="Redirect map">
+      <Win title="Redirect map" meta="old site → new site">
+        <div role="table" aria-label="Redirect map">
           <div className={s.head} role="row">
             <span role="columnheader">Old URL</span>
             <span role="columnheader">Goes to</span>
@@ -66,13 +66,5 @@ export function RedirectsPlate({ bare }: { bare?: boolean }) {
         </p>
       </Win>
     </Plate>
-  );
-}
-
-function Glyph() {
-  return (
-    <svg width="11" height="11" viewBox="0 0 12 12">
-      <path d="M1.5 3.5h6.5M6 1.3l2.2 2.2L6 5.7M10.5 8.5H4M6 6.3 3.8 8.5 6 10.7" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" />
-    </svg>
   );
 }

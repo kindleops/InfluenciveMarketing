@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { ArticleTemplate } from "@/components/reading/ArticleTemplate";
 import { fmtDate } from "@/components/reading/Prose";
-import { coverFor } from "@/components/reading/plates";
+import { plateFor } from "@/components/reading/plates";
 import { articleLd, breadcrumbLd, faqLd } from "@/seo/jsonld";
 import { published, resolveRelated } from "@/seo/registry";
 import { textOf, wordCount } from "@/seo/quality";
@@ -11,6 +11,15 @@ import { pageMetadata } from "@/seo/site";
 
 type Props = { params: Promise<{ slug: string }> };
 const get = (slug: string) => published.guides.find((g) => g.slug === slug);
+
+/** The last word of each guide: what its reader would do next. */
+const CLOSE: Record<string, string> = {
+  "technical-seo-audit": "Have us run your audit",
+  "website-migration-seo-checklist": "Move your site with us",
+  "how-to-choose-a-marketing-agency": "Ask us these questions first",
+  "marketing-attribution-models": "Settle which numbers to trust",
+  "landing-page-optimization": "Show us the page you send ads to",
+};
 
 export function generateStaticParams() {
   return published.guides.map((g) => ({ slug: g.slug }));
@@ -27,23 +36,33 @@ export default async function GuidePage({ params }: Props) {
   if (!g) notFound();
   const path = `/guides/${g.slug}`;
   const minutes = Math.max(1, Math.round(wordCount(textOf(g.body)) / 230));
+  const trail = [
+    { name: "Home", path: "/" },
+    { name: "Guides", path: "/guides" },
+    { name: g.title, path },
+  ];
   return (
     <>
       <JsonLd data={articleLd({ title: g.title, description: g.metaDescription, path, published: g.published, updated: g.updated })} />
-      <JsonLd data={breadcrumbLd([{ name: "Home", path: "/" }, { name: "Guides", path: "/guides" }, { name: g.title, path }])} />
+      <JsonLd data={breadcrumbLd(trail)} />
       {g.faqs && g.faqs.length > 0 && <JsonLd data={faqLd(g.faqs)} />}
       <ArticleTemplate
-        trail={[{ name: "Home", path: "/" }, { name: "Guides", path: "/guides" }]}
-        kicker={[g.level]}
+        trail={trail}
         title={g.title}
         dek={g.dek}
-        meta={[`${minutes} min read`, <time key="t" dateTime={g.updated}>Updated {fmtDate(g.updated)}</time>]}
-        plate={coverFor("guide", g.slug)}
+        meta={[
+          `${g.level} guide`,
+          `${minutes} min read`,
+          <time key="t" dateTime={g.updated}>
+            Updated {fmtDate(g.updated)}
+          </time>,
+        ]}
+        plate={plateFor("guide", g.slug)}
         blocks={g.body}
         faqs={g.faqs}
         related={resolveRelated(g.related, path)}
         contentsLabel="In this guide"
-        close={{ title: "Want this done on your site?", lead: "Tell us where things stand. We reply with what we would do first, and why." }}
+        close={{ title: CLOSE[g.slug] ?? "Have this done on your site", lead: "Tell us where things stand. We reply with what we would do first, and why." }}
       />
     </>
   );

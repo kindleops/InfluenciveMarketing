@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { Plate, usePhase } from "../Plate";
+import { arrows } from "./arrows";
 import { Win } from "./Win";
 import s from "./fit.module.css";
 
@@ -34,11 +35,11 @@ function Tool() {
   }, [phase]);
   const at = picked ?? auto;
   return (
-    <Win title="Which kind of help fits?" meta="From this guide" glyph={<Glyph />}>
+    <Win title="Which kind of help fits?" meta="From this guide">
       <div className={s.body}>
-        <div className={s.list} role="radiogroup" aria-label="Your situation">
+        <div className={s.list} role="radiogroup" aria-label="Your situation" onKeyDown={arrows(at, setPicked)}>
           {ROWS.map(([sit], i) => (
-            <button key={sit} type="button" role="radio" aria-checked={at === i} className={s.opt} onClick={() => setPicked(i)}>
+            <button key={sit} type="button" role="radio" aria-checked={at === i} tabIndex={at === i ? 0 : -1} className={s.opt} onClick={() => setPicked(i)}>
               <span className={s.dot} aria-hidden="true" />
               {sit}
             </button>
@@ -48,7 +49,8 @@ function Tool() {
           <span className={s.label}>Usually the better fit</span>
           {ROWS.map(([, fit], i) => (
             <p key={fit} className={s.fit} data-on={at === i ? "" : undefined} aria-hidden={at !== i}>
-              {fit}
+              {/* A hyphen is no place to break a line this large. */}
+              {fit.split(/(\S+-\S+)/).map((part, n) => (n % 2 ? <span key={part}>{part}</span> : part))}
             </p>
           ))}
         </div>
@@ -62,13 +64,5 @@ export function FitPlate({ bare }: { bare?: boolean }) {
     <Plate label="Matching your situation to the kind of help that fits" caption="Choose a situation. The guide’s answer for it follows." bare={bare}>
       <Tool />
     </Plate>
-  );
-}
-
-function Glyph() {
-  return (
-    <svg width="11" height="11" viewBox="0 0 12 12">
-      <path d="M2 3h8M2 6h5M2 9h3" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
-    </svg>
   );
 }

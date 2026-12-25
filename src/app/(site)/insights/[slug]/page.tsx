@@ -6,11 +6,18 @@ import { getInsight, insights } from "@/content/insights";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { ArticleTemplate } from "@/components/reading/ArticleTemplate";
 import { fmtDate } from "@/components/reading/Prose";
-import { coverFor } from "@/components/reading/plates";
+import { plateFor } from "@/components/reading/plates";
 import { breadcrumbLd } from "@/seo/jsonld";
 import { allEntries } from "@/seo/registry";
 
 type Props = { params: Promise<{ slug: string }> };
+
+/** The last word of each essay: what its reader would do next. */
+const CLOSE: Record<string, string> = {
+  "connected-systems": "Tell us which tools should talk",
+  "ai-is-infrastructure": "Show us one daily workflow",
+  "website-as-operating-system": "Show us what your site should do",
+};
 
 export function generateStaticParams() {
   return insights.map((i) => ({ slug: i.slug }));
@@ -30,6 +37,12 @@ export default async function InsightPage({ params }: Props) {
   // The other essays first, then the library's method pieces.
   const more = [...entries.filter((e) => e.kind === "insight" && e.slug !== a.slug), ...entries.filter((e) => e.kind === "guide" || e.kind === "playbook").slice(0, 4)];
 
+  const trail = [
+    { name: "Home", path: "/" },
+    { name: "Insights", path: "/insights" },
+    { name: a.title, path },
+  ];
+
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "Article",
@@ -43,18 +56,24 @@ export default async function InsightPage({ params }: Props) {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-      <JsonLd data={breadcrumbLd([{ name: "Home", path: "/" }, { name: "Insights", path: "/insights" }, { name: a.title, path }])} />
+      <JsonLd data={breadcrumbLd(trail)} />
       <ArticleTemplate
-        trail={[{ name: "Home", path: "/" }, { name: "Insights", path: "/insights" }]}
-        kicker={[a.category]}
+        trail={trail}
         title={a.title}
         dek={a.dek}
-        meta={[`${a.readingTime} read`, <time key="t" dateTime={a.date}>{fmtDate(a.date)}</time>, `Published by ${brand.name}`]}
-        plate={coverFor("insight", a.slug)}
+        meta={[
+          a.category,
+          `${a.readingTime} read`,
+          <time key="t" dateTime={a.date}>
+            {fmtDate(a.date)}
+          </time>,
+          `Published by ${brand.name}`,
+        ]}
+        plate={plateFor("insight", a.slug)}
         blocks={a.body}
         related={more}
         contentsLabel="In this essay"
-        close={{ title: "Want to talk it through?", lead: "Tell us what you are weighing. We reply with how we would think about it for your business." }}
+        close={{ title: CLOSE[a.slug] ?? "Talk it through with us", lead: "Tell us what you are weighing. We reply with how we would think about it for your business." }}
       />
     </>
   );

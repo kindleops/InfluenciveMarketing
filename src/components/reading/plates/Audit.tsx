@@ -1,6 +1,6 @@
 import type { CSSProperties } from "react";
 import { Plate } from "../Plate";
-import { Tag, Win } from "./Win";
+import { Win } from "./Win";
 import s from "./audit.module.css";
 
 /*
@@ -10,10 +10,10 @@ import s from "./audit.module.css";
  */
 
 type Tier = 0 | 1 | 2;
-const TIERS: { name: string; note: string; tone: "bad" | "warn" | undefined }[] = [
-  { name: "Blockers", note: "Fix now", tone: "bad" },
-  { name: "Multipliers", note: "One fix, many pages", tone: "warn" },
-  { name: "Housekeeping", note: "Batch into maintenance", tone: undefined },
+const TIERS: { name: string; note: string }[] = [
+  { name: "Blockers", note: "Fix now" },
+  { name: "Multipliers", note: "One fix, many pages" },
+  { name: "Housekeeping", note: "Batch into maintenance" },
 ];
 const ROWS: { text: string; where: string; tier: Tier }[] = [
   { text: "Missing alt text on blog images", where: "Blog", tier: 2 },
@@ -25,8 +25,8 @@ const ROWS: { text: string; where: string; tier: Tier }[] = [
   { text: "Missing pages answer 200, not 404", where: "Server", tier: 0 },
 ];
 
-const HEAD = 30;
-const ROW = 34;
+const HEAD = 48;
+const ROW = 32;
 
 export function AuditPlate({ bare }: { bare?: boolean }) {
   // Where each row sits as exported (a) and once sorted into the plan (b).
@@ -45,8 +45,8 @@ export function AuditPlate({ bare }: { bare?: boolean }) {
   const height = y;
   return (
     <Plate label="A technical SEO audit’s findings, sorted into a plan" caption="The same findings, ranked by what they stop and how many pages one fix reaches." bare={bare}>
-      <Win title="Audit plan" meta="example.com" glyph={<SearchGlyph />}>
-        <div className={s.list} style={{ height: height + 8 } as CSSProperties}>
+      <Win title="Audit plan" meta="example.com">
+        <div className={s.list} style={{ height } as CSSProperties}>
           <p className={s.export} style={{ "--y": "0px" } as CSSProperties} aria-hidden="true">
             Crawl export, as found
           </p>
@@ -58,31 +58,14 @@ export function AuditPlate({ bare }: { bare?: boolean }) {
           ))}
           <ul className={s.rows} role="list">
             {ROWS.map((r, i) => (
-              <li
-                key={r.text}
-                className={s.row}
-                data-tier={r.tier}
-                style={{ "--ya": `${HEAD + i * ROW}px`, "--yb": `${sortedY.get(i)}px`, "--i": i } as CSSProperties}
-              >
+              <li key={r.text} className={s.row} style={{ "--ya": `${HEAD + i * ROW}px`, "--yb": `${sortedY.get(i)}px`, "--i": i } as CSSProperties}>
                 <span className={s.text}>{r.text}</span>
                 <span className={s.where}>{r.where}</span>
-                <Tag tone={TIERS[r.tier].tone} className={s.tag}>
-                  {TIERS[r.tier].name.replace(/s$/, "")}
-                </Tag>
               </li>
             ))}
           </ul>
         </div>
       </Win>
     </Plate>
-  );
-}
-
-function SearchGlyph() {
-  return (
-    <svg width="11" height="11" viewBox="0 0 12 12">
-      <circle cx="5.2" cy="5.2" r="3.4" fill="none" stroke="currentColor" strokeWidth="1.5" />
-      <path d="M7.8 7.8 10.5 10.5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
-    </svg>
   );
 }

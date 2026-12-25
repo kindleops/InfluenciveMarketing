@@ -20,8 +20,8 @@ const ROWS: { concept: string; format: string; spend: string; cpr: string; note:
 export function TrackerPlate({ bare }: { bare?: boolean }) {
   return (
     <Plate label="A creative tracker on review day, each test read against written rules" caption="Each test gets its verdict from rules agreed before launch, not from the mood in the room." bare={bare}>
-      <Win title="Creative tracker" meta="Benchmark $38 per result" glyph={<Glyph />}>
-        <div className={s.table} role="table" aria-label="Creative tests this week">
+      <Win title="Creative tracker" meta="Benchmark $38 per result">
+        <div role="table" aria-label="Creative tests this week">
           <div className={s.head} role="row">
             <span role="columnheader">Concept</span>
             <span role="columnheader">Spend</span>
@@ -52,14 +52,5 @@ export function TrackerPlate({ bare }: { bare?: boolean }) {
         </div>
       </Win>
     </Plate>
-  );
-}
-
-function Glyph() {
-  return (
-    <svg width="11" height="11" viewBox="0 0 12 12">
-      <rect x="1.5" y="1.5" width="9" height="9" rx="2" fill="none" stroke="currentColor" strokeWidth="1.4" />
-      <path d="M1.5 5h9M5 5v5.5" stroke="currentColor" strokeWidth="1.4" />
-    </svg>
   );
 }

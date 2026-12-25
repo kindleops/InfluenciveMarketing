@@ -1,24 +1,23 @@
-import type { ReactNode } from "react";
 import Link from "next/link";
+import type { ReactNode } from "react";
+import { Room } from "@/components/optic/Optic";
+import o from "@/components/optic/optic.module.css";
 import type { ArticleBlock } from "@/content/library/types";
-import { Queries } from "@/components/bench/seo/Lower";
 import type { Entry } from "@/seo/registry";
-import { Band, Masthead, ReadingClose, ReadingPage, Sheet } from "./Parts";
-import { Onward } from "./Onward";
+import { Asks, Masthead, ReadingClose, ReadingPage } from "./Parts";
+import { Next } from "./Next";
 import { Prose, headingId } from "./Prose";
 import { Toc } from "./Toc";
-import { setFaqs } from "./typeset";
 import s from "./reading.module.css";
 
 /*
- * The publication template: guides, playbooks, research reports and essays.
- * A masthead with the article's own plate, the text on the paper sheet with
- * its contents in the margin, then the questions readers ask, where to go
- * next and one close. Each route passes its own JSON-LD, kicker and plate.
+ * The publication: guides, playbooks, research reports and essays. The
+ * title and its figure, what the piece holds in short, the text in one
+ * column with its contents beside it, the questions readers ask, the piece
+ * to read next, and the close. Each route passes its own structured data.
  */
 export function ArticleTemplate({
   trail,
-  kicker,
   title,
   dek,
   meta,
@@ -30,13 +29,13 @@ export function ArticleTemplate({
   close,
   contentsLabel = "In this article",
 }: {
-  trail: { name: string; path?: string }[];
-  kicker?: ReactNode[];
+  /** Every page above this one, and this one. */
+  trail: { name: string; path: string }[];
   title: string;
   dek: string;
   meta: ReactNode[];
   plate?: ReactNode;
-  /** The brief above the text: a report's short version, a playbook's glance. */
+  /** Ahead of the text: a report's short version, a playbook's terms. */
   before?: ReactNode;
   blocks: ArticleBlock[];
   faqs?: { q: string; a: string }[];
@@ -44,27 +43,37 @@ export function ArticleTemplate({
   close: { title: string; lead: string };
   contentsLabel?: string;
 }) {
-  const headings = blocks.filter((b): b is { type: "h2"; text: string } => b.type === "h2").map((h) => ({ id: headingId(h.text), label: h.text }));
   return (
     <ReadingPage>
       <article aria-labelledby="page-title">
-        <Masthead trail={trail} kicker={kicker} title={title} titleSize={title.length > 56 ? "long" : undefined} dek={dek} meta={meta} figure={plate} />
-        <Sheet side={headings.length > 2 ? <Toc label={contentsLabel} items={headings} /> : undefined} label="Article">
-          {before}
-          <Prose blocks={blocks} />
+        <Masthead trail={trail} title={title} dek={dek} meta={meta} figure={plate} />
+        <Text blocks={blocks} before={before} contentsLabel={contentsLabel}>
           <p className={s.signoff}>
-            <span>Written by the people who do this work.</span>
-            <Link href="/start">Ask us about it →</Link>
+            Written by the people who do this work.{" "}
+            <Link href="/start" className={o.link}>
+              Ask us about it
+            </Link>
           </p>
-        </Sheet>
+        </Text>
       </article>
-      {faqs && faqs.length > 0 && (
-        <Band id="faq" title="Questions readers ask">
-          <Queries faqs={setFaqs(faqs)} ask="/start" />
-        </Band>
-      )}
-      <Onward entries={related} />
+      {faqs && <Asks title="Questions readers ask" faqs={faqs} />}
+      <Next entries={related} />
       <ReadingClose title={close.title} lead={close.lead} />
     </ReadingPage>
+  );
+}
+
+/** The reading column with its contents beside it. */
+export function Text({ blocks, before, contentsLabel, more = [], children }: { blocks: ArticleBlock[]; before?: ReactNode; contentsLabel: string; more?: { id: string; label: string }[]; children?: ReactNode }) {
+  const chapters = [...blocks.flatMap((b) => (b.type === "h2" ? [{ id: headingId(b.text), label: b.text }] : [])), ...more];
+  return (
+    <Room ground="porcelain" className={s.body} data-sheet="">
+      {before && <div className={o.wrap}>{before}</div>}
+      <div className={s.sheet}>
+        {chapters.length > 2 && <Toc label={contentsLabel} items={chapters} />}
+        <Prose blocks={blocks} />
+        {children}
+      </div>
+    </Room>
   );
 }

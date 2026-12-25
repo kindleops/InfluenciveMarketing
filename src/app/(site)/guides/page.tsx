@@ -1,10 +1,9 @@
 import type { Metadata } from "next";
 import { JsonLd } from "@/components/seo/JsonLd";
-import { Onward } from "@/components/reading/Onward";
-import { Masthead, ReadingClose, ReadingPage } from "@/components/reading/Parts";
+import { Library, Masthead, ReadingClose, ReadingPage } from "@/components/reading/Parts";
+import { Pieces } from "@/components/reading/Pieces";
 import { fmtDate } from "@/components/reading/Prose";
-import { Contents, Shelf } from "@/components/reading/Shelf";
-import { coverFor } from "@/components/reading/plates";
+import { plateFor } from "@/components/reading/plates";
 import { breadcrumbLd, collectionLd } from "@/seo/jsonld";
 import { allEntries, published } from "@/seo/registry";
 import { textOf, wordCount } from "@/seo/quality";
@@ -21,44 +20,36 @@ const LEVELS = [
   { level: "Advanced", note: "For specialists running the system day to day." },
 ] as const;
 
+/** Stands first, under its own figure. A guide that opens on an instrument can't: on a contents page it would be a control that does nothing. */
+const FIRST = "landing-page-optimization";
+
 export default function GuidesHub() {
-  const guides = published.guides;
+  const guides = [...published.guides].sort((a, b) => Number(b.slug === FIRST) - Number(a.slug === FIRST));
   const minutes = (body: Parameters<typeof textOf>[0]) => Math.max(1, Math.round(wordCount(textOf(body)) / 230));
-  const updated = guides.map((g) => g.updated).sort().at(-1);
+  const updated = guides
+    .map((g) => g.updated)
+    .sort()
+    .at(-1);
   const library = allEntries();
+  const trail = [
+    { name: "Home", path: "/" },
+    { name: "Guides", path: "/guides" },
+  ];
   const groups = LEVELS.map(({ level, note }) => ({
     id: level.toLowerCase(),
     title: level,
     note,
-    items: guides
-      .filter((g) => g.level === level)
-      .map((g) => ({
-        href: `/guides/${g.slug}`,
-        title: g.title,
-        dek: g.dek,
-        minutes: minutes(g.body),
-        meta: ["Guide", `${minutes(g.body)} min read`],
-        cover: coverFor("guide", g.slug, true),
-        cta: "Read the guide",
-      })),
+    items: guides.filter((g) => g.level === level).map((g) => ({ slug: g.slug, href: `/guides/${g.slug}`, title: g.title, dek: g.dek, meta: [`${minutes(g.body)} min read`, `Updated ${fmtDate(g.updated)}`] })),
   }));
+  const first = groups.flatMap((g) => g.items)[0];
   return (
     <ReadingPage>
-      <JsonLd data={collectionLd({ name: "Guides", description: lead, path: "/guides", items: guides.map((g) => ({ name: g.title, path: `/guides/${g.slug}` })) })} />
-      <JsonLd data={breadcrumbLd([{ name: "Home", path: "/" }, { name: "Guides", path: "/guides" }])} />
-      <Masthead
-        trail={[{ name: "Home", path: "/" }, { name: "Guides" }]}
-        title="Guides to SEO, landing pages, attribution and choosing an agency"
-        dek={lead}
-        meta={[`${guides.length} guides`, ...(updated ? [`Updated ${fmtDate(updated)}`] : [])]}
-        figure={<Contents title="In the guides" groups={groups.map((g) => ({ title: g.title, items: g.items.map((i) => ({ href: i.href, title: i.title, meta: `${i.minutes} min` })) }))} />}
-      />
-      <Shelf
-        label="Guides by level"
-        groups={groups}
-      />
-      <Onward title="Also in the library" id="library" entries={library.filter((e) => e.kind === "playbook" || e.kind === "research")} />
-      <ReadingClose title="Rather have it done for you?" lead="Tell us where things stand. We reply with what we would do first, and why." />
+      <JsonLd data={collectionLd({ name: "Guides", description: lead, path: "/guides", items: published.guides.map((g) => ({ name: g.title, path: `/guides/${g.slug}` })) })} />
+      <JsonLd data={breadcrumbLd(trail)} />
+      <Masthead trail={trail} title="Guides to SEO, landing pages, attribution and choosing an agency" dek={lead} meta={[`${guides.length} guides`, ...(updated ? [`Updated ${fmtDate(updated)}`] : [])]} />
+      <Pieces label="Guides by level" groups={groups} figure={first && plateFor("guide", first.slug, true)} />
+      <Library entries={library.filter((e) => e.kind === "playbook" || e.kind === "research")} />
+      <ReadingClose title="Rather have it done for you" lead="Tell us where things stand. We reply with what we would do first, and why." />
     </ReadingPage>
   );
 }

@@ -9,6 +9,7 @@ import s from "./landing.module.css";
  * guide says visitors ask.
  */
 const QUESTIONS = ["What is this, and is it for me?", "Why should I believe it?", "What do I get, and what does it cost?", "What happens when I act?", "What if?"];
+const OFFER = "Nightly or weekly crews for offices of 10 to 200 people. Insured, with a fixed monthly price.";
 
 export function LandingPlate({ bare }: { bare?: boolean }) {
   return (
@@ -16,30 +17,23 @@ export function LandingPlate({ bare }: { bare?: boolean }) {
       <div className={s.stage}>
         <div className={s.ad}>
           <span className={s.adMeta}>
-            <b>Sponsored</b> · example.com/office-cleaning
+            <b>Sponsored</b> <span>example.com/office-cleaning</span>
           </span>
           <span className={s.adTitle}>Office cleaning, quoted in a day</span>
-          <span className={s.adText}>Nightly or weekly crews for offices of 10 to 200 people. Insured, with a fixed monthly price.</span>
+          <span className={s.adText}>{OFFER}</span>
         </div>
         <div className={s.row}>
           <div className={s.phone} aria-hidden="true">
             <div className={s.screen}>
               <span className={s.brandBar}>
-                <i />
                 <em>Quote</em>
               </span>
               <span className={s.h}>
                 <span className={s.hA}>Solutions for every kind of business</span>
                 <span className={s.hB}>Office cleaning, quoted in a day</span>
               </span>
-              <span className={s.lines}>
-                <i />
-                <i />
-              </span>
+              <span className={s.promise}>{OFFER}</span>
               <span className={s.cta}>Get my quote</span>
-              <span className={s.block} />
-              <span className={s.block} data-short="" />
-              <span className={s.block} />
             </div>
           </div>
           <ol className={s.qs} role="list">

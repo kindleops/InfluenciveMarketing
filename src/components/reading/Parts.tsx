@@ -1,159 +1,99 @@
-import Link from "next/link";
-import type { CSSProperties, ReactNode } from "react";
-import { Backdrop, PointerLight } from "@/components/premium/Premium";
-import pm from "@/components/premium/premium.module.css";
-import { Button } from "@/components/ui/Button";
-import { curly, heading } from "./typeset";
+import type { ReactNode } from "react";
+import { Close, Crumbs, Optic, Questions, Room } from "@/components/optic/Optic";
+import o from "@/components/optic/optic.module.css";
+import { Index } from "./Next";
+import { curly, heading, setFaqs } from "./typeset";
 import s from "./reading.module.css";
 
-/* The shared parts of every reading page. Server components. */
+/*
+ * What every reading page shares: the page, its masthead, the questions and
+ * the close. Server components. The page opens in daylight: a title, one
+ * sentence in the reading face, one plain line, and then the page's own
+ * figure across the whole width.
+ */
+
+type Trail = { name: string; path: string }[];
 
 export function ReadingPage({ children }: { children: ReactNode }) {
-  // The premium card light: any [data-spot] card on the page is lit under the pointer.
-  return <PointerLight className={s.page}>{children}</PointerLight>;
+  return <Optic className={s.page}>{children}</Optic>;
 }
 
-/**
- * The visible trail. On an article or an answer it ends at the page above,
- * because the headline just below is the page's name. The BreadcrumbList
- * markup is the page's own, and complete.
- */
-export function Crumbs({ trail }: { trail: { name: string; path?: string }[] }) {
-  return (
-    <nav aria-label="Breadcrumb">
-      <ol className={s.crumbs}>
-        {trail.map((t) =>
-          t.path ? (
-            <li key={t.name}>
-              <Link href={t.path}>{t.name}</Link>
-            </li>
-          ) : (
-            <li key={t.name}>
-              <span aria-current="page">{t.name}</span>
-            </li>
-          ),
-        )}
-      </ol>
-    </nav>
-  );
-}
+/** How large a title may be set, by how long it is. */
+const size = (t: string) => (t.length > 58 ? "long" : t.length > 38 ? "middle" : "short");
 
 /**
- * The opener: trail, the topic or level when there is one, the h1, a dek, a meta line, and the
- * page's figure beside them (below them on a phone).
+ * Title, standfirst, one line of facts, and the page's figure. On a phone
+ * the figure stands straight under the title, before the standfirst.
  */
 export function Masthead({
   trail,
-  kicker,
   title,
-  titleSize,
   dek,
   meta,
-  actions,
   figure,
   children,
-  id = "page-title",
+  note,
 }: {
-  trail: { name: string; path?: string }[];
-  kicker?: ReactNode[];
-  title: ReactNode;
-  titleSize?: "long";
-  dek?: ReactNode;
+  trail: Trail;
+  title: string;
+  dek?: string;
   meta?: ReactNode[];
-  actions?: ReactNode;
   figure?: ReactNode;
-  /** Anything that must follow the h1 directly (an answer's first paragraph). */
-  children?: ReactNode;
-  id?: string;
+  note?: ReactNode;
+  /** Follows the title directly: an answer. */ children?: ReactNode;
 }) {
   return (
-    <header className={s.mast}>
-      {/* The premium backdrop; its light sits behind the figure when there is one. */}
-      <div className={s.mastLight}>
-        <Backdrop />
-      </div>
-      <div className={s.wrap}>
+    <Room as="header" ground="porcelain" bleed className={s.mast} data-daylight="" data-figure={figure ? "" : undefined}>
+      <div className={`${o.wrap} ${s.mastTitle}`}>
         <Crumbs trail={trail} />
-        <div className={s.mastGrid} data-solo={figure ? undefined : ""}>
-          <div className={s.mastText}>
-            {kicker && kicker.length > 0 && (
-              <p className={s.kicker}>
-                {kicker.map((k, i) => (
-                  <span key={i}>{k}</span>
-                ))}
-              </p>
-            )}
-            <h1 id={id} className={`${s.h1} ${pm.rise}`} data-size={titleSize}>
-              {typeof title === "string" ? heading(title) : title}
-            </h1>
-            {children}
-            {dek && (
-              <p className={`${s.dek} ${pm.rise}`} style={{ "--d": 1 } as CSSProperties}>
-                {typeof dek === "string" ? curly(dek) : dek}
-              </p>
-            )}
-            {meta && meta.length > 0 && (
-              <p className={s.meta}>
-                {meta.map((m, i) => (
-                  <span key={i}>{m}</span>
-                ))}
-              </p>
-            )}
-            {actions && <div className={s.actions}>{actions}</div>}
-          </div>
-          {figure && <div className={s.mastFig}>{figure}</div>}
-        </div>
+        <h1 id="page-title" className={o.display} data-size={size(title)}>
+          {heading(title)}
+        </h1>
       </div>
-    </header>
+      <div className={`${o.wrap} ${s.mastText}`}>
+        {children}
+        {dek && <p className={s.dek}>{curly(dek)}</p>}
+        {meta && meta.length > 0 && (
+          <p className={s.meta}>
+            {meta.map((m, i) => (
+              <span key={i}>{m}</span>
+            ))}
+          </p>
+        )}
+        {note}
+      </div>
+      {figure && <div className={s.mastFigure}>{figure}</div>}
+    </Room>
   );
 }
 
-/** The paper sheet: an optional margin column (contents) and the text column. */
-export function Sheet({ side, children, id, label }: { side?: ReactNode; children: ReactNode; id?: string; label?: string }) {
+/** The questions, on the dark. The page's structured data takes them as written. */
+export function Asks({ title = "Questions", faqs, ask = "Ask us yours" }: { title?: string; faqs: { q: string; a: string }[]; ask?: string }) {
+  if (!faqs.length) return null;
   return (
-    <section className={s.sheet} id={id} aria-label={label} data-sheet="">
-      <div className={`${s.wrap} ${s.sheetGrid}`} data-no-toc={side ? undefined : ""}>
-        {side && <div className={s.sheetSide}>{side}</div>}
-        <div className={s.sheetMain}>{children}</div>
-      </div>
-    </section>
+    <Room id="faq" aria-labelledby="faq-title">
+      <Questions title={title} faqs={setFaqs(faqs)}>
+        <p className={s.ask}>
+          <a href="/start" className={o.link}>
+            {ask}
+          </a>
+        </p>
+      </Questions>
+    </Room>
   );
 }
 
-/** A band on the dark ground: a heading column and its content. */
-export function Band({ id, title, lead, children }: { id: string; title: string; lead?: string; children: ReactNode }) {
+/** The rest of the library, as an index: at the foot of a collection. */
+export function Library({ title = "Also in the library", entries }: { title?: string; entries: Parameters<typeof Index>[0]["entries"] }) {
   return (
-    <section className={s.band} id={id} aria-labelledby={`${id}-title`}>
-      <div className={`${s.wrap} ${s.bandGrid}`}>
-        <div>
-          <h2 id={`${id}-title`} className={s.h2}>
-            {heading(title)}
-          </h2>
-          {lead && <p className={s.bandLead}>{curly(lead)}</p>}
-        </div>
-        <div>{children}</div>
+    <Room id="library">
+      <div className={o.wrap}>
+        <Index title={title} entries={entries} large />
       </div>
-    </section>
+    </Room>
   );
 }
 
-/** The page's one close. The footer's own statement steps aside for it. */
-export function ReadingClose({ title, lead, href = "/start", cta = "Start a project" }: { title: string; lead: string; href?: string; cta?: string }) {
-  return (
-    <section className={s.close} aria-labelledby="close-title" data-page-close="">
-      <div className={`${s.wrap} ${s.closeGrid}`}>
-        <div>
-          <h2 id="close-title" className={s.closeTitle}>
-            {heading(title)}
-          </h2>
-          <p className={s.closeLead}>{curly(lead)}</p>
-        </div>
-        <Button href={href} size="lg" arrow>
-          {cta}
-        </Button>
-      </div>
-    </section>
-  );
+export function ReadingClose({ title, lead }: { title: string; lead: string }) {
+  return <Close className={s.close} title={curly(title)} lead={curly(lead)} href="/start" />;
 }
-
-export { s as readingStyles };

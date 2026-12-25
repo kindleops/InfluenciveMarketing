@@ -11,7 +11,7 @@ export const metadata: Metadata = pageMetadata({
 
 export default function PrivacyPage() {
   return (
-    <LegalPage title="Privacy policy" updated="December 2026">
+    <LegalPage title="Privacy policy" path="/privacy" updated="December 2026">
       <p>
         This policy explains what information {brand.legalName} collects through this website and the client and staff
         workspaces, how it is used, who processes it for us and the choices you have.

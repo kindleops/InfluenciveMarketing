@@ -40,24 +40,7 @@ export function HubPlate({ bare }: { bare?: boolean }) {
     <Plate label="The website as the surface every growth system shares" caption="Every system meets at the site, so an improvement there pays off in all of them." bare={bare}>
       <div className={s.desk}>
         <Side items={LEFT} side="l" offset={0} />
-        <div className={s.site} aria-hidden="true">
-          <span className={s.url}>example.com</span>
-          <span className={s.hero}>
-            <i />
-            <i />
-            <i />
-          </span>
-          <span className={s.cards}>
-            <i />
-            <i />
-            <i />
-          </span>
-          <span className={s.form}>
-            <i />
-            <i />
-            <em>Send</em>
-          </span>
-        </div>
+        <span className={s.site}>example.com</span>
         <Side items={RIGHT} side="r" offset={3} />
       </div>
     </Plate>

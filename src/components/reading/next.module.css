@@ -1,0 +1,78 @@
+/* What to read next (Next.tsx). */
+.label {
+  margin: 0;
+  color: var(--ink-2);
+  font-size: var(--t-body);
+  font-weight: 450;
+  letter-spacing: -0.01em;
+}
+.lead {
+  display: grid;
+  gap: clamp(1.1rem, 0.8rem + 1vw, 2rem);
+  margin-top: clamp(1rem, 0.7rem + 1vw, 1.75rem);
+}
+.lead > span:first-child {
+  max-width: 17ch;
+  font-size: min(clamp(2.375rem, 1.15rem + 4.4vw, 5.5rem), 11.6vw);
+  text-decoration: underline transparent 0.045em;
+  text-underline-offset: 0.1em;
+  transition: text-decoration-color 340ms var(--e-fade);
+}
+.lead:hover > span:first-child {
+  text-decoration-color: currentColor;
+}
+.first {
+  max-width: 30em;
+  color: var(--ink-2);
+  font-family: var(--font-text);
+  font-size: clamp(1.1875rem, 1.05rem + 0.55vw, 1.5rem);
+  line-height: 1.4;
+  text-wrap: pretty;
+}
+.index {
+  margin-top: clamp(3.5rem, 2.5rem + 4vw, 6.5rem);
+}
+.index[data-large] {
+  margin-top: 0;
+}
+.index[data-large] ul {
+  margin-top: clamp(1.75rem, 1.2rem + 2vw, 3.5rem);
+}
+.index ul {
+  margin: clamp(0.8rem, 0.6rem + 0.6vw, 1.25rem) 0 0;
+  padding: 0;
+  list-style: none;
+}
+.index li {
+  break-inside: avoid;
+}
+.index a {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 1.5rem;
+  align-items: baseline;
+  padding-block: 1rem 1.1rem;
+  border-top: 1px solid var(--line);
+}
+.index a > span {
+  font-size: var(--t-sub);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  line-height: 1.28;
+  text-wrap: balance;
+}
+.index a:hover > span {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.24em;
+}
+.index small {
+  color: var(--ink-3);
+  font-size: var(--t-small);
+}
+@media (min-width: 53.75em) {
+  .index ul {
+    columns: 2;
+    column-gap: clamp(2.5rem, 6vw, 6.5rem);
+  }
+}

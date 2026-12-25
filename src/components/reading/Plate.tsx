@@ -33,12 +33,12 @@ export function Plate({
 }: {
   /** The accessible name of the figure. */
   label: string;
-  /** One line under the figure, set in the editorial face. */
+  /** One line under the figure. */
   caption?: ReactNode;
   children: ReactNode;
   /** How long the first state holds once seen, in ms. */
   delay?: number;
-  /** No replay control and no caption: a cover on an index page, already at rest. */
+  /** No replay control and no caption: a picture on an index page, already at rest. */
   bare?: boolean;
   className?: string;
 }) {
@@ -72,7 +72,9 @@ export function Plate({
         io.disconnect();
         run("a");
       },
-      { threshold: 0.35 },
+      // A plate is as wide as the page and often taller than what is left of the
+      // first screen: its head coming up past the lower edge is enough.
+      { rootMargin: "0px 0px -4% 0px" },
     );
     io.observe(el);
     return () => {
@@ -84,16 +86,15 @@ export function Plate({
   return (
     <PhaseContext.Provider value={phase}>
       <figure ref={root} className={[s.plate, className].filter(Boolean).join(" ")} data-plate="" data-phase={phase} aria-label={label}>
-        {children}
+        <div className={s.drawing}>{children}</div>
         {!bare && (
           <figcaption className={s.caption}>
             <span>{caption}</span>
             <button type="button" className={s.replay} onClick={() => run("r")} disabled={phase !== "b"} aria-label={`Replay: ${label}`}>
-              <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 14 14" aria-hidden="true">
                 <path d="M2.4 7a4.6 4.6 0 1 0 1.5-3.4" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" />
                 <path d="M3.6 1.2v2.9h2.9" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" />
               </svg>
-              <span>Replay</span>
             </button>
           </figcaption>
         )}

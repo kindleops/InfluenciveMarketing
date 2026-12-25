@@ -19,7 +19,7 @@ const ITEMS: { from: string; at: string; text: string; label: string; conf: numb
 export function InboxPlate({ bare }: { bare?: boolean }) {
   return (
     <Plate label="Inbound requests classified and routed, with edge cases sent to a person" caption="The model is one step with an owner and a fallback: below the threshold, a person decides." bare={bare}>
-      <Win title="Inbound" meta="Threshold 0.80" glyph={<Glyph />}>
+      <Win title="Inbound" meta="Threshold 0.80">
         <ul className={s.list} role="list">
           {ITEMS.map((it, i) => (
             <li key={it.text} className={s.item} style={{ "--i": i } as CSSProperties} data-tone={it.tone}>
@@ -39,13 +39,5 @@ export function InboxPlate({ bare }: { bare?: boolean }) {
         </ul>
       </Win>
     </Plate>
-  );
-}
-
-function Glyph() {
-  return (
-    <svg width="11" height="11" viewBox="0 0 12 12">
-      <path d="M1.5 7h2.5l1 1.5h2L8 7h2.5M1.5 7l1.5-5h6l1.5 5v3h-9z" fill="none" stroke="currentColor" strokeWidth="1.3" strokeLinejoin="round" />
-    </svg>
   );
 }

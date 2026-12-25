@@ -1,7 +1,8 @@
 "use client";
 
-import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { useCallback, useEffect, useRef, useState, type CSSProperties } from "react";
 import { Plate, usePhase } from "../Plate";
+import { arrows } from "./arrows";
 import { Win } from "./Win";
 import s from "./attribution.module.css";
 
@@ -54,22 +55,16 @@ function Tool() {
       behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
     });
   }, [at]);
+  const choose = useCallback((i: number) => {
+    touched.current = true;
+    setAt(i);
+  }, []);
   const m = MODELS[at];
   return (
-    <Win title="Attribution" meta="One customer’s path" glyph={<Glyph />}>
-      <div ref={row} className={s.tabs} role="tablist" aria-label="Attribution model">
+    <Win title="Attribution" meta="One customer’s path">
+      <div ref={row} className={s.tabs} role="tablist" aria-label="Attribution model" onKeyDown={(e) => arrows(at, choose)(e)}>
         {MODELS.map((x, i) => (
-          <button
-            key={x.id}
-            type="button"
-            role="tab"
-            aria-selected={at === i}
-            className={s.tab}
-            onClick={() => {
-              touched.current = true;
-              setAt(i);
-            }}
-          >
+          <button key={x.id} type="button" role="tab" aria-selected={at === i} className={s.tab} tabIndex={at === i ? 0 : -1} onClick={() => choose(i)}>
             {x.name}
           </button>
         ))}
@@ -77,7 +72,7 @@ function Tool() {
       <div className={s.path} role="tabpanel" aria-label={`${m.name}: ${m.rule}`}>
         <ol className={s.touches} role="list">
           {TOUCHES.map((t, i) => (
-            <li key={t.name} style={{ "--w": m.w[i] } as CSSProperties} data-zero={m.w[i] === 0 ? "" : undefined}>
+            <li key={t.name} style={{ "--w": m.w[i] } as CSSProperties} data-zero={m.w[i] === 0 ? "" : undefined} data-full={m.w[i] === 1 ? "" : undefined}>
               <span className={s.col}>
                 <span className={s.fill} />
               </span>
@@ -98,13 +93,5 @@ export function AttributionPlate({ bare }: { bare?: boolean }) {
     <Plate label="How each attribution model shares the credit for one purchase" caption="The same four touches. Only the model’s assumption changes." bare={bare}>
       <Tool />
     </Plate>
-  );
-}
-
-function Glyph() {
-  return (
-    <svg width="11" height="11" viewBox="0 0 12 12">
-      <path d="M2 10V6M6 10V2M10 10V4.5" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
-    </svg>
   );
 }
