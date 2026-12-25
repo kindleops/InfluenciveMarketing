@@ -199,3 +199,16 @@
     display: none;
   }
 }
+/* A contrast theme takes the glass away: the sheet gets a ground and an edge, and the chosen result a frame. */
+@media (forced-colors: active) {
+  .panel.panel[data-liquid] {
+    border: 1px solid CanvasText;
+    background: Canvas;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+  .row[aria-selected="true"] {
+    outline: 2px solid Highlight;
+    outline-offset: -2px;
+  }
+}
