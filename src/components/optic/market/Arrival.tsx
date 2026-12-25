@@ -29,6 +29,9 @@ type Props = {
 /** Names of more than one word, which a title does not break. */
 const NAMES = /(Dallas–Fort Worth|St\. Paul|New York|Los Angeles|San Francisco|San Diego|Washington, D\.C\.)/;
 
+/* Here the highway itself runs through the words' place: the night is deeper there. */
+const CROSSED = ["phoenix"];
+
 const pc = (n: number) => `${n}%`;
 
 function Names({ list, kind, road, at }: { list: Lead[]; kind: "wide" | "tall"; road: string; at?: City["wide"]["road"] }) {
@@ -63,7 +66,7 @@ export function Arrival({ slug, city, heart, title, lead, trail, more }: Props) 
       className={`${o.room} ${s.arrival}`}
       data-ground="void"
       aria-labelledby="page-title"
-      style={city && ({ "--wide-sky": city.wide.horizon / 100, "--tall-sky": city.tall.horizon / 100, "--reach": `${reach}vw` } as CSSProperties)}
+      style={city && ({ "--wide-sky": city.wide.horizon / 100, "--tall-sky": city.tall.horizon / 100, "--reach": `${reach}vw`, ...(CROSSED.includes(slug) && { "--calm": 0.94, "--calm-to": "22%" }) } as CSSProperties)}
     >
       <div className={s.air} data-empty={city ? undefined : ""}>
         {city && (

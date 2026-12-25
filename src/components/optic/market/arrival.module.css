@@ -162,7 +162,7 @@
     content: "";
     position: absolute;
     inset: 0;
-    background: linear-gradient(90deg, rgb(var(--night) / 0.74), rgb(var(--night) / 0) 56%);
+    background: linear-gradient(90deg, rgb(var(--night) / var(--calm, 0.74)) var(--calm-to, 0%), rgb(var(--night) / 0) 56%);
     mask-image: linear-gradient(transparent 24%, #000 48%);
   }
   .frame {
