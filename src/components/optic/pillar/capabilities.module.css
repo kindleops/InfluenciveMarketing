@@ -1,5 +1,6 @@
 /* The twelve, as a table: a name large enough to read across the room, and what is in it. */
-.way h1 {
+.way h1,
+.close h2 {
   font-size: min(calc(clamp(2.75rem, 1.4rem + 4vw, 5.75rem) * var(--loose, 1)), 13.2vw);
 }
 @media (max-width: 43.6875em) {

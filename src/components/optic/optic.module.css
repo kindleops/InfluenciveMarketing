@@ -679,6 +679,13 @@
 .close .actions {
   margin-top: clamp(1.75rem, 1.4rem + 1.2vw, 2.75rem);
 }
+/* Nothing on a page is larger than its title: one that opens at headline size closes at headline size. */
+.page:has(h1.headline) .close .display {
+  font-size: calc(var(--t-headline) * var(--loose, 1));
+  font-weight: 490;
+  line-height: 1.02;
+  letter-spacing: -0.04em;
+}
 
 /* ---- Fallbacks ----------------------------------------------------------- */
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {

@@ -76,7 +76,7 @@ export function CapabilitiesPage() {
         </div>
       </Room>
 
-      <Close title="Which question is yours?" sun={44} href="/start?from=capabilities" lead="Tell us which of the six you hear most often. We’ll say which kind of work answers it, and what we would start with.">
+      <Close className={s.close} title="Which question is yours?" sun={44} href="/start?from=capabilities" lead="Tell us which of the six you hear most often. We’ll say which kind of work answers it, and what we would start with.">
         <Link href="/architect" className={o.link}>
           Plan it with Project Architect
         </Link>
