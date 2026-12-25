@@ -43,7 +43,7 @@ const SERIES: Record<string, Omit<Photograph, "still">> = {
   },
   "email-letters": {
     light: "morning",
-    alt: "A tall, slightly uneven stack of unopened white envelopes in morning light, and in front of it a single open one with a peach lining and the first line of its letter showing.",
+    alt: "A tall stack of sealed white envelopes in low morning sun. In front of it stands one opened envelope with a peach lining, its letter pulled out far enough to read: Your Earl Grey is nearly gone.",
   },
   "web-app-dock": {
     light: "night",

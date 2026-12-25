@@ -25,7 +25,7 @@ const HOURS: Record<string, Hour> = {
 export const hourOf = (service: string): Hour => HOURS[service] ?? "dusk";
 
 /** Services whose own instrument ends in a light room, so the room after it is dark. */
-const LIGHT = new Set(["content-marketing", "email-marketing", "marketing-automation"]);
+const LIGHT = new Set(["content-marketing", "email-marketing", "marketing-analytics", "marketing-automation"]);
 
 /** The two grounds the rooms under the instrument take in turn. */
 export const groundAfter = (service: string): [Ground, Ground] => (LIGHT.has(service) ? ["void", "porcelain"] : ["porcelain", "void"]);

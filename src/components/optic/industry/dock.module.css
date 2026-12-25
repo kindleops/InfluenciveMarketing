@@ -69,7 +69,8 @@
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .dock {
+  .dock,
+  .dock a {
     transition: none;
   }
 }
