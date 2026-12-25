@@ -1,0 +1,325 @@
+/*
+ * What every case shares (parts.tsx). A page's own ground, accent and
+ * compositions are in its own style sheet.
+ */
+
+/* ---- A capture, cut to what matters ------------------------------------------ */
+.cut {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: var(--ww) / var(--wh);
+}
+.cut img {
+  position: absolute;
+  top: var(--wy);
+  left: var(--wx);
+  width: var(--ws);
+  max-width: none;
+  height: auto;
+}
+@media (max-width: 43.6875em) {
+  .cut {
+    aspect-ratio: var(--hw) / var(--hh);
+  }
+  .cut img {
+    top: var(--hy);
+    left: var(--hx);
+    width: var(--hs);
+  }
+}
+/* An upright tablet: a phone's screen keeps a phone's size, and a desktop
+   screen stays large enough to read and runs off the right edge. */
+@media (min-width: 43.75em) and (max-width: 53.6875em) {
+  .cut[data-form="phone"] {
+    width: min(100%, 27rem);
+    margin-inline: auto;
+  }
+  .cut[data-form="desk"] {
+    width: max(100%, 68rem);
+  }
+}
+button.look {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: inherit;
+  background: none;
+  cursor: zoom-in;
+}
+button.look:focus-visible {
+  outline-offset: -4px;
+}
+button.all {
+  min-height: 44px;
+  margin-top: 0.6rem;
+  padding: 0;
+  border: 0;
+  color: var(--ink);
+  background: none;
+  font: inherit;
+  font-size: var(--t-body);
+  cursor: pointer;
+}
+
+/* ---- The opening's words -------------------------------------------------------- */
+.words {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+.words .name {
+  margin-top: 0.06em;
+  margin-left: -0.045em;
+}
+.say {
+  margin-top: 1.25rem;
+}
+.say > * + * {
+  margin-top: clamp(1.4rem, 1.1rem + 0.9vw, 2.1rem);
+}
+.say .note {
+  max-width: 27em;
+  color: var(--ink-3);
+}
+
+/* ---- A heading with its sentence beside it ---------------------------------------- */
+.head {
+  display: grid;
+  gap: 1.1rem var(--gap);
+  margin-bottom: clamp(2rem, 1.4rem + 2.2vw, 3.75rem);
+}
+@media (min-width: 53.75em) {
+  .head {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  }
+  .head > div {
+    padding-top: 0.5rem;
+  }
+}
+
+/* ---- What it does: name, detail, how it was checked --------------------------------- */
+.does {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.does li {
+  display: grid;
+  gap: 0.4rem var(--gap);
+  padding-block: 1.15rem 1.3rem;
+  border-top: 1px solid var(--line);
+}
+.does p {
+  margin: 0;
+  color: var(--ink-2);
+  font-size: var(--t-body);
+  line-height: 1.55;
+  text-wrap: pretty;
+}
+.does .basis {
+  color: var(--ink-3);
+  font-size: var(--t-small);
+}
+@media (min-width: 70em) {
+  .does li {
+    grid-template-columns: minmax(0, 3.4fr) minmax(0, 5.6fr) minmax(0, 3fr);
+    gap: 0 clamp(2rem, 4vw, 4.5rem);
+    align-items: baseline;
+    padding-block: 1.4rem 1.5rem;
+  }
+}
+@media (max-width: 53.6875em) {
+  .does p {
+    font-size: var(--t-small);
+  }
+}
+
+/* ---- How it is built ------------------------------------------------------------------ */
+.builtHead {
+  display: grid;
+  gap: 0.6rem;
+  margin-block: 1rem clamp(1.75rem, 1.2rem + 1.6vw, 3rem);
+}
+/* The path a piece of work takes: one line, and the place where a person decides. */
+.flow {
+  display: grid;
+  margin: 0 0 clamp(2.75rem, 2rem + 2.6vw, 4.75rem);
+  padding: 0;
+  list-style: none;
+}
+.flow li {
+  position: relative;
+  padding: 0.7rem 0 0.7rem 1.6rem;
+  text-wrap: balance;
+}
+.flow li::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 2px;
+  background: linear-gradient(var(--line), color-mix(in oklab, var(--ink) 34%, transparent));
+}
+.flow li[data-lit] {
+  color: var(--accent, rgb(244 176 148));
+}
+.flow li[data-lit]::before {
+  background: var(--accent, rgb(244 176 148));
+}
+@media (min-width: 70em) {
+  .flow {
+    grid-template-columns: repeat(var(--n), minmax(0, 1fr));
+  }
+  .flow li {
+    padding: 1.2rem 1.5rem 0 0;
+  }
+  .flow li::before {
+    inset: 0 0 auto;
+    width: auto;
+    height: 2px;
+    background: linear-gradient(90deg, var(--line), color-mix(in oklab, var(--ink) 34%, transparent));
+  }
+}
+.layers {
+  display: grid;
+  gap: 2.5rem clamp(2rem, 6vw, 7rem);
+}
+.layers dl {
+  margin: 0;
+}
+.layers dl > div {
+  display: grid;
+  gap: 0.3rem 2rem;
+  padding-block: 1rem 1.1rem;
+  border-top: 1px solid var(--line);
+}
+.layers dd {
+  margin: 0;
+  color: var(--ink-2);
+  line-height: 1.55;
+}
+.layers dd span:not(:last-child)::after {
+  content: ", ";
+}
+.rules ul {
+  margin: 0.5rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+.rules li {
+  padding-block: 0.32rem;
+  color: var(--ink-2);
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+.rules ul + h3 {
+  margin-top: 1.8rem;
+}
+@media (min-width: 43.75em) {
+  .layers dl > div {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2.4fr);
+    align-items: baseline;
+  }
+}
+@media (min-width: 70em) {
+  .layers {
+    grid-template-columns: minmax(0, 7.4fr) minmax(0, 4.6fr);
+  }
+}
+
+/* ---- Where it stands -------------------------------------------------------------------- */
+.stands {
+  display: grid;
+  gap: clamp(2.5rem, 2rem + 2.2vw, 4.25rem) clamp(2rem, 6vw, 7rem);
+}
+.stands > div:first-child p {
+  margin-top: clamp(0.9rem, 0.7rem + 0.8vw, 1.5rem);
+}
+.unchecked ul {
+  margin: 1rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+.unchecked li {
+  padding-block: 0.8rem;
+  border-top: 1px solid var(--line);
+  color: var(--ink-2);
+  line-height: 1.55;
+  text-wrap: pretty;
+}
+.services ul {
+  display: grid;
+  gap: 0 2rem;
+  margin: 0.3rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+.services a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--ink-2);
+  text-decoration: underline;
+  text-decoration-color: color-mix(in oklab, currentColor 30%, transparent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.28em;
+  transition: color var(--m-micro) var(--e-fade);
+}
+.services a:hover {
+  color: var(--ink);
+}
+@media (min-width: 53.75em) {
+  .stands {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+  }
+  .unchecked {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+  }
+  .services {
+    align-self: end;
+  }
+}
+
+/* ---- The next one --------------------------------------------------------------------------- */
+.next {
+  overflow: clip;
+}
+.next[data-tight] {
+  padding-block: clamp(4rem, 2.6rem + 4.6vw, 7.5rem);
+}
+.nextWords {
+  position: relative;
+  z-index: 3;
+}
+.next .nextWords p {
+  max-width: 22em;
+  margin-top: 0.9rem;
+}
+.see {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-top: 0.7rem;
+  font-size: var(--t-lede);
+  letter-spacing: -0.014em;
+}
+/* The whole room answers to the link. */
+.see::after {
+  content: "";
+  position: absolute;
+  inset: -100vh -100vw;
+}
+
+/* ---- An entry without a page of its own yet ---------------------------------------------------- */
+header.plain[data-bleed] {
+  overflow: clip;
+  padding-top: calc(var(--header-h) + clamp(0.75rem, 0.4rem + 1vw, 1.75rem));
+}
+.plain > div + div {
+  margin-top: clamp(2rem, 1.2rem + 2.6vw, 4rem);
+}

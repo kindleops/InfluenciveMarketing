@@ -11,8 +11,9 @@
   margin: 0;
   padding: 0;
   border: 0;
-  color: var(--text-primary);
-  background: rgb(6 7 9 / 0.97);
+  color: #f4f3fa;
+  background: rgb(8 8 10 / 0.97);
+  font-size: 1.0625rem;
   overscroll-behavior: contain;
 }
 .dialog::backdrop {
@@ -24,7 +25,7 @@
 }
 @media (prefers-reduced-motion: no-preference) {
   .dialog[open] {
-    animation: lbIn 280ms var(--ease-soft);
+    animation: lbIn 280ms var(--e-fade, ease);
   }
 }
 @keyframes lbIn {
@@ -41,11 +42,9 @@
   padding: 0.75rem clamp(1rem, 3vw, 2rem);
 }
 .count {
-  font-family: var(--font-mono);
-  font-size: var(--fs-label);
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--text-secondary);
+  margin: 0;
+  color: rgb(236 235 246 / 0.78);
+  font-variant-numeric: tabular-nums;
 }
 .close,
 .nav {
@@ -55,12 +54,10 @@
   min-height: 44px;
   padding: 0 0.9rem;
   border: 0;
-  border-radius: var(--radius-pill);
+  border-radius: 99px;
   font: inherit;
-  font-size: var(--fs-small);
-  color: var(--text-primary);
-  background: rgb(255 255 255 / 0.08);
-  box-shadow: inset 0 0 0 1px var(--border-default);
+  color: inherit;
+  background: rgb(255 255 255 / 0.1);
   cursor: pointer;
 }
 .close:hover,
@@ -69,7 +66,7 @@
 }
 .close:focus-visible,
 .nav:focus-visible {
-  outline: 2px solid var(--brand-bright);
+  outline: 2px solid #c4c8ff;
   outline-offset: 2px;
 }
 .nav:disabled {
@@ -104,7 +101,7 @@
   max-width: min(100%, 1600px);
   max-height: 100%;
   border-radius: 10px;
-  box-shadow: 0 30px 80px -30px rgb(0 0 0 / 0.9), 0 0 0 1px var(--border-subtle);
+  box-shadow: 0 30px 80px -30px rgb(0 0 0 / 0.9), 0 0 0 1px rgb(255 255 255 / 0.1);
 }
 .figure[data-form="mobile"] img {
   max-width: min(100%, 420px);
@@ -112,18 +109,14 @@
 }
 .figure figcaption {
   max-width: 70ch;
-  font-size: var(--fs-small);
   line-height: 1.5;
-  color: var(--text-secondary);
   text-align: center;
 }
 .figure figcaption span {
   display: block;
   margin-top: 0.25rem;
-  font-family: var(--font-mono);
-  font-size: var(--fs-label);
-  letter-spacing: 0.04em;
-  color: var(--text-muted);
+  color: rgb(236 235 246 / 0.74);
+  font-size: 0.9375rem;
 }
 
 .foot {

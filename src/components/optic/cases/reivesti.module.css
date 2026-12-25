@@ -1,0 +1,260 @@
+div.page {
+  --accent: #9dbdf5;
+}
+
+/* ---- The opening: the drawing's sky, hills and road carry on to the left ----------- */
+.page .open {
+  --ground: #b0c0cf;
+  --ink: #0f1a2c;
+  --ink-2: rgb(15 26 44 / 0.86);
+  --ink-3: rgb(15 26 44 / 0.82);
+  --focus: #0f1a2c;
+  overflow: clip;
+}
+@media (min-width: 53.75em) {
+  .page .open {
+    --tall: clamp(36rem, min(100svh, 68vw), 58rem);
+    height: var(--tall);
+    /* The left column of the picture's own pixels. */
+    background: linear-gradient(#aebdcc 0%, #b7c5d3 6.7%, #c0ccd6 13.3%, #c8d3db 20%, #d0d8dc 26.7%, #d7dbde 33.3%, #dbe1e4 53.3%, #dbe1e4 60%, #dae0e2 66.7%, #c5cdc5 73.3%, #abb4a6 80%, #aab3a3 86.7%, #a9ae9f 93.3%, #939786 96.7%, #c7c5ba 97.3%);
+  }
+  .house {
+    position: absolute;
+    top: 0;
+    right: -15vw;
+    height: 100%;
+    -webkit-mask: linear-gradient(90deg, transparent, #000 9%);
+    mask: linear-gradient(90deg, transparent, #000 9%);
+  }
+  .words {
+    position: relative;
+    z-index: 3;
+    height: 100%;
+    pointer-events: none;
+    padding-block: calc(var(--header-h) + clamp(0.75rem, 0.4rem + 1vw, 1.75rem)) 2.5rem;
+  }
+  .words > :last-child {
+    max-width: min(30vw, 25rem);
+    margin-top: clamp(1rem, 3vh, 2rem);
+  }
+}
+@media (max-width: 53.6875em) {
+  .page .open {
+    display: flex;
+    flex-direction: column;
+    padding-top: calc(var(--header-h) + 0.5rem);
+    background: linear-gradient(#a9b9c9, #b2c6da);
+  }
+  .house {
+    order: 2;
+    margin-top: 0.5rem;
+    -webkit-mask: linear-gradient(transparent, #000 16%);
+    mask: linear-gradient(transparent, #000 16%);
+  }
+}
+
+/* ---- Blueprint ----------------------------------------------------------------------- */
+.page .blue {
+  --ground: #0e2a5c;
+  --ink: #eef4ff;
+  --ink-2: rgb(226 237 255 / 0.86);
+  --ink-3: rgb(226 237 255 / 0.76);
+  --line: rgb(200 220 255 / 0.24);
+  --focus: #dbe8ff;
+  background: linear-gradient(168deg, #12336d, #0d2856 60%, #0a2149);
+}
+.drawingWords {
+  display: grid;
+  gap: 1rem var(--gap);
+}
+.words > * {
+  pointer-events: auto;
+}
+.sheet {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  align-items: end;
+  gap: 1.5rem 2rem;
+  margin-block: clamp(1.5rem, 1rem + 2vw, 3.25rem);
+}
+.sheet svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+.front {
+  grid-column: 1 / -1;
+}
+.wall,
+.thick,
+.fine,
+.mark,
+.lot {
+  fill: none;
+  stroke: #eaf2ff;
+  stroke-width: 1.6px;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+.thick {
+  stroke-width: 4px;
+  stroke-linejoin: miter;
+}
+.fine {
+  stroke: rgb(200 220 255 / 0.62);
+  stroke-width: 1px;
+}
+.mark {
+  stroke: #f4b094;
+  stroke-width: 1.4px;
+}
+.lot {
+  stroke: rgb(200 220 255 / 0.62);
+  stroke-width: 1.2px;
+  stroke-dasharray: 5 5;
+}
+.record {
+  display: grid;
+  gap: 1.25rem clamp(1.5rem, 4vw, 4rem);
+  align-items: end;
+}
+.record p {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.25rem 1rem;
+  margin: 0;
+  color: var(--ink-2);
+}
+.record output {
+  color: var(--ink);
+  font-size: var(--t-sub);
+  font-weight: 520;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+.drawing > :last-child {
+  margin-top: 1.75rem;
+}
+@media (min-width: 53.75em) {
+  .drawingWords {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    align-items: end;
+  }
+  .sheet {
+    grid-template-columns: minmax(0, 2.05fr) minmax(0, 1fr);
+    gap: 1.5rem clamp(2.5rem, 5vw, 5rem);
+  }
+  .front {
+    grid-column: 1;
+    grid-row: 1 / span 2;
+    align-self: end;
+  }
+}
+@media (min-width: 70em) {
+  .record {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .record p {
+    display: grid;
+  }
+}
+
+/* ---- The search, in the hand ------------------------------------------------------------ */
+.page .day {
+  overflow: clip;
+}
+.dayGrid {
+  display: grid;
+}
+.dayWords {
+  padding-top: var(--room-tight);
+}
+.dayWords p {
+  max-width: 25em;
+  margin-top: 1.1rem;
+}
+.search {
+  border-radius: 30px 30px 0 0;
+  box-shadow:
+    0 0 0 1px rgb(17 17 34 / 0.1),
+    0 40px 90px -30px rgb(26 28 60 / 0.42);
+}
+@media (min-width: 53.75em) {
+  .dayGrid {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: var(--gap);
+  }
+  .search {
+    order: -1;
+    width: min(100%, 33rem);
+    margin-top: var(--room-tight);
+    max-height: 44rem;
+  }
+  .dayGrid {
+    grid-template-columns: minmax(0, 6fr) minmax(0, 6fr);
+  }
+  .dayWords {
+    align-self: center;
+    padding-block: var(--room-tight);
+  }
+}
+@media (max-width: 53.6875em) {
+  .search {
+    margin-top: 2rem;
+    margin-inline: calc(-1 * var(--edge));
+    border-radius: 0;
+    box-shadow: none;
+    -webkit-mask: linear-gradient(transparent, #000 9%);
+    mask: linear-gradient(transparent, #000 9%);
+  }
+}
+
+/* ---- The desk --------------------------------------------------------------------------------- */
+.page .desk {
+  --ground: #070c18;
+  overflow: clip;
+  background: linear-gradient(#070c18, #0a1429);
+}
+.deskWords {
+  display: grid;
+  gap: 1rem var(--gap);
+  padding-block: var(--room-tight) clamp(2rem, 1.4rem + 2vw, 3.5rem);
+}
+@media (min-width: 53.75em) {
+  .deskWords {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    align-items: end;
+  }
+  .queue {
+    --from: max(var(--edge), (100vw - var(--wide)) / 2);
+    width: max(1324px, 100vw - var(--from));
+    margin-left: var(--from);
+    border-radius: 16px 0 0 0;
+    box-shadow: 0 0 0 1px rgb(160 190 255 / 0.16);
+  }
+}
+
+/* ---- This website, next -------------------------------------------------------------------------- */
+@media (min-width: 53.75em) {
+  .page .next {
+    min-height: 30rem;
+  }
+  .nextShot {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    width: 58vw;
+    -webkit-mask: linear-gradient(90deg, transparent, #000 30%);
+    mask: linear-gradient(90deg, transparent, #000 30%);
+  }
+}
+@media (max-width: 53.6875em) {
+  .page .next {
+    padding-bottom: 0;
+  }
+  .nextShot {
+    margin: 2rem calc(-1 * var(--edge)) 0;
+  }
+}

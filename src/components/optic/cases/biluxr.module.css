@@ -1,0 +1,274 @@
+div.page {
+  --accent: #d8c3a0;
+  --focus: #e6d6ba;
+  --serif: var(--font-quiet), "Times New Roman", Times, serif;
+}
+/* One voice for the headings: the product's roman, never its italic. The next product and the close are ours again. */
+.page :is(h1, h2):not([id="services-title"], [id="next-title"], [id="close-title"]) {
+  font-family: var(--serif);
+  font-weight: 330;
+  letter-spacing: -0.032em;
+}
+
+.page .open h1 {
+  margin-top: 0.3em;
+}
+
+/* ---- The opening: two phones, held close ------------------------------------------ */
+.page .open {
+  overflow: clip;
+  --phone: min(36vw, 36.5rem);
+}
+.journey {
+  border-radius: 40px 40px 0 0;
+}
+@media (min-width: 53.75em) {
+  .page .open {
+    height: clamp(40rem, 100svh, 58rem);
+  }
+  .openGrid {
+    height: 100%;
+  }
+  .words {
+    height: 100%;
+    width: min(37vw, 35rem);
+    padding-block: calc(var(--header-h) + clamp(0.75rem, 0.4rem + 1vw, 1.75rem)) clamp(2.5rem, 6vh, 4.5rem);
+  }
+  .words > :last-child {
+    margin-top: auto;
+  }
+  .journey,
+  .home {
+    position: absolute;
+    bottom: 0;
+    width: var(--phone);
+    box-shadow: 0 0 0 1px rgb(240 238 230 / 0.13);
+  }
+  .journey {
+    left: 43vw;
+  }
+  .home {
+    left: calc(43vw + var(--phone) + 2vw);
+    bottom: -6rem;
+    border-radius: 40px 0 0 0;
+  }
+}
+@media (max-width: 53.6875em) {
+  .page .open {
+    padding-top: calc(var(--header-h) + 0.5rem);
+  }
+  .journey {
+    margin-top: 1.5rem;
+    -webkit-mask: linear-gradient(#000 86%, transparent);
+    mask: linear-gradient(#000 86%, transparent);
+    border-radius: 0;
+  }
+  .home {
+    display: none;
+  }
+}
+
+/* ---- The brand site, as wide as the page ---------------------------------------------- */
+.page .brand {
+  overflow: clip;
+}
+.film {
+  width: 100%;
+}
+@media (min-width: 53.75em) {
+  .film {
+    width: max(1280px, 100%);
+    margin-left: min(0px, (100vw - 1280px) / 2);
+  }
+}
+.brandWords {
+  display: grid;
+  gap: 0.75rem var(--gap);
+  padding-block: 1.75rem var(--room-tight);
+}
+@media (min-width: 53.75em) {
+  .brandWords {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  }
+}
+
+/* ---- One request, two sides --------------------------------------------------------------- */
+.page .request {
+  overflow: clip;
+  border-top: 1px solid rgb(240 238 230 / 0.1);
+}
+.requestHead h2 {
+  max-width: 13em;
+}
+.sides {
+  display: grid;
+  gap: 3rem;
+  margin-top: clamp(2rem, 1.4rem + 2.4vw, 4rem);
+}
+.sides figure {
+  margin: 0;
+}
+.sides figcaption {
+  max-width: 25em;
+  margin-top: 1.2rem;
+  color: var(--ink-2);
+  font-size: var(--t-lede);
+  line-height: 1.46;
+  letter-spacing: -0.013em;
+}
+.sides b {
+  color: var(--ink);
+  font-weight: 520;
+}
+@media (min-width: 53.75em) {
+  .sides {
+    grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+    gap: clamp(2.5rem, 5vw, 5.5rem);
+    align-items: end;
+  }
+  .queue > div {
+    width: max(1330px, 100%);
+  }
+}
+@media (max-width: 53.6875em) {
+  .sides figure > div {
+    margin-inline: calc(-1 * var(--edge));
+  }
+}
+
+/* ---- The reading -------------------------------------------------------------------------------- */
+.readingHead {
+  display: grid;
+  gap: 1rem var(--gap);
+}
+.brief {
+  max-width: 24em;
+  margin: clamp(2.25rem, 1.6rem + 2.6vw, 4.25rem) 0;
+  font-family: var(--serif);
+  font-size: clamp(1.625rem, 1.2rem + 1.9vw, 3rem);
+  font-weight: 340;
+  line-height: 1.24;
+  letter-spacing: -0.022em;
+  text-wrap: pretty;
+}
+.brief mark {
+  color: inherit;
+  background: linear-gradient(#d9c39a, #d9c39a) 0 100% / 100% 2px no-repeat;
+  transition: background-size var(--m-interface) var(--e-settle);
+}
+.brief mark[data-lit] {
+  background-size: 100% 100%;
+}
+.desk {
+  display: grid;
+  gap: 2rem clamp(2rem, 6vw, 7rem);
+}
+.record {
+  margin: 0;
+}
+.record div {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  align-items: baseline;
+  padding-block: 0.75rem;
+  border-top: 1px solid var(--line);
+}
+.record dt {
+  color: var(--ink-2);
+}
+.record dd {
+  margin: 0;
+  color: var(--ink-3);
+  font-size: clamp(1.25rem, 1rem + 1vw, 1.875rem);
+  letter-spacing: -0.025em;
+}
+.record dd[data-on] {
+  color: var(--ink);
+  font-weight: 510;
+}
+.reading > :last-child {
+  max-width: 46em;
+  margin-top: 2rem;
+}
+@media (min-width: 53.75em) {
+  .readingHead {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    align-items: end;
+  }
+  .desk {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: end;
+  }
+}
+
+/* ---- The answer ------------------------------------------------------------------------------------ */
+.page .answer {
+  overflow: clip;
+}
+.answerGrid {
+  display: grid;
+}
+.answerWords {
+  padding-top: var(--room-tight);
+}
+.answerWords p {
+  max-width: 22em;
+  margin-top: 1.25rem;
+}
+.options {
+  -webkit-mask: linear-gradient(#000 78%, transparent);
+  mask: linear-gradient(#000 78%, transparent);
+}
+@media (min-width: 53.75em) {
+  .answerGrid {
+    grid-template-columns: minmax(0, 6fr) minmax(0, 6fr);
+    gap: var(--gap);
+  }
+  .answerWords {
+    align-self: end;
+    padding-block: var(--room-tight);
+  }
+  .options {
+    width: min(100%, 36.5rem);
+    margin-left: auto;
+    margin-top: var(--room-tight);
+  }
+}
+@media (max-width: 53.6875em) {
+  .options {
+    margin-inline: calc(-1 * var(--edge));
+  }
+}
+
+/* ---- Reivesti, next: daylight comes in from the right ------------------------------------------------- */
+.page .next {
+  --ground: #c2ced8;
+  --ink: #0f1a2c;
+  --ink-2: rgb(15 26 44 / 0.86);
+  --focus: #0f1a2c;
+  background: linear-gradient(#aebdcc 0%, #d0d8dc 26.7%, #dbe1e4 60%, #dae0e2 66%, #c5cdc5 73.3%, #abb4a6 80%, #a9ae9f 93.3%, #939786 96.7%, #c7c5ba 97.3%);
+}
+@media (min-width: 53.75em) {
+  .page .next {
+    height: min(66vw * 0.6, 40rem);
+    padding-block: clamp(3rem, 5vw, 5.5rem);
+  }
+  .nextShot {
+    position: absolute;
+    inset: 0 0 0 auto;
+    height: 100%;
+    -webkit-mask: linear-gradient(90deg, transparent, #000 14%);
+    mask: linear-gradient(90deg, transparent, #000 14%);
+  }
+}
+@media (max-width: 53.6875em) {
+  .page .next {
+    padding-bottom: 0;
+    background: linear-gradient(#aebdcc, #b0c4da);
+  }
+  .nextShot {
+    margin: 1.5rem calc(-1 * var(--edge)) 0;
+    -webkit-mask: linear-gradient(transparent, #000 12%);
+    mask: linear-gradient(transparent, #000 12%);
+  }
+}

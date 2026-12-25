@@ -101,10 +101,10 @@ export function Lightbox({
           {n > 1 && (
             <div className={s.foot}>
               <button type="button" className={s.nav} onClick={() => go(-1)} disabled={index === 0} aria-label="Previous capture">
-                ← Previous
+                Previous
               </button>
               <button type="button" className={s.nav} onClick={() => go(1)} disabled={index === n - 1} aria-label="Next capture">
-                Next →
+                Next
               </button>
             </div>
           )}

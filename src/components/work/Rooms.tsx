@@ -1,118 +1,94 @@
 import Link from "next/link";
+import type { ReactNode } from "react";
+import { workName, type WorkItem } from "@/content/work";
+import { quietSerif } from "@/components/optic/cases/fonts";
+import { Capture, cutsOf, cx } from "@/components/optic/cases/parts";
 import o from "@/components/optic/optic.module.css";
-import { Arrow } from "@/components/ui/Button";
-import { workName, type WorkItem, type WorkShot } from "@/content/work";
-import { shotNamed } from "./Shot";
 import s from "./rooms.module.css";
 
 /*
- * The work page's rooms: one product to a room, each on its own ground and
- * staged its own way, with a real capture large enough to read and cut by the
- * room's edge. A phone gets the product's own phone screen, not a shrunk
- * desktop. An entry without a stage here is set as a line in a list instead.
+ * The work page's scenes: one product across the whole width, each on its own
+ * ground and set its own way. SignPro is a photograph, Reivesti its own
+ * drawing, AGNTEI one large window, Biluxr two phones. An entry without a
+ * scene here is set as a line in the list instead.
  */
 
-type Stage = {
-  ground: "porcelain" | "void";
-  line: string;
-  /** One description that holds for the wide and the phone capture. */
-  alt: string;
-  /** File names of approved captures; a name that is not among the entry's shots is never shown. */
-  wide: string;
-  phone: string;
-};
+type Scene = { line: string; ground: "void" | "porcelain"; className?: string; picture: (item: WorkItem) => ReactNode };
 
-/* In the order they are shown, so that light and dark alternate. */
-const STAGES: Record<string, Stage> = {
+/** A capture as the scene's picture: the whole scene is a link, so nothing opens on top of it. */
+const cut = (item: WorkItem, ...at: Parameters<ReturnType<typeof cutsOf>>) => ({ ...cutsOf(item)(...at), look: false });
+
+/* In the order they are shown, so that dark and light alternate. */
+const SCENES: Record<string, Scene> = {
   signpro: {
-    ground: "porcelain",
-    line: "Reads a contract, has it signed, and keeps the executed record with its deadlines and every event along the way.",
-    alt: "SignPro’s signing room: the agreement, a plain summary of what it says, and the button to review and sign it.",
-    wide: "signpro-execution-room-desktop",
-    phone: "signpro-execution-room-mobile",
-  },
-  agntei: {
     ground: "void",
-    line: "Organizes AI agents into companies and teams, breaks a mission into tasks, and holds anything consequential for a person’s approval.",
-    alt: "A mission in AGNTEI: its plan of three tasks, the agent on each one, and what has happened so far.",
-    wide: "agntei-mission-cockpit-desktop",
-    phone: "agntei-mission-cockpit-mobile",
+    line: "Reads a contract, takes it to signature and keeps the dates the contract creates.",
+    picture: () => (
+      <picture className={s.photo}>
+        <source media="(max-width: 43.6875em)" type="image/avif" srcSet="/optic/signpro/dawn-tall.avif" width={1170} height={1150} />
+        <source media="(max-width: 43.6875em)" srcSet="/optic/signpro/dawn-tall.webp" width={1170} height={1150} />
+        <source type="image/avif" srcSet="/optic/signpro/dawn-wide.avif" />
+        <img src="/optic/signpro/dawn-wide.webp" width={2000} height={820} alt="A phone resting on a printed contract at first light. SignPro shows the next date in it: notice of non-renewal, 12 January 2029." fetchPriority="high" decoding="async" />
+      </picture>
+    ),
   },
   reivesti: {
     ground: "porcelain",
-    line: "A rentals marketplace that draws each home from its recorded dimensions, beside a workspace for deals, portfolios and rental operations.",
-    alt: "A Reivesti listing with no photographs: the front of the building, drawn from its recorded dimensions.",
-    wide: "reivesti-rentals-listing-desktop",
-    phone: "reivesti-rentals-listing-mobile",
+    line: "A rentals marketplace that draws each home from its recorded dimensions, beside a workspace for the people who own them.",
+    picture: (item) => (
+      <Capture className={s.house} wide={cut(item, "reivesti-rentals-listing-mobile", [0, 441, 1170, 780])} alt="A Reivesti listing with no photographs: the front of the building, drawn from its recorded dimensions." />
+    ),
+  },
+  agntei: {
+    ground: "porcelain",
+    line: "Puts AI agents in companies and teams, splits a mission into tasks, and stops where a person has to approve.",
+    picture: (item) => (
+      <Capture
+        className={s.window}
+        wide={cut(item, "agntei-mission-cockpit-desktop", [84, 62, 1516, 820])}
+        hand={cut(item, "agntei-mission-cockpit-mobile", [0, 250, 1170, 1240])}
+        alt="A mission in AGNTEI: its plan of three tasks, the agent on each one, and what has happened so far."
+      />
+    ),
   },
   biluxr: {
     ground: "void",
-    line: "A concierge platform for a private membership: the public site, the application, the member’s app and the desk its staff work from.",
-    alt: "A member’s journey in Biluxr: the chalet, and the route from Miami to Aspen.",
-    wide: "biluxr-member-journey-mobile",
-    phone: "biluxr-member-journey-mobile",
+    className: quietSerif.variable,
+    line: "A concierge platform for a private membership: the member asks on a phone, and a person answers from a desk.",
+    picture: (item) => (
+      <div className={s.phones}>
+        <Capture
+          wide={cut(item, "biluxr-member-journey-mobile", [0, 90, 1170, 1580])}
+          hand={cut(item, "biluxr-member-journey-mobile", [0, 440, 1170, 1160])}
+          alt="A member’s journey in Biluxr: the chalet, and the route from Miami to Aspen."
+        />
+        <Capture className={s.behind} wide={cut(item, "biluxr-member-home-mobile", [0, 90, 1170, 1620])} alt="The member’s home: a greeting, and a box asking what the concierge can arrange." />
+      </div>
+    ),
   },
 };
 
+/** The entries with a scene, in the order the scenes are shown. */
 export const staged = (items: WorkItem[]) =>
-  Object.keys(STAGES)
+  Object.keys(SCENES)
     .map((slug) => items.find((w) => w.slug === slug))
-    .filter((w): w is WorkItem => !!w && !!shotNamed(w.shots, STAGES[w.slug].wide) && !!shotNamed(w.shots, STAGES[w.slug].phone));
+    .filter((w): w is WorkItem => !!w);
 
-const set = (x: WorkShot) => `${x.srcSm} ${x.form === "mobile" ? 480 : 800}w, ${x.src} ${x.form === "mobile" ? 1170 : 1600}w`;
-
-function Capture({ item, first }: { item: WorkItem; first: boolean }) {
-  const stage = STAGES[item.slug];
-  const wide = shotNamed(item.shots, stage.wide)!;
-  const phone = shotNamed(item.shots, stage.phone)!;
-  const tall = wide.form === "mobile";
-  return (
-    <picture>
-      {!tall && <source media="(max-width: 699px)" srcSet={set(phone)} sizes="88vw" />}
-      <img
-        src={wide.src}
-        srcSet={set(wide)}
-        sizes={tall ? "(max-width: 699px) 88vw, 24rem" : "100vw"}
-        width={tall ? 1170 : 1600}
-        height={tall ? 1992 : 1000}
-        alt={stage.alt}
-        loading={first ? "eager" : "lazy"}
-        fetchPriority={first ? "high" : undefined}
-        decoding="async"
-      />
-    </picture>
-  );
-}
-
-export function WorkRoom({ item, first = false }: { item: WorkItem; first?: boolean }) {
-  const stage = STAGES[item.slug];
+export function WorkRoom({ item }: { item: WorkItem }) {
+  const scene = SCENES[item.slug];
   const name = workName(item);
-  const home = item.slug === "biluxr" ? shotNamed(item.shots, "biluxr-member-home-mobile") : undefined;
   return (
-    <article className={`${o.room} ${s.room}`} data-ground={stage.ground} data-work={item.slug} aria-labelledby={`work-${item.slug}`}>
-      <div className={`${o.wrap} ${s.inner}`}>
-        <div className={s.text}>
-          <h3 id={`work-${item.slug}`} className={o.headline}>
-            {name}
-          </h3>
-          <p className={o.lede}>{stage.line}</p>
-          {item.duration && <p className={o.small}>{item.duration.replace(" · ", ", ")}</p>}
-          <Link href={`/work/${item.slug}`} className={s.open}>
-            See {name}
-            <Arrow />
-          </Link>
-        </div>
-        <div className={s.stage}>
-          <div className={s.frame}>
-            <Capture item={item} first={first} />
-          </div>
-          {home && (
-            <div className={`${s.frame} ${s.second}`}>
-              <img src={home.src} srcSet={set(home)} sizes="24rem" width={1170} height={1992} alt="The member’s home: a greeting, and a box asking what the concierge can arrange." loading="lazy" decoding="async" />
-            </div>
-          )}
-        </div>
+    <article className={cx(o.room, s.scene, scene.className)} data-ground={scene.ground} data-bleed="" data-work={item.slug} aria-labelledby={`work-${item.slug}`}>
+      <div className={cx(o.wrap, s.words)}>
+        <h3 id={`work-${item.slug}`} className={o.display}>
+          {name}
+        </h3>
+        <p className={o.lede}>{scene.line}</p>
+        <Link href={`/work/${item.slug}`} className={cx(o.link, s.see)}>
+          See {name}
+        </Link>
       </div>
+      {scene.picture(item)}
     </article>
   );
 }
@@ -123,13 +99,13 @@ export function WorkLines({ items }: { items: WorkItem[] }) {
     <ul className={s.lines} role="list">
       {items.map((item) => (
         <li key={item.slug}>
-          <h3 className={o.title}>
+          <h3 className={o.headline}>
             <Link href={`/work/${item.slug}`}>{workName(item)}</Link>
           </h3>
-          <div>
-            <p className={s.archetype}>{item.archetype}</p>
-            <p className={o.body}>{item.summary}</p>
-          </div>
+          <p>
+            <b>{item.archetype}</b>
+            {item.summary}
+          </p>
         </li>
       ))}
     </ul>

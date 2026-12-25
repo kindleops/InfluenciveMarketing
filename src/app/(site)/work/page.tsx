@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { WORK_KIND, WORK_KIND_ORDER, work, workOfKind, type WorkKind } from "@/content/work";
 import { Close, Crumbs, Optic, Room } from "@/components/optic/Optic";
 import o from "@/components/optic/optic.module.css";
+import { plan } from "@/components/optic/cases/parts";
 import { ProofSection } from "@/components/proof/Proof";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { WorkLines, WorkRoom, staged } from "@/components/work/Rooms";
@@ -24,7 +25,7 @@ const HEADING: Record<WorkKind, string> = {
 };
 
 /**
- * /work: the products first, a room to each, then everything that is told in
+ * /work: the products first, a scene to each, then everything that is told in
  * words. A kind with nothing published has no heading.
  */
 export default function WorkPage() {
@@ -38,14 +39,14 @@ export default function WorkPage() {
       <JsonLd data={breadcrumbLd([{ name: "Home", path: "/" }, { name: "Work", path: "/work" }])} />
       <JsonLd data={collectionLd({ name: "Work", description, path: "/work", items: work.map((w) => ({ name: w.title, path: `/work/${w.slug}` })) })} />
 
-      <Room as="header" className={s.open} aria-labelledby="page-title">
+      <Room as="header" bleed className={s.open} aria-labelledby="page-title">
         <div className={o.wrap}>
           <Crumbs trail={[{ name: "Home", path: "/" }, { name: "Work", path: "/work" }]} />
           <div className={s.head}>
             <h1 id="page-title" className={o.display}>
-              What we build, labeled by kind
+              Software we build for ourselves
             </h1>
-            <p className={o.lede}>Our own products, our internal builds, and concepts for systems we would build. Client work appears here only with the client’s approval and results they have verified.</p>
+            <p className={o.lede}>Our own products, the system behind this website, and concepts for systems we would build.</p>
           </div>
         </div>
       </Room>
@@ -55,15 +56,15 @@ export default function WorkPage() {
         .map((g) => (
           <section key={g.kind} aria-labelledby={`work-${g.kind}`}>
             <div className={`${o.wrap} ${s.kind}`}>
-              <h2 id={`work-${g.kind}`} className={o.title}>
+              <h2 id={`work-${g.kind}`} className={o.sub}>
                 {HEADING[g.kind]}
               </h2>
               <p className={o.small}>{WORK_KIND[g.kind].note} Every screen was captured on synthetic data.</p>
             </div>
             {rooms
               .filter((w) => w.kind === g.kind)
-              .map((w, i) => (
-                <WorkRoom key={w.slug} item={w} first={i === 0} />
+              .map((w) => (
+                <WorkRoom key={w.slug} item={w} />
               ))}
           </section>
         ))}
@@ -73,7 +74,7 @@ export default function WorkPage() {
           {lines.map((g) => (
             <section key={g.kind} aria-labelledby={`lines-${g.kind}`}>
               <div className={s.toldHead}>
-                <h2 id={`lines-${g.kind}`} className={o.headline}>
+                <h2 id={`lines-${g.kind}`} className={o.sub}>
                   {HEADING[g.kind]}
                 </h2>
                 <p className={o.body}>{WORK_KIND[g.kind].note}</p>
@@ -81,11 +82,14 @@ export default function WorkPage() {
               <WorkLines items={g.items} />
             </section>
           ))}
+          <p className={o.body}>Client work appears here only with the client’s approval and results they have verified.</p>
         </div>
       </Room>
 
       <ProofSection />
-      <Close title="Tell us what you need built" lead="A person reads every brief and replies with a first view of the work." href="/start" />
+      <Close title="Tell us what you need built" lead="A person reads every brief and replies with a first view of the work." href="/start?from=work">
+        {plan}
+      </Close>
     </Optic>
   );
 }

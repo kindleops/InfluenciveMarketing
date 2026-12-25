@@ -1,0 +1,518 @@
+/* ---- The opening: what the concept is for, and its example ---------------------------- */
+.open {
+  overflow: clip;
+}
+header.open[data-concept] {
+  padding-top: calc(var(--header-h) + clamp(0.75rem, 0.4rem + 1vw, 1.75rem));
+}
+@media (min-width: 53.75em) {
+  .words {
+    display: grid !important;
+    grid-template-rows: auto 1fr;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    column-gap: var(--gap);
+  }
+  .words > :not(:last-child) {
+    grid-column: 1;
+  }
+  .words > :last-child {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    padding-top: 2.75rem;
+  }
+}
+/* One line on every phone, before and after the typeface arrives. */
+@media (max-width: 35em) {
+  .open h1 {
+    white-space: nowrap;
+  }
+}
+.scene {
+  padding-top: clamp(2.75rem, 2rem + 2.4vw, 4.75rem);
+}
+.says {
+  display: grid;
+  gap: 0.6rem var(--gap);
+  margin-bottom: clamp(1.5rem, 1rem + 1.6vw, 2.5rem);
+}
+@media (min-width: 53.75em) {
+  .says {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    align-items: end;
+  }
+}
+
+/* ---- One sentence in three places --------------------------------------------------------- */
+.write {
+  margin-bottom: clamp(1.75rem, 1.2rem + 1.8vw, 3rem);
+}
+.places {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
+  padding-inline: var(--edge);
+}
+.places > * {
+  overflow: hidden;
+}
+.places p {
+  margin: 0;
+  font-weight: 510;
+  letter-spacing: -0.045em;
+  line-height: 1;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+.site {
+  color: #101225;
+  background: linear-gradient(170deg, #fff, #f8f7fc);
+  border-radius: 14px 14px 0 0;
+  box-shadow:
+    0 0 0 1px rgb(26 28 60 / 0.08),
+    0 50px 110px -40px rgb(26 28 60 / 0.42);
+}
+.site p {
+  font-size: clamp(2.25rem, 1.1rem + 4.6vw, 6rem);
+}
+.site span {
+  display: block;
+  max-width: 24em;
+  margin-top: 1.4rem;
+  color: rgb(16 18 37 / 0.74);
+  font-size: var(--t-lede);
+  line-height: 1.45;
+}
+.site i {
+  display: inline-block;
+  margin-top: 1.8rem;
+  padding: 0.85rem 1.35rem;
+  border-radius: 10px;
+  color: #fff;
+  background: #2a3194;
+  font-style: normal;
+  font-weight: 520;
+}
+.slide {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  aspect-ratio: 16 / 9;
+  color: #f1f0fb;
+  background: linear-gradient(150deg, #2e36a0, #1c1f55 70%, #17193f);
+  box-shadow: 0 40px 80px -34px rgb(26 28 60 / 0.7);
+}
+.slide p {
+  font-size: clamp(1.75rem, 1rem + 1.9vw, 2.75rem);
+}
+.slide span {
+  color: rgb(241 240 251 / 0.78);
+  font-size: var(--t-small);
+}
+.ad {
+  color: #2b1420;
+  background: linear-gradient(165deg, #fbdcb8, #f3ae92);
+  box-shadow: 0 40px 80px -34px rgb(110 60 50 / 0.6);
+}
+.ad p {
+  font-size: clamp(1.75rem, 1rem + 1.7vw, 2.5rem);
+}
+.site,
+.slide,
+.ad {
+  padding: clamp(1.4rem, 0.9rem + 1.8vw, 3rem);
+}
+@media (min-width: 53.75em) {
+  .places {
+    grid-template-columns: minmax(0, 7.6fr) minmax(0, 4.4fr);
+    grid-template-rows: auto minmax(0, 1fr);
+    gap: clamp(1.25rem, 2.2vw, 2.25rem);
+    padding-left: 0;
+  }
+  /* The website runs off the left edge, the ad off the lower one. */
+  .site {
+    grid-row: 1 / span 2;
+    padding: clamp(3rem, 6vw, 6.5rem) 3rem 3.5rem max(var(--edge), (100vw - var(--wide)) / 2);
+    border-radius: 0 16px 0 0;
+  }
+  .ad {
+    min-height: 15rem;
+  }
+}
+
+/* ---- Who gets the credit ----------------------------------------------------------------------- */
+.claims {
+  padding-bottom: var(--room-tight);
+}
+.total {
+  display: grid;
+  gap: 0.75rem 2.5rem;
+  margin: 0 0 1.75rem;
+}
+.total b {
+  min-width: 1.75em;
+  font-size: clamp(6rem, 3rem + 13vw, 15rem);
+  font-weight: 460;
+  line-height: 0.8;
+  letter-spacing: -0.065em;
+  font-variant-numeric: tabular-nums;
+}
+.total span {
+  max-width: 21em;
+  min-height: 4.4em;
+  color: var(--ink-2);
+  font-size: var(--t-lede);
+  line-height: 1.46;
+}
+.tracks {
+  margin-top: clamp(1.75rem, 1.2rem + 1.6vw, 3rem);
+}
+.tracks > div {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 0.5rem 1.5rem;
+  padding-block: 0.9rem;
+  border-top: 1px solid var(--line);
+}
+.tracks svg {
+  grid-row: 2;
+  grid-column: 1 / -1;
+  display: block;
+  width: 100%;
+  height: clamp(2.25rem, 1.8rem + 1.4vw, 3.25rem);
+}
+.tracks rect {
+  fill: rgb(200 204 255 / 0.13);
+  transition: fill var(--m-interface) var(--e-fade);
+}
+.tracks rect[data-on] {
+  fill: rgb(196 200 255);
+}
+.tracks rect[data-twice] {
+  fill: rgb(246 164 124);
+}
+.tracks b {
+  min-width: 2ch;
+  font-size: var(--t-title);
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+@media (min-width: 53.75em) {
+  .total {
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: end;
+  }
+  .tracks > div {
+    grid-template-columns: 9rem minmax(0, 1fr) 4rem;
+  }
+  .tracks svg {
+    grid-row: 1;
+    grid-column: 2;
+  }
+  .tracks b {
+    grid-column: 3;
+  }
+}
+
+/* ---- How sure is sure enough --------------------------------------------------------------------- */
+.threshold {
+  padding-bottom: var(--room-tight);
+}
+.set {
+  display: grid;
+  gap: 1rem var(--gap);
+  align-items: end;
+  margin-bottom: clamp(1.25rem, 1rem + 1vw, 2.25rem);
+}
+.set p {
+  margin: 0;
+  min-height: 2.9em;
+  color: var(--ink-2);
+  font-size: var(--t-lede);
+  line-height: 1.45;
+}
+.requests {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.requests li {
+  position: relative;
+  display: grid;
+  grid-template-columns: 2.6rem minmax(0, 1fr);
+  align-items: baseline;
+  gap: 0.1rem 1rem;
+  padding-block: clamp(0.7rem, 0.55rem + 0.5vw, 1.1rem);
+  border-top: 1px solid var(--line);
+}
+.requests li::before {
+  content: "";
+  position: absolute;
+  inset: 0 calc(-1 * var(--edge));
+  z-index: -1;
+  background: linear-gradient(90deg, #f6bb9d, #fbdcba);
+  opacity: 0;
+  transition: opacity var(--m-interface) var(--e-fade);
+}
+.requests li[data-waits] {
+  border-color: transparent;
+}
+.requests li[data-waits]::before {
+  opacity: 1;
+}
+.sure {
+  color: var(--ink-3);
+  font-variant-numeric: tabular-nums;
+}
+.request {
+  font-size: clamp(1.25rem, 0.95rem + 1.35vw, 2.25rem);
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: -0.034em;
+}
+.owner {
+  grid-column: 2;
+  color: var(--ink-2);
+}
+.requests li[data-waits] :is(.sure, .owner) {
+  color: #3f1c10;
+}
+@media (min-width: 53.75em) {
+  .set {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  }
+  .requests li {
+    grid-template-columns: 4rem minmax(0, 1fr) 12rem;
+  }
+  .owner {
+    grid-column: 3;
+  }
+}
+
+/* ---- Fourteen buttons, then one ---------------------------------------------------------------------- */
+.wallBox {
+  display: grid;
+  margin-top: clamp(1.5rem, 1.2rem + 1.4vw, 2.75rem);
+  color: #16161c;
+  background: #e7e7ec;
+}
+.found,
+.one {
+  grid-area: 1 / 1;
+  transition:
+    opacity var(--m-interface) var(--e-fade),
+    scale var(--m-transform) var(--e-settle);
+}
+.found[aria-hidden="true"],
+.one[aria-hidden="true"] {
+  opacity: 0;
+  scale: 0.97;
+  pointer-events: none;
+  visibility: hidden;
+  transition:
+    opacity var(--m-interface) var(--e-fade),
+    scale var(--m-transform) var(--e-settle),
+    visibility 0s var(--m-interface);
+}
+.found {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-content: center;
+  align-items: center;
+  gap: clamp(1.1rem, 0.6rem + 2vw, 2.9rem) clamp(1rem, 0.4rem + 2.6vw, 3.6rem);
+  min-height: clamp(26rem, 40vw, 38rem);
+  padding: clamp(2rem, 1rem + 4vw, 5rem) var(--edge);
+}
+.found span {
+  display: inline-block;
+  font-size: clamp(1.125rem, 0.9rem + 1vw, 1.875rem);
+  line-height: 1.2;
+  white-space: nowrap;
+}
+.found [data-b="1"] { padding: 0.55em 1.1em; color: #fff; background: linear-gradient(#6db3f2, #54a3ee 50%, #3690f0 51%, #1e69de); border: 1px solid #1a57b5; border-radius: 6px; box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.5), 0 1px 3px rgb(0 0 0 / 0.4); text-shadow: 0 -1px 0 rgb(0 0 0 / 0.35); font-weight: 700; font-family: Helvetica, Arial, sans-serif; }
+.found [data-b="2"] { padding: 0.3em 1em; color: #000; background: linear-gradient(#fdfdfd, #d6d6d6); border: 2px outset #cfcfcf; font-family: Arial, sans-serif; }
+.found [data-b="3"] { padding: 0.5em 1.6em; color: #fff; background: #1f7a3d; border-radius: 3px; font-family: Verdana, sans-serif; font-weight: 700; }
+.found [data-b="4"] { padding: 0.75em 1.5em; color: #4527a0; border: 2px solid #4527a0; border-radius: 99px; font-weight: 600; }
+.found [data-b="5"] { padding: 0.8em 1.7em; color: #fff; background: #111; font-weight: 500; }
+.found [data-b="6"] { padding: 0.7em 1.4em; color: #fff; background: #007f73; border-radius: 4px; box-shadow: 0 3px 6px rgb(0 0 0 / 0.35); font-weight: 600; }
+.found [data-b="7"] { padding: 0.45em 1.2em; color: #5a3a00; background: linear-gradient(#ffe9a8, #ffc94d); border: 1px solid #c8922a; border-radius: 10px; font-family: Georgia, serif; font-weight: 700; }
+.found [data-b="8"] { color: #0b57d0; text-decoration: underline; font-family: "Times New Roman", Times, serif; font-size: clamp(1.25rem, 1rem + 1vw, 2rem); }
+.found [data-b="9"] { padding: 0.85em 2em; color: #fff; background: linear-gradient(100deg, #7b2ff7, #f107a3); border-radius: 99px; font-weight: 600; }
+.found [data-b="10"] { display: grid; place-items: center; width: 3.1em; height: 3.1em; color: #fff; background: #b3261e; border-radius: 50%; font-weight: 700; }
+.found [data-b="11"] { padding: 0.6em 1.3em; background: #fff; border: 1px solid #b9b9c4; border-radius: 8px; font-weight: 500; }
+.found [data-b="12"] { padding: 0.6em 1.3em; color: #0d3d1c; background: #c5efce; border-radius: 6px; font-weight: 600; }
+.found [data-b="13"] { padding: 0.6em 1.3em; border: 2px dashed #6a6a76; font-family: "Courier New", monospace; font-weight: 700; }
+.found [data-b="14"] { padding: 0.8em 1.6em; color: #14213d; background: #fca311; border-radius: 0 14px 0 14px; font-weight: 700; }
+.one {
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: clamp(2rem, 1rem + 4vw, 5rem);
+  padding: clamp(2rem, 1rem + 4vw, 5rem) var(--edge);
+}
+.the {
+  display: inline-block;
+  padding: 0.62em 1.35em;
+  border-radius: 0.3em;
+  color: #fff;
+  background: linear-gradient(#3b44b8, #2b3297);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.28),
+    0 0.05em 0.1em rgb(20 22 70 / 0.4),
+    0 0.5em 1.1em -0.4em rgb(20 22 70 / 0.55);
+  font-weight: 540;
+  letter-spacing: -0.02em;
+  line-height: 1;
+}
+.one > .the {
+  font-size: clamp(4.5rem, 2rem + 9vw, 10rem);
+}
+.one ul {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1.4rem clamp(1.4rem, 3.4vw, 3.5rem);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.one li {
+  display: grid;
+  justify-items: center;
+  gap: 0.7rem;
+  color: #3c3c48;
+  font-size: var(--t-small);
+}
+.one li .the {
+  font-size: 1.125rem;
+}
+.the[data-state="hover"] {
+  background: linear-gradient(#4b55d0, #3840b0);
+}
+.the[data-state="focus"] {
+  outline: 3px solid #2b3297;
+  outline-offset: 3px;
+}
+.the[data-state="busy"] {
+  background: linear-gradient(90deg, #2b3297 62%, #4b55d0 62%);
+}
+.the[data-state="off"] {
+  color: #5d5d6b;
+  background: #d3d3dc;
+  box-shadow: none;
+}
+
+/* ---- The challenge and the approach ------------------------------------------------------------------------ */
+.what {
+  display: grid;
+  gap: 1.75rem var(--gap);
+  margin-top: 1.5rem;
+}
+.what dl {
+  margin: 0;
+}
+.what dl > div {
+  padding-block: 0.8rem 0.9rem;
+  border-top: 1px solid var(--line);
+}
+.what dt {
+  color: var(--ink-3);
+  font-size: var(--t-small);
+}
+.what dd {
+  margin: 0.15rem 0 0;
+}
+@media (min-width: 53.75em) {
+  .what {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  }
+}
+.challenge {
+  max-width: 27em;
+  font-weight: 450 !important;
+  line-height: 1.24 !important;
+}
+.second {
+  margin-top: clamp(3.25rem, 2.4rem + 3vw, 6rem) !important;
+}
+.steps {
+  margin: 1.4rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+.steps li {
+  position: relative;
+  padding-block: 1.05rem 1.15rem;
+  border-top: 1px solid var(--line);
+}
+.steps p,
+.system p {
+  margin: 0.4rem 0 0;
+  color: var(--ink-2);
+  line-height: 1.55;
+  text-wrap: pretty;
+}
+@media (min-width: 53.75em) {
+  .steps[data-set="rows"] li {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: var(--gap);
+    align-items: baseline;
+  }
+  .steps[data-set="rows"] p {
+    margin: 0;
+  }
+  .steps[data-set="line"] {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    border-top: 2px solid color-mix(in oklab, var(--ink) 26%, transparent);
+  }
+  .steps[data-set="line"] li {
+    padding: 1.2rem 2rem 0 0;
+    border: 0;
+  }
+}
+
+/* ---- The plan and its measures --------------------------------------------------------------------------------- */
+.plan {
+  display: grid;
+  gap: 3rem clamp(2rem, 7vw, 8rem);
+}
+.system ul,
+.measure ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.system ul {
+  margin-top: clamp(1.5rem, 1.1rem + 1.6vw, 2.75rem);
+}
+.system li {
+  padding-block: 1.05rem 1.2rem;
+  border-top: 1px solid var(--line);
+}
+.measure > .support {
+  margin-top: 2.25rem;
+}
+.measure p {
+  margin-top: 0.7rem;
+}
+.measure ul {
+  margin-top: 1.25rem;
+}
+.measure li {
+  padding-block: 0.6rem;
+  border-top: 1px solid var(--line);
+}
+@media (min-width: 53.75em) {
+  .plan {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  }
+  .measure {
+    align-self: end;
+  }
+}
