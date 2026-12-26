@@ -34,12 +34,14 @@
 }
 /* A tablet or a phone on its side: the title keeps to its half. */
 @media (min-width: 53.75em) and (max-width: 69.9375em) and (orientation: landscape) {
-  .chest h1 {
+  .chest h1,
+  .chest ~ [data-page-close] h2 {
     font-size: calc(5.4vw * var(--loose, 1));
   }
 }
 @media (max-width: 69.9375em) and (orientation: landscape) and (max-height: 32em) {
-  .chest h1 {
+  .chest h1,
+  .chest ~ [data-page-close] h2 {
     font-size: calc(4.6vw * var(--loose, 1));
   }
 }
@@ -50,6 +52,9 @@
 @media (min-width: 70em) {
   .chest h1 {
     max-width: none !important;
+    font-size: calc(min(5.15vw, 5.9rem) * var(--loose, 1));
+  }
+  .chest ~ [data-page-close] h2 {
     font-size: calc(min(5.15vw, 5.9rem) * var(--loose, 1));
   }
   .chest .part {

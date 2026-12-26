@@ -85,6 +85,8 @@
   position: absolute;
   width: max-content;
   visibility: hidden;
+  /* An <i> that is not italic: one hidden pair of letters would fetch the italic on every page. */
+  font-style: normal;
   font-size: 1rem;
   letter-spacing: 0;
 }
@@ -426,6 +428,11 @@
 }
 
 /* ---- Where the page sits -------------------------------------------------- */
+/* Above the title: the box of a large headline reaches into the links over it. */
+.crumbs {
+  position: relative;
+  z-index: 1;
+}
 .crumbs ol {
   display: flex;
   flex-wrap: wrap;
@@ -936,12 +943,19 @@
       linear-gradient(180deg in oklab, #f2f1f6 34%, rgb(var(--sky-5)) 78%, rgb(var(--sky-2)) 108%);
   }
 }
-/* Nothing on a page is larger than its title: one that opens at headline size closes at headline size. */
-.page:has(h1.headline) .close .display {
+/* Nothing on a page is larger than its title: one that opens at headline size, or on its own tool, closes at headline size. */
+.page:has(h1.headline) .close .display,
+.page:has(h1.title) .close .display {
   font-size: calc(var(--t-headline) * var(--loose, 1));
   font-weight: 490;
   line-height: 1.02;
   letter-spacing: -0.04em;
+}
+/* A long title stands one step smaller beside its picture (opening.module.css), and so does the last word. */
+@media (min-width: 70em) {
+  .page:has(> [data-light] h1[data-long]) .close .display {
+    font-size: calc(var(--t-display) * 0.8 * var(--loose, 1));
+  }
 }
 
 /* ---- Fallbacks ----------------------------------------------------------- */

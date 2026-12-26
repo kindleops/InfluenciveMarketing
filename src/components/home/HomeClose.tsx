@@ -15,7 +15,7 @@ const choices = [...FIRST.flatMap((id) => needs.filter((n) => n.id === id)), ...
  */
 export function HomeClose() {
   return (
-    <Optic>
+    <Optic className={s.size}>
       <Room ground="sky" className={s.close} aria-labelledby="cta-title">
         <Sky sun={74} />
         <div className={`${o.wrap} ${s.inner}`}>

@@ -1,4 +1,4 @@
-import { schibsted } from "@/components/stage3/fonts";
+import { schibsted } from "./fonts";
 import type { Art } from "./model";
 import s from "./adart.module.css";
 

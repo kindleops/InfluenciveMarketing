@@ -43,6 +43,10 @@ The header, the footer and the logo keep their identity. They were repaired, not
 
 **A film's height is measured.** `decisions/stage/heights.ts` holds the height of every film at five widths. When a window or its words change, measure it again: no line, card or button may end at the film's edge.
 
+**The last word is as large as the title.** Where a page sets its title smaller (beside a photograph, or a long one), its closing title follows: `optic.module.css` does it for long titles, and a page with a size of its own names `[data-page-close] h2` in the same rule. `e2e/last-word.spec.ts` checks it.
+
+**A typeface is never preloaded by a page.** A link brings the preloads of the page it leads to, so one `preload: true` behind a header link reaches the whole site. Set `preload: false` and give the stand-in the measures of the face with `adjustFontFallback`. An `<i>` that is not meant to be italic says `font-style: normal`.
+
 **Press and drag everything.** The worst defects of this round looked right in every picture: a light that lay over two buttons, a row that covered the line above it, a chart that took a scrolling thumb for a choice. After a change of layout each control is pressed and dragged, with a mouse and with a finger. A light or a texture that reaches past its own box gets `pointer-events: none`. `e2e/pressable.spec.ts` watches the first screens.
 
 **Move with `transform`.** A label or a marker that follows data moves by `translate`, in units of its chart (`cqw`, `cqh`). Moved by `left` and `top` it counts as a jump of the page.

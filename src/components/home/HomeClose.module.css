@@ -1,4 +1,8 @@
 /* The close: one line, one question, and its answers as words large enough to be picked from across the room. */
+/* Nothing on the home page is larger than its title, which stands at 76 pixels on a desk. */
+.size.size {
+  --t-display: min(clamp(2.625rem, 1.45rem + 3.65vw, 4.75rem), 13.2vw);
+}
 .close[data-ground] {
   padding-block: clamp(5.5rem, 3.6rem + 7vw, 10rem) clamp(9rem, 6rem + 9vw, 15rem);
 }

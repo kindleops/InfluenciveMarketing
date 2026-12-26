@@ -175,12 +175,15 @@
 }
 
 /* ---- After a photograph ---------------------------------------------------- */
-/* The picture leaves the title 36 of its 100 parts: these titles are longer than a discipline's name. */
-.opening.opening h1 {
+/* The picture leaves the title 36 of its 100 parts: these titles are longer than a discipline's name.
+   The page's last word is as large as its title, and never larger. */
+.opening.opening h1,
+.page.page [data-page-close] {
   --t-display: min(clamp(2.5rem, 1.1rem + 3.3vw, 4.875rem), 13.2vw);
 }
 @media (min-width: 70em) and (max-width: 80em) {
-  .opening.opening h1 {
+  .opening.opening h1,
+  .page.page [data-page-close] {
     --t-display: 4.5vw;
   }
 }

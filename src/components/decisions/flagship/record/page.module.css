@@ -1,7 +1,8 @@
 /* The work as a ledger (WebAppsPage.tsx): what is done, and what stays with the owner. */
 /* The title keeps clear of what the photograph shows. */
 @media (min-width: 70em) {
-  .page [data-light] h1 {
+  .page [data-light] h1,
+  .page [data-page-close] h2 {
     font-size: calc(min(5.6vw, 6rem) * var(--loose, 1));
   }
 }

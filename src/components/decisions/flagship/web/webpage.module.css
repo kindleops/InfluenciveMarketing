@@ -1,7 +1,8 @@
 /* The rooms under the wall on /services/web-design (WebDesignPage.tsx). */
 /* The letters in the photograph begin early: the title and its line keep clear of them. */
 @media (min-width: 70em) {
-  .way h1 {
+  .way h1,
+  .way ~ [data-page-close] h2 {
     font-size: calc(min(5.6vw, 6rem) * var(--loose, 1));
   }
   .way h1 + p {

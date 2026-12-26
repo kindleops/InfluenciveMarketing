@@ -12,6 +12,7 @@ import { Reliable } from "@/components/home/sections/Reliable";
 import { Teams } from "@/components/home/sections/Teams";
 import { Transformation } from "@/components/home/sections/Transformation";
 import { HomeClose } from "@/components/home/HomeClose";
+import close from "@/components/home/HomeClose.module.css";
 
 /* Title, description and picture come from the layout; the address is said here, so no other page inherits it. */
 export const metadata: Metadata = { alternates: { canonical: "/" } };
@@ -36,7 +37,7 @@ export default function Home() {
   return (
     <>
       <Hero />
-      <Optic>
+      <Optic className={close.size}>
         <Pillars />
         <Teams />
         <Canvas />

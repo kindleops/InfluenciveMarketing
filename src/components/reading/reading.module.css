@@ -43,6 +43,13 @@
   max-width: 21ch;
   font-size: calc(min(clamp(2.125rem, 1.1rem + 4.2vw, 5.375rem), 10.4vw) * var(--loose, 1));
 }
+/* The last word of the page is as large as its title. */
+:has(.mastTitle > h1[data-size="middle"]) ~ [data-page-close] {
+  --t-display: min(clamp(2.25rem, 1.05rem + 5.05vw, 6.25rem), 11.6vw);
+}
+:has(.mastTitle > h1[data-size="long"]) ~ [data-page-close] {
+  --t-display: min(clamp(2.125rem, 1.1rem + 4.2vw, 5.375rem), 10.4vw);
+}
 .mastText {
   padding-block: clamp(1.5rem, 1rem + 1.8vw, 2.75rem) clamp(2.5rem, 1.6rem + 3vw, 4.5rem);
 }

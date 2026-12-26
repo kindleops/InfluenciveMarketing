@@ -328,6 +328,9 @@
   .cases {
     font-size: 0.875rem;
   }
+  .trace {
+    table-layout: fixed;
+  }
   .trace td:nth-child(3),
   .cases li:nth-child(even) {
     display: none;
@@ -339,9 +342,11 @@
   .trace td:nth-child(2) {
     width: auto;
   }
+  /* One line at the reader's usual size, two when a phone's text is set much larger. */
   .trace td:last-child {
     width: 5.4rem;
     padding-left: 0.5rem;
+    white-space: normal;
   }
   .cases li {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);

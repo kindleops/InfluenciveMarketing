@@ -115,6 +115,11 @@ h4 {
   text-wrap: balance;
 }
 
+/* An empty <i> is a drawn mark, not a word: in italics, one drawn dot would fetch the italic typeface. */
+:where(i:empty) {
+  font-style: normal;
+}
+
 p {
   text-wrap: pretty;
 }
