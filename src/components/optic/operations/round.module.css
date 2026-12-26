@@ -501,3 +501,11 @@
     transition: none !important;
   }
 }
+
+/* A contrast theme drops fills and shadows, so whatever can be pressed draws its own edge. */
+@media (forced-colors: active) {
+  .hub:not(:focus-visible) {
+    outline: 1px solid ButtonText;
+    outline-offset: -1px;
+  }
+}

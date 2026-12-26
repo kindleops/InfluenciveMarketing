@@ -1591,3 +1591,26 @@
     align-items: end;
   }
 }
+
+/* A contrast theme drops fills and shadows, so whatever can be pressed draws its own edge. */
+@media (forced-colors: active) {
+  .go:not(:focus-visible),
+  .quiet:not(:focus-visible),
+  .act:not(:focus-visible),
+  .face:not(:focus-visible),
+  .money button:not(:focus-visible) {
+    outline: 1px solid ButtonText;
+    outline-offset: -1px;
+  }
+  .act[aria-pressed="true"]:not(:focus-visible) {
+    outline-width: 3px;
+  }
+  /* The grip between two ads is what a hand takes hold of. */
+  .grip i {
+    background: ButtonText;
+    outline: 2px solid Canvas;
+  }
+  .seam input:focus-visible + .grip i {
+    outline: 3px solid Highlight;
+  }
+}

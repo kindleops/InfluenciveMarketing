@@ -31,6 +31,10 @@
 }
 /* In a contrast theme the chosen team wears an outline; the row clips, so it lies inside. */
 @media (forced-colors: active) {
+  .approve:not(:focus-visible) {
+    outline: 1px solid ButtonText;
+    outline-offset: -1px;
+  }
   .tabs button[aria-selected="true"] {
     padding-inline: 0.6rem;
     outline-offset: -2px;
