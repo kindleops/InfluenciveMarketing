@@ -236,7 +236,7 @@
 }
 
 /* Beside the pictures the result has height: each range runs the width of its card, one under the other. */
-@container scene (min-width: 761px) or ((min-width: 661px) and (max-height: 539px)) {
+@container scene (min-width: 760.02px) or ((min-width: 660.02px) and (max-height: 539px)) {
   .readout {
     display: grid;
     grid-template-rows: auto repeat(2, minmax(0, 1fr)) auto;
@@ -257,7 +257,7 @@
   }
 }
 /* On an upright tablet the result goes under the pictures, as it does in a hand. */
-@container scene (min-width: 661px) and (max-width: 760px) and (min-height: 540px) {
+@container scene (min-width: 660.02px) and (max-width: 760px) and (min-height: 540px) {
   .tBody {
     grid-template-columns: minmax(0, 1fr);
     grid-template-rows: auto minmax(0, 1fr) auto;

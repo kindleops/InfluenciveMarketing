@@ -241,7 +241,7 @@
   background: #c6c9d0;
 }
 /* Each row of the table stands as a column, with the headings down the left. */
-@container scene (min-width: 661px) {
+@container scene (min-width: 660.02px) {
   .body[data-view="bars"] table {
     display: grid;
     grid-auto-columns: auto;

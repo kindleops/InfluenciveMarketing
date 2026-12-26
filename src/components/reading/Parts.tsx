@@ -25,7 +25,7 @@ const size = (t: string) => (t.length > 58 ? "long" : t.length > 38 ? "middle" :
 
 /**
  * Title, standfirst, one line of facts, and the page's figure. On a phone
- * the figure stands straight under the title, before the standfirst.
+ * the figure follows the opening sentence closely.
  */
 export function Masthead({
   trail,

@@ -132,7 +132,7 @@
 .value > * { grid-area: 1 / 1; }
 .updated { font-size: 0.8125rem; color: var(--n-soft); white-space: nowrap; }
 
-@container moment (max-height: 500px) and (min-width: 601px) {
+@container moment (max-height: 500px) and (min-width: 600.02px) {
   .rows { gap: 12px; padding: 12px 22px; }
   .updated { display: none; }
 }

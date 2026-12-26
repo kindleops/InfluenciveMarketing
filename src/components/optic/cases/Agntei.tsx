@@ -48,7 +48,7 @@ export function Agntei({ item }: { item: WorkItem }) {
             item={item}
             className={cx(o.wrap, s.words)}
             lead="Our own command center for AI agents. They hold seats in companies and teams, take work as missions, and stop where a person has to approve."
-            note="Own product, in development and used internally. Not offered publicly yet."
+            note="Own product, in development and used internally. The agents and companies shown here are fictional."
           />
           <div className={o.wrap}>
             <ul className={s.board} role="list" aria-label="The eight agents and what each is doing">
@@ -78,7 +78,7 @@ export function Agntei({ item }: { item: WorkItem }) {
               <h2 id="seats-title" className={o.headline}>
                 Each one holds a seat in a company and a team
               </h2>
-              <p className={o.lede}>A team says who plans, who builds and who reviews. The floor shows when each one starts next.</p>
+              <p className={o.lede}>A team says who plans, who builds and who reviews. A timeline shows when each agent starts next.</p>
             </div>
             <Capture framed className={s.floor} wide={SCHEDULE_NARROW} hand={TEAM} />
           </div>

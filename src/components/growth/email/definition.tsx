@@ -10,7 +10,7 @@ export const EMAIL: Definition = {
   lead: "We build flows that follow what customers do, campaigns for people likely to want them, and a domain set up to send.",
   film: <EmailFilm id="demo" />,
   photo: "email-letters",
-  at: "8% 100%",
+  at: "8% 20%",
   toolLink: "Check a domain",
   areas: [
     { title: "Flows", text: "Messages triggered by what someone does, timed to when it helps.", tools: ["Klaviyo flows"], items: ["Welcome", "Abandoned cart", "Post-purchase", "Replenishment"] },

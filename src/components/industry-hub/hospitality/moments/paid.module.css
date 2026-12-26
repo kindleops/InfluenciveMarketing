@@ -251,12 +251,12 @@
 }
 
 /* A short frame (a tablet, a narrow desktop column): fewer rows, a wider ad photograph. */
-@container moment (max-height: 500px) and (min-width: 601px) {
+@container moment (max-height: 500px) and (min-width: 600.02px) {
   .table tr:nth-child(n + 4) { display: none; }
   .audiences li:nth-child(2) { display: none; }
   .adImage { aspect-ratio: 5 / 2; }
 }
 /* Shorter still (the stage on a tablet): two budget rows. */
-@container moment (max-height: 440px) and (min-width: 601px) {
+@container moment (max-height: 440px) and (min-width: 600.02px) {
   .table tr:nth-child(n + 3) { display: none; }
 }

@@ -10,7 +10,7 @@ export const ANALYTICS: Definition = {
   lead: "We join your orders to the marketing behind them, test the data before anyone reads it, and report it in one place.",
   film: <AnalyticsFilm id="demo" />,
   photo: "analytics-prism",
-  at: "6% 100%",
+  at: "6% 20%",
   toolLink: "Split a sale",
   areas: [
     { title: "Tracking plan", text: "The events and fields that matter, named once and used everywhere.", tools: ["Tag Manager"], items: ["Event map", "Naming rules", "Consent states"] },

@@ -107,6 +107,10 @@
 .row li[data-on] .print img {
   transform: scale(1.03);
 }
+/* A print taken at night is dark before it arrives, so its pale name can be read from the start. */
+.row li[data-light="night"] .print {
+  background: #0b0b10;
+}
 /* While one name is pointed at, the other prints step back. */
 .row[data-held] li:not([data-on]) .print {
   opacity: 0.34;

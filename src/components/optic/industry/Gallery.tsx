@@ -3,15 +3,17 @@
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Still } from "../Opening";
+import { byHand } from "../film";
 import o from "../optic.module.css";
 import g from "./gallery.module.css";
 
 /*
  * The industries twice: as one run of names, and as a row of large prints
  * that runs off the edge, each with its name in the bare head of the
- * picture. Pointing at a name brings its print to the front. The row scrolls
- * by itself: a thumb, a trackpad, the arrow keys and Tab all move it without
- * script. The two buttons are for a mouse with one wheel.
+ * picture. Pointing at a name, or reaching it with Tab, brings its print to
+ * the front; a mouse at rest while the page moves under it brings nothing.
+ * The row scrolls by itself: a thumb, a trackpad, the arrow keys and Tab all
+ * move it without script. The two buttons are for a mouse with one wheel.
  */
 export type Print = { slug: string; name: string; still: string; light: "night" | "morning" };
 
@@ -23,6 +25,8 @@ export function Gallery({ prints }: { prints: Print[] }) {
   /** The print whose name is pointed at. */
   const [held, setHeld] = useState<number | null>(null);
   const wait = useRef<ReturnType<typeof setTimeout>>(undefined);
+  /** The name already on its way, so that a hand still moving over it does not start the wait again. */
+  const aim = useRef<number | null>(null);
   useEffect(() => () => clearTimeout(wait.current), []);
 
   const read = useCallback(() => {
@@ -51,6 +55,8 @@ export function Gallery({ prints }: { prints: Print[] }) {
     });
   };
   const bring = (i: number | null) => {
+    if (aim.current === i) return;
+    aim.current = i;
     clearTimeout(wait.current);
     // Crossing the names on the way to something else moves nothing.
     wait.current = setTimeout(() => {
@@ -65,7 +71,7 @@ export function Gallery({ prints }: { prints: Print[] }) {
       <ul className={`${o.wrap} ${g.names}`} role="list" aria-label="Every industry" onPointerLeave={(e) => e.pointerType === "mouse" && bring(null)}>
         {prints.map((p, i) => (
           <li key={p.slug}>
-            <Link href={`/industries/${p.slug}`} onPointerEnter={(e) => e.pointerType === "mouse" && bring(i)}>
+            <Link href={`/industries/${p.slug}`} onPointerMove={(e) => byHand(e) && bring(i)} onFocus={(e) => e.currentTarget.matches(":focus-visible") && bring(i)} onBlur={() => bring(null)}>
               {p.name}
             </Link>
           </li>

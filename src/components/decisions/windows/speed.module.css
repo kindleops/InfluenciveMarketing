@@ -169,7 +169,7 @@
 }
 
 /* A short window: a little tighter, so the third row is read too. */
-@container scene (min-width: 601px) and (max-height: 440px) {
+@container scene (min-width: 600.02px) and (max-height: 440px) {
   .body {
     gap: 8px;
     padding: 10px 14px;

@@ -18,7 +18,7 @@
 .title {
   text-wrap: balance;
 }
-.lead {
+.lead.lead {
   max-width: 25em;
   text-wrap: balance;
 }
@@ -95,6 +95,12 @@
     grid-area: 2 / 1;
   }
 }
+/* On a large monitor the tools are drawn larger, and the film is as tall as they need. */
+@media (min-width: 137.5em) {
+  .opening[data-edges] {
+    min-height: min(calc(100svh - 1px), 74rem);
+  }
+}
 
 /* ---- With the page's object ---------------------------------------------- */
 .photo {
@@ -140,7 +146,7 @@
      A page whose film has to show more of itself there asks for more room (--foot). */
   .photo {
     height: clamp(78vw, 100svh - var(--foot, 28rem), 100vw);
-    margin-top: calc(1.25rem - max(0, var(--rise) - 14) * 1.2vw);
+    margin-top: calc(1.25rem - min(max(0, var(--rise) - 14) * 1.2vw, 5rem));
     mask-image: linear-gradient(transparent, #000 max(5%, calc((var(--rise) - 14) * 1%))), linear-gradient(#000 82%, transparent);
     mask-composite: intersect;
   }
@@ -154,6 +160,7 @@
 @media (max-width: 22.4375em) {
   .photo {
     height: 78vw;
+    margin-top: calc(1.25rem - min(max(0, var(--rise) - 14) * 1.2vw, 2rem));
   }
 }
 @media (min-width: 43.75em) and (max-width: 74.9375em) {
@@ -188,7 +195,8 @@
 /* Beside the film: one edge for the lead, the way in and the object under them. */
 @media (min-width: 75em) {
   .opening[data-photo] {
-    --beside: clamp(25rem, 34vw, 46rem);
+    /* On a very wide monitor the column grows on, so the words above the object keep their measure. */
+    --beside: max(clamp(25rem, 34vw, 46rem), calc((100vw - var(--wide)) / 2 + 23rem));
     --inset: max(var(--edge), calc((100vw - var(--wide)) / 2));
     --inset-end: 1.75rem;
     grid-template-columns: minmax(0, 1fr) var(--beside);

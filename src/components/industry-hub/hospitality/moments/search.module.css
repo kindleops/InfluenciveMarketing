@@ -197,7 +197,7 @@
 }
 
 /* A short frame (a tablet, a narrow desktop column): one line of the answer, one result, two places. */
-@container moment (max-height: 500px) and (min-width: 601px) {
+@container moment (max-height: 500px) and (min-width: 600.02px) {
   .answerText + .answerText { display: none; }
   .snippet { display: none; }
   .place:nth-child(3) { display: none; }

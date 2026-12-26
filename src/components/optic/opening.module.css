@@ -42,6 +42,8 @@
 .lead {
   margin-top: clamp(1.1rem, 0.8rem + 0.9vw, 1.75rem);
   max-width: 21em;
+}
+.lead.lead {
   text-wrap: balance;
 }
 .actions {

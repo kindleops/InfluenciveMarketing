@@ -36,7 +36,7 @@ const F = ISSUES.length;
 const START: Film = { act: 0, fixed: 0, serp: 0, month: 0 };
 const ACTS = [
   { key: "crawl", label: "Crawl", caption: "Fix what blocks search" },
-  { key: "search", label: "Search", caption: "Page two to the answer" },
+  { key: "search", label: "Search", caption: "Cited in the answer" },
   { key: "tracking", label: "Tracking", caption: "A year of rankings" },
 ] as const;
 

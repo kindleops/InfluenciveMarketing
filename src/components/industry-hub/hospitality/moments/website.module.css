@@ -319,11 +319,22 @@
   font-weight: 540;
 }
 
-/* A narrower window: the hold says the essential. */
-@container moment (max-width: 820px) and (min-width: 601px) {
+/* A narrower window: the hold says the essential, in two lines, so it never climbs onto the hotel it belongs to. */
+@container moment (max-width: 845px) and (min-width: 600.02px) {
   .menu span:nth-child(3),
-  .hold {
+  .hold,
+  .trayTotal {
     display: none;
+  }
+  .search {
+    grid-template-columns: 1fr 1.6fr 0.7fr auto;
+  }
+  .tray {
+    gap: 12px;
+    padding: 10px 10px 10px 14px;
+  }
+  .trayText strong {
+    font-size: 0.8125rem;
   }
   .card[data-pick] .cardName {
     font-size: 2.1rem;
@@ -337,6 +348,13 @@
     grid-area: 3 / 1;
     justify-content: space-between;
     margin-top: 4px;
+  }
+}
+
+/* In small pictures the words stand higher, so the dusk begins higher and is deeper. */
+@container moment (max-width: 845px) {
+  .card picture::after {
+    background: linear-gradient(transparent, rgb(8 14 11 / 0.62) 50%, rgb(8 14 11 / 0.88));
   }
 }
 

@@ -213,7 +213,7 @@
     display: none !important;
   }
 }
-@container scene (min-width: 601px) {
+@container scene (min-width: 600.02px) {
   .narrow {
     display: none !important;
   }

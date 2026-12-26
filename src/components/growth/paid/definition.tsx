@@ -20,7 +20,7 @@ export const PAID: GrowthDef = {
     node: <BidCeiling guide="/research/paid-search-economics-high-ticket-services" />,
   },
   photo: "paid-lightbox",
-  at: "42% 100%",
+  at: "42% 20%",
   atPhone: "50% 45%",
   scope: {
     title: "What we run in the account",

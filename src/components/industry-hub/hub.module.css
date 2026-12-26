@@ -86,7 +86,7 @@
   }
 }
 @media (max-width: 40em) {
-  .work {
+  .work.work {
     width: calc(100% - 1rem);
   }
   .note {
@@ -139,6 +139,10 @@
     font-weight: 480;
     line-height: 0.98;
     letter-spacing: -0.047em;
+  }
+  /* In a low window the title is held to its height, and no heading under it stands larger. */
+  .opening ~ * {
+    --t-headline: min(1.3rem + 2.9vw, 4.25rem, 8.1svh);
   }
   .words > p {
     margin-top: clamp(1rem, 2.4svh, 1.6rem);

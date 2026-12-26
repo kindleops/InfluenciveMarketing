@@ -935,7 +935,7 @@
 }
 
 /* Up at a page or in a request: the stage takes the screen, the line over it goes, the requests fold to their names. */
-@container wall (min-width: 700px) {
+@container wall (min-width: 699.02px) {
   .top {
     position: absolute;
     inset: 0 0 auto;
@@ -1292,7 +1292,7 @@
 }
 
 /* Five names in a line on a tablet. */
-@container wall (min-width: 700px) and (max-width: 900px) {
+@container wall (min-width: 699.02px) and (max-width: 900px) {
   .inner[data-up] .asks li button {
     padding-right: 6px;
   }

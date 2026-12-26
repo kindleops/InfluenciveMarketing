@@ -287,7 +287,7 @@
 @media (min-width: 60em) {
   .film {
     height: auto;
-    min-height: 560px;
+    min-height: 600px;
   }
 }
 

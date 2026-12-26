@@ -32,6 +32,11 @@
     height: clamp(548px, 100svh - 340px, 700px);
   }
 }
+@media (min-width: 137.5em) {
+  .console.console {
+    height: clamp(548px, 100svh - 340px, 850px);
+  }
+}
 @media (max-width: 640px) {
   .console.console {
     height: 474px;

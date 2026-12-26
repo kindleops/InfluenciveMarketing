@@ -252,7 +252,7 @@
  * At a desk the story stands in two columns: what came in, over the record it
  * leaves; beside them the run, over the person who signs it off.
  */
-@container scene (min-width: 861px) {
+@container scene (min-width: 860.02px) {
   .body {
     grid-template-columns: minmax(0, 0.82fr) minmax(0, 1fr);
     grid-template-rows: auto minmax(min-content, 1fr) auto;
@@ -286,7 +286,7 @@
   }
 }
 /* An upright tablet has the height for what came in: it stands on a line under its name. */
-@container scene (min-width: 601px) and (max-width: 860px) and (min-height: 540px) {
+@container scene (min-width: 600.02px) and (max-width: 860px) and (min-height: 540px) {
   .tLines {
     display: flex;
     flex-wrap: wrap;

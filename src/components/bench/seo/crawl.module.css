@@ -327,7 +327,7 @@
 
 @container (max-width: 1159px) {
   .act {
-    grid-template-columns: minmax(0, 1fr) calc(280px + var(--side-end));
+    grid-template-columns: minmax(0, 1fr) calc(304px + var(--side-end));
   }
   .field {
     inset: 74px 36px 52px calc(var(--side) + 5px);

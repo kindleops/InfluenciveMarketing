@@ -260,6 +260,12 @@
   font-weight: 600;
 }
 
+/* Beside the page's photograph the stage is smaller, and the shop page starts at the size it will have. */
+@container (max-width: 880px) {
+  .box {
+    --fit: 0.8;
+  }
+}
 @media (max-width: 640px) {
   .app {
     grid-template-columns: 1fr;

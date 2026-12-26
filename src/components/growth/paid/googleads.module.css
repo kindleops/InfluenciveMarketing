@@ -406,6 +406,10 @@
   .search {
     display: none;
   }
+  /* The account stays at the far end of the bar, with the search field or without it. */
+  .avatar {
+    margin-left: auto;
+  }
 }
 @container (max-width: 900px) {
   .nav {
@@ -424,9 +428,6 @@
   .acct {
     padding-left: 10px;
     font-size: 13px;
-  }
-  .avatar {
-    margin-left: auto;
   }
   .main {
     padding: 10px 12px 0;

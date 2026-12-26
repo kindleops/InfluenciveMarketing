@@ -7,9 +7,9 @@ import { REPORT_BEATS, REPORT_CUES, ReportAct } from "./Report";
 import { WAREHOUSE_BEATS, WAREHOUSE_CUES, WarehouseAct } from "./Warehouse";
 
 const ACTS: FilmAct[] = [
-  { key: "warehouse", label: "BigQuery", short: "Data", caption: "Joined, loaded, checked", mark: "googlebigquery", beats: WAREHOUSE_BEATS, cues: WAREHOUSE_CUES },
+  { key: "warehouse", label: "BigQuery", short: "Data", caption: "Joined and checked", mark: "googlebigquery", beats: WAREHOUSE_BEATS, cues: WAREHOUSE_CUES },
   { key: "report", label: "Looker Studio", short: "Report", caption: "One report, live controls", mark: "studio", beats: REPORT_BEATS, cues: REPORT_CUES },
-  { key: "attribution", label: "Attribution", short: "Credit", caption: "Models compared, then tested", mark: "ga4", beats: ATTR_BEATS, cues: ATTR_CUES },
+  { key: "attribution", label: "Attribution", short: "Credit", caption: "Compared, then tested", mark: "ga4", beats: ATTR_BEATS, cues: ATTR_CUES },
 ];
 
 export function AnalyticsFilm({ id }: { id: string }) {

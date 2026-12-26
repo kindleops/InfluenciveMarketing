@@ -123,7 +123,7 @@
 }
 
 /* A short frame (the desktop map's own frame among them): the panels drop the room name and tighten. */
-@container moment (max-height: 500px) and (min-width: 601px) {
+@container moment (max-height: 500px) and (min-width: 600.02px) {
   .app { gap: 12px; padding-bottom: 14px; }
   .variant { padding: 10px 12px; gap: 6px; }
   .mock { padding: 8px 12px; }
@@ -162,7 +162,7 @@
   .mockPrice b { font-size: 1rem; }
 }
 /* Between a phone and a laptop the plan's column is narrow: the choice of hotels takes a line of its own. */
-@container moment (min-width: 601px) and (max-width: 720px) {
+@container moment (min-width: 600.02px) and (max-width: 720px) {
   .planList > div { grid-template-columns: minmax(0, 1fr); gap: 4px; }
   .planList > div:nth-child(4) { display: none; }
 }

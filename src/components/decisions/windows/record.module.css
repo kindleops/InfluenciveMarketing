@@ -473,7 +473,7 @@
   }
 }
 /* A tablet's window is tall: the entries stand further apart, down more of it. */
-@container scene (min-width: 561px) and (min-height: 500px) {
+@container scene (min-width: 560.02px) and (min-height: 500px) {
   .body[data-view="file"] .timeline {
     flex: 1 1 auto;
     align-content: stretch;

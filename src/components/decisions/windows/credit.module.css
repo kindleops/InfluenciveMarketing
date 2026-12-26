@@ -142,7 +142,7 @@
 }
 
 /* At a desk the chart takes the height of its card. */
-@container scene (min-width: 661px) {
+@container scene (min-width: 660.02px) {
   .main {
     display: flex;
     flex-direction: column;

@@ -80,7 +80,7 @@ export default function SeoServicePage() {
           edges
           className={lower.opening}
           photo={photograph("seo-drawer")}
-          at="86% 100%"
+          at="86% 20%"
           id="seo-title"
           title={["Show up in search", "and in the answer"]}
           lead="We fix what stops search engines reading your site, then build the pages that rank and get quoted in AI answers."

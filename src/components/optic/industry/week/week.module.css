@@ -202,6 +202,12 @@
     grid-area: foot;
   }
 }
+/* A tablet on its side has room for one column of them beside the figure. */
+@media (min-width: 60em) and (max-width: 69.9375em) {
+  .people {
+    grid-template-columns: max-content;
+  }
+}
 @media (min-width: 43.75em) and (max-width: 59.9375em) {
   .under {
     display: grid;

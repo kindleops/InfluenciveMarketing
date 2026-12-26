@@ -170,11 +170,11 @@
 }
 
 /* A short frame (a tablet, a narrow desktop column): the checks keep their headline. */
-@container moment (max-height: 500px) and (min-width: 601px) {
+@container moment (max-height: 500px) and (min-width: 600.02px) {
   .check small { display: none; }
   .messages { gap: 10px; padding-top: 12px; padding-bottom: 12px; }
 }
 /* Narrow and short at once: one check fewer. */
-@container moment (max-height: 500px) and (min-width: 601px) and (max-width: 720px) {
+@container moment (max-height: 500px) and (min-width: 600.02px) and (max-width: 720px) {
   .work .check:nth-child(2) { display: none; }
 }

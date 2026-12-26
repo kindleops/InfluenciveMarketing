@@ -25,6 +25,7 @@
   list-style: none;
 }
 .choices a {
+  position: relative;
   display: flex;
   align-items: center;
   min-height: 3.25rem;
@@ -37,6 +38,12 @@
   transition:
     opacity var(--m-interface) var(--e-fade),
     text-decoration-color var(--m-interface) var(--e-fade);
+}
+/* A word of two letters is as easy to hit as the others. */
+.choices a::after {
+  content: "";
+  position: absolute;
+  inset: 0 min(0px, (100% - 2.75rem) / 2);
 }
 /* The word under the pointer stays; the others step back. */
 @media (hover: hover) {

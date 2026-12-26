@@ -307,7 +307,7 @@ table.table tr[data-off] td {
   }
 }
 /* Where names take two lines the rows stand closer, so the note under them is whole. */
-@container scene (min-width: 761px) and (max-width: 1000px) {
+@container scene (min-width: 760.02px) and (max-width: 1000px) {
   .tools {
     padding-block: 7px;
   }
@@ -323,13 +323,13 @@ table.table tr[data-off] td {
   }
 }
 /* Narrower still, a tool bar with no figure in it goes first. */
-@container scene (min-width: 761px) and (max-width: 960px) {
+@container scene (min-width: 760.02px) and (max-width: 960px) {
   .tools:not(:has(.total)) {
     display: none;
   }
 }
 /* On an upright tablet the panel is narrow and the headings wrap, so all six columns stay. */
-@container scene (min-width: 601px) and (max-width: 760px) {
+@container scene (min-width: 600.02px) and (max-width: 760px) {
   .body {
     grid-template-columns: minmax(0, 1fr) 196px;
     gap: 10px;
@@ -355,7 +355,7 @@ table.table tr[data-off] td {
   }
 }
 /* On the narrowest tablet, and with larger text, the table has the window to itself, so its last column is read. */
-@container scene (min-width: 601px) and (max-width: 43rem) {
+@container scene (min-width: 600.02px) and (max-width: 43rem) {
   .body {
     grid-template-columns: minmax(0, 1fr);
   }

@@ -164,7 +164,7 @@
 }
 
 /* At a desk the columns run on past the horizon; the card beside them is as tall as its words. */
-@container scene (min-width: 601px) {
+@container scene (min-width: 600.02px) {
   .body {
     padding-bottom: 0;
   }
@@ -177,7 +177,7 @@
   }
 }
 /* In a narrower window the columns need its whole width: the card lies under them, its facts side by side. */
-@container scene (min-width: 601px) and (max-width: 900px) {
+@container scene (min-width: 600.02px) and (max-width: 900px) {
   .body[data-side] {
     grid-template-columns: minmax(0, 1fr);
     grid-template-rows: minmax(0, 1fr) auto;
@@ -273,7 +273,7 @@
     width: 100%;
   }
 }
-@container scene (min-width: 601px) and (max-width: 900px) {
+@container scene (min-width: 600.02px) and (max-width: 900px) {
   .body[data-side] .col {
     display: grid;
     grid-template-rows: auto minmax(0, 1fr);
@@ -292,7 +292,7 @@
   }
 }
 /* In a low one the cards the scene is about come before the further ones. */
-@container scene (min-width: 601px) and (max-width: 900px) and (max-height: 540px) {
+@container scene (min-width: 600.02px) and (max-width: 900px) and (max-height: 540px) {
   .body[data-side] .cards > [data-place="more"] {
     order: 1;
   }

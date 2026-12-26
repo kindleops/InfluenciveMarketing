@@ -224,6 +224,12 @@
   transition: transform 900ms cubic-bezier(0.3, 0.6, 0.2, 1);
 }
 
+/* Beside the numbers the drawing is narrower than it was made, and its lettering keeps its size on the screen. */
+@container (max-width: 960px) {
+  .tick {
+    font-size: 17px;
+  }
+}
 @media (max-width: 640px) {
   .top {
     height: auto;

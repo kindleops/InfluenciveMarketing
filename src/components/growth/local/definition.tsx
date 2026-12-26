@@ -21,7 +21,7 @@ export const LOCAL: GrowthDef = {
     node: <NapCheck />,
   },
   photo: "local-town",
-  at: "72% 100%",
+  at: "72% 20%",
   scope: {
     title: "What we keep up on the map",
     set: "beside",

@@ -121,6 +121,13 @@
   left: auto;
   right: 6px;
 }
+/* Two events a few weeks apart: each label has a line of its own. */
+.event + .event span {
+  top: 1.35em;
+}
+.event + .event + .event span {
+  top: 2.7em;
+}
 @keyframes flag {
   from {
     opacity: 0;
@@ -334,12 +341,6 @@
 }
 
 @container (max-width: 1159px) {
-  .event + .event span {
-    top: 1.35em;
-  }
-  .event + .event + .event span {
-    top: 2.7em;
-  }
   .act {
     grid-template-columns: minmax(0, 1fr) calc(270px + var(--side-end));
   }

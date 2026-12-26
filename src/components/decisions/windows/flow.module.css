@@ -172,7 +172,7 @@
     display: none;
   }
 }
-@container scene (min-width: 661px) and (max-width: 900px) {
+@container scene (min-width: 660.02px) and (max-width: 900px) {
   .edge {
     height: 10px;
   }

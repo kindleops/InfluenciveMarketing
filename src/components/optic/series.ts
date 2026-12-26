@@ -337,7 +337,7 @@ export const SERIES: Record<string, Omit<Photograph, "still">> = {
   },
   "law-nameplate-near": {
     light: "night",
-    alt: "The law firm’s brass plate from the left and from below: “Oxenhurst Law”, the lit bell push under the name, and beside it the words “After hours, ring”.",
+    alt: "The law firm’s brass plate from the left and from below: “Oxenhurst Law”, a lit doorbell button under the name, and beside it the words “After hours, ring”.",
     rise: 11,
   },
   "real-estate-house-near": {
@@ -362,7 +362,7 @@ export const SERIES: Record<string, Omit<Photograph, "still">> = {
   },
   "dental-mirror-near": {
     light: "morning",
-    alt: "The dentist’s mirror from the other side, closer. In its glass Tuesday’s schedule stands upside down, and its shadow falls across the open 9:00 line, marked in peach.",
+    alt: "A dentist’s mirror, seen close, stands on Tuesday’s printed schedule. In its glass the lines are upside down, and its shadow falls across the open 9:00 line, marked in peach.",
     rise: 21,
   },
   "hospitality-key-near": {

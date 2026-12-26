@@ -36,8 +36,8 @@ const CENTERS = ["Manhattan", "The Loop", "Center City"];
 export function CityPage({ market: p }: { market: LocationPage }) {
   const path = `/locations/${p.slug}`;
   const short = p.city.split(/[–,]/)[0];
-  /* In a heading a name is not broken after its first word. */
-  const name = short.replaceAll(" ", "\u00a0");
+  /* In a heading a name is not broken after its first word. One of four words is wider than a small phone and breaks in its middle. */
+  const name = short.split(" ").reduce((line, word, i, all) => line + (i === 0 ? "" : i === 2 && all.length > 3 ? " " : "\u00a0") + word, "");
   const city = CITIES[p.slug];
   const names = city ? Object.keys({ ...city.day.towns, ...city.wide.towns, ...city.tall.towns }) : [];
   const heart = names.find((t) => t === short || p.city.startsWith(t)) ?? names.find((t) => CENTERS.includes(t)) ?? short;

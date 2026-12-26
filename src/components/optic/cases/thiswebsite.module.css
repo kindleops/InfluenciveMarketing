@@ -42,10 +42,21 @@
     width: min(100% - 2 * var(--edge), var(--wide));
   }
 }
-@media (max-width: 53.6875em) {
+@media (max-width: 43.6875em) {
   .page div.sheet {
     width: calc(100% - 2 * var(--edge));
     border-radius: 20px 20px 0 0;
+  }
+}
+/* An upright tablet: both screens keep the size at which they can be read (cases.module.css). The decision runs off
+   the left edge, so the open one stays whole. The two weeks are a closer view, and nearly fit. */
+@media (min-width: 43.75em) and (max-width: 53.6875em) {
+  .portal .sheet.sheet {
+    width: max(100% - 2 * var(--edge), 50rem);
+    margin-left: var(--edge);
+  }
+  .open .sheet {
+    margin-left: calc(100% - var(--edge) - 68rem);
   }
 }
 

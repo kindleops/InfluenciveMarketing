@@ -17,8 +17,8 @@ import s from "./thiswebsite.module.css";
 /** A part of the public portal demo, taken at more than double density. */
 const portal = (name: string, w: number, h: number, alt: string): Cut => ({ src: `/work/this-website/portal-${name}.webp`, w, h, alt });
 
-const DECISION = "The client portal on demo data: a list of decisions waiting for a client and one of them open, with its three dates, who prepared it, when it is due and a button to approve it";
-const OVERVIEW = "The overview of the client portal on demo data: what is moving, how many decisions wait, and the next 14 days with each decision on its day";
+const DECISION = "The client portal on demo data: one decision open, with who prepared it, when it is due, and buttons to ask for changes or approve it";
+const OVERVIEW = "The client portal on demo data: the next 14 days, each decision on the day it is due, the soonest first";
 
 export function ThisWebsite({ item }: { item: WorkItem }) {
   const kinds = [
@@ -52,7 +52,7 @@ export function ThisWebsite({ item }: { item: WorkItem }) {
           </h2>
           <p className={o.lede}>Each account sees only its own company, and the server enforces it.</p>
         </div>
-        <Capture className={s.sheet} wide={portal("overview-desktop", 2832, 1673, OVERVIEW)} hand={portal("overview-mobile", 1170, 1854, OVERVIEW)} />
+        <Capture className={s.sheet} wide={portal("overview-desktop", 2768, 1939, OVERVIEW)} hand={portal("overview-mobile", 1068, 1212, OVERVIEW)} />
       </Room>
 
       <Room ground="porcelain" aria-labelledby="brief-title">
