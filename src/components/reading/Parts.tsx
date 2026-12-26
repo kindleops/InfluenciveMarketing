@@ -54,7 +54,7 @@ export function Masthead({
       </div>
       <div className={`${o.wrap} ${s.mastText}`}>
         {children}
-        {dek && <p className={s.dek}>{heading(dek)}</p>}
+        {dek && <p className={s.dek}>{curly(dek)}</p>}
         {meta && meta.length > 0 && (
           <p className={s.meta}>
             {meta.map((m, i) => (

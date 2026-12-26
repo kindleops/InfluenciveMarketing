@@ -1068,7 +1068,7 @@
     padding-bottom: 4rem;
   }
   /* Closed, both rows lie on the night of the month above them; opening the first one turns its light on. */
-  .waits:not(:has([data-open])) {
+  .waits.waits:not(:has([data-open])) {
     --ground: #08080b;
     --ink: #f4f3f8;
     --ink-3: rgb(236 234 246 / 0.62);

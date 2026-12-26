@@ -8,7 +8,7 @@ import { Next, firstSentence } from "@/components/reading/Next";
 import { Asks, Masthead, ReadingClose, ReadingPage } from "@/components/reading/Parts";
 import { fmtDate } from "@/components/reading/Prose";
 import { topicId } from "@/components/reading/topics";
-import { curly, heading } from "@/components/reading/typeset";
+import { curly } from "@/components/reading/typeset";
 import s from "@/components/reading/reading.module.css";
 import { articleLd, breadcrumbLd, faqLd } from "@/seo/jsonld";
 import { published, resolveRelated } from "@/seo/registry";
@@ -91,7 +91,7 @@ export default async function AnswerPage({ params }: Props) {
             </time>,
           ]}
         >
-          <p className={s.answer}>{heading(p.shortAnswer)}</p>
+          <p className={s.answer}>{curly(p.shortAnswer)}</p>
         </Masthead>
         <Text
           blocks={blocks}

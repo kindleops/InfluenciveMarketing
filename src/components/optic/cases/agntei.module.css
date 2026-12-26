@@ -250,18 +250,18 @@ div.page {
     align-items: center;
   }
 }
-.column.column {
+.column.column.column {
   background: #171719;
 }
 @media (max-width: 53.6875em) {
-  .column.column {
+  .column.column.column {
     order: 2;
     width: min(100%, 30rem);
   }
 }
 /* A phone reads the five lines in type. */
 @media (max-width: 43.6875em) {
-  .column.column {
+  .column.column.column {
     display: none;
   }
 }
