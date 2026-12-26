@@ -37,6 +37,12 @@ The header, the footer and the logo keep their identity. They were repaired, not
 
 **Measure text in `em`.** The unit `ch` changes when the web font arrives, and a first screen measured in `ch` jumps. Width conditions are in `em` too; `DIRECTION.md` says why under "A reader's own settings".
 
+**What stands first on a phone comes first in the code.** A slow page is painted piece by piece. A picture that comes before the words in the HTML and stands under them on the screen appears at the top and is then pushed down. Put the words first and place the picture with the grid. A part placed by `:last-child` changes its place when the parent is complete: name it instead.
+
+**A first paragraph is one piece of text.** `keepWhole` in `optic/whole.tsx` holds a word such as "in-house" on one line in titles and in rooms further down. In the large first paragraph of a page it cuts the text into pieces, and they jump when the web font arrives.
+
+**A film's height is measured.** `decisions/stage/heights.ts` holds the height of every film at five widths. When a window or its words change, measure it again: no line, card or button may end at the film's edge.
+
 **Press and drag everything.** The worst defects of this round looked right in every picture: a light that lay over two buttons, a row that covered the line above it, a chart that took a scrolling thumb for a choice. After a change of layout each control is pressed and dragged, with a mouse and with a finger. A light or a texture that reaches past its own box gets `pointer-events: none`. `e2e/pressable.spec.ts` watches the first screens.
 
 **Move with `transform`.** A label or a marker that follows data moves by `translate`, in units of its chart (`cqw`, `cqh`). Moved by `left` and `top` it counts as a jump of the page.

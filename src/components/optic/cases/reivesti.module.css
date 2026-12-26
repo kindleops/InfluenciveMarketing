@@ -46,7 +46,6 @@ div.page {
     background: linear-gradient(#a9b9c9, #b2c6da);
   }
   .house {
-    order: 2;
     margin-top: 0.5rem;
     -webkit-mask: linear-gradient(transparent, #000 16%);
     mask: linear-gradient(transparent, #000 16%);

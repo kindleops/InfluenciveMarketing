@@ -19,13 +19,13 @@ export function Reivesti({ item }: { item: WorkItem }) {
     <Optic className={s.page}>
       <Looking shots={shots}>
         <Room as="header" bleed ground="porcelain" className={s.open} data-daylight="" aria-labelledby="page-title">
-          <Capture first className={s.house} wide={cut("reivesti-rentals-listing-mobile", [0, 441, 1170, 780])} />
           <Words
             item={item}
             className={cx(o.wrap, s.words)}
             lead="Our own real-estate platform. Its rentals marketplace has no photograph of this building, so it drew the front from the dimensions on record."
             note="Own product, in development. Sample homes and fictional people throughout."
           />
+          <Capture first className={s.house} wide={cut("reivesti-rentals-listing-mobile", [0, 441, 1170, 780])} />
         </Room>
 
         <Room tight className={s.blue} aria-labelledby="drawing-title">

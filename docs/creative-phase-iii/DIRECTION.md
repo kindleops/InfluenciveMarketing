@@ -84,7 +84,7 @@ A page opens on one object: the thing its headline is about, taken literally. A 
 - The services menu shows a small cut of the same picture for each name (`public/optic/menu`, `layout/MenuPeek.tsx`).
 - **It comes into focus.** `optic/soft.ts` holds every picture out of focus, a few hundred bytes each. It is written into the page and stands there until the photograph arrives, so nobody waits in front of an empty ground. A new picture needs its soft one.
 - A shared link shows the same object with the logo in its quiet corner (`public/optic/share`, `src/seo/share.ts`).
-- Files are `public/optic/still/<id>-wide` (2000 x 1200) and `<id>-tall` (1000 x 1200, with a camera of its own), 30 to 75 KB. `optic/series.ts` says what each one shows and which studio it was shot in. A page asks `photograph(id)` for it and hands it to `Opening`.
+- Files are `public/optic/still/<id>-wide` (2000 x 1200) and `<id>-tall` (1000 x 1200, with a camera of its own), 30 to 75 KB. `optic/series.ts` says what each one shows and which studio it was shot in. A page asks `photograph(id)` for it and hands it to `Opening`. The scenes themselves are in `scenes` beside this file, with a note on how to render one again.
 - **Places are not in the series.** A market page shows its own city from the air at dusk, drawn from public survey data (`optic/market`).
 
 ## Motion
