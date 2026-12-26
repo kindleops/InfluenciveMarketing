@@ -34,11 +34,13 @@ html.lenis body {
 }
 
 /* What stands in the page until Inter has arrived: Arial, set to Inter's
-   width and height, so no line breaks anew when the letters change. Measured
-   on the 256 titles of the site; the text cut runs wider than the Display cut. */
+   width and height, so no line breaks anew when the letters change. Where
+   there is no Arial, Liberation Sans (Linux) has its widths and Roboto
+   (Android) comes close. Measured on the 256 titles of the site; the text
+   cut runs wider than the Display cut. */
 @font-face {
   font-family: "Text stand-in";
-  src: local("Arial");
+  src: local("Arial"), local("Liberation Sans"), local("Roboto");
   size-adjust: 105%;
   ascent-override: 92.26%;
   descent-override: 22.98%;
@@ -46,7 +48,7 @@ html.lenis body {
 }
 @font-face {
   font-family: "Display stand-in";
-  src: local("Arial");
+  src: local("Arial"), local("Liberation Sans"), local("Roboto");
   size-adjust: 99%;
   ascent-override: 97.85%;
   descent-override: 24.37%;
