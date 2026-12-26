@@ -81,10 +81,6 @@ type OpeningProps = {
 export function Opening({ still, alt, soft, light = "night", shift, drop, rise = 14, place = "middle", id = "page-title", title, measure = 11, long, lead, trail, href, action = "Start a project", aside, note, over, className }: OpeningProps) {
   return (
     <section className={`${o.room} ${s.opening}${className ? ` ${className}` : ""}`} data-ground={light === "morning" ? "porcelain" : "void"} data-light={light} data-place={place} data-daylight={light === "morning" ? "" : undefined} aria-labelledby={id}>
-      <div className={s.scene} style={{ "--shift": shift ? `${shift}%` : undefined, "--drop": drop ? `${drop}%` : undefined, "--rise": rise } as CSSProperties}>
-        <Still still={still} alt={alt} soft={soft} first className={s.still} />
-        {over}
-      </div>
       <div className={`${o.wrap} ${s.words}`}>
         {trail && <Crumbs trail={trail} />}
         <h1 id={id} className={`${o.display} ${s.title}`} data-long={long ? "" : undefined} style={{ "--measure": `${[measure].flat()[0]}ch`, "--beside": Array.isArray(measure) ? `${measure[1]}ch` : undefined } as CSSProperties}>
@@ -102,6 +98,11 @@ export function Opening({ still, alt, soft, light = "night", shift, drop, rise =
           )}
         </div>
         {note && <p className={`${o.small} ${s.note}`}>{note}</p>}
+      </div>
+      {/* After the words: on a phone it stands under them, and a slow page must not push it down. */}
+      <div className={s.scene} style={{ "--shift": shift ? `${shift}%` : undefined, "--drop": drop ? `${drop}%` : undefined, "--rise": rise } as CSSProperties}>
+        <Still still={still} alt={alt} soft={soft} first className={s.still} />
+        {over}
       </div>
     </section>
   );
