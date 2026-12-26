@@ -192,6 +192,13 @@
   .words h1[data-long] {
     font-size: min(var(--box) / 9.75, 7.4svh);
   }
+  /* A low window makes the title smaller, and the last word follows it. */
+  .arrival ~ [data-page-close][data-page-close] h2 {
+    font-size: calc(min(var(--t-headline), 8.6svh) * var(--loose, 1));
+  }
+  .arrival:has(h1[data-long]) ~ [data-page-close][data-page-close] h2 {
+    font-size: calc(min(var(--t-headline), 7.4svh) * var(--loose, 1));
+  }
   p.lead {
     max-width: min(23em, var(--box));
     margin-top: clamp(1rem, 2.6svh, 1.75rem);

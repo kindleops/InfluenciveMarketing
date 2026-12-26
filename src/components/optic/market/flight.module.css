@@ -567,6 +567,10 @@ p.maps {
     margin-top: auto;
     font-size: min(var(--t-display), 10.6svh);
   }
+  /* The last word is as large as the title, also in a low window. */
+  .flight ~ [data-page-close][data-page-close] h2 {
+    font-size: calc(min(var(--t-display), 10.6svh) * var(--loose, 1));
+  }
   p.lead {
     max-width: 29em;
     margin-top: clamp(1.1rem, 0.8rem + 1vw, 1.75rem);
@@ -638,6 +642,9 @@ p.maps {
 @media (min-aspect-ratio: 1001/1000) and (max-aspect-ratio: 3/2), (min-aspect-ratio: 1001/1000) and (max-width: 74.9375em) {
   .open h1 {
     font-size: min(var(--t-display), 10.6svh, 6.5vw);
+  }
+  .flight ~ [data-page-close][data-page-close] h2 {
+    font-size: calc(min(var(--t-display), 10.6svh, 6.5vw) * var(--loose, 1));
   }
   .question {
     max-width: 15em;

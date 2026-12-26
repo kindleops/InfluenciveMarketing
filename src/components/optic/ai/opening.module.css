@@ -543,7 +543,10 @@ p.quiet {
   }
   .copy h1 {
     max-width: 6.6em;
-    /* The words end where the paper begins, however wide the screen. */
+  }
+  /* The words end where the paper begins, however wide the screen. The last word is as large as the first. */
+  .copy h1,
+  .open ~ [data-page-close][data-page-close] h2 {
     font-size: calc(min(var(--t-display), 6rem) * var(--loose, 1));
   }
   .copy p {
