@@ -78,7 +78,7 @@
   .words h1 {
     grid-area: title;
     align-self: end;
-    max-width: 18ch;
+    max-width: 11.22em;
   }
   .words .lede {
     grid-area: lede;

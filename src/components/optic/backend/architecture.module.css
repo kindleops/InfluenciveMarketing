@@ -54,7 +54,7 @@
   z-index: 1;
 }
 .copy h1 {
-  max-width: 9ch;
+  max-width: 5.61em;
   margin-top: 0.12em;
 }
 .copy p {
@@ -176,7 +176,7 @@
     z-index: 1;
   }
   .copy h1 {
-    max-width: 11ch;
+    max-width: 6.86em;
   }
   .layers {
     display: flex;

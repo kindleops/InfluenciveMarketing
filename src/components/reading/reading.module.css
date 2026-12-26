@@ -31,16 +31,17 @@
   padding-top: calc(var(--header-h) + clamp(0.5rem, 1.6vw, 1.75rem));
 }
 .mastTitle h1 {
-  max-width: 14.5ch;
+  /* In ems: a zero, and so a ch, is narrower in the stand-in typeface, and the lines must break alike in both. */
+  max-width: 9.04em;
   margin-top: clamp(0.35rem, 1.5vw, 1.5rem);
   font-size: calc(min(clamp(2.5rem, 1.1rem + 6vw, 7.5rem), 12.4vw) * var(--loose, 1));
 }
 .mastTitle h1[data-size="middle"] {
-  max-width: 17ch;
+  max-width: 10.6em;
   font-size: calc(min(clamp(2.25rem, 1.05rem + 5.05vw, 6.25rem), 11.6vw) * var(--loose, 1));
 }
 .mastTitle h1[data-size="long"] {
-  max-width: 21ch;
+  max-width: 13.09em;
   font-size: calc(min(clamp(2.125rem, 1.1rem + 4.2vw, 5.375rem), 10.4vw) * var(--loose, 1));
 }
 /* The last word of the page is as large as its title. */

@@ -3,7 +3,7 @@
   padding-block: calc(var(--header-h) + clamp(0.5rem, 2vw, 2.5rem)) 0;
 }
 .opening h1 {
-  max-width: 13ch;
+  max-width: 8.1em;
   margin-top: 0.12em;
 }
 .opening p {

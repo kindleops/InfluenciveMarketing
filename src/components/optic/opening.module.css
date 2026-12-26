@@ -221,7 +221,7 @@
 /* An upright tablet has the width for a larger title than a phone's. */
 @media (min-width: 43.75em) and (max-width: 69.9375em) {
   .words > .title {
-    max-width: 14ch;
+    max-width: 8.74em;
   }
   /* The square cuts ten hundredths of the width from the frame's head. */
   .scene {
