@@ -31,7 +31,7 @@ const trail = [
 /* How the prints hang: dark and light by turns, no two of a kind side by side. */
 const HANG = ["law-firms", "ecommerce", "multi-location", "dental-medical-practices", "b2b-saas", "real-estate", "hospitality-luxury", "healthcare", "home-services", "fintech", "professional-services"];
 
-/* The hub: the eleven industries as photographs, then as a list. */
+/* The hub: the eleven industries by name and as photographs, then what matters in each. */
 export default function IndustriesHub() {
   const entries = allEntries().filter((e) => e.kind === "industry");
   const place = (slug: string) => (HANG.indexOf(slug) + HANG.length + 1) % (HANG.length + 1);
@@ -39,7 +39,7 @@ export default function IndustriesHub() {
     .sort((a, b) => place(a.slug) - place(b.slug))
     .flatMap((p) => {
       const still = photograph(INDUSTRY_STILL[p.slug]);
-      return still ? [{ slug: p.slug, name: p.name, still: still.still }] : [];
+      return still ? [{ slug: p.slug, name: p.name, still: still.still, light: still.light }] : [];
     });
   // Fewer than a wall's width of pictures would look like a mistake.
   const prints = hung.length > 3 ? hung : [];

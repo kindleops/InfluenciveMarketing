@@ -8,15 +8,15 @@
 
 export type Side = "right" | "left" | "above" | "below";
 export type Spots = Record<string, [x: number, y: number]>;
-export type View = { alt: string; horizon?: number; road?: [x: number, y: number, side: Side]; towns: Spots; waters?: Spots; areas?: Spots };
+export type View = { alt: string; horizon?: number; /** Names may begin this far across the picture, where its title is short enough. */ from?: number; road?: [x: number, y: number, side: Side]; towns: Spots; waters?: Spots; areas?: Spots };
 export type Dusk = View & { horizon: number };
 export type City = { road: string; wide: Dusk; tall: Dusk; day: View };
 
 export const CITIES: Record<string, City> = {
   "new-york": {
     road: "I-495",
-    wide: { horizon: 32, alt: "New York at dusk from the air off Long Island, looking west: the dark Atlantic on the left, Manhattan as a bright strip between the East River and the Hudson, and Interstate 495 drawn in peach across Queens.", road: [84.8, 73.1, "right"], towns: { "Manhattan": [56.8, 56.7], "Brooklyn": [46.1, 61.2], "Queens": [67.9, 69.1], "The Bronx": [80, 59.8], "Staten Island": [21, 54.7], "Long Island": [82.7, 87.8], "Jersey City": [47.2, 55.4], "Hoboken": [51.8, 55.1] } },
-    tall: { horizon: 43.3, alt: "New York at dusk from the air off Long Island, looking west: the lit streets of Queens and Brooklyn run toward bright Manhattan, with Interstate 495 in peach leading in from the right.", road: [61, 71.8, "right"], towns: { "Manhattan": [55.5, 66.4], "Brooklyn": [40.7, 70.2], "Queens": [69.7, 76.6], "The Bronx": [86.7, 68.9], "Staten Island": [6.5, 64.8], "Long Island": [87.7, 91.4], "Jersey City": [42.5, 65.3], "Hoboken": [48.8, 65.1] } },
+    wide: { horizon: 32, from: 45, alt: "New York at dusk from the air off Long Island, looking west: the dark Atlantic on the left, Manhattan as a bright strip between the East River and the Hudson, and Interstate 495 drawn in peach across Queens.", road: [84.8, 73.1, "right"], towns: { "Manhattan": [56.8, 56.7], "Brooklyn": [46.1, 61.2], "Queens": [67.9, 69.1], "The Bronx": [80, 59.8], "Staten Island": [21, 54.7], "Long Island": [82.7, 87.8] } },
+    tall: { horizon: 43.3, alt: "New York at dusk from the air off Long Island, looking west: the lit streets of Queens and Brooklyn run toward bright Manhattan, with Interstate 495 in peach leading in from the right.", road: [61, 71.8, "right"], towns: { "Manhattan": [55.5, 66.4], "Brooklyn": [40.7, 70.2], "Queens": [69.7, 76.6], "The Bronx": [86.7, 68.9], "Staten Island": [6.5, 64.8], "Long Island": [87.7, 91.4] } },
     day: { alt: "Map of the New York area by day from straight above, north up: the Hudson, Long Island Sound and the Atlantic in pale lavender, dense gray streets, and Interstate 495 in orange from Manhattan east along Long Island.", road: [94, 53.2, "left"], towns: { "Manhattan": [38.7, 57.2], "Brooklyn": [42.1, 64.2], "Queens": [54.6, 59.8], "The Bronx": [48.8, 49.6], "Staten Island": [25, 72.9], "Long Island": [66.7, 62.3], "Jersey City": [33.9, 60.8], "Hoboken": [34.8, 58.5], "Stamford": [75.9, 31.2] }, waters: { "Atlantic Ocean": [75, 75.5] }, areas: { "Westchester County": [55, 25.3], "Long Island Sound": [83.3, 36.8] } },
   },
   boston: {

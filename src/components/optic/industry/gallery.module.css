@@ -30,13 +30,40 @@
 
 .gallery {
   position: relative;
-  margin-top: clamp(1.5rem, 1rem + 2vw, 3rem);
+  margin-top: clamp(1rem, 0.5rem + 1.7vw, 2rem);
+}
+/* All of them as one run of names, in the order the prints hang. */
+.gallery .names {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 clamp(1.15rem, 0.8rem + 1.3vw, 2.25rem);
+  margin-block: 0;
+  padding: 0;
+  list-style: none;
+}
+.names a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--ink-2);
+  font-size: clamp(1.125rem, 0.9rem + 0.7vw, 1.5rem);
+  font-weight: 490;
+  letter-spacing: -0.03em;
+  text-decoration: underline transparent 1px;
+  text-underline-offset: 0.26em;
+  transition:
+    color var(--m-micro) var(--e-fade),
+    text-decoration-color var(--m-micro) var(--e-fade);
+}
+.names a:is(:hover, :focus-visible) {
+  color: var(--ink);
+  text-decoration-color: currentColor;
 }
 .gallery .row {
   --side: max(var(--edge), (100% - var(--wide)) / 2);
   display: flex;
-  gap: clamp(0.9rem, 0.5rem + 1.6vw, 2rem);
-  margin: 0;
+  gap: clamp(0.8rem, 0.5rem + 1.1vw, 1.5rem);
+  margin: clamp(0.75rem, 0.4rem + 1.1vw, 1.5rem) 0 0;
   padding: 0 var(--side) 1.5rem;
   list-style: none;
   overflow-x: auto;
@@ -53,8 +80,9 @@
   scroll-snap-align: start;
 }
 .row a {
+  position: relative;
   display: block;
-  width: clamp(16.5rem, 11rem + 17vw, 27rem);
+  width: clamp(16.5rem, 8.4rem + 14.4vw, 25rem);
 }
 .print {
   display: block;
@@ -66,6 +94,7 @@
     0 0 0 1px rgb(30 28 70 / 0.05),
     0 1px 2px rgb(30 28 70 / 0.16),
     0 22px 34px -22px rgb(40 38 96 / 0.5);
+  transition: opacity 420ms var(--e-fade);
 }
 .print img {
   display: block;
@@ -74,16 +103,32 @@
   object-fit: cover;
   transition: transform 1200ms var(--e-settle);
 }
-.row a:hover .print img {
+.row a:hover .print img,
+.row li[data-on] .print img {
   transform: scale(1.03);
 }
+/* While one name is pointed at, the other prints step back. */
+.row[data-held] li:not([data-on]) .print {
+  opacity: 0.34;
+}
+/* The name stands in the bare head of the picture, in the ink its light allows. */
 .name {
-  display: block;
-  margin-top: 1.1rem;
-  font-size: clamp(1.5rem, 1.2rem + 1vw, 2.125rem);
+  position: absolute;
+  inset: 0 0 auto;
+  padding: 1.15rem 1.25rem 0;
+  color: #f7f6fb;
+  font-size: clamp(1.375rem, 1.05rem + 0.75vw, 1.875rem);
   font-weight: 490;
   line-height: 1.05;
-  letter-spacing: -0.036em;
+  letter-spacing: -0.034em;
+  text-wrap: balance;
+  transition: opacity 420ms var(--e-fade);
+}
+.row li[data-light="morning"] .name {
+  color: #111118;
+}
+.row[data-held] li:not([data-on]) .name {
+  opacity: 0;
 }
 .keys {
   display: none;
@@ -148,6 +193,8 @@
   }
 }
 @media (prefers-reduced-motion: reduce) {
+  .print,
+  .name,
   .print img {
     transition: none;
   }

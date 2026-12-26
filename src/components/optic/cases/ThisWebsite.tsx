@@ -8,19 +8,17 @@ import { Capture, Next, Words, cx, plan, type Cut } from "./parts";
 import s from "./thiswebsite.module.css";
 
 /*
- * /work/this-website. The site under its own sky, then what a buyer would
- * want of their own: the portal a client signs in to, and an inquiry that
- * cannot get lost. The count of live pages is worked out by the registry
+ * /work/this-website. What a visitor never sees of a site, under its own sky:
+ * a decision a client has to approve, then the portal it waits in, and an
+ * inquiry that cannot get lost. The count of live pages is worked out by the registry
  * when the page is built.
  */
 
-const own = (name: string, alt: string, at: Cut["at"]): Cut => {
-  const hand = name.endsWith("-mobile");
-  return { src: `/work/this-website/${name}.webp`, alt, w: hand ? 1170 : 2880, h: hand ? 1992 : 1800, at };
-};
+/** A part of the public portal demo, taken at more than double density. */
+const portal = (name: string, w: number, h: number, alt: string): Cut => ({ src: `/work/this-website/portal-${name}.webp`, w, h, alt });
 
-const HOME = "The home page of this website: its headline, a start button and the first lines of an agent’s run beneath it";
-const PORTAL = "The client portal on demo data: a list of decisions waiting for a client and one of them open, with the reason it matters and a button to approve it";
+const DECISION = "The client portal on demo data: a list of decisions waiting for a client and one of them open, with its three dates, who prepared it, when it is due and a button to approve it";
+const OVERVIEW = "The overview of the client portal on demo data: what is moving, how many decisions wait, and the next 14 days with each decision on its day";
 
 export function ThisWebsite({ item }: { item: WorkItem }) {
   const kinds = [
@@ -41,8 +39,10 @@ export function ThisWebsite({ item }: { item: WorkItem }) {
           size={o.display}
           lead="The site you are reading and the system behind it: where an inquiry goes, who approves a proposal, and the portal where a client follows the work."
           note="Internal build, made for our own use. Ongoing."
-        />
-        <Capture first className={s.home} wide={own("home-desktop", HOME, [0, 0, 2880, 1640])} hand={own("home-mobile", HOME, [0, 0, 1170, 1410])} />
+        >
+          <p className={cx(o.small, s.demo)}>The pictures show the public demo of the portal, on data made up for it.</p>
+        </Words>
+        <Capture first className={s.sheet} wide={portal("decision-desktop", 2688, 1080, DECISION)} hand={portal("decision-mobile", 1200, 1194, DECISION)} />
       </Room>
 
       <Room bleed className={s.portal} aria-labelledby="portal-title">
@@ -50,9 +50,9 @@ export function ThisWebsite({ item }: { item: WorkItem }) {
           <h2 id="portal-title" className={o.headline}>
             A client opens one place and sees what waits
           </h2>
-          <p className={o.lede}>Each account sees only its own company, and the server enforces it. This is the public demo, on data made up for it.</p>
+          <p className={o.lede}>Each account sees only its own company, and the server enforces it.</p>
         </div>
-        <Capture className={s.approvals} wide={own("portal-approvals-desktop", PORTAL, [560, 130, 2320, 1500])} hand={own("portal-approvals-mobile", PORTAL, [0, 196, 1170, 1590])} />
+        <Capture className={s.sheet} wide={portal("overview-desktop", 2832, 1673, OVERVIEW)} hand={portal("overview-mobile", 1170, 1854, OVERVIEW)} />
       </Room>
 
       <Room ground="porcelain" aria-labelledby="brief-title">

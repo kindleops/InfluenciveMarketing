@@ -8,6 +8,13 @@
   padding-bottom: 0;
 }
 
+/* Beside the manuscript the title stands in three lines: who, what they know, for whom. */
+@media (min-width: 70em) {
+  .way.way h1 {
+    max-width: 7.2em;
+  }
+}
+
 /* ---- One headline under six names ----------------------------------------- */
 .top {
   display: grid;

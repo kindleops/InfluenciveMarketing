@@ -7,7 +7,9 @@ import s from "./website.module.css";
  * search across every property (central reservations). The guest narrows
  * the destination, the results narrow with it (each hotel's price for the
  * dates stays as it was), and one room is held without leaving the group's
- * site. Vellamy Hotels & Resorts and its properties are fictional.
+ * site. The hotels are their photographs, edge to edge, and the hold comes
+ * to rest on the room it holds. Vellamy Hotels & Resorts and its properties
+ * are fictional.
  */
 
 const P = "/stage3/hospitality/";
@@ -26,7 +28,7 @@ const HOTELS = [
   { name: "Sea Myrtle Hall", place: "Kiawah Island, South Carolina", src: "/industry-hub/hospitality/porch-800.webp", alt: "The porch at Sea Myrtle Hall at dusk: white columns, a blue ceiling and lanterns lit over the marsh.", total: 1224 },
 ];
 
-function Img({ name, src, alt }: { name?: string; src?: string; alt: string }) {
+function Img({ name, src, alt, large }: { name?: string; src?: string; alt: string; large?: boolean }) {
   if (src)
     return (
       <picture>
@@ -35,7 +37,7 @@ function Img({ name, src, alt }: { name?: string; src?: string; alt: string }) {
     );
   return (
     <picture>
-      <source type="image/avif" srcSet={`${P}${name}-1200.avif`} />
+      <source type="image/avif" srcSet={`${P}${name}-1200.avif 1200w, ${P}${name}-2400.avif 2400w`} sizes={large ? "(min-width: 75em) 52rem, (min-width: 43.75em) 45rem, 24rem" : "30rem"} />
       <img src={`${P}${name}.jpg`} alt={alt} width={1200} height={675} loading="lazy" decoding="async" />
     </picture>
   );
@@ -102,10 +104,8 @@ export function Website() {
         </p>
         <ul className={s.cards} role="list">
           {HOTELS.map((h) => (
-            <li key={h.name} className={`${s.card} ${h.pick ? m.mark : ""}`} data-pick={h.pick ? "" : undefined} style={h.pick ? at(2050, 300, { "--mark-line-from": "rgb(29 36 32 / 0.12)" }) : undefined}>
-              <span className={s.cardImg}>
-                <Img name={h.img} src={h.src} alt={h.alt} />
-              </span>
+            <li key={h.name} className={s.card} data-pick={h.pick ? "" : undefined}>
+              <Img name={h.img} src={h.src} alt={h.alt} large={h.pick} />
               <span className={s.cardBody}>
                 <span className={s.cardName}>{h.name}</span>
                 <span className={s.cardPlace}>{h.place}</span>

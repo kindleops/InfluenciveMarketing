@@ -11,13 +11,14 @@ const schedule = {
   src: `${dir}floor-schedule.webp`,
   w: 1876,
   h: 936,
-  alt: "The workforce floor in AGNTEI: eight agents by department, each with a name, a position and the time its next piece of work starts.",
+  alt: "The workforce floor in AGNTEI: the agents of a group of companies, each with a name, a position and the time its next piece of work starts.",
   opens: `${dir}workforce-floor-desktop.webp`,
 };
 
-/** Eight agents by department, and when each one starts next. */
-export const SCHEDULE: Cut = schedule;
-/** The same without the column of departments, for a narrower place. */
+/* Both parts leave out the column of departments, whose first name the product itself shortens. */
+/** Seven agents and when each one starts next. */
+export const SCHEDULE: Cut = { ...schedule, at: [306, 0, 1570, 783] };
+/** All eight, for a narrower place. */
 export const SCHEDULE_NARROW: Cut = { ...schedule, at: [306, 0, 1570, 936] };
 /** One team, from the product's own phone screen. The panel goes on below the picture. */
 export const TEAM: Cut = {

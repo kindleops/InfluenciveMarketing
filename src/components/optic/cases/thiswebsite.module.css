@@ -1,21 +1,29 @@
-/* ---- The opening: the site, under its own sky ----------------------------------- */
+/* ---- The opening: a decision, under the site's own sky ---------------------------- */
 .page .open {
   overflow: clip;
   padding-top: calc(var(--header-h) + clamp(0.75rem, 0.4rem + 1vw, 1.75rem));
 }
-.home {
+/* A picture of the portal: it stands on the lower edge of its room. */
+.sheet {
   z-index: 1;
-  margin-top: clamp(2rem, 1.2rem + 2.6vw, 4rem);
   margin-inline: auto;
   border-radius: 20px 20px 0 0;
   box-shadow:
     0 0 0 1px rgb(222 212 252 / 0.28),
     0 60px 140px -30px rgb(8 8 24 / 0.8);
 }
+/* What the pictures are stands right above the first of them. */
+.words .demo {
+  margin-top: 1.25rem;
+  color: var(--ink-2);
+}
+.open .sheet {
+  margin-top: clamp(1.75rem, 1.2rem + 1.4vw, 2.75rem);
+}
 @media (min-width: 53.75em) {
   .words {
     display: grid !important;
-    grid-template-rows: auto 1fr;
+    grid-template-rows: auto auto 1fr;
     grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
     column-gap: var(--gap);
   }
@@ -24,17 +32,20 @@
   }
   .words.words > div {
     grid-column: 2;
-    grid-row: 1 / span 2;
+    grid-row: 1 / span 3;
     align-self: end;
   }
-  .home {
-    width: min(100% - 2 * var(--edge), 90rem);
+  .words .demo {
+    align-self: end;
+  }
+  .sheet {
+    width: min(100% - 2 * var(--edge), var(--wide));
   }
 }
 @media (max-width: 53.6875em) {
-  .page div.home {
+  .page div.sheet {
     width: calc(100% - 2 * var(--edge));
-    border-radius: 26px 26px 0 0;
+    border-radius: 20px 20px 0 0;
   }
 }
 
@@ -131,13 +142,6 @@
   }
   .portalWords > p {
     padding-top: 0.5rem;
-  }
-  .approvals {
-    --from: max(var(--edge), (100vw - var(--wide)) / 2);
-    width: calc(100vw - var(--from) + 9vw);
-    margin-left: var(--from);
-    border-radius: 16px 0 0 0;
-    box-shadow: 0 0 0 1px rgb(222 212 252 / 0.14);
   }
 }
 

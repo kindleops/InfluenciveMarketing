@@ -25,7 +25,7 @@ type Rect = [left: number, top: number, right: number, bottom: number];
 const touch = (a: Rect, b: Rect, air = 0) => a[0] < b[2] + air && b[0] < a[2] + air && a[1] < b[3] + air && b[1] < a[3] + air;
 
 export function leads(view: View, kind: "wide" | "tall", city: string, roadName: string): Lead[] {
-  const f = FRAMES[kind];
+  const f = { ...FRAMES[kind], ...(view.from !== undefined && { from: view.from }) };
   const px = (x: number) => (x / 100) * f.w;
   const py = (y: number) => (y / 100) * f.h;
   const all = Object.entries(view.towns)

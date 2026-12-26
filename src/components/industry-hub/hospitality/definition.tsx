@@ -55,6 +55,13 @@ export const hospitalityHub: IndustryHub = {
   offer: {
     title: "The whole offer, for hospitality.",
     lead: "Every service we sell, for hotels, restaurants, private clubs and luxury brands.",
+    picture: {
+      avif: "/stage3/hospitality/room-304-1200.avif 1200w, /stage3/hospitality/room-304-2400.avif 2400w",
+      src: "/stage3/hospitality/room-304.jpg",
+      alt: "A hotel room in evening light: a made bed with a green headboard, an armchair at a tall window and a fire laid in the hearth.",
+      w: 1600,
+      h: 900,
+    },
     groups: [
       {
         title: "The place, online",

@@ -120,7 +120,7 @@ export function ContentPage() {
       close={{ title: "Start with the question buyers ask most", lead: "Send us the question your sales team answers most often. We reply with who we would interview and what we would ask them.", sun: 40 }}
       opening={
         photo ? (
-          <Opening {...way} {...photo} />
+          <Opening {...way} {...photo} long className={s.way} />
         ) : (
           <FilmOpening {...way} light="morning" stage={false} className={s.opening}>
             <Proof />

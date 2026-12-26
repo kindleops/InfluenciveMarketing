@@ -30,7 +30,8 @@ export function WebAppsPage() {
       h1="Software your team owns long after it ships"
       lead="Portals, SaaS products and internal tools, built front end to back end, shipped in small reviewed changes, and handed over complete."
       aside={{ label: "The handover", href: "#handover" }}
-      still={{ ...photo, measure: 9 }}
+      /* The picture stands a little to the right, so that the painted 2 is clear of the title. */
+      still={{ ...photo, shift: 8, measure: 9 }}
       watch={{ title: "One change, on its way to your users", lead: "A pull request is checked, seen in a preview and shipped, and anyone on your team can follow it." }}
       demo={<WebAppDemo />}
       close={{ title: "Plan the first version with us", lead: "Tell us who will use it. We reply with the smallest version worth building first.", sun: 30 }}

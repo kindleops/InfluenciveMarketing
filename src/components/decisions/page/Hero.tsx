@@ -7,6 +7,9 @@ import { Button } from "@/components/ui/Button";
 import s from "./page.module.css";
 import { inTwo, keepWhole } from "./words";
 
+/** A title is one step smaller beside its picture when it is long, or when its last two words are: "professional services" stays on one line. */
+const small = (title: string) => title.length > 40 || title.split(" ").slice(-2).join(" ").length > 19;
+
 /*
  * The decision pages' opening: one sentence, a short paragraph and the way
  * in, beside a photograph of the page's object; then the film, in the next
@@ -53,7 +56,7 @@ export function Hero({
           id={id}
           className={s.opening}
           title={keepWhole(title)}
-          long={title.length > 40}
+          long={small(title)}
           measure={13}
           lead={first}
           trail={trail}

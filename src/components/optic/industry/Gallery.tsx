@@ -7,15 +7,23 @@ import o from "../optic.module.css";
 import g from "./gallery.module.css";
 
 /*
- * The industries as a row of large prints that runs off the edge. The row
- * scrolls by itself: a thumb, a trackpad, the arrow keys and Tab all move it
- * without script. The two buttons are for a mouse with one wheel.
+ * The industries twice: as one run of names, and as a row of large prints
+ * that runs off the edge, each with its name in the bare head of the
+ * picture. Pointing at a name brings its print to the front. The row scrolls
+ * by itself: a thumb, a trackpad, the arrow keys and Tab all move it without
+ * script. The two buttons are for a mouse with one wheel.
  */
-export type Print = { slug: string; name: string; still: string };
+export type Print = { slug: string; name: string; still: string; light: "night" | "morning" };
+
+const calm = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 export function Gallery({ prints }: { prints: Print[] }) {
   const row = useRef<HTMLUListElement>(null);
   const [end, setEnd] = useState<"start" | "end" | null>("start");
+  /** The print whose name is pointed at. */
+  const [held, setHeld] = useState<number | null>(null);
+  const wait = useRef<ReturnType<typeof setTimeout>>(undefined);
+  useEffect(() => () => clearTimeout(wait.current), []);
 
   const read = useCallback(() => {
     const r = row.current!;
@@ -39,17 +47,33 @@ export function Gallery({ prints }: { prints: Print[] }) {
       (r.children[0] as HTMLElement).offsetLeft;
     r.scrollBy({
       left: by * step * Math.max(1, Math.floor(r.clientWidth / step) - 1),
-      behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches
-        ? "auto"
-        : "smooth",
+      behavior: calm() ? "auto" : "smooth",
     });
+  };
+  const bring = (i: number | null) => {
+    clearTimeout(wait.current);
+    // Crossing the names on the way to something else moves nothing.
+    wait.current = setTimeout(() => {
+      setHeld(i);
+      const r = row.current!;
+      if (i !== null) r.scrollTo({ left: (r.children[i] as HTMLElement).offsetLeft - parseFloat(getComputedStyle(r).paddingLeft), behavior: calm() ? "auto" : "smooth" });
+    }, 140);
   };
 
   return (
     <div className={g.gallery}>
-      <ul ref={row} className={g.row} role="list" aria-label="Industries">
+      <ul className={`${o.wrap} ${g.names}`} role="list" aria-label="Every industry" onPointerLeave={(e) => e.pointerType === "mouse" && bring(null)}>
         {prints.map((p, i) => (
           <li key={p.slug}>
+            <Link href={`/industries/${p.slug}`} onPointerEnter={(e) => e.pointerType === "mouse" && bring(i)}>
+              {p.name}
+            </Link>
+          </li>
+        ))}
+      </ul>
+      <ul ref={row} className={g.row} role="list" aria-label="Every industry, in pictures" data-held={held !== null ? "" : undefined}>
+        {prints.map((p, i) => (
+          <li key={p.slug} data-light={p.light} data-on={held === i ? "" : undefined}>
             <Link href={`/industries/${p.slug}`}>
               <Still
                 still={p.still}

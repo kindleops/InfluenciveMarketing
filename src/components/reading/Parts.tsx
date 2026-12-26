@@ -64,13 +64,7 @@ export function Masthead({
         )}
         {note}
       </div>
-      {figure && (
-        <>
-          <div className={s.mastFigure}>{figure}</div>
-          {/* The figure is here to its end (see .mast in the styles). */}
-          <i className={s.arrived} hidden />
-        </>
-      )}
+      {figure && <div className={s.mastFigure}>{figure}</div>}
     </Room>
   );
 }

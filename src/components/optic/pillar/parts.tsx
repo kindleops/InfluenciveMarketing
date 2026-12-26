@@ -101,14 +101,14 @@ export function service(id: PillarId, slug: string, still: string, more: string)
 }
 export type Service = NonNullable<ReturnType<typeof service>>;
 
-/** One scene. The whole of it is the link. */
-export function Scene({ of, className, tall, words, ground }: { of: Service | undefined; className?: string; tall?: string; words?: string; ground?: "void" | "porcelain" }) {
+/** One scene. The whole of it is the link. `heading`: h2 where it stands before its room's own heading. */
+export function Scene({ of, className, tall, words, ground, heading: Heading = "h3" }: { of: Service | undefined; className?: string; tall?: string; words?: string; ground?: "void" | "porcelain"; heading?: "h2" | "h3" }) {
   if (!of) return null;
   return (
     <article className={[s.scene, className].filter(Boolean).join(" ")} data-ground={ground} data-bare={of.plate ? undefined : ""}>
       {of.plate && <Photograph plate={of.plate} tall={tall} className={s.photo} />}
       <div className={[s.words, words].filter(Boolean).join(" ")}>
-        <h3 className={o.headline}>{of.name}</h3>
+        <Heading className={o.headline}>{of.name}</Heading>
         <p className={o.lede}>{of.when}</p>
         <Link href={of.href} className={`${o.link} ${s.more}`}>
           {of.more}

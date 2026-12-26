@@ -2,12 +2,196 @@
  * An industry hub (IndustryHub.tsx): the few things that are its own. The
  * rooms, the type and the opening come from src/components/optic.
  */
-.opening h1 {
-  max-width: 14em;
+/* ---- The opening: the object of the trade, with the map laid over its foot ------ */
+.opening {
+  --ring: 0.0735;
+  isolation: isolate;
+  overflow: clip;
+  padding-block: calc(var(--header-h) + 0.35rem) var(--room-tight);
+}
+.words {
+  position: relative;
+}
+.words > p {
+  margin-top: 1rem;
+  max-width: 25em;
+}
+.actions {
+  margin-top: 1.5rem;
+}
+.scene {
+  position: relative;
+  z-index: -1;
+}
+.object {
+  position: absolute;
+  color: transparent;
+}
+.object,
+.object img {
+  display: block;
+}
+/* Until the picture is there, the same picture out of focus holds its place. */
+.object img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  background: var(--soft-wide, none) 50% 50% / cover no-repeat;
+}
+.work {
+  position: relative;
 }
 .note {
   margin-top: 1.25rem;
 }
+
+/*
+ * A phone: the words, then the lettering of the object down to the chooser,
+ * then the map. The object's row takes what the words leave of the first
+ * screen, so the map always begins on it.
+ */
+@media (max-width: 43.6875em) {
+  .opening[data-pictured] > .first {
+    display: grid;
+    grid-template: auto minmax(5.5rem, 1fr) / minmax(0, 1fr);
+    min-height: calc(35.6rem - var(--header-h));
+  }
+  /* Above its own row the picture falls away behind the words, under it behind the chooser. */
+  .scene {
+    --under: 3.1rem;
+    margin-block: -1.6rem calc(var(--under) * -1);
+    overflow: hidden;
+    mask-image: linear-gradient(transparent 0.3rem, #000 2.9rem, #000 calc(100% - var(--under) - 0.35rem), rgb(0 0 0 / 0.4) calc(100% - 1.9rem), transparent calc(100% - 0.3rem));
+  }
+  .object {
+    inset: auto 0 0;
+    aspect-ratio: 5 / 6;
+    /* The last line of the lettering stands just above the chooser. */
+    translate: 0 calc(22.4% - var(--under));
+  }
+  .object img {
+    background-image: var(--soft-tall, none);
+  }
+}
+/* The narrowest phones have five lines more to read: they are set closer. */
+@media (max-width: 23.75em) {
+  .words > p {
+    margin-top: 0.8rem;
+    font-size: 1.0625rem;
+    line-height: 1.42;
+  }
+  .actions {
+    row-gap: 0.4rem;
+    margin-top: 1.1rem;
+  }
+}
+@media (max-width: 40em) {
+  .work {
+    width: calc(100% - 1rem);
+  }
+  .note {
+    padding-inline: 0.8rem;
+  }
+}
+
+/* An upright tablet: the words over the full width, the object at the right under them. */
+@media (min-width: 43.75em) and (max-width: 59.9375em) {
+  .words h1 {
+    max-width: 11em;
+    font-size: min(8.2vw, 4.25rem);
+  }
+  .words > p {
+    max-width: 33em;
+    font-size: 1.1875rem;
+  }
+  .scene {
+    --w: 112vw;
+    height: calc(var(--w) * 0.385);
+  }
+  .object {
+    top: calc(var(--w) * -1 * var(--ring) + 0.5rem);
+    right: 0;
+    width: var(--w);
+    aspect-ratio: 5 / 3;
+    mask-image: linear-gradient(transparent, #000 13%, #000 74%, transparent 92%);
+  }
+}
+
+/* From a tablet on its side: the words in the quiet part of the picture, the map over its foot. */
+@media (min-width: 60em) {
+  .opening[data-pictured] {
+    /* Where the map begins; the object is as large as the room above it allows. */
+    --head: clamp(28rem, 62svh, 54rem);
+    --w: min(88vw, (var(--head) - 4.25rem) / 0.379);
+    padding-top: 0;
+  }
+  .opening[data-pictured] .words {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    min-height: var(--head);
+    padding-block: calc(var(--header-h) + 0.75rem) 2rem;
+  }
+  .words h1 {
+    max-width: 7.6em;
+    font-size: min(var(--t-display) * 0.8, 8.1svh);
+    font-weight: 480;
+    line-height: 0.98;
+    letter-spacing: -0.047em;
+  }
+  .words > p {
+    margin-top: clamp(1rem, 2.4svh, 1.6rem);
+    max-width: min(38vw, 29em);
+    font-size: clamp(1.0625rem, 0.72rem + 0.55vw, 1.25rem);
+  }
+  .actions {
+    margin-top: clamp(1.25rem, 3svh, 2rem);
+  }
+  .scene {
+    position: absolute;
+    inset: 0 0 auto;
+    height: calc(var(--w) * 0.6);
+    overflow: hidden;
+  }
+  /* The menu stands on the picture, so its upper edge falls away. */
+  .scene::before {
+    content: "";
+    position: absolute;
+    z-index: 1;
+    inset: 0 0 auto;
+    height: calc(var(--header-h) * 1.8);
+    background: linear-gradient(rgb(8 8 11 / 0.86), rgb(8 8 11 / 0.5) 52%, transparent);
+    pointer-events: none;
+  }
+  .object {
+    top: calc(var(--w) * -1 * var(--ring) + 2.9rem);
+    right: calc(var(--w) * -0.03);
+    width: var(--w);
+    aspect-ratio: 5 / 3;
+    mask-image: linear-gradient(#000 70%, transparent 96%);
+  }
+}
+
+/* The lights come up once, over a picture that is already there. */
+@media (prefers-reduced-motion: no-preference) {
+  .object img {
+    transform-origin: 66% 52%;
+    animation: settle 1.9s var(--e-settle) both;
+  }
+}
+@keyframes settle {
+  from {
+    transform: scale(1.03);
+  }
+}
+@media (forced-colors: active) {
+  .opening {
+    forced-color-adjust: none;
+  }
+}
+
+/* ---- The heads of the rooms ------------------------------------------------- */
 .head {
   display: grid;
   gap: 1rem;
@@ -96,36 +280,39 @@
     translate: 0 14px;
   }
 }
-/* The industry's photograph, at the head of the offer: beside the words where there is room, under them on a phone. */
-.lit {
-  /* The picture lies behind the words and before the room's own ground. */
+/* From inside the industry, at the head of the offer: the whole width, and the first words on its floor. */
+.inside {
   isolation: isolate;
   overflow: clip;
+  padding-top: 0;
 }
-.key {
-  grid-column: 1 / -1;
-  width: calc(100% + 2 * var(--edge));
-  max-width: none;
-  aspect-ratio: 5 / 6;
-  margin-inline: calc(var(--edge) * -1);
-}
-.key,
-.key img {
+.view {
+  position: relative;
+  z-index: -1;
   display: block;
+  height: clamp(25rem, 118vw, 36rem);
+  mask-image: linear-gradient(#000 52%, transparent);
 }
-.key img {
+.view img {
+  display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: 63% 50%;
+}
+.inside .head {
+  margin-top: -5.5rem;
 }
 @media (min-width: 43.75em) {
-  .key {
-    aspect-ratio: 1 / 1;
+  .view {
+    height: min(56.25vw, 92svh, 60rem);
+    mask-image: linear-gradient(#000 46%, transparent 98%);
   }
-}
-@media (max-width: 40em) {
-  .note {
-    padding-inline: 0.8rem;
+  .view img {
+    object-position: 50% 60%;
+  }
+  .inside .head {
+    margin-top: clamp(-13rem, -13vw, -7rem);
   }
 }
 @media (min-width: 40em) {
@@ -151,38 +338,6 @@
   .group ul {
     grid-area: 1 / 2 / span 3;
     margin: -0.35rem 0 0;
-  }
-}
-@media (min-width: 70em) {
-  .lit {
-    --high: clamp(38rem, 94svh, 60rem);
-  }
-  .lit .head {
-    grid-template-columns: minmax(0, 1fr);
-    align-content: center;
-    min-height: calc(var(--high) - 2 * var(--room-tight));
-  }
-  .lit .head h2 {
-    max-width: 36vw;
-  }
-  .lit .head p {
-    max-width: min(27vw, 23rem);
-  }
-  /* On a wide screen the picture begins where the words do, so its quiet part stays under them. */
-  .key {
-    position: absolute;
-    inset: 0 0 auto max(0px, (100% - var(--wide)) / 2 - var(--edge));
-    z-index: -1;
-    width: auto;
-    aspect-ratio: auto;
-    height: var(--high);
-    margin: 0;
-    mask-image: linear-gradient(#000 80%, transparent);
-  }
-  .key img {
-    width: auto;
-    min-width: 100%;
-    object-position: 100% 50%;
   }
 }
 @media (prefers-reduced-motion: reduce) {

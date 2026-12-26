@@ -1,6 +1,6 @@
 import Link from "next/link";
 import type { CSSProperties } from "react";
-import { FilmOpening } from "@/components/optic/FilmOpening";
+import { Button } from "@/components/ui/Button";
 import { Close, Onward, Optic, Questions, Room } from "@/components/optic/Optic";
 import { Still } from "@/components/optic/Opening";
 import { Dock } from "@/components/optic/industry/Dock";
@@ -15,14 +15,15 @@ import s from "./hub.module.css";
 /*
  * An industry hub page: the company's whole offer for one industry.
  *
- *  1. The way in, and the service map under it: each service shown at work in
- *     a business of the industry.
+ *  1. The industry's photograph with the title in its quiet part, and the
+ *     service map laid over its foot: each service shown at work in a
+ *     business of the industry.
  *  2. How the services connect, through the industry's own artefact at life
  *     size.
- *  3. The offer, headed by the industry's photograph: an index in large type,
- *     every published service under the stage of the customer's year it
- *     serves, each linking on and pointing back to the moment of the map
- *     that shows it (./OfferCard.tsx).
+ *  3. The offer, headed by a picture from inside the industry: an index in
+ *     large type, every published service under the stage of the customer's
+ *     year it serves, each linking on and pointing back to the moment of the
+ *     map that shows it (./OfferCard.tsx).
  *  4. Questions, the links the page owes, and the close.
  *
  * Everything industry-specific comes from the definition (./types.ts).
@@ -57,10 +58,33 @@ export function IndustryHubPage({ def, path, faqs, onward }: Props) {
 
   return (
     <Optic className={def.className}>
-      <FilmOpening title={def.title} lead={def.lead} href={start} aside={{ label: "Every service", href: "#offer" }} stage={false} className={s.opening}>
-        <ServiceMap moments={moments} label={`Services for ${def.label.toLowerCase()}`} />
-        <p className={`${o.fine} ${s.note}`}>{def.note}</p>
-      </FilmOpening>
+      <section className={`${o.room} ${s.opening}`} data-ground="void" data-pictured={photo ? "" : undefined} aria-labelledby="page-title">
+        <div className={s.first}>
+          <div className={`${o.wrap} ${s.words}`}>
+            <h1 id="page-title" className={o.headline}>
+              {def.title.join(" ")}
+            </h1>
+            <p className={o.lede}>{def.lead}</p>
+            <div className={`${o.actions} ${s.actions}`}>
+              <Button href={start} size="lg" arrow>
+                Start a project
+              </Button>
+              <a href="#offer" className={o.link}>
+                Every service
+              </a>
+            </div>
+          </div>
+          {photo && (
+            <div className={s.scene}>
+              <Still still={photo.still} alt={photo.alt} soft={photo.soft} tall="(max-width: 43.6875em)" first className={s.object} />
+            </div>
+          )}
+        </div>
+        <div className={`${o.wrap} ${s.work}`}>
+          <ServiceMap moments={moments} label={`Services for ${def.label.toLowerCase()}`} />
+          <p className={`${o.fine} ${s.note}`}>{def.note}</p>
+        </div>
+      </section>
 
       <Room id="connect" ground="porcelain" tight aria-labelledby="connect-title">
         <div className={o.wrap}>
@@ -74,7 +98,13 @@ export function IndustryHubPage({ def, path, faqs, onward }: Props) {
         </div>
       </Room>
 
-      <Room id="offer" tight className={photo ? s.lit : undefined} aria-labelledby="offer-title">
+      <Room id="offer" tight className={def.offer.picture ? s.inside : undefined} aria-labelledby="offer-title">
+        {def.offer.picture && (
+          <picture className={s.view}>
+            <source type="image/avif" srcSet={def.offer.picture.avif} sizes="100vw" />
+            <img src={def.offer.picture.src} alt={def.offer.picture.alt} width={def.offer.picture.w} height={def.offer.picture.h} loading="lazy" decoding="async" />
+          </picture>
+        )}
         <div className={o.wrap}>
           <OfferCard where={where}>
             <header className={s.head}>
@@ -82,7 +112,6 @@ export function IndustryHubPage({ def, path, faqs, onward }: Props) {
                 {def.offer.title}
               </h2>
               <p className={o.lede}>{def.offer.lead}</p>
-              {photo && <Still still={photo.still} alt={photo.alt} className={s.key} />}
             </header>
             {offer.map((g, i) => (
               <div key={g.title} className={s.group} style={{ "--i": i } as CSSProperties}>

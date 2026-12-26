@@ -16,11 +16,11 @@ export function GrowPage() {
     <>
       <PillarLd id="grow" />
       <Optic>
-        <Way id="grow" still="grow-lens" alt="The lens of a lighthouse, close: rings of glass prisms in a brass frame with a warm lamp behind them. Engraved around the frame: found, chose, stayed, returned." note="Found, chose, stayed, returned: engraved around the lens, the way a customer takes." />
+        <Way id="grow" still="grow-lens" alt="The lens of a lighthouse, close: rings of glass prisms in a brass frame with a warm lamp behind them. Engraved around the frame: found, chose, stayed, returned." />
 
         <Room bleed id="services" aria-labelledby="services-title">
           <div className={s.first}>
-            <Scene of={service("grow", "seo", "seo-drawer", "How we do SEO")} className={s.drawer} />
+            <Scene of={service("grow", "seo", "seo-drawer", "How we do SEO")} className={s.drawer} heading="h2" />
             <h2 id="services-title" className={`${o.title} ${s.head}`}>
               Grow services, and when to choose each
             </h2>

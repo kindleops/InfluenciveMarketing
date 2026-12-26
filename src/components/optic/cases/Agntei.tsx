@@ -4,15 +4,14 @@ import { Close, Optic, Room } from "../Optic";
 import o from "../optic.module.css";
 import { Looking, LookAll } from "./Looking";
 import { Matrix } from "./Matrix";
-import { SCHEDULE, TASK_COLUMN, TEAM } from "./agntei-shots";
+import { SCHEDULE_NARROW, TASK_COLUMN, TEAM } from "./agntei-shots";
 import { Built, Capture, Does, Next, Stands, Words, cx, inOrder, plan } from "./parts";
 import s from "./agntei.module.css";
 
 /*
- * /work/agntei. Black, with the product's one amber: the floor the agents
- * work on, the state of each, and what each provider can be stopped from
- * doing. The agents, the matrix and the five lines of a task are typed from
- * the captures.
+ * /work/agntei. Black, with the product's one amber: who is at work and who
+ * waits, and what each provider can be stopped from doing. The agents, the
+ * matrix and the five lines of a task are typed from the captures.
  */
 
 const TASK = [
@@ -23,16 +22,20 @@ const TASK = [
   ["Approval", "Not yet"],
 ];
 
-/* The agents as the World Builder screen lists them, in its order. */
-const AGENTS = [
-  ["Atlas", "Chief of Staff", "Idle"],
-  ["Maven", "Project Lead", "Idle"],
-  ["Forge", "Engineer", "Queued"],
-  ["Nova", "Engineer", "Implementing"],
-  ["Iris", "Designer", "Queued"],
-  ["Scout", "Researcher", "Queued"],
-  ["Sentry", "QA and Security", "Waiting"],
-  ["Quinn", "Finance Analyst", "Idle"],
+/*
+ * The agents as the World Builder screen shows them, the one at work first.
+ * Sentry waits for the focus styles, which are queued with Iris. The number
+ * is the place of the portrait in its picture.
+ */
+const AGENTS: [name: string, role: string, state: string, face: number][] = [
+  ["Nova", "Engineer", "Implementing", 3],
+  ["Sentry", "QA and Security", "Waiting for Iris", 6],
+  ["Iris", "Designer", "Queued", 4],
+  ["Forge", "Engineer", "Queued", 2],
+  ["Scout", "Researcher", "Queued", 5],
+  ["Atlas", "Chief of Staff", "Idle", 0],
+  ["Maven", "Project Lead", "Idle", 1],
+  ["Quinn", "Finance Analyst", "Idle", 7],
 ];
 
 export function Agntei({ item }: { item: WorkItem }) {
@@ -48,31 +51,36 @@ export function Agntei({ item }: { item: WorkItem }) {
             note="Own product, in development and used internally. Not offered publicly yet."
           />
           <div className={o.wrap}>
-            <Capture first framed className={s.floor} wide={SCHEDULE} hand={TEAM} />
-          </div>
-        </Room>
-
-        <Room tight className={s.agents} aria-labelledby="agents-title">
-          <div className={o.wrap}>
-            <div className={s.agentsWords}>
-              <h2 id="agents-title" className={o.headline}>
-                Every agent has a name, a role and a state
-              </h2>
-              <div>
-                <p className={o.lede}>The role comes from a template that lists what an agent can and cannot do. The state comes from its recorded activity.</p>
-                <LookAll first="/work/agntei/agntei-world-desktop.webp">See the screen</LookAll>
-              </div>
-            </div>
-            <ul className={s.eight} role="list">
-              {AGENTS.map(([name, role, state], i) => (
+            <ul className={s.board} role="list" aria-label="The eight agents and what each is doing">
+              {AGENTS.map(([name, role, state, face]) => (
                 <li key={name} data-working={state === "Implementing" ? "" : undefined}>
-                  <span className={s.face} style={{ "--i": i } as CSSProperties} aria-hidden="true" />
-                  <h3 className={o.title}>{name}</h3>
-                  <p>{role}</p>
-                  <p className={s.state}>{state}</p>
+                  <div className={s.who}>
+                    <span className={s.face} style={{ "--i": face } as CSSProperties} aria-hidden="true" />
+                    <b>{name}</b> <span>{role}</span>
+                  </div>
+                  <p>{state}</p>
                 </li>
               ))}
             </ul>
+            <div className={s.boardWords}>
+              <h2 className={o.title}>Every agent has a name, a role and a state</h2>
+              <div>
+                <p className={o.body}>The role comes from a template that lists what an agent can and cannot do. The state comes from its recorded activity.</p>
+                <LookAll first="/work/agntei/agntei-world-desktop.webp">See the screen</LookAll>
+              </div>
+            </div>
+          </div>
+        </Room>
+
+        <Room tight className={s.seats} aria-labelledby="seats-title">
+          <div className={o.wrap}>
+            <div className={s.seatsWords}>
+              <h2 id="seats-title" className={o.headline}>
+                Each one holds a seat in a company and a team
+              </h2>
+              <p className={o.lede}>A team says who plans, who builds and who reviews. The floor shows when each one starts next.</p>
+            </div>
+            <Capture framed className={s.floor} wide={SCHEDULE_NARROW} hand={TEAM} />
           </div>
         </Room>
 

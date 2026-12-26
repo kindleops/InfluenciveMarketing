@@ -1,14 +1,21 @@
-/* A hotel group's own site: warm paper, deep green, the house serif for the name. */
+/*
+ * A hotel group's own site, at night: the deep green of its key tassels, the
+ * house serif for the names, and the hotels as photographs that run to the
+ * edges of the window.
+ */
 .site {
-  --wm-ink: #1d2420;
-  --wm-soft: #5a615c;
-  --wm-green: #24392f;
-  --wm-line: rgb(29 36 32 / 0.12);
+  --wm-ground: #0f1813;
+  --wm-ink: #f4f4f8;
+  --wm-soft: rgb(244 244 248 / 0.74);
+  --wm-green: #1f3a2f;
+  --wm-paper: #f7f7fb;
+  --wm-dark: #15201b;
+  --wm-line: rgb(21 32 27 / 0.13);
   position: absolute;
   inset: 0;
   display: grid;
   grid-template-rows: auto auto minmax(0, 1fr);
-  background: #f2f2f7;
+  background: var(--wm-ground);
   color: var(--wm-ink);
   font-family: var(--font-sans);
 }
@@ -16,19 +23,31 @@
   display: flex;
   align-items: center;
   gap: 24px;
-  height: 50px;
+  height: 56px;
   padding: 0 22px;
-  border-bottom: 1px solid var(--wm-line);
 }
 .brand {
-  font-family: var(--hub-serif), "Times New Roman", serif;
-  font-size: 1.3rem;
   margin-right: auto;
+  font-family: var(--hub-serif), "Times New Roman", serif;
+  font-size: 1.6rem;
+  letter-spacing: -0.005em;
   white-space: nowrap;
 }
-.brand span { font-size: 0.95rem; color: var(--wm-soft); }
-.menu { display: flex; gap: 20px; font-size: 0.8125rem; color: var(--wm-soft); white-space: nowrap; }
-.signin { font-size: 0.8125rem; color: var(--wm-green); }
+.brand span {
+  margin-left: 2px;
+  color: var(--wm-soft);
+  font-size: 1rem;
+}
+.menu {
+  display: flex;
+  gap: 22px;
+  color: var(--wm-soft);
+  font-size: 0.8125rem;
+  white-space: nowrap;
+}
+.signin {
+  font-size: 0.8125rem;
+}
 
 /* ---- The search -------------------------------------------------------- */
 .search {
@@ -37,38 +56,53 @@
   display: grid;
   grid-template-columns: 1.1fr 1.4fr 0.8fr auto;
   align-items: stretch;
-  margin: 16px 22px 0;
-  border: 1px solid var(--wm-line);
-  border-radius: 10px;
-  background: #fcfcff;
-  box-shadow: 0 10px 24px -18px rgb(20 24 20 / 0.35);
+  margin: 2px 22px 0;
+  border-radius: 12px;
+  background: var(--wm-paper);
+  color: var(--wm-dark);
 }
 .field {
   display: flex;
   flex-direction: column;
   justify-content: center;
   gap: 1px;
-  padding: 8px 14px;
   min-width: 0;
+  padding: 9px 16px;
 }
-.field + .field { border-left: 1px solid var(--wm-line); }
-.label { font-size: 0.8125rem; color: var(--wm-soft); }
-.value { display: grid; font-size: 0.875rem; font-weight: 500; white-space: nowrap; }
-.value > *, .count > *, .resultsHead > span:first-child > * { grid-area: 1 / 1; }
+.field + .field {
+  border-left: 1px solid var(--wm-line);
+}
+.label {
+  color: rgb(21 32 27 / 0.68);
+  font-size: 0.8125rem;
+}
+.value {
+  display: grid;
+  font-size: 0.875rem;
+  font-weight: 540;
+  white-space: nowrap;
+}
+.value > *,
+.count > *,
+.resultsHead > span:first-child > * {
+  grid-area: 1 / 1;
+}
 .go {
   display: flex;
   align-items: center;
   gap: 5px;
   margin: 6px;
-  padding: 0 16px;
-  border-radius: 7px;
+  padding: 0 18px;
+  border-radius: 8px;
   background: var(--wm-green);
   color: #fff;
-  font-size: 0.8125rem;
-  font-weight: 500;
+  font-size: 0.875rem;
+  font-weight: 520;
   white-space: nowrap;
 }
-.count { display: inline-grid; }
+.count {
+  display: inline-grid;
+}
 
 /* The destination list: open between the click on the field and the choice. */
 .regions {
@@ -77,9 +111,9 @@
   left: 0;
   width: 248px;
   padding: 6px;
-  border-radius: 10px;
+  border-radius: 12px;
   background: #fff;
-  box-shadow: 0 18px 40px -18px rgb(20 24 20 / 0.45), 0 0 0 1px rgb(29 36 32 / 0.08);
+  box-shadow: 0 24px 50px -16px rgb(4 10 7 / 0.6);
   opacity: 0;
   animation: menu 760ms var(--at) both cubic-bezier(0.2, 0.7, 0.2, 1);
 }
@@ -92,134 +126,330 @@
   display: flex;
   justify-content: space-between;
   padding: 7px 10px;
-  border-radius: 6px;
+  border-radius: 7px;
   font-size: 0.8125rem;
 }
-.region span { color: var(--wm-soft); font-variant-numeric: tabular-nums; }
-.region[data-pick] { background: rgb(36 57 47 / 0.1); }
+.region span {
+  color: rgb(21 32 27 / 0.68);
+  font-variant-numeric: tabular-nums;
+}
+.region[data-pick] {
+  background: rgb(31 58 47 / 0.1);
+}
 
-/* ---- The results ------------------------------------------------------- */
+/* ---- The hotels -------------------------------------------------------- */
 .results {
   display: flex;
   flex-direction: column;
   min-height: 0;
-  padding: 14px 22px 0;
 }
 .resultsHead {
   display: flex;
   justify-content: space-between;
   gap: 12px;
+  padding: 11px 24px 12px;
   font-size: 0.8125rem;
-  font-weight: 600;
+  font-weight: 540;
 }
-.resultsHead > span:first-child { display: grid; }
-.sort { font-weight: 400; color: var(--wm-soft); }
-.cards {
+.resultsHead > span:first-child {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 14px;
-  margin: 10px 0 0;
+}
+.sort {
+  color: var(--wm-soft);
+  font-weight: 400;
+}
+/* The hotel that is chosen has the large picture; the other two share its height. */
+.cards {
+  flex: 1;
+  display: grid;
+  grid-template: repeat(2, minmax(0, 1fr)) / minmax(0, 1.55fr) minmax(0, 1fr);
+  gap: 3px;
+  min-height: 0;
+  margin: 0;
   padding: 0;
   list-style: none;
-  min-height: 0;
 }
 .card {
-  display: flex;
-  flex-direction: column;
+  position: relative;
+  display: grid;
+  align-items: end;
   min-width: 0;
+  min-height: 0;
   overflow: hidden;
-  border-radius: 10px;
-  background: #fcfcff;
-  border: 1px solid var(--wm-line);
+  isolation: isolate;
 }
-.card[data-pick] { border-color: var(--wm-green); --mark-from: #fcfcff; }
-.cardImg { position: relative; display: block; aspect-ratio: 16 / 10; overflow: hidden; background: #1b1d1b; }
-.cardImg picture { position: absolute; inset: 0; }
-.cardImg img { display: block; width: 100%; height: 100%; object-fit: cover; }
-.cardBody { display: flex; flex-direction: column; gap: 2px; padding: 10px 12px 12px; min-width: 0; }
-.cardName { font-family: var(--hub-serif), "Times New Roman", serif; font-size: 1.2rem; line-height: 1.15; }
-.cardPlace { font-size: 0.8125rem; color: var(--wm-soft); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.cardFoot { display: flex; align-items: center; justify-content: space-between; margin-top: 8px; }
-.price { font-size: 0.9375rem; font-weight: 600; }
-.select { display: inline-block; border-radius: 999px; color: var(--wm-green); }
+.card[data-pick] {
+  grid-row: span 2;
+}
+.card picture {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+}
+.card img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 82% 60%;
+}
+.card:nth-child(1) img {
+  object-position: 52% 66%;
+}
+.card:nth-child(3) img {
+  object-position: 30% 70%;
+}
+/* The dusk at the foot of each picture carries the words. */
+.card picture::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(transparent 18%, rgb(8 14 11 / 0.42) 56%, rgb(8 14 11 / 0.86));
+}
+.cardBody {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0 12px;
+  padding: 0 16px 15px 18px;
+}
+.cardName {
+  font-family: var(--hub-serif), "Times New Roman", serif;
+  font-size: 1.45rem;
+  line-height: 1.12;
+}
+/* The place has the whole width under the name, so it is never cut. */
+.cardPlace {
+  grid-area: 2 / 1 / auto / -1;
+  color: rgb(244 244 248 / 0.86);
+  font-size: 0.8125rem;
+  line-height: 1.4;
+}
+.cardFoot {
+  grid-area: 1 / 2;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.card[data-pick] .cardBody {
+  grid-template-columns: minmax(0, 1fr);
+  padding: 0 24px 22px 26px;
+}
+.card[data-pick] .cardName {
+  font-size: 2.5rem;
+  letter-spacing: -0.012em;
+}
+.card[data-pick] .cardPlace {
+  font-size: 0.9375rem;
+}
+.card[data-pick] .cardFoot {
+  grid-area: 3 / 1;
+  justify-content: space-between;
+  /* The hold comes to rest on this row. */
+  min-height: 32px;
+  margin-top: 34px;
+}
+.price {
+  font-size: 1rem;
+  font-weight: 560;
+  font-variant-numeric: tabular-nums;
+}
+.select {
+  display: inline-block;
+  border-radius: 999px;
+}
 .select > span {
   display: inline-block;
-  padding: 5px 12px;
-  border: 1px solid var(--wm-green);
+  padding: 5px 14px;
+  border: 1px solid rgb(244 244 248 / 0.7);
   border-radius: 999px;
   font-size: 0.8125rem;
+  font-weight: 520;
 }
-.card[data-pick] .select { background: var(--wm-green); color: #fff; --mark-from: transparent; --mark-ink-from: var(--wm-green); }
+.card[data-pick] .select {
+  background: var(--wm-paper);
+  color: var(--wm-dark);
+  --mark-from: transparent;
+  --mark-ink-from: var(--wm-ink);
+}
 
 /* ---- The hold ---------------------------------------------------------- */
 .tray {
   position: absolute;
-  left: 22px;
-  right: 22px;
+  left: 14px;
   bottom: 14px;
   z-index: 4;
+  width: calc((100% - 3px) * 1.55 / 2.55 - 28px);
   display: flex;
   align-items: center;
-  gap: 16px;
-  padding: 12px 12px 12px 18px;
-  border-radius: 12px;
-  background: var(--wm-green);
-  color: #f2f2f7;
-  box-shadow: 0 18px 40px -16px rgb(10 20 14 / 0.6);
+  gap: 18px;
+  padding: 11px 11px 11px 18px;
+  border-radius: 14px;
+  background: var(--wm-paper);
+  color: var(--wm-dark);
+  box-shadow: 0 24px 50px -16px rgb(4 10 7 / 0.7);
 }
-.trayText { display: flex; flex-direction: column; gap: 2px; margin-right: auto; min-width: 0; }
-.trayText strong { font-size: 0.875rem; font-weight: 600; }
-.trayText span { font-size: 0.8125rem; color: rgb(247 243 234 / 0.78); }
-.trayTotal { font-family: var(--hub-serif), "Times New Roman", serif; font-size: 1.5rem; }
-.trayGo {
-  padding: 9px 16px;
-  border-radius: 8px;
-  background: #f2f2f7;
-  color: var(--wm-green);
+.trayText {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  margin-right: auto;
+}
+.trayText strong {
+  font-size: 0.9375rem;
+  font-weight: 580;
+  letter-spacing: -0.012em;
+}
+.trayText span {
+  color: rgb(21 32 27 / 0.7);
   font-size: 0.8125rem;
-  font-weight: 600;
+}
+.trayTotal {
+  font-family: var(--hub-serif), "Times New Roman", serif;
+  font-size: 1.75rem;
+  line-height: 1;
+}
+.trayGo {
+  padding: 10px 18px;
+  border-radius: 9px;
+  background: var(--wm-green);
+  color: #fff;
+  font-size: 0.875rem;
+  font-weight: 540;
 }
 
-/* A short frame (a tablet, a narrow desktop column): smaller pictures. */
-@container moment (max-height: 500px) and (min-width: 601px) {
-  .cardImg { aspect-ratio: 5 / 2; }
-  .menu span:nth-child(3) { display: none; }
+/* A narrower window: the hold says the essential. */
+@container moment (max-width: 820px) and (min-width: 601px) {
+  .menu span:nth-child(3),
+  .hold {
+    display: none;
+  }
+  .card[data-pick] .cardName {
+    font-size: 2.1rem;
+  }
+  /* The smaller pictures are too narrow for a name beside its price. */
+  .card:not([data-pick]) .cardBody {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 0 14px 12px 16px;
+  }
+  .card:not([data-pick]) .cardFoot {
+    grid-area: 3 / 1;
+    justify-content: space-between;
+    margin-top: 4px;
+  }
 }
 
 /* ---- The site on a phone ---------------------------------------------- */
 /*
  * One search row (the dates travel in the hold), two hotels, and the hold
- * in the flow below them, so it never lands on a card or its Select.
+ * in the flow below them, so it never lands on a hotel or its Select. Until
+ * it comes, its place says what the prices include.
  */
 @container moment (max-width: 600px) {
-  .site { grid-template-rows: auto auto minmax(0, 1fr) auto; }
-  .nav { height: 44px; padding: 0 14px; }
-  .menu { display: none; }
-  .brand { font-size: 1.15rem; }
-  .brand span { display: none; }
-  .search { grid-template-columns: minmax(0, 1fr) auto; margin: 10px 12px 0; }
-  .field { padding: 6px 10px; }
+  .site {
+    grid-template-rows: auto auto minmax(0, 1fr) auto;
+  }
+  .nav {
+    height: 48px;
+    padding: 0 16px;
+  }
+  .menu {
+    display: none;
+  }
+  .brand {
+    font-size: 1.45rem;
+  }
+  .brand span {
+    display: none;
+  }
+  .search {
+    grid-template-columns: minmax(0, 1fr) auto;
+    margin: 0 10px;
+  }
+  .field {
+    padding: 6px 12px;
+  }
   .field:nth-child(2),
-  .field:nth-child(3) { display: none; }
-  .go { grid-column: 2; grid-row: 1; justify-content: center; }
-  .regions { width: 220px; }
-  .results { padding: 10px 12px 0; }
-  .sort { display: none; }
-  .cards { grid-template-columns: minmax(0, 1fr); gap: 8px; margin-top: 8px; }
-  .cards > li:nth-child(n + 3) { display: none; }
-  .card { flex-direction: row; }
-  .cardImg { flex: none; width: 92px; aspect-ratio: auto; }
-  .cardBody { flex: 1; padding: 10px 10px 10px 12px; }
-  .cardName { font-size: 1.05rem; }
-  .cardFoot { margin-top: 6px; }
-  .tray { position: relative; left: auto; right: auto; bottom: auto; margin: 12px; gap: 10px; padding: 10px 12px 10px 14px; }
-  .trayText strong { font-size: 0.8125rem; }
-  .trayText span { font-size: 0.8125rem; }
-  .trayTotal { font-size: 1.25rem; }
-  .hold { display: none; }
+  .field:nth-child(3) {
+    display: none;
+  }
+  .go {
+    grid-area: 1 / 2;
+    justify-content: center;
+    margin: 5px;
+  }
+  .regions {
+    width: 220px;
+  }
+  .resultsHead {
+    padding: 10px 16px;
+  }
+  .sort {
+    position: absolute;
+    inset: auto 0 34px;
+    text-align: center;
+  }
+  .cards {
+    grid-template: repeat(2, minmax(0, 1fr)) / minmax(0, 1fr);
+  }
+  .cards > li:nth-child(n + 3) {
+    display: none;
+  }
+  .card.card[data-pick] {
+    grid-row: auto;
+  }
+  .card:nth-child(1) img {
+    object-position: 60% 62%;
+  }
+  .card:nth-child(2) img {
+    object-position: 80% 62%;
+  }
+  .card.card .cardBody {
+    grid-template-columns: minmax(0, 1fr) auto;
+    padding: 0 12px 11px 16px;
+  }
+  .card.card .cardName {
+    font-size: 1.4rem;
+    letter-spacing: 0;
+  }
+  .card.card .cardPlace {
+    font-size: 0.8125rem;
+  }
+  .card.card .cardFoot {
+    grid-area: 1 / 2;
+    margin-top: 0;
+  }
+  .tray {
+    position: relative;
+    left: auto;
+    bottom: auto;
+    width: auto;
+    margin: 12px 10px 10px;
+    gap: 12px;
+    padding: 10px 10px 10px 14px;
+  }
+  .trayText strong {
+    font-size: 0.8125rem;
+  }
+  /* The price stands on the hotel just above. */
+  .trayTotal,
+  .hold {
+    display: none;
+  }
 }
-@container moment (max-width: 340px) {
-  .cardPlace { display: none; }
-  .cardImg { width: 76px; }
-  .trayGo { display: none; }
+@container moment (max-width: 330px) {
+  .card.card .cardName {
+    font-size: 1.25rem;
+  }
+  .card.card .cardFoot {
+    gap: 8px;
+  }
+  .trayTotal {
+    display: block;
+    font-size: 1.5rem;
+  }
+  .trayGo {
+    display: none;
+  }
 }

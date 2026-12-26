@@ -55,6 +55,10 @@ export function AnswersLibrary({ items, topics }: { items: Item[]; topics: strin
         <label htmlFor={id} className="sr-only">
           <span>Search the questions</span>
         </label>
+        <svg className={s.glass} viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="10.4" cy="10.4" r="6.9" />
+          <path d="m15.5 15.5 5.4 5.4" />
+        </svg>
         <input id={id} type="search" placeholder="Search questions" value={query} onChange={(e) => setQuery(e.target.value)} autoComplete="off" spellCheck={false} enterKeyHint="search" />
       </div>
       <p className={s.count} role="status">

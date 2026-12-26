@@ -56,8 +56,8 @@ export interface IndustryHub {
   note: string;
   /** The section after the hero that shows how the services connect, set by the industry. */
   connect: { title: string; lead: string; artefact: ReactNode };
-  /** The offer: every published service, grouped. Missing services are added by the page. */
-  offer: { title: string; lead: string; groups: HubOfferGroup[] };
+  /** The offer: every published service, grouped, under a picture from inside the industry. Missing services are added by the page. */
+  offer: { title: string; lead: string; groups: HubOfferGroup[]; picture?: { avif: string; src: string; alt: string; w: number; h: number } };
   /** The page's close. */
   close: { title: string; body: string };
   /** Optional class for the page (e.g. a font variable the moments use). */
