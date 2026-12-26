@@ -71,16 +71,6 @@ export function Contents({ trail, title, about, meta, groups }: { trail: { name:
             {heading(title)}
           </h1>
         </header>
-        <div className={s.about}>
-          {about.map((x) => (
-            <p key={x}>{curly(x)}</p>
-          ))}
-          <p className={s.meta}>
-            {meta.map((m, i) => (
-              <span key={i}>{m}</span>
-            ))}
-          </p>
-        </div>
         <div className={s.list}>
           {live.map((g) => (
             <section key={g.id} id={g.id} aria-labelledby={`${g.id}-title`}>
@@ -91,6 +81,16 @@ export function Contents({ trail, title, about, meta, groups }: { trail: { name:
               <Rows items={g.items} />
             </section>
           ))}
+        </div>
+        <div className={s.about}>
+          {about.map((x) => (
+            <p key={x}>{curly(x)}</p>
+          ))}
+          <p className={s.meta}>
+            {meta.map((m, i) => (
+              <span key={i}>{m}</span>
+            ))}
+          </p>
         </div>
       </div>
     </Room>

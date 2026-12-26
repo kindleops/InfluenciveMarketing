@@ -33,7 +33,7 @@ div.page {
     pointer-events: none;
     padding-block: calc(var(--header-h) + clamp(0.75rem, 0.4rem + 1vw, 1.75rem)) 2.5rem;
   }
-  .words > :last-child {
+  .words.words > div {
     max-width: min(30vw, 25rem);
     margin-top: clamp(1rem, 3vh, 2rem);
   }

@@ -265,8 +265,11 @@
     grid-template-columns: 1fr;
     grid-template-rows: minmax(0, 1fr) auto;
   }
+  .stage {
+    grid-area: 1 / 1;
+  }
   .side {
-    order: 2;
+    grid-area: 2 / 1;
     gap: 8px;
     padding: 10px 12px 12px;
     border-right: 0;

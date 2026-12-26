@@ -21,10 +21,10 @@ div.page {
     grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
     column-gap: var(--gap);
   }
-  .words > :not(:last-child) {
+  .words.words > :not(div) {
     grid-column: 1;
   }
-  .words > :last-child {
+  .words.words > div {
     grid-column: 2;
     grid-row: 1 / span 2;
     align-self: end;

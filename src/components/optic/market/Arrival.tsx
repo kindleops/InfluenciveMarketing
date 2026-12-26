@@ -68,17 +68,6 @@ export function Arrival({ slug, city, heart, title, lead, trail, more }: Props) 
       aria-labelledby="page-title"
       style={city && ({ "--wide-sky": city.wide.horizon / 100, "--tall-sky": city.tall.horizon / 100, "--reach": `${reach}vw`, ...(CROSSED.includes(slug) && { "--calm": 0.94, "--calm-to": "22%" }) } as CSSProperties)}
     >
-      <div className={s.air} data-empty={city ? undefined : ""}>
-        {city && (
-          <div className={s.frame}>
-            <Shot dir={`/optic/cities/${slug}`} name="dusk" alt={city.wide.alt} eager />
-            <div aria-hidden="true">
-              <Names list={leads(city.wide, "wide", heart, city.road)} kind="wide" road={city.road} at={city.wide.road} />
-              <Names list={leads(city.tall, "tall", heart, city.road)} kind="tall" road={city.road} at={city.tall.road} />
-            </div>
-          </div>
-        )}
-      </div>
       <div className={`${o.wrap} ${s.words}`}>
         <Crumbs trail={trail} />
         <h1 id="page-title" className={o.display} data-long={title.length > 54 ? "" : undefined}>
@@ -93,6 +82,18 @@ export function Arrival({ slug, city, heart, title, lead, trail, more }: Props) 
         <a className={o.link} href={more.href}>
           {more.label}
         </a>
+      </div>
+      {/* After the words: on a phone it hangs under them, and a slow page must not push it down. */}
+      <div className={s.air} data-empty={city ? undefined : ""}>
+        {city && (
+          <div className={s.frame}>
+            <Shot dir={`/optic/cities/${slug}`} name="dusk" alt={city.wide.alt} eager />
+            <div aria-hidden="true">
+              <Names list={leads(city.wide, "wide", heart, city.road)} kind="wide" road={city.road} at={city.wide.road} />
+              <Names list={leads(city.tall, "tall", heart, city.road)} kind="tall" road={city.road} at={city.tall.road} />
+            </div>
+          </div>
+        )}
       </div>
     </section>
   );

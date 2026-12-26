@@ -36,7 +36,7 @@ div.page {
     padding-right: 1vw;
     padding-block: calc(var(--header-h) + clamp(0.75rem, 0.4rem + 1vw, 1.75rem)) clamp(2.5rem, 6vh, 4.5rem);
   }
-  .words > :last-child {
+  .words.words > div {
     margin-top: auto;
   }
   .journey,

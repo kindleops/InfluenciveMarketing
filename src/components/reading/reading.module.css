@@ -84,6 +84,10 @@
   .mast[data-figure] .mastFigure {
     margin-top: 1.5rem;
   }
+  /* On a slow connection the standfirst waits for the whole figure, so that it is not pushed down line by line. */
+  .mast[data-figure]:not(:has(> .arrived)) .mastText {
+    visibility: hidden;
+  }
 }
 @media (min-width: 53.75em) {
   .mast[data-figure] .mastText {
