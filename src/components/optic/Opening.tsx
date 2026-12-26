@@ -18,6 +18,13 @@ import s from "./opening.module.css";
 
 export type StillName = string;
 
+/**
+ * A digit of the display face is 0.623 em wide. A title's measure is counted
+ * in digits and written in em, so the box keeps its width in the stand-in
+ * face and no line turns when the typeface arrives.
+ */
+export const digits = (n: number) => `${(n * 0.623).toFixed(3)}em`;
+
 type PictureProps = {
   /** The file's name in public/optic/still, without its frame: "agent-badge". */
   still: StillName;
@@ -62,7 +69,7 @@ type OpeningProps = {
   place?: "middle" | "low" | "high";
   id?: string;
   title: ReactNode;
-  /** How long a line of the title may get, in ch. Beside the picture on a wide screen the picture decides, unless a second number does. */
+  /** How long a line of the title may get, in digits. Beside the picture on a wide screen the picture decides, unless a second number does. */
   measure?: number | [number, number];
   /** A title of more than forty letters: one step smaller beside its picture. */
   long?: boolean;
@@ -83,7 +90,7 @@ export function Opening({ still, alt, soft, light = "night", shift, drop, rise =
     <section className={`${o.room} ${s.opening}${className ? ` ${className}` : ""}`} data-ground={light === "morning" ? "porcelain" : "void"} data-light={light} data-place={place} data-daylight={light === "morning" ? "" : undefined} aria-labelledby={id}>
       <div className={`${o.wrap} ${s.words}`}>
         {trail && <Crumbs trail={trail} />}
-        <h1 id={id} className={`${o.display} ${s.title}`} data-long={long ? "" : undefined} style={{ "--measure": `${[measure].flat()[0]}ch`, "--beside": Array.isArray(measure) ? `${measure[1]}ch` : undefined } as CSSProperties}>
+        <h1 id={id} className={`${o.display} ${s.title}`} data-long={long ? "" : undefined} style={{ "--measure": digits(Array.isArray(measure) ? measure[0] : measure), "--beside": Array.isArray(measure) ? digits(measure[1]) : undefined } as CSSProperties}>
           {keepWhole(title)}
         </h1>
         <p className={`${o.lede} ${s.lead}`}>{keepWhole(lead)}</p>

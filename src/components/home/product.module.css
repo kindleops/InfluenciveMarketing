@@ -743,3 +743,10 @@
     white-space: normal;
   }
 }
+/* A contrast theme drops fills, so the button draws its own edge. */
+@media (forced-colors: active) {
+  .askFoot button:not(:focus-visible) {
+    outline: 1px solid ButtonText;
+    outline-offset: -1px;
+  }
+}

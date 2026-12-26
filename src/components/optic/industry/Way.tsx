@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import { Button } from "@/components/ui/Button";
 import { FilmOpening } from "../FilmOpening";
-import { Opening } from "../Opening";
+import { digits, Opening } from "../Opening";
 import { Crumbs, Room, type Ground } from "../Optic";
 import o from "../optic.module.css";
 import s from "./industry.module.css";
@@ -39,7 +39,7 @@ export function Way({ of, lead, title = of.title, place, measure, note, film }: 
     <Room className={s.words} aria-labelledby="page-title">
       <div className={o.wrap}>
         <Crumbs trail={way.trail} />
-        <h1 id="page-title" className={o.display} style={{ maxWidth: `${measure ?? 14}ch` }}>
+        <h1 id="page-title" className={o.display} style={{ maxWidth: digits(measure ?? 14) }}>
           {whole}
         </h1>
         <p className={`${o.lede} ${s.lede}`}>{lead}</p>

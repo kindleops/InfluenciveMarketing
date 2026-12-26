@@ -30,6 +30,14 @@
 .plate[data-phase="r"] *::after {
   transition: none !important;
 }
+/* With reduced motion a plate goes straight to its second state, so nothing travels on the way there. */
+@media (prefers-reduced-motion: reduce) {
+  .drawing *,
+  .drawing *::before,
+  .drawing *::after {
+    transition: none !important;
+  }
+}
 @container (min-width: 700px) {
   .drawing {
     --p-hair: 0.6px;

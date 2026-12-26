@@ -84,7 +84,7 @@
 }
 .question {
   outline: none;
-  max-width: 15ch;
+  max-width: 9.37em;
 }
 .question:focus-visible {
   outline: none;
