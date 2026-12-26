@@ -91,3 +91,14 @@
     font-size: 26px;
   }
 }
+
+/* A contrast theme drops fills, so the dot draws its own ring and keeps its center. */
+@media (forced-colors: active) {
+  .dot {
+    outline: 1.5px solid ButtonText;
+    outline-offset: -1.5px;
+  }
+  .dot::before {
+    background: Highlight;
+  }
+}

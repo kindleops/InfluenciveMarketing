@@ -588,4 +588,21 @@
     outline: 1px solid ButtonText;
     outline-offset: -1px;
   }
+  .save[aria-pressed="true"]:not(:focus-visible) {
+    outline-width: 3px;
+  }
+  .save svg {
+    stroke: ButtonText;
+  }
+  .save[aria-pressed="true"] svg {
+    fill: ButtonText;
+    stroke: ButtonText;
+  }
+  .tick i {
+    outline: 1.5px solid ButtonText;
+    outline-offset: -1.5px;
+  }
+  .tick input:checked + i {
+    background: Highlight;
+  }
 }

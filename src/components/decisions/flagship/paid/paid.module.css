@@ -1602,8 +1602,18 @@
     outline: 1px solid ButtonText;
     outline-offset: -1px;
   }
-  .act[aria-pressed="true"]:not(:focus-visible) {
+  .act[aria-pressed="true"]:not(:focus-visible),
+  .face[aria-pressed="true"]:not(:focus-visible) {
     outline-width: 3px;
+  }
+  .switch span {
+    outline: 1px solid ButtonText;
+  }
+  .switch span::after {
+    background: ButtonText;
+  }
+  .switch[aria-checked="true"] span {
+    background: Highlight;
   }
   /* The grip between two ads is what a hand takes hold of. */
   .grip i {
