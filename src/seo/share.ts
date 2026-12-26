@@ -155,7 +155,7 @@ const CUT = new Set([
 /** What the cards say that are not cut from an object of the series. */
 const ALT: Record<string, string> = {
   "city-austin": "Austin and its neighboring cities at dusk",
-  "work-agntei": "The team view in AGNTEI: each agent with its name, its role and what it is doing",
+  "work-agntei": "The workforce floor in AGNTEI: each agent with its name, its position and a timeline of its work",
   "work-biluxr": "The home page of Biluxr",
   "work-reivesti": "The home page of Reivesti",
   "work-signpro": "SignPro on a phone that lies on a printed agreement",

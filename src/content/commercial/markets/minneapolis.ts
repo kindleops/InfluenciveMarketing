@@ -71,7 +71,7 @@ export const minneapolis: LocationPage = {
     },
     {
       industry: "b2b-saas",
-      note: "Vendors selling into the region’s enterprises face security reviews and large buying groups, so pipeline rather than lead volume is the measure.",
+      note: "Vendors selling into the region’s enterprises face security reviews and large buying groups, so pipeline is the measure.",
     },
   ],
   rules: [
@@ -88,7 +88,7 @@ export const minneapolis: LocationPage = {
     {
       title: "FDA promotion rules for medical devices",
       detail:
-        "Device companies may promote only within cleared or approved indications, with claims supported by evidence. These rules are federal, yet in a market this heavy with medtech they shape more marketing briefs than any state statute.",
+        "Device companies may promote only within cleared or approved indications, with claims supported by evidence. The FDA’s rules are federal, yet in a market this heavy with medtech they shape more marketing briefs than any state statute.",
     },
   ],
   serviceArea: [

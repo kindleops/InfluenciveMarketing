@@ -23,7 +23,7 @@ export const aiOverviews: Research = {
   keyPoints: [
     "For simple informational queries, the answer is now often composed on the results page, so some clicks that once reached publishers no longer happen.",
     "AI answers still retrieve from crawlable, indexable, trusted pages. Technical foundations and genuine expertise still decide who gets surfaced and cited.",
-    "Commercial and navigational queries still send buyers to pages, and searches for your brand name matter more than before, not less.",
+    "Commercial and navigational queries still send buyers to pages, and searches for your brand name matter more than before.",
     "Plan and measure by query type. A single organic traffic line now hides as much as it shows.",
   ],
   basis:
@@ -62,7 +62,7 @@ export const aiOverviews: Research = {
     { type: "p", text: "The mistake is to treat organic search as one channel with one trend line. It is several markets, and AI answers hit them differently. Sort your target queries by two questions: how simple is a complete answer, and how close is the searcher to acting? The answers put each query in one of four quadrants, and each quadrant gets a different plan." },
     { type: "figure", title: "Four kinds of query, four plans", caption: "Place each query you target by how simple a complete answer is (left to right) and how close the searcher is to acting (bottom to top). The quadrant tells you what the page is for.", figure: { kind: "matrix", x: ["Simple answer", "Complex answer"], y: ["Learning", "Ready to act"], quadrants: [
       { label: "Navigational: protect it", detail: "Brand name, login, pricing, contact. Make sure your own pages answer these cleanly so nothing else frames them. Low effort, high value." },
-      { label: "Commercial: invest here", detail: "Comparisons, alternatives, \"best for\" and service queries. Build deep, honest pages with specifics a summary can't carry. This is where buyers still click." },
+      { label: "Commercial: invest here", detail: "Comparisons, alternatives, \"best for\" and service queries. Build deep, candid pages with specifics a summary can't carry. This is where buyers still click." },
       { label: "Informational, simple: stop producing", detail: "Definitions and quick facts. The answer page absorbs these. Keep one strong page per core concept for citation, and stop scaling the rest." },
       { label: "Informational, complex: go deeper", detail: "Trade-offs, methods, how to decide. Summaries point here but can't replace it. Original data, worked examples and clear opinions earn both citation and the click." },
     ] } },
@@ -76,10 +76,10 @@ export const aiOverviews: Research = {
       "Branded search volume over time. It is the clearest signal that the market knows your name, and it is the demand least exposed to AI answers.",
       "Click-through rate by query class. Impressions holding while clicks fall on simple queries is expected; the same pattern on commercial queries is a problem.",
       "Assisted conversions in your analytics: organic landing pages that appear earlier in paths that end in a lead or sale, not only the last touch.",
-      "Visits from AI assistants, where the referrer or a link tag shows them. Some assistants pass this and some don't, so treat it as a floor, not a total.",
+      "Visits from AI assistants, where the referrer or a link tag shows them. Some assistants pass this and some don't, so treat it as a floor.",
       "Pipeline or revenue from organic landing pages, reviewed quarterly. Traffic is the input; this is the output.",
     ] },
-    { type: "callout", title: "Expect some of it to hide", text: "Some people will read an AI answer, remember your name and come back later by typing it in or going direct. That visit won't carry an organic label. Rising branded search and direct traffic alongside flat organic clicks can be the program working, not failing." },
+    { type: "callout", title: "Expect some of it to hide", text: "Some people will read an AI answer, remember your name and come back later by typing it in or going direct. That visit won't carry an organic label. Rising branded search and direct traffic alongside flat organic clicks can mean the program is working." },
 
     { type: "h2", text: "Content that can't be summarized away" },
     { type: "p", text: "A summary replaces what is common to many pages. It can't replace what exists on only one. The test for any piece is simple: if a system condensed every page on this topic into one paragraph, would anything on ours survive that isn't elsewhere?" },

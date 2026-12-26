@@ -24,7 +24,7 @@ export const sanFrancisco: LocationPage = {
     eyebrow: "San Francisco Bay Area · California",
     title: ["San Francisco marketing for buyers", "who read the docs"],
     lead:
-      "Bay Area companies sell to some of the most skeptical evaluators there are: engineers, finance leads and security reviewers. For software, fintech and AI teams here, we build positioning, search and paid programs judged by pipeline rather than impressions.",
+      "Bay Area companies sell to some of the most skeptical evaluators there are: engineers, finance leads and security reviewers. For software, fintech and AI teams here, we build positioning, search and paid programs judged by the pipeline they bring in.",
   },
   market: {
     heading: "Where software sells to software.",
@@ -59,7 +59,7 @@ export const sanFrancisco: LocationPage = {
   sectors: [
     {
       industry: "b2b-saas",
-      note: "The core of the region: sales-led and product-led companies with long cycles, where pipeline attribution rather than lead volume should decide budget.",
+      note: "The core of the region: sales-led and product-led companies with long cycles, where pipeline attribution should decide budget.",
     },
     {
       industry: "fintech",
@@ -67,19 +67,19 @@ export const sanFrancisco: LocationPage = {
     },
     {
       industry: "professional-services",
-      note: "Law, accounting and advisory firms serving the startup ecosystem, competing on expertise that has to be demonstrated, not asserted.",
+      note: "Law, accounting and advisory firms serving the startup ecosystem, competing on expertise that has to be demonstrated.",
     },
   ],
   rules: [
     {
       title: "B2B contacts are covered by the CCPA",
       detail:
-        "The temporary business-to-business exemption in the California Consumer Privacy Act expired at the start of 2023. Prospect lists, enrichment data and form fills from people acting in a work capacity now carry the same notice, access and deletion rights as consumer data, so marketing operations have to be built for it.",
+        "The temporary business-to-business exemption in the California Consumer Privacy Act expired at the start of 2023. Prospect lists, enrichment data and form fills from people acting in a work capacity now carry the same notice, access and deletion rights as consumer data, so marketing operations have to be ready for requests from business contacts.",
     },
     {
       title: "Retargeting counts as sharing",
       detail:
-        "As amended by the CPRA, the law treats disclosing data for cross-context behavioral advertising as sharing that people may opt out of, including through browser signals such as Global Privacy Control. Ad and analytics tags on a SaaS site must respect that signal, not only a banner click.",
+        "As amended by the CPRA, the law treats disclosing data for cross-context behavioral advertising as sharing that people may opt out of, including through browser signals such as Global Privacy Control. Ad and analytics tags on a SaaS site must respect the browser’s signal as well as a click on the banner.",
     },
     {
       title: "Data brokers and the Delete Act",

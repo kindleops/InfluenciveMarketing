@@ -15,7 +15,7 @@ import s from "./biluxr.module.css";
 
 export function Biluxr({ item }: { item: WorkItem }) {
   const cut = cutsOf(item);
-  const shots = inOrder(item, ["biluxr-member-journey-mobile", "biluxr-member-home-mobile", "biluxr-home-desktop", "biluxr-command-queue-desktop", "biluxr-member-request-mobile", "biluxr-command-request-ai-desktop"]);
+  const shots = inOrder(item, ["biluxr-member-journey-mobile", "biluxr-member-home-mobile", "biluxr-membership-desktop", "biluxr-command-queue-desktop", "biluxr-member-request-mobile", "biluxr-command-request-ai-desktop"]);
   return (
     <Optic className={`${quietSerif.variable} ${s.page}`}>
       <Looking shots={shots}>
@@ -29,11 +29,11 @@ export function Biluxr({ item }: { item: WorkItem }) {
             />
           </div>
           <Capture first className={s.journey} wide={cut("biluxr-member-journey-mobile", [0, 90, 1170, 1580])} hand={cut("biluxr-member-journey-mobile", [0, 460, 1170, 1210])} />
-          <Capture className={s.home} wide={cut("biluxr-member-home-mobile", [0, 90, 1170, 1620])} />
+          <Capture className={s.home} wide={cut("biluxr-member-home-mobile", [0, 90, 1170, 1580])} />
         </Room>
 
         <Room bleed className={s.brand} aria-labelledby="brand-title">
-          <Capture className={s.film} wide={cut("biluxr-home-desktop", [0, 32, 1600, 900])} hand={cut("biluxr-home-mobile", [0, 90, 1170, 1700])} />
+          <Capture className={s.film} wide={cut("biluxr-membership-desktop", [0, 32, 1600, 880])} hand={cut("biluxr-membership-mobile", [0, 90, 1170, 1560])} />
           <div className={cx(o.wrap, s.brandWords)}>
             <h2 id="brand-title" className={o.title}>
               The brand site
@@ -56,9 +56,9 @@ export function Biluxr({ item }: { item: WorkItem }) {
               </figcaption>
             </figure>
             <figure className={s.queue}>
-              <Capture wide={cut("biluxr-command-queue-desktop", [270, 60, 1330, 640])} hand={cut("biluxr-command-queue-desktop", [283, 250, 520, 420])} />
+              <Capture wide={cut("biluxr-command-queue-desktop", [283, 60, 927, 640])} hand={cut("biluxr-command-queue-desktop", [283, 250, 520, 420])} />
               <figcaption>
-                <b>The desk sees it</b> in a queue, with the time left to a first response and the person who owns it.
+                <b>The desk sees it</b> in a queue, with the status and the time left to a first response.
               </figcaption>
             </figure>
           </div>
@@ -76,7 +76,7 @@ export function Biluxr({ item }: { item: WorkItem }) {
               </h2>
               <p className={o.lede}>The concierge sends options back, each held until an hour the member can see. They accept one or decline it.</p>
             </div>
-            <Capture className={s.options} wide={cut("biluxr-member-request-mobile", [0, 450, 1170, 1320])} />
+            <Capture className={s.options} wide={cut("biluxr-member-request-mobile", [0, 450, 1170, 1250])} />
           </div>
         </Room>
 

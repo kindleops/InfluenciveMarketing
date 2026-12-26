@@ -1,9 +1,11 @@
+/* A card is as tall as its words: one that is longer than the window runs on past its foot. */
 .body {
   display: grid;
   grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.25fr) minmax(0, 1fr);
   gap: 12px;
   padding: 14px;
   min-height: 0;
+  grid-auto-rows: minmax(min-content, 1fr);
 }
 .label {
   display: flex;
@@ -15,8 +17,6 @@
 }
 .trigger {
   padding: 12px 14px;
-  min-height: 0;
-  overflow: hidden;
 }
 .tTitle {
   margin-top: 8px;
@@ -40,8 +40,6 @@
 .steps {
   display: flex;
   flex-direction: column;
-  min-height: 0;
-  overflow: hidden;
 }
 .stepsHead {
   display: flex;
@@ -61,11 +59,9 @@
   display: grid;
   flex: 1;
   grid-auto-rows: minmax(min-content, 1fr);
-  min-height: 0;
   margin: 0;
   padding: 4px 0;
   list-style: none;
-  overflow: hidden;
 }
 .step {
   position: relative;
@@ -147,14 +143,11 @@
   display: flex;
   flex-direction: column;
   gap: 12px;
-  min-height: 0;
   min-width: 0;
 }
 .record {
   padding: 12px 14px;
-  flex: 1;
-  min-height: 0;
-  overflow: hidden;
+  flex: 1 0 auto;
 }
 .rTitle {
   margin-top: 6px;
@@ -262,7 +255,7 @@
 @container scene (min-width: 861px) {
   .body {
     grid-template-columns: minmax(0, 0.82fr) minmax(0, 1fr);
-    grid-template-rows: auto minmax(0, 1fr) auto;
+    grid-template-rows: auto minmax(min-content, 1fr) auto;
   }
   .right {
     display: contents;
@@ -283,7 +276,7 @@
 @container scene (max-width: 860px) {
   .body {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    grid-template-rows: auto minmax(0, 1fr);
+    grid-template-rows: auto minmax(min-content, 1fr);
   }
   .trigger {
     grid-column: 1 / -1;
@@ -303,7 +296,7 @@
 @container scene (max-width: 600px) {
   .body {
     grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: auto minmax(0, 1fr) auto;
+    grid-template-rows: auto minmax(min-content, 1fr) auto;
     padding: 10px;
     gap: 8px;
   }

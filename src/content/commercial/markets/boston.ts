@@ -93,7 +93,7 @@ export const boston: LocationPage = {
     {
       title: "Up-front total pricing",
       detail:
-        "The Massachusetts Attorney General has issued regulations targeting junk fees, which expect the full price, including mandatory charges, to be shown when a price is first presented. Ads and landing pages that quote prices should follow that standard.",
+        "The Massachusetts Attorney General has issued regulations targeting junk fees, which expect the full price, including mandatory charges, to be shown when a price is first presented. Ads and landing pages that quote prices should show the full price from the start.",
     },
   ],
   serviceArea: [

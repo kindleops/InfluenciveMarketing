@@ -135,6 +135,50 @@
   }
 }
 
+/* Two brief lists as one ledger: a line of the one goes on as the line of the other. */
+@media (min-width: 60em) {
+  .pair[data-ledger] {
+    grid-template-rows: auto repeat(var(--rows), auto);
+    row-gap: 0;
+  }
+  .pair[data-ledger] :is(.second, .tuck, .tuckBody, .rows) {
+    display: grid;
+    grid-template-rows: subgrid;
+    align-content: start;
+  }
+  .pair[data-ledger] > .tuck,
+  .pair[data-ledger] > .second,
+  .pair[data-ledger] > .second > .tuck {
+    grid-row: 1 / -1;
+  }
+  .pair[data-ledger] .second {
+    padding-top: 0;
+  }
+  .pair[data-ledger] .tuckBody {
+    grid-row: 2 / -1;
+  }
+  .pair[data-ledger] .rows {
+    grid-row: 1 / -1;
+    margin-top: 0;
+  }
+  .pair[data-ledger] .tuckHead {
+    padding-bottom: clamp(1.75rem, 1.2rem + 1.6vw, 2.75rem);
+  }
+  .pair[data-ledger] .rows > li:not(:has(h3)) {
+    display: flex;
+    align-items: baseline;
+    padding-block: 1.1rem;
+    line-height: 1.25;
+  }
+  .pair[data-ledger] .rows[data-large] > li:not(:has(h3)) {
+    font-size: clamp(1.25rem, 0.95rem + 0.6vw, 1.5rem);
+    letter-spacing: -0.022em;
+  }
+  .pair[data-ledger] .rows:not([data-large]) > li {
+    color: var(--ink-2);
+  }
+}
+
 /* ---- A statement ----------------------------------------------------------- */
 .statement > h2 {
   max-width: none;
@@ -479,17 +523,20 @@
   }
   .table .col {
     display: block;
-    color: var(--ink);
-    font-weight: 530;
+    margin-bottom: 0.1rem;
+    color: var(--ink-3);
+    font-size: var(--t-fine);
+    line-height: 1.4;
   }
-  /* The two names end on one line, however many lines each of them takes. */
+  /* The two names stand on one line, over what each of them is. */
   .table tbody tr[data-summary] td:not(:first-child) {
     display: grid;
     grid-row: span 2;
     grid-template-rows: subgrid;
   }
   .table tbody tr[data-summary] .col {
-    align-self: end;
+    margin-bottom: 0;
+    color: var(--ink);
     font-size: var(--t-title);
     font-weight: 510;
     line-height: 1.12;

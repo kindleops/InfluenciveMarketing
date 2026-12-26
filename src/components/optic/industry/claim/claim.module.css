@@ -75,14 +75,21 @@
   list-style: none;
 }
 .foot li {
-  color: var(--ink-2);
   font-size: var(--t-small);
   line-height: 1.5;
-  opacity: 0;
-  transition: opacity 500ms var(--e-fade) 260ms;
+  color: transparent;
+  transition: color 500ms var(--e-fade) 260ms;
 }
 .foot li[data-on] {
-  opacity: 1;
+  color: var(--ink-2);
+}
+/* The lines for the terms are ruled from the start: until a claim is settled, its line is empty. */
+.foot li {
+  padding-block: 0.55rem;
+  border-bottom: 1px solid var(--line);
+}
+.foot li:first-child {
+  padding-top: 0;
 }
 .keys > p {
   max-width: 13em;
@@ -121,9 +128,6 @@
   }
   .foot ul {
     max-width: 36rem;
-  }
-  .foot li + li {
-    margin-top: 0.3rem;
   }
 }
 @media (max-width: 59.9375em) {

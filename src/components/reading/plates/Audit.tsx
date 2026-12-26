@@ -22,7 +22,7 @@ const ROWS: { text: string; where: string; tier: Tier }[] = [
   { text: "Broken link in the footer", where: "Sitewide", tier: 2 },
   { text: "robots.txt blocks render resources", where: "Sitewide", tier: 0 },
   { text: "Product template slow on phones", where: "Template", tier: 1 },
-  { text: "Missing pages answer 200, not 404", where: "Server", tier: 0 },
+  { text: "Missing pages answer 200", where: "Server", tier: 0 },
 ];
 
 const HEAD = 48;

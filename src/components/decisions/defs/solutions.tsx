@@ -47,15 +47,18 @@ export const SOLUTION_DEMOS: Record<string, Demo> = {
             widths={["minmax(0, 1.8fr)", "minmax(0, 0.9fr)", "minmax(0, 0.9fr)", "minmax(0, 1fr)"]}
             rows={[
               ["/products/centrifugal/vx-400", "8,412", "61", { v: "", to: "Keep, rebuild", at: 900, tone: "good", cue: true }],
-              ["/products/datasheets/vx-400.pdf", "3,960", "9", { v: "", to: "Keep as page", at: 1400, tone: "good" }],
+              ["/datasheets/vx-400.pdf", "3,960", "9", { v: "", to: "Keep as page", at: 1400, tone: "good" }],
               ["/news/2014-trade-show", "12", "0", { v: "", to: "Retire, redirect", at: 1900, tone: "warn" }],
               ["/applications/wastewater", "5,230", "38", { v: "", to: "Keep, expand", at: 2400, tone: "good" }],
-              ["/products/legacy/vx-300", "2,110", "14", { v: "", to: "Merge into VX-400", at: 2900 }],
-              ["/about/history", "640", "0", { v: "", to: "Keep", at: 3300 }],
+              ["/products/legacy/vx-300", "2,110", "14", { v: "", to: "Merge, redirect", at: 2900 }],
+              ["/about/history", "640", "0", { v: "", to: "Keep", at: 3300, tone: "good" }],
+              ["/support/spare-parts", "4,370", "27", { v: "", to: "Keep, rebuild", at: 3500, tone: "good" }],
+              ["/news/new-warehouse", "9", "0", { v: "", to: "Retire, redirect", at: 3700, tone: "warn" }],
+              ["/distributors", "1,890", "22", { v: "", to: "Keep", at: 3900, tone: "good" }],
             ]}
             formulas={[
-              { cell: "D2", text: '=IF(OR(B2>500, C2>5), "Keep", "Review")', at: 0 },
-              { cell: "D6", text: "Merge into VX-400 · 301 to /pumps/vx-400", at: 2900 },
+              { cell: "D2", text: '=IF(B2>500, "Keep", "Review")', at: 0 },
+              { cell: "D6", text: "301 to /pumps/vx-400", at: 2900 },
             ]}
             tabs={["Inventory", "Redirects", "Templates"]}
           />
@@ -64,7 +67,7 @@ export const SOLUTION_DEMOS: Record<string, Demo> = {
       {
         key: "build",
         label: "Build",
-        caption: "A system, not pages",
+        caption: "One system for every page",
         duration: 5200,
         view: (
           <Builder
@@ -296,7 +299,7 @@ export const SOLUTION_DEMOS: Record<string, Demo> = {
               compare: [19, 20, 19, 20, 21, 20, 21, 22],
               compareLabel: "Prior two quarters",
               xs: ["Jan", "Mar", "May", "Jul"],
-              mark: { i: 3, text: "Shared definition live" },
+              mark: { i: 2, text: "Shared definition live" },
             }}
             table={{
               head: ["Program", "Pipeline", "Change"],

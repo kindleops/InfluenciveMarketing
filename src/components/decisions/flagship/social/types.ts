@@ -68,7 +68,8 @@ export type Shoot = {
   setups: readonly Setup[];
   /** What a keep-out box is, by its key in the frames' data. */
   out: Record<string, { what: string; why: string }>;
-  replies: { setup: string; job: Job; list: readonly [Reply, Reply, Reply] };
+  /** `large`: the same subject photographed close on the page’s own ground (4:5, avif and webp), where a frame of the sheet would be too small. */
+  replies: { setup: string; job: Job; large?: string; list: readonly [Reply, Reply, Reply] };
   /** Before money goes behind a post. */
   paid: { best: string; before: readonly string[] };
 };

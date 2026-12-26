@@ -67,7 +67,7 @@ export const SERIES: Record<string, Omit<Photograph, "still">> = {
   },
   "frontend-button": {
     light: "morning",
-    alt: "A single button as large as a table, in low morning sun: a glazed porcelain pill with “Check dates” inlaid in black, a slim peach collar around its foot, its long indigo shadow falling to the right.",
+    alt: "A single button as large as a table, in low morning sun: a satin black pill with “Check dates” inlaid in white, a slim peach collar around its foot, its long indigo shadow falling to the right.",
     rise: 28,
   },
   "agent-badge": {

@@ -51,14 +51,14 @@ export const useCasePages: UseCasePage[] = [
       {
         title: "Sales and support hear about it last",
         detail:
-          "If the sales team doesn’t know the pitch and support doesn’t know the answers, the demand the launch creates leaks at the handoff. Enablement is part of the launch, not a follow-up task.",
+          "If the sales team doesn’t know the pitch and support doesn’t know the answers, the demand the launch creates leaks at the handoff. Enablement belongs in the launch plan.",
       },
     ],
     plan: [
       {
         title: "Position",
         detail:
-          "Define the primary audience, the problem they recognize, the alternatives they use today and the one claim the product can prove. The output is a short messaging framework and a list of claims worth testing, not a brand manifesto.",
+          "Define the primary audience, the problem they recognize, the alternatives they use today and the one claim the product can prove. The output is a short messaging framework and a list of claims worth testing.",
       },
       {
         title: "Prepare",
@@ -73,7 +73,7 @@ export const useCasePages: UseCasePage[] = [
       {
         title: "Launch in waves",
         detail:
-          "Announce broadly, then open paid channels in stages. Read results daily in the first week against decision rules agreed in advance, and move budget toward the messages and audiences that convert rather than the ones that got the most clicks.",
+          "Announce broadly, then open paid channels in stages. Read results daily in the first week against decision rules agreed in advance, and move budget toward the messages and audiences that convert.",
       },
       {
         title: "Turn attention into adoption",
@@ -184,7 +184,7 @@ export const useCasePages: UseCasePage[] = [
       {
         title: "Map",
         detail:
-          "Build a one-to-one redirect map from every old URL worth keeping to its closest new equivalent, using permanent (301) redirects. Decide deliberately which pages to consolidate or retire, rather than letting them fall to the homepage. Remove chains and loops.",
+          "Build a one-to-one redirect map from every old URL worth keeping to its closest new equivalent, using permanent (301) redirects. Decide deliberately which pages to consolidate or retire, and give each its own destination. Remove chains and loops.",
       },
       {
         title: "Test on staging",
@@ -281,7 +281,7 @@ export const useCasePages: UseCasePage[] = [
       {
         title: "Creative that runs out before the budget does",
         detail:
-          "As spend rises, the same ads reach the same people more often and performance decays. Scale depends on new concepts with different angles, hooks and formats, not more resized versions of the current winner.",
+          "As spend rises, the same ads reach the same people more often and performance decays. Scale depends on new concepts with different angles, hooks and formats. Resizing the current winner reaches the same limit.",
       },
       {
         title: "Optimizing toward the wrong event",
@@ -298,7 +298,7 @@ export const useCasePages: UseCasePage[] = [
       {
         title: "Set the guardrails",
         detail:
-          "Agree on what the next customer or lead is allowed to cost, based on margin or lifetime value, and judge scaling on marginal results rather than account averages. Define a blended acquisition cost that sits above any single platform’s reporting.",
+          "Agree on what the next customer or lead is allowed to cost, based on margin or lifetime value, and judge scaling on marginal results. Define a blended acquisition cost that sits above any single platform’s reporting.",
       },
       {
         title: "Fix the signal",
@@ -394,12 +394,12 @@ export const useCasePages: UseCasePage[] = [
       {
         title: "Mistaking a tracking problem for a traffic problem",
         detail:
-          "A new consent banner, a changed analytics configuration or a tag lost in a redesign can make traffic appear to fall when visitors haven’t gone anywhere. Comparing analytics sessions with Search Console clicks is the first check, not the last.",
+          "A new consent banner, a changed analytics configuration or a tag lost in a redesign can make traffic appear to fall when visitors haven’t gone anywhere. Comparing analytics sessions with Search Console clicks is the first check.",
       },
       {
         title: "Blaming the algorithm by default",
         detail:
-          "It’s easy to attribute any decline to a search engine update. If the drop began the day a deploy went out, the deploy is the likelier suspect. Timing that overlaps an update window is a clue, not proof.",
+          "It’s easy to attribute any decline to a search engine update. If the drop began the day a deploy went out, the deploy is the likelier suspect. Timing that overlaps an update window is only a clue.",
       },
       {
         title: "Reading the site as one number",
@@ -436,7 +436,7 @@ export const useCasePages: UseCasePage[] = [
       {
         title: "Fix, annotate and monitor",
         detail:
-          "Fix the specific cause, annotate the change, and track recovery by the affected segment. Add alerts for indexing changes, crawl errors, tag failures and template-level traffic so the next problem is caught in days, not months.",
+          "Fix the specific cause, annotate the change, and track recovery by the affected segment. Add alerts for indexing changes, crawl errors, tag failures and template-level traffic so the next problem is caught within days.",
       },
     ],
     checklist: [
@@ -511,7 +511,7 @@ export const useCasePages: UseCasePage[] = [
       {
         title: "Hiring ahead of the strategy",
         detail:
-          "A team hired before positioning and channels are clear ends up executing tactics without direction. Senior marketing hires made too early are also among the hardest to unwind, and the cost is measured in quarters, not just salary.",
+          "A team hired before positioning and channels are clear ends up executing tactics without direction. Senior marketing hires made too early are also among the hardest to unwind, and the cost is measured in salary and in lost quarters.",
       },
       {
         title: "Spending faster than you learn",
@@ -524,7 +524,7 @@ export const useCasePages: UseCasePage[] = [
           "Founders sell with conviction and context. A website, an ad or a new salesperson has to do the same job without them in the room. Messaging that worked in founder-led deals often needs rebuilding for cold audiences.",
       },
       {
-        title: "Measuring activity instead of pipeline",
+        title: "Measuring activity while pipeline goes unread",
         detail:
           "Traffic, followers and lead counts look good on slides but rarely reconcile with revenue. Without clean CRM stages and source tracking, nobody can say which spend produced customers.",
       },
@@ -543,7 +543,7 @@ export const useCasePages: UseCasePage[] = [
       {
         title: "Weeks 6–16: Structured channel tests",
         detail:
-          "Choose a short list of channels suited to the buyer and sales motion. Give each a defined budget, a success threshold and an end date, and read them against pipeline, not clicks.",
+          "Choose a short list of channels suited to the buyer and sales motion. Give each a defined budget, a success threshold and an end date, and read them against pipeline.",
       },
       {
         title: "Next quarter: Scale what earned it",
@@ -644,7 +644,7 @@ export const useCasePages: UseCasePage[] = [
       {
         title: "Working around the internal team",
         detail:
-          "When leadership starts routing requests to the agency instead of the team, morale and context both suffer. A good partner makes the internal team stronger and more visible, not smaller.",
+          "When leadership starts routing requests past the team to the agency, morale and context both suffer. A good partner makes the internal team stronger and more visible.",
       },
     ],
     plan: [
@@ -661,7 +661,7 @@ export const useCasePages: UseCasePage[] = [
       {
         title: "Embed and deliver",
         detail:
-          "Work in your accounts and tools, join the team’s planning rhythm, and ship specialist work against your roadmap rather than a separate agency plan.",
+          "Work in your accounts and tools, join the team’s planning rhythm, and ship specialist work against your roadmap.",
       },
       {
         title: "Transfer capability",

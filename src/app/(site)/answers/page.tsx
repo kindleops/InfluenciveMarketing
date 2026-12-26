@@ -5,7 +5,6 @@ import { Room } from "@/components/optic/Optic";
 import o from "@/components/optic/optic.module.css";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { AnswersLibrary } from "@/components/reading/AnswersLibrary";
-import { firstSentence } from "@/components/reading/Next";
 import { Masthead, ReadingClose, ReadingPage } from "@/components/reading/Parts";
 import { breadcrumbLd, collectionLd } from "@/seo/jsonld";
 import { published } from "@/seo/registry";
@@ -33,7 +32,7 @@ export default function AnswersHub() {
       <Masthead trail={trail} title={`${items.length} answers about AI, software, SEO and ads`} dek="Each is answered in the first paragraph, then explained, including when the answer is “it depends”." />
       <Room ground="porcelain" className={s.search} aria-label="Every question" data-sheet="">
         <div className={o.wrap}>
-          <AnswersLibrary items={items.map((a) => ({ slug: a.slug, question: a.question, topic: a.topic, lead: firstSentence(a.shortAnswer) }))} topics={topics} />
+          <AnswersLibrary items={items.map((a) => ({ slug: a.slug, question: a.question, topic: a.topic, lead: a.inShort }))} topics={topics} />
         </div>
       </Room>
       <ReadingClose day title="Ask us a question that isn’t here" lead="Tell us what you are weighing. We reply with a straight answer, and the reasoning behind it." />

@@ -255,7 +255,7 @@ export const combosB: ComboPage[] = [
     primaryQuery: "dental website design",
     updated: "2026-12-17",
     lead:
-      "Most new patients meet a practice on its website before they meet anyone at the front desk, and many would rather book there than call. The site’s work is to answer their questions and take the appointment.",
+      "Most new patients meet a practice on its website before they meet anyone at the front desk, and many would rather book there than call. A practice’s site has to answer a new patient’s questions and take the appointment.",
     angle: [
       "Patients arrive with practical questions: do you take my plan, what does a visit cost without insurance, can I be seen this week, who is the dentist. A dental site that answers those high on every page, and offers booking connected to the practice’s real schedule, becomes the new-patient desk that never closes. Pages for implants, aligners or sedation then carry the longer decision: who the treatment suits, what the visits involve, how cost and financing work and who provides the care.",
       "The site also sits on top of protected health information. Booking widgets, medical history forms and patient portals collect it, and HHS has warned covered entities about tracking technologies on exactly those pages. The safer build keeps ad pixels and session recording off them, sends forms through tools covered by a business associate agreement rather than plain email, and asks for written authorization before any patient’s photo appears. Accessibility belongs to the same duty of care: HHS’s 2024 Section 504 rule sets WCAG 2.1 AA as the standard for the websites of providers that receive HHS funding, Medicaid included.",

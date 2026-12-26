@@ -57,6 +57,13 @@ function inSentence(name: string) {
   if (n.endsWith("-based")) return `${n} work`;
   return `${/^[aeiou]/.test(n) ? "an" : "a"} ${n}`;
 }
+/** An option's name in the rows of the table in a hand, where the page has already said which kind it is. */
+const SHORT: Record<string, string> = {
+  "Marketing agency": "Agency",
+  "In-house team": "In-house",
+  "Full-service agency": "Full-service",
+  "Specialist agency": "Specialist",
+};
 const upperFirst = (t: string) => t[0].toUpperCase() + t.slice(1);
 
 export default async function ComparePage({ params }: Props) {
@@ -86,8 +93,8 @@ export default async function ComparePage({ params }: Props) {
         <Block id="compare" ground="porcelain" title={<><Whole>{upperFirst(inSentence(a.name))}</Whole> and <Whole>{inSentence(b.name)},</Whole> criterion by criterion</>}>
           <Table
             columns={[
-              { name: a.name, text: a.summary },
-              { name: b.name, text: b.summary },
+              { name: a.name, short: SHORT[a.name], text: a.summary },
+              { name: b.name, short: SHORT[b.name], text: b.summary },
             ]}
             rows={p.criteria.map((c) => ({ name: c.criterion, cells: [c.a, c.b] }))}
           />

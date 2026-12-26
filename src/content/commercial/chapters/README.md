@@ -14,7 +14,7 @@ The section under the film on a `/services/<service>/<industry>` page: the block
 
 | Field    | Rule                                                                                       |
 | -------- | ------------------------------------------------------------------------------------------ |
-| `kicker` | 1–3 words that open the paragraph: "The long decision".                                    |
+| `kicker` | Always empty now: a paragraph begins on its own words. The component prints nothing for it. |
 | `title`  | The h3. Under 10 words, specific to this service in this industry. No closing period.      |
 | `body`   | One or two paragraphs, 40–90 words in all.                                                 |
 | `visual` | One of the types below. The three chapters on a page use three different types.            |
@@ -28,7 +28,7 @@ industry's own artifacts, not a generic diagram.
 Each type is a piece of printed matter on the page's porcelain, drawn as the thing it would be: `journey` a
 timetable, `compare` a proof with a red pencil, `rulebook` a posted sheet, `annotate` a page with notes in its
 margin, `route` lines that meet and part, `map` a town plan, `thread` a script, `query` the question set large,
-`ledger` a page of an account book, `layers` plates of glass. No panel, no window bar. One line under the three
+`ledger` a page of an account book, `layers` a ruled register. No panel, no window bar. One line under the three
 says they are examples. All text is server-rendered. Inline `Run`s: a plain string, `{ del }` struck, `{ ins }` inserted, `{ hi, n }`
 highlighted (n points to an `annotate` note).
 

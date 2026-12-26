@@ -2,6 +2,8 @@ import { createHash } from "node:crypto";
 import Link from "next/link";
 import { getWork, workName, type WorkItem } from "@/content/work";
 import { published } from "@/seo/registry";
+import { SCHEDULE_NARROW, TEAM } from "../cases/agntei-shots";
+import { Capture } from "../cases/parts";
 import { Close, Optic, Room, Sky } from "../Optic";
 import o from "../optic.module.css";
 import { Plus } from "../Plus";
@@ -48,7 +50,6 @@ const PARTS: Record<string, Pick<Step, "hand" | "lap" | "foot" | "low">> = {
   Webhooks: { hand: [300, 268], lap: [300, 250] },
 };
 
-const PLAN = "The plan of one mission: two tasks start first, fixing the focus order of a checkout form and adding visible focus styles, and a third then verifies the fixes. All three are paused.";
 
 /* The phone and the contract of the opening, the next morning: the amendment is signed. */
 function Dawn() {
@@ -85,7 +86,6 @@ export function SignProPage({ item }: { item: WorkItem }) {
   const services = (item.services ?? []).map((slug) => published.services.find((p) => p.slug === slug)).filter((p): p is NonNullable<typeof p> => !!p);
   /* The next file, by name: its sentence and its picture are written for it. */
   const next = getWork("agntei");
-  const plan = next?.shots?.find((x) => x.src.endsWith("/agntei-mission-cockpit-desktop.webp"));
 
   return (
     <Optic className={`${agreementSerif.variable} ${s.page}`}>
@@ -247,23 +247,19 @@ export function SignProPage({ item }: { item: WorkItem }) {
         </div>
       </Room>
 
-      {next && plan && (
+      {next && (
         <Room className={s.nextRoom} aria-labelledby="next-title">
           <div className={`${o.wrap} ${s.next}`}>
             <div>
               <h2 id="next-title" className={o.display}>
                 {workName(next)}
               </h2>
-              <p className={o.lede}>{"Our own product too: a command center for a\u00a0workforce of AI agents. The mission shown is paused, and nothing new starts until it is resumed."}</p>
+              <p className={o.lede}>{"Our own product too: a command center for a\u00a0workforce of AI agents. The floor shows who does what, and when each one starts next."}</p>
               <Link href={`/work/${next.slug}`} className={`${o.link} ${s.see}`}>
                 See {workName(next)}
               </Link>
             </div>
-            <div className={s.plan}>
-              {/* A plain img: the plan of one mission, cut from the capture at its own pixels. */}
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={plan.src} alt={PLAN} width={1600} height={1000} loading="lazy" decoding="async" />
-            </div>
+            <Capture framed wide={{ ...SCHEDULE_NARROW, look: false }} hand={{ ...TEAM, look: false }} />
           </div>
         </Room>
       )}

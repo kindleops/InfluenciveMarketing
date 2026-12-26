@@ -38,12 +38,12 @@ export const seattle: LocationPage = {
     {
       title: "Marketplace-first brands",
       detail:
-        "Many consumer brands here grew up on Amazon before building their own store. Search strategy has to decide which demand belongs on the marketplace and which on the brand’s site, and paid budgets should follow margin rather than habit.",
+        "Many consumer brands here grew up on Amazon before building their own store. Search strategy has to decide which demand belongs on the marketplace and which on the brand’s site, and paid budgets should follow margin.",
     },
     {
       title: "The Eastside is its own audience",
       detail:
-        "Bellevue, Redmond and Kirkland have different buyer profiles and commute patterns from Seattle proper or the South Sound. Geo-targeting and listings should reflect that instead of one metro radius.",
+        "Bellevue, Redmond and Kirkland have different buyer profiles and commute patterns from Seattle proper or the South Sound. Geo-targeting and listings should treat the two as separate markets.",
     },
     {
       title: "Health advertisers work with fewer pixels",
@@ -78,7 +78,7 @@ export const seattle: LocationPage = {
     {
       title: "My Health My Data Act",
       detail:
-        "Washington’s law defines consumer health data far more broadly than HIPAA. It can include information that merely suggests a health condition, such as browsing a treatment page or buying certain products. Collecting or sharing it needs specific consent unless it’s necessary to provide what the person asked for, selling it needs a signed authorization, and consumers can sue under the state Consumer Protection Act. That reaches straight into ad pixels and audience building.",
+        "Washington’s law defines consumer health data far more broadly than HIPAA. It can include information that merely suggests a health condition, such as browsing a treatment page or buying certain products. Collecting or sharing it needs specific consent unless it’s necessary to provide what the person asked for, selling it needs a signed authorization, and consumers can sue under the state Consumer Protection Act. The law reaches straight into ad pixels and audience building.",
     },
     {
       title: "No geofencing around care",
@@ -88,7 +88,7 @@ export const seattle: LocationPage = {
     {
       title: "Email subject lines under CEMA",
       detail:
-        "Washington’s Commercial Electronic Mail Act prohibits false or misleading information in the subject line of commercial email to Washington residents, and the state Supreme Court has read it broadly. An amendment in force since June 2026 added a knowledge test, actual or fairly implied, and cut the set damages from $500 to $100 a message. Fake deadlines and invented urgency are a legal exposure here, not just a tone problem.",
+        "Washington’s Commercial Electronic Mail Act prohibits false or misleading information in the subject line of commercial email to Washington residents, and the state Supreme Court has read it broadly. An amendment in force since June 2026 added a knowledge test, actual or fairly implied, and cut the set damages from $500 to $100 a message. Fake deadlines and invented urgency in a subject line are a legal exposure here.",
     },
     {
       title: "Commercial text messages",

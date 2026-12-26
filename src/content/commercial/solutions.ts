@@ -15,7 +15,7 @@ export const solutionPages: SolutionPage[] = [
       lead: "We start from what the site has to do for buyers, for search and for the team that runs it. The move from the old site is planned long before launch day.",
     },
     outcome:
-      "A site that explains your business to the people you want and converts the traffic it already gets, launched with a plan to keep the search visibility you’ve earned. Your own team can update it without a developer ticket for every change. The redesign is judged after launch on qualified conversions and organic performance against the old site, not on how the homepage looked in the final review. Behind it sits a design system and a set of templates that let the site keep improving, so the next redesign is a long way off.",
+      "A site that explains your business to the people you want and converts the traffic it already gets, launched with a plan to keep the search visibility you’ve earned. Your own team can update it without a developer ticket for every change. The redesign is judged after launch on qualified conversions and organic performance against the old site. Behind it sits a design system and a set of templates that let the site keep improving, so the next redesign is a long way off.",
     signs: [
       "Your positioning has changed and the site still describes the company you used to be",
       "Sales avoids sending prospects to the website",
@@ -33,12 +33,12 @@ export const solutionPages: SolutionPage[] = [
       {
         title: "Define structure and messaging",
         detail:
-          "Sitemap, page types and the message hierarchy, built from buyer questions and search demand rather than the org chart. Each template gets a stated job and a way to measure whether it does it.",
+          "Sitemap, page types and the message hierarchy, built from buyer questions and search demand. Each template gets a stated job and a way to measure whether it does it.",
       },
       {
-        title: "Design and build a system, not pages",
+        title: "Design and build one system",
         detail:
-          "A component library and templates in a CMS your team can actually use, designed mobile-first and built to meet performance thresholds from the start rather than tuned at the end.",
+          "A component library and templates in a CMS your team can actually use, designed mobile-first and built to meet performance thresholds from the start.",
       },
       {
         title: "Migrate carefully",
@@ -113,7 +113,7 @@ export const solutionPages: SolutionPage[] = [
       lead: "A rebrand should close the gap between what the company has become and how people see it. We settle the positioning first, then the identity, then the rollout.",
     },
     outcome:
-      "A brand that says clearly who you serve, what you do differently and why it matters, in a verbal and visual identity your teams can apply without guessing. It launches in a coordinated rollout across the website, product, sales material and channels, with the recognition and search equity you’ve already built carried forward rather than thrown away. Internally, people can explain the company the same way, and customers hear one story whoever they talk to.",
+      "A brand that says clearly who you serve, what you do differently and why it matters, in a verbal and visual identity your teams can apply without guessing. It launches in a coordinated rollout across the website, product, sales material and channels, with the recognition and search equity you’ve already built carried forward. Internally, people can explain the company the same way, and customers hear one story whoever they talk to.",
     signs: [
       "The company has moved upmarket, into new markets or into new products, and the brand still reflects the old business",
       "A merger or acquisition has left two identities competing for attention",
@@ -136,7 +136,7 @@ export const solutionPages: SolutionPage[] = [
       {
         title: "Design the identity",
         detail:
-          "Logo, typography, color, imagery, motion and voice are explored in a few distinct directions. We test them in real applications, such as a web page, a product screen and a sales deck, rather than judging them on a blank slide.",
+          "Logo, typography, color, imagery, motion and voice are explored in a few distinct directions. We test them in real applications, such as a web page, a product screen and a sales deck.",
       },
       {
         title: "Build the system",
@@ -211,7 +211,7 @@ export const solutionPages: SolutionPage[] = [
       lead: "We build around the accounts that can buy, the moment they’re ready to talk, and a handoff to sales that doesn’t waste their interest.",
     },
     outcome:
-      "Inquiries from companies that match your ideal customer profile, reaching sales quickly and with enough context for a useful first conversation. Reporting shows which programs create opportunities and revenue, not just form fills, so spend and effort move toward what produces pipeline and away from what only produces volume. Marketing and sales work from one set of definitions, so an argument about lead quality has something to settle it.",
+      "Inquiries from companies that match your ideal customer profile, reaching sales quickly and with enough context for a useful first conversation. Reporting shows which programs create opportunities and revenue, so spend and effort move toward what produces pipeline and away from what only produces volume. Marketing and sales work from one set of definitions, so an argument about lead quality has something to settle it.",
     signs: [
       "Sales says most marketing leads aren’t worth calling",
       "Cost per lead looks healthy but pipeline from marketing is flat",
@@ -312,7 +312,7 @@ export const solutionPages: SolutionPage[] = [
       lead: "Cutting the budget lowers the cost for a quarter and slows growth after it. We find the waste, fix what stops buyers converting, and move money to what keeps working.",
     },
     outcome:
-      "A lower, steadier cost to acquire a customer, measured as one blended figure across channels and set against what those customers are worth. You see clearly which spend is incremental, which pages and steps leak, and which channels are over-credited. Growth continues because the savings come from removing waste and converting better, not from switching off the programs that create demand. Finance and marketing agree on the number, so budget conversations start from the same place.",
+      "A lower, steadier cost to acquire a customer, measured as one blended figure across channels and set against what those customers are worth. You see clearly which spend is incremental, which pages and steps leak, and which channels are over-credited. Growth continues because the savings come from removing waste and converting better, while the programs that create demand keep running. Finance and marketing agree on the number, so budget conversations start from the same place.",
     signs: [
       "Acquisition cost has risen quarter after quarter with no clear cause",
       "Every ad platform reports strong return, but total new customers haven’t moved with spend",
@@ -326,7 +326,7 @@ export const solutionPages: SolutionPage[] = [
       {
         title: "Establish the real number",
         detail:
-          "Calculate blended acquisition cost from finance and CRM data rather than platform dashboards, and set it against customer value and payback. Agree on which costs are in and out so the number doesn’t move with the definition.",
+          "Calculate blended acquisition cost from finance and CRM data, and set it against customer value and payback. Agree on which costs are in and out so the number doesn’t move with the definition.",
       },
       {
         title: "Find the waste",
@@ -346,7 +346,7 @@ export const solutionPages: SolutionPage[] = [
       {
         title: "Put a cadence on it",
         detail:
-          "Review blended cost, payback and channel incrementality on a fixed schedule, so decisions follow trends rather than weekly noise.",
+          "Review blended cost, payback and channel incrementality on a fixed schedule, so decisions follow the trend.",
       },
     ],
     deliverables: [
@@ -410,7 +410,7 @@ export const solutionPages: SolutionPage[] = [
       lead: "We combine clean tracking, CRM data and controlled tests, and turn them into decisions about where the next dollar goes.",
     },
     outcome:
-      "A measurement setup the leadership team trusts. It has consistent tracking across site, product and CRM, an attribution view that fits your sales motion, periodic incrementality tests that check what the model claims, and a regular review where budget moves on the evidence. Marketing, sales and finance look at the same numbers and argue about strategy instead of data. Where the numbers are uncertain, the reporting says so rather than hiding it.",
+      "A measurement setup the leadership team trusts. It has consistent tracking across site, product and CRM, an attribution view that fits your sales motion, periodic incrementality tests that check what the model claims, and a regular review where budget moves on the evidence. Marketing, sales and finance look at the same numbers and spend their meetings on strategy. Where the numbers are uncertain, the reporting says so.",
     signs: [
       "Ad platforms together claim more conversions than you actually had",
       "Finance doesn’t trust marketing’s numbers, and budget meetings stall on them",
@@ -438,7 +438,7 @@ export const solutionPages: SolutionPage[] = [
       {
         title: "Test for causality",
         detail:
-          "Holdouts, geo experiments and platform lift studies on the largest channels, so the model’s claims are checked against controlled evidence rather than taken on trust.",
+          "Holdouts, geo experiments and platform lift studies on the largest channels, so the model’s claims are checked against controlled evidence.",
       },
       {
         title: "Turn it into decisions",
@@ -535,7 +535,7 @@ export const solutionPages: SolutionPage[] = [
       {
         title: "Design the channel plan",
         detail:
-          "Which channels to test first, what each test has to prove and the order to run them in, sized to the budget and team you actually have rather than the one you might hire.",
+          "Which channels to test first, what each test has to prove and the order to run them in, sized to the budget and team you have today.",
       },
       {
         title: "Build the launch assets",

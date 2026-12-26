@@ -1,4 +1,4 @@
-import c from "@/components/optic/controls.module.css";
+import { Checklist } from "@/components/decisions/page/Checklist";
 import o from "@/components/optic/optic.module.css";
 import type { ArticleBlock } from "@/content/library/types";
 import { Figure } from "./Figures";
@@ -23,7 +23,8 @@ export const headingId = (t: string) =>
     .replace(/[^a-z0-9]+/g, "-")
     .replace(/^-|-$/g, "");
 
-export const fmtDate = (iso: string) => new Intl.DateTimeFormat("en-US", { month: "long", day: "numeric", year: "numeric", timeZone: "UTC" }).format(new Date(`${iso}T12:00:00Z`));
+/** The month of a text, as a reader sees it. The exact day is in dateTime and in the structured data. */
+export const fmtDate = (iso: string) => new Intl.DateTimeFormat("en-US", { month: "long", year: "numeric", timeZone: "UTC" }).format(new Date(`${iso}T12:00:00Z`));
 
 /** Rows a phone shows of a table before the rest is asked for. */
 const ROWS = 2;
@@ -50,11 +51,11 @@ export function Table({ caption, columns, rows }: { caption: string; columns: st
               {r.map((cell, j) =>
                 j === 0 ? (
                   <th key={j} scope="row">
-                    {curly(cell)}
+                    {heading(cell)}
                   </th>
                 ) : (
                   <td key={j} data-label={curly(columns[j])}>
-                    {curly(cell)}
+                    {heading(cell)}
                   </td>
                 ),
               )}
@@ -99,7 +100,7 @@ function Block({ b }: { b: ArticleBlock }) {
     case "pullquote":
       return (
         <blockquote className={s.pull}>
-          <p>{curly(b.text)}</p>
+          <p>{heading(b.text)}</p>
         </blockquote>
       );
     case "callout":
@@ -111,23 +112,16 @@ function Block({ b }: { b: ArticleBlock }) {
       );
     case "checklist":
       return (
-        <ul className={`${c.choices} ${s.checks}`} role="list">
-          {b.items.map((x) => (
-            <li key={x}>
-              <label className={c.choice}>
-                <input type="checkbox" />
-                <span>{curly(x)}</span>
-              </label>
-            </li>
-          ))}
-        </ul>
+        <div className={s.checks}>
+          <Checklist items={b.items.map(curly)} storageKey={`reading:${headingId(b.items[0])}`} done="checked" />
+        </div>
       );
     case "steps":
       return (
         <ol className={s.steps} role="list">
           {b.items.map((x) => (
             <li key={x.title}>
-              <strong>{curly(x.title)}</strong>
+              <strong>{heading(x.title)}</strong>
               <span>{curly(x.detail)}</span>
             </li>
           ))}

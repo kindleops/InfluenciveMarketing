@@ -235,7 +235,7 @@ export const COMPARE_DEMOS: Record<string, Demo> = {
               { label: "Total impressions", value: 96000, from: 71000, color: "impr" },
               { label: "Average position", value: 5.3, from: 12.7, decimals: 1, color: "pos" },
             ]}
-            chart={{ a: [10, 11, 11, 12, 14, 17, 21, 24, 26, 27, 29, 30], b: [40, 41, 42, 42, 45, 49, 53, 56, 58, 59, 61, 62], mark: { i: 4, text: "Pricing pages rebuilt", at: 1500 } }}
+            chart={{ a: [10, 11, 11, 12, 14, 17, 21, 24, 26, 27, 29, 30], b: [40, 41, 42, 42, 45, 49, 53, 56, 58, 59, 61, 62], mark: { i: 3, text: "Pricing pages rebuilt", at: 1500 } }}
             rows={[
               { label: "invoice software pricing", clicks: "1,310", impr: "21,400", delta: "+880" },
               { label: "pricing for small business invoicing", clicks: "760", impr: "14,200", delta: "+530" },

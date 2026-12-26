@@ -524,7 +524,7 @@
   .stage:has([data-comments]) {
     --st-h: 40rem;
   }
-  .stage:has(.view[data-aside]) {
+  .stage:not([data-fit]):has(.view[data-aside]) {
     --st-h: 42.5rem;
   }
   /* Four scene names still read whole on the narrowest phones. */

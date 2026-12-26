@@ -133,7 +133,7 @@ export const alternativePages: AlternativePage[] = [
     replacing: {
       heading: "What people are usually trying to get away from.",
       body: [
-        "When companies look for an alternative to a marketing agency, they’re rarely rejecting outside help altogether. They’re reacting to a model: senior people in the pitch and junior people on the account, retainers priced on hours rather than outcomes, monthly reports full of activity, and channels run in isolation because each sits with a different team or a different agency.",
+        "When companies look for an alternative to a marketing agency, they’re rarely rejecting outside help altogether. They’re reacting to a model: senior people in the pitch and junior people on the account, retainers priced on hours, monthly reports full of activity, and channels run in isolation because each sits with a different team or a different agency.",
         "Some of those complaints are about one particular agency. Others are structural. An agency paid on retained hours has little reason to reduce the hours. An agency that owns one channel will naturally argue for that channel. An agency that holds your ad accounts and data creates a dependency that’s hard to exit. None of that requires bad intent. It’s what the incentives produce.",
         "We are an agency of a kind, so read this with that in mind. The alternatives below are real, and several of them will be a better choice than us for some companies.",
       ],
@@ -173,7 +173,7 @@ export const alternativePages: AlternativePage[] = [
         bestFor:
           "Companies with capable internal teams that need an outside view on strategy, a specific decision or an audit.",
         tradeoffs:
-          "You get advice, not execution. The value depends entirely on your team’s ability and capacity to act on it.",
+          "You get advice, and your team does the work, so the value depends on its ability and capacity to act.",
       },
       {
         name: "A senior, integrated studio, like ours",

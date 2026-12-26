@@ -2,6 +2,7 @@ import { Fragment, type ReactNode } from "react";
 import { Button } from "@/components/ui/Button";
 import { Crumbs } from "./Optic";
 import { Stage } from "./Stage";
+import { keepWhole } from "./whole";
 import o from "./optic.module.css";
 import s from "./filmopening.module.css";
 
@@ -47,7 +48,7 @@ export function FilmOpening({ id = "page-title", title, lead, trail, href, actio
             </Fragment>
           ))}
         </h1>
-        <p className={`${o.lede} ${s.lead}`}>{lead}</p>
+        <p className={`${o.lede} ${s.lead}`}>{keepWhole(lead)}</p>
         <div className={`${o.actions} ${s.actions}`}>
           <Button href={href} size="lg" arrow>
             {action}

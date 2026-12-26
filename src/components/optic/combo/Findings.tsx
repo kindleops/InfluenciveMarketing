@@ -42,12 +42,12 @@ const bound = (t: string) => {
   );
 };
 
-/** The finding in words. Its kicker belongs to the heading, for anyone who hears the page. */
+/** The finding in words. */
 function Said({ f, size, children }: { f: Finding; size: string; children?: ReactNode }) {
   return (
     <div className={s.said}>
       <h3 className={size}>
-        <span className="sr-only">{f.kicker}: </span>
+        {f.kicker && <span className="sr-only">{f.kicker}: </span>}
         {bound(f.title)}
       </h3>
       <div className={s.why}>

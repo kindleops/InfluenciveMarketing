@@ -37,11 +37,10 @@
 .picture {
   position: relative;
 }
-/* A capture here has the size its scene gives it, on every screen. */
-.scene .picture > div,
-.scene .desk > div {
-  width: auto;
-  margin-inline: 0;
+.picture {
+  width: min(100% - 2 * var(--edge), var(--wide));
+  margin-inline: auto;
+  padding-bottom: clamp(2.5rem, 1.5rem + 3.6vw, 5rem);
 }
 @media (max-width: 53.6875em) {
   .scene[data-work] {
@@ -67,97 +66,48 @@
   }
 }
 
-/* ---- SignPro: the page that is signed, and the record of it -------------------- */
-/* Both captures share the product's black, and so does the room: neither has a frame. */
+/* ---- SignPro: the page that is signed, beside its signature ---------------------- */
 .scene[data-work="signpro"] {
   background: linear-gradient(#08080b, #0b0b0c 40%);
 }
+/* A phone reads the signature first, and the record of it below, at one width. */
 .desk {
   display: grid;
+  gap: 1rem;
 }
-.desk > div:first-child {
-  -webkit-mask: linear-gradient(#000 86%, transparent);
-  mask: linear-gradient(#000 86%, transparent);
+.desk > .record.record {
+  background: #121416;
 }
-.desk > div:last-child {
-  -webkit-mask: linear-gradient(#000 74%, transparent);
-  mask: linear-gradient(#000 74%, transparent);
-}
-@media (max-width: 53.6875em) {
-  .scene .desk > div {
-    width: min(100% - 1.5rem, 30rem);
-    margin-inline: auto;
-  }
-  .desk > div:last-child {
-    margin-top: 0.75rem;
-  }
-}
-@media (min-width: 53.75em) {
-  .desk {
-    grid-template-columns: minmax(0, 1040fr) minmax(0, 450fr);
-    align-items: end;
-    column-gap: 3vw;
+@media (min-width: 43.75em) {
+  .desk > .record.record {
+    display: none;
   }
 }
 
-/* ---- AGNTEI: its amber as the wall, the floor and one mission --------------------------- */
+/* ---- AGNTEI: its amber as the wall, the floor and one task ------------------------- */
 .scene[data-work="agntei"] {
   --ink: #1c1204;
   --ink-2: rgb(28 18 4 / 0.88);
   --focus: #1c1204;
   background: linear-gradient(168deg, #e6bd74, #d3a252 55%, #b98a3c);
 }
-.floor,
-.mission {
-  background: #0b0b0c;
+.pair > div[class] {
   box-shadow:
     0 0 0 1px rgb(28 18 4 / 0.5),
-    0 60px 120px -30px rgb(60 36 4 / 0.75);
+    0 40px 80px -30px rgb(60 36 4 / 0.7);
 }
-@media (max-width: 53.6875em) {
-  .scene .picture > .floor {
-    margin-right: var(--edge);
-    border-radius: 0 14px 0 0;
-  }
-  .scene .picture > .mission {
-    position: relative;
-    margin: -14vw 0 0 calc(var(--edge) * 2);
-    border-radius: 16px 0 0 0;
-    box-shadow:
-      0 0 0 1px rgb(255 236 200 / 0.16),
-      0 -20px 50px rgb(0 0 0 / 0.7);
-  }
+.pair > .task.task {
+  display: none;
+  background: #171719;
 }
-@media (min-width: 53.75em) {
-  .scene .picture > .floor {
-    width: calc(100vw - var(--from) - 8vw);
-    border-radius: 0 14px 0 0;
+/* Side by side, both as high as each other: the widths follow the shapes. */
+@media (min-width: 64em) {
+  .pair {
+    display: grid;
+    grid-template-columns: minmax(0, 1.6774fr) minmax(0, 0.8444fr);
+    gap: 1.5rem;
   }
-  .scene .picture > .mission {
-    position: absolute;
-    right: var(--from);
-    bottom: 0;
-    width: clamp(18rem, 27vw, 28rem);
-    border-radius: 18px 18px 0 0;
-    box-shadow:
-      0 0 0 1px rgb(255 236 200 / 0.2),
-      0 0 80px 10px rgb(0 0 0 / 0.65);
-  }
-}
-
-/* A tablet: the captures stand at the size they have on a screen, one below the other. */
-@media (min-width: 43.75em) and (max-width: 53.6875em) {
-  .scene .desk > div:first-child {
-    width: auto;
-    margin-inline: 0;
-  }
-  .scene .desk > div:last-child {
-    width: 26rem;
-    margin: 0.75rem var(--edge) 0 auto;
-  }
-  .scene .picture > .mission {
-    width: 23rem;
-    margin: -14vw var(--edge) 0 auto;
-    border-radius: 16px 16px 0 0;
+  .pair > .task.task {
+    display: block;
   }
 }

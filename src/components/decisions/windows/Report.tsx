@@ -95,7 +95,7 @@ export function Report({
     </div>
   );
   const plot = (
-    <div className={`${view === "bars" ? "" : w.card} ${s.chart}`}>
+    <div className={`${view === "bars" ? "" : w.card} ${s.chart}`} data-marked={mk && !mk.low && level !== undefined ? "" : undefined}>
       <div className={s.legend}>
         <span>
           <i className={s.keyA} />

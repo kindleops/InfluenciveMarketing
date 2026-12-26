@@ -24,10 +24,10 @@ export const acquisitionAnatomy: Research = {
     "The allowable cost to acquire a customer should be set from margin and payback before any channel is chosen, and it must be fully loaded.",
     "Media should be split by job: capturing demand that exists, creating demand that doesn't yet, and recapturing people who have already shown interest.",
     "Creative production, landing pages and measurement are budget lines in their own right. A plan that funds only media is underfunded.",
-    "Platform-reported conversions are a starting signal, not the truth. The system should be judged on CRM outcomes and tested for incrementality.",
+    "Platform-reported conversions are a starting signal and need checking. The system should be judged on CRM outcomes and tested for incrementality.",
   ],
   basis:
-    "A blueprint drawn from how paid acquisition programs are planned, run and measured in practice. The allocation is an illustrative example, not a benchmark. It is not a survey and contains no client data.",
+    "A blueprint drawn from how paid acquisition programs are planned, run and measured in practice. The allocation is an illustrative example. It is not a survey and contains no client data.",
   reviewed: false,
   body: [
     { type: "p", text: "A company spending about $50,000 a month on acquisition has crossed a line. It is too much money to run on instinct and too little to hide mistakes inside. At this level the question stops being which channel to try and becomes how the pieces fit together." },
@@ -42,7 +42,7 @@ export const acquisitionAnatomy: Research = {
     ] } },
 
     { type: "h2", text: "Economics before media" },
-    { type: "p", text: "Every allocation decision downstream depends on one number: what you can afford to pay for a customer. Set it first, from margin and payback, not from what a channel happens to cost this month." },
+    { type: "p", text: "Every allocation decision downstream depends on one number: what you can afford to pay for a customer. Set it first, from margin and payback, whatever a channel happens to cost this month." },
     { type: "p", text: "Take an example. Assume a customer brings $4,000 in gross margin in their first year, and the business wants acquisition cost repaid within twelve months. The allowable cost per customer is then $4,000. At $50,000 a month, the system has to produce at least twelve or thirteen new customers a month to earn its keep." },
     { type: "p", text: "That allowable cost must be fully loaded. Creative, tools, landing pages and the people running the program are part of what it costs to acquire a customer. If only media is counted, the program will look healthier than it is, and the first budget review will be unpleasant." },
     { type: "callout", title: "Work backward from the target", text: "From the allowable cost, work back through the funnel: customers needed, qualified leads needed at your close rate, leads needed at your qualification rate. Those are the numbers the media plan has to hit. If they look impossible at current conversion rates, fix conversion before adding spend." },
@@ -51,7 +51,7 @@ export const acquisitionAnatomy: Research = {
     { type: "p", text: "Media does three different jobs, and each is judged differently. Demand capture reaches people already looking: search, shopping, comparison and marketplace placements. It converts well and is limited by how many people are searching." },
     { type: "p", text: "Demand creation reaches people who are not looking yet: paid social, online video, podcasts, newsletters and sponsorships. It is slower to show up in last-click reports and it is what grows the pool that search later harvests. Retargeting and nurture recapture people who have already visited, signed up or started a purchase." },
     { type: "p", text: "The principle for splitting them is simple. Fund capture until the next dollar stops buying customers at or under the allowable cost. Put the remainder into creation, and keep recapture small, because it feeds on the traffic the other two generate. A category with little existing search demand should tilt toward creation; one with deep, high-intent search can lean harder on capture." },
-    { type: "figure", title: "An example $50,000 month", caption: "An example allocation with assumed inputs: a business with moderate existing search demand, a sales-assisted funnel and a small in-house team. Shares are of the total monthly acquisition budget, not of media alone. Treat it as a starting structure to argue with, not a benchmark.", figure: { kind: "stack", illustrative: true, total: "$50,000 / month", parts: [
+    { type: "figure", title: "An example $50,000 month", caption: "An example allocation with assumed inputs: a business with moderate existing search demand, a sales-assisted funnel and a small in-house team. Shares are of the total monthly acquisition budget, media included. Treat it as a starting structure to argue with.", figure: { kind: "stack", illustrative: true, total: "$50,000 / month", parts: [
       { label: "Demand capture media", value: 30, detail: "Search and other high-intent placements, funded up to the point where marginal cost per customer meets the allowable cost." },
       { label: "Demand creation media", value: 25, detail: "Paid social, video and sponsorships that build the audience search will harvest later." },
       { label: "Retargeting and nurture media", value: 8, detail: "Kept small on purpose. It can only recapture the traffic the other layers bring in." },
@@ -104,14 +104,14 @@ export const acquisitionAnatomy: Research = {
       "Cut or consolidate any channel too small to learn, and fund creative as its own line.",
       "Connect CRM outcomes to the ad platforms through offline conversion import.",
       "Write down CRM stage definitions and name an owner for lead follow-up.",
-      "Start a weekly scorecard built from the CRM, not from platform dashboards.",
+      "Start a weekly scorecard built from the CRM.",
       "Design one incrementality test on the layer you trust least.",
     ] },
   ],
   faqs: [
     { q: "How should a $50,000 monthly marketing budget be split?", a: "Start from the fully loaded cost you can afford per customer, then split media by job: capture existing demand, create new demand, recapture past visitors. Fund creative, landing pages and measurement as their own lines. Any specific split is a starting point; the right one depends on your margins, sales cycle and how much search demand already exists." },
     { q: "What is the difference between demand capture and demand creation?", a: "Demand capture reaches people already looking for what you sell, mainly through search and other high-intent placements. Demand creation reaches people who are not looking yet, through paid social, video and sponsorships. Capture converts faster; creation grows the pool of future buyers that capture later harvests." },
-    { q: "Should we trust the conversions reported by Google and Meta?", a: "Use them to steer inside each platform, not to judge the program. Each platform credits itself under its own attribution rules, so the totals usually overlap. Judge the system on CRM outcomes, feed those outcomes back to the platforms, and run incrementality tests on the spend you are least sure of." },
+    { q: "Should we trust the conversions reported by Google and Meta?", a: "Use them to steer inside each platform, and judge the program from your own records. Each platform credits itself under its own attribution rules, so the totals usually overlap. Judge the system on CRM outcomes, feed those outcomes back to the platforms, and run incrementality tests on the spend you are least sure of." },
   ],
   related: {
     services: ["paid-media"],

@@ -43,14 +43,14 @@ export const playbooks: Playbook[] = [
         ["Decision and learning", "Scale, iterate, retire or inconclusive, plus what we now believe"],
       ] },
       { type: "h2", text: "Test concepts before you test details" },
-      { type: "p", text: "Not every variable is worth the same amount of spend. The biggest performance differences usually come from what an ad is about, not how it's cut. Work down this order and don't spend testing budget on the lower levels until a concept has earned it:" },
+      { type: "p", text: "Not every variable is worth the same amount of spend. The biggest performance differences usually come from what an ad is about; how it's cut matters less. Work down this order and don't spend testing budget on the lower levels until a concept has earned it:" },
       { type: "ol", items: [
         "Concept or angle: the problem, desire or belief the ad speaks to.",
         "Format: how the concept is delivered, whether as a demo, testimonial, comparison, explainer or creator-style video.",
         "Hook: the opening that earns the next few seconds of attention.",
         "Details: copy variants, calls to action, colors, music and thumbnails.",
       ] },
-      { type: "p", text: "Good concepts come from the customer, not the brainstorm. Mine product reviews, sales call notes, support tickets, onboarding surveys and the questions people type into search. Meta's Ad Library is useful for seeing what formats others in your category run, but use it for format ideas, not for angles. Copying another brand's positioning rarely works for yours." },
+      { type: "p", text: "Good concepts come from the customer. Mine product reviews, sales call notes, support tickets, onboarding surveys and the questions people type into search. Meta's Ad Library is useful for seeing what formats others in your category run, but use it only for format ideas and find the angles in your own research. Copying another brand's positioning rarely works for yours." },
       { type: "h2", text: "Choose a test structure and stay consistent" },
       { type: "p", text: "There are two common ways to test on Meta and similar platforms, and both work if applied consistently:" },
       { type: "list", items: [
@@ -105,7 +105,7 @@ export const playbooks: Playbook[] = [
     faqs: [
       { q: "How many ads should we test at once?", a: "Only as many as your budget can give a fair read in a week. Launching more ads than the budget can support just spreads spend thin and leaves most of them untested. Start small, and increase volume as spend grows." },
       { q: "How long should a creative test run?", a: "Until each ad reaches the minimum spend or conversion threshold in your decision rules, and for at least a full week so daily swings even out. Ads with very weak leading indicators can be cut sooner." },
-      { q: "Do we need creator-style or UGC ads?", a: "Not necessarily, but it's a format worth testing. Creator-style video often performs well on social feeds because it looks native to them. Treat it as one format among several, not a strategy on its own." },
+      { q: "Do we need creator-style or UGC ads?", a: "Not necessarily, but it's a format worth testing. Creator-style video often performs well on social feeds because it looks native to them. Treat it as one format among several." },
       { q: "Should we use the platform's dynamic creative features?", a: "They're useful for combining variations of copy, headlines and images at scale, and for finding good combinations quickly. They make it harder to learn why something worked, so pair them with deliberate concept tests." },
     ],
     related: {
@@ -119,7 +119,7 @@ export const playbooks: Playbook[] = [
   {
     slug: "speed-to-lead",
     title: "Speed to lead: an operating playbook for inbound response and routing",
-    dek: "Inbound leads cool while they wait, and most delays come from process, not people. This playbook covers how to route every lead to the right owner, respond while intent is high, and keep the system honest with measurement.",
+    dek: "Inbound leads cool while they wait, most often in a shared inbox or a gap in the routing rules. This playbook covers how to route every lead to the right owner, respond while intent is high, and measure whether the system holds.",
     metaTitle: "Speed to Lead: Inbound Response & Routing Playbook",
     metaDescription:
       "A speed to lead playbook: map lead sources, route leads to the right owner automatically, set response targets and follow-up cadences, and measure it weekly.",
@@ -136,7 +136,7 @@ export const playbooks: Playbook[] = [
     },
     body: [
       { type: "p", text: "Someone who fills out a form is at a peak of intent. They've just decided to act, and they're often contacting more than one company. Whoever responds first with something useful has an advantage that's hard to recover later. Nobody disputes this, yet inbound leads often still wait hours or days for a response." },
-      { type: "p", text: "The cause is rarely lazy salespeople. It's process: leads landing in a shared inbox nobody watches, routing rules that don't cover every case, owners on vacation with no fallback, forms that submit after hours and sit until morning. Speed to lead is an operations problem, and this is how we fix it." },
+      { type: "p", text: "Lazy salespeople are rarely the cause. The process is: leads landing in a shared inbox nobody watches, routing rules that don't cover every case, owners on vacation with no fallback, forms that submit after hours and sit until morning. Speed to lead is an operations problem, and this is how we fix it." },
       { type: "callout", title: "An auto-reply isn't a response", text: "An automated 'thanks, we'll be in touch' email confirms receipt; it doesn't move anything forward. Count the first response as the first human contact, or the first genuinely useful next step, such as a booking link that lets the lead schedule a call immediately." },
       { type: "h2", text: "Phase one: map every way leads arrive (week one)" },
       { type: "p", text: "Start by finding every entry point. Most teams know about the main contact form and underestimate the rest." },
@@ -164,7 +164,7 @@ export const playbooks: Playbook[] = [
       { type: "steps", items: [
         { title: "Capture routing data at the form", detail: "Ask only for the fields that decide who owns the lead: region or ZIP code, company size, service line, and whether it's an existing customer. Everything else can be enriched or asked later." },
         { title: "Enrich automatically", detail: "Use CRM or enrichment tools to fill in company details from an email domain, so forms can stay short and routing still has what it needs." },
-        { title: "Match before you assign", detail: "Check whether the contact or company already exists. Leads from existing accounts or open deals should go to the current owner, not into a round-robin." },
+        { title: "Match before you assign", detail: "Check whether the contact or company already exists. Leads from existing accounts or open deals should go to the current owner and skip the round-robin." },
         { title: "Route by rules", detail: "Assign by territory, segment or service line, then round-robin within the right team. Keep the rules few and documented; complex routing breaks in ways nobody notices." },
         { title: "Build a fallback for every rule", detail: "If an owner doesn't act within the target window, or is marked out of office, the lead reassigns automatically and a manager is notified." },
         { title: "Notify people where they work", detail: "Use push notifications to phones, team chat or text messages rather than just an email that sits among hundreds. Include the lead's details and a one-tap way to call." },
@@ -217,7 +217,7 @@ export const playbooks: Playbook[] = [
       ] },
     ],
     faqs: [
-      { q: "What is a good lead response time?", a: "For high-intent leads, respond as fast as your team can reliably manage, which during business hours means minutes, not hours. The right target depends on your market and staffing, so set one you can meet, then look at your own conversion data by response-time band to see what speed is worth." },
+      { q: "What is a good lead response time?", a: "For high-intent leads, respond as fast as your team can reliably manage, which during business hours means minutes. The right target depends on your market and staffing, so set one you can meet, then look at your own conversion data by response-time band to see what speed is worth." },
       { q: "Should we use a chatbot or AI assistant to respond?", a: "It can help, especially after hours, for answering common questions and booking meetings. Make it clear to visitors that it's automated, keep a fast route to a person, and don't let it replace human follow-up for high-value leads." },
       { q: "Round-robin or territory-based routing?", a: "Often both: route by territory, segment or service line first, then round-robin within the right team. Pure round-robin is simple but ignores fit; pure territory routing can overload one person. Always add fallbacks for absences." },
       { q: "Who should own speed to lead, marketing or sales?", a: "The system needs one operational owner, usually RevOps or marketing operations, who owns routing and reporting. Sales owns the response itself. Both need to agree on the standards, or the report becomes a source of blame rather than improvement." },
@@ -255,14 +255,14 @@ export const playbooks: Playbook[] = [
       { type: "checklist", items: [
         "It connects directly to something you sell, so readers who go deep are potential customers.",
         "You have genuine expertise to draw on, from people who can say things the existing results don't.",
-        "It breaks into enough distinct questions to support a real cluster, not a single long article.",
-        "The current results are beatable: they're thin, dated or generic, not dominated by the definitive resources in the field.",
+        "It breaks into enough distinct questions to support a real cluster, where one long article would fall short.",
+        "The current results are beatable: they're thin, dated or generic, and the definitive resources in the field haven't taken every place.",
         "You already have some related content or authority to build on.",
       ] },
       { type: "h2", text: "Phase two: map the cluster (weeks two to three)" },
       { type: "steps", items: [
-        { title: "Gather the questions", detail: "Pull queries from Search Console, a keyword research tool, sales and support conversations, forums and the 'people also ask' results. The best supporting pages often come from questions buyers ask your team, not from volume charts." },
-        { title: "Group by intent, not by keyword", detail: "Each page should serve one intent. A useful test: search both queries. If the same pages rank for both, they're usually one page; if the results differ, they're usually two." },
+        { title: "Gather the questions", detail: "Pull queries from Search Console, a keyword research tool, sales and support conversations, forums and the 'people also ask' results. The best supporting pages often come from questions buyers ask your team, which volume charts often miss." },
+        { title: "Group keywords by intent", detail: "Each page should serve one intent. A useful test: search both queries. If the same pages rank for both, they're usually one page; if the results differ, they're usually two." },
         { title: "Define the hub", detail: "The hub targets the broad topic, gives a real overview and routes readers to the detail. It should be useful on its own, and more than a table of contents with a paragraph between links." },
         { title: "Define the supporting pages", detail: "Each one answers a specific question in depth. Include informational pages, comparisons and practical how-tos, and at least one route toward the commercial page the cluster supports." },
         { title: "Map existing content", detail: "For every existing page on the topic, decide: keep, rewrite, merge into another page, or redirect. Most sites already have partial, overlapping coverage." },
@@ -282,7 +282,7 @@ export const playbooks: Playbook[] = [
       { type: "list", items: [
         "The hub links to every supporting page, with anchors that describe the destination.",
         "Every supporting page links back to the hub, early in the page rather than only in the footer.",
-        "Supporting pages link sideways where a reader would naturally go next, not to every page in the cluster.",
+        "Supporting pages link sideways where a reader would naturally go next, and leave the rest of the cluster out.",
         "The cluster links to the commercial page it exists to support, in context.",
         "Breadcrumbs and section navigation reflect the cluster structure.",
         "No page in the cluster is an orphan; a crawl after each release confirms it.",
@@ -307,7 +307,7 @@ export const playbooks: Playbook[] = [
       ] },
       { type: "p", text: "Pick a publishing cadence the team can sustain and keep to it. A steady rhythm is easier to maintain, and easier to measure, than bursts followed by silence." },
       { type: "h2", text: "Phase five: measure the cluster as a unit" },
-      { type: "p", text: "Judge the cluster, not the individual article. Tag every URL in the cluster so reports roll up, and track:" },
+      { type: "p", text: "Judge the cluster as a whole. Tag every URL in the cluster so reports roll up, and track:" },
       { type: "list", items: [
         "Impressions and clicks across the cluster's full query set in Search Console.",
         "The number of distinct queries the cluster ranks for, which shows breadth of coverage.",
@@ -315,7 +315,7 @@ export const playbooks: Playbook[] = [
         "Clicks from cluster pages to the commercial page, and conversions that follow.",
         "Indexation of every cluster URL.",
       ] },
-      { type: "p", text: "Organic results lag. Evaluate a new cluster over quarters, not weeks. Until clicks arrive, use indexation, impressions and the number of ranking queries as leading indicators of whether it's on track." },
+      { type: "p", text: "Organic results lag. Evaluate a new cluster over quarters. Until clicks arrive, use indexation, impressions and the number of ranking queries as leading indicators of whether it's on track." },
       { type: "p", text: "Be realistic about how clusters contribute to revenue. Most readers of an informational page won't convert on that visit; the cluster's job is to bring the right people to the site and move some of them toward the commercial page. Report assisted conversions and the paths readers take into commercial pages alongside direct conversions, so the cluster isn't judged only on last-click numbers it was never designed to win." },
       { type: "h2", text: "Phase six: maintain it every quarter" },
       { type: "p", text: "A cluster starts to decay as soon as people stop looking after it. Competitors publish, facts go out of date, new questions appear. A quarterly review with fixed decision rules keeps it current:" },
@@ -330,7 +330,7 @@ export const playbooks: Playbook[] = [
       { type: "quote", text: "A cluster isn't finished when the last article ships. It's finished when you stop maintaining it, which is also when it starts to slide." },
     ],
     faqs: [
-      { q: "How many pages should a topic cluster have?", a: "As many as there are distinct questions worth answering, and no more. Some topics support a handful of pages; others support dozens. Padding a cluster with near-duplicate pages to hit a number creates cannibalization, not authority." },
+      { q: "How many pages should a topic cluster have?", a: "As many as there are distinct questions worth answering, and no more. Some topics support a handful of pages; others support dozens. Padding a cluster with near-duplicate pages to hit a number creates cannibalization." },
       { q: "How long before a topic cluster shows results?", a: "Expect leading signals such as indexation, impressions and a growing number of ranking queries within the first quarter or two, and meaningful traffic after that. It depends heavily on how competitive the topic is and how much authority the site already has." },
       { q: "Does the hub need to be a very long pillar page?", a: "No. The hub needs to be a useful overview that routes readers to detail. Some hubs are long guides; others are shorter pages with strong summaries and links. Length should follow what the topic needs." },
       { q: "Can we write cluster content with AI?", a: "AI can help with research, outlines and first drafts, but pages built only from what's already published add nothing new, and that's what ranks poorly and converts worse. The subject-matter input and original examples in each brief are what make the page worth ranking." },

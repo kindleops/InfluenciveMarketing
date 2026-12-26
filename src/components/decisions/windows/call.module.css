@@ -104,6 +104,7 @@
 .checks,
 .slots,
 .rules {
+  flex: none;
   padding: 10px 12px;
 }
 .checks ul,
@@ -157,10 +158,9 @@
   color: #fff;
   font-weight: 600;
 }
+/* As tall as its words: longer than the window, it runs on past the foot. */
 .rules {
-  flex: 1;
-  min-height: 0;
-  overflow: hidden;
+  flex-grow: 1;
 }
 .rules li {
   display: flex;

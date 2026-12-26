@@ -270,7 +270,6 @@
   }
   p.lead {
     max-width: 26em;
-    margin-right: calc(var(--edge) * -0.5);
     margin-top: 0.85rem;
     color: rgb(246 244 255 / 0.86);
   }

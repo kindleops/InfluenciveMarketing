@@ -63,11 +63,17 @@ export function Sheet({
 }) {
   const cols = widths ?? head.map((_, i) => (i === 0 ? "minmax(0, 1.7fr)" : "minmax(0, 1fr)"));
   const letters = "ABCDEFGH";
+  // One cell is selected, as in any sheet: the one the formula bar ends on.
+  const last = formulas[formulas.length - 1];
+  const pick = last && (
+    <i className={`${s.pick} ${formulas.length > 1 ? m.fade : ""}`} style={formulas.length > 1 ? at(last.at, 200) : undefined} aria-hidden="true" />
+  );
+  const picked = (row: number, col: number) => last?.cell === `${letters[col]}${row}` && pick;
   const hide = new Set(wide ?? []);
   // On a narrow window words wrap and figures stay on one line, so each column is at least as wide as its longest figure.
   const said = (c: Cell | undefined) => (typeof c === "string" ? c : `${c?.v ?? ""} ${c?.to ?? ""}`);
   const worded = (c: Cell | undefined) => /[a-z]{2}/i.test(said(c));
-  // A column of words reads from the left there.
+  // A column of words reads from the left.
   const words = new Set(head.flatMap((_, i) => (rows.some((r) => worded(r[i])) ? [i] : [])));
   const grid = {
     "--cols": cols.join(" "),
@@ -160,6 +166,7 @@ export function Sheet({
               {r.map((c, ci) => (
                 <span key={ci} role="cell" className={s.slot} data-wide={hide.has(ci) ? "" : undefined}>
                   {cell(c, ci, `${ri}-${ci}`)}
+                  {picked(ri + 2, ci)}
                 </span>
               ))}
             </div>
@@ -172,6 +179,7 @@ export function Sheet({
               {total.map((c, ci) => (
                 <span key={ci} role="cell" className={s.slot} data-wide={hide.has(ci) ? "" : undefined}>
                   {cell(typeof c === "string" ? { v: c, bold: true } : { ...c, bold: true }, ci, `t-${ci}`)}
+                  {picked(rows.length + 2, ci)}
                 </span>
               ))}
             </div>

@@ -26,7 +26,7 @@
   position: absolute;
   inset: -100vh -100vw;
 }
-/* What stands in the scene comes a little closer under the pointer. A window or a phone grows from the edge that cuts it. */
+/* What stands in the scene comes a little closer under the pointer. A screen grows from the edge that cuts it. */
 .window,
 .portal,
 .phones {
@@ -144,17 +144,12 @@
   --focus: #1c1204;
   background: linear-gradient(168deg, #e6bd74, #d3a252 55%, #b98a3c);
 }
-.window {
-  border-radius: 14px 0 0 0;
-  background: #0b0b0c;
+.scene > .window {
+  width: min(100% - 2 * var(--edge), var(--wide));
+  margin: clamp(2rem, 3.4vw, 4rem) auto 0;
   box-shadow:
     0 0 0 1px rgb(28 18 4 / 0.5),
     0 60px 120px -30px rgb(60 36 4 / 0.75);
-}
-@media (max-width: 53.6875em) {
-  .window {
-    margin: 2rem 0 0 var(--edge);
-  }
 }
 @media (min-width: 53.75em) {
   .scene[data-work="agntei"] .words {
@@ -172,11 +167,10 @@
     justify-self: start;
     margin-top: 0;
   }
-  .window {
-    width: max(66rem, 100vw - max(var(--edge), (100vw - var(--wide)) / 2));
-    margin: clamp(2rem, 3.4vw, 4rem) 0 0 max(var(--edge), (100vw - var(--wide)) / 2);
-    aspect-ratio: 1516 / 700 !important;
-  }
+}
+
+.scene[data-work="agntei"][data-bleed] {
+  padding-bottom: clamp(2.5rem, 1.5rem + 3.6vw, 5rem);
 }
 
 /* ---- Biluxr: two phones out of the dark ------------------------------------------------------------------ */
@@ -204,7 +198,7 @@
 }
 @media (min-width: 53.75em) {
   .scene[data-work="biluxr"] {
-    height: 50vw;
+    height: calc(36vw + 5rem);
   }
   .scene[data-work="biluxr"] .words {
     height: 100%;
@@ -215,16 +209,20 @@
     position: absolute;
     inset: 0;
   }
+  /* Two screens side by side, whole, down to the page's right edge. */
+  .phones {
+    --from: max(var(--edge), (100vw - var(--wide)) / 2);
+    --phone: calc((58vw - var(--from)) / 2);
+  }
   .phones > div {
     position: absolute;
-    top: 5vw;
-    left: 41vw;
-    width: 34vw;
+    bottom: 0;
+    right: calc(var(--from) + var(--phone) + 1.75vw);
+    width: var(--phone);
+    border-radius: 34px 34px 0 0;
   }
   .phones > .behind {
-    top: 13vw;
-    left: 76.5vw;
-    border-radius: 40px 0 0 0;
+    right: var(--from);
   }
 }
 
@@ -254,7 +252,7 @@
   .scene > .portal {
     width: auto;
     margin: clamp(2rem, 3.4vw, 4rem) 0 0 max(var(--edge), (100vw - var(--wide)) / 2);
-    aspect-ratio: 2320 / 1180;
+    aspect-ratio: 2304 / 1223;
   }
 }
 

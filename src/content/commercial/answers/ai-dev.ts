@@ -20,8 +20,10 @@ export const aiDevAnswers: AnswerPage[] = [
       "what is an ai agent harness",
     ],
     updated: "2026-10-21",
+    inShort:
+      "Software in which a language model works toward a goal: it picks the next step, calls a tool, reads the result and repeats until the job is done.",
     shortAnswer:
-      "An AI agent is software in which a language model works toward a goal by deciding what to do next, calling tools such as search, databases or business applications, reading what comes back, and repeating until the job is done or a limit is reached. What separates an agent from a chatbot or a fixed automation is that the model chooses the steps, rather than following a script written in advance.",
+      "An AI agent is software in which a language model works toward a goal by deciding what to do next, calling tools such as search, databases or business applications, reading what comes back, and repeating until the job is done or a limit is reached. The model chooses the steps itself, which is what separates an agent from a chatbot or an automation that follows a script written in advance.",
     keyPoints: [
       "An agent is a loop: the model picks a step, acts through a tool, looks at the result, and decides again.",
       "Tools are what let it act: APIs, databases, a browser, email, code execution, other software.",
@@ -49,7 +51,7 @@ export const aiDevAnswers: AnswerPage[] = [
         heading: "What can AI agents actually do well?",
         body: [
           "Agents earn their keep on work that is varied enough to defeat a flowchart but bounded enough to test. Good examples include resolving support requests inside a written refund policy, researching a prospect across a few sources and writing a brief, reconciling records between two systems and flagging the mismatches, and writing, running and fixing code against a test suite.",
-          "They struggle with long chains of decisions where an early mistake compounds, with tasks that have no clear definition of done, and with actions that are expensive to undo. A model can misread a tool’s output, or report that it finished something it didn’t. That’s why a serious agent is checked against the real state of your systems, not against its own account of what happened.",
+          "They struggle with long chains of decisions where an early mistake compounds, with tasks that have no clear definition of done, and with actions that are expensive to undo. A model can misread a tool’s output, or report that it finished something it didn’t. That’s why a serious agent is checked against the real state of your systems. Its own account of what happened isn’t proof.",
         ],
       },
       {
@@ -67,7 +69,7 @@ export const aiDevAnswers: AnswerPage[] = [
       },
       {
         q: "What’s the difference between an AI agent and an AI assistant?",
-        a: "An assistant helps a person who stays in charge of every step: it drafts, summarizes and suggests. An agent carries out the steps itself, within limits you set. Vendors use both words loosely, so look at what the product is allowed to do, not what it’s called.",
+        a: "An assistant helps a person who stays in charge of every step: it drafts, summarizes and suggests. An agent carries out the steps itself, within limits you set. Vendors use both words loosely, so look at what the product is allowed to do and ignore the name.",
       },
       {
         q: "Are ChatGPT and Claude AI agents?",
@@ -91,7 +93,7 @@ export const aiDevAnswers: AnswerPage[] = [
     topic: "AI & automation",
     metaTitle: "AI Agent vs Chatbot: The Real Difference, Explained",
     metaDescription:
-      "A chatbot answers; an AI agent acts. How chatbots, assistants, LLMs and agents differ, what each costs and risks, and how to tell which one your business needs.",
+      "A chatbot replies, while an AI agent takes actions in your systems. How chatbots, assistants, LLMs and agents differ, what each costs, and which one you need.",
     primaryQuery: "ai agent vs chatbot",
     secondaryQueries: [
       "difference between ai agent vs chatbot",
@@ -100,8 +102,10 @@ export const aiDevAnswers: AnswerPage[] = [
       "is ai agent and chatbot same",
     ],
     updated: "2026-10-21",
+    inShort:
+      "A chatbot answers questions in a conversation. An AI agent is given a goal and uses tools to reach it, such as updating records or sending messages.",
     shortAnswer:
-      "A chatbot talks; an AI agent acts. A chatbot answers questions in a conversation, either from a script or by generating text with a language model. An AI agent is given a goal and uses tools to pursue it: it looks things up, updates records, sends messages or runs code, deciding each step itself. Plenty of products sold as agents are chatbots with one or two integrations attached.",
+      "Look at what comes out at the end. A chatbot produces a reply, either from a script or by generating text with a language model. An AI agent is given a goal and changes something in your systems to reach it: it looks things up, updates records, sends messages or runs code, deciding each step itself. Plenty of products sold as agents are chatbots with one or two integrations attached.",
     keyPoints: [
       "A chatbot’s output is a reply. An agent’s output is a change in your systems: a booking made, a refund issued, a record updated.",
       "Rule-based chatbots follow decision trees, LLM chatbots generate answers, and agents add tools and a loop of decisions.",
@@ -188,8 +192,10 @@ export const aiDevAnswers: AnswerPage[] = [
       "what is agentic ai used for",
     ],
     updated: "2026-10-21",
+    inShort:
+      "AI that pursues a goal with limited human input: it plans steps, uses tools, checks the results and adjusts. Generative AI stops at producing content.",
     shortAnswer:
-      "Agentic AI describes systems that pursue a goal with some independence: they break a task into steps, use tools to act, check the results and adjust, with limited human input along the way. Generative AI produces content when asked. Agentic systems usually run on the same generative models, but wrap them in a loop that lets them plan and take actions instead of stopping at a reply.",
+      "Agentic AI describes systems that pursue a goal with some independence: they break a task into steps, use tools to act, check the results and adjust, with limited human input along the way. Generative AI produces content when asked. Agentic systems usually run on the same generative models, wrapped in a loop that lets them plan and take actions after the reply.",
     keyPoints: [
       "Generative AI makes things: text, images, code. Agentic AI does things, using generative models to decide what to do.",
       "Agentic is a spectrum. A workflow with one AI step is barely agentic; a system that plans its own route to a goal is highly agentic.",
@@ -278,11 +284,13 @@ export const aiDevAnswers: AnswerPage[] = [
       "how much does it cost to build an ai agent in 2026",
     ],
     updated: "2026-10-21",
+    inShort:
+      "A narrow job with few integrations costs far less to build than a general assistant. After that you pay for model usage, hosting, monitoring and updates.",
     shortAnswer:
-      "An AI agent’s cost has two parts: building it and running it. The build depends on how narrow the job is, how many systems it connects to, how much testing it needs before you trust it, and how much risk its actions carry. Running costs come from model usage per task, task volume, hosting, and the ongoing work of monitoring and updating it. Scope drives both more than anything else.",
+      "Budget for an AI agent twice, once to build it and again to run it. The build depends on how narrow the job is, how many systems it connects to, how much testing it needs before you trust it, and how much risk its actions carry. Running costs come from model usage per task, task volume, hosting, and the ongoing work of monitoring and updating it. Scope drives both more than anything else.",
     keyPoints: [
       "Scope is the biggest lever. One narrow job with a clear finish line costs far less than a general-purpose agent.",
-      "Integrations and evaluation, not the prompt, take most of the build effort.",
+      "Integrations and evaluation take most of the build effort; the prompt is a small part.",
       "Running cost is model usage per task times task volume, plus hosting, other APIs and monitoring.",
       "Budget for maintenance: models change, your systems change, and new edge cases surface after launch.",
       "Work out the value first: what the task costs you today and how often it happens.",
@@ -324,7 +332,7 @@ export const aiDevAnswers: AnswerPage[] = [
       {
         heading: "How do you work out what an agent is worth to you?",
         body: [
-          "Start from the work, not the technology. For example, if your team spends 15 minutes on each of 2,000 requests a month, that’s 500 hours. At a loaded cost of $40 an hour, the task costs $20,000 a month in staff time. An agent that handles most of those requests well and routes the rest to people has room to cover its build and running costs. If the same task happens 50 times a month, it probably doesn’t, and a template or a simple automation may be the better answer.",
+          "Start from the work the agent would take over. For example, if your team spends 15 minutes on each of 2,000 requests a month, that’s 500 hours. At a loaded cost of $40 an hour, the task costs $20,000 a month in staff time. An agent that handles most of those requests well and routes the rest to people has room to cover its build and running costs. If the same task happens 50 times a month, it probably doesn’t, and a template or a simple automation may be the better answer.",
           "Count the cost of errors as well as the time. A task where a mistake means a wrong refund or a missed legal deadline needs more review built in, and that review time belongs in the estimate.",
         ],
       },
@@ -368,10 +376,12 @@ export const aiDevAnswers: AnswerPage[] = [
       "how much will ai cost",
     ],
     updated: "2026-10-21",
+    inShort:
+      "A one-time build for each workflow, then platform fees, model usage and upkeep. The more systems and exceptions a workflow has, the more it costs.",
     shortAnswer:
-      "AI automation costs a one-time build plus ongoing running costs, and both depend on the work being automated. The build depends on how many workflows you automate, how many systems they touch and how many exceptions they must handle. Running costs cover the automation platform, model usage for each item processed, and someone keeping it working. The right budget comes from what the manual work costs you now.",
+      "AI automation is priced by the workflow: a one-time build for each process, then the cost of keeping it running. The build depends on how many systems the workflow touches and how many exceptions it must handle. Running costs cover the automation platform, model usage for each item processed, and someone keeping it working. The right budget comes from what the manual work costs you now.",
     keyPoints: [
-      "Price per workflow, not per project: each process has its own systems, rules and exceptions.",
+      "Price each workflow separately: each process has its own systems, rules and exceptions.",
       "Running costs come from three places: platform fees, model usage per item, and maintenance time.",
       "Exceptions cost more than the happy path. Budget for the cases that don’t fit.",
       "Many steps need no AI at all. Plain rules where they suffice make automation cheaper and more reliable.",
@@ -414,7 +424,7 @@ export const aiDevAnswers: AnswerPage[] = [
         body: [
           "List the candidate workflows. For each, write down the monthly volume, the minutes each item takes, the loaded hourly cost of the people doing it, and what an error costs.",
           "For example, a company processing 1,200 supplier invoices a month at six minutes each spends 120 hours a month on data entry. At $35 an hour, that’s $4,200 a month, or about $50,000 a year, before counting late-payment fees and keying errors.",
-          "Treat that figure as a ceiling on what the automation is worth, not a target to spend. If the build and the first year of running costs come to a small part of it, the case is strong. If they come close, start with a smaller workflow, prove it, and expand from there.",
+          "Treat that figure as a ceiling on what the automation is worth. If the build and the first year of running costs come to a small part of it, the case is strong. If they come close, start with a smaller workflow, prove it, and expand from there.",
         ],
       },
     ],
@@ -458,10 +468,12 @@ export const aiDevAnswers: AnswerPage[] = [
       "how to build an ai agent for free",
     ],
     updated: "2026-12-24",
+    inShort:
+      "Give a language model the tools and instructions for one narrow job. Test it on real past cases, limit what it can do without approval and log every step.",
     shortAnswer:
-      "To build an AI agent, pick one narrow job with a clear finish line, write down how a person does it today, and give a language model the tools and instructions to do the same steps. Then test it against real past cases, limit what it can do without approval, and log every step. The model is the easy part. Tools, testing and guardrails decide whether the agent works.",
+      "Pick one narrow job with a clear finish line, write down how a person does it today, and give a language model the tools and instructions to do the same steps. Then test the agent against real past cases, limit what it can do without approval, and log every step. The model is the easy part. Tools, testing and guardrails decide whether the agent works.",
     keyPoints: [
-      "Start with one job, not a general assistant. A narrow scope is what makes an agent testable.",
+      "Start with one job. A narrow scope is what makes an agent testable.",
       "Tools are the agent’s hands. Give each a clear name, description and input format, and only the permissions it needs.",
       "Build an evaluation set of real cases before tuning prompts, so you can tell whether a change helped.",
       "Require approval for consequential actions at first, and loosen it as the record earns trust.",
@@ -505,7 +517,7 @@ export const aiDevAnswers: AnswerPage[] = [
       {
         heading: "What goes wrong when building AI agents?",
         body: [
-          "The most dangerous failure is quiet: the agent says it updated a record, sent an email or issued a refund, and it didn’t, or it did the wrong one. Verify outcomes by checking the system itself, never by trusting the agent’s summary.",
+          "The most dangerous failure is quiet: the agent says it updated a record, sent an email or issued a refund, and it didn’t, or it did the wrong one. Verify outcomes by checking the system itself, because the agent’s summary can be wrong.",
         ],
         list: [
           "Scope so broad that no test set can cover it.",
@@ -556,13 +568,15 @@ export const aiDevAnswers: AnswerPage[] = [
       "what is retrieval augmented generation",
     ],
     updated: "2026-12-24",
+    inShort:
+      "Retrieval-augmented generation: the system finds the relevant passages in your own documents, and the model answers from them and cites them.",
     shortAnswer:
-      "RAG, short for retrieval-augmented generation, is a way of getting a language model to answer from your own information. When a question comes in, the system searches your documents or data for the most relevant passages, adds them to the prompt, and tells the model to answer from them and cite them. It keeps answers current and checkable without retraining the model, but it’s only as good as its retrieval.",
+      "RAG lets a language model answer from your own information. The name is short for retrieval-augmented generation: when a question comes in, the system searches your documents or data for the most relevant passages, adds them to the prompt, and tells the model to answer from them and cite them. It keeps answers current and checkable without retraining the model, but it’s only as good as its retrieval.",
     keyPoints: [
       "RAG hands the model the right passages at question time. It doesn’t change the model itself.",
       "It suits facts that change, information the model never saw in training, and answers that need sources.",
       "Most RAG failures are retrieval failures: the right passage never reached the prompt.",
-      "Fine-tuning is the better tool for teaching a consistent style, format or narrow task, not for adding facts.",
+      "Fine-tuning is the better tool for teaching a consistent style, format or narrow task. Facts are better added through retrieval.",
       "Retrieval has to respect permissions, so people only get answers from documents they’re allowed to see.",
     ],
     sections: [
@@ -588,7 +602,7 @@ export const aiDevAnswers: AnswerPage[] = [
           caption: "Choosing between RAG, fine-tuning and a plain prompt",
           columns: ["Need", "Better tool", "Why"],
           rows: [
-            ["Answers from documents that change often", "RAG", "Update the index, not the model"],
+            ["Answers from documents that change often", "RAG", "Update the index and leave the model alone"],
             ["Answers that must cite a source", "RAG", "The retrieved passages are the citations"],
             ["Different users may see different documents", "RAG", "Retrieval can filter by permission"],
             ["A consistent tone, format or output structure", "Fine-tuning, or strong prompting", "Behavior is taught by example"],
@@ -653,8 +667,10 @@ export const aiDevAnswers: AnswerPage[] = [
       "make vs n8n self hosted",
     ],
     updated: "2026-12-24",
+    inShort:
+      "Zapier for the most app connections and the easiest start, Make for visual, branching scenarios, and n8n for custom code or self-hosting with someone technical.",
     shortAnswer:
-      "Choose Zapier for the widest catalog of ready-made app connections and the gentlest learning curve. Choose Make for visual, branching scenarios when you want more control per step for moderately complex work. Choose n8n when you need custom code, self-hosting or complex AI workflows, and have someone technical to run it. Zapier and Make are cloud services only; n8n can run on your own servers or in n8n’s cloud.",
+      "Zapier suits teams that want the widest catalog of ready-made app connections and the gentlest learning curve. Make gives more control per step, with visual, branching scenarios for moderately complex work. Take n8n when you need custom code, self-hosting or complex AI workflows, and have someone technical to run it. Zapier and Make are cloud services only; n8n can run on your own servers or in n8n’s cloud.",
     keyPoints: [
       "Zapier is the easiest to start with and has the largest library of prebuilt integrations.",
       "Make’s visual canvas handles branching, loops and data mapping well, and suits multi-step scenarios built by operations teams.",
@@ -745,13 +761,15 @@ export const aiDevAnswers: AnswerPage[] = [
       "is n8n free or paid",
     ],
     updated: "2026-10-21",
+    inShort:
+      "The self-hosted Community edition is, though you pay for the server and the time to run it. n8n Cloud is paid after a free trial.",
     shortAnswer:
       "n8n’s self-hosted Community edition is free to use, with almost the full feature set, including for your own business’s internal work. You pay for the server and the time to run it. n8n Cloud, the hosted version, is paid after a free trial. The license is fair-code rather than open source: it doesn’t allow selling n8n itself as a hosted or white-labeled service without a commercial agreement.",
     keyPoints: [
       "Self-hosted Community edition: free, with no workflow or execution limits set by n8n, but you run the infrastructure.",
       "n8n Cloud: paid plans billed on workflow executions, with a free trial to start.",
       "Some features, such as single sign-on, Git version control, environments and workflow sharing, need a paid plan.",
-      "The Sustainable Use License covers internal business use and personal use, not reselling or hosting n8n for others.",
+      "The Sustainable Use License covers internal business use and personal use. Reselling n8n or hosting it for others falls outside it.",
       "Free software still costs hosting, maintenance, security updates and model usage for AI steps.",
     ],
     sections: [
@@ -776,7 +794,7 @@ export const aiDevAnswers: AnswerPage[] = [
         body: [
           "The Sustainable Use License lets you use and modify n8n for your own internal business purposes, or for personal and non-commercial use. It lets you distribute it to others only free of charge and for non-commercial purposes. Code marked as enterprise in the repository sits under a separate license and needs a paid key.",
           "In practice, a company can self-host n8n to automate its own operations without paying n8n anything. n8n’s own guidance has generally treated building and maintaining workflows for a client, as a consultant, as allowed. What the free license doesn’t cover is hosting n8n and charging people to use it, white-labeling it, or embedding it in a product where your customers build workflows or connect their own accounts. n8n sells a separate embedded license for that.",
-          "That’s our plain reading, not legal advice. If customers will touch n8n in any way, read the license and n8n’s current FAQ, and ask n8n or a lawyer before you build on it.",
+          "That’s our plain reading of it. If customers will touch n8n in any way, read the license and n8n’s current FAQ, and ask n8n or a lawyer before you build on it.",
         ],
       },
       {
@@ -792,7 +810,7 @@ export const aiDevAnswers: AnswerPage[] = [
           "Security: HTTPS, strong sign-in, stored credentials kept safe, and the editor kept off the open internet where possible.",
           "Scaling: queue mode with Redis and worker processes once volume grows.",
           "Monitoring and alerts for failed executions.",
-          "Model usage for AI steps, billed by your AI provider, not by n8n.",
+          "Model usage for AI steps, billed separately by your AI provider.",
         ],
       },
     ],
@@ -836,6 +854,8 @@ export const aiDevAnswers: AnswerPage[] = [
       "how to use ai in business analysis",
     ],
     updated: "2026-10-21",
+    inShort:
+      "Give it repetitive reading and writing that someone can check, such as sorting requests or drafting replies. Start with one task and have a person approve the output.",
     shortAnswer:
       "Use AI in business operations where work is repetitive, involves reading or writing, and can be checked: sorting requests, pulling data from documents, drafting replies, summarizing records and answering questions from internal knowledge. Start with one high-volume task, keep a person approving outputs until accuracy is measured, and use plain rules wherever the logic is fixed. AI fails where errors are costly and nobody reviews them.",
     keyPoints: [
@@ -924,7 +944,7 @@ export const aiDevAnswers: AnswerPage[] = [
     topic: "AI & automation",
     metaTitle: "AI Receptionist Cost: Pricing Models and Hidden Costs",
     metaDescription:
-      "What an AI receptionist costs depends on call minutes, integrations and compliance. How vendors price it, what custom builds add, and how to check it pays off.",
+      "Call minutes, integrations and compliance set the cost of an AI receptionist. How vendors price it, what custom builds add, and how to check that it pays off.",
     primaryQuery: "ai receptionist cost",
     secondaryQueries: [
       "ai receptionist for small business cost",
@@ -933,8 +953,10 @@ export const aiDevAnswers: AnswerPage[] = [
       "ai receptionist for dental office",
     ],
     updated: "2026-10-21",
+    inShort:
+      "Ready-made services charge by the month, minute or call. A custom build adds setup and integration work, then usage costs for every minute on the phone.",
     shortAnswer:
-      "An AI receptionist’s cost depends on whether you subscribe to a ready-made service or build one, how many minutes of calls it handles, and how deeply it connects to your calendar, CRM or practice software. Ready-made services usually charge a monthly plan, per minute or per call. Custom builds add setup and integration work, then pay per minute for telephony, speech recognition, the model and the voice.",
+      "Ready-made AI receptionists usually charge a monthly plan, per minute or per call. A custom build adds setup and integration work, then pays per minute for telephony, speech recognition, the model and the voice. In both cases the total depends on how many minutes of calls it handles and how deeply it connects to your calendar, CRM or practice software.",
     keyPoints: [
       "Pricing is usually per minute, per call, or a monthly plan with included minutes and charges for overage.",
       "Integrations drive setup cost: booking into a real calendar or practice system takes far more than taking messages.",
@@ -964,7 +986,7 @@ export const aiDevAnswers: AnswerPage[] = [
       {
         heading: "What changes the price of an AI receptionist?",
         body: [
-          "Most of the difference between a cheap plan and an expensive project comes from what the receptionist is allowed to do, not from the voice.",
+          "Most of the difference between a cheap plan and an expensive project comes from what the receptionist is allowed to do. The voice accounts for little of it.",
         ],
         list: [
           "Coverage: after-hours and overflow only, or every call.",
@@ -986,7 +1008,7 @@ export const aiDevAnswers: AnswerPage[] = [
     faqs: [
       {
         q: "Is there a free AI receptionist?",
-        a: "Some vendors offer free trials or small free tiers with limited minutes. Real usage costs money because every minute uses telephony, speech and model services, so a free plan is a way to test, not a way to run.",
+        a: "Some vendors offer free trials or small free tiers with limited minutes. Real usage costs money because every minute uses telephony, speech and model services, so a free plan is good for testing and little else.",
       },
       {
         q: "Is an AI receptionist cheaper than a human receptionist?",
@@ -994,7 +1016,7 @@ export const aiDevAnswers: AnswerPage[] = [
       },
       {
         q: "Can an AI receptionist book appointments?",
-        a: "Yes, when it’s connected to your scheduling system with clear rules on appointment types, lengths and availability. Most disappointing setups fail at that integration, not at the conversation.",
+        a: "Yes, when it’s connected to your scheduling system with clear rules on appointment types, lengths and availability. Most disappointing setups fail at that integration, while the conversation itself works.",
       },
       {
         q: "Is an AI receptionist HIPAA compliant?",
@@ -1017,7 +1039,7 @@ export const aiDevAnswers: AnswerPage[] = [
     topic: "Development",
     metaTitle: "How Much Does It Cost to Build a Web App? Cost Drivers",
     metaDescription:
-      "A web app costs what its scope takes to design, build, test and run. The drivers that move the price, a method to estimate your own, and what costs continue.",
+      "User roles, screens, data and integrations set the cost of a web app. What moves the price, how to estimate your own, and the costs that continue.",
     primaryQuery: "how much does it cost to build a web app",
     secondaryQueries: [
       "web app development cost",
@@ -1026,8 +1048,10 @@ export const aiDevAnswers: AnswerPage[] = [
       "how much does it cost to build an interactive website",
     ],
     updated: "2026-10-21",
+    inShort:
+      "User types, screens, business rules, integrations and security needs set the price. Hosting, maintenance and support carry on after launch.",
     shortAnswer:
-      "A web app costs what it takes to design, build, test and run the features it needs, so the honest answer starts with scope. The biggest drivers are how many types of users and screens it has, how complex its data and business rules are, which outside systems it connects to, and its security and compliance needs. Hosting, maintenance and support continue after launch and belong in the budget.",
+      "Scope sets the price of a web app: how many types of users and screens it has, how complex its data and business rules are, which outside systems it connects to, and its security and compliance needs. Estimate the time each part takes first and turn it into money second. Hosting, maintenance and support continue after launch and belong in the budget.",
     keyPoints: [
       "Scope sets the price: user roles, screens, data model, integrations and permissions.",
       "Team cost is time multiplied by rates, so estimate the time first and the money second.",
@@ -1123,6 +1147,8 @@ export const aiDevAnswers: AnswerPage[] = [
       "how long does it take to build a saas product",
     ],
     updated: "2026-10-21",
+    inShort:
+      "More than a comparable web app, because it also has to handle customer accounts, subscriptions, onboarding and support. Development continues after launch.",
     shortAnswer:
       "Building a SaaS product costs more than building a comparable web app, because it must also handle many customer accounts, subscriptions, onboarding and support. The price depends on how much of the core product the first version needs, which integrations customers expect, and how much security work buyers demand. Plan for three budgets: the first release, running costs that grow with customers, and continuous development after launch.",
     keyPoints: [
@@ -1156,7 +1182,7 @@ export const aiDevAnswers: AnswerPage[] = [
         heading: "How do you estimate the cost of a SaaS build?",
         body: [
           "Split the estimate in two: the core product, which is unique to you and has to be built, and the platform, where existing services for sign-in, billing and email can save build time in exchange for monthly fees. Estimate each feature in days, add design, testing and a buffer, and multiply by your team’s day rate.",
-          "Then work out your cost to serve, which decides whether the pricing works. For example, if infrastructure and paid services cost $3,000 a month at 200 customer accounts, each account costs about $15 a month to serve before support. If your plan sells for $50 a month, the margin holds. If AI features add $20 of model usage per account, you need to know that before you set the price, not after.",
+          "Then work out your cost to serve, which decides whether the pricing works. For example, if infrastructure and paid services cost $3,000 a month at 200 customer accounts, each account costs about $15 a month to serve before support. If your plan sells for $50 a month, the margin holds. If AI features add $20 of model usage per account, you need to know that before you set the price.",
         ],
       },
       {
@@ -1215,8 +1241,10 @@ export const aiDevAnswers: AnswerPage[] = [
       "front end vs back end coding",
     ],
     updated: "2026-10-21",
+    inShort:
+      "Front end is what people see and use: layout, forms and interactions. Back end is what runs on servers: the database, business rules, user accounts and APIs.",
     shortAnswer:
-      "Front-end development builds what people see and use in a browser or app: layout, interactions, forms and accessibility. Back-end development builds what runs on servers: the database, business rules, user accounts, APIs and connections to other systems. The front end asks; the back end decides and remembers. Full-stack developers work across both, and modern frameworks increasingly blur where one ends and the other begins.",
+      "Everything people see and use in a browser or app is front-end development: layout, interactions, forms and accessibility. Back-end development builds what runs on servers: the database, business rules, user accounts, APIs and connections to other systems. The front end sends a request, and the back end decides what is allowed and stores the result. Full-stack developers work across both, and modern frameworks increasingly blur where one ends and the other begins.",
     keyPoints: [
       "The front end runs on the user’s device. The back end runs on servers you control.",
       "Front ends use HTML, CSS and JavaScript or TypeScript; back ends use many languages, including JavaScript, Python, Go, Java, C# and PHP.",
@@ -1301,8 +1329,10 @@ export const aiDevAnswers: AnswerPage[] = [
       "what is backend development language",
     ],
     updated: "2026-10-21",
+    inShort:
+      "It builds the server side of software: databases, business logic, APIs and the security that controls who can do what.",
     shortAnswer:
-      "Backend development is building the server-side part of software: the databases that store information, the business logic that decides what happens, the APIs that let apps and systems talk to each other, and the security that controls who can do what. Users never see the back end directly, but every sign-in, payment, search and saved change depends on it working correctly.",
+      "Users never see the back end, but every sign-in, payment, search and saved change depends on it working correctly. Backend development builds that server side of software: the databases that store information, the business logic that decides what happens, the APIs that let apps and systems talk to each other, and the security that controls who can do what.",
     keyPoints: [
       "The back end stores data, enforces rules and connects to other systems.",
       "It exposes APIs that websites, mobile apps and partner systems call.",
@@ -1393,8 +1423,10 @@ export const aiDevAnswers: AnswerPage[] = [
       "next js vs node js",
     ],
     updated: "2026-12-24",
+    inShort:
+      "React is a library for building interfaces from components. Next.js is a framework built on React that adds routing, server rendering, data fetching and build tooling.",
     shortAnswer:
-      "React is a JavaScript library for building user interfaces from components. Next.js is a framework built on React that adds what a full application needs: file-based routing, server rendering and static generation, React Server Components, data fetching, server-side endpoints and build tooling. They aren’t rivals. If you use Next.js, you’re writing React; the question is whether you want the framework around it.",
+      "React is a JavaScript library for building user interfaces from components, and Next.js is a framework built on top of it. Next.js adds what a full application needs: file-based routing, server rendering and static generation, React Server Components, data fetching, server-side endpoints and build tooling. If you use Next.js, you’re writing React, so the question is whether you want the framework around it.",
     keyPoints: [
       "React handles the interface. It doesn’t decide routing, data loading or how pages are served.",
       "Next.js wraps React with routing, server rendering, caching, image and font handling, and a build system.",
@@ -1485,12 +1517,14 @@ export const aiDevAnswers: AnswerPage[] = [
       "mvp development full form",
     ],
     updated: "2026-10-21",
+    inShort:
+      "Building the smallest version of a product that real users can use, to test whether the core idea solves a problem people will act on, often by paying.",
     shortAnswer:
-      "MVP development means building a minimum viable product: the smallest version of a product that real users can use, built to test whether your core idea solves a problem people will act on, often by paying. It isn’t a cheap or broken version of the full product. It does one job properly for one kind of user, so you decide what to build next from evidence rather than guesses.",
+      "MVP development means building a minimum viable product: the smallest version of a product that real users can use, built to test whether your core idea solves a problem people will act on, often by paying. It does one job properly for one kind of user, so you decide what to build next from evidence.",
     keyPoints: [
       "MVP stands for minimum viable product. Viable means it actually solves the problem for someone.",
       "The aim is learning: each MVP tests one or two of your riskiest assumptions.",
-      "Scope by cutting users, jobs and paths, not by cutting quality on the one path you keep.",
+      "Scope by cutting users, jobs and paths, and keep full quality on the one path that stays.",
       "Some of the best MVPs involve little code: a manual service, a prototype, a pre-sale.",
       "Decide in advance what result would make you continue, change direction or stop.",
     ],

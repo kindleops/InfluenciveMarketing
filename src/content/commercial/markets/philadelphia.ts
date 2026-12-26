@@ -88,7 +88,7 @@ export const philadelphia: LocationPage = {
     {
       title: "Lawyer advertising",
       detail:
-        "The Pennsylvania Rules of Professional Conduct govern attorney advertising, including limits on misleading statements and on how case results are described. Firm campaigns get checked against those rules and the firm’s own ethics counsel.",
+        "The Pennsylvania Rules of Professional Conduct govern attorney advertising, including limits on misleading statements and on how case results are described. Firm campaigns get checked against the state’s rules and by the firm’s own ethics counsel.",
     },
     {
       title: "A shifting privacy picture",

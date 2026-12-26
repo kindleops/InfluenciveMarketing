@@ -10,6 +10,7 @@
   font-size: 0.75rem;
   white-space: nowrap;
 }
+/* A card is as tall as its words: one that is longer than the window runs on past its foot. */
 .body {
   display: grid;
   grid-template-rows: auto auto minmax(0, 1fr);
@@ -116,6 +117,10 @@
   min-height: 0;
   margin-top: 6px;
 }
+/* Where the columns are read against a level, a moment is named over it and covers none of it. */
+.chart[data-marked] .bars {
+  margin-top: 28px;
+}
 /*
  * The note touches its line and never leaves the chart: the room beside it is
  * shared left and right in the proportion the line divides the period.
@@ -173,7 +178,7 @@
   grid-template-rows: auto minmax(min-content, 1fr) auto;
 }
 .body[data-view="ledger"] {
-  grid-template-rows: auto minmax(0, 1fr);
+  grid-template-rows: auto minmax(min-content, 1fr);
 }
 .joined {
   display: grid;

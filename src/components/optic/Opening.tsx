@@ -1,6 +1,7 @@
 import type { CSSProperties, ReactNode } from "react";
 import { Button } from "@/components/ui/Button";
 import { Crumbs } from "./Optic";
+import { keepWhole } from "./whole";
 import o from "./optic.module.css";
 import s from "./opening.module.css";
 
@@ -87,9 +88,9 @@ export function Opening({ still, alt, soft, light = "night", shift, drop, rise =
       <div className={`${o.wrap} ${s.words}`}>
         {trail && <Crumbs trail={trail} />}
         <h1 id={id} className={`${o.display} ${s.title}`} data-long={long ? "" : undefined} style={{ "--measure": `${[measure].flat()[0]}ch`, "--beside": Array.isArray(measure) ? `${measure[1]}ch` : undefined } as CSSProperties}>
-          {title}
+          {keepWhole(title)}
         </h1>
-        <p className={`${o.lede} ${s.lead}`}>{lead}</p>
+        <p className={`${o.lede} ${s.lead}`}>{keepWhole(lead)}</p>
         <div className={`${o.actions} ${s.actions}`}>
           <Button href={href} size="lg" arrow>
             {action}

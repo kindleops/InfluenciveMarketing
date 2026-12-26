@@ -5,7 +5,7 @@ import { Room } from "../Optic";
 import o from "../optic.module.css";
 import m from "./market.module.css";
 import { Rest } from "../industry/Rest";
-import { day, heading, listed, sentences, whole } from "./words";
+import { heading, listed, month, sentences, whole } from "./words";
 
 /* The market's rules, and who the work is for. Every word is the market entry's. */
 
@@ -20,7 +20,7 @@ const rule = (r: LocationPage["rules"][number]) => {
   );
 };
 
-/** The rules, as an annotated page of law: what each one changes, and in the margin what it says. A phone shows two of them, and the others behind a line. */
+/** The rules, one after another: its name, what the law says, and last what it changes. A phone shows two of them, and the others behind a line. */
 export function Rules({ title, rules, updated }: { title: string; rules: LocationPage["rules"]; updated: string }) {
   return (
     <Room aria-labelledby="rules-title">
@@ -36,7 +36,7 @@ export function Rules({ title, rules, updated }: { title: string; rules: Locatio
             </Rest>
           )}
           <p className={`${o.small} ${m.updated}`}>
-            Last updated <time dateTime={updated}>{day(updated)}</time>. General information, not legal or tax advice.
+            Last updated <time dateTime={updated}>{month(updated)}</time>. General information, not legal or tax advice.
           </p>
         </div>
       </div>

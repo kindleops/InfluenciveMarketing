@@ -578,6 +578,7 @@
   stroke: var(--ink-3);
 }
 :root .head {
+  display: block;
   height: 1.75rem;
   color: var(--ink-2);
   font-size: 0.9375rem;
@@ -715,6 +716,9 @@
   :root .lines .head {
     height: auto;
     text-align: left;
+  }
+  :root .lines .head:empty {
+    display: none;
   }
   .from .head {
     padding-bottom: 0.35rem;
@@ -1435,165 +1439,80 @@
 }
 
 /* ---- layers --------------------------------------------------------------- */
-.layers {
-  /* The glass by day: clear, lavender where it is thick, dark in its walls. */
-  --g-shadow: rgb(38 40 120 / 0.34);
-  --g-under: rgb(120 126 226 / 0.2);
-  --g-back: rgb(70 76 190 / 0.34);
-  --g-inner: rgb(255 255 255 / 0.85);
-  --g-lit: rgb(255 255 255 / 0.72);
-  --g-body: rgb(206 208 252 / 0.42);
-  --g-deep: rgb(150 156 240 / 0.44);
-  --g-warm: rgb(255 196 160 / 0.62);
-  --g-bend: rgb(76 82 200 / 0.26);
-  --g-glare: #fff;
-  --g-w0: #8a90ea;
-  --g-w1: #5a60cc;
-  --g-w2: #343a9c;
-  --g-w3: #c9ccff;
-  --g-w4: #f1a98c;
-  --g-foot: rgb(24 26 92 / 0.6);
-  --g-core: rgb(214 216 255 / 0.55);
-  --g-rim: rgb(255 255 255 / 0.95);
-  --g-lip: #fff;
-}
-:root [data-ground="void"] .layers {
-  --g-shadow: rgb(0 0 0 / 0.75);
-  --g-under: rgb(60 66 176 / 0.26);
-  --g-back: rgb(120 128 240 / 0.3);
-  --g-inner: rgb(190 194 255 / 0.5);
-  --g-lit: rgb(196 200 255 / 0.34);
-  --g-body: rgb(92 100 216 / 0.24);
-  --g-deep: rgb(44 48 140 / 0.42);
-  --g-warm: rgb(244 176 148 / 0.4);
-  --g-bend: rgb(20 22 70 / 0.5);
-  --g-glare: #d9dbff;
-  --g-w0: #6a72e0;
-  --g-w1: #3a41ac;
-  --g-w2: #1a1d5c;
-  --g-w3: #aab0ff;
-  --g-w4: #e79a7c;
-  --g-foot: rgb(130 138 255 / 0.5);
-  --g-core: rgb(160 166 255 / 0.5);
-  --g-rim: rgb(196 200 255 / 0.62);
-  --g-lip: rgb(232 233 255 / 0.95);
-}
+/* A register: each system on its own rule, its name first, where it stands last. */
 .layers ol {
-  --row: 5.9rem;
-  display: grid;
-  grid-auto-rows: minmax(var(--row), auto);
-  padding-block: 3.25rem 3.25rem;
+  margin-top: 1.25rem;
 }
 .layers li {
   position: relative;
   display: grid;
-  grid-template-columns: var(--plate) minmax(0, 1fr);
-  column-gap: 2rem;
-  align-items: center;
+  grid-template-columns: minmax(0, 1fr) auto;
+  column-gap: 1.5rem;
+  align-items: baseline;
+  padding-block: 1rem 1.1rem;
 }
-.plate {
+.layers li::before {
+  content: "";
   position: absolute;
-  top: 50%;
-  left: 0;
-  width: var(--plate);
-  overflow: visible;
-  translate: 0 -50%;
-}
-.layer {
-  position: relative;
-  grid-column: 2;
+  inset: 0 0 auto;
+  height: 1px;
+  background: var(--faint);
+  transform-origin: 0 50%;
 }
 .layerName {
   font-size: 1.4375rem;
-  font-weight: 520;
-  line-height: 1.22;
-  letter-spacing: -0.026em;
+  font-weight: 510;
+  line-height: 1.2;
+  letter-spacing: -0.024em;
+  text-wrap: balance;
 }
-.layerName .word {
-  margin-left: 0.25em;
-  white-space: nowrap;
+.layers li .remark {
+  grid-area: 2 / 1 / auto / -1;
+  margin-top: 0.2rem;
+  font-size: 1.0625rem;
 }
-.layers .remark {
-  margin-top: 0.1rem;
-}
-/* The title heads the names, not the glass. */
-.layers > .of {
-  position: absolute;
-  left: calc(var(--plate) + 2rem);
-}
-.layers {
-  --plate: min(27rem, 54cqw);
-  position: relative;
-}
-[data-place="right"] .layers > .of {
-  left: 0;
-}
-[data-place="right"] .layers li {
-  grid-template-columns: minmax(0, 1fr) var(--plate);
-}
-[data-place="right"] .layer {
-  grid-column: 1;
-}
-[data-place="right"] .plate {
-  left: auto;
-  right: calc(-0.6 * var(--gutter));
+.layers li .word {
+  grid-area: 1 / 2;
+  color: var(--ink);
+  font-size: 1rem;
+  font-weight: 510;
+  text-align: right;
 }
 @container drawing (min-width: 62em) {
-  .layers {
-    --plate: 35rem;
-  }
-  .layers > .of {
-    left: calc(var(--plate) + 3.5rem);
-  }
-  .layers ol {
-    --row: 5.375rem;
-    padding-block: 2.75rem 3.75rem;
-  }
   .layers li {
-    column-gap: 3.5rem;
+    grid-template-columns: minmax(0, 4.6fr) minmax(0, 6fr) 8.5rem;
+    padding-block: 1.35rem 1.45rem;
   }
   .layerName {
-    font-size: 1.75rem;
+    font-size: 1.875rem;
+    letter-spacing: -0.03em;
   }
-  .layers .remark {
-    font-size: 1.125rem;
+  .layers li .remark {
+    grid-area: 1 / 2;
+    margin-top: 0;
+    font-size: 1.1875rem;
+  }
+  .layers li .word {
+    grid-area: 1 / 3;
+    font-size: 1.0625rem;
   }
 }
-@container drawing (max-width: 43.99em) {
-  .layers,
-  [data-place] .layers {
-    --plate: 15rem;
+@container drawing (max-width: 33.99em) {
+  .layers ol {
+    margin-top: 1rem;
   }
-  .layers > .of,
-  [data-place] .layers > .of {
-    position: static;
-  }
-  .layers ol,
-  [data-place] .layers ol {
-    --row: 6.4rem;
-    padding-block: 1.25rem 1.75rem;
-  }
-  .layers li,
-  [data-place] .layers li {
-    grid-template-columns: calc(var(--plate) - 7.75rem) minmax(0, 1fr);
-    column-gap: 0.75rem;
-  }
-  .plate,
-  [data-place] .plate {
-    right: auto;
-    left: -7.75rem;
-  }
-  .layer,
-  [data-place] .layer {
-    grid-column: 2;
+  .layers li {
+    column-gap: 1rem;
+    padding-block: 0.85rem 0.95rem;
   }
   .layerName {
-    font-size: 1.1875rem;
-    line-height: 1.2;
+    font-size: 1.25rem;
   }
-  .layers .remark {
+  .layers li .remark {
+    font-size: 1rem;
+  }
+  .layers li .word {
     font-size: 0.9375rem;
-    line-height: 1.4;
   }
 }
 
@@ -1761,14 +1680,9 @@
     color: var(--ink-3);
   }
 }
-[data-arm] .light {
-  opacity: 0.12;
+[data-arm] .layers li::before {
+  scale: 0 1;
 }
-[data-in] .light {
-  animation: lit 520ms ease-out calc(100ms + var(--i) * 150ms) backwards;
-}
-@keyframes lit {
-  from {
-    opacity: 0.12;
-  }
+[data-in] .layers li::before {
+  animation: across 620ms cubic-bezier(0.5, 0, 0.3, 1) calc(100ms + var(--i) * 110ms) backwards;
 }

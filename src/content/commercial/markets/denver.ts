@@ -43,7 +43,7 @@ export const denver: LocationPage = {
     {
       title: "Growth is suburban, north and south",
       detail:
-        "Aurora, Castle Rock, Broomfield and the northern suburbs keep expanding. Service businesses need location pages and listings for where customers actually live, not a single Denver page.",
+        "Aurora, Castle Rock, Broomfield and the northern suburbs keep expanding. Service businesses need location pages and listings for the places where customers actually live.",
     },
     {
       title: "Hail rewrites the home services auction overnight",
@@ -83,7 +83,7 @@ export const denver: LocationPage = {
     {
       title: "Universal opt-out mechanisms",
       detail:
-        "Since mid-2024, covered businesses must treat recognized universal opt-out signals, such as Global Privacy Control, as a valid opt-out of targeted advertising and sale. Tag managers and ad platforms need to read that signal rather than relying on a banner alone.",
+        "Since mid-2024, covered businesses must treat recognized universal opt-out signals, such as Global Privacy Control, as a valid opt-out of targeted advertising and sale. Tag managers and ad platforms need to read the browser’s opt-out signal as well as the choice made in a banner.",
     },
     {
       title: "Sensitive data needs opt-in",
@@ -93,7 +93,7 @@ export const denver: LocationPage = {
     {
       title: "Pay ranges in job postings",
       detail:
-        "Colorado’s pay transparency law requires compensation ranges and a general description of benefits in job postings. Recruitment campaigns and careers pages for roles open to Colorado applicants need them.",
+        "Colorado’s pay transparency law requires compensation ranges and a general description of benefits in job postings. Recruitment campaigns and careers pages for roles open to Colorado applicants need the pay range and the benefits.",
     },
   ],
   serviceArea: [

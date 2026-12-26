@@ -220,6 +220,12 @@
   letter-spacing: -0.013em;
   text-wrap: pretty;
 }
+/* A hyphenated word that moves to the next line as one (whole.tsx). */
+.whole {
+  display: inline-block;
+  max-width: 100%;
+  text-decoration: inherit;
+}
 .body {
   color: var(--ink-2);
   font-size: var(--t-body);

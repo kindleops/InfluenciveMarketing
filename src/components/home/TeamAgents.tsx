@@ -2,6 +2,7 @@
 
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type KeyboardEvent, type MouseEvent, type ReactNode } from "react";
 import s from "./teams.module.css";
+import c from "./calendar.module.css";
 import { useScrollEdges } from "./useScrollEdges";
 import { DESKS, type Desk } from "@/content/team-desks";
 import { ScreenWindow } from "@/components/flows/Screens";
@@ -697,7 +698,7 @@ export function TeamAgents({ children }: { children: ReactNode }) {
                 );
               })}
             </div>
-            <div className={s.stage} onClick={onDesk}>
+            <div className={`${s.stage} ${c.hours}`} onClick={onDesk}>
               {[leaving, step].map((n, i) => {
                 if (n === null || !desk.length) return null;
                 const k = n % desk.length;

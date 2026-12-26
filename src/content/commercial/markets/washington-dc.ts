@@ -36,7 +36,7 @@ export const washingtonDc: LocationPage = {
   },
   landscape: [
     {
-      title: "Target by agency and role, not only by keyword",
+      title: "Target by agency and role as well as by keyword",
       detail:
         "Program managers and contracting staff rarely search for vendors the way private buyers do. Account-based programs on LinkedIn and trade publications, aimed at named agencies and job functions, usually carry more weight than open search campaigns.",
     },
@@ -53,7 +53,7 @@ export const washingtonDc: LocationPage = {
     {
       title: "Issue advertising reaches a very small audience",
       detail:
-        "Defense and policy advertisers have long bought placements in transit stations and publications read by staff and officials. Digital equivalents can reach the same people, but the audience is narrow and success is judged on influence goals rather than clicks.",
+        "Defense and policy advertisers have long bought placements in transit stations and publications read by staff and officials. Digital equivalents can reach the same people, but the audience is narrow and success is judged on influence goals.",
     },
   ],
   sectors: [
@@ -83,7 +83,7 @@ export const washingtonDc: LocationPage = {
     {
       title: "Ethics limits on gifts to federal employees",
       detail:
-        "Federal ethics rules cap what employees may accept from contractors and would-be vendors. Event hospitality, swag and sponsored experiences aimed at officials have to be planned within those limits.",
+        "Federal ethics rules cap what employees may accept from contractors and would-be vendors. Event hospitality, swag and sponsored experiences aimed at officials have to be planned within the gift limits.",
     },
     {
       title: "Where advocacy becomes lobbying",

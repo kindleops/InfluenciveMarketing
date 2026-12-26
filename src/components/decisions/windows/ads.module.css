@@ -1,15 +1,15 @@
+/* A card is as tall as its words: one that is longer than the window runs on past its foot. */
 .body {
   display: grid;
   grid-template-columns: minmax(0, 1fr) 268px;
   gap: 14px;
   padding: 14px;
   min-height: 0;
+  grid-auto-rows: minmax(min-content, 1fr);
 }
 .main {
   display: flex;
   flex-direction: column;
-  min-height: 0;
-  overflow: hidden;
 }
 .tools {
   display: flex;
@@ -148,12 +148,11 @@ table.table tr[data-off] td {
   display: flex;
   flex-direction: column;
   gap: 12px;
-  min-height: 0;
   min-width: 0;
 }
 .preview {
   padding: 10px 12px 12px;
-  overflow: hidden;
+  flex: none;
 }
 .pvHead {
   font-size: 0.75rem;
@@ -267,9 +266,7 @@ table.table tr[data-off] td {
 }
 .list {
   padding: 10px 12px;
-  flex: 1;
-  min-height: 0;
-  overflow: hidden;
+  flex: 1 0 auto;
 }
 .list ul {
   margin: 0;
@@ -357,8 +354,8 @@ table.table tr[data-off] td {
     display: none;
   }
 }
-/* With the text at one and a half times its size or more, the table has the window to itself, so its last column is read. */
-@container scene (min-width: 601px) and (max-width: 37rem) {
+/* On the narrowest tablet, and with larger text, the table has the window to itself, so its last column is read. */
+@container scene (min-width: 601px) and (max-width: 43rem) {
   .body {
     grid-template-columns: minmax(0, 1fr);
   }

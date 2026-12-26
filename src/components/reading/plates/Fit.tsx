@@ -15,7 +15,7 @@ const ROWS: [string, string][] = [
   ["One channel needs to perform better and strategy is clear", "A specialist agency or an experienced independent"],
   ["Several channels need to work as one system", "An integrated or full-service team with genuine depth in each area"],
   ["Direction is unclear or leadership is missing", "A strategic partner or fractional marketing leader, before execution"],
-  ["A capable in-house team needs extra capacity or skills", "An agency model built around supporting your team, not replacing it"],
+  ["A capable in-house team needs extra capacity or skills", "An agency model built around supporting your team"],
   ["A defined piece of work: a site, a rebrand, a launch", "A project engagement with a clear scope and end date"],
   ["Steady, predictable work in one discipline", "Possibly a hire rather than an agency"],
 ];

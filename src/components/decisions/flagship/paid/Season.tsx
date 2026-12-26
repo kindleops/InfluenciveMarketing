@@ -31,6 +31,7 @@ const toMoves = (d: Draft): Move[] => [
 
 const num = ["none", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve"];
 const plural = (n: number, u: Account["unit"]) => `${n.toLocaleString("en-US")} ${n === 1 ? u.one : u.many}`;
+const ROUND = [1, 2, 5, 10, 20, 50, 100, 200, 500];
 const budgeted = (a: Account, room: number) => `${money(a.budget)} to spend. Room for ${plural(room, a.unit)}.`;
 /** About how wide a line runs, in letters: enough to find the widest of twelve. */
 const wide = (line: string) => [...line].reduce((n, c) => n + (/[iljtfr1.,:;’ ]/.test(c) ? 0.5 : /[mwMW]/.test(c) ? 1.5 : 1), 0);
@@ -127,7 +128,9 @@ export function Season({ a, who }: { a: Account; who: { mark: string; name: stri
     if (!el) return;
     const read = () => {
       const cs = getComputedStyle(el);
-      setSize({ w: Math.max(80, Math.round(el.getBoundingClientRect().width)), tall: parseFloat(cs.getPropertyValue("--tall")) || 528, least: parseFloat(cs.getPropertyValue("--least-thread")) || 44, lead: parseFloat(cs.getPropertyValue("--season-lead")) || 64, fold: parseInt(cs.getPropertyValue("--fold")) || 0 });
+      // None on a phone, where the threads begin with the first week.
+      const lead = parseFloat(cs.getPropertyValue("--season-lead"));
+      setSize({ w: Math.max(80, Math.round(el.getBoundingClientRect().width)), tall: parseFloat(cs.getPropertyValue("--tall")) || 528, least: parseFloat(cs.getPropertyValue("--least-thread")) || 44, lead: Number.isNaN(lead) ? 64 : lead, fold: parseInt(cs.getPropertyValue("--fold")) || 0 });
     };
     read();
     const ro = new ResizeObserver(read);
@@ -296,6 +299,9 @@ export function Season({ a, who }: { a: Account; who: { mark: string; name: stri
   const longest = useMemo(() => a.weeks.map((_, w) => `${moodOf(a, w)}. ${budgeted(a, roomIn(a, w))}`).reduce((x, y) => (wide(y) > wide(x) ? y : x)), [a]);
   const hint = done ? "Four weeks run. Every one of them can be opened below." : "The house ran the first eight weeks. Move the money, or run it as it stands.";
   const n = a.lines.length + 1;
+  /* What one mark on the cloth stands for. Beside the ledger on a phone it stands for more, so there are few enough to count. */
+  const most = useMemo(() => Math.max(...season(a, plan).flatMap((r) => a.lines.map((l) => r.lines[l.id].booked))), [a, plan]);
+  const dot = size.fold ? (ROUND.find((x) => x >= a.dot && x >= most / 10) ?? a.dot) : a.dot;
 
   return (
       <div ref={root} className={s.stage} data-live={live ? "" : undefined} data-auto={auto || undefined}>
@@ -521,7 +527,7 @@ export function Season({ a, who }: { a: Account; who: { mark: string; name: stri
               </ol>
             </div>
             <div ref={river} className={s.river} style={{ "--rows": count } as CSSProperties}>
-              <Weave a={a} top={shown} rows={drawn} w={size.w} least={size.least} pitch={(all && size.fold ? size.tall * 3 : size.tall) / count} lead={size.lead} picked={pick} claims={claims} marked={drawn.some((x) => x.week === past) ? past : null} />
+              <Weave a={a} top={shown} rows={drawn} w={size.w} least={size.least} pitch={(all && size.fold ? size.tall * 3 : size.tall) / count} lead={size.lead} picked={pick} claims={claims} marked={drawn.some((x) => x.week === past) ? past : null} dot={dot} coarse={size.fold > 0} />
             </div>
             <button type="button" className={`${s.quiet} ${s.more}`} data-gone={rows.length > 4 ? undefined : ""} aria-expanded={all} aria-controls="season-weeks" onClick={() => setAll((v) => !v)}>
               {all ? "Show the last four weeks" : `Show the ${num[Math.max(2, rows.length - 4)]} weeks before`}
@@ -530,7 +536,7 @@ export function Season({ a, who }: { a: Account; who: { mark: string; name: stri
 
           <div className={s.foot}>
             <p className={s.key}>
-              <span className={s.keyMark} aria-hidden="true" /> {a.dot === 1 ? `One mark, one ${a.unit.one} in the books.` : `One mark, ${a.dot} ${a.unit.many} in the books.`}{" "}
+              <span className={s.keyMark} aria-hidden="true" /> {dot === 1 ? `One mark, one ${a.unit.one} in the books.` : `One mark, about ${dot} ${a.unit.many} in the books.`}{" "}
               {claims ? (
                 <>
                   <span className={s.keyMark} data-open="" aria-hidden="true" /> Counted only by a platform.

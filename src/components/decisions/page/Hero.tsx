@@ -104,7 +104,7 @@ export function Film({ id, title, lead, business, ground = "void", children }: {
         <h2 id={id} className={o.headline}>
           {keepWhole(title)}
         </h2>
-        {lead && <p className={o.lede}>{lead}</p>}
+        {lead && <p className={o.lede}>{keepWhole(lead)}</p>}
         <p className={o.small}>{said(business)}</p>
       </div>
       {children}

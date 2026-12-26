@@ -285,7 +285,7 @@ export const COMBOS_D: Record<string, Demo> = {
               compare: [148, 146, 151, 149, 153, 150, 155, 152, 156, 154, 158, 157],
               compareLabel: "Before the learn hub",
               xs: ["Sep", "Oct", "Nov"],
-              mark: { i: 3, text: "Learn hub live" },
+              mark: { i: 2, text: "Learn hub live" },
             }}
             table={{
               head: ["Landing page", "Funded", "Change"],

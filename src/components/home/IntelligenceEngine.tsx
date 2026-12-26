@@ -9,6 +9,7 @@ import { Director, type Act } from "@/components/flows/Director";
 import type { Screen } from "@/content/flow-screens";
 import type { FlowSystem } from "@/content/flows";
 import s from "./engine.module.css";
+import c from "./calendar.module.css";
 import { brand } from "@/config/brand";
 
 /*
@@ -518,7 +519,7 @@ export function IntelligenceEngine() {
   return (
     <div
       ref={root}
-      className={s.engine}
+      className={`${s.engine} ${c.hours}`}
       data-still={still || undefined}
       data-run={playing && !still ? "playing" : "paused"}
       data-run-person={(stage === EXEC_I && t >= APPROVE_AT - 15) || stage > EXEC_I || undefined}

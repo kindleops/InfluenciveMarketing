@@ -200,7 +200,7 @@ export const SEO_MORE: Record<string, Demo> = {
               { label: "Total impressions", value: 212000, from: 118000, color: "impr" },
               { label: "Average position", value: 6.2, from: 14.8, decimals: 1, color: "pos" },
             ]}
-            chart={{ a: [12, 14, 13, 15, 18, 24, 30, 34, 37, 41, 44, 47], b: [40, 42, 41, 44, 50, 58, 66, 70, 74, 78, 80, 83], mark: { i: 4, text: "Clinic pages published", at: 1800 } }}
+            chart={{ a: [12, 14, 13, 15, 18, 24, 30, 34, 37, 41, 44, 47], b: [40, 42, 41, 44, 50, 58, 66, 70, 74, 78, 80, 83], mark: { i: 2, text: "Clinic pages published", at: 1800 } }}
             tab="Pages"
             rows={[
               { label: "/clintonville/urgent-care", clicks: "3,880", impr: "61,200", delta: "+2,410" },

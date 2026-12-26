@@ -67,7 +67,7 @@ export const dallas: LocationPage = {
     },
     {
       industry: "law-firms",
-      note: "A big, litigious market with contested practice areas where a strong intake process decides who wins the case, not just the click.",
+      note: "A big, litigious market with contested practice areas where a strong intake process decides who wins the case.",
     },
     {
       industry: "multi-location",
@@ -78,12 +78,12 @@ export const dallas: LocationPage = {
     {
       title: "Texas real estate advertising requirements",
       detail:
-        "The Texas Real Estate Commission sets rules on how license holders advertise, including identifying the sponsoring broker clearly. We build those requirements into ad templates and landing pages so agents and teams do not improvise them campaign by campaign.",
+        "The Texas Real Estate Commission sets rules on how license holders advertise, including identifying the sponsoring broker clearly. We build the broker’s name and the other required details into ad templates and landing pages, so agents and teams have them in every campaign.",
     },
     {
       title: "Required TREC notices on brokerage websites",
       detail:
-        "Texas brokerages and agents are expected to link to the Information About Brokerage Services form and the Consumer Protection Notice from their websites. A redesign or new landing-page system is where those links most often go missing, so we check for them before launch.",
+        "Texas brokerages and agents are expected to link to the Information About Brokerage Services form and the Consumer Protection Notice from their websites. A redesign or new landing-page system is where the two required links most often go missing, so we check for both before launch.",
     },
     {
       title: "Texas rules on calls and texts",

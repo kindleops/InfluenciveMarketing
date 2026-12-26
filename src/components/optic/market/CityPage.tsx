@@ -11,7 +11,7 @@ import { Arrival } from "./Arrival";
 import s from "./arrival.module.css";
 import { CITIES } from "./cities";
 import { CLOSING } from "./closing";
-import { MAPS } from "./credits";
+import { credits } from "./credits";
 import d from "./dusk.module.css";
 import { Essay } from "./Essay";
 import { Rules, Work } from "./Market";
@@ -94,7 +94,7 @@ export function CityPage({ market: p }: { market: LocationPage }) {
             ]}
           />
           <div className={o.wrap}>
-            <p className={`${o.fine} ${s.maps}`}>{MAPS}</p>
+            <p className={`${o.fine} ${s.maps}`}>{credits(p.slug)}</p>
           </div>
         </Room>
         <Close

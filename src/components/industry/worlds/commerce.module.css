@@ -355,20 +355,25 @@
   bottom: 4cqh;
   height: 92cqh;
 }
-.ledger {
-  top: 12cqh;
-  left: 8cqw;
-  width: 110cqw;
-  height: 110cqh;
-  padding: 2.4rem 24cqw 2rem 2.4rem;
+/* The sum is written on the table itself, one surface from edge to edge. */
+.paper.ledger {
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 1.6rem max(var(--edge), (100vw - var(--wide)) / 2) 2.4rem 2.75rem;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
 }
 .ledger dl {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
-  font-size: clamp(1.125rem, 3cqw, 1.375rem);
+  font-size: clamp(1.125rem, 3.4cqw, 1.625rem);
+  letter-spacing: -0.02em;
 }
 .ledger dl > * {
-  padding-block: 0.7rem;
+  padding-block: clamp(0.7rem, 3.8cqh, 1.4rem);
   border-top: 1px solid var(--line);
 }
 .ledger dl > :nth-child(-n + 2) {
@@ -389,8 +394,12 @@
 
 /* ---- What is told ----------------------------------------------------------- */
 .told {
-  display: grid;
+  display: flex;
+  flex-direction: column;
   min-width: 0;
+}
+.tells {
+  display: grid;
 }
 /* Every step stands in the same cell, so the page keeps its height. */
 .tell {
@@ -413,21 +422,23 @@
 .tell h3 {
   margin: 0;
   color: var(--ink);
-  font-size: clamp(1.9rem, 1.1rem + 2.1vw, 3.25rem);
-  font-weight: 485;
-  line-height: 1.03;
-  letter-spacing: -0.04em;
+  font-size: clamp(1.75rem, 1.2rem + 1.5vw, 2.625rem);
+  font-weight: 490;
+  line-height: 1.06;
+  letter-spacing: -0.036em;
   text-wrap: balance;
 }
 .tell h3 + p {
-  margin-top: 1.1rem;
-  max-width: 21em;
+  margin-top: 0.9rem;
+  max-width: 23em;
 }
 .choose {
-  display: grid;
-  justify-items: start;
-  gap: 1.1rem;
-  margin-block: 1.4rem 1.6rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.4rem 1.5rem;
+  max-width: 30rem;
 }
 .glazes {
   display: flex;
@@ -477,7 +488,6 @@
 }
 .ship {
   width: 100%;
-  max-width: 24rem;
 }
 .ship label {
   min-height: 52px;
@@ -566,13 +576,18 @@
   .order {
     grid-template: "told table" auto "way way" auto / minmax(0, 5fr) minmax(0, 7fr);
     column-gap: clamp(2.5rem, 5vw, 5.5rem);
+    padding-top: 2rem;
+  }
+  .choose {
+    margin-top: auto;
+    padding-top: 2rem;
   }
   .told {
     grid-area: told;
   }
   .table {
     grid-area: table;
-    height: clamp(30rem, 66svh, 42rem);
+    height: clamp(30rem, 60svh, 40rem);
     margin-right: calc(-1 * max(var(--edge), (100vw - var(--wide)) / 2));
     border-radius: var(--r-stage) 0 0 var(--r-stage);
   }
@@ -591,7 +606,7 @@
     height: min(112vw, 52svh);
     margin-inline: calc(var(--edge) * -1);
   }
-  .told {
+  .choose {
     margin-top: 1.5rem;
   }
   .way {
@@ -601,6 +616,7 @@
   }
   .told {
     order: 2;
+    margin-top: 1.5rem;
   }
   .stations {
     grid-column: 1 / -1;
@@ -631,7 +647,10 @@
     right: -21cqw;
   }
   .paper.ledger {
-    padding: 1.6rem 24cqw 1.6rem 1.4rem;
+    padding: 0.75rem var(--edge) 1.75rem;
+  }
+  .ledger dl > * {
+    padding-block: clamp(0.9rem, 5.6cqh, 1.6rem);
   }
   .label .to {
     font-size: 1.125rem;

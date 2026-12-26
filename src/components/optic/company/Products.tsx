@@ -2,6 +2,7 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { getWork, workName, type WorkItem } from "@/content/work";
 import { Capture, cutsOf, cx } from "../cases/parts";
+import { SCHEDULE_NARROW, TASK_COLUMN, TEAM } from "../cases/agntei-shots";
 import { Room } from "../Optic";
 import o from "../optic.module.css";
 import s from "./products.module.css";
@@ -27,27 +28,23 @@ const SIDES: Record<string, Side> = {
     picture: (cut) => (
       <div className={s.desk}>
         <Capture
-          wide={cut("signpro-execution-room-desktop", [560, 110, 1040, 740])}
-          hand={cut("signpro-execution-room-desktop", [1184, 584, 392, 266])}
-          alt="The signing room of SignPro: the contract, and beside it the signature Alex Duarte, typed and ready for review."
+          framed
+          wide={cut("signpro-execution-room-desktop", [12, 96, 1576, 820])}
+          hand={cut("signpro-execution-room-desktop", [1185, 451, 387, 465])}
+          alt="The signing room of SignPro: the contract, and beside it the signature Alex Duarte, typed and ready for review. SignPro records who signed, when, and which version."
         />
-        <Capture wide={cut("signpro-audit-trail-desktop", [1150, 438, 450, 562])} hand={cut("signpro-audit-trail-desktop", [1158, 440, 428, 250])} alt="The activity of an executed agreement: created, uploaded, read and structured, prepared and signed, each with a name and a time." />
+        <Capture framed className={s.record} wide={cut("signpro-audit-trail-desktop", [1158, 445, 419, 566])} alt="The activity of an executed agreement: created, uploaded, read and structured, a party added, prepared and signed, each with a name and a time." />
       </div>
     ),
   },
   agntei: {
     line: "Eight AI agents, each with a seat and a task, and a plan that waits where a person has to approve.",
     stands: "In development, used internally",
-    picture: (cut) => (
-      <>
-        <Capture
-          className={s.floor}
-          wide={cut("agntei-world-desktop", [92, 176, 1508, 640])}
-          hand={cut("agntei-world-desktop", [620, 200, 520, 500])}
-          alt="The workforce in AGNTEI: eight agents by name and role, with what each of them is doing."
-        />
-        <Capture className={s.mission} wide={cut("agntei-mission-cockpit-mobile", [0, 925, 1170, 870])} hand={cut("agntei-mission-cockpit-mobile", [30, 1100, 1110, 650])} alt="A mission in AGNTEI: its plan of tasks, and none of them approved yet." />
-      </>
+    picture: () => (
+      <div className={s.pair}>
+        <Capture framed wide={{ ...SCHEDULE_NARROW, look: false }} hand={{ ...TEAM, look: false }} alt="The workforce floor in AGNTEI: eight agents, each with a position and the time its next piece of work starts." />
+        <Capture framed className={s.task} wide={{ ...TASK_COLUMN, look: false }} />
+      </div>
     ),
   },
 };

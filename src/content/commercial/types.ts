@@ -234,6 +234,8 @@ export interface AnswerPage extends SeoMeta {
   /** The question as people type it, cleaned up. The page's h1. */
   question: string;
   topic: AnswerTopic;
+  /** The answer in a line, for a list of questions: written by hand, about 170 characters at most, and it names everything the question names. */
+  inShort: string;
   /** 35–80 words. Direct, complete, quotable on its own. */
   shortAnswer: string;
   /** Three to five takeaways. */

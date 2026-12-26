@@ -17,7 +17,8 @@ div.page {
 /* ---- The opening: two phones, held close ------------------------------------------ */
 .page .open {
   overflow: clip;
-  --phone: min(36vw, 36.5rem);
+  --from: max(var(--edge), (100vw - var(--wide)) / 2);
+  --phone: min((60vw - var(--from)) / 2, 36.5rem);
 }
 .journey {
   border-radius: 40px 40px 0 0;
@@ -31,7 +32,8 @@ div.page {
   }
   .words {
     height: 100%;
-    width: min(37vw, 35rem);
+    width: min(35vw, 38rem);
+    padding-right: 1vw;
     padding-block: calc(var(--header-h) + clamp(0.75rem, 0.4rem + 1vw, 1.75rem)) clamp(2.5rem, 6vh, 4.5rem);
   }
   .words > :last-child {
@@ -45,12 +47,11 @@ div.page {
     box-shadow: 0 0 0 1px rgb(240 238 230 / 0.13);
   }
   .journey {
-    left: 43vw;
+    right: calc(var(--from) + var(--phone) + 1.75vw);
   }
   .home {
-    left: calc(43vw + var(--phone) + 2vw);
-    bottom: -6rem;
-    border-radius: 40px 0 0 0;
+    right: var(--from);
+    border-radius: 40px 40px 0 0;
   }
 }
 @media (max-width: 53.6875em) {
@@ -125,9 +126,6 @@ div.page {
     grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
     gap: clamp(2.5rem, 5vw, 5.5rem);
     align-items: end;
-  }
-  .queue > div {
-    width: max(1330px, 100%);
   }
 }
 @media (max-width: 53.6875em) {
@@ -216,8 +214,8 @@ div.page {
   margin-top: 1.25rem;
 }
 .options {
-  -webkit-mask: linear-gradient(#000 78%, transparent);
-  mask: linear-gradient(#000 78%, transparent);
+  -webkit-mask: linear-gradient(#000 95%, transparent);
+  mask: linear-gradient(#000 95%, transparent);
 }
 @media (min-width: 53.75em) {
   .answerGrid {

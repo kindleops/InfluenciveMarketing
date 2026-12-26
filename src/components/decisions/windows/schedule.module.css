@@ -56,16 +56,17 @@
   font-size: 1rem;
   font-weight: 650;
 }
+/* An hour is tall enough for a name and the line under it; the hours that find no room lie past the foot, as in any calendar. */
 .grid {
   display: grid;
   grid-template-columns: 56px repeat(var(--cols), minmax(0, 1fr));
-  grid-template-rows: 40px repeat(var(--rows), minmax(0, 1fr));
   column-gap: 6px;
   row-gap: 0;
   min-height: 0;
   padding: 0 12px 10px 0;
   background: #fff;
   overflow: hidden;
+  grid-template-rows: 40px repeat(var(--rows), minmax(1.4375rem, 1fr));
 }
 .corner {
   grid-column: 1;

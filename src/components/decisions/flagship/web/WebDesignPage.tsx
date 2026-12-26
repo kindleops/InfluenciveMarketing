@@ -243,21 +243,25 @@ export function WebDesignPage() {
 
       <Room id="problem" aria-labelledby="problem-title">
         <div className={o.wrap}>
-          <h2 id="problem-title" className={`${o.headline} ${s.wear}`}>
-            {p.problem.heading.replace(/\.$/, "")}
-          </h2>
+          <div className={s.why}>
+            <h2 id="problem-title" className={`${o.headline} ${s.wear}`}>
+              {p.problem.heading.replace(/\.$/, "")}
+            </h2>
+            <p className={o.lede}>
+              The cause is usually the structure. The content was fitted to the mockups, the parts were built for one page each, and nobody owned what happened after launch. We design for the second year.
+            </p>
+          </div>
           <ol className={s.year} role="list">
             {YEAR.map(([when, what]) => (
               <li key={when}>
-                <h3 className={o.sub}>{when}</h3>
+                <h3 className={o.title}>{when}</h3>
                 <p className={o.body}>{what}</p>
               </li>
             ))}
-            <li className={s.cause}>
-              <p className={o.lede}>
-                The cause is usually the structure. The content was fitted to the mockups, the parts were built for one page each, and nobody owned what happened after launch. We design for the second
-                year.
-              </p>
+            <li className={s.fall} aria-hidden="true">
+              <svg viewBox="0 0 100 100" preserveAspectRatio="none">
+                <path d="M0 0Q50 0 100 100" />
+              </svg>
             </li>
           </ol>
         </div>

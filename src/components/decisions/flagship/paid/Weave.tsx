@@ -3,9 +3,9 @@ import type { Account } from "./types";
 import type { WeekResult } from "./model";
 import s from "./paid.module.css";
 
-/** Where each ad and what is held back stand, in one row `w` wide: left edges, then the far right. */
-export function stand(a: Account, r: WeekResult, w: number, least: number): number[] {
-  const n = a.lines.length + 1;
+/** Where each ad and what is held back stand, in one row `w` wide: left edges, then the far right. `flush`: with nothing held back, the last thread reaches the edge. */
+function stand(a: Account, r: WeekResult, w: number, least: number, flush?: boolean): number[] {
+  const n = a.lines.length + (flush ? 0 : 1);
   const per = (w - least * n) / a.budget;
   const xs = [0];
   for (const l of a.lines) xs.push(xs[xs.length - 1] + least + r.lines[l.id].spend * per);
@@ -19,11 +19,11 @@ export function stand(a: Account, r: WeekResult, w: number, least: number): numb
  * On it, a mark for every booking in the books; with `claims`, an open mark
  * for every one only the platform counted.
  */
-export function Weave({ a, top, rows, w, least, pitch, lead, picked, claims, marked }: { a: Account; top: WeekResult; rows: { week: number; r: WeekResult }[]; w: number; least: number; pitch: number; lead: number; picked: string; claims: boolean; marked: number | null }) {
+export function Weave({ a, top, rows, w, least, pitch, lead, picked, claims, marked, dot, coarse }: { a: Account; top: WeekResult; rows: { week: number; r: WeekResult }[]; w: number; least: number; pitch: number; lead: number; picked: string; claims: boolean; marked: number | null; /** How many of what is booked one mark stands for. */ dot: number; /** A narrow cloth: fewer marks, all of one height. */ coarse?: boolean }) {
   const id = useId().replace(/[^a-zA-Z0-9]/g, "");
   const h = lead + rows.length * pitch;
   const bend = pitch * 0.34;
-  const all = [stand(a, top, w, least), ...rows.map((x) => stand(a, x.r, w, least))];
+  const all = [stand(a, top, w, least, coarse), ...rows.map((x) => stand(a, x.r, w, least, coarse))];
   // Where row i's thread turns, and over how much height: the first turn has the lead-in to itself.
   const turnAt = (i: number): [number, number] => (i === 1 ? [0, lead] : [lead + (i - 1) * pitch, bend]);
   const edge = (k: number, gap: number, down: boolean) => {
@@ -73,18 +73,18 @@ export function Weave({ a, top, rows, w, least, pitch, lead, picked, claims, mar
       {rows.map(({ week, r }, k) => (
         <g key={week} className={s.marks} data-new={k === 0 ? "" : undefined} data-marked={marked === week ? "" : undefined}>
           {a.lines.map((l, i) => {
-            const x0 = all[k + 1][i] + 9;
-            const room = all[k + 1][i + 1] - x0 - 7;
-            const got = Math.round(r.lines[l.id].booked / a.dot);
-            const said = claims ? Math.max(got, Math.round(r.lines[l.id].claimed / a.dot)) : got;
+            const x0 = all[k + 1][i] + (coarse ? 7 : 9);
+            const room = all[k + 1][i + 1] - x0 - (coarse ? 5 : 7);
+            const got = Math.round(r.lines[l.id].booked / dot);
+            const said = claims ? Math.max(got, Math.round(r.lines[l.id].claimed / dot)) : got;
             if (room < 4 || !said) return null;
             // Spread over the money that bought them: close together is cheap, far apart is dear.
-            const lines = said * 4.4 > room ? 2 : 1;
+            const lines = said * (coarse ? 5.4 : 4.4) > room ? 2 : 1;
             const fit = Math.ceil(said / lines);
-            const step = Math.min(26, room / fit);
+            const step = Math.min(coarse ? 7 : 26, room / fit);
             const air = Math.max(4, pitch * 0.2);
-            const y0 = lead + k * pitch + bend + air * 0.3;
-            const tall = (pitch - bend - air - (lines - 1) * 3) / lines;
+            const tall = coarse ? 12 : (pitch - bend - air - (lines - 1) * 3) / lines;
+            const y0 = coarse ? lead + (k + 0.5) * pitch - (lines * tall + (lines - 1) * 3) / 2 + 3 : lead + k * pitch + bend + air * 0.3;
             let solid = "";
             let open = "";
             for (let n = 0; n < said; n++) {

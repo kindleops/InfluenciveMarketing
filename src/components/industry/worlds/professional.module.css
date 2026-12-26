@@ -7,7 +7,9 @@
   display: grid;
   min-width: 0;
 }
+/* The sheets that are still to come wait unseen, partly over the keys on a phone: a press goes through them. */
 .pile {
+  pointer-events: none;
   --ink: #14141f;
   --ink-2: rgb(20 20 31 / 0.72);
   --line: rgb(20 20 40 / 0.17);
@@ -256,6 +258,7 @@
     grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
     column-gap: clamp(3rem, 6vw, 7rem);
     align-items: stretch;
+    padding-top: 1rem;
   }
   .pile {
     height: clamp(35rem, 80svh, 46rem);
@@ -285,6 +288,7 @@
 @media (max-width: 59.9375em) {
   .desk {
     gap: 1.5rem;
+    padding-top: 0.75rem;
   }
   .pile {
     height: clamp(33rem, 128vw, 44rem);

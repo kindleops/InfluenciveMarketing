@@ -118,7 +118,7 @@ div.page {
 .services a:hover {
   color: var(--ink);
 }
-/* The next product: the plan of one of its missions, afloat on the black and lit by the page's two lights. */
+/* The next product: the floor its agents work on. */
 .next {
   position: relative;
   display: grid;
@@ -143,38 +143,6 @@ div.page {
   inset: 0;
   z-index: 1;
 }
-.plan {
-  /* 656 by 292 pixels of the capture, never smaller than life. */
-  --u: max(1px, 100cqw / 656);
-  position: relative;
-  container-type: inline-size;
-}
-/* Lavender where the light arrives, peach where it leaves. */
-.plan::before {
-  content: "";
-  position: absolute;
-  inset: -34% -14% -30%;
-  background:
-    radial-gradient(44% 50% at 44% 50%, rgb(150 158 236 / 0.34), rgb(150 158 236 / 0.12) 46%, rgb(150 158 236 / 0) 100%),
-    radial-gradient(30% 40% at 70% 60%, rgb(244 176 148 / 0.2), rgb(244 176 148 / 0) 100%);
-}
-.plan::after {
-  content: "";
-  display: block;
-  height: calc(282 * var(--u));
-}
-.plan img {
-  position: absolute;
-  top: calc(-308 * var(--u));
-  left: calc(-437 * var(--u));
-  width: calc(1600 * var(--u));
-  max-width: none;
-  height: auto;
-  clip-path: inset(calc(306 * var(--u)) calc(507 * var(--u)) calc(394 * var(--u)) calc(436 * var(--u)));
-  filter: contrast(1.11);
-  mix-blend-mode: screen;
-}
-
 /* The last word: the desk of the opening again, its far edge where the sky ends. */
 div.page .end {
   /* The far edge of the desk lies 9.2 hundredths of the width below the top of the picture. The sky ends there. */
@@ -247,23 +215,9 @@ div.page .end {
   .nextRoom {
     padding-block: var(--room-tight) 3rem !important;
   }
-  /* The light is out before the room ends. */
-  .plan::before {
-    bottom: -3rem;
-  }
   div.page .end {
     --shown: 98vw;
     --desk: calc(var(--shown) - 16.8vw);
     padding-block: 4.25rem calc(var(--desk) + 2.75rem);
-  }
-}
-/* On the reader's own ground the capture keeps its own: blended into white it would be gone. */
-@media (forced-colors: active) {
-  .plan::before {
-    display: none;
-  }
-  .plan img {
-    filter: none;
-    mix-blend-mode: normal;
   }
 }

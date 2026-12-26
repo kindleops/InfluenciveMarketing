@@ -38,7 +38,7 @@ const hasModel = (r: Research) => r.body.some((b) => b.type === "figure" && b.fi
 const FORMATS = [
   ["analysis", "An argument built from how the work actually goes. Reasoned, specific, and clear about where it is judgment."],
   ["model", "Economics worked through with every input stated. Where it helps, you can run the model with your own numbers."],
-  ["blueprint", "How a system is put together, with an example that is labeled as an example, not as a benchmark or a promise."],
+  ["blueprint", "How a system is put together, with an example that is labeled as one."],
   ["study", "Original data. Published only with its sample, period, sources and limitations in full, and after review."],
 ] as const;
 

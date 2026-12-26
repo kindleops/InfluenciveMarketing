@@ -1,14 +1,14 @@
+/* A card is as tall as its words: one that is longer than the window runs on past its foot. */
 .fBody {
   padding: 14px;
   min-height: 0;
   display: grid;
+  grid-auto-rows: minmax(min-content, 1fr);
 }
 .funnel {
   display: flex;
   flex-direction: column;
   padding: 12px 16px 12px;
-  min-height: 0;
-  overflow: hidden;
 }
 .fHead {
   display: flex;

@@ -10,7 +10,7 @@ import type { ChapterSet } from "./types";
 export const chaptersC: ChapterSet = {
   "content-marketing/b2b-saas": [
     {
-      kicker: "The committee",
+      kicker: "",
       title: "Each reader on the buying committee asks something else",
       body: [
         "A warehouse system is never chosen by one person. The 3PL’s controller wants to know how storage and kitting get billed, the operations manager wants cycle counts that don’t stop picking, and IT wants to know what the security review will ask.",
@@ -28,7 +28,7 @@ export const chaptersC: ChapterSet = {
       },
     },
     {
-      kicker: "From the experts",
+      kicker: "",
       title: "Discovery calls and support tickets set the calendar",
       body: [
         "What a 3PL needs to read is already known inside the company, by product managers, solutions engineers and customer success, rather than by a freelance writer working from search volumes.",
@@ -61,7 +61,7 @@ export const chaptersC: ChapterSet = {
       },
     },
     {
-      kicker: "The quiet path",
+      kicker: "",
       title: "Influence that a last-click report never sees",
       body: [
         "A controller reads three guides over a month, forwards one to the operations manager, and books a demo from a branded search. Last-click analytics credits the search, and the content looks idle.",
@@ -84,7 +84,7 @@ export const chaptersC: ChapterSet = {
 
   "cro/b2b-saas": [
     {
-      kicker: "After the website",
+      kicker: "",
       title: "Judging a pricing test by the workspaces that pay",
       body: [
         "On a help desk product the conversion that matters comes later: a trial turns into a paying workspace two to four weeks on, or a demo becomes a qualified opportunity.",
@@ -110,7 +110,7 @@ export const chaptersC: ChapterSet = {
       },
     },
     {
-      kicker: "Fewer, larger tests",
+      kicker: "",
       title: "Thin traffic on a pricing page needs bigger questions",
       body: [
         "A few thousand visitors a month cannot settle a button color. They can settle what the page asks of a buyer: a card at sign-up or none, a trial or a demo for larger teams, annual prices shown first.",
@@ -143,7 +143,7 @@ export const chaptersC: ChapterSet = {
       },
     },
     {
-      kicker: "The hard questions",
+      kicker: "",
       title: "Security answers on the page keep large accounts moving",
       body: [
         "Larger buyers stall on questions the site could answer. Procurement and security teams want the SOC 2 report, data residency, single sign-on and a sample contract before a trial is allowed to matter.",
@@ -166,7 +166,7 @@ export const chaptersC: ChapterSet = {
 
   "email-marketing/b2b-saas": [
     {
-      kicker: "Not a timer",
+      kicker: "",
       title: "The day-three email for someone who finished on day one",
       body: [
         "A trial is a race for attention. An engineer signs up, looks around, and either reaches the moment the product proves itself, a first flag evaluated in a real service, or drifts away.",
@@ -189,10 +189,10 @@ export const chaptersC: ChapterSet = {
       },
     },
     {
-      kicker: "The plumbing",
+      kicker: "",
       title: "Product events reaching email with the CRM’s own IDs",
       body: [
-        "Branching depends on plumbing. Events have to reach the email platform reliably, through an SDK, a customer data platform or the warehouse, carrying the same user and account identifiers the CRM uses.",
+        "Branching on product events depends on plumbing. Events have to reach the email platform reliably, through an SDK, a customer data platform or the warehouse, carrying the same user and account identifiers the CRM uses.",
         "Account context matters in B2B: whether a teammate already connected the SDK, which plan the workspace is on, and whether a salesperson owns the account and should send the next message personally.",
       ],
       visual: {
@@ -209,7 +209,7 @@ export const chaptersC: ChapterSet = {
       },
     },
     {
-      kicker: "Stricter than assumed",
+      kicker: "",
       title: "Opt-outs, consent and the bulk-sender rules",
       body: [
         "CAN-SPAM covers business email too: commercial messages need a working opt-out and a postal address, and opt-outs are honored within ten business days. EU and UK rules generally need prior consent for marketing to individuals, and a pre-checked box is not consent.",
@@ -231,7 +231,7 @@ export const chaptersC: ChapterSet = {
 
   "marketing-automation/b2b-saas": [
     {
-      kicker: "Two-part score",
+      kicker: "",
       title: "Fit and usage, scored apart, both required",
       body: [
         "Scoring built for gated downloads and webinar sign-ups fills a sales queue with students and competitors. In a product-led motion the stronger signals come from inside the trial: a fleet team invited its mechanics, connected telematics or hit the plan’s vehicle limit.",
@@ -252,7 +252,7 @@ export const chaptersC: ChapterSet = {
       },
     },
     {
-      kicker: "Owner first",
+      kicker: "",
       title: "Routing that checks the account before the round robin",
       body: [
         "Most handoffs fail at routing. A lead from a company with an open opportunity belongs to that deal’s owner, not the next rep in rotation, and a sign-up from a personal address has to be matched to its company before it is scored.",
@@ -272,7 +272,7 @@ export const chaptersC: ChapterSet = {
       },
     },
     {
-      kicker: "A trusted CRM",
+      kicker: "",
       title: "Automations reviewed before they write to the CRM",
       body: [
         "Product data reaches HubSpot or Salesforce through a sync or the warehouse, and every new workflow can create duplicates, overwrite fields sales maintains or move lifecycle stages nobody meant to move.",
@@ -293,7 +293,7 @@ export const chaptersC: ChapterSet = {
 
   "paid-media/b2b-saas": [
     {
-      kicker: "What bidding learns",
+      kicker: "",
       title: "Teaching ad platforms which clicks became deals",
       body: [
         "Ad platforms optimize toward whatever conversion they’re given. Fed raw form fills, they get very good at finding students, competitors, vendors and job seekers.",
@@ -319,7 +319,7 @@ export const chaptersC: ChapterSet = {
       },
     },
     {
-      kicker: "Create and capture",
+      kicker: "",
       title: "LinkedIn creates demand that search later collects",
       body: [
         "Each channel plays a different part. LinkedIn is expensive per click but targets by job title, company and uploaded account lists, which suits account-based programs. Search collects demand that already exists, including category and competitor terms. Meta and YouTube reach broad audiences cheaply.",
@@ -339,7 +339,7 @@ export const chaptersC: ChapterSet = {
       },
     },
     {
-      kicker: "Offer by stage",
+      kicker: "",
       title: "Cold audiences get a checklist, not a demo",
       body: [
         "Serving “book a demo” to people who have never heard of the product burns budget and teaches the algorithm little.",
@@ -363,7 +363,7 @@ export const chaptersC: ChapterSet = {
 
   "seo/b2b-saas": [
     {
-      kicker: "The wide field",
+      kicker: "",
       title: "How-to articles that hand readers to the product",
       body: [
         "Most software categories have a narrow band of searches that convert, such as category, alternatives and integration queries, and a much wider field of how-to searches. The narrow band is hard to win. The wide field ranks more easily.",
@@ -389,7 +389,7 @@ export const chaptersC: ChapterSet = {
       },
     },
     {
-      kicker: "Into the CRM",
+      kicker: "",
       title: "Landing pages tied to the opportunities they start",
       body: [
         "A product-led company can watch organic visitors sign up and activate within the same week. A sales-led company waits months between a first organic visit and a signed contract.",
@@ -415,7 +415,7 @@ export const chaptersC: ChapterSet = {
       },
     },
     {
-      kicker: "Fair comparisons",
+      kicker: "",
       title: "Comparison pages that admit where others fit better",
       body: [
         "Comparison and alternatives pages sit closest to a purchase, and buyers search for them whether a vendor publishes one or not.",
@@ -437,7 +437,7 @@ export const chaptersC: ChapterSet = {
 
   "web-design/b2b-saas": [
     {
-      kicker: "Three visitors",
+      kicker: "",
       title: "One site, three roles, three different first questions",
       body: [
         "Software is abstract, so the website ends up giving the first demo. Within a few screens a visitor tries to work out what the product does, who it’s for and whether it fits their stack.",
@@ -457,7 +457,7 @@ export const chaptersC: ChapterSet = {
       },
     },
     {
-      kicker: "Legible, current",
+      kicker: "",
       title: "Product screens shown simply, and never out of date",
       body: [
         "Real interface views do more than abstract illustration, simplified where that helps and never faked. But a screenshot set goes stale after every release.",
@@ -481,7 +481,7 @@ export const chaptersC: ChapterSet = {
       },
     },
     {
-      kicker: "The page system",
+      kicker: "",
       title: "Components marketing can publish without an engineering ticket",
       body: [
         "SaaS positioning shifts often: a new segment, a new tier, a second product. A site of bespoke pages hard-coded by the app team turns each shift into a sprint ticket.",
@@ -504,7 +504,7 @@ export const chaptersC: ChapterSet = {
 
   "ai-agent-development/healthcare": [
     {
-      kicker: "Not routine",
+      kicker: "",
       title: "Red flags go to people, never to the model",
       body: [
         "A caller to a medical office may be describing a symptom that matters: chest pain, trouble breathing, thoughts of self-harm, a reaction to a new medication. The agent’s first job is to notice that a call is not routine.",
@@ -524,7 +524,7 @@ export const chaptersC: ChapterSet = {
       },
     },
     {
-      kicker: "Every hop",
+      kicker: "",
       title: "A business associate agreement for each piece of the call",
       body: [
         "Every part of the system touches protected health information: the voice platform, transcription, the model provider, the logs and the link into the practice system. Each vendor needs a business associate agreement covering the specific product in use.",
@@ -544,7 +544,7 @@ export const chaptersC: ChapterSet = {
       },
     },
     {
-      kicker: "Said up front",
+      kicker: "",
       title: "Callers hear it’s automated, and how to reach staff",
       body: [
         "Callers should hear in the greeting that they are speaking with an automated assistant, and how to reach a person. A human name and a scripted pause to sound natural erode trust once callers notice.",
@@ -567,7 +567,7 @@ export const chaptersC: ChapterSet = {
 
   "content-marketing/healthcare": [
     {
-      kicker: "Already asked",
+      kicker: "",
       title: "The front desk hears next month’s articles every day",
       body: [
         "The questions are already in the building. Front desk staff hear the same ones daily: whether a home sleep test is covered, what happens if CPAP doesn’t work, whether a referral is needed first.",
@@ -585,7 +585,7 @@ export const chaptersC: ChapterSet = {
       },
     },
     {
-      kicker: "Held to evidence",
+      kicker: "",
       title: "Every claim checked by a clinician and dated",
       body: [
         "Accuracy carries more weight in medicine. Google’s search quality rater guidelines treat health as a topic where poor information can cause real harm, so a page shows who wrote it, which clinician reviewed it, when, and what sources support it.",
@@ -605,7 +605,7 @@ export const chaptersC: ChapterSet = {
       },
     },
     {
-      kicker: "Privacy first",
+      kicker: "",
       title: "Stories with signed authorization, analytics without health details",
       body: [
         "A patient’s story, photo or quote used in marketing needs a signed HIPAA authorization, not a verbal yes in the exam room.",
@@ -637,7 +637,7 @@ export const chaptersC: ChapterSet = {
 
   "paid-media/healthcare": [
     {
-      kicker: "Health is sensitive",
+      kicker: "",
       title: "What Google and Meta let a clinic’s ads do",
       body: [
         "Both major platforms treat health as sensitive. Google’s personalized advertising policy bars targeting or remarketing based on health conditions, and some services, addiction treatment among them, need LegitScript certification before ads run. Meta forbids ads that assert or imply the viewer has a condition.",
@@ -656,7 +656,7 @@ export const chaptersC: ChapterSet = {
       },
     },
     {
-      kicker: "Measured, not exposed",
+      kicker: "",
       title: "A check-in conversion that carries no reason for visit",
       body: [
         "Measurement is designed before campaigns launch. HHS warned providers that pixels on scheduling pages and portals can send protected health information to ad platforms, and although a court vacated part of that guidance in 2024, what a patient types into a check-in form is still protected.",
@@ -682,7 +682,7 @@ export const chaptersC: ChapterSet = {
       },
     },
     {
-      kicker: "By service line",
+      kicker: "",
       title: "Each clinic’s radius, budget and goal set apart",
       body: [
         "Clinics value a click differently. An urgent care network wants patients tonight at the clinic with the shortest wait; an orthopedic group wants consultations that turn into surgery weeks later.",
@@ -705,7 +705,7 @@ export const chaptersC: ChapterSet = {
 
   "seo/healthcare": [
     {
-      kicker: "Two searches",
+      kicker: "",
       title: "Understanding a symptom, then finding someone nearby",
       body: [
         "Patients search in two modes: trying to understand what’s wrong, and trying to find someone close by who treats it. A single search can show both, a condition page beside a clinic listing.",
@@ -728,7 +728,7 @@ export const chaptersC: ChapterSet = {
       },
     },
     {
-      kicker: "Listings kept true",
+      kicker: "",
       title: "Every location’s listings matched to the practice’s records",
       body: [
         "Most searches that fill appointment books are local: an urgent care nearby, a pediatric walk-in, a physician’s name. They’re won with substantial location and provider pages, a well-kept Google Business Profile for each site, consistent directory listings and reviews.",
@@ -754,7 +754,7 @@ export const chaptersC: ChapterSet = {
       },
     },
     {
-      kicker: "Tags with care",
+      kicker: "",
       title: "Tracking designed with the privacy team before launch",
       body: [
         "HIPAA limits what health information can flow to analytics and ad platforms. A standard marketing tag on an appointment form or condition page can send what regulators may treat as protected, which makes it a compliance question first and a measurement question second.",
@@ -776,7 +776,7 @@ export const chaptersC: ChapterSet = {
 
   "web-design/healthcare": [
     {
-      kicker: "The directory",
+      kicker: "",
       title: "Provider profiles that change when the record does",
       body: [
         "The provider directory is the center of a medical group’s site and the hardest part to keep true. Physicians join and leave, close their panels, add a clinic day at a second office or stop taking a plan.",
@@ -794,7 +794,7 @@ export const chaptersC: ChapterSet = {
       },
     },
     {
-      kicker: "Access for everyone",
+      kicker: "",
       title: "Accessible forms, and help in a patient’s language",
       body: [
         "HHS’s Section 504 rule makes WCAG 2.1 AA the standard for the websites and apps of providers that receive HHS funding, Medicaid included. HHS moved the compliance dates back in 2026, which buys time, not an exemption.",
@@ -822,7 +822,7 @@ export const chaptersC: ChapterSet = {
       },
     },
     {
-      kicker: "Book or request",
+      kicker: "",
       title: "Book online, or request when a referral comes first",
       body: [
         "Patients can book the visit types they’re free to choose, such as a new sports injury or a follow-up. Visits that need a referral, imaging or prior authorization start as a request the scheduling team completes, and the site says what’s needed first.",

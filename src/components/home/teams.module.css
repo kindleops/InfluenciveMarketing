@@ -22,7 +22,7 @@
   display: flex;
   gap: clamp(1.4rem, 2.1vw, 2.1rem);
   min-width: 0;
-  margin-top: 1.5rem;
+  margin-top: clamp(1.25rem, 0.9rem + 1.3vw, 2.25rem);
   overflow-x: auto;
   scrollbar-width: none;
 }
@@ -56,6 +56,7 @@
   min-width: 44px;
   height: 44px;
   color: var(--ink-3);
+  text-align: left;
   font-size: var(--t-body);
   font-weight: 510;
   letter-spacing: -0.015em;
@@ -81,19 +82,6 @@
 .tabs button:focus-visible {
   outline-offset: -2px;
 }
-@media (min-width: 68.75em) {
-  .wrap {
-    grid-template-columns: minmax(0, 1fr) auto;
-    column-gap: var(--gap);
-    align-items: end;
-  }
-  .panel {
-    grid-column: 1 / -1;
-  }
-  .tabs {
-    margin: 0 0 -0.55rem;
-  }
-}
 
 /* ---- The surface ------------------------------------------------------------- */
 /* A dark instrument on the pale floor: inside it the night's own inks. */
@@ -105,7 +93,8 @@
   --focus: rgb(222 212 252);
   color: var(--ink);
   min-width: 0;
-  margin-top: clamp(1.5rem, 1.1rem + 1.4vw, 2.5rem);
+  /* The team names stand on it, like tabs on a folder. */
+  margin-top: 0.75rem;
   overflow: hidden;
   border-radius: var(--r-stage);
   background: linear-gradient(170deg, #15151d, #0f0f15 40%, #0d0d12);
@@ -433,6 +422,23 @@
   font-size: 9px;
   font-weight: 700;
 }
+/* Just side by side, the four stand closer. */
+@media (min-width: 68.8125em) and (max-width: 75em) {
+  .dTabs {
+    gap: 0.4rem;
+  }
+  .dTab {
+    gap: 0.4rem;
+  }
+  .dMark {
+    width: 24px;
+    height: 24px;
+    border-radius: 7px;
+  }
+  .dTab b {
+    white-space: nowrap;
+  }
+}
 .stage {
   position: relative;
   min-height: 23.75rem;
@@ -467,6 +473,32 @@
 @keyframes desk-out {
   to {
     transform: translateX(-24px) scale(0.98);
+  }
+}
+
+/* Side by side, a window is as tall as the queue, so both end with their last line. */
+@media (min-width: 68.8125em) {
+  .surface {
+    --rh: 7.3rem;
+  }
+  .stage {
+    min-height: 21.5rem;
+  }
+}
+@media (min-width: 80em) {
+  .surface {
+    --rh: 6.65rem;
+  }
+  .stage {
+    min-height: 19.5rem;
+  }
+  /* The ticket's fields stand a little closer, so its reply button is always in the window. */
+  .stage [class*="zdMain"] {
+    grid-template-rows: 40px minmax(0, 1fr) 46px;
+  }
+  .stage [class*="zdProps"] {
+    gap: 5px;
+    padding-block: 9px;
   }
 }
 

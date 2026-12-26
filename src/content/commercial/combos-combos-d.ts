@@ -16,7 +16,7 @@ export const combosD: ComboPage[] = [
     primaryQuery: "hotel seo",
     updated: "2026-12-18",
     lead:
-      "A traveler who finds a hotel on Google often books it somewhere else: on an online travel agency, or inside Google’s own hotel results. Hotel SEO makes the hotel’s own site the place that search ends, and its booking engine the place the stay is paid for.",
+      "A traveler who finds a hotel on Google often books it somewhere else: on an online travel agency, or inside Google’s own hotel results. Hotel SEO makes the hotel’s own site the place a search ends, and its booking engine the place the stay is paid for.",
     angle: [
       "The broad searches belong to the intermediaries. For “hotels in” a town, the first screen is Google’s hotel module with prices from Booking.com, Expedia and the rest, then the agencies’ own pages, then travel publishers. A property with a few dozen rooms rarely moves those results, and every booking that arrives through an agency pays a commission. What an independent hotel can win is narrower and worth more per visit: searches about occasions (weddings, private buyouts, rehearsal dinners, a chef’s table), about the place (a valley’s wineries, a trail, the town in winter) and about the hotel’s own name, where an agency often outbids the hotel for its own brand.",
       "Two systems decide whether that search turns into a direct booking. The booking engine usually runs on its vendor’s domain, so analytics loses the guest at the moment they pay unless cross-domain measurement and the booking value are set up; and its date and rate parameters can generate thousands of crawlable URLs that waste the site’s crawl. Google Hotel Center is the other: connected through the booking engine or channel manager, it lets the hotel’s direct rate appear beside the agencies’ in Google’s hotel results through free booking links.",
@@ -174,7 +174,7 @@ export const combosD: ComboPage[] = [
     primaryQuery: "real estate social media marketing",
     updated: "2026-12-24",
     lead:
-      "Homes sell on Instagram, Facebook and YouTube long before anyone calls. Real estate social media turns that attention into conversations an agent answers, without a caption breaking fair housing, MLS or license rules.",
+      "Homes sell on Instagram, Facebook and YouTube long before anyone calls. Real estate social media turns views into conversations an agent answers, without a caption breaking fair housing, MLS or license rules.",
     angle: [
       "Most of the reach sits with agents, not the brokerage. People follow the agent who sold their neighbor’s house, watch the walkthrough video, and send a direct message asking whether it is still available. The brokerage’s job is to give every agent content worth posting, a review step before it goes out, and a route that gets every message into the CRM with its source, because the buyer who waits until the next afternoon for an answer has often asked another agent by then.",
       "Every post that markets a listing or an agent is advertising under real estate law. California requires the agent’s eight-digit DRE license number and the responsible broker’s name on first-point-of-contact materials, which the DRE applies to social accounts and video; most states require the brokerage’s name. Under the Clear Cooperation Policy most MLSs follow, publicly marketing a listing, on social media included, generally means submitting it to the MLS within one business day. Delayed marketing only holds a listing back from the portals and other brokers’ sites; it is still filed with the MLS, and an office exclusive cannot be marketed publicly at all. Posting another brokerage’s listing needs that broker’s permission.",
@@ -253,7 +253,7 @@ export const combosD: ComboPage[] = [
     primaryQuery: "dental social media marketing",
     updated: "2026-12-18",
     lead:
-      "People choose a dentist partly on whether they can picture sitting in the chair. Dental social media shows them the team and the office, and keeps every patient who appears, and every reply the practice writes, inside HIPAA.",
+      "People choose a dentist partly on whether they can picture sitting in the chair. Dental social media shows new patients the team and the office, and keeps every patient who appears, and every reply the practice writes, inside HIPAA.",
     angle: [
       "Social media works for a practice in a narrow radius. Most of its patients live or work within a short drive, many arrive through a family member, and the posts that earn new-patient calls are the ones that make the place familiar: the hygienist explaining how to floss around a bridge, what happens at a first visit, the front desk team, the office’s sensory-friendly appointments, the sports guards night at the local high school. Instagram and Facebook carry most of it; Facebook still reaches the parents and older patients who book for the family.",
       "Patients are the hardest part. A smile makeover is the most persuasive post a practice can make, and under HIPAA a patient’s photo or story used in marketing needs their written authorization, specific about where it will appear, and revocable. A verbal yes in the chair is not one. The same rule reaches the background of team photos: a schedule on a monitor, an X-ray on the screen, a patient in the next operatory.",
@@ -332,7 +332,7 @@ export const combosD: ComboPage[] = [
     primaryQuery: "real estate email marketing",
     updated: "2026-12-24",
     lead:
-      "A brokerage’s next listing is usually someone it already knows: a past client, a neighbor of one, a buyer from years ago. Real estate email keeps the agent in that person’s inbox, with something about their own home, until they are ready to move.",
+      "A brokerage’s next listing is usually someone it already knows: a past client, a neighbor of one, a buyer from years ago. Real estate email keeps the agent in a past client’s inbox, with something about their own home, until they are ready to move.",
     angle: [
       "Homeowners stay put for years, so an agent’s relationship with a past client has to outlast long silences. Generic newsletters get ignored. What earns opens is specific to the recipient: the anniversary of their purchase with an updated value estimate, recent sales on their street, what a comparable house just listed for, a reminder before property tax assessments are mailed. Those emails, sent from the agent rather than a no-reply address, are what bring back the replies that become listing appointments.",
       "Buyers want something different: listing alerts on the saved searches they set up, at the frequency they chose, from the brokerage’s IDX search or CRM. Sellers in waiting, homeowners who asked for a valuation but aren’t ready, want market facts about their area. Each group is a segment with its own content, and a brokerage database that mails all of them the same thing trains everyone to ignore it.",

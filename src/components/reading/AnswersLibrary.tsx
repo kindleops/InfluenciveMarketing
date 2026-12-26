@@ -1,10 +1,10 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useId, useState } from "react";
+import { Fragment, useEffect, useId, useState } from "react";
 import c from "@/components/optic/controls.module.css";
 import { topicId } from "./topics";
-import { curly } from "./typeset";
+import { curly, heading } from "./typeset";
 import s from "./library.module.css";
 
 type Item = { slug: string; question: string; topic: string; lead: string };
@@ -13,6 +13,9 @@ type Item = { slug: string; question: string; topic: string; lead: string };
 const LIMIT = 2;
 /** A list folds only when that puts away more than one row. */
 const folds = (n: number) => n > LIMIT + 1;
+
+/** The topics stand in two even lines: the first ends here. */
+const TURN = "Paid media";
 
 /** For matching: lower case, and either kind of quote finds the other. */
 const plain = (t: string) => t.toLowerCase().replace(/[‘’]/g, "'").replace(/[“”]/g, '"');
@@ -59,19 +62,22 @@ export function AnswersLibrary({ items, topics }: { items: Item[]; topics: strin
       </p>
       <div className={s.by} role="group" aria-label="Filter by topic">
         {["All", ...topics].map((t) => (
-          <button
-            key={t}
-            type="button"
-            aria-pressed={topic === t}
-            onClick={(e) => {
-              setTopic(t);
-              // On a phone the topics are one shelf: the chosen one comes to its middle.
-              const shelf = e.currentTarget.parentElement;
-              if (shelf && shelf.scrollWidth > shelf.clientWidth) shelf.scrollTo({ left: e.currentTarget.offsetLeft - (shelf.clientWidth - e.currentTarget.offsetWidth) / 2, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
-            }}
-          >
-            {t}
-          </button>
+          <Fragment key={t}>
+            <button
+              type="button"
+              aria-pressed={topic === t}
+              onClick={(e) => {
+                setTopic(t);
+                // On a phone the topics are one shelf: the chosen one comes to its middle.
+                const shelf = e.currentTarget.parentElement;
+                if (shelf && shelf.scrollWidth > shelf.clientWidth)
+                  shelf.scrollTo({ left: e.currentTarget.offsetLeft - (shelf.clientWidth - e.currentTarget.offsetWidth) / 2, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+              }}
+            >
+              {t}
+            </button>
+            {t === TURN && <i className={s.turn} />}
+          </Fragment>
         ))}
       </div>
 
@@ -90,7 +96,7 @@ export function AnswersLibrary({ items, topics }: { items: Item[]; topics: strin
                   <li key={it.slug} hidden={i < 0} data-extra={folded && i >= LIMIT ? "" : undefined}>
                     <Link href={`/answers/${it.slug}`}>
                       <span className={s.q}>{curly(it.question)}</span>
-                      <span className={s.lead}>{curly(it.lead)}</span>
+                      <span className={s.lead}>{heading(it.lead)}</span>
                     </Link>
                   </li>
                 );

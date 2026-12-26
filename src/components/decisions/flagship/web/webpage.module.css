@@ -24,63 +24,135 @@
   }
 }
 
-/* ---- Fourteen months, each lower and fainter than the one before ----------- */
+/* ---- Fourteen months on one falling line -------------------------------------- */
+.why {
+  display: grid;
+  gap: 1.25rem var(--gap);
+}
 .wear {
   max-width: 13ch;
 }
+.why > p {
+  max-width: 34em;
+}
 .year {
-  margin: clamp(2.5rem, 1.8rem + 2vw, 3.5rem) 0 0;
+  --mark: color-mix(in oklab, var(--ink) 42%, transparent);
+  position: relative;
+  margin: clamp(2.25rem, 1.6rem + 2vw, 3.5rem) 0 0;
   padding: 0;
   list-style: none;
 }
-.year > li:not(.cause) {
-  --fade: calc(1 - var(--n) * 0.105);
-  opacity: var(--fade);
+.year > li:not(.fall) {
+  position: relative;
 }
-.year > li:nth-child(1) {
-  --n: 0;
+/* A point on the line for every month. */
+.year > li:not(.fall)::after {
+  content: "";
+  position: absolute;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--ink);
 }
-.year > li:nth-child(2) {
-  --n: 1;
-}
-.year > li:nth-child(3) {
-  --n: 2;
-}
-.year > li:nth-child(4) {
-  --n: 3;
-}
-.year > li:nth-child(5) {
-  --n: 4;
-}
-.year > li:not(.cause) p {
+.year p {
   margin-top: 0.4rem;
-  color: var(--ink);
+}
+.fall {
+  position: absolute;
+  pointer-events: none;
+}
+.fall svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.fall path {
+  fill: none;
+  stroke: var(--mark);
+  stroke-width: 1px;
+  vector-effect: non-scaling-stroke;
 }
 @media (min-width: 60em) {
+  .why {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    align-items: end;
+  }
+  /* The words stand on the line, so each of them ends at its own point. The line is a parabola: a fifth of the way, a twenty-fifth of the fall. */
   .year {
+    --words: 11.5rem;
+    --drop: clamp(15rem, 20vw, 19rem);
     display: grid;
     grid-template-columns: repeat(5, minmax(0, 1fr));
     column-gap: var(--gap);
-    margin-top: 0;
+    margin-top: clamp(1.5rem, 2vw, 2.5rem);
+    padding-bottom: calc(var(--drop) * 0.36);
   }
-  .year > li:not(.cause) {
-    grid-row: 1;
-    grid-column: calc(var(--n) + 1);
-    padding-top: calc(3.5rem + var(--n) * 3.25rem);
+  .year > li:not(.fall) {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-self: start;
+    height: calc(var(--words) + var(--drop) * var(--at));
+    padding-bottom: 1.4rem;
   }
-  .year .cause {
-    grid-row: 1;
-    grid-column: 1 / span 3;
-    align-self: end;
-    padding-top: 18rem;
+  .year > li:not(.fall)::after {
+    left: -4px;
+    bottom: -4.5px;
+  }
+  .year > li:nth-child(1) {
+    --at: 0;
+  }
+  .year > li:nth-child(2) {
+    --at: 0.04;
+  }
+  .year > li:nth-child(3) {
+    --at: 0.16;
+  }
+  .year > li:nth-child(4) {
+    --at: 0.36;
+  }
+  .year > li:nth-child(5) {
+    --at: 0.64;
+  }
+  .fall {
+    left: 0;
+    top: var(--words);
+    width: calc(100% + var(--gap));
+    height: var(--drop);
+    /* It goes on falling, out of sight. */
+    mask-image: linear-gradient(90deg, #000 80%, transparent);
   }
 }
-@media (max-width: 59.9375em) {
-  .year > li:not(.cause) {
-    padding-block: 0.9rem;
+/* Five narrow columns: the longest name keeps to one line. */
+@media (min-width: 60em) and (max-width: 74.9375em) {
+  .year.year h3 {
+    font-size: 1.4375rem;
   }
-  .year .cause {
-    padding-top: 1.75rem;
+}
+/* Upright, the line falls straight and the months hang on it. */
+@media (max-width: 59.9375em) {
+  .year > li:not(.fall) {
+    padding: 0 0 1.75rem 1.75rem;
+  }
+  .year > li:nth-child(5) {
+    padding-bottom: 0;
+  }
+  .year > li:not(.fall)::after {
+    left: 0;
+    top: 0.6rem;
+  }
+  .year > li:not(:nth-child(n + 5))::before {
+    content: "";
+    position: absolute;
+    left: 4px;
+    top: 0.9rem;
+    bottom: -0.9rem;
+    width: 1px;
+    background: var(--mark);
+  }
+  .fall {
+    display: none;
   }
 }
 

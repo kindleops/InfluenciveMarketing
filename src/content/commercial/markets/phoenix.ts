@@ -43,7 +43,7 @@ export const phoenix: LocationPage = {
     {
       title: "East Valley and West Valley are separate searches",
       detail:
-        "A buyer in Gilbert rarely wants a provider in Peoria. Service-area settings, Business Profiles and landing pages should follow drive time across the metro, not city limits.",
+        "A buyer in Gilbert rarely wants a provider in Peoria. Service-area settings, Business Profiles and landing pages should follow drive time across the metro.",
     },
     {
       title: "Snowbird season moves demand",
@@ -78,17 +78,17 @@ export const phoenix: LocationPage = {
     {
       title: "Real estate advertising must name the broker",
       detail:
-        "Arizona Department of Real Estate rules require licensee advertising to identify the employing broker clearly and prohibit misleading claims. Every ad variant, social post and landing page for an agent or team needs that built in, not added at review.",
+        "Arizona Department of Real Estate rules require licensee advertising to identify the employing broker clearly and prohibit misleading claims. Every ad variant, social post and landing page for an agent or team needs the broker’s name built in from the start.",
     },
     {
       title: "Law firms can have non-lawyer owners",
       detail:
-        "Arizona removed its ban on non-lawyer ownership of law firms and now licenses alternative business structures. That brings well-capitalized new competitors into consumer legal markets, and the state’s lawyer advertising rules still govern what every firm publishes.",
+        "Arizona removed its ban on non-lawyer ownership of law firms and now licenses alternative business structures. Well-capitalized new competitors can now enter consumer legal markets, and the state’s lawyer advertising rules still govern what every firm publishes.",
     },
     {
       title: "Contractor license numbers in advertising",
       detail:
-        "Contractors in Arizona are licensed through the Registrar of Contractors, and the license number is expected on advertising. Ads, vehicle wraps, listings and websites should show it consistently.",
+        "Contractors in Arizona are licensed through the Registrar of Contractors, and the license number is expected on advertising. Ads, vehicle wraps, listings and websites should show the license number consistently.",
     },
   ],
   serviceArea: [

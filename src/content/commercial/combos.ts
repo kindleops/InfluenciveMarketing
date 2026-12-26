@@ -101,7 +101,7 @@ export const comboPages: ComboPage[] = [
     primaryQuery: "healthcare seo agency",
     updated: "2026-12-25",
     lead:
-      "Patients search in two modes: trying to understand a symptom, and trying to find someone nearby who treats it. Healthcare SEO has to serve both searches, under a stricter standard of accuracy than almost any other field.",
+      "Patients search in two modes: trying to understand a symptom, and trying to find someone nearby who treats it. Healthcare SEO has to serve the patient reading up and the patient ready to book, under a stricter standard of accuracy than almost any other field.",
     angle: [
       "Google’s search quality guidelines group health with finance and safety as “Your Money or Your Life” topics, where poor information can cause real harm, and they put heavy weight on demonstrated expertise. For a practice or health system, that translates into medical content written or reviewed by named clinicians, credentials visible on the page, a date of last clinical review, and no claim the organization couldn’t stand behind in an exam room.",
       "The searches that fill appointment books are usually local: “pediatric dentist near me”, “orthopedic urgent care”, a physician’s name. Those are won with location and provider pages, a well-maintained Google Business Profile for each site, consistent directory listings and reviews. Measurement carries its own constraint. HIPAA limits what health information can flow to analytics and ad platforms, so tracking has to be designed with the privacy team before a single tag goes live.",
@@ -140,7 +140,7 @@ export const comboPages: ComboPage[] = [
     primaryQuery: "professional services seo",
     updated: "2026-12-25",
     lead:
-      "Clients hire a firm on trust, and they check expertise before they pick up the phone. SEO for professional services turns what the firm knows (its practice areas, its people, its point of view) into pages that pass that check.",
+      "Clients hire a firm on trust, and they check expertise before they pick up the phone. SEO for professional services turns what the firm knows (its practice areas, its people, its point of view) into pages that show its expertise before the first call.",
     angle: [
       "In a firm, the practitioners are the product. Searches often carry a person’s name, a practice area plus a city, or a specific situation like “selling a business with an earnout” or “sales tax nexus for remote sellers”. Those searches are answered by bio pages, practice-area pages and articles about the situation, yet many firms treat bios as a headshot and a paragraph and hide practice detail behind a contact form.",
       "Legal, tax and financial topics face the same scrutiny as health information, because wrong answers hurt people. Content needs a credentialed author, the jurisdiction stated plainly and professional conduct rules respected. Bar advertising rules in some jurisdictions restrict terms like “specialist” or how past results can be described, so the firm’s ethics or compliance lead should review the content. Search volume is small and scattered, so a handful of qualified inquiries matters more than any traffic chart.",
@@ -255,7 +255,7 @@ export const comboPages: ComboPage[] = [
     primaryQuery: "b2b saas paid media agency",
     updated: "2026-12-25",
     lead:
-      "A software buyer might click an ad this month and sign a contract two quarters later, after a buying committee has had its say. Paid media for SaaS works only when the platforms learn from that eventual deal rather than the first form fill.",
+      "A software buyer might click an ad this month and sign a contract two quarters later, after a buying committee has had its say. Paid media for SaaS works only when the platforms learn from the signed contract rather than the first form fill.",
     angle: [
       "Ad platforms optimize toward whatever conversion they’re fed. Feed them raw form submissions and they get very good at finding people who fill out forms: students, competitors, vendors and job seekers. Sending qualified-pipeline stages from HubSpot or Salesforce back to Google Ads, LinkedIn and Meta as conversions redirects the bidding toward the kind of accounts that actually buy.",
       "Each channel plays a different part. LinkedIn is expensive per click but targets by job title, company and uploaded account lists, which suits account-based programs and building awareness in a defined market. Search captures demand that already exists, including category and competitor terms. Meta and YouTube can reach broad user bases cheaply for product-led tools. Planning the mix means deciding which channels create demand and which capture it, and not grading the first kind on last-click results.",
@@ -410,7 +410,7 @@ export const comboPages: ComboPage[] = [
     primaryQuery: "ecommerce conversion rate optimization",
     updated: "2026-12-25",
     lead:
-      "A store rarely loses sales in one place. Shoppers slip away on the product page, in the cart, at a delivery charge revealed too late and in a checkout that asks for too much. Each leak needs evidence before it gets a fix.",
+      "A store rarely loses sales in one place. Shoppers slip away on the product page, in the cart, at a delivery charge revealed too late and in a checkout that asks for too much. Every drop-off between product page and checkout needs evidence before it gets a fix.",
     angle: [
       "Stores generate an unusual amount of behavioral data: product views, add-to-carts, each checkout step, every payment attempt. That makes it possible to pin down where shoppers drop, split by device and traffic source, before deciding what to change. And because the value sits in a few templates (product, collection, cart and checkout), one validated improvement applies across the entire catalog at once.",
       "Two constraints shape the program. Traffic: many stores don’t have enough orders to detect small changes with statistical confidence in a reasonable window, so tests need to be bolder, run on high-traffic templates, or target an earlier step like add-to-cart. Platform: hosted checkouts limit what can be edited, which moves effort to the pages before them. On Shopify, checkout changes go through its extensibility tools rather than free-form code. And conversion rate is never the goal by itself; a discount pop-up can raise it while eroding margin.",

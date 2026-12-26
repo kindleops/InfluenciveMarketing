@@ -8,7 +8,7 @@ import type { ChapterSet } from "./types";
 export const chaptersPilot: ChapterSet = {
   "seo/dental-medical-practices": [
     {
-      kicker: "The long decision",
+      kicker: "",
       title: "Implant patients read for weeks before they call",
       body: [
         "A cleaning gets booked from the map. Implants, a full arch or clear aligners are chosen slowly: the patient reads about the visits, the healing, what moves the fee and whether insurance helps, then compares a few practices.",
@@ -28,7 +28,7 @@ export const chaptersPilot: ChapterSet = {
       },
     },
     {
-      kicker: "Board-safe claims",
+      kicker: "",
       title: "Words the dental board will read too",
       body: [
         "Most state dental boards reserve “specialist” for the twelve specialties an ADA commission recognizes. Implant and cosmetic dentistry are not among them, though a few states, Iowa included, accept other certifying boards. A general dentist who places implants says so, and the page describes the training instead.",
@@ -63,7 +63,7 @@ export const chaptersPilot: ChapterSet = {
       },
     },
     {
-      kicker: "Careful counting",
+      kicker: "",
       title: "Counting consults without collecting health data",
       body: [
         "Online booking is where advertising pixels most easily pick up health information: a reason for the visit, a treatment, a name beside it. So the tracking is planned with the practice’s privacy officer before a single conversion counts.",
@@ -86,7 +86,7 @@ export const chaptersPilot: ChapterSet = {
 
   "web-app-development/fintech": [
     {
-      kicker: "Money as money",
+      kicker: "",
       title: "Balances you can trace, retries that never pay twice",
       body: [
         "Balances come from a double-entry ledger: entries are never edited, only reversed, and every transfer sums to zero. Each payment request carries an idempotency key, so a phone retrying on a weak signal cannot pay a supplier twice.",
@@ -112,7 +112,7 @@ export const chaptersPilot: ChapterSet = {
       },
     },
     {
-      kicker: "Where fraud aims",
+      kicker: "",
       title: "Security designed into the product, layer by layer",
       body: [
         "Business email compromise works by asking a company to update a supplier’s bank details. So a payee change needs a second approver and a call-back to a number already on file, and scheduled payments wait in the meantime.",
@@ -132,7 +132,7 @@ export const chaptersPilot: ChapterSet = {
       },
     },
     {
-      kicker: "The bank’s review",
+      kicker: "",
       title: "Evidence a partner bank can sign off",
       body: [
         "The partner bank reviews a fintech under its own third-party risk program, and usually asks for a SOC 2 report, test evidence and sign-off on customer-facing flows. Consumer accounts add Regulation E duties for errors and unauthorized transfers; business payments follow the Nacha rules and the bank agreement.",

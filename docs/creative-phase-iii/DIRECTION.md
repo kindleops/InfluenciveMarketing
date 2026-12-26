@@ -74,6 +74,7 @@ The signature gradient is one sky in four lights (dusk, nightfall, daybreak, por
 A page opens on one object: the thing its headline is about, taken literally. A button for interfaces, a post tube for workflows, a river gauge for traffic that fell. All of them are one series, rendered in Blender the way a product is photographed, so pages about roofing and about fintech come from one house.
 
 - **Two studios.** Night runs out into the void, morning into porcelain. The quiet side of a picture is the page's own ground, so there is no edge where the picture ends.
+- **The ground decides the foot.** When the next room has the ground of the picture, the picture runs out into it over the last few lines. When the ground changes, the picture ends on the room's own edge.
 - **The object is enormous and cut by the frame.** In the wide picture the left 38 of its 100 parts belong to the words; in the tall one, the upper fifth.
 - **One long highlight, one material nobody could mistake, one peach detail.** Peach marks what a person decides.
 - **Words in a picture are the page's own**: its invented business, its amounts. They agree with the instrument further down.

@@ -78,7 +78,7 @@ export const newYork: LocationPage = {
     {
       title: "Lawyer advertising rules",
       detail:
-        "New York rewrote its rules in June 2026. The “Attorney Advertising” label and the set sentence about prior results are gone. Everything a firm says about its services must still be truthful, and must name a responsible lawyer or firm with a way to reach them. We build law firm sites, emails and campaigns around that from the first draft.",
+        "New York rewrote its rules in June 2026. The “Attorney Advertising” label and the set sentence about prior results are gone. Everything a firm says about its services must still be truthful, and must name a responsible lawyer or firm with a way to reach them. We build law firm sites, emails and campaigns around the 2026 rules from the first draft.",
     },
     {
       title: "Deceptive practices and false advertising",
@@ -88,12 +88,12 @@ export const newYork: LocationPage = {
     {
       title: "Brokerage names in real estate ads",
       detail:
-        "State licensing rules expect real estate advertising to identify the brokerage behind it. Agent social posts, listing pages and ads need that disclosure built into templates rather than remembered post by post.",
+        "State licensing rules expect real estate advertising to identify the brokerage behind it. Agent social posts, listing pages and ads need the brokerage’s name built into their templates.",
     },
     {
       title: "The SHIELD Act and marketing data",
       detail:
-        "New York’s SHIELD Act sets security safeguards and breach notification duties for businesses holding private information about New York residents, wherever the business sits. Form submissions, call recordings and CRM records fall inside that perimeter when they hold items such as Social Security numbers, account numbers, medical or health insurance details, or login credentials.",
+        "New York’s SHIELD Act sets security safeguards and breach notification duties for businesses holding private information about New York residents, wherever the business sits. Form submissions, call recordings and CRM records fall under the act when they hold items such as Social Security numbers, account numbers, medical or health insurance details, or login credentials.",
     },
   ],
   serviceArea: [

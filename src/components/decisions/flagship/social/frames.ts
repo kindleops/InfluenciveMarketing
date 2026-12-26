@@ -3,7 +3,9 @@ import type { Frames } from "./types";
 /*
  * Written by scripts/shoots, not by hand: for every frame, the box its
  * subject fills and the boxes that must stay out of the picture, projected
- * through the camera that took it. Left, top, right, bottom, 0 to 1.
+ * through the camera that took it. Left, top, right, bottom, 0 to 1. The one
+ * exception is lamps cord-a, photographed again later: its box was measured
+ * in the picture.
  */
 export const FRAMES: Record<string, Frames> = {
   lamps: {
@@ -13,7 +15,7 @@ export const FRAMES: Record<string, Frames> = {
     "parts-a": { keep: [0.437, 0.122, 0.471, 0.559], out: {} },
     "parts-b": { keep: [0.542, 0.208, 0.678, 0.743], out: {} },
     "parts-c": { keep: [0.343, 0.076, 0.643, 0.774], out: {} },
-    "cord-a": { keep: [0.333, 0.357, 0.62, 0.463], out: {} },
+    "cord-a": { keep: [0.42, 0.275, 0.6, 0.66], out: {} },
     "cord-b": { keep: [0.398, 0.269, 0.594, 0.336], out: {} },
     "cord-c": { keep: [0.408, 0.098, 0.707, 0.192], out: {} },
     "socket-a": { keep: [0.335, 0.105, 0.586, 0.536], out: {} },

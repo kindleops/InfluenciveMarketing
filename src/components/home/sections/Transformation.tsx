@@ -1,6 +1,6 @@
-import Link from "next/link";
 import { Room, Sky } from "@/components/optic/Optic";
 import o from "@/components/optic/optic.module.css";
+import { Button } from "@/components/ui/Button";
 import { ProductMoment } from "../ProductMoment";
 import s from "../product.module.css";
 
@@ -19,7 +19,9 @@ export function Transformation() {
       </ProductMoment>
       {/* The header carries this invitation everywhere but on a phone. */}
       <p className={s.invite}>
-        <Link href="/start">Start a project</Link>
+        <Button href="/start" size="lg" arrow>
+          Start a project
+        </Button>
       </p>
     </Room>
   );

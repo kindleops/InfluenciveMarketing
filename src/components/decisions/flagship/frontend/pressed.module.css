@@ -99,18 +99,12 @@
 }
 .state {
   position: absolute;
+  right: var(--edge);
   bottom: 1rem;
-  left: var(--edge);
   margin: 0;
   color: var(--ink-2);
   font-size: var(--t-small);
   line-height: 1.5;
-}
-@media (min-width: 43.75em) {
-  .state {
-    right: var(--edge);
-    left: auto;
-  }
 }
 @media (min-width: 70em) {
   .over {

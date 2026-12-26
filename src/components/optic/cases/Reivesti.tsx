@@ -41,7 +41,7 @@ export function Reivesti({ item }: { item: WorkItem }) {
               <p className={o.lede}>Beds, price, pets, parking, lease length and move-in date live in the address of the page. Send the link, and the other person sees the same homes.</p>
               <p className={o.body}>Beside the list is a map with clustered price pins. Each result opens a listing with its drawings, a request to view and an application.</p>
             </div>
-            <Capture className={s.search} wide={cut("reivesti-rentals-search-mobile", [0, 150, 1170, 1650])} />
+            <Capture className={s.search} wide={cut("reivesti-rentals-search-mobile", [0, 150, 1170, 1825])} />
           </div>
         </Room>
 
@@ -52,7 +52,7 @@ export function Reivesti({ item }: { item: WorkItem }) {
             </h2>
             <p className={o.lede}>Wholesalers, investors, operators, managers and lenders each get their own view of the deals, the portfolio and the rentals. The day begins with what is late.</p>
           </div>
-          <Capture className={s.queue} wide={cut("reivesti-dashboard-home-desktop", [276, 66, 1324, 900])} hand={cut("reivesti-dashboard-home-mobile", [0, 170, 1170, 1650])} />
+          <Capture className={s.queue} wide={cut("reivesti-dashboard-home-desktop", [276, 66, 1324, 860])} hand={cut("reivesti-dashboard-home-mobile", [0, 170, 1170, 1511])} />
         </Room>
 
         <Does item={item} lead="A rental listing is only as useful as the record behind it, so the marketplace lists homes from the system their managers use. Every line says how it was checked.">
@@ -61,7 +61,7 @@ export function Reivesti({ item }: { item: WorkItem }) {
         {item.architecture && <Built arch={item.architecture} className={s.blue} />}
         <Stands item={item} />
         <Next item={item} line="The page you are on, and the system behind it: the content, the intake, the client portal and the checks each page has to pass." see="See how it is built" ground="void" className={s.next}>
-          <Capture className={s.nextShot} wide={{ src: "/work/this-website/portal-approvals-desktop.webp", w: 2880, h: 1800, at: [980, 380, 1900, 1100], alt: "The client portal on demo data: one approval, open to be read" }} />
+          <Capture framed className={s.nextShot} wide={{ src: "/work/this-website/portal-approvals-desktop.webp", w: 2880, h: 1800, at: [1443, 420, 1362, 880], alt: "The client portal on demo data: one approval, open to be read" }} hand={{ src: "/work/this-website/portal-approvals-mobile.webp", w: 1170, h: 1992, at: [50, 1040, 1070, 636], alt: "" }} />
         </Next>
         <Close title="Tell us about the records your business runs on" lead="Where they live today, who needs to see them, and what they should become on a screen." href="/start?from=work" sun={62}>
           {plan}

@@ -40,6 +40,13 @@
     width: max(100%, 68rem);
   }
 }
+/* Whole on every side: a frame of its own, and never wider than its place. */
+.cut.framed {
+  width: auto;
+  border-radius: clamp(12px, 1.1vw, 18px);
+  background: #101011;
+  box-shadow: 0 0 0 1px rgb(255 236 200 / 0.15);
+}
 button.look {
   position: absolute;
   inset: 0;

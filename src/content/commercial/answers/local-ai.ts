@@ -6,14 +6,16 @@ export const localAiAnswers: AnswerPage[] = [
     slug: "how-much-does-local-seo-cost",
     metaTitle: "How Much Does Local SEO Cost? What Sets the Price",
     metaDescription:
-      "Local SEO cost depends on how many locations you run, how crowded your map results are and how much cleanup is needed. Here’s how to size a sensible budget.",
+      "Locations, crowded map results and cleanup set the price of local SEO. Here’s how each one moves it, and how to size a sensible budget for your business.",
     primaryQuery: "how much does local seo cost",
     secondaryQueries: ["how much do local seo services cost", "is local seo worth it"],
     updated: "2026-09-30",
     question: "How much does local SEO cost?",
     topic: "Local SEO",
+    inShort:
+      "Mostly a matter of how many locations you have and how crowded each local market is. Profile cleanup, website work, reviews and content add to it.",
     shortAnswer:
-      "Local SEO costs whatever it takes to close the gap between where your business appears in map results today and where competitors appear, so the price depends on four things: how many locations you have, how crowded each local market is, how much cleanup your Business Profile and website need, and whether review generation and content are included. Judge any quote against the margin on the extra customers it has to win.",
+      "The price of local SEO grows with every location you run and every strong competitor already in the map results around it. Cleanup of your Business Profile and website adds to it, and so do review generation and content if they are included. Judge any quote against the margin on the extra customers it has to win.",
     keyPoints: [
       "Location count and local competition move the price more than anything else.",
       "A one-time cleanup of profiles, listings and location pages often costs more than ongoing upkeep.",
@@ -71,7 +73,7 @@ export const localAiAnswers: AnswerPage[] = [
       },
       {
         q: "Why do local SEO quotes vary so much?",
-        a: "Quotes differ because providers scope different work. A low monthly fee may cover listing syncs and a few posts, while a higher one includes location page writing, review operations and link building. Compare the specific tasks and reporting, not the headline number.",
+        a: "Quotes differ because providers scope different work. A low monthly fee may cover listing syncs and a few posts, while a higher one includes location page writing, review operations and link building. Compare the specific tasks and reporting behind each headline number.",
       },
       {
         q: "Can I do local SEO myself to save money?",
@@ -99,8 +101,10 @@ export const localAiAnswers: AnswerPage[] = [
     updated: "2026-12-24",
     question: "How do you rank higher on Google Maps?",
     topic: "Local SEO",
+    inShort:
+      "Work on relevance and prominence, since distance can’t be changed: accurate categories, a strong page for each location, genuine reviews and local links.",
     shortAnswer:
-      "You rank higher on Google Maps by making your Business Profile the most relevant and prominent match for the search. Google says local results weigh three things: relevance to the query, distance from the searcher, and prominence. You can’t move closer to searchers, so the work is accurate categories and details, a strong page on your website for each location, a steady flow of genuine reviews, and local links and mentions.",
+      "Google says local results weigh three things: relevance to the query, distance from the searcher, and prominence. You can’t move closer to searchers, so ranking higher on Google Maps comes down to accurate categories and details, a strong page on your website for each location, a steady flow of genuine reviews, and local links and mentions.",
     keyPoints: [
       "Google names relevance, distance and prominence as the main local ranking inputs.",
       "Your primary category is one of the strongest relevance signals you directly control.",
@@ -134,7 +138,7 @@ export const localAiAnswers: AnswerPage[] = [
           "Verify the profile and remove or merge any duplicate listings",
           "Choose the most specific accurate primary category, then add secondary ones that fit",
           "Make name, address, phone and hours match your website and signage exactly",
-          "Link the profile to a dedicated location page with unique local detail, not your homepage",
+          "Link the profile to a dedicated location page with unique local detail, since the homepage says little about one place",
           "Ask every customer for an honest review and reply to the reviews you get",
           "Add real photos and keep services, products and holiday hours current",
           "Earn local links from associations, sponsorships, suppliers and local press",
@@ -176,7 +180,7 @@ export const localAiAnswers: AnswerPage[] = [
     slug: "why-is-my-business-not-showing-on-google-maps",
     metaTitle: "Why Is My Business Not Showing on Google Maps?",
     metaDescription:
-      "A business usually isn’t on Google Maps because its profile is unverified, suspended, still under review or just ranking low. Here’s how to tell which.",
+      "An unverified, suspended or low-ranking profile usually keeps a business off Google Maps. Here’s how to tell which one it is, and what to do about each of them.",
     primaryQuery: "why is my business not showing on google maps",
     secondaryQueries: [
       "why is my business not showing up on google maps after verification",
@@ -185,8 +189,10 @@ export const localAiAnswers: AnswerPage[] = [
     updated: "2026-12-24",
     question: "Why is my business not showing on Google Maps?",
     topic: "Local SEO",
+    inShort:
+      "The Business Profile is usually unverified, suspended or under review. If your exact name does appear in Maps, the listing exists but ranks too low.",
     shortAnswer:
-      "A business usually isn’t showing on Google Maps for one of four reasons: the Business Profile isn’t verified yet, it has been suspended or is under review after an edit, a duplicate listing is competing with it, or it exists but ranks too low to appear for the searches you’re trying. Search your exact business name in Maps first; if it appears, visibility is a ranking problem rather than a listing problem.",
+      "Search your exact business name in Maps. If it appears, the listing exists and ranks too low for the searches you’re trying. If it doesn’t, the Business Profile usually isn’t verified yet, or it has been suspended or is under review after an edit. A duplicate listing competing with yours can also keep it out of sight.",
     keyPoints: [
       "Searching your exact business name separates a missing listing from a low-ranking one.",
       "New verifications and major edits can take time to appear while Google reviews them.",
@@ -214,7 +220,7 @@ export const localAiAnswers: AnswerPage[] = [
             ["Verified, but not visible yet", "Profile or recent edits still being processed", "Wait, avoid repeated edits, then check again"],
             ["Suspension or disabled notice", "Guideline problem, such as address or name", "Fix the issue first, then submit one appeal with evidence in Google’s appeals tool"],
             ["Two listings for one location", "Duplicate profile splitting signals", "Request removal or merge of the duplicate"],
-            ["Appears for name, not for services", "Weak relevance or prominence", "Review categories, location page, reviews and links"],
+            ["Appears for its name but missing for services", "Weak relevance or prominence", "Review categories, location page, reviews and links"],
             ["Listing marked closed", "Status changed by you or a suggested edit", "Update the status and check who has access"],
           ],
         },
@@ -261,8 +267,10 @@ export const localAiAnswers: AnswerPage[] = [
     updated: "2026-12-24",
     question: "How do you get more Google reviews?",
     topic: "Local SEO",
+    inShort:
+      "Ask every customer right after a good outcome, with a link that opens the review box. Never offer incentives or screen out the customers you expect to be unhappy.",
     shortAnswer:
-      "You get more Google reviews by asking every customer, right after a good outcome, with a direct link that opens the review box in one tap. Build the request into your normal process by text, email or in person so it happens every time, reply to the reviews you receive, and never offer incentives or ask only the customers you expect to be happy, which Google’s policies prohibit.",
+      "Ask every customer, right after a good outcome, with a direct link that opens the Google review box in one tap. Build the request into your normal process by text, email or in person so it happens every time, and reply to the reviews you receive. Never offer incentives or ask only the customers you expect to be happy, because Google’s policies prohibit both.",
     keyPoints: [
       "Most customers who would leave a review simply weren’t asked, or weren’t asked at a good time.",
       "Your Business Profile provides a shareable review link; use it so nobody has to search for you.",
@@ -274,7 +282,7 @@ export const localAiAnswers: AnswerPage[] = [
         heading: "When and how should you ask?",
         body: [
           "Timing matters more than wording. The best moment is when the customer has just felt the value: the job is finished, the problem is solved, or they’ve said thank you. A request that arrives a week later competes with everything else in their inbox.",
-          "Pick one or two channels that fit how you already talk to customers and make the request part of the workflow, not something staff remember when they have time.",
+          "Pick one or two channels that fit how you already talk to customers and make the request part of the workflow, so nobody has to remember it.",
         ],
         table: {
           caption: "Moments and channels for review requests",
@@ -291,7 +299,7 @@ export const localAiAnswers: AnswerPage[] = [
         heading: "What should the request say?",
         body: [
           "Keep it short, personal and specific. Use the customer’s name, mention what you did, ask for an honest review and include the link. Something like: “Thanks for choosing us for the water heater replacement today, Sam. If you have a minute, an honest review helps other people find us. Here’s the link.”",
-          "One reminder a few days later is reasonable if they haven’t responded. More than that starts to feel like pressure, and pressure produces fewer reviews, not more.",
+          "One reminder a few days later is reasonable if they haven’t responded. More than that starts to feel like pressure, and pressure produces fewer reviews.",
         ],
       },
       {
@@ -344,10 +352,12 @@ export const localAiAnswers: AnswerPage[] = [
     updated: "2026-12-24",
     question: "How do you manage multiple Google Business Profiles?",
     topic: "Local SEO",
+    inShort:
+      "From one company-owned account, with locations in groups, a shared template for names, categories and hours, and each profile linked to its own location page.",
     shortAnswer:
-      "You manage multiple Google Business Profiles from one company-owned account in Business Profile Manager, grouping locations so the right people get access without sharing passwords. Keep naming, categories and hours consistent with a shared template, use bulk upload and bulk verification once you reach enough locations, and link each profile to its own location page on your website rather than the homepage.",
+      "One company-owned account in Business Profile Manager can hold every location, grouped so the right people get access without sharing passwords. Keep naming, categories and hours consistent with a shared template, use bulk upload and bulk verification once you reach enough locations, and link each profile to its own location page on your website.",
     keyPoints: [
-      "Keep primary ownership on a company account, never on one employee’s personal login.",
+      "Keep primary ownership on a company account. An employee’s personal login leaves when they do.",
       "Business groups let you give managers access to some profiles without exposing all of them.",
       "Businesses with ten or more locations may qualify for bulk verification instead of verifying one by one.",
       "Every profile should link to a dedicated location page with details specific to that place.",
@@ -425,8 +435,10 @@ export const localAiAnswers: AnswerPage[] = [
     updated: "2026-12-24",
     question: "How do you rank in Google’s AI Overviews?",
     topic: "AI search",
+    inShort:
+      "Be indexed and eligible for a search snippet; Google asks for no special markup. Then answer specific questions clearly, including the related ones people ask.",
     shortAnswer:
-      "To rank in AI Overviews, a page has to be indexed by Google, eligible to appear with a snippet in normal search results, and on a site that hasn’t opted out of AI features in Search Console; Google says no special markup is needed. Beyond that, the same fundamentals apply: crawlable text, clear answers to specific questions, content that covers the related sub-questions people ask, and signals that the source is knowledgeable and trustworthy.",
+      "No special markup is needed to appear in AI Overviews, Google says: a page has to be indexed, eligible to appear with a snippet in normal search results, and on a site that hasn’t opted out of AI features in Search Console. Beyond that, the same fundamentals apply: crawlable text, clear answers to specific questions, content that covers the related sub-questions people ask, and signals that the source is knowledgeable and trustworthy.",
     keyPoints: [
       "Google’s documentation says AI Overviews draw on indexed pages that are eligible to show a snippet.",
       "No special schema, file or tag is required to be considered as a supporting link.",
@@ -438,7 +450,7 @@ export const localAiAnswers: AnswerPage[] = [
         heading: "What has Google said about how AI Overviews choose sources?",
         body: [
           "Google’s guide to generative AI features in Search, published in May 2026, says the SEO practices that make a page eligible for regular search also apply to AI Overviews and AI Mode. A page must be indexed and eligible to be shown with a snippet, and its site must be included in the Search generative AI setting in Search Console, which is the default. Google also describes issuing several related searches behind the scenes, which means a page can be cited for a sub-question even if it doesn’t rank for the main query.",
-          "Google has not published a ranking formula for which supporting links appear or in what order. Treat any precise checklist claiming otherwise as an opinion, not documentation.",
+          "Google has not published a ranking formula for which supporting links appear or in what order. Treat any precise checklist claiming otherwise as an opinion.",
         ],
         table: {
           caption: "Common claims about AI Overviews, checked against what Google documents",
@@ -461,7 +473,7 @@ export const localAiAnswers: AnswerPage[] = [
           "Keep one idea per section so a passage makes sense out of context",
           "Use specific, checkable facts and say what they depend on",
           "Show who wrote the page and why they know the subject",
-          "Cover the natural follow-up questions, not just the headline query",
+          "Cover the natural follow-up questions as well as the headline query",
           "Keep important content in HTML text, not only in images or scripts",
         ],
       },
@@ -512,12 +524,14 @@ export const localAiAnswers: AnswerPage[] = [
     updated: "2026-12-24",
     question: "How do you get your business cited in ChatGPT?",
     topic: "AI search",
+    inShort:
+      "Let OpenAI’s search crawler reach your site, publish pages that answer the questions buyers ask, and earn mentions in reviews, directories and trade press.",
     shortAnswer:
-      "You get cited in ChatGPT by being findable when it searches the web and well described across the sources it learns from. Let OpenAI’s search crawler reach your site, publish pages that answer the exact questions buyers ask, and earn mentions on independent sites such as reviews, directories, trade press and comparisons. Eligible businesses can also claim a profile in ChatGPT’s Business Hub, in beta since November 2026. There is no paid route into its organic answers.",
+      "ChatGPT names businesses it finds while searching the web, or knows from the sources it learned from. Let OpenAI’s search crawler reach your site, publish pages that answer the exact questions buyers ask, and earn mentions on independent sites such as reviews, directories, trade press and comparisons. Eligible businesses can also claim a profile in ChatGPT’s Business Hub, in beta since November 2026. There is no paid route into its organic answers.",
     keyPoints: [
       "ChatGPT mentions businesses mainly from what the model learned in training and what it finds by live search; a claimed Business Hub profile adds details you supply.",
       "OpenAI documents a search crawler, OAI-SearchBot, separate from GPTBot, which gathers training data.",
-      "Third-party mentions shape how assistants describe you, not just your own website.",
+      "Third-party mentions shape how assistants describe you as much as your own website does.",
       "Answers vary between runs, so check a set of prompts repeatedly rather than once.",
     ],
     sections: [
@@ -600,12 +614,14 @@ export const localAiAnswers: AnswerPage[] = [
     updated: "2026-09-30",
     question: "What is generative engine optimization (GEO)?",
     topic: "AI search",
+    inShort:
+      "The practice of making your content easy for AI answer tools such as ChatGPT, Perplexity and Gemini to find, summarize accurately and cite. It builds on SEO.",
     shortAnswer:
-      "Generative engine optimization (GEO) is the practice of making your content and brand easy for AI answer tools such as ChatGPT, Perplexity, Gemini and Google’s AI Overviews to find, summarize accurately and cite. It builds on SEO, since most of these tools retrieve from web search indexes, but it shifts the goal from ranking a page to being the source a generated answer quotes or mentions.",
+      "Generative engine optimization (GEO) makes your content and brand easy for AI answer tools such as ChatGPT, Perplexity, Gemini and Google’s AI Overviews to find, summarize accurately and cite. It builds on SEO, since most of these tools retrieve from web search indexes, but it shifts the goal from ranking a page to being the source a generated answer quotes or mentions.",
     keyPoints: [
       "GEO overlaps heavily with SEO because most AI answer tools retrieve pages from a search index first.",
-      "The unit that gets used is a passage or fact, not a whole page.",
-      "Success is measured in mentions and citations across repeated prompts, not a single ranking position.",
+      "The unit that gets used is a passage or fact, seldom a whole page.",
+      "Success is measured in mentions and citations across repeated prompts, since there is no single ranking position to track.",
       "Answer engine optimization is an older, largely interchangeable term that began with featured snippets and voice.",
     ],
     sections: [
@@ -680,10 +696,12 @@ export const localAiAnswers: AnswerPage[] = [
     updated: "2026-12-24",
     question: "What is llms.txt?",
     topic: "AI search",
+    inShort:
+      "A proposed Markdown file at a site’s root that gives language models a short summary and links to key content. It is no official standard, so treat it as optional.",
     shortAnswer:
       "llms.txt is a proposed convention for a plain Markdown file at the root of a website, at /llms.txt, that gives large language models a short summary of the site and links to its most useful content in clean text. It was suggested in 2024 and is not an official standard. No major search engine or AI provider has documented using it for ranking or citations, so treat it as optional.",
     keyPoints: [
-      "llms.txt is a proposal, not a standard adopted by any standards body.",
+      "llms.txt is a proposal; no standards body has adopted it.",
       "It doesn’t control crawling or access; that is still robots.txt.",
       "Its clearest use is developer documentation read by coding assistants and AI tools on request.",
       "Adding one is cheap and low risk, but don’t expect it to change search traffic.",
@@ -706,7 +724,7 @@ export const localAiAnswers: AnswerPage[] = [
         heading: "What does llms.txt actually do?",
         body: [
           "On its own, nothing. A file only matters if a tool fetches and reads it. Some AI coding tools and agent frameworks do look for it, and some people paste an llms.txt link into a chat to give a model a compact map of a documentation site.",
-          "The major AI search products haven’t documented reading it when deciding what to retrieve or cite, and Google representatives have said publicly that Google Search doesn’t use it. Server logs are the honest test: check whether any AI crawler requests the file on your site.",
+          "The major AI search products haven’t documented reading it when deciding what to retrieve or cite, and Google representatives have said publicly that Google Search doesn’t use it. Server logs settle it: check whether any AI crawler requests the file on your site.",
         ],
         table: {
           caption: "How llms.txt compares with established site files",
@@ -737,7 +755,7 @@ export const localAiAnswers: AnswerPage[] = [
       },
       {
         q: "Can llms.txt block AI crawlers?",
-        a: "No. It is a guide, not an access control. To allow or block a specific crawler, such as OpenAI’s GPTBot, or to set Google’s AI training token, Google-Extended, use robots.txt directives, and enforce stricter limits at the server or firewall if needed.",
+        a: "No. It is a guide and controls no access. To allow or block a specific crawler, such as OpenAI’s GPTBot, or to set Google’s AI training token, Google-Extended, use robots.txt directives, and enforce stricter limits at the server or firewall if needed.",
       },
       {
         q: "Will llms.txt get my site cited in ChatGPT?",
@@ -760,8 +778,10 @@ export const localAiAnswers: AnswerPage[] = [
     updated: "2026-09-30",
     question: "Will AI replace SEO?",
     topic: "AI search",
+    inShort:
+      "No. AI search still finds its answers in pages that are crawlable, indexed and trusted. What changes is the payoff, with fewer clicks on simple questions.",
     shortAnswer:
-      "AI will not replace SEO, because AI search tools still find their answers by retrieving pages that are crawlable, indexed and trusted, which is what SEO produces. What AI changes is the payoff: more simple questions get answered without a click, visibility increasingly means being cited or mentioned in an answer, and the routine parts of SEO work are becoming automated while judgment and original expertise become worth more.",
+      "No, because AI search tools still find their answers by retrieving pages that are crawlable, indexed and trusted, which is what SEO produces. What AI changes is the payoff: more simple questions get answered without a click, visibility increasingly means being cited or mentioned in an answer, and the routine parts of SEO work are becoming automated while judgment and original expertise become worth more.",
     keyPoints: [
       "AI Overviews, ChatGPT search and Perplexity all draw on web pages they have crawled or retrieved.",
       "Simple informational searches lose clicks first; complex and commercial searches hold up better.",
@@ -799,7 +819,7 @@ export const localAiAnswers: AnswerPage[] = [
           "The fundamentals stay, but priorities shift toward content and signals that AI summaries can’t replace.",
         ],
         list: [
-          "Put effort into pages tied to revenue and complex decisions, not just high-volume questions",
+          "Put effort into pages tied to revenue and complex decisions before high-volume questions",
           "Write passages that answer one question clearly so they can be quoted accurately",
           "Publish things only you can: your data, your process, your expert view",
           "Build reputation off your site through reviews, press and industry mentions",

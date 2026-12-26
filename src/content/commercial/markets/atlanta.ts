@@ -78,12 +78,12 @@ export const atlanta: LocationPage = {
     {
       title: "State privacy law: check the current status",
       detail:
-        "Georgia has debated a broad consumer privacy law like those in Texas or Virginia, so check its current status with counsel. Either way, companies selling across state lines still fall under other states’ laws and federal rules, so consent and tracking should be set up for the strictest audience you reach.",
+        "Georgia has debated a broad consumer privacy law like those in Texas or Virginia, so check its current status with counsel. Companies selling across state lines still fall under other states’ laws and federal rules, so consent and tracking should be set up for the strictest audience you reach.",
     },
     {
       title: "Georgia real estate advertising",
       detail:
-        "The Georgia Real Estate Commission requires advertising by licensees to identify the brokerage firm, and it limits misleading claims. Agent and team brands need that information visible in ads, listings and landing pages.",
+        "The Georgia Real Estate Commission requires advertising by licensees to identify the brokerage firm, and it limits misleading claims. Agent and team brands need the brokerage’s name visible in ads, listings and landing pages.",
     },
     {
       title: "Payments marketing and state licensing",

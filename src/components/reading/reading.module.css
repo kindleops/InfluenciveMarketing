@@ -258,11 +258,11 @@
 .sheet > :is(ul, ol) > li + li {
   margin-top: 0.6em;
 }
-.sheet > ul:not(.checks) > li {
+.sheet > ul > li {
   position: relative;
   padding-left: 1.35em;
 }
-.sheet > ul:not(.checks) > li::before {
+.sheet > ul > li::before {
   content: "";
   position: absolute;
   top: 0.72em;
@@ -289,25 +289,16 @@
   font-size: 0.86em;
   font-variant-numeric: tabular-nums;
 }
-/* Things to tick off, with the kit's own bead. */
+/* Things to tick off: the site's one checklist (decisions/page/Checklist.tsx). */
 .sheet > .checks {
-  margin-top: 1.4em;
-  font-family: var(--font-sans);
+  max-width: calc(var(--read) * 30);
+  margin-top: clamp(1.4rem, 1.2rem + 0.6vw, 1.9rem);
 }
-.checks > li {
-  margin: 0;
-}
-.sheet > .checks > li + li {
-  margin: 0;
-}
-.checks label > span {
-  font-size: var(--t-body);
-  font-weight: 450;
-  letter-spacing: -0.01em;
-  line-height: 1.45;
-}
-.checks > li:last-child {
+.checks li:last-child {
   border-bottom: 1px solid var(--line);
+}
+.checks + p {
+  margin-top: clamp(1.6rem, 1.4rem + 0.7vw, 2.2rem);
 }
 
 /* Steps: a name in large type and what it means, on to the page's edge. */
@@ -342,7 +333,7 @@
   line-height: 1.12;
   text-wrap: balance;
 }
-.steps span {
+.steps > li > span {
   color: var(--ink-2);
   font-size: var(--t-body);
   line-height: 1.55;
@@ -417,16 +408,17 @@
   text-align: left;
   vertical-align: baseline;
 }
+/* A row's name: one step above its cells. */
 .table tbody th {
   color: var(--ink);
-  font-size: var(--t-title);
+  font-size: clamp(1.25rem, 1.16rem + 0.25vw, 1.375rem);
   font-weight: 510;
-  letter-spacing: -0.03em;
-  line-height: 1.12;
+  letter-spacing: -0.022em;
+  line-height: 1.25;
   text-wrap: balance;
 }
 .table td {
-  color: var(--ink-2);
+  color: rgb(17 17 24 / 0.84);
   font-size: var(--t-body);
   line-height: 1.5;
   text-wrap: pretty;
@@ -445,7 +437,7 @@
     width: var(--side);
   }
   .table tbody :is(th, td) {
-    padding: 1.35rem 2.25rem 1.5rem 0;
+    padding: 1.2rem 2.25rem 1.3rem 0;
     border-top: 1px solid var(--line);
   }
   .table tbody tr:last-child :is(th, td) {
@@ -454,20 +446,9 @@
   .table tr > :last-child {
     padding-right: 0;
   }
+  /* One wide column of text keeps a reading measure. */
   .table[data-columns="2"] td {
-    max-width: 0;
-    color: var(--ink);
-    font-size: var(--t-sub);
-    line-height: 1.4;
-    letter-spacing: -0.012em;
-  }
-}
-/* A row's name is a phrase, not a word: one size down. */
-@media (max-width: 68.6875em) {
-  .table tbody th {
-    font-size: var(--t-sub);
-    font-weight: 530;
-    line-height: 1.25;
+    padding-right: max(0px, 100% - var(--side) - 40rem);
   }
 }
 /* On a phone every row is a record: its name, then each column by name. */

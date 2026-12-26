@@ -161,6 +161,7 @@ export const lamps: Shoot = {
   replies: {
     setup: "cord",
     job: "answer",
+    large: "lamps-cord",
     list: [
       {
         text: "Mine looks exactly like the first picture. Is it ok if I just wrap it in tape?",

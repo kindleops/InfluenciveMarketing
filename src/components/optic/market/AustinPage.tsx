@@ -7,7 +7,7 @@ import { Close, Crumbs, Onward, Optic, Questions, Room } from "../Optic";
 import o from "../optic.module.css";
 import d from "./dusk.module.css";
 import s from "./flight.module.css";
-import { MAPS } from "./credits";
+import { credits } from "./credits";
 import { Flight } from "./Flight";
 import { Rules, Work } from "./Market";
 import { SPOTS } from "./places";
@@ -77,7 +77,7 @@ export function AustinPage() {
         <Room id="more" tight aria-labelledby="more-title" style={{ paddingTop: 0 }}>
           <Onward groups={groups} />
           <div className={o.wrap}>
-            <p className={`${o.fine} ${s.maps}`}>{MAPS}</p>
+            <p className={`${o.fine} ${s.maps}`}>{credits(p.slug)}</p>
           </div>
         </Room>
         <Close

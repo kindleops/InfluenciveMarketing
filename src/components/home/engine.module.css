@@ -1229,6 +1229,10 @@ button.row[aria-current] {
 /* The narrowest phones: a permission's verdict stays beside its scope when
    both fit and wraps under it when they do not, never past the frame's edge. */
 @media (max-width: 25em) {
+  .crumbs {
+    gap: 5px;
+    letter-spacing: -0.02em;
+  }
   .perms,
   .perms tbody {
     display: block;

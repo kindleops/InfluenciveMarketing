@@ -7,7 +7,7 @@ export const agencyWebBrandAnswers: AnswerPage[] = [
     topic: "Agencies",
     metaTitle: "How Much Does a Marketing Agency Cost? What Drives It",
     metaDescription:
-      "A marketing agency costs what its scope, seniority and pricing model add up to. See how agencies charge, what moves the price and how to budget for your case.",
+      "The cost of a marketing agency depends on channels, seniority and pricing model. See how agencies charge, what moves the price and how to budget for your case.",
     primaryQuery: "how much does a marketing agency cost",
     secondaryQueries: [
       "how much do marketing agencies charge",
@@ -16,13 +16,15 @@ export const agencyWebBrandAnswers: AnswerPage[] = [
       "how much does hiring a marketing agency cost",
     ],
     updated: "2026-09-30",
+    inShort:
+      "The fee follows the channels covered, the seniority of the team and whether strategy and creative are included. Ad spend is almost always billed on top.",
     shortAnswer:
-      "A marketing agency costs whatever its scope, seniority and pricing model add up to, so there is no single market rate. The figure depends on how many channels are covered, whether strategy and creative are included or only execution, how senior the people doing the work are, and whether ad spend is billed on top. Price your own case by listing the outcomes you need and asking what team and hours each one takes.",
+      "What you pay a marketing agency depends on how many channels it covers, how senior the people on your account are, and whether strategy and creative come with the work. Agencies charge by retainer, project, hour or share of ad spend, and the ads themselves are almost always billed on top. To price your own case, list the outcomes you need and ask what team and hours each one takes.",
     keyPoints: [
       "Agency fees come as retainers, project fees, hourly rates, a share of ad spend or performance deals.",
       "Ad spend is almost always separate from the agency fee, so check before comparing quotes.",
-      "Seniority matters more than headcount: ask who does the work, not who pitches it.",
-      "Compare quotes by the hours and outcomes included, not the monthly number alone.",
+      "Seniority matters more than headcount: ask who will do the work once the pitch is over.",
+      "Compare quotes by the hours and outcomes included as well as the monthly number.",
     ],
     sections: [
       {
@@ -69,7 +71,7 @@ export const agencyWebBrandAnswers: AnswerPage[] = [
     faqs: [
       {
         q: "How much do marketing agencies charge per month?",
-        a: "Monthly fees depend on the channels, hours and seniority included, so no honest single figure exists. Ask each agency to show the team and hours behind its monthly number. That turns a price into something you can compare and hold them to.",
+        a: "Monthly fees depend on the channels, hours and seniority included, so no single figure exists. Ask each agency to show the team and hours behind its monthly number. That turns a price into something you can compare and hold them to.",
       },
       {
         q: "How much does a digital marketing agency cost?",
@@ -104,12 +106,14 @@ export const agencyWebBrandAnswers: AnswerPage[] = [
       "what does a marketing firm do",
     ],
     updated: "2026-09-30",
+    inShort:
+      "It plans and runs the work that brings in customers: strategy, ads, search, content, email, websites and measurement. Many agencies specialize in one or two channels.",
     shortAnswer:
-      "A marketing agency plans and runs the work that brings customers to a business: strategy, paid advertising, search, content, email, websites, creative and measurement. Some cover all of it; many specialize in one or two channels. In practice an agency supplies senior judgment and specialist hands you would otherwise need to hire, and it should answer for a commercial result such as qualified leads or revenue, not for activity.",
+      "Think of a marketing agency as the senior judgment and specialist hands you would otherwise have to hire. It plans and runs the work that brings customers to a business: strategy, paid advertising, search, content, email, websites, creative and measurement. Some cover all of it; many specialize in one or two channels. Either way, it should answer for a commercial result such as qualified leads or revenue.",
     keyPoints: [
       "Agencies supply strategy, specialist execution and measurement most companies can’t staff full time.",
       "Full-service agencies cover many channels; specialists go deep on one or two.",
-      "A good agency is judged on leads, pipeline or revenue, not on activity counts.",
+      "A good agency is judged on leads, pipeline or revenue.",
       "You still own the offer, pricing, sales follow-up and the final decisions.",
     ],
     sections: [
@@ -123,7 +127,7 @@ export const agencyWebBrandAnswers: AnswerPage[] = [
           columns: ["Discipline", "What the agency does", "What you should see"],
           rows: [
             ["Strategy", "Defines audience, positioning, channel mix and targets", "A written plan with priorities and budget logic"],
-            ["Paid media", "Plans, builds and optimizes search and social ads", "Spend tied to qualified leads or sales, not clicks"],
+            ["Paid media", "Plans, builds and optimizes search and social ads", "Spend tied to qualified leads or sales"],
             ["SEO and content", "Fixes technical issues, plans topics, produces pages", "Organic visits that turn into inquiries over time"],
             ["Website and CRO", "Designs pages and tests changes to lift conversion", "More of your existing traffic taking action"],
             ["Email and lifecycle", "Builds nurture, onboarding and retention sequences", "Revenue from leads and customers you already have"],
@@ -187,10 +191,12 @@ export const agencyWebBrandAnswers: AnswerPage[] = [
     primaryQuery: "is hiring a marketing agency worth it",
     secondaryQueries: ["is a marketing agency worth it", "is digital marketing agency worth it"],
     updated: "2026-09-30",
+    inShort:
+      "Yes, if the gross profit it adds, plus the hiring it spares you, exceeds the fee within a payback period you can afford.",
     shortAnswer:
-      "Hiring a marketing agency is worth it when the extra gross profit it produces, plus the hiring cost it spares you, exceeds its fee within a payback period you can afford. It tends to pay off when you need several specialist skills, lack senior marketing leadership or need speed. It rarely pays off without a clear offer, fast sales follow-up and enough budget to test properly.",
+      "The test is arithmetic: an agency has to bring in more extra gross profit than its fee, counting the hiring cost it spares you, within a payback period you can afford. It tends to pay off when you need several specialist skills, lack senior marketing leadership or need speed. It rarely pays off without a clear offer, fast sales follow-up and enough budget to test properly.",
     keyPoints: [
-      "Judge an agency on added gross profit, not added leads or traffic.",
+      "Judge an agency on the gross profit it adds. More leads or traffic can come without it.",
       "Agencies earn their fee fastest when you need several specialists or lack senior direction.",
       "Without an offer that already sells and quick sales follow-up, no agency will be worth it.",
       "Allow enough time to learn: paid media shows signal sooner than SEO does.",
@@ -263,14 +269,16 @@ export const agencyWebBrandAnswers: AnswerPage[] = [
     topic: "Agencies",
     metaTitle: "When to Hire a Marketing Agency (and When to Wait)",
     metaDescription:
-      "Hire a marketing agency when growth is capped by marketing skill or capacity, not by your product or sales process. Here are the signs you’re ready and when to wait.",
+      "Hire a marketing agency when growth is capped by marketing skill or capacity and your offer already sells. Here are the signs you’re ready and when to wait.",
     primaryQuery: "when to hire a marketing agency",
     secondaryQueries: ["when to hire a digital marketing agency"],
     updated: "2026-09-30",
+    inShort:
+      "Once marketing skill or capacity is what limits growth, and your offer, pricing and lead follow-up have already been tested.",
     shortAnswer:
-      "Hire a marketing agency when growth is limited by marketing skill or capacity rather than by the product or sales process. The usual triggers are needing several specialists at once, having no senior marketer to set direction, facing a fixed date such as a launch or funding round, or outgrowing what founders can run themselves. Wait if your offer, pricing or lead follow-up is still untested.",
+      "The right time comes when your product sells, your sales process works, and growth is held back by marketing skill or capacity. The usual triggers are needing several specialists at once, having no senior marketer to set direction, facing a fixed date such as a launch or funding round, or outgrowing what founders can run themselves. Wait if your offer, pricing or lead follow-up is still untested.",
     keyPoints: [
-      "Hire when the constraint is marketing skill or capacity, not the product or sales.",
+      "Hire when the constraint is marketing skill or capacity and the product already sells.",
       "Fixed dates such as launches, funding rounds or site migrations are strong triggers.",
       "An agency works best with someone internal who can decide and approve quickly.",
       "If the offer or pricing still changes month to month, settle that first.",
@@ -279,7 +287,7 @@ export const agencyWebBrandAnswers: AnswerPage[] = [
       {
         heading: "What are the signs you’re ready for an agency?",
         body: [
-          "Readiness is about the state of the business, not its size. These are the situations where outside help tends to pay back fastest.",
+          "A small business can be ready and a large one can be too early. These are the situations where outside help tends to pay back fastest.",
         ],
         list: [
           "Founders still run marketing, and it is crowding out everything else.",
@@ -349,10 +357,12 @@ export const agencyWebBrandAnswers: AnswerPage[] = [
     primaryQuery: "what is a marketing retainer",
     secondaryQueries: ["marketing agency retainer"],
     updated: "2026-09-30",
+    inShort:
+      "A monthly fee that buys an agency’s time on an agreed scope. It suits work that improves with steady iteration, such as SEO, paid media management or content.",
     shortAnswer:
-      "A marketing retainer is an ongoing monthly fee paid to an agency for an agreed scope of work, team and capacity, rather than for a single project. It suits work that improves with steady iteration, such as SEO, paid media management or content. A good retainer spells out deliverables, hours or outcomes, reporting, the notice period and what counts as out of scope.",
+      "A marketing retainer is an ongoing monthly fee paid to an agency for an agreed scope of work, team and capacity. It suits work that improves with steady iteration, such as SEO, paid media management or content. A good retainer spells out deliverables, hours or outcomes, reporting, the notice period and what counts as out of scope.",
     keyPoints: [
-      "A retainer buys ongoing capacity and attention, not one finished deliverable.",
+      "A retainer buys ongoing capacity and attention from month to month.",
       "It suits compounding work: SEO, paid media management, content and lifecycle email.",
       "Define scope by outcomes, deliverables or hours, ideally at least two of the three.",
       "Check the notice period, out-of-scope pricing and who owns the accounts.",
@@ -425,17 +435,19 @@ export const agencyWebBrandAnswers: AnswerPage[] = [
     topic: "Websites & CRO",
     metaTitle: "How Much Does a Website Redesign Cost? Pricing Factors",
     metaDescription:
-      "A website redesign costs what its templates, content, integrations and SEO migration demand. See the cost drivers, a worked budget and the costs people forget.",
+      "Templates, content, integrations and SEO migration set the cost of a website redesign. See each cost driver, a worked budget and the costs people forget.",
     primaryQuery: "how much does website redesign cost",
     secondaryQueries: ["how much should a website redesign cost", "how much does a full website redesign cost"],
     updated: "2026-09-30",
+    inShort:
+      "Page templates, integrations, rewritten content and SEO migration set the price. A styling refresh and a large, integrated rebuild can differ many times over.",
     shortAnswer:
-      "What a website redesign costs comes down to scope: the number of unique page templates, how much content gets rewritten, custom functionality and integrations, whether the CMS changes, and whether SEO migration and conversion research are included. A styling refresh of a small brochure site and a rebuild of a large, integrated site can differ many times over. Count templates and integrations first, then ask for quotes against that list.",
+      "Count your unique page templates and your integrations before you ask for a quote, because the price of a website redesign starts there. Rewritten content, custom functionality, a change of CMS, SEO migration and conversion research all add to it. A styling refresh of a small brochure site and a rebuild of a large, integrated site can differ many times over, so ask every bidder to quote against the same list.",
     keyPoints: [
-      "Unique page templates, not total page count, drive most design and build effort.",
+      "Unique page templates drive most design and build effort; total page count matters far less.",
       "Content writing and SEO migration are the lines most often missing from quotes.",
       "Integrations with CRM, booking, ecommerce or product data add cost quickly.",
-      "Budget for internal time and post-launch fixes, not just the agency invoice.",
+      "Budget for internal time and post-launch fixes on top of the agency invoice.",
     ],
     sections: [
       {
@@ -516,10 +528,12 @@ export const agencyWebBrandAnswers: AnswerPage[] = [
       "how long does a website design take",
     ],
     updated: "2026-09-30",
+    inShort:
+      "Weeks for a small site with its content ready, months for a large rebuild with integrations. Content and approvals usually set the pace.",
     shortAnswer:
-      "A website redesign takes as long as its slowest dependency, and that is most often content and approvals rather than design or code. The timeline depends on the number of page templates, integrations, how many people must sign off, and whether the site is changing platform or URLs. A small site with ready content can move in weeks; a large, integrated rebuild runs for months.",
+      "Weeks for a small site with ready content, months for a large, integrated rebuild. A redesign moves at the pace of its slowest dependency, and that is most often content and approvals, with design and code waiting on them. The number of page templates, the integrations, how many people must sign off, and a change of platform or URLs all add time.",
     keyPoints: [
-      "Content and approvals, not design or development, usually set the pace.",
+      "Content and approvals usually set the pace, ahead of design and development.",
       "Each unique template and integration adds time to design, build and testing.",
       "Starting content work in week one is the single easiest way to save time.",
       "Leave room for QA and SEO checks; rushing launch is where traffic gets lost.",
@@ -546,7 +560,7 @@ export const agencyWebBrandAnswers: AnswerPage[] = [
         heading: "What does a realistic timeline look like?",
         body: [
           "Picture an example 60-page services site moving to a new CMS with one CRM integration. A workable plan might allow two to three weeks for discovery, four weeks of design running alongside content writing, six weeks of build and two weeks of QA and launch. That is roughly three and a half months end to end.",
-          "The same site with finished content on day one and a single approver could shed several weeks. Add a second integration, a committee of reviewers and copy that arrives during build, and it could easily run twice as long. These durations are an example, not a benchmark.",
+          "The same site with finished content on day one and a single approver could shed several weeks. Add a second integration, a committee of reviewers and copy that arrives during build, and it could easily run twice as long. These durations are an example and won’t match every project.",
         ],
       },
       {
@@ -554,7 +568,7 @@ export const agencyWebBrandAnswers: AnswerPage[] = [
         body: ["Most of the time you can save sits on the client side of the table."],
         list: [
           "Name one decision-maker with the authority to approve.",
-          "Start content work in week one, not after design.",
+          "Start content work in week one, before design begins.",
           "Limit design to the templates you actually need.",
           "Agree on the number of revision rounds in advance.",
           "Launch the core site first and add lower-priority sections afterward.",
@@ -592,14 +606,16 @@ export const agencyWebBrandAnswers: AnswerPage[] = [
     topic: "Websites & CRO",
     metaTitle: "When Should You Redesign Your Website? Signs to Watch",
     metaDescription:
-      "Redesign your website when it blocks the business (wrong message, poor conversion, hard to edit or unable to scale), not on a fixed calendar. Here are the signs.",
+      "A redesign is due when a website blocks the business: wrong message, poor conversion, hard to edit or unable to scale. Here are the signs to look for first.",
     primaryQuery: "when to redesign a website",
     secondaryQueries: ["how often should a website be redesigned"],
     updated: "2026-09-30",
+    inShort:
+      "When it no longer describes what you sell, converts poorly despite healthy traffic, or can’t be edited or extended. If only a few pages underperform, fix those.",
     shortAnswer:
-      "Redesign your website when it is blocking the business, not on a calendar: when it no longer describes what you sell, converts poorly despite healthy traffic, can’t be edited without a developer, struggles on mobile or speed, or can’t support new services, markets or integrations. If only a few pages underperform, fix those pages instead. A full redesign is the expensive answer.",
+      "If your website no longer describes what you sell, converts poorly despite healthy traffic, can’t be edited without a developer, struggles on mobile or speed, or can’t support new services, markets or integrations, it is time to redesign it. If only a few pages underperform, fix those pages instead. A full redesign is the expensive answer.",
     keyPoints: [
-      "Redesign because the site blocks growth, not because a set number of years has passed.",
+      "Redesign because the site blocks growth. Age alone is a weak reason.",
       "If only a few pages underperform, improve those pages instead.",
       "A change in what you sell, who you sell to or your brand is a strong trigger.",
       "Plan SEO migration from the start so a redesign doesn’t cost you traffic.",
@@ -612,7 +628,7 @@ export const agencyWebBrandAnswers: AnswerPage[] = [
           "Before deciding, pull the numbers: which pages bring in inquiries, where visitors drop off, and how long routine changes take today. That baseline tells you whether the problem is the whole site or a handful of pages, and it gives you something to measure the new site against.",
         ],
         list: [
-          "It describes the company you were, not the services or customers you have now.",
+          "It describes the company you were, and leaves out the services or customers you have now.",
           "Traffic is healthy but few visitors take the next step.",
           "Simple edits need a developer, so pages go stale.",
           "It is slow or awkward on phones.",
@@ -623,7 +639,7 @@ export const agencyWebBrandAnswers: AnswerPage[] = [
       {
         heading: "Should you redesign or improve what you have?",
         body: [
-          "Plenty of sites that look tired need targeted work, not a rebuild. Match the response to the actual problem.",
+          "Plenty of sites that look tired need only targeted work. Match the response to the actual problem.",
         ],
         table: {
           caption: "Redesign, refresh or iterate?",
@@ -685,8 +701,10 @@ export const agencyWebBrandAnswers: AnswerPage[] = [
       "how much does branding cost",
     ],
     updated: "2026-09-30",
+    inShort:
+      "The price rises with depth and reach. A refresh of logo, color and type costs far less than a full rebrand rolled out across website, product, signage and packaging.",
     shortAnswer:
-      "A rebrand costs more the deeper it goes and the more places the brand appears. A visual refresh of logo, color and type costs far less than a full rebrand with research, positioning, possibly a new name, messaging, a design system and rollout across website, product, signage, packaging and sales materials. Rollout is the cost people forget, so count your touchpoints before asking for quotes.",
+      "The deeper a rebrand goes and the more places the brand appears, the higher the price. A visual refresh of logo, color and type costs far less than a full rebrand with research, positioning, possibly a new name, messaging, a design system and rollout across website, product, signage, packaging and sales materials. Rollout is the cost people forget, so count your touchpoints before asking for quotes.",
     keyPoints: [
       "Depth sets the cost: a visual refresh is a fraction of a full rebrand.",
       "Rollout across every touchpoint is the part people underestimate.",
@@ -726,7 +744,7 @@ export const agencyWebBrandAnswers: AnswerPage[] = [
       {
         heading: "What does a rebrand budget look like?",
         body: [
-          "Take an example regional services company that keeps its name but repositions. In illustrative figures, not market prices: research and positioning at $18,000, a new visual identity and guidelines at $25,000, and a website reskin at $30,000. Rollout adds $12,000 for vehicle wraps and signage across a few sites, plus $5,000 for sales templates and print.",
+          "Take an example regional services company that keeps its name but repositions. In made-up figures that only show the method: research and positioning at $18,000, a new visual identity and guidelines at $25,000, and a website reskin at $30,000. Rollout adds $12,000 for vehicle wraps and signage across a few sites, plus $5,000 for sales templates and print.",
           "That totals $90,000, and more than half of it is website and rollout rather than the identity itself. Change the name too, and legal clearance, new domains and a search migration join the list.",
         ],
       },
@@ -766,10 +784,12 @@ export const agencyWebBrandAnswers: AnswerPage[] = [
     primaryQuery: "when to rebrand",
     secondaryQueries: ["when to rebrand your business", "how long does a rebrand take", "rebrand vs refresh"],
     updated: "2026-09-30",
+    inShort:
+      "When the brand gets in the way: after a merger, a move into new markets or prices, a name conflict, or when buyers keep misreading what the company does.",
     shortAnswer:
       "A company should rebrand when its brand actively gets in the way: after a merger or acquisition, when it has moved into new markets or a new price tier, when the name causes legal or search problems, or when buyers consistently misread what it does. Boredom with the logo, a new executive or a dip in sales are weak reasons on their own, and a refresh often solves them.",
     keyPoints: [
-      "Rebrand when the brand misrepresents the business, not when the team is tired of it.",
+      "Rebrand when the brand misrepresents the business. A team that is tired of it isn’t reason enough.",
       "Mergers, new markets, new price tiers and name conflicts are strong triggers.",
       "A refresh fixes a dated look without changing what the brand stands for.",
       "Plan the rollout and any SEO migration before announcing the change.",
@@ -778,7 +798,7 @@ export const agencyWebBrandAnswers: AnswerPage[] = [
       {
         heading: "What are good and bad reasons to rebrand?",
         body: [
-          "The test is whether the brand causes a problem for customers, not whether it bothers the people inside the company.",
+          "The test is whether the brand causes a problem for customers. Whether it bothers the people inside the company matters much less.",
         ],
         table: {
           caption: "Reasons to rebrand, weighed",
@@ -787,7 +807,7 @@ export const agencyWebBrandAnswers: AnswerPage[] = [
             ["Merger or acquisition", "Strong", "Two brands need one story"],
             ["New market or price tier", "Strong", "The old brand signals the wrong buyer"],
             ["Trademark conflict or confusing name", "Strong", "Legal or search problems won’t go away"],
-            ["Buyers consistently misread what you do", "Strong", "Positioning is failing, not just visuals"],
+            ["Buyers consistently misread what you do", "Strong", "Positioning is failing along with the visuals"],
             ["Logo looks dated", "Refresh instead", "Keep the equity, update the execution"],
             ["New leadership wants to make a mark", "Weak", "Not a customer problem"],
             ["Sales are down", "Weak on its own", "Diagnose the cause first; it is rarely the logo"],
@@ -798,7 +818,7 @@ export const agencyWebBrandAnswers: AnswerPage[] = [
         heading: "Rebrand vs refresh: which do you need?",
         body: [
           "A refresh updates the visual expression (logo details, color, type, photography) while keeping the name, positioning and messaging. It is faster and keeps the recognition you’ve built.",
-          "A rebrand changes what the company stands for and how it describes itself, often with a new identity or name. Choose it when the problem is meaning, not appearance. If you can describe the problem without mentioning how the brand looks, you probably need a rebrand.",
+          "A rebrand changes what the company stands for and how it describes itself, often with a new identity or name. Choose it when the problem lies in what the brand means. If you can describe the problem without mentioning how the brand looks, you probably need a rebrand.",
         ],
       },
       {

@@ -18,7 +18,8 @@ export const curly = (t: string) =>
 export const setFaqs = (faqs: { q: string; a: string }[]) => faqs.map((f) => ({ q: curly(f.q), a: curly(f.a) }));
 
 /**
- * A title: the same quotes, and no line that breaks inside a hyphenated word
+ * Anything set large enough to be looked at (a title, an answer, a pulled
+ * sentence): the same quotes, and no line that breaks inside a hyphenated word
  * ("High-/Ticket"). The hyphen itself stays the face's own.
  */
 export const heading = (t: string): ReactNode => {

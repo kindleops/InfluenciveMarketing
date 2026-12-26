@@ -60,8 +60,6 @@ const METHOD: { t: string; read: string; decide: string; get: string }[] = [
   },
 ];
 
-const firstSentence = (t: string) => t.split(/(?<=[.!?])\s/)[0];
-
 export function SeoView({ page: p, shell }: { page: ServicePage; shell: "site" | "preview" }) {
   const start = `/start?need=${DISCIPLINE_NEED[p.discipline]}`;
   const answers = answersForService(p.slug).slice(0, 6);
@@ -221,7 +219,7 @@ export function SeoView({ page: p, shell }: { page: ServicePage; shell: "site" |
                 <li key={a.slug}>
                   <Link href={`/answers/${a.slug}`}>
                     <b>{a.question}</b>
-                    <span>{firstSentence(a.shortAnswer)}</span>
+                    <span>{a.inShort}</span>
                   </Link>
                 </li>
               ))}

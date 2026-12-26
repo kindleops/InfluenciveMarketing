@@ -516,7 +516,7 @@ export const COMBOS_H: Record<string, Demo> = {
               compare: [11, 11, 12, 11, 12, 12, 13, 12, 13, 12, 13, 13],
               compareLabel: "Same months last year",
               xs: ["Jul", "Sep", "Nov"],
-              mark: { i: 4, text: "CPAP guide live" },
+              mark: { i: 2, text: "CPAP guide live" },
             }}
             table={{
               head: ["Article", "Readers", "Requests"],
@@ -620,7 +620,7 @@ export const COMBOS_H: Record<string, Demo> = {
               compare: [14, 13, 15, 14, 14, 15, 14, 15, 14, 16, 15, 15],
               compareLabel: "Before the new routing",
               xs: ["Sep", "Oct", "Nov"],
-              mark: { i: 3, text: "Routing rules live" },
+              mark: { i: 2, text: "Routing rules live" },
             }}
             table={{
               head: ["Source", "Leads", "Appointments"],

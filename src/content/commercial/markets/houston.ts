@@ -43,7 +43,7 @@ export const houston: LocationPage = {
     {
       title: "Loops and beltways shape the service area",
       detail:
-        "Inside the Loop, the Beltway and the Grand Parkway are useful shorthand for how far people will travel. We set location targeting and local pages ring by ring rather than drawing one large circle around downtown.",
+        "Inside the Loop, the Beltway and the Grand Parkway are useful shorthand for how far people will travel. We set location targeting and local pages ring by ring.",
     },
     {
       title: "Storm season moves demand overnight",
@@ -58,7 +58,7 @@ export const houston: LocationPage = {
     {
       title: "Personal injury ads are fiercely contested",
       detail:
-        "Injury and accident firms advertise heavily here, across search, TV and billboards. Winning depends on intake speed and case qualification, not on outbidding everyone.",
+        "Injury and accident firms advertise heavily here, across search, TV and billboards. Winning depends on intake speed and case qualification.",
     },
   ],
   sectors: [
@@ -88,7 +88,7 @@ export const houston: LocationPage = {
     {
       title: "Texas health privacy reaches further than HIPAA",
       detail:
-        "Texas’s medical records privacy law defines a covered entity more broadly than federal law does, and it applies to many organizations that handle health information. For practices and clinics, that is a reason to be conservative about tracking pixels, form data and retargeting audiences on health pages.",
+        "Texas’s medical records privacy law defines a covered entity more broadly than federal law does, and it applies to many organizations that handle health information. Practices and clinics have reason to be conservative about tracking pixels, form data and retargeting audiences on health pages.",
     },
     {
       title: "Same claims, both languages",

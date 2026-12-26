@@ -4,11 +4,12 @@ import { Room } from "@/components/optic/Optic";
 import o from "@/components/optic/optic.module.css";
 import { FLOWS, HOME_FLOWS } from "@/content/flows";
 import s from "./flows.module.css";
+import c from "../calendar.module.css";
 
 /** Show me it working: real tools, played end to end. */
 export function Flows() {
   return (
-    <Room ground="void" className={s.room} aria-labelledby="flows-title">
+    <Room ground="void" className={`${s.room} ${c.hours}`} aria-labelledby="flows-title">
       <div className={`${o.wrap} ${s.head}`}>
         <h2 id="flows-title" className={o.headline}>
           Watch the work move between your tools

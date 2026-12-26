@@ -14,7 +14,6 @@ import type {
   Tone,
   Visual,
 } from "@/content/commercial/chapters/types";
-import { Plate, PlateDefs } from "./Plate";
 import { townPlan } from "./plan";
 import s from "./drawings.module.css";
 
@@ -22,8 +21,8 @@ import s from "./drawings.module.css";
  * The chapters' drawings, one per kind (content/commercial/chapters/types.ts).
  * Each is one piece of printed matter: a timetable, a proof, a house rule, a
  * page with notes in its margin, a line plan, a town plan, a scene from a
- * play, a question and its answers, a page of an account book, a stack of
- * glass. Server components: every word is in the HTML and always visible.
+ * play, a question and its answers, a page of an account book, a
+ * register of systems. Server components: every word is in the HTML and always visible.
  * What plays once, when InView marks the drawing data-in, is only the hand:
  * the line that is traveled, the pencil, the tick, the ring. `--i` is an
  * element's place in that order.
@@ -31,7 +30,7 @@ import s from "./drawings.module.css";
 
 const at = (i: number, more?: Record<string, string | number>) => ({ "--i": i, ...more }) as CSSProperties;
 
-export function Drawing({ visual, id }: { visual: Visual; id: string }) {
+export function Drawing({ visual }: { visual: Visual }) {
   switch (visual.type) {
     case "journey":
       return <Journey {...visual} />;
@@ -52,7 +51,7 @@ export function Drawing({ visual, id }: { visual: Visual; id: string }) {
     case "ledger":
       return <Ledger {...visual} />;
     case "layers":
-      return <Layers {...visual} id={id} />;
+      return <Layers {...visual} />;
   }
 }
 
@@ -218,7 +217,7 @@ function Route({ title, labels, sources, decision, outcomes }: RouteVisual) {
           })}
         </svg>
         <div className={s.from}>
-          <p className={s.head}>{heads[0]}</p>
+          {heads[0] ? <p className={s.head}>{heads[0]}</p> : <span className={s.head} />}
           <ul role="list">
             {sources.map((x, i) => (
               <li key={x} style={at(i, { "--y": `${row(i, sources.length)}%` })}>
@@ -228,12 +227,12 @@ function Route({ title, labels, sources, decision, outcomes }: RouteVisual) {
           </ul>
         </div>
         <div className={s.through}>
-          <p className={s.head}>{heads[1]}</p>
+          {heads[1] ? <p className={s.head}>{heads[1]}</p> : <span className={s.head} />}
           <p className={s.hub}>{decision.label}</p>
           {decision.line && <p className={s.hubLine}>{decision.line}</p>}
         </div>
         <div className={s.to}>
-          <p className={s.head}>{heads[2]}</p>
+          {heads[2] ? <p className={s.head}>{heads[2]}</p> : <span className={s.head} />}
           <ul role="list">
             {outcomes.map((o, i) => (
               <li key={o.label} data-tone={o.tone ?? "info"} style={at(i, { "--y": `${row(i, outcomes.length)}%` })}>
@@ -396,23 +395,17 @@ function Ledger({ title, columns, rows, result }: LedgerVisual) {
   );
 }
 
-/* ---- layers: plates of clear glass, one over the other ----------------------- */
-function Layers({ title, layers, id }: LayersVisual & { id: string }) {
+/* ---- layers: a register of systems, each on its own rule --------------------- */
+function Layers({ title, layers }: LayersVisual) {
   return (
     <div className={s.layers}>
       {title && <p className={s.of}>{title}</p>}
-      <PlateDefs id={id} />
-      <ol role="list" style={at(0, { "--n": layers.length })}>
+      <ol role="list">
         {layers.map((l, i) => (
-          <li key={l.name} style={at(i, { zIndex: layers.length - i })}>
-            <Plate id={id} className={s.plate} light={s.light} />
-            <div className={s.layer}>
-              <p className={s.layerName}>
-                {l.name}
-                {l.tag && <span className={s.word}> {l.tag}</span>}
-              </p>
-              <p className={s.remark}>{l.line}</p>
-            </div>
+          <li key={l.name} style={at(i)}>
+            <p className={s.layerName}>{l.name}</p>
+            <p className={s.remark}>{l.line}</p>
+            {l.tag && <p className={s.word}>{l.tag}</p>}
           </li>
         ))}
       </ol>

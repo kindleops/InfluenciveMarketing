@@ -16,7 +16,7 @@ export const combosA: ComboPage[] = [
     primaryQuery: "law firm seo",
     updated: "2026-12-17",
     lead:
-      "People facing a legal problem read before they call, often late at night and several firms deep. Law firm SEO puts the firm’s own lawyers, explaining how a matter really runs in your state, in front of that reading.",
+      "People facing a legal problem read before they call, often late at night and several firms deep. Law firm SEO puts the firm’s own lawyers, explaining how a matter really runs in your state, in front of people still deciding whom to call.",
     angle: [
       "Legal search is split by practice. Personal injury terms are among the most contested anywhere, organic and paid, and the first page is crowded with national directories such as Justia, FindLaw, Avvo and Super Lawyers. Family law, estate planning and criminal defense are searched as questions about a situation: how custody is decided in Pennsylvania, what happens at an arraignment in Cook County. A national directory can define the terms, but it cannot explain how a particular county’s courts handle a matter, which judges’ standing orders apply or which forms get filed. A licensed lawyer in that county can, and those pages are the ones a firm can win.",
       "Every page on a firm’s site is also lawyer advertising. ABA Model Rule 7.1 bars false or misleading statements about a lawyer’s services, Rule 7.2 forbids implying certification as a specialist unless an approved body has certified the lawyer and is named, and many states go further on testimonials, past results and words like “expert”. Some, Florida and Texas among them, run formal review or filing programs for advertising. Search engines add their own standard: legal topics are treated as “Your Money or Your Life” content, where a named, credentialed author and a stated jurisdiction carry real weight.",
@@ -174,7 +174,7 @@ export const combosA: ComboPage[] = [
     primaryQuery: "real estate seo",
     updated: "2026-12-24",
     lead:
-      "Zillow, Realtor.com, Redfin and Homes.com own most searches for homes for sale in a city. A brokerage’s site earns its search traffic elsewhere: in neighborhoods its agents know, from sellers and from people looking for an agent by name.",
+      "Zillow, Realtor.com, Redfin and Homes.com own most searches for homes for sale in a city. A brokerage’s site earns its search traffic in neighborhoods its agents know, from sellers and from people looking for an agent by name.",
     angle: [
       "Listing data is the same everywhere. Through IDX, every participating broker in an MLS can display the same listings with the same photos and remarks, and the portals display them with far more authority. Ranking a brokerage’s listing pages against the portals for broad city searches rarely works, and filling the index with thousands of thin, short-lived listing URLs can drag down the pages that might. What the portals cannot copy is what the brokerage’s agents know: how a neighborhood’s housing stock and lots differ street to street, which subdivisions carry HOA rules, how a commute actually runs, what recent sales say about pricing.",
       "Writing about places brings fair housing law into the copy. The Fair Housing Act prohibits statements indicating a preference based on race, color, religion, sex, disability, familial status or national origin, and words that describe who lives somewhere or who a home suits can read as steering. Community pages describe homes, streets, amenities and commutes in objective terms, and send readers to official sources such as district boundary maps for schools.",
@@ -253,7 +253,7 @@ export const combosA: ComboPage[] = [
     primaryQuery: "multi-location seo",
     updated: "2026-12-17",
     lead:
-      "A brand with dozens of locations is searched one location at a time. The website has to give each of them a page worth ranking, built from data the business already keeps, and keep those pages right as sites open, close and change hands.",
+      "A brand with dozens of locations is searched one location at a time. A multi-location website has to give every site a page worth ranking, built from data the business already keeps, and keep those pages right as locations open, close and change hands.",
     angle: [
       "The location page is a template problem. One design renders every page, so the decisions that make them rank are made once: which fields come from the location database, which content each manager or regional lead adds, how services offered at that site are listed, how the page links to its city and state index. When the template only swaps a city name into the same paragraphs, search engines index a few pages and ignore the rest as near-duplicates.",
       "The store locator is often the weak point. Many are a map and a search box drawn in JavaScript, with no plain links a crawler can follow, so location pages exist without being found. A locator that also renders state and city pages in HTML gives every location a path from the home page.",
@@ -332,7 +332,7 @@ export const combosA: ComboPage[] = [
     primaryQuery: "real estate ppc",
     updated: "2026-12-24",
     lead:
-      "Real estate ads run under housing rules that remove most of the targeting other advertisers rely on. What is left to work with is the place, the offer, the creative and what the brokerage’s CRM says happened after the click.",
+      "Real estate ads run under housing rules that remove most of the targeting other advertisers rely on. An advertiser still has the place, the offer, the creative and what the brokerage’s CRM says happened after the click.",
     angle: [
       "Housing is a special ad category on both major platforms. On Meta, ads for listings, rentals, mortgages and other housing services must be declared under the Housing category, which removes age, gender and ZIP code targeting, sets a minimum radius of fifteen miles around a location, limits detailed targeting and excludes lookalike audiences. Google’s personalized advertising policy for housing in the United States and Canada likewise bars targeting by age, gender, parental status, marital status or ZIP code. Copy and images fall under the Fair Housing Act, so an ad cannot say or show who a home is for.",
       "Buyer and seller leads behave differently. Searches for homes for sale arrive in volume, months or years before a move, and compete with the portals. Seller searches, for a home’s value or a listing agent, are fewer and worth more. Running them as separate campaigns, with separate budgets and follow-up, stops cheap buyer form fills from absorbing the seller budget.",

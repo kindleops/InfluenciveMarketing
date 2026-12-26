@@ -8,7 +8,7 @@ export const seoAnswers: AnswerPage[] = [
     topic: "SEO",
     metaTitle: "How Much Does SEO Cost? What Sets the Price",
     metaDescription:
-      "SEO costs what it takes to close the gap between your site and the ones already ranking. What drives the price, how firms bill, and how to set a budget.",
+      "Contested searches, the state of your site and the content it needs set the price of SEO. How firms bill for the work, and how to set a budget of your own.",
     primaryQuery: "how much does seo cost",
     secondaryQueries: [
       "how much does seo cost per month",
@@ -17,8 +17,10 @@ export const seoAnswers: AnswerPage[] = [
       "how much do marketing agencies charge for seo",
     ],
     updated: "2026-09-30",
+    inShort:
+      "It rises with how contested your searches are, how much repair the site needs and how much content you must publish. Ongoing work is usually a monthly retainer.",
     shortAnswer:
-      "SEO costs whatever it takes to close the gap between your site and the sites already ranking for the searches you want, so there is no single honest price. The cost depends on how competitive those searches are, how much technical repair your site needs, how much new content you have to publish, and whether the work is done in-house, by a freelancer, or by an agency on a monthly retainer.",
+      "Competition for the searches you want drives the price of SEO, along with the technical repair your site needs and the new content you have to publish. It also matters who does the work: someone in-house, a freelancer, or an agency on a monthly retainer. Set the budget from what a new customer is worth to you, then work out how many you need to break even.",
     keyPoints: [
       "Scope sets the price: competition, technical debt and content volume matter more than any rate card.",
       "Ongoing SEO is usually billed as a monthly retainer; audits and migrations are usually quoted as fixed projects.",
@@ -63,7 +65,7 @@ export const seoAnswers: AnswerPage[] = [
         body: [
           "Work backwards from customer value instead of forwards from a quote. Take a firm whose average new client is worth $8,000 in gross profit in the first year. If an SEO program costs $5,000 a month, or $60,000 a year, it breaks even at a little under eight new clients from organic search over that year.",
           "Then test whether that is realistic. If one in fifty organic visitors inquires and one in four inquiries becomes a client, eight clients need about 1,600 additional qualified visits across the year. If the searches you can win don’t carry that much demand, the budget is wrong, or SEO is the wrong channel for now.",
-          "Allow for the lag. The first months are mostly spent on fixes and publishing, so judge the investment over a year or more, not a quarter.",
+          "Allow for the lag. The first months are mostly spent on fixes and publishing, so judge the investment over a year or more.",
         ],
       },
     ],
@@ -106,6 +108,8 @@ export const seoAnswers: AnswerPage[] = [
       "how long does seo take to rank",
     ],
     updated: "2026-12-24",
+    inShort:
+      "Several months for meaningful results, and often a year or more for the full effect. Technical fixes on an established site can show within weeks.",
     shortAnswer:
       "SEO usually takes several months to produce meaningful results, and often a year or more to reach its full effect. How long it takes depends on where your site starts: an established site fixing technical problems can see movement within weeks of Google recrawling it, while a new domain competing for crowded searches needs time to publish depth, earn links and build the trust that lets pages rank.",
     keyPoints: [
@@ -132,7 +136,7 @@ export const seoAnswers: AnswerPage[] = [
       {
         heading: "What does a realistic timeline look like?",
         body: [
-          "The sequence below is illustrative, for an established site with some existing traffic. Treat it as the order things tend to happen, not a schedule anyone can promise.",
+          "The sequence below is illustrative, for an established site with some existing traffic. Treat it as the order things tend to happen, since nobody can promise a schedule.",
         ],
         table: {
           caption: "An illustrative SEO timeline for an established site",
@@ -165,7 +169,7 @@ export const seoAnswers: AnswerPage[] = [
       },
       {
         q: "How long does SEO take to rank a new page?",
-        a: "On an established site, a new page often gets indexed quickly but drifts for a while before its position steadies. On a new site, or for a crowded search, it can take many months. Judge a page after it has had time to settle, not in its first week.",
+        a: "On an established site, a new page often gets indexed quickly but drifts for a while before its position steadies. On a new site, or for a crowded search, it can take many months. Judge a page after it has had time to settle; the first week says little.",
       },
       {
         q: "Why do rankings jump around in the first few months?",
@@ -195,8 +199,10 @@ export const seoAnswers: AnswerPage[] = [
       "why is seo important for business",
     ],
     updated: "2026-12-24",
+    inShort:
+      "It pays where people search for what you sell, a customer is worth enough to fund months of work, and you can wait. If you need leads this month, it isn’t yet.",
     shortAnswer:
-      "SEO is worth it when people already search for what you sell, a new customer is worth enough to fund months of upfront work, and you can wait for results to compound. It usually isn’t worth it yet when search demand is tiny, when you need leads this month, or when thin margins can’t carry a slow payback. AI answers have changed which searches send clicks, not whether search matters.",
+      "Three conditions decide it: people already search for what you sell, a new customer is worth enough to fund months of upfront work, and you can wait for results to compound. SEO usually isn’t worth it yet when search demand is tiny, when you need leads this month, or when thin margins can’t carry a slow payback. AI answers absorb simple factual questions, while commercial and local searches still send clicks.",
     keyPoints: [
       "Whether SEO pays depends on search demand, customer value and how long you can wait.",
       "Organic traffic keeps arriving after the work is done; paid clicks stop when spending stops.",
@@ -227,7 +233,7 @@ export const seoAnswers: AnswerPage[] = [
         body: [
           "Yes, with a different shape. Google’s AI Overviews and assistants like ChatGPT now answer many simple informational questions directly, so fewer of those searches end in a click. Searches where someone wants to compare, buy, book or hire still lead people to websites.",
           "AI answers also draw on pages that are crawlable, clear and well regarded, which is what SEO has always built. Ranking well and explaining things plainly both help, though an AI answer can also cite pages that don’t rank at the top for the same search.",
-          "The practical change is in what you measure. Track inquiries and sales from organic search, not total traffic, because the informational clicks that are disappearing were rarely the ones that paid.",
+          "The practical change is in what you measure. Track inquiries and sales from organic search and give less weight to total traffic, because the informational clicks that are disappearing were rarely the ones that paid.",
         ],
       },
       {
@@ -235,7 +241,7 @@ export const seoAnswers: AnswerPage[] = [
         body: ["A short piece of homework gives you a better answer than any general rule."],
         list: [
           "Check demand: use Google’s Keyword Planner and your Search Console data to see what people search and how often.",
-          "Value a customer: gross profit over a realistic lifetime, not the first order.",
+          "Value a customer: gross profit over a realistic lifetime, beyond the first order.",
           "Test conversion: a small paid search test shows whether those searchers actually buy from you.",
           "Estimate payback: how many organic customers per year cover the cost, and how long it takes to get there.",
           "Decide the horizon: commit for at least a year, or don’t start.",
@@ -277,12 +283,14 @@ export const seoAnswers: AnswerPage[] = [
     primaryQuery: "what does an seo agency do",
     secondaryQueries: ["what does an seo company do", "what does an seo specialist do"],
     updated: "2026-09-30",
+    inShort:
+      "It fixes technical problems, researches what buyers search, produces content, earns links and reports on traffic and leads, so your site appears more often in search.",
     shortAnswer:
-      "An SEO agency improves how often and how prominently your website appears in organic search results for the searches your customers make. In practice that means auditing and fixing technical problems, researching what buyers search, planning and producing content, improving pages that already rank, earning links and mentions, and reporting on traffic and leads. How much of that a given agency actually does varies widely, so check the scope before signing.",
+      "An SEO agency audits and fixes technical problems, researches what buyers search, plans and produces content, improves pages that already rank, earns links and mentions, and reports on traffic and leads. The aim is for your website to appear more often, and more prominently, in the organic results your customers see. How much of that a given agency actually does varies widely, so check the scope before signing.",
     keyPoints: [
       "The core work is technical fixes, keyword research, content, on-page changes, links and reporting.",
       "A specialist is one person; an agency combines strategy, technical, editorial and outreach roles.",
-      "Good agencies report on inquiries and revenue from organic search, not rankings alone.",
+      "Good agencies report on inquiries and revenue from organic search as well as rankings.",
       "No agency controls Google’s results, so promises of specific positions are a red flag.",
       "You still supply subject knowledge, approvals and access to your developers or CMS.",
     ],
@@ -321,7 +329,7 @@ export const seoAnswers: AnswerPage[] = [
       {
         heading: "What does a good first quarter look like?",
         body: [
-          "You should see decisions and shipped work early, not just a long audit. By the end of the first quarter, most of this should be done.",
+          "You should see decisions and shipped work early, alongside any long audit. By the end of the first quarter, most of this should be done.",
           "If three months pass with only reports and no changes live on the site, raise it. The value of SEO comes from what gets published and fixed.",
         ],
         list: [
@@ -368,6 +376,8 @@ export const seoAnswers: AnswerPage[] = [
     primaryQuery: "can i do seo myself",
     secondaryQueries: ["how to do seo yourself", "can i do seo on my own", "can i do search engine optimization myself"],
     updated: "2026-12-24",
+    inShort:
+      "Yes, on a small site in a modest market. It gets harder when the site is large, the searches are crowded or a migration is involved.",
     shortAnswer:
       "Yes, you can do SEO yourself, and for a small local business or a new site in a modest market the fundamentals are learnable: a site Google can crawl, pages that answer what customers search, a complete Google Business Profile and a steady stream of reviews. Doing it alone gets harder when the site is large, the searches are crowded, a migration is involved, or your hours are worth more than the cost of help.",
     keyPoints: [
@@ -386,7 +396,7 @@ export const seoAnswers: AnswerPage[] = [
         list: [
           "Verify your site in Google Search Console and Bing Webmaster Tools.",
           "Check the Pages report for anything important that isn’t indexed, and find out why.",
-          "List the searches a customer would type, in their words, not your industry’s.",
+          "List the searches a customer would type, in their words, which may differ from your industry’s.",
           "Give each distinct intent its own page, with a clear title and heading that match it.",
           "Link related pages to each other so visitors and crawlers can move between them.",
           "If you serve a local area, complete your Google Business Profile and ask every customer for a review. Google doesn’t allow asking only the happy ones.",
@@ -416,7 +426,7 @@ export const seoAnswers: AnswerPage[] = [
         heading: "What does doing SEO yourself really cost?",
         body: [
           "The software is cheap; the time is not. Take an owner who bills $150 an hour and spends five hours a week on SEO. Over a year that is roughly 260 hours, or about $39,000 of time that could have gone to paying work.",
-          "That can still be the right call if you enjoy it and the market is small. But compare it honestly with the cost of help, and remember that time spent learning by trial and error is part of the bill.",
+          "That can still be the right call if you enjoy it and the market is small. But compare it with the cost of help, and remember that time spent learning by trial and error is part of the bill.",
         ],
       },
     ],
@@ -450,12 +460,14 @@ export const seoAnswers: AnswerPage[] = [
     topic: "SEO",
     metaTitle: "Why Is My Website Not Ranking on Google? Five Causes",
     metaDescription:
-      "Websites usually fail to rank because pages aren’t indexed, miss search intent, lack authority or hit a technical block. How to find which one is yours.",
+      "Missing from the index, off search intent, short on authority or held back by a technical fault: how to find out why your website isn’t ranking on Google.",
     primaryQuery: "why is my website not ranking on google",
     secondaryQueries: ["why is my website not ranking", "how to improve your seo ranking", "how to rank higher on google search"],
     updated: "2026-09-30",
+    inShort:
+      "Google may not have indexed the page. If it has, the page may miss what searchers want, or stronger sites may hold the results. Search Console shows which.",
     shortAnswer:
-      "A website usually isn’t ranking on Google for one of five reasons: Google can’t find or index the pages, the pages don’t match what searchers want, stronger sites already own the results, the site lacks the links and reputation to compete, or a technical or manual problem is holding it back. Google Search Console shows which one applies, so check there before changing anything.",
+      "A page Google hasn’t indexed cannot rank at all, so rule that out first in Google Search Console. If the page is indexed, it may not match what searchers want, stronger sites may already own the results, or your site may lack the links and reputation to compete. A technical or manual problem can also hold it back. Search Console shows which one applies, so check there before changing anything.",
     keyPoints: [
       "Check indexing first; a page Google hasn’t indexed cannot rank at all.",
       "Match the format already ranking, whether that’s a guide, product page, local listing or tool.",
@@ -467,7 +479,7 @@ export const seoAnswers: AnswerPage[] = [
       {
         heading: "How do you diagnose why a site isn’t ranking?",
         body: [
-          "Start from the symptom, not a checklist. What you see in Search Console narrows the cause quickly and stops you fixing things that aren’t broken.",
+          "Start from the symptom you can see. What you see in Search Console narrows the cause quickly and stops you fixing things that aren’t broken.",
         ],
         table: {
           caption: "Ranking symptoms and where to look",
@@ -542,6 +554,8 @@ export const seoAnswers: AnswerPage[] = [
       "how to be on the first page of google search",
     ],
     updated: "2026-09-30",
+    inShort:
+      "Choose searches you can win, publish the best answer to each, make sure Google can index it, and earn links. A local business can get there sooner through the map.",
     shortAnswer:
       "To get on the first page of Google, choose searches you can realistically win, publish the page that best answers each one, make sure Google can crawl and index it, and earn enough links and mentions to be trusted over the pages already there. For a local business, a complete Google Business Profile and a steady flow of reviews can put you in the map results on page one sooner than organic rankings will.",
     keyPoints: [
@@ -588,7 +602,7 @@ export const seoAnswers: AnswerPage[] = [
         heading: "How do you choose searches you can win?",
         body: [
           "If every result for a search is a national brand, a marketplace or a government site, a small site won’t displace them soon. Add a qualifier: a location, a use case, a customer type or a comparison. Those searches are narrower, but the people making them are often closer to buying.",
-          "A good target has results you can honestly beat, clear commercial intent and enough volume to matter. Win a handful of those, and the authority they bring makes the broader terms reachable later.",
+          "A good target has results you can realistically beat, clear commercial intent and enough volume to matter. Win a handful of those, and the authority they bring makes the broader terms reachable later.",
         ],
       },
     ],
@@ -626,8 +640,10 @@ export const seoAnswers: AnswerPage[] = [
     primaryQuery: "what is programmatic seo",
     secondaryQueries: ["does programmatic seo still work", "programmatic seo pages"],
     updated: "2026-09-30",
+    inShort:
+      "Building many search pages from one template and a dataset, each for one variation of a query. It works when every page carries data a searcher needs.",
     shortAnswer:
-      "Programmatic SEO is the practice of generating many search-targeted pages from a template and a structured dataset, so each page answers one variation of a repeating query, such as a service in each city or an integration between two tools. It works when every page carries data or substance a searcher genuinely needs. Pages that only swap a keyword into the same text are treated by Google as thin or spam.",
+      "One template and one structured dataset can produce many search pages, each answering one variation of a repeating query, such as a service in each city or an integration between two tools. That is programmatic SEO, and it works when every page carries data or substance a searcher genuinely needs. Pages that only swap a keyword into the same text are treated by Google as thin or spam.",
     keyPoints: [
       "The model is a template plus a database: one layout, many rows, one page per row.",
       "It suits repeating queries where each variation has a genuinely different answer.",
@@ -644,7 +660,7 @@ export const seoAnswers: AnswerPage[] = [
         list: [
           "Find a query pattern that repeats, like a product for each use case or a service in each area.",
           "Assemble a dataset with real, distinct information for each variation.",
-          "Design a template where the useful parts come from that data, not boilerplate.",
+          "Design a template where the useful parts come from that data and boilerplate stays small.",
           "Set rules for when a row has enough substance to publish, and hold back the rest.",
           "Publish in batches, organized under hub pages that link to each one.",
           "Monitor how many pages get indexed and draw traffic, then prune or improve the laggards.",
@@ -710,8 +726,10 @@ export const seoAnswers: AnswerPage[] = [
     primaryQuery: "does website redesign affect seo",
     secondaryQueries: ["does changing website design affect seo", "does changing your website affect seo", "website redesign seo"],
     updated: "2026-12-24",
+    inShort:
+      "New colors and layout rarely matter. Changed URLs, removed pages or rewritten content can cut traffic sharply unless old addresses are redirected.",
     shortAnswer:
-      "A website redesign can affect SEO significantly, in either direction. Changing only colors, fonts and layout rarely hurts rankings. Changing URLs, removing or merging pages, rewriting content, altering navigation, or moving to a new platform or domain can cause sharp traffic drops unless every old URL is redirected and the content that ranked is kept. Planned carefully, a redesign can also improve rankings.",
+      "Yes, once it goes further than colors, fonts and layout, which rarely hurt rankings. Changing URLs, removing or merging pages, rewriting content, altering navigation, or moving to a new platform or domain can cause sharp traffic drops unless every old URL is redirected and the content that ranked is kept. Planned carefully, a redesign can also improve rankings.",
     keyPoints: [
       "Visual-only changes are low risk; URL, content and structure changes are where rankings move.",
       "Every old URL with a new equivalent needs a permanent 301 redirect to it; pages you drop for good should return a 404 or 410.",
@@ -723,7 +741,7 @@ export const seoAnswers: AnswerPage[] = [
       {
         heading: "Which redesign changes affect SEO?",
         body: [
-          "The risk depends on what changes underneath the design, not how different the site looks. Rate your project against this table before work starts.",
+          "The risk depends on what changes underneath the design. How different the site looks matters far less. Rate your project against this table before work starts.",
         ],
         table: {
           caption: "SEO risk by type of redesign change",
@@ -757,7 +775,7 @@ export const seoAnswers: AnswerPage[] = [
         heading: "Can a redesign improve SEO?",
         body: [
           "Yes. A redesign is a chance to fix what held rankings back: slow templates, a confusing structure, thin pages competing with each other, or important content buried several clicks deep.",
-          "The sites that gain from a redesign usually treat SEO as a requirement from the first wireframe, not a task for launch week. That means agreeing on the page inventory and URL plan before design begins.",
+          "The sites that gain from a redesign usually treat SEO as a requirement from the first wireframe, well before launch week. That means agreeing on the page inventory and URL plan before design begins.",
         ],
       },
     ],
@@ -796,8 +814,10 @@ export const seoAnswers: AnswerPage[] = [
     primaryQuery: "what is technical seo",
     secondaryQueries: ["what is technical seo in simple words", "technical seo checklist"],
     updated: "2026-12-24",
+    inShort:
+      "The work that lets search engines crawl, render, understand and index a website: site structure, page speed, redirects, canonical tags, sitemaps and robots rules.",
     shortAnswer:
-      "Technical SEO is the work that makes a website easy for search engines to crawl, render, understand and index, so its content has a fair chance to rank. In simple words, it’s the plumbing behind the pages. It covers site structure, internal links, page speed, mobile rendering, redirects, canonical tags, structured data, sitemaps and robots rules, rather than the words on the page or the links pointing to it.",
+      "Before a page can rank, search engines have to crawl, render, understand and index it, and technical SEO is the work that makes this easy. In simple words, it’s the plumbing behind the pages. It covers site structure, internal links, page speed, mobile rendering, redirects, canonical tags, structured data, sitemaps and robots rules, while the words on the page and the links pointing to it belong to other work.",
     keyPoints: [
       "Technical SEO decides whether pages can be found and indexed; content decides whether they deserve to rank.",
       "Search Console’s indexing reports are the starting point for any technical review.",

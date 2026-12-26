@@ -1,15 +1,15 @@
+/* A card is as tall as its words: one that is longer than the window runs on past its foot. */
 .body {
   display: grid;
   grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
   gap: 12px;
   padding: 14px;
   min-height: 0;
+  grid-auto-rows: minmax(min-content, 1fr);
 }
 .main,
 .paths {
   padding: 12px 14px;
-  min-height: 0;
-  overflow: hidden;
 }
 .top {
   display: flex;

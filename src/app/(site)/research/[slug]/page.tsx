@@ -67,7 +67,7 @@ export default async function ResearchPage({ params }: Props) {
         meta={[
           FORMAT_LABEL[r.format],
           `${minutes} min read`,
-          <time key="t" dateTime={r.updated}>
+          <time key="t" dateTime={r.published}>
             Published {fmtDate(r.published)}
           </time>,
         ]}

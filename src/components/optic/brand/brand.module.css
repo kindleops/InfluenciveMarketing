@@ -282,8 +282,9 @@
 .spread ol + p {
   margin-top: clamp(1.25rem, 0.9rem + 1.2vw, 2rem);
 }
-.spread .fold > div:last-child > h3:first-child {
-  margin-top: clamp(1.25rem, 0.8rem + 2vw, 2.75rem);
+.spread .fold > div:last-child > div > h3:first-child {
+  /* A smaller heading, on the same first line as its neighbor across the spread. */
+  margin-top: calc(clamp(1.25rem, 0.8rem + 2vw, 2.75rem) + 0.35rem);
 }
 .spread ul {
   gap: 0.6rem;
@@ -506,46 +507,14 @@ div.rest > :global(section) + :global(section) {
     line-height: 1.5;
   }
 
-  /* Names run into their sentences, as in a printed list. */
   div.included {
-    padding-block: 2.5rem 1rem;
-  }
-  div.included > :global(section) h2 {
-    color: var(--ink);
-    font-size: var(--t-title);
-    font-weight: 510;
-    line-height: 1.12;
-    letter-spacing: -0.028em;
-  }
-  div.included > :global(section) ul {
-    display: grid;
-    gap: 0.7rem;
-    margin-top: 0.9rem;
-  }
-  div.included > :global(section) li {
-    display: block;
-    padding: 0;
-    border: 0;
-    font-size: var(--t-small);
-    line-height: 1.46;
-  }
-  div.included > :global(section) :is(h3, p) {
-    display: inline;
-    font-size: inherit;
-    line-height: inherit;
-    letter-spacing: -0.006em;
-  }
-  div.included > :global(section) h3 {
-    font-weight: 560;
-  }
-  div.included > :global(section) h3::after {
-    content: ". ";
+    padding-block: var(--room-tight) 2.5rem;
   }
 
   /* Three headings, one of them open. */
   .spread {
     gap: 0;
-    margin-top: 1.75rem;
+    margin-top: 2.5rem;
   }
   .spread .fold {
     border-top: 1px solid var(--line);
@@ -559,7 +528,7 @@ div.rest > :global(section) + :global(section) {
     font-weight: 510;
     letter-spacing: -0.028em;
   }
-  .spread .fold > div:last-child > :is(ol, h3):first-child {
+  .spread .fold > div:last-child > div > :is(ol, h3):first-child {
     margin-top: 0.9rem;
   }
   .spread ol {
@@ -578,11 +547,12 @@ div.rest > :global(section) + :global(section) {
     gap: 0.35rem;
     margin: 0.35rem 0 1.1rem;
   }
+  /* The same air as on every other service page: the questions are one list, what to read next is another. */
   div.rest {
-    padding-block: 2.5rem 0.75rem;
+    padding-block: var(--room) 2.5rem;
   }
   div.rest > :global(section) + :global(section) {
-    margin-top: 2.5rem;
+    margin-top: var(--room);
   }
   div.rest > :global([id="related"]) h2 {
     margin-bottom: 0.9rem;
@@ -597,10 +567,12 @@ div.rest > :global(section) + :global(section) {
   .spread .fold h2 {
     padding-top: 0;
   }
-  .spread .fold > div:last-child > :is(ol, h3):first-child {
+  .spread .fold > div:last-child > div > :is(ol, h3):first-child {
     margin-top: 0.35rem;
   }
-  div.rest > :global(section) + :global(section),
+  .spread .fold:not([data-open="true"]) > div:last-child {
+    padding-bottom: 0;
+  }
   div.rest > :global([id="related"]) h2 {
     margin-block: 0;
   }

@@ -15,7 +15,7 @@ export const chaptersD: ChapterSet = {
 
   "seo/law-firms": [
     {
-      kicker: "Read at night",
+      kicker: "",
       title: "A parent reads three firms deep before calling",
       body: [
         "Custody, divorce and protective orders are searched as questions about one family’s situation, usually on a phone once the children are asleep. The first results tend to be national directories, and they define the terms well enough: legal custody, physical custody, who the child lives with.",
@@ -35,7 +35,7 @@ export const chaptersD: ChapterSet = {
       },
     },
     {
-      kicker: "Lawyer advertising",
+      kicker: "",
       title: "An attorney bio the ethics lead reads first",
       body: [
         "Every page a firm publishes is lawyer advertising. Rules modeled on ABA Model Rules 7.1 and 7.2 bar misleading statements and any suggestion of specialist certification unless an approved body certified the lawyer and the page names it. Several states add limits of their own on testimonials, descriptions of past results and the word “expert”, and some, Florida and Texas among them, review advertising formally.",
@@ -68,7 +68,7 @@ export const chaptersD: ChapterSet = {
       },
     },
     {
-      kicker: "Counted in intake",
+      kicker: "",
       title: "A signed custody matter, traced without the story",
       body: [
         "The number the firm cares about is signed matters, and it lives in intake rather than a ranking report. So each inquiry reaches the practice management system carrying two facts about search: the channel, and the page the reader first landed on.",
@@ -91,7 +91,7 @@ export const chaptersD: ChapterSet = {
 
   "local-seo/law-firms": [
     {
-      kicker: "Primary category",
+      kicker: "",
       title: "One category tells the map which searches to answer",
       body: [
         "Google’s legal categories are narrow by design. A firm listed only as a law firm is a weak match for a truck accident search, while personal injury attorney as the primary category tells the map exactly which searches the Marietta office should answer.",
@@ -109,7 +109,7 @@ export const chaptersD: ChapterSet = {
       },
     },
     {
-      kicker: "Every public word",
+      kicker: "",
       title: "Bar rules reach the profile, the posts and the name",
       body: [
         "A firm’s Business Profile is lawyer advertising as well. Most states’ conduct rules follow the ABA’s model in banning misleading claims, and many restrict “expert”, “specialist”, testimonials and the way past results are described. Those limits reach profile posts, the services list and even the business name.",
@@ -128,7 +128,7 @@ export const chaptersD: ChapterSet = {
       },
     },
     {
-      kicker: "Reviews, carefully",
+      kicker: "",
       title: "Review requests at closing, replies that confirm nothing",
       body: [
         "Asking clients for a review is generally allowed, as long as every client is asked, not only the happy ones. Offering something in return usually is not, under Google’s policy and under the rules on giving value for a recommendation, so requests go out plainly once a matter closes, and never while a dispute is open.",
@@ -149,7 +149,7 @@ export const chaptersD: ChapterSet = {
 
   "paid-media/law-firms": [
     {
-      kicker: "Clicks and cases",
+      kicker: "",
       title: "Most paid calls to a defense firm are not cases",
       body: [
         "A click on a legal search term is about as expensive as search advertising gets, and most of those clicks never produce a matter. The caller wants a practice the firm doesn’t offer, lives out of state, or is a current client checking on a hearing. Tell an account to win calls and it gets better at buying all of those.",
@@ -171,7 +171,7 @@ export const chaptersD: ChapterSet = {
       },
     },
     {
-      kicker: "Sent back",
+      kicker: "",
       title: "A signed engagement goes back to Google Ads, nothing else",
       body: [
         "From the first ring onward, a paid inquiry carries its click ID: past the conflict check, into the consultation and onto the signed engagement. Only then does anything return to Google Ads, as an offline conversion with four fields: which click, which stage, when it was reached, and a fee value.",
@@ -191,7 +191,7 @@ export const chaptersD: ChapterSet = {
       },
     },
     {
-      kicker: "Platform gates",
+      kicker: "",
       title: "Local Services Ads check the license before any lead",
       body: [
         "Each platform adds a layer to the bar’s rules. Before a firm shows in Local Services Ads, Google checks each lawyer’s state bar license and verifies the owner’s identity, with a business background check for some firms; on Meta, the personal attributes policy forbids an ad that tells a viewer they’ve been arrested or injured.",
@@ -212,7 +212,7 @@ export const chaptersD: ChapterSet = {
 
   "web-design/law-firms": [
     {
-      kicker: "The first form",
+      kicker: "",
       title: "A contact form that waits for the conflict check",
       body: [
         "A prospective client’s first message can cost a firm the other side of the matter: under Rule 1.18, what they disclose has to be protected even if the firm never takes the case. An open text box gathers the whole account before anyone has checked conflicts, occasionally from someone adverse to a current client. ABA Formal Opinion 10-457 dealt with these website inquiries directly.",
@@ -230,7 +230,7 @@ export const chaptersD: ChapterSet = {
       },
     },
     {
-      kicker: "Into intake",
+      kicker: "",
       title: "Inquiries reach intake, never a shared mailbox",
       body: [
         "When inquiries arrive in a mailbox anyone in the office can open, confidential details travel further than they should and replies come slower. Here every route in, the English and Spanish forms and the evening chat, feeds the intake system, which runs conflicts before anyone asks about the facts.",
@@ -250,7 +250,7 @@ export const chaptersD: ChapterSet = {
       },
     },
     {
-      kicker: "Rules in templates",
+      kicker: "",
       title: "Required statements that every new page inherits",
       body: [
         "Every state where Ivelstone’s lawyers hold a license limits what the firm’s site may say, and the rules change. Until June 2026 New York wanted the words “Attorney Advertising” on the home page. Now it wants the name and contact details of a lawyer or firm responsible for the content. Other states limit testimonials, or the words “expert” and “specialist.”",
@@ -275,7 +275,7 @@ export const chaptersD: ChapterSet = {
 
   "social-media/law-firms": [
     {
-      kicker: "One question",
+      kicker: "",
       title: "A one-minute answer remembered weeks later",
       body: [
         "Long before anyone phones a lawyer, they have often watched one on Instagram, TikTok, YouTube or LinkedIn answer a question they felt awkward asking. The posts that hold attention pick one narrow question and settle it in plain words, with a lawyer speaking to camera.",
@@ -295,7 +295,7 @@ export const chaptersD: ChapterSet = {
       },
     },
     {
-      kicker: "The paper trail",
+      kicker: "",
       title: "Every post approved, labeled and kept on file",
       body: [
         "Once a post promotes a lawyer’s services, the state’s conduct rules treat it as advertising. In the ABA’s model, which most states follow in some form, it may not mislead, and results shown so they raise unjustified expectations count as misleading; it may not claim a specialty without an approved certification; and it must name a lawyer or firm as responsible.",
@@ -316,7 +316,7 @@ export const chaptersD: ChapterSet = {
       },
     },
     {
-      kicker: "In the comments",
+      kicker: "",
       title: "Comment rules written with the responsible partner",
       body: [
         "The comments carry more risk than the posts. A viewer asking under a video whether their firing was legal is asking for advice in public, and a specific reply can look like the start of a lawyer-client relationship, with no conflict check run. Replies stay general and point to private intake.",
@@ -352,7 +352,7 @@ export const chaptersD: ChapterSet = {
 
   "ai-automation/law-firms": [
     {
-      kicker: "Before any prompt",
+      kicker: "",
       title: "Where a client’s facts go before a model sees them",
       body: [
         "Bringing in a vendor doesn’t suspend the firm’s duty to protect what clients tell it. So before any client fact goes near a language model, someone gets written answers: where the data travels, whether the provider stores it or trains on it, and which of the vendor’s staff could see it.",
@@ -371,7 +371,7 @@ export const chaptersD: ChapterSet = {
       },
     },
     {
-      kicker: "Facts, not advice",
+      kicker: "",
       title: "An intake assistant that books, and never assesses",
       body: [
         "In a law practice a confident mistake costs real money. A model that makes up a citation, gets a deadline wrong or tells a caller their claim looks strong exposes the firm to risks nobody signed off on. The first automations therefore carry information and draft routine documents that a lawyer signs.",
@@ -389,7 +389,7 @@ export const chaptersD: ChapterSet = {
       },
     },
     {
-      kicker: "Written once",
+      kicker: "",
       title: "One intake record, every system kept in step",
       body: [
         "A matter lives in pieces. Intake notes, the practice management system, the document store, e-signature and billing each keep a slice of it, and staff retype the same names and dates into several. Connecting those systems carefully often saves more hours than any model does.",
@@ -414,7 +414,7 @@ export const chaptersD: ChapterSet = {
 
   "seo/home-services": [
     {
-      kicker: "The map pack",
+      kicker: "",
       title: "A burst pipe search is settled above the website",
       body: [
         "Search “near me”, or a service and a town, and the first thing on the screen is usually a short list of businesses pinned to a map. Which plumbers make that list depends on the Google Business Profile: a primary category that fits, the full list of services, a truthful service area, and hours that match when the phones are staffed.",
@@ -432,7 +432,7 @@ export const chaptersD: ChapterSet = {
       },
     },
     {
-      kicker: "One address",
+      kicker: "",
       title: "Map reach fades with every mile from the shop",
       body: [
         "A plumbing company works across several towns from one address, and its map visibility weakens with distance from that address. Streets near the shop are won on the profile. Towns further out need pages of their own with real local substance: permit quirks, the age of the houses, the problems that keep coming up, and jobs finished nearby.",
@@ -452,7 +452,7 @@ export const chaptersD: ChapterSet = {
       },
     },
     {
-      kicker: "Same number everywhere",
+      kicker: "",
       title: "Call tracking that keeps every listing consistent",
       body: [
         "Local rankings lean on the name, address and phone number matching wherever the business is listed, and tracking numbers pasted carelessly onto directories break that match. Where the Business Profile does carry a tracking number, it has to be one the business controls, and the main line stays listed as an additional phone, so the profile still agrees with every citation.",
@@ -476,7 +476,7 @@ export const chaptersD: ChapterSet = {
 
   "local-seo/home-services": [
     {
-      kicker: "Hidden base",
+      kicker: "",
       title: "A service-area profile set up the way Google expects",
       body: [
         "Foundation crews drive to the house, and no customer ever visits the shop. For a business like that, Google’s guidelines call for the address to be hidden and a service area set instead; a home address left visible also tells strangers where the owner lives.",
@@ -495,7 +495,7 @@ export const chaptersD: ChapterSet = {
       },
     },
     {
-      kicker: "Proof by town",
+      kicker: "",
       title: "A finished pier job becomes a distant town’s proof",
       body: [
         "Beyond the listing’s reach, towns are won with write-ups of real jobs. With the homeowner’s permission, a notable job becomes a page filed under its town: the scope, the materials, what turned up once the soil was dug back from the wall, and the crew’s own photos.",
@@ -515,7 +515,7 @@ export const chaptersD: ChapterSet = {
       },
     },
     {
-      kicker: "One sheet",
+      kicker: "",
       title: "Map, pages and Local Services Ads read town by town",
       body: [
         "Ads and unpaid listings appear on the same results page, so one plan covers both. In trades where Google offers Local Services Ads, those units appear above the map, charge per lead and lean on reviews and responsiveness; a well-kept profile and fast replies help the ads and the map alike.",
@@ -524,12 +524,12 @@ export const chaptersD: ChapterSet = {
       visual: {
         type: "route",
         title: "Booked jobs by town · where budget goes",
-        labels: ["Booked from", "Read on", "Ad budget"],
+        labels: ["", "", "Ad budget"],
         sources: ["Map results", "Project pages", "Local Services Ads"],
         decision: { label: "One sheet by town", line: "Booked jobs, side by side" },
         outcomes: [
-          { label: "Strong towns", line: "Unpaid reach strong, ads trimmed", tone: "good", tag: "Trimmed" },
-          { label: "Thin towns", line: "Unpaid reach thin, ads kept", tone: "hold", tag: "Kept" },
+          { label: "Strong towns", line: "Unpaid reach is strong there", tone: "hold", tag: "Trimmed" },
+          { label: "Thin towns", line: "Unpaid reach is still thin", tone: "good", tag: "Kept" },
           { label: "New towns", line: "Project pages written first", tone: "info", tag: "Next" },
         ],
       },
@@ -538,7 +538,7 @@ export const chaptersD: ChapterSet = {
 
   "paid-media/home-services": [
     {
-      kicker: "Before ads run",
+      kicker: "",
       title: "Local Services Ads screen the company before any lead",
       body: [
         "Few categories offer as many ad formats as home services. Where Google runs Local Services Ads, those badged units at the top bill by the lead, and Google usually checks background, license and insurance before they run. Ordinary search ads bill by the click and leave keywords, hours and landing pages under the company’s control.",
@@ -557,7 +557,7 @@ export const chaptersD: ChapterSet = {
       },
     },
     {
-      kicker: "After the click",
+      kicker: "",
       title: "Paid calls lost to voicemail at five o’clock",
       body: [
         "Plenty of home services ad spend is wasted after the click has been paid for. A phone that rings out, a callback that comes an hour late or a full voicemail box sends the lead to a competitor, and the account gets the blame.",
@@ -575,7 +575,7 @@ export const chaptersD: ChapterSet = {
       },
     },
     {
-      kicker: "Where jobs pay",
+      kicker: "",
       title: "A service radius drawn around the profitable towns",
       body: [
         "A repair call forty minutes away can cost more in drive time than it earns, while a system replacement in the same town may well be worth the trip. Radiuses are drawn around the towns where each kind of job pays, and repair and replacement run as separate campaigns with their own budgets, bids and pages.",
@@ -598,7 +598,7 @@ export const chaptersD: ChapterSet = {
 
   "web-design/home-services": [
     {
-      kicker: "Judged in seconds",
+      kicker: "",
       title: "A homeowner with a leak picks from three sites",
       body: [
         "Water is coming through the ceiling, and the homeowner is flicking between two or three roofers’ sites on a phone. In a few seconds each site has to show that it does roofs in their town, offer a number to tap, prove it is licensed and insured, show photos of its own jobs and give a price range or a straight route to one.",
@@ -618,7 +618,7 @@ export const chaptersD: ChapterSet = {
       },
     },
     {
-      kicker: "License in view",
+      kicker: "",
       title: "Licensing rules reach every page of a contractor site",
       body: [
         "In California, a contractor’s advertising must carry its license number, and the state’s contractors board counts a website or an online listing as an advertisement. Florida, among other states, has comparable rules for licensed trades. Darrowfield’s number lives in the site template, so no page can go without it.",
@@ -637,7 +637,7 @@ export const chaptersD: ChapterSet = {
       },
     },
     {
-      kicker: "Towns with work",
+      kicker: "",
       title: "Town pages only where the crews have roofs to show",
       body: [
         "What a contractor’s site is built around decides what work it brings in. Every job the company wants more of, from re-roofs to storm repairs, gutters and skylights, gets a page. A town gets one only when crews work there and have finished roofs, permit notes and neighbors’ reviews to show.",
@@ -660,7 +660,7 @@ export const chaptersD: ChapterSet = {
 
   "social-media/home-services": [
     {
-      kicker: "Down the street",
+      kicker: "",
       title: "Finished porches posted where the neighbors already talk",
       body: [
         "When a porch needs painting, the homeowner asks the neighborhood group, scrolls the painter’s photos for signs of careful work, and watches how the company talks to people. The post that persuades is the job: a before-and-after on a familiar street, a crew scraping and priming properly, the owner saying why prep is in the price.",
@@ -680,7 +680,7 @@ export const chaptersD: ChapterSet = {
       },
     },
     {
-      kicker: "No reward",
+      kicker: "",
       title: "A review request with nothing offered in return",
       body: [
         "Reviews and customer posts are the FTC’s business. Its 2024 rule bans fake reviews and any reward that depends on a review being positive, and a customer who posts after getting a discount or a gift is an endorser, so the connection must be disclosed. Google’s policy is stricter still: no incentives for reviews of any kind.",
@@ -706,7 +706,7 @@ export const chaptersD: ChapterSet = {
       },
     },
     {
-      kicker: "On camera",
+      kicker: "",
       title: "A shot list that films old paint the safe way",
       body: [
         "Painters in the neighborhood judge the work on camera as much as the caption. In a home built before 1978, work that disturbs old paint is covered by the EPA’s Renovation, Repair and Painting rule and done by a certified firm, and footage of power sanding old siding with no dust collection shows exactly what those rules forbid.",
@@ -742,7 +742,7 @@ export const chaptersD: ChapterSet = {
 
   "ai-automation/home-services": [
     {
-      kicker: "Platform limits",
+      kicker: "",
       title: "Booking depends on what the field service API exposes",
       body: [
         "Whatever an assistant can do is set by the field service platform underneath, whether that is ServiceTitan, Housecall Pro or Jobber. If it can see real openings, job types and the service area, it books jobs; if it can’t, it only takes messages.",
@@ -762,7 +762,7 @@ export const chaptersD: ChapterSet = {
       },
     },
     {
-      kicker: "Safety first",
+      kicker: "",
       title: "Emergency calls get a fixed script and a person",
       body: [
         "An electrician’s phone line gets calls most businesses never do. Someone who smells burning, sees sparks or has water near the panel needs the right instruction and a human being, not a menu of time slots.",
@@ -781,7 +781,7 @@ export const chaptersD: ChapterSet = {
       },
     },
     {
-      kicker: "The price question",
+      kicker: "",
       title: "The assistant explains pricing and never quotes",
       body: [
         "Callers always ask about cost. If the assistant names a figure, the electrician arrives to a promise they must either keep or dispute at the door.",

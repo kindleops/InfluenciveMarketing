@@ -333,21 +333,43 @@
 }
 
 @media (min-width: 60em) {
-  .scene {
+  /* The hand on it stands in the town's own column, under what is said. */
+  .world {
+    display: grid;
     grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
     row-gap: clamp(1.25rem, 3svh, 2.25rem);
   }
+  .scene {
+    display: contents;
+  }
   .told {
     grid-area: 1 / 1;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    gap: 1.25rem;
-    padding-block: 0.35rem 0.5rem;
+    padding-block: 0.35rem 9rem;
     z-index: 1;
   }
-  .tell {
+  .tells {
+    margin-top: clamp(1.5rem, 4.4svh, 3rem);
+  }
+  .clock {
+    font-size: clamp(4.5rem, 1rem + 9.4vw, 10.5rem);
+  }
+  .tell p {
+    margin-top: 0.85rem;
+    max-width: 23em;
+    font-size: var(--t-lede);
+    line-height: 1.46;
+  }
+  .way {
+    grid-area: 1 / 1;
     align-self: end;
+    justify-content: flex-start;
+    margin-top: 0;
+    padding-bottom: 0.5rem;
+    z-index: 2;
+    pointer-events: none;
+  }
+  .way > * {
+    pointer-events: auto;
   }
   .town {
     grid-area: 1 / 2;
@@ -374,7 +396,30 @@
     gap: 1rem;
   }
   .clock {
-    font-size: clamp(4.25rem, 19vw, 8rem);
+    font-size: clamp(3.5rem, 14.4vw, 8rem);
+  }
+}
+/* What a person has to press never needs a line of its own, so no step leaves a hole for it: beside the keys on a wide screen, beside the hour on a phone. */
+@media (min-width: 80em) {
+  .told {
+    position: relative;
+  }
+  .tell button {
+    position: absolute;
+    bottom: 4.6rem;
+    left: 11.5rem;
+    margin: 0;
+  }
+}
+@media (min-width: 23em) and (max-width: 59.9375em) {
+  .told {
+    position: relative;
+  }
+  .tell button {
+    position: absolute;
+    top: 0.2rem;
+    right: 0;
+    margin: 0;
   }
 }
 @media (max-width: 43.6875em) {

@@ -56,17 +56,18 @@
   padding: 0.5rem 0 clamp(2.5rem, 4vw, 4rem);
   background: radial-gradient(64% 86% at 50% 46%, #fff 26%, rgb(255 255 255 / 0) 92%);
 }
-/* The strips are as long as the table: their ends lie past its edges. */
+/* Every strip is squared to the page: the film runs off the table at both ends, its frames and its print keep to the text's own edges. */
 .sheet {
-  width: calc(100% + 1.5rem);
-  margin-inline: -0.75rem;
+  --film-end: max(var(--edge), (100vw - var(--wide)) / 2);
+  --cut: clamp(6px, 0.55vw, 9px);
+  --row: clamp(12px, 1.3vw, 20px);
 }
 .legend {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 8px 24px;
-  margin: 0 calc(max(var(--edge), (100vw - var(--wide)) / 2) + 0.75rem) 1rem;
+  margin: 0 var(--film-end) 1rem;
   font-size: 0.9375rem;
   color: var(--ink-2);
 }
@@ -83,25 +84,17 @@
 .strips {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  row-gap: clamp(12px, 1.3vw, 20px);
+  gap: var(--row);
 }
 .half {
   min-width: 0;
 }
-/* Two setups make one strip of six; no two strips are laid down quite straight. */
-.half:nth-child(4n + 1),
-.half:nth-child(4n + 2) {
-  translate: 0.35% 0;
-}
-.half:nth-child(4n + 3),
-.half:nth-child(4n) {
-  translate: -0.35% 0;
-}
+/* A strip to a setup, three frames on it, with the same bare film on either side of every cut. */
 .half button {
   position: relative;
   display: block;
   width: 100%;
-  padding: 0 0 0 clamp(4px, 0.5vw, 8px);
+  padding: 0 var(--film-in) 0 var(--film-end);
   border: 0;
   background: var(--film);
   color: var(--num);
@@ -109,24 +102,17 @@
   cursor: pointer;
   box-shadow: 0 14px 30px -14px rgb(44 44 92 / 0.55);
 }
-.half:nth-child(odd) button {
-  margin-right: -1px;
-  clip-path: inset(-40px 0 -60px -40px);
-}
-/* The film's own print starts where it can be read, though its end lies past the table. */
-.half:nth-child(odd) :is(.edge, .nums) {
-  padding-left: 1.5rem;
+.half {
+  --film-in: clamp(16px, 1.5vw, 24px);
 }
 .half:nth-child(even) button {
-  padding: 0 clamp(4px, 0.5vw, 8px) 0 0;
-  clip-path: inset(-40px -40px -60px 0);
+  padding: 0 var(--film-end) 0 var(--film-in);
 }
 .edge,
 .nums {
   display: flex;
   align-items: center;
-  height: clamp(24px, 2vw, 32px);
-  padding-inline: 4px;
+  height: clamp(26px, 2.2vw, 34px);
   font-size: 0.8125rem;
   letter-spacing: 0;
 }
@@ -134,19 +120,16 @@
   font-weight: 500;
   white-space: nowrap;
 }
+.nums {
+  gap: var(--cut);
+}
 .nums span {
   flex: 1;
 }
 .frames {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: clamp(3px, 0.4vw, 6px);
-}
-.half:nth-child(odd) .frames {
-  margin-right: clamp(1.5px, 0.2vw, 3px);
-}
-.half:nth-child(even) .frames {
-  margin-left: clamp(1.5px, 0.2vw, 3px);
+  gap: var(--cut);
 }
 .frame {
   position: relative;
@@ -171,8 +154,8 @@
   }
 }
 .half button:focus-visible {
-  outline: 3px solid #4a4ea0;
-  outline-offset: 3px;
+  outline: 3px solid #fff;
+  outline-offset: -5px;
   z-index: 3;
 }
 .ring {
@@ -911,6 +894,22 @@
   margin: 0;
 }
 /* The post itself, as large as the page lets it be: it comes in from the edge. */
+/* Photographed on the page's own ground: it has no edges of its own. */
+.pinned[data-large] {
+  background: none;
+}
+/* A lower window takes away the empty ground above the cord, never its shadow. */
+.pinned[data-large] .whole {
+  top: auto;
+  bottom: 0;
+  transform: none;
+}
+.large {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
 .pinned {
   margin-left: calc(-1 * max(var(--edge), (100vw - var(--wide)) / 2));
   max-height: min(46rem, 100svh - 12rem);
@@ -1064,6 +1063,10 @@
   .waits:has([data-open]) {
     padding-bottom: var(--room-tight);
   }
+  /* The list ends as far above the next room as the month above it ends. */
+  .falloff.waits:not(:has([data-open])) {
+    padding-bottom: 4rem;
+  }
   /* Closed, both rows lie on the night of the month above them; opening the first one turns its light on. */
   .waits:not(:has([data-open])) {
     --ground: #08080b;
@@ -1072,21 +1075,27 @@
     --line: rgb(236 234 246 / 0.14);
     --focus: #cfd2ff;
   }
-  .waits:not(:has([data-open])) .behind {
+  .waits .behind {
     border-top: 1px solid var(--line);
+  }
+  /* No line where the ground itself changes. */
+  .waits:has(.repliesGrid[data-open]) .behind,
+  .waits:has(.repliesGrid[data-open]) + .waits .behind {
+    border-top-color: transparent;
   }
   .behind {
     display: flex;
     align-items: center;
     min-height: 72px;
+    padding-block: 0.9rem;
   }
   .falloff .behind h3,
   .behind h3 {
     max-width: none;
-    padding-right: 2.5rem;
-    font-size: var(--t-title);
+    padding-right: 2rem;
+    font-size: 1.3125rem;
     font-weight: 510;
-    line-height: 1.12;
+    line-height: 1.16;
     letter-spacing: -0.028em;
   }
   .behind > button {
@@ -1181,6 +1190,9 @@
     aspect-ratio: 5 / 4 !important;
     margin-inline: calc(-1 * var(--edge));
   }
+  .pinned[data-large] {
+    aspect-ratio: 20 / 21 !important;
+  }
   .monthGrid > header {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -1197,26 +1209,13 @@
 @media (max-width: 700px) {
   .strips {
     grid-template-columns: 1fr;
-    row-gap: 10px;
+    gap: 10px;
+  }
+  .sheet {
+    --cut: 5px;
   }
   .half:nth-child(n) button {
-    padding: 0 5px;
-    clip-path: none;
-  }
-  .half:nth-child(odd) {
-    translate: 0.6% 0;
-  }
-  .half:nth-child(even) {
-    translate: -0.6% 0;
-  }
-  .half:nth-child(n) .frames {
-    margin: 0;
-  }
-  /* The film's own edge print starts where the page's words do. */
-  .edge,
-  .nums {
-    height: 24px;
-    padding-left: 0.9rem;
+    padding: 0 var(--film-end);
   }
   .bench {
     display: flex;

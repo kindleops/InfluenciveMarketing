@@ -25,7 +25,7 @@ export function Console(
     | {
         mode: "performance";
         metrics: Metric[];
-        chart: { a: number[]; b: number[]; mark?: { i: number; text: string; at: number } };
+        chart: { a: number[]; b: number[]; /** A moment on the lines; `main`, where it is what the scene is about. */ mark?: { i: number; text: string; at: number; main?: boolean } };
         tab?: "Queries" | "Pages";
         rows: { label: string; clicks: string; impr: string; delta?: string; tone?: Tone; at?: number }[];
       }
@@ -83,24 +83,25 @@ function Performance(p: Extract<Parameters<typeof Console>[0], { mode: "performa
   const W = 560;
   const H = 120;
   const n = p.chart.a.length;
-  const line = (vals: number[]) => {
-    const max = Math.max(...vals) * 1.1;
+  /* Each line has its own scale, as in the report itself, and clicks run under impressions. */
+  const line = (vals: number[], air: number) => {
+    const max = Math.max(...vals) * air;
     return vals.map((v, i) => `${i ? "L" : "M"}${((i / (n - 1)) * W).toFixed(1)} ${(H - (v / max) * (H - 10) - 4).toFixed(1)}`).join(" ");
   };
   const mk = p.chart.mark;
   return (
     <div className={s.main}>
-      <div className={s.head}>
+      <div className={`${s.head} ${s.report}`}>
         <p className={s.title}>Performance on Search results</p>
-      </div>
-      <div className={s.chips}>
-        <span className={s.chip}>Search type: Web</span>
-        <span className={s.chip}>{p.range ?? "Date: Last 3 months"}</span>
-        {p.filter && (
-          <span className={`${s.chip} ${m.pop}`} data-set="" style={at(500)} {...cue(420)}>
-            {p.filter}
-          </span>
-        )}
+        <div className={s.chips}>
+          <span className={s.chip}>Search type: Web</span>
+          <span className={s.chip}>{p.range ?? "Date: Last 3 months"}</span>
+          {p.filter && (
+            <span className={`${s.chip} ${m.pop}`} data-set="" style={at(500)} {...cue(420)}>
+              {p.filter}
+            </span>
+          )}
+        </div>
       </div>
       <div className={s.metrics}>
         {p.metrics.map((k) => (
@@ -112,14 +113,14 @@ function Performance(p: Extract<Parameters<typeof Console>[0], { mode: "performa
           </div>
         ))}
       </div>
-      <div className={s.chart}>
+      <div className={s.chart} data-marked={mk ? (mk.main ? "main" : "") : undefined}>
         <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none" aria-hidden="true">
           {[0.25, 0.5, 0.75].map((f) => (
             <line key={f} x1="0" x2={W} y1={H * f} y2={H * f} className={s.grid} />
           ))}
           <g className={s.wipe} style={at(600, 1600)}>
-            <path d={line(p.chart.b)} className={s.lineB} vectorEffect="non-scaling-stroke" />
-            <path d={line(p.chart.a)} className={s.lineA} vectorEffect="non-scaling-stroke" />
+            <path d={line(p.chart.b, 1.06)} className={s.lineB} vectorEffect="non-scaling-stroke" />
+            <path d={line(p.chart.a, 1.24)} className={s.lineA} vectorEffect="non-scaling-stroke" />
           </g>
           {mk && <line x1={(mk.i / (n - 1)) * W} x2={(mk.i / (n - 1)) * W} y1="0" y2={H} className={`${s.rule} ${m.fade}`} style={at(mk.at)} vectorEffect="non-scaling-stroke" />}
         </svg>

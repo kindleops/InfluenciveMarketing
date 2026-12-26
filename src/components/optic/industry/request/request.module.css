@@ -151,11 +151,13 @@
   }
   .says {
     max-width: 17em;
+    min-height: calc(3.4em + 0.35rem);
     padding: 0.35rem 0 0 clamp(2.25rem, 1.4rem + 2vw, 3.5rem);
   }
   p.note {
     max-width: 38em;
-    margin-top: -1.1rem;
+    /* Right under the keys, whatever stands beside them: 4rem below the top of the row. */
+    margin-top: calc(3.65rem - 3.4 * var(--t-title));
   }
 }
 @media (max-width: 59.9375em) {

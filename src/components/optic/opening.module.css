@@ -102,6 +102,11 @@
     background: linear-gradient(rgb(var(--shade) / 0.94), rgb(var(--shade) / 0.8) 30%, rgb(var(--shade) / 0.3) 66%, transparent);
     pointer-events: none;
   }
+  /* A light picture needs only a haze there: the ink of the menu reads on it, and the object keeps its head. */
+  .opening[data-light="morning"] .scene::before {
+    height: calc(var(--header-h) * 1.9);
+    background: linear-gradient(rgb(var(--shade) / 0.9), rgb(var(--shade) / 0.55) 48%, transparent);
+  }
   .scene > * {
     translate: var(--shift, 0) var(--drop, 0);
   }
@@ -167,6 +172,23 @@
     height: auto;
     aspect-ratio: 5 / 3;
     mask-image: linear-gradient(transparent, #000 18%);
+  }
+}
+
+/*
+ * The ground goes on below: where the next room is as dark, or as light, as
+ * the picture's own ground, the picture runs out into it. A straight cut
+ * through a lit object in the middle of one ground would show the edge of a
+ * file. Where the ground changes, the edge is the room's and stays.
+ */
+.opening:is([data-light="night"]:has(+ [data-ground="void"]), [data-light="morning"]:has(+ [data-ground="porcelain"])) .scene {
+  --floor: linear-gradient(to top, transparent, #000 clamp(5rem, 15svh, 9rem));
+  mask-image: var(--floor);
+}
+@media (max-width: 69.9375em) {
+  .opening:is([data-light="night"]:has(+ [data-ground="void"]), [data-light="morning"]:has(+ [data-ground="porcelain"])) .scene {
+    mask-image: linear-gradient(transparent, #000 calc(var(--rise) * 0.8%)), var(--floor);
+    mask-composite: intersect;
   }
 }
 

@@ -2,6 +2,7 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { workName, type WorkItem } from "@/content/work";
 import { quietSerif } from "@/components/optic/cases/fonts";
+import { SCHEDULE, TEAM } from "@/components/optic/cases/agntei-shots";
 import { Capture, cutsOf, cx } from "@/components/optic/cases/parts";
 import o from "@/components/optic/optic.module.css";
 import s from "./rooms.module.css";
@@ -43,14 +44,7 @@ const SCENES: Record<string, Scene> = {
   agntei: {
     ground: "porcelain",
     line: "Puts AI agents in companies and teams, splits a mission into tasks, and stops where a person has to approve.",
-    picture: (item) => (
-      <Capture
-        className={s.window}
-        wide={cut(item, "agntei-mission-cockpit-desktop", [84, 62, 1516, 820])}
-        hand={cut(item, "agntei-mission-cockpit-mobile", [0, 250, 1170, 1240])}
-        alt="A mission in AGNTEI: its plan of three tasks, the agent on each one, and what has happened so far."
-      />
-    ),
+    picture: () => <Capture framed className={s.window} wide={{ ...SCHEDULE, look: false }} hand={{ ...TEAM, look: false }} />,
   },
   biluxr: {
     ground: "void",
@@ -60,10 +54,10 @@ const SCENES: Record<string, Scene> = {
       <div className={s.phones}>
         <Capture
           wide={cut(item, "biluxr-member-journey-mobile", [0, 90, 1170, 1580])}
-          hand={cut(item, "biluxr-member-journey-mobile", [0, 440, 1170, 1160])}
+          hand={cut(item, "biluxr-member-journey-mobile", [0, 440, 1170, 1215])}
           alt="A member’s journey in Biluxr: the chalet, and the route from Miami to Aspen."
         />
-        <Capture className={s.behind} wide={cut(item, "biluxr-member-home-mobile", [0, 90, 1170, 1620])} alt="The member’s home: a greeting, and a box asking what the concierge can arrange." />
+        <Capture className={s.behind} wide={cut(item, "biluxr-member-home-mobile", [0, 90, 1170, 1580])} alt="The member’s home: a greeting, and a box asking what the concierge can arrange." />
       </div>
     ),
   },
@@ -74,8 +68,8 @@ const SCENES: Record<string, Scene> = {
     picture: () => (
       <Capture
         className={s.portal}
-        wide={{ src: "/work/this-website/portal-approvals-desktop.webp", alt: "", w: 2880, h: 1800, at: [560, 130, 2320, 1420] }}
-        hand={{ src: "/work/this-website/portal-approvals-mobile.webp", alt: "", w: 1170, h: 1992, at: [0, 196, 1170, 1400] }}
+        wide={{ src: "/work/this-website/portal-approvals-desktop.webp", alt: "", w: 2880, h: 1800, at: [576, 372, 2304, 1223] }}
+        hand={{ src: "/work/this-website/portal-approvals-mobile.webp", alt: "", w: 1170, h: 1992, at: [0, 198, 1170, 1472] }}
         alt="The client portal on demo data: a list of decisions, and one of them open with the reason it matters and a button to approve it."
       />
     ),

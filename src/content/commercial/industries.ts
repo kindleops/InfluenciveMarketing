@@ -325,7 +325,7 @@ export const industryPages: IndustryPage[] = [
           "Many firms can’t say which relationships send work or how often. Without regular, useful contact those relationships fade, and nobody notices until the pipeline thins.",
       },
       {
-        title: "A website organized around the firm, not the client",
+        title: "Menus that follow the org chart",
         detail:
           "Navigation by practice group and office makes sense internally. Clients arrive with a problem and need to find the people and experience that match it quickly.",
       },

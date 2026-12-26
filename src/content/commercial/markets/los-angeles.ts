@@ -24,7 +24,7 @@ export const losAngeles: LocationPage = {
     eyebrow: "Los Angeles · California",
     title: ["Los Angeles marketing for buyers", "who see through advertising"],
     lead:
-      "Angelenos live next to the entertainment business, and they notice when marketing is performing instead of informing. For Los Angeles companies, we build the search, paid media and site work that turns a crowded, creative market into qualified demand. The creative has to hold its own in the feed, and the numbers have to hold up afterward.",
+      "Angelenos live next to the entertainment business, and they notice when marketing is only a performance. For Los Angeles companies, we build the search, paid media and site work that turns a crowded, creative market into qualified demand. The creative has to hold its own in the feed, and the numbers have to hold up afterward.",
   },
   market: {
     heading: "Several economies sharing one sprawling map.",
@@ -38,7 +38,7 @@ export const losAngeles: LocationPage = {
     {
       title: "Neighborhood beats city",
       detail:
-        "People search for a Beverly Hills dermatologist or a Silver Lake architect, not a Los Angeles one. Location pages, Business Profile categories and ad geo-targeting built around neighborhoods and drive time do better than one metro-wide setup.",
+        "People search for a Beverly Hills dermatologist or a Silver Lake architect. Location pages, Business Profile categories and ad geo-targeting built around neighborhoods and drive time do better than one metro-wide setup.",
     },
     {
       title: "Contested auctions in law, aesthetics and luxury homes",
@@ -83,17 +83,17 @@ export const losAngeles: LocationPage = {
     {
       title: "Subscriptions and memberships",
       detail:
-        "The state’s automatic renewal law requires clear renewal terms before purchase, affirmative consent and a straightforward way to cancel online. Replenishment boxes, clinic membership plans and creator-led subscriptions all sit inside it, and recent amendments tightened consent and cancellation further.",
+        "The state’s automatic renewal law requires clear renewal terms before purchase, affirmative consent and a straightforward way to cancel online. Replenishment boxes, clinic membership plans and creator-led subscriptions all fall under the renewal law, and recent amendments tightened consent and cancellation further.",
     },
     {
       title: "Real estate license numbers on marketing",
       detail:
-        "California licensees must show their name, their Department of Real Estate license number and the responsible broker’s name on first-point-of-contact materials, which reaches ads and many digital placements. Short-form social and search ads need a plan for where that line lives.",
+        "California licensees must show their name, their Department of Real Estate license number and the responsible broker’s name on first-point-of-contact materials, which reaches ads and many digital placements. Short-form social and search ads need a plan for where the license line goes.",
     },
     {
       title: "Health advertising and outcome claims",
       detail:
-        "State law forbids false or misleading advertising by licensed health practitioners, and the medical and dental boards pay attention to results claims and patient photos. Aesthetic practices should put clinical review inside the creative process rather than after it.",
+        "State law forbids false or misleading advertising by licensed health practitioners, and the medical and dental boards pay attention to results claims and patient photos. Aesthetic practices should put clinical review inside the creative process, while an ad can still be changed.",
     },
   ],
   serviceArea: [

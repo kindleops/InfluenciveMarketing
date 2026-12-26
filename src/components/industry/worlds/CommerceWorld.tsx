@@ -31,7 +31,7 @@ export function Experience() {
   const order = derive(cfg);
   const at = film.beat;
   const change = (patch: Partial<Config>) => {
-    film.seek(0);
+    film.seek(at);
     setCfg((x) => ({ ...x, ...patch }));
   };
   const replay = () => (film.still ? film.seek(0) : film.run(0, 0, LAST));
@@ -48,47 +48,51 @@ export function Experience() {
       </div>
 
       <div className={s.told}>
-        <div className={s.tell} data-state={state(0)} inert={at !== 0}>
-          <h3>One vase, before it is an order</h3>
-          <div className={s.choose}>
-            <fieldset className={s.glazes}>
-              <legend>Glaze</legend>
-              {(Object.keys(GLAZES) as Glaze[]).map((g) => (
-                <label key={g}>
-                  <input type="radio" name="glaze" value={g} checked={cfg.glaze === g} onChange={() => change({ glaze: g })} style={{ "--g1": GLAZES[g].light, "--g2": GLAZES[g].dark } as CSSProperties} />
-                  <span>{GLAZES[g].name}</span>
-                </label>
-              ))}
-            </fieldset>
-            <Segments
-              label="How many"
-              value={String(cfg.qty)}
-              onChange={(q) => change({ qty: q === "2" ? 2 : 1 })}
-              options={[
-                { key: "1", label: "One" },
-                { key: "2", label: "Two" },
-              ]}
-            />
-            <fieldset className={`${c.choices} ${s.ship}`}>
-              <legend className="sr-only">Delivery</legend>
-              <Choice name="ship" checked={cfg.ship === "standard"} onChange={() => change({ ship: "standard" })}>
-                Ground, free over $100
-              </Choice>
-              <Choice name="ship" checked={cfg.ship === "express"} onChange={() => change({ ship: "express" })}>
-                Next day, $12
-              </Choice>
-            </fieldset>
+        <div className={s.tells}>
+          <div className={s.tell} data-state={state(0)} aria-hidden={at !== 0}>
+            <h3>One vase, before it is an order</h3>
+            <p className={o.lede}>It comes in four glazes and ships with a carafe. So far nothing is paid for, packed or promised.</p>
           </div>
+          {tellings(order).map((t, i) => (
+            <div key={t.title} className={s.tell} data-state={state(i + 1)} aria-hidden={at !== i + 1}>
+              <h3>{t.title}</h3>
+              <p className={o.lede}>{t.text}</p>
+            </div>
+          ))}
+        </div>
+        {/* What was ordered stays in reach at every step: change it, and the step shows what becomes of it. */}
+        <div className={s.choose}>
+          <fieldset className={s.glazes}>
+            <legend>Glaze</legend>
+            {(Object.keys(GLAZES) as Glaze[]).map((g) => (
+              <label key={g}>
+                <input type="radio" name="glaze" value={g} checked={cfg.glaze === g} onChange={() => change({ glaze: g })} style={{ "--g1": GLAZES[g].light, "--g2": GLAZES[g].dark } as CSSProperties} />
+                <span>{GLAZES[g].name}</span>
+              </label>
+            ))}
+          </fieldset>
+          <Segments
+            label="How many"
+            value={String(cfg.qty)}
+            onChange={(q) => change({ qty: q === "2" ? 2 : 1 })}
+            options={[
+              { key: "1", label: "One" },
+              { key: "2", label: "Two" },
+            ]}
+          />
+          <fieldset className={`${c.choices} ${s.ship}`}>
+            <legend className="sr-only">Delivery</legend>
+            <Choice name="ship" checked={cfg.ship === "standard"} onChange={() => change({ ship: "standard" })}>
+              Ground, free over $100
+            </Choice>
+            <Choice name="ship" checked={cfg.ship === "express"} onChange={() => change({ ship: "express" })}>
+              Next day, $12
+            </Choice>
+          </fieldset>
           <Button size="lg" arrow onClick={() => (film.still ? film.seek(1) : film.run(0, 1, LAST))}>
             Place the order, {usd(order.total)}
           </Button>
         </div>
-        {tellings(order).map((t, i) => (
-          <div key={t.title} className={s.tell} data-state={state(i + 1)} aria-hidden={at !== i + 1}>
-            <h3>{t.title}</h3>
-            <p className={o.lede}>{t.text}</p>
-          </div>
-        ))}
       </div>
 
       <div className={s.way}>

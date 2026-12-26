@@ -19,7 +19,7 @@ const ROWS: { concept: string; format: string; spend: string; cpr: string; note:
 
 export function TrackerPlate({ bare }: { bare?: boolean }) {
   return (
-    <Plate label="A creative tracker on review day, each test read against written rules" caption="Each test gets its verdict from rules agreed before launch, not from the mood in the room." bare={bare}>
+    <Plate label="A creative tracker on review day, each test read against written rules" caption="Each test gets its verdict from rules agreed before launch." bare={bare}>
       <Win title="Creative tracker" meta="Benchmark $38 per result">
         <div role="table" aria-label="Creative tests this week">
           <div className={s.head} role="row">

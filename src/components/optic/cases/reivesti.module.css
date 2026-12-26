@@ -188,9 +188,8 @@ div.page {
   }
   .search {
     order: -1;
-    width: min(100%, 33rem);
+    width: min(100%, 29rem);
     margin-top: var(--room-tight);
-    max-height: 44rem;
   }
   .dayGrid {
     grid-template-columns: minmax(0, 6fr) minmax(0, 6fr);
@@ -231,8 +230,11 @@ div.page {
     --from: max(var(--edge), (100vw - var(--wide)) / 2);
     width: max(1324px, 100vw - var(--from));
     margin-left: var(--from);
-    border-radius: 16px 0 0 0;
+    border-radius: 16px 0 0 16px;
     box-shadow: 0 0 0 1px rgb(160 190 255 / 0.16);
+  }
+  .page .desk {
+    padding-bottom: clamp(3rem, 5vw, 5.5rem);
   }
 }
 
@@ -241,20 +243,15 @@ div.page {
   .page .next {
     min-height: 30rem;
   }
-  .nextShot {
-    position: absolute;
-    right: 0;
-    bottom: 0;
-    width: 58vw;
-    -webkit-mask: linear-gradient(90deg, transparent, #000 30%);
-    mask: linear-gradient(90deg, transparent, #000 30%);
+  .page .next > div {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: var(--gap);
+    align-items: center;
   }
 }
 @media (max-width: 53.6875em) {
-  .page .next {
-    padding-bottom: 0;
-  }
   .nextShot {
-    margin: 2rem calc(-1 * var(--edge)) 0;
+    margin-top: 2rem;
   }
 }

@@ -8,11 +8,11 @@ import s from "./pressed.module.css";
  * pictures of it: at rest, pressed, and with the ring of light in its groove.
  * This is a real button laid over the picture; it only chooses which of the
  * three is seen. A pointer over it lights the ring, a press sinks it, the
- * keyboard's focus lights the ring too, and one line says what the state is
- * called.
+ * keyboard's focus lights the ring too, and one line, which invites the
+ * press at first, says what the state is called.
  */
 type State = "rest" | "hover" | "pressed" | "focus";
-const NAME: Record<State, string> = { rest: "At rest", hover: "Hover", pressed: "Pressed", focus: "Focus" };
+const NAME: Record<State, string> = { rest: "Press it", hover: "Hover", pressed: "Pressed", focus: "Focus" };
 /** A line around the button, as the camera would draw it in each frame (from the scene's own measures). */
 const GROOVE = {
   wide: {

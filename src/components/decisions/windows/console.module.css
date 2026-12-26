@@ -156,11 +156,25 @@
   letter-spacing: -0.01em;
   line-height: 1.15;
 }
+.report {
+  flex-wrap: wrap;
+  gap: 8px 12px;
+}
 /* Gives way before the table does, so a short window keeps its rows. */
 .chart {
   position: relative;
   flex: 0 1000 96px;
   min-height: 64px;
+}
+/* A moment is named over the lines, where its own rule ends, and covers none of them. */
+.chart[data-marked] {
+  flex-basis: 196px;
+  min-height: 96px;
+  padding-top: 26px;
+}
+/* The moment is what the scene is about: its chart keeps the height, and the table shows fewer rows. */
+.chart[data-marked="main"] {
+  min-height: 130px;
 }
 .chart svg {
   display: block;
@@ -187,8 +201,7 @@
 }
 .note {
   position: absolute;
-  top: -2px;
-  translate: 6px 0;
+  top: 0;
   padding: 2px 8px;
   border-radius: 6px;
   background: #202124;

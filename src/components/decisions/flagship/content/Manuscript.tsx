@@ -11,6 +11,7 @@ import { Figure } from "./Figure";
 import { glide, steady } from "../web/glide";
 import type { Gap, Piece } from "./types";
 import s from "./content.module.css";
+import { keepWhole } from "@/components/optic/whole";
 
 /*
  * The manuscript: one article that is edited in place, from top to bottom,
@@ -235,7 +236,7 @@ export function Manuscript({ piece: p }: { piece: Piece }) {
         ))}
         <Row show={uses.includes("own")} note={stage === "draft" ? null : stage === "tried" ? `${st.name ? name : p.rivals[0]} could not write this one. Keep it.` : stage === "out" && !cut ? p.ours : null} mark={stage === "tried"}>
           <p data-line="own">
-            <span className={s.own}>{p.draft.find((d) => d.own)!.text}</span>
+            <span className={s.own}>{keepWhole(p.draft.find((d) => d.own)!.text)}</span>
           </p>
         </Row>
         {p.gaps.map((g, i) => (

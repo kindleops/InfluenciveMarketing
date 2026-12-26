@@ -501,7 +501,7 @@ export const COMBOS_A: Record<string, Demo> = {
               compare: [262, 258, 266, 260, 270, 264, 272, 268, 275, 271, 278, 274],
               compareLabel: "Before the new template",
               xs: ["Jul", "Sep", "Nov"],
-              mark: { i: 4, text: "Template and locator live" },
+              mark: { i: 2, text: "Template and locator live" },
             }}
             table={{
               head: ["Location page", "Requests", "Change"],

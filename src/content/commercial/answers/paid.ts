@@ -14,15 +14,17 @@ export const paidAnswers: AnswerPage[] = [
     ],
     metaTitle: "How Much Does Google Ads Cost? Clicks, Budget and Fees",
     metaDescription:
-      "Google Ads costs what you choose to spend. Most campaigns have no minimum; click prices come from a live auction. Here’s what sets them and how to find yours.",
+      "Most Google Ads campaigns have no minimum: you set a budget, and a live auction prices each click. Here’s what sets click prices and how to find yours.",
     updated: "2026-12-24",
+    inShort:
+      "You set the daily budget, and most campaigns have no minimum. A live auction prices each click by keyword, ad quality, place and time.",
     shortAnswer:
-      "Google Ads costs whatever you decide to spend: most campaigns have no minimum, and you set an average daily budget that Google paces across the month. The price of each click is set in a live auction and depends on how contested your keywords are, how relevant Google judges your ad and page, and where and when people search. Management, landing pages and tracking cost extra.",
+      "You set the budget: most Google Ads campaigns have no minimum, and Google paces your average daily budget across the month. The price of each click is settled in a live auction and depends on how contested your keywords are, how relevant Google judges your ad and page, and where and when people search. Management, landing pages and tracking cost extra.",
     keyPoints: [
       "Most campaigns have no minimum spend; Demand Gen campaigns need at least $5 a day. You set an average daily budget and Google keeps monthly spend within it.",
       "Each click’s price comes from an auction, so it varies by keyword, location, device, time of day and ad quality.",
       "The full cost is media plus management plus the landing pages and tracking that make clicks worth buying.",
-      "Your ceiling on cost per click should come from what a customer is worth to you, not from what competitors pay.",
+      "Your ceiling on cost per click should come from what a customer is worth to you, whatever competitors pay.",
     ],
     sections: [
       {
@@ -46,7 +48,7 @@ export const paidAnswers: AnswerPage[] = [
         heading: "What decides the cost per click?",
         body: [
           "If you set bids by hand, a click normally costs no more than your maximum bid, and often less; automated strategies set the bids for you. The auction charges roughly what it takes to hold your position above the next advertiser, so a well-rated ad can outrank a higher bidder and pay less for the privilege.",
-          "Click prices for the same business can differ by an order of magnitude between keywords. The quickest honest estimate comes from the bid ranges in Google’s Keyword Planner, refined by a few weeks of real data.",
+          "Click prices for the same business can differ by an order of magnitude between keywords. The quickest realistic estimate comes from the bid ranges in Google’s Keyword Planner, refined by a few weeks of real data.",
         ],
         list: [
           "How many advertisers compete for the keyword, and what a customer is worth to them",
@@ -79,7 +81,7 @@ export const paidAnswers: AnswerPage[] = [
       },
       {
         q: "Do you pay for Google Ads if nobody clicks?",
-        a: "For standard search campaigns, no. You’re charged when someone clicks the ad, not when it appears. Some display and video campaigns can be bought on impressions or views instead, so check the bidding setup of any campaign that isn’t plain search.",
+        a: "For standard search campaigns, no. You’re charged when someone clicks the ad; showing it costs nothing. Some display and video campaigns can be bought on impressions or views instead, so check the bidding setup of any campaign that isn’t plain search.",
       },
     ],
     related: {
@@ -104,8 +106,10 @@ export const paidAnswers: AnswerPage[] = [
     metaDescription:
       "Spend what your numbers support: enough to buy the searches that matter at a cost per customer you can afford. Work it back from customers and clicks.",
     updated: "2026-12-24",
+    inShort:
+      "Work backward from the customers you want to the leads, clicks and click prices behind them. Start with a test budget and raise it while extra spend pays back.",
     shortAnswer:
-      "You should spend on Google Ads what your own numbers can carry: enough to buy the searches that matter at a cost per customer you can afford, and no more than your team can follow up. Calculate it from how many customers you want, your close rate, your landing page conversion rate and the local cost per click, then start with a test budget and scale while extra spend still pays back.",
+      "Work backward from the customers you want: your close rate gives the leads you need, your landing page conversion rate gives the clicks, and the local cost per click turns them into a budget. Check that the cost per customer is one you can afford and that your team can follow up every lead. Then start with a test budget and scale while extra spend still pays back.",
     keyPoints: [
       "Build the budget backwards: customers wanted, then leads, then clicks, then cost per click.",
       "Check the result against what one customer is worth before committing a dollar.",
@@ -193,12 +197,14 @@ export const paidAnswers: AnswerPage[] = [
     metaDescription:
       "Google Ads is worth it when people search for what you sell and a customer is worth more than the clicks to win one. Here’s how to test it properly.",
     updated: "2026-09-30",
+    inShort:
+      "It is when people already search for what you sell and a customer is worth more than the clicks it takes to win one. A small, tracked test will show you.",
     shortAnswer:
       "Google Ads is worth it when people already search for what you sell and a customer is worth more than it costs to win one through paid clicks. It usually isn’t when search demand is thin, when click prices exceed what your conversion and close rates can support, or when leads wait hours for a reply. A small, properly tracked test shows which side you’re on within a few months.",
     keyPoints: [
       "Google Ads captures existing demand. If few people search for what you offer, it has little to capture.",
       "It pays when the value of a customer comfortably exceeds the cost of the clicks needed to win one.",
-      "Judge it on customers and revenue, not clicks or form fills.",
+      "Judge it on customers and revenue. Clicks and form fills can mislead.",
       "A fair test runs for at least a couple of months with conversion tracking confirmed before launch.",
     ],
     sections: [
@@ -230,13 +236,13 @@ export const paidAnswers: AnswerPage[] = [
           "Confirm conversion tracking with a test lead before launch.",
           "Start with keywords that show clear intent to buy, plus a solid negative keyword list.",
           "Send traffic to a page that matches the search.",
-          "Record which leads become customers, not just how many leads arrive.",
+          "Record which leads become customers as well as how many arrive.",
         ],
       },
       {
         heading: "Why do so many businesses decide it isn’t worth it?",
         body: [
-          "Most disappointing accounts fail on setup, not on the channel. Broad keywords buy searches from people who will never buy, clicks land on a generic homepage, and success is measured in form fills that include spam and job seekers.",
+          "Most disappointing accounts fail on setup, in a channel that could have worked. Broad keywords buy searches from people who will never buy, clicks land on a generic homepage, and success is measured in form fills that include spam and job seekers.",
           "Others stop too early. A few weeks of data on a small budget is noise. Give a test a fixed budget and a fixed end date, then decide on the customer numbers.",
         ],
       },
@@ -282,8 +288,10 @@ export const paidAnswers: AnswerPage[] = [
     metaDescription:
       "A good cost per lead is one below what a lead is worth to you: gross profit per customer, times your acquisition allowance, times your close rate.",
     updated: "2026-12-24",
+    inShort:
+      "Any cost below your own ceiling: gross profit per customer, times the share you’ll spend to win one, times the fraction of leads that become customers.",
     shortAnswer:
-      "A good cost per lead is one below the most a lead is worth to you. Calculate that as gross profit per customer, times the share of it you’ll spend to win a customer, times the fraction of leads that become customers. There’s no universal good number: a cost per lead that’s cheap for a law firm would sink a café. Judge leads by cost per customer, not cost per form.",
+      "There’s no universal good cost per lead: one that’s cheap for a law firm would sink a café. Work out your own ceiling as gross profit per customer, times the share of it you’ll spend to win a customer, times the fraction of leads that become customers. A good cost per lead sits below that ceiling. Keep an eye on cost per customer as well, since cheap leads don’t always buy.",
     keyPoints: [
       "Cost per lead is total spend divided by leads over the same period.",
       "Your ceiling depends on gross profit per customer, your acquisition allowance and your lead-to-customer rate.",
@@ -365,8 +373,10 @@ export const paidAnswers: AnswerPage[] = [
     metaDescription:
       "A good ROAS is one above your break-even, which is one divided by your gross margin. Here’s how to set a target that accounts for repeat buyers and attribution.",
     updated: "2026-09-30",
+    inShort:
+      "Anything above break-even, which is one divided by your gross margin. A business that keeps forty cents of every sales dollar breaks even at 2.5.",
     shortAnswer:
-      "A good ROAS is one above your break-even ROAS, which is one divided by your gross margin. A business that keeps forty cents of every sales dollar breaks even at 2.5, meaning $2.50 of revenue per $1 of ad spend, so anything above that earns a profit on the order. The right target then shifts with repeat purchases, how much of the revenue the ads truly caused, and how generously the platform attributes sales.",
+      "Divide one by your gross margin and you have your break-even ROAS; anything above it earns a profit on the order. A business that keeps forty cents of every sales dollar breaks even at 2.5, meaning $2.50 of revenue per $1 of ad spend. The right target then shifts with repeat purchases, how much of the revenue the ads truly caused, and how generously the platform attributes sales.",
     keyPoints: [
       "ROAS is revenue attributed to ads divided by ad spend.",
       "Break-even ROAS equals one divided by gross margin, so thinner margins need higher ROAS.",
@@ -441,10 +451,12 @@ export const paidAnswers: AnswerPage[] = [
     secondaryQueries: ["why are my google ads not working", "why are my google ads not getting impressions"],
     metaTitle: "Why Are My Google Ads Not Converting? Four Places to Look",
     metaDescription:
-      "Google Ads usually fail to convert because of wrong searches, a weak landing page, broken tracking or a mismatched offer. Here’s how to find which one.",
+      "Google Ads that don’t convert often buy the wrong searches or have broken tracking. How to check searches, tracking, landing page and offer, and what to fix.",
     updated: "2026-12-24",
+    inShort:
+      "Check for irrelevant searches and broken tracking first, since both are quick to confirm. Then look at the landing page and at whether the offer fits the search.",
     shortAnswer:
-      "Google Ads usually fail to convert for one of four reasons: they’re buying the wrong searches, the landing page loses visitors, conversion tracking is broken, or the offer doesn’t match what searchers want yet. Check them in that order. Start with the search terms report and a test conversion, because irrelevant searches and tracking faults are the quickest to confirm and the cheapest to fix.",
+      "Irrelevant searches are the first suspect when Google Ads fail to convert, and broken conversion tracking is the second. The search terms report and a test conversion confirm either one quickly, and both are cheap to fix. If they check out, see whether the landing page is losing visitors, then whether the offer matches what searchers want yet.",
     keyPoints: [
       "First confirm tracking works: submit a test lead and see it recorded.",
       "Read the search terms report to see which searches led to clicks. It leaves out low-volume terms and approximates some AI searches.",
@@ -473,7 +485,7 @@ export const paidAnswers: AnswerPage[] = [
         heading: "What’s wrong with the traffic?",
         body: [
           "Broad match and loose keyword themes can match your ads to searches only distantly related to what you sell. The search terms report shows many of the searches behind your clicks, though Google leaves out low-volume terms and approximates those made in AI Mode, AI Overviews and Lens. Add irrelevant ones as negative keywords every week, and move strong ones into their own ad groups.",
-          "Check the less visible settings too. Location targeting can include people merely interested in an area, not in it. Search partners, display expansion and automated campaign types can all send traffic you didn’t intend. If the traffic is right and conversions still don’t come, look at the page: speed on a phone, whether the headline matches the search, and how much the form demands.",
+          "Check the less visible settings too. Location targeting can include people merely interested in an area who live somewhere else. Search partners, display expansion and automated campaign types can all send traffic you didn’t intend. If the traffic is right and conversions still don’t come, look at the page: speed on a phone, whether the headline matches the search, and how much the form demands.",
         ],
       },
       {
@@ -532,8 +544,10 @@ export const paidAnswers: AnswerPage[] = [
     metaDescription:
       "Google runs an auction for every search, combining your bid with ad quality and context into Ad Rank. Here’s how pricing, strategies and smart bidding work.",
     updated: "2026-12-24",
+    inShort:
+      "Every search triggers an auction. Google combines your bid with ad quality and context into an Ad Rank, which decides whether and where your ad appears.",
     shortAnswer:
-      "Google Ads bidding works through an auction held every time someone searches. Each eligible advertiser’s bid is combined with Google’s assessment of ad quality and the search’s context to produce an Ad Rank, which decides whether and where each ad appears. You usually pay less than your maximum bid. Smart bidding sets a bid for each auction automatically, aiming at the conversions or conversion value you tell it to pursue.",
+      "Google holds an auction every time someone searches. Each eligible advertiser’s bid is combined with Google’s assessment of ad quality and the search’s context to produce an Ad Rank, which decides whether and where each ad appears. You usually pay less than your maximum bid. Smart bidding sets a bid for each auction automatically, aiming at the conversions or conversion value you tell it to pursue.",
     keyPoints: [
       "An auction runs for every search where ads are eligible to show.",
       "Ad Rank combines bid, ad quality, thresholds and search context. The highest bid doesn’t automatically win.",
@@ -576,7 +590,7 @@ export const paidAnswers: AnswerPage[] = [
         heading: "How do smart bidding and value-based bidding work?",
         body: [
           "Smart bidding sets a separate bid for each auction using signals such as device, location, time, the exact query and audience membership, predicting how likely that search is to convert. It learns from your conversion history, so it chases whatever you count as a conversion, whether that’s a customer or a spam form fill.",
-          "Value-based bidding goes further by predicting how much a conversion is worth, not just whether it happens. You assign values to conversions, ideally imported from your CRM, and it bids more for searches likely to bring high-value outcomes. If a commercial contract is worth ten times a small repair job, the bidding needs to know that, or it will treat both leads as equal.",
+          "Value-based bidding goes further by predicting how much a conversion is worth as well as whether it happens. You assign values to conversions, ideally imported from your CRM, and it bids more for searches likely to bring high-value outcomes. If a commercial contract is worth ten times a small repair job, the bidding needs to know that, or it will treat both leads as equal.",
         ],
       },
     ],
@@ -621,8 +635,10 @@ export const paidAnswers: AnswerPage[] = [
     metaDescription:
       "Facebook ads are worth it when you can show people something they want before they search for it, and keep creative fresh. Here’s how to tell.",
     updated: "2026-12-24",
+    inShort:
+      "They can be for a product that sells visually, an offer with broad appeal or a clearly defined audience. Urgent needs and very narrow B2B markets fit them poorly.",
     shortAnswer:
-      "Facebook ads, run through Meta across Facebook and Instagram, are worth it when you can show people something they’ll want before they go looking for it: a product that sells visually, an offer with broad appeal, or a service for a clearly defined audience. They’re a harder fit for urgent needs people search for, very narrow B2B buyers, and businesses that can’t keep producing fresh creative.",
+      "Facebook ads, run through Meta across Facebook and Instagram, reach people before they go looking for something. That is worth paying for with a product that sells visually, an offer with broad appeal, or a service for a clearly defined audience. They’re a harder fit for urgent needs people search for, very narrow B2B buyers, and businesses that can’t keep producing fresh creative.",
     keyPoints: [
       "Meta ads create demand by interrupting; Google search ads capture demand people express.",
       "Creative is the main lever. Ads tire quickly and need regular replacement.",
@@ -699,8 +715,10 @@ export const paidAnswers: AnswerPage[] = [
     metaDescription:
       "Offline conversion import sends outcomes from your CRM, like qualified leads and closed deals, back to ad platforms so campaigns are judged on real customers.",
     updated: "2026-12-24",
+    inShort:
+      "It sends qualified leads, signed contracts and closed deals from your CRM back to the ad platform, matched to the click that started each one.",
     shortAnswer:
-      "Offline conversion import is sending outcomes that happen outside your website, such as qualified leads, signed contracts and closed deals with their values, from your CRM back into an ad platform, matched to the ad click that started them. It lets you judge campaigns by real customers rather than form fills, and lets automated bidding learn to find people who buy.",
+      "When a lead signs a contract some time after clicking an ad, offline conversion import sends that outcome from your CRM back to the ad platform, matched to the click that started it. Qualified leads, signed contracts and closed deals can all be sent, with their values. You can then judge campaigns by real customers, and automated bidding can learn to find people who buy.",
     keyPoints: [
       "It connects ad clicks to outcomes recorded later in your CRM or sales system.",
       "Matching uses a stored click identifier or hashed contact details.",
@@ -784,13 +802,15 @@ export const paidAnswers: AnswerPage[] = [
     metaDescription:
       "PPC agencies charge a share of ad spend, a flat retainer, spend-based tiers or a performance hybrid. Here’s what drives the fee and how to compare quotes.",
     updated: "2026-09-30",
+    inShort:
+      "Usually a share of ad spend, a flat retainer, a fee that steps up with spend, or a base fee plus performance. Platforms, creative and landing pages move the amount.",
     shortAnswer:
-      "PPC agencies charge in a handful of ways: a share of ad spend, a flat monthly retainer, a fee that steps up with spend bands, or a base fee plus a performance element, often with a one-off setup fee. The amount depends on how many platforms and campaigns they manage, whether landing pages and creative are included, and how deeply they connect results to your revenue.",
+      "Most PPC agencies charge a share of ad spend or a flat monthly retainer. Others use a fee that steps up with spend bands, or a base fee plus a performance element, and a one-off setup fee is common. The amount depends on how many platforms and campaigns they manage, whether landing pages and creative are included, and how deeply they connect results to your revenue.",
     keyPoints: [
       "The main models are share of spend, flat retainer, tiered by spend, and performance hybrids.",
       "Scope drives price more than the model: platforms, campaigns, creative, pages and reporting.",
       "At small budgets, management fees are a large part of total cost; at large ones, a smaller part.",
-      "Compare quotes on what’s included and on cost per customer, not the headline fee.",
+      "Compare quotes on what’s included and on cost per customer before you look at the headline fee.",
     ],
     sections: [
       {
@@ -802,7 +822,7 @@ export const paidAnswers: AnswerPage[] = [
           caption: "PPC agency pricing models",
           columns: ["Model", "How it works", "Watch for"],
           rows: [
-            ["Share of ad spend", "Fee rises and falls with your media budget", "An incentive to raise spend, not results"],
+            ["Share of ad spend", "Fee rises and falls with your media budget", "An incentive to raise spend, whatever the results"],
             ["Flat retainer", "Fixed monthly fee for a defined scope", "Scope creep, or effort dropping as spend grows"],
             ["Tiered by spend", "Fixed fee within spend bands", "Jumps at the band edges"],
             ["Performance hybrid", "Base fee plus a bonus tied to outcomes", "Who defines and measures the outcome"],
@@ -827,7 +847,7 @@ export const paidAnswers: AnswerPage[] = [
       {
         heading: "How do you judge whether a fee is fair?",
         body: [
-          "Set the fee against the whole cost of acquiring a customer, not against the media alone. A cheaper agency that leaves tracking broken can cost far more than its fee in wasted spend.",
+          "Set the fee against the whole cost of acquiring a customer, media included. A cheaper agency that leaves tracking broken can cost far more than its fee in wasted spend.",
           "For illustration, a business spending $15,000 a month across Google and Meta collects three quotes. One agency’s share-of-spend quote comes to $2,250 for campaign management only. Another quotes a flat $3,500 that includes landing pages, creative and CRM conversion import. A freelancer offers Google-only management for $1,200. If the second option lowers cost per customer by even a small amount across 50 customers a month, it may be the cheapest of the three.",
         ],
       },

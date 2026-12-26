@@ -78,7 +78,7 @@ export const austin: LocationPage = {
     {
       title: "The Texas Data Privacy and Security Act",
       detail:
-        "Texas’s comprehensive privacy law gives residents rights to opt out of targeted advertising, data sales and certain profiling, and requires consent before processing sensitive data. It sets no revenue figure of its own. Instead it generally exempts businesses that the U.S. Small Business Administration counts as small, though even those need consent before they sell sensitive data. Ask counsel which side of that line you are on. If you are covered, consent banners, cookie tools and ad-platform settings should reflect it.",
+        "Texas’s comprehensive privacy law gives residents rights to opt out of targeted advertising, data sales and certain profiling, and requires consent before processing sensitive data. It sets no revenue figure of its own. Instead it generally exempts businesses that the U.S. Small Business Administration counts as small, though even those need consent before they sell sensitive data. Ask counsel which side of that line you are on. At a covered business, consent banners, cookie tools and ad-platform settings should honor each opt-out.",
     },
     {
       title: "Biometric identifiers need explicit handling",
@@ -88,7 +88,7 @@ export const austin: LocationPage = {
     {
       title: "Sales tax on software subscriptions",
       detail:
-        "Texas taxes many SaaS products as data-processing services. In November 2026 the Comptroller proposed to end that for hosted software, so check where the rule stands. It affects how pricing pages and checkout present totals to Texas customers, and it is worth confirming with a tax adviser before a pricing redesign.",
+        "Texas taxes many SaaS products as data-processing services. In November 2026 the Comptroller proposed to end that for hosted software, so check where the rule stands. Sales tax changes the totals that pricing pages and checkout show to Texas customers, so confirm it with a tax adviser before a pricing redesign.",
     },
   ],
   serviceArea: [

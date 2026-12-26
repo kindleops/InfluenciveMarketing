@@ -375,12 +375,12 @@
     display: none;
   }
 }
-/* The glass's upper surface, over the paper: one soft reflection. */
+/* The glass's upper surface: one soft reflection. It lies under the paper, so its edge never runs through a word. */
 .sheen {
   writing-mode: vertical-rl;
   direction: rtl;
   position: absolute;
-  z-index: 3;
+  z-index: 0;
   left: var(--edge-x);
   top: var(--edge-y);
   right: 0;
@@ -406,7 +406,8 @@
   translate: var(--go-x) var(--go-y);
   width: 44px;
   height: 44px;
-  margin: -28px 0 0 -28px;
+  /* On the glass's left edge, just under its corner: there it lies on nobody's words on any of the eight days. */
+  margin: -6px 0 0 -28px;
   display: grid;
   place-items: center;
   border-radius: 50%;
@@ -416,6 +417,10 @@
   cursor: nwse-resize;
   touch-action: none;
   transition: scale 200ms ease;
+}
+/* Corrected, some cards stand elsewhere, and the corner itself is the clear place. */
+.field[data-corrected] .corner {
+  margin-top: -28px;
 }
 .corner:hover {
   scale: 1.06;
@@ -1483,8 +1488,68 @@
   .axisUp i:nth-of-type(2) {
     display: none;
   }
+  /* A third handle would lie on somebody's card here. The two knobs move the same two edges, are as large as a finger, and a thin line ties each to its own. */
   .corner {
-    margin: -32px 0 0 -32px;
+    display: none;
+  }
+  .field::before,
+  .field::after {
+    content: "";
+    position: absolute;
+    z-index: 0;
+    background: rgb(255 255 255 / 0.3);
+    pointer-events: none;
+  }
+  .field::before {
+    left: -8px;
+    top: var(--edge-y);
+    width: calc(var(--edge-x) + 8px);
+    height: 1px;
+  }
+  .field::after {
+    left: var(--edge-x);
+    top: calc(100% + var(--lip));
+    width: 1px;
+    height: 10px;
+  }
+  .field[data-glide]::before,
+  .field[data-glide]::after {
+    transition: left 900ms var(--settle), top 900ms var(--settle), width 900ms var(--settle);
+  }
+  .stakeRange {
+    top: calc(var(--sh) / 2 - 22px);
+    height: calc(100% - var(--sh) + 44px);
+  }
+  .sureRange {
+    width: calc(100% - var(--sw) + 44px);
+    margin-left: calc(var(--sw) / 2 - 22px);
+  }
+  .stakeRange::-webkit-slider-thumb,
+  .sureRange::-webkit-slider-thumb {
+    width: 44px;
+    height: 44px;
+    border: 8px solid transparent;
+    background:
+      radial-gradient(circle at 34% 28%, #fff, #dedaf8 70%) padding-box,
+      radial-gradient(closest-side, rgb(255 255 255 / 0.18) 88%, transparent 90%) border-box;
+    box-shadow: none;
+  }
+  .stakeRange::-webkit-slider-thumb {
+    margin-inline-start: 0;
+    margin-left: -21px;
+  }
+  .sureRange::-webkit-slider-thumb {
+    margin-top: -21px;
+  }
+  .stakeRange::-moz-range-thumb,
+  .sureRange::-moz-range-thumb {
+    width: 28px;
+    height: 28px;
+    border: 8px solid transparent;
+    background:
+      radial-gradient(circle at 34% 28%, #fff, #dedaf8 70%) padding-box,
+      radial-gradient(closest-side, rgb(255 255 255 / 0.18) 88%, transparent 90%) border-box;
+    box-shadow: none;
   }
   /* The glass can cover these here. */
   .axisUp i {

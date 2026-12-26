@@ -24,7 +24,7 @@ export const charlotte: LocationPage = {
     eyebrow: "Charlotte · North Carolina",
     title: ["Charlotte marketing", "for a banking metro in two states"],
     lead:
-      "Charlotte’s buyers include some of the most compliance-minded marketers anywhere, and its suburbs cross into South Carolina. We plan search, paid media and web around both of those facts, so review cycles and the state line shape the work from the start instead of stalling it later.",
+      "Charlotte’s buyers include some of the most compliance-minded marketers anywhere, and its suburbs cross into South Carolina. We plan search, paid media and web around both of those facts, so review cycles and the state line shape the work from the start.",
   },
   market: {
     heading: "Finance at the center, growth at the edges.",
@@ -63,7 +63,7 @@ export const charlotte: LocationPage = {
     },
     {
       industry: "professional-services",
-      note: "Law, accounting and consulting firms serving the finance sector compete on expertise that must be demonstrated, not claimed.",
+      note: "Law, accounting and consulting firms serving the finance sector compete on expertise that has to be demonstrated.",
     },
     {
       industry: "healthcare",
@@ -78,17 +78,17 @@ export const charlotte: LocationPage = {
     {
       title: "Two states, two rulebooks",
       detail:
-        "North Carolina and South Carolina license lawyers, real estate brokers and many trades separately, and each has its own advertising standards. A campaign reaching Fort Mill from a Charlotte business needs to be checked against both.",
+        "North Carolina and South Carolina license lawyers, real estate brokers and many trades separately, and each has its own advertising standards. A campaign reaching Fort Mill from a Charlotte business needs to be checked against the rules of both states.",
     },
     {
       title: "No blind real estate ads in North Carolina",
       detail:
-        "The North Carolina Real Estate Commission requires a broker’s advertising to include the name of the firm or sole proprietorship the broker is affiliated with. On agent-branded social accounts and landing pages, that name has to appear in the ad itself, because a mention in the profile does not count.",
+        "The North Carolina Real Estate Commission requires a broker’s advertising to include the name of the firm or sole proprietorship the broker is affiliated with. On agent-branded social accounts and landing pages, the firm’s name has to appear in the ad itself, because a mention in the profile does not count.",
     },
     {
       title: "State telemarketing laws on both sides",
       detail:
-        "North Carolina has its own telephone-solicitation statute, and South Carolina passed a telephone privacy law with a private right of action. Lead flows that end in calls or texts should keep documented consent that satisfies both.",
+        "North Carolina has its own telephone-solicitation statute, and South Carolina passed a telephone privacy law with a private right of action. Lead flows that end in calls or texts should keep documented consent that satisfies both states.",
     },
   ],
   serviceArea: [

@@ -22,7 +22,7 @@ export function AnswerPlate({ bare }: { bare?: boolean }) {
         <div className={s.body}>
           <div>
             <span className={s.aiLabel}>AI answer</span>
-            <p className={s.aiText}>Size comes from a heating load calculation, not floor area. In an older house, insulation, air leaks and window type can change the result a lot, so an installer should measure them before quoting.</p>
+            <p className={s.aiText}>Size comes from a heating load calculation; floor area alone misleads. In an older house, insulation, air leaks and window type can change the result a lot, so an installer should measure them before quoting.</p>
             <span className={s.cites}>
               {RESULTS.map((r, i) => (
                 <span key={r.site} className={s.cite} data-own={r.own ? "" : undefined} style={{ "--i": i } as CSSProperties}>

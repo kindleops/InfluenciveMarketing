@@ -296,6 +296,7 @@ export function Day({ day, who, intro }: { day: WorkDay; who: Who; intro: ReactN
               className={s.field}
               style={{ "--gx": x, "--gy": y } as CSSProperties}
               data-glide={tour >= 0 ? "" : undefined}
+              data-corrected={tomorrow ? "" : undefined}
             >
               <div className={s.pane} data-pane={glass ? "" : undefined} aria-hidden="true">
                 <span className={s.paneWord}>

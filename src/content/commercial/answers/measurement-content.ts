@@ -12,13 +12,15 @@ export const measurementContentAnswers: AnswerPage[] = [
     primaryQuery: "what is a good conversion rate",
     secondaryQueries: ["what is a good conversion rate for ecommerce", "what is a good conversion rate for google ads"],
     updated: "2026-09-30",
+    inShort:
+      "One that wins customers at a cost your margins can carry. Compare your own rate by traffic source over time, because benchmarks mix different offers.",
     shortAnswer:
-      "A good conversion rate is one that lets you win customers at a cost your margins can carry, and it varies too widely to borrow from a benchmark. It depends on what you count as a conversion, how warm the traffic is, the price and complexity of the offer, and the device mix. The comparison that matters is your own rate, by traffic source, over time.",
+      "Any rate that lets you win customers at a cost your margins can carry is a good one, and it varies too widely to borrow from a benchmark. It depends on what you count as a conversion, how warm the traffic is, the price and complexity of the offer, and the device mix. The comparison that matters is your own rate, by traffic source, over time.",
     keyPoints: [
       "A conversion rate means nothing until the conversion is defined: a purchase, a demo request and a newsletter signup are different events.",
       "Published benchmarks blend industries, offers and definitions, so they rarely tell you whether your page is doing its job.",
       "The rate you need is set by two numbers: what a visit costs and what a conversion is worth.",
-      "Judge segments, not sitewide averages. Branded search and cold social traffic behave like different businesses.",
+      "Judge each segment separately. Branded search and cold social traffic behave like different businesses.",
     ],
     sections: [
       {
@@ -48,7 +50,7 @@ export const measurementContentAnswers: AnswerPage[] = [
             ["Branded search", "Already looking for you", "Its own history; a drop usually signals a site or offer problem"],
             ["Non-brand search ads", "Has the problem, comparing options", "Cost per conversion against what a conversion is worth"],
             ["Organic informational pages", "Researching, often early", "Assisted conversions and email signups, not only sales"],
-            ["Paid social prospecting", "Interrupted, not searching", "Cost per acquired customer after a longer window"],
+            ["Paid social prospecting", "Interrupted while doing something else", "Cost per acquired customer after a longer window"],
             ["Email to existing customers", "Knows and trusts you", "Revenue per send and repeat-purchase rate"],
           ],
         },
@@ -93,12 +95,14 @@ export const measurementContentAnswers: AnswerPage[] = [
     topic: "Websites & CRO",
     metaTitle: "Why Is My Website Not Converting? The Four Usual Causes",
     metaDescription:
-      "A website usually fails to convert because of the wrong traffic, an unclear offer, missing trust or too much friction. How to diagnose which one, then fix it.",
+      "Wrong traffic, an unclear offer, missing trust or too much friction can keep a website from converting. How to find the cause on your own site, then fix it.",
     primaryQuery: "why is my website not converting",
     secondaryQueries: ["how to increase conversion rate", "what makes a good landing page"],
     updated: "2026-09-30",
+    inShort:
+      "Often the wrong visitors are arriving. After that, look for an unclear offer, too little trust, or a next step that is harder than it needs to be.",
     shortAnswer:
-      "A website usually isn’t converting for one of four reasons: the wrong visitors are arriving, the page doesn’t make the offer clear fast enough, visitors don’t trust it enough to act, or the next step is harder than it needs to be. Find out which by segmenting traffic by source, watching real sessions and testing your own forms and checkout before redesigning anything.",
+      "Sometimes the page is fine and the visitors are wrong for it. When the right people do arrive, an offer that isn’t clear fast enough, too little trust or a next step that is harder than it needs to be will still lose them. Find out which by segmenting traffic by source, watching real sessions and testing your own forms and checkout before redesigning anything.",
     keyPoints: [
       "Traffic quality problems look like page problems. Check where visitors come from before rewriting a word.",
       "Visitors decide within seconds whether a page is for them; the headline and first screen carry most of that weight.",
@@ -128,7 +132,7 @@ export const measurementContentAnswers: AnswerPage[] = [
       {
         heading: "How do you diagnose it before changing anything?",
         body: [
-          "Treat it as an investigation with a short list of suspects. The aim is to find the one or two constraints doing most of the damage, not to produce a long audit of everything that could be better.",
+          "Treat it as an investigation with a short list of suspects. The aim is to find the one or two constraints doing most of the damage. A long audit of everything that could be better can wait.",
         ],
         list: [
           "Split conversion rate by source, device and landing page to find where the gap actually is",
@@ -188,8 +192,10 @@ export const measurementContentAnswers: AnswerPage[] = [
       "how to reduce customer acquisition cost",
     ],
     updated: "2026-09-30",
+    inShort:
+      "What you spend to win one new customer: all sales and marketing costs for a period, divided by the new customers gained in it.",
     shortAnswer:
-      "Customer acquisition cost (CAC) is what you spend to win one new customer: total sales and marketing costs for a period divided by the new customers gained in that period. It should include ad spend, the relevant salaries, agency fees and tools, not media alone. Whether a CAC is good depends on how much margin a customer brings and how quickly that margin pays the cost back.",
+      "Every new customer has a price: the total sales and marketing costs of a period divided by the new customers gained in it. That is customer acquisition cost (CAC), and it should include ad spend, the relevant salaries, agency fees and tools. Whether a CAC is good depends on how much margin a customer brings and how quickly that margin pays the cost back.",
     keyPoints: [
       "CAC equals sales and marketing cost for a period divided by new customers won in the same period.",
       "Media-only CAC flatters the number; a fully loaded CAC includes people, agencies and software.",
@@ -223,7 +229,7 @@ export const measurementContentAnswers: AnswerPage[] = [
       {
         heading: "How do you reduce customer acquisition cost?",
         body: [
-          "Lowering CAC is usually about waste and conversion, not squeezing bids. The biggest gains tend to come from stopping spend that doesn’t produce customers and from converting more of the demand you already have.",
+          "Lowering CAC is usually about waste and conversion more than squeezed bids. The biggest gains tend to come from stopping spend that doesn’t produce customers and from converting more of the demand you already have.",
         ],
         list: [
           "Cut campaigns, keywords and audiences that generate leads but not customers",
@@ -271,13 +277,15 @@ export const measurementContentAnswers: AnswerPage[] = [
     primaryQuery: "what is a good ltv to cac ratio",
     secondaryQueries: ["what is a ltv to cac ratio", "what is a good ltv to cac ratio for saas"],
     updated: "2026-09-30",
+    inShort:
+      "3:1 is the usual rule of thumb. The right target depends on how lifetime value is calculated, how long payback takes and how much cash you can tie up.",
     shortAnswer:
-      "A good LTV to CAC ratio is one where each customer returns comfortably more gross margin than it cost to acquire, soon enough to fund further growth. A commonly quoted rule of thumb is 3:1, but the right target depends on how honestly lifetime value is calculated, how long payback takes, and how much cash you can tie up while waiting for it.",
+      "3:1 is the commonly quoted rule of thumb. What makes a ratio good is that each customer returns comfortably more gross margin than it cost to acquire, soon enough to fund further growth. The right target for you depends on how carefully lifetime value is calculated, how long payback takes, and how much cash you can tie up while waiting for it.",
     keyPoints: [
       "The ratio divides lifetime gross margin per customer by the cost of acquiring that customer.",
-      "3:1 is a rule of thumb, not a law; it assumes LTV is measured on margin and on realistic retention.",
+      "3:1 is only a rule of thumb; it assumes LTV is measured on margin and on realistic retention.",
       "A strong ratio with a slow payback can still starve a company of cash.",
-      "A very high ratio can mean you are underinvesting in growth, not that everything is fine.",
+      "A very high ratio can mean you are underinvesting in growth.",
     ],
     sections: [
       {
@@ -306,7 +314,7 @@ export const measurementContentAnswers: AnswerPage[] = [
           rows: [
             ["Below 1:1", "Each customer loses money", "Pricing, retention and the channels driving CAC"],
             ["Between 1:1 and 3:1", "Margins thin once overhead is paid", "Payback period and which segments pull the average down"],
-            ["Around 3:1", "Sustainable, if inputs are honest", "Whether LTV uses margin and observed retention"],
+            ["Around 3:1", "Sustainable, if the inputs are sound", "Whether LTV uses margin and observed retention"],
             ["Well above 5:1", "Possibly underinvesting in acquisition", "Whether more spend would still acquire profitable customers"],
           ],
         },
@@ -356,12 +364,14 @@ export const measurementContentAnswers: AnswerPage[] = [
     primaryQuery: "how to measure marketing roi",
     secondaryQueries: ["how to calculate marketing roi", "how to measure digital marketing roi", "how to measure content marketing roi"],
     updated: "2026-09-30",
+    inShort:
+      "Subtract marketing cost from the gross profit marketing produced, then divide by that cost. Use closed deals and a window long enough for your sales cycle.",
     shortAnswer:
-      "You measure marketing ROI by comparing the gross profit marketing produced with what the marketing cost: attributable gross profit minus marketing cost, divided by marketing cost. The hard part is deciding which revenue marketing actually caused. Use revenue from closed deals rather than leads, gross margin rather than revenue, and a time window long enough to cover your sales cycle.",
+      "Marketing ROI compares the gross profit marketing produced with what the marketing cost: attributable gross profit minus marketing cost, divided by marketing cost. The hard part is deciding which revenue marketing actually caused. Use revenue from closed deals rather than leads, gross margin rather than revenue, and a time window long enough to cover your sales cycle.",
     keyPoints: [
       "Marketing ROI = (gross profit attributable to marketing minus marketing cost) divided by marketing cost.",
       "Using revenue instead of gross profit can make a losing program look profitable.",
-      "Costs include creative, agency fees, tools and staff time, not just media.",
+      "Costs include creative, agency fees, tools and staff time as well as media.",
       "Attribution decides the numerator, so state which method you used every time you report ROI.",
     ],
     sections: [
@@ -405,7 +415,7 @@ export const measurementContentAnswers: AnswerPage[] = [
       },
       {
         q: "How do you measure digital marketing ROI?",
-        a: "Track every lead to its source, carry that source through your CRM to closed revenue, and compare the resulting gross profit with total digital spend. Importing offline sales back into ad platforms closes the loop so campaigns are measured on buyers, not clicks.",
+        a: "Track every lead to its source, carry that source through your CRM to closed revenue, and compare the resulting gross profit with total digital spend. Importing offline sales back into ad platforms closes the loop so campaigns are measured on buyers.",
       },
       {
         q: "How do you measure content marketing ROI?",
@@ -435,13 +445,15 @@ export const measurementContentAnswers: AnswerPage[] = [
     primaryQuery: "what is incrementality testing",
     secondaryQueries: ["what is incrementality testing in marketing"],
     updated: "2026-09-30",
+    inShort:
+      "A test that compares people who were exposed to an ad with a similar group who weren’t. The difference in sales or leads is what the ad caused.",
     shortAnswer:
-      "Incrementality testing measures how many sales or leads a marketing activity actually caused, by comparing a group that was exposed to it with a similar group that wasn’t. The difference between the two groups is the incremental lift. It answers the question attribution cannot: how much of this would have happened anyway if we had never run the ads?",
+      "How many of these sales would have happened anyway, if we had never run the ads? Incrementality testing answers that question, which attribution cannot, by comparing a group that was exposed to a marketing activity with a similar group that wasn’t. The difference in sales or leads between the two groups is the incremental lift: what the activity actually caused.",
     keyPoints: [
       "Attribution shows which ads touched a buyer; incrementality shows which ads changed the outcome.",
       "Every test needs a control group that is held back from the activity but otherwise comparable.",
       "Retargeting and branded search often look strong in attribution and weaker in incrementality tests.",
-      "The output worth acting on is incremental cost per customer, not reported cost per conversion.",
+      "The output worth acting on is incremental cost per customer. Reported cost per conversion flatters the ads.",
     ],
     sections: [
       {
@@ -476,8 +488,8 @@ export const measurementContentAnswers: AnswerPage[] = [
       {
         heading: "What do you do with the result?",
         body: [
-          "Convert the lift into an incremental cost per customer and compare it with what a customer is worth. That, not the platform’s reported figure, is the basis for budget decisions.",
-          "For example, a retargeting program reports 400 conversions a month on $8,000 of spend, which looks like $20 each. A holdout test shows only 100 of those purchases would not have happened without the ads. The incremental cost is $80 per conversion. It may still be worth running, but it now competes for budget on honest terms.",
+          "Convert the lift into an incremental cost per customer and compare it with what a customer is worth. Base budget decisions on that figure, whatever the platform reports.",
+          "For example, a retargeting program reports 400 conversions a month on $8,000 of spend, which looks like $20 each. A holdout test shows only 100 of those purchases would not have happened without the ads. The incremental cost is $80 per conversion. It may still be worth running, but it now competes for budget on its real cost.",
         ],
       },
     ],
@@ -514,12 +526,14 @@ export const measurementContentAnswers: AnswerPage[] = [
     topic: "Measurement",
     metaTitle: "What Is Marketing Mix Modeling (MMM)? How It Works",
     metaDescription:
-      "Marketing mix modeling estimates each channel’s contribution to sales from aggregate data, not user tracking. How MMM works, what it needs, and when it pays off.",
+      "Marketing mix modeling estimates what each channel adds to sales from aggregate data, with no user tracking. How MMM works, what it needs, and when it pays off.",
     primaryQuery: "what is marketing mix modeling",
     secondaryQueries: ["how does marketing mix modeling work", "what is mmm in marketing attribution"],
     updated: "2026-09-30",
+    inShort:
+      "A statistical method that estimates what each channel contributed to sales from weekly or daily totals, with no tracking of individual users.",
     shortAnswer:
-      "Marketing mix modeling (MMM) is a statistical method that estimates how much each marketing channel contributed to sales using aggregate weekly or daily data instead of tracking individual users. It relates spend in each channel, along with factors like pricing, seasonality and promotions, to outcomes over time, then estimates each channel’s contribution and the point where extra spend stops paying off.",
+      "With weekly or daily totals in place of individual user data, marketing mix modeling (MMM) estimates how much each marketing channel contributed to sales. It relates spend in each channel, along with factors like pricing, seasonality and promotions, to outcomes over time, then estimates each channel’s contribution and the point where extra spend stops paying off.",
     keyPoints: [
       "MMM works from totals over time, so it needs no cookies, device IDs or user-level tracking.",
       "It covers channels attribution struggles with, such as TV, radio, podcasts and out-of-home.",
@@ -603,11 +617,13 @@ export const measurementContentAnswers: AnswerPage[] = [
     primaryQuery: "is blogging still worth it",
     secondaryQueries: ["does content marketing still work", "how often should i blog for seo"],
     updated: "2026-09-30",
+    inShort:
+      "For posts that answer a question buyers search for with expertise others can’t copy, yes. Generic articles now get summarized by AI answers without a click.",
     shortAnswer:
-      "Blogging is still worth it when each post answers a question your buyers actually search for, draws on expertise or data others can’t copy, and leads to a page that sells. It is rarely worth it as a schedule of generic articles, which AI answers now summarize without sending a click. Whether it pays for you depends on search demand in your topic, your site’s authority and your patience.",
+      "A post that answers a question your buyers actually search for, draws on expertise or data others can’t copy, and leads to a page that sells still earns its place. A schedule of generic articles rarely does, because AI answers now summarize them without sending a click. Whether blogging pays for you depends on search demand in your topic, your site’s authority and your patience.",
     keyPoints: [
       "Generic explainers lose clicks to AI summaries; first-hand experience, original data and clear opinions still earn them.",
-      "A blog works best as organized topic coverage tied to commercial pages, not as a stream of unrelated posts.",
+      "A blog works best as organized topic coverage tied to commercial pages. A stream of unrelated posts adds little.",
       "Results usually take months, so blogging suits businesses that can commit for at least a year.",
       "Updating and consolidating existing posts often beats publishing more of them.",
     ],
@@ -616,7 +632,7 @@ export const measurementContentAnswers: AnswerPage[] = [
         heading: "What has changed for blogs since AI answers?",
         body: [
           "Search engines and AI assistants now answer simple questions directly. A post that only defines a term or repeats what ten other pages say is easy to summarize, so it earns fewer visits than it once did.",
-          "What still earns clicks and citations is content an AI can’t assemble from the average of the web: specific experience, numbers you collected, worked examples, strong comparisons and honest opinions. Those same qualities also make a page more likely to be quoted as a source.",
+          "What still earns clicks and citations is content an AI can’t assemble from the average of the web: specific experience, numbers you collected, worked examples, strong comparisons and clear opinions. Those same qualities also make a page more likely to be quoted as a source.",
         ],
       },
       {
@@ -643,7 +659,7 @@ export const measurementContentAnswers: AnswerPage[] = [
         ],
         list: [
           "Do your buyers search for answers before they buy, or buy through referral and relationships?",
-          "Can subject-matter experts contribute knowledge, not just approve drafts?",
+          "Can subject-matter experts contribute knowledge of their own beyond approving drafts?",
           "Is there a product or service page each post can naturally lead to?",
           "Can you sustain the program for a year without judging it at month three?",
           "Would updating the posts you already have deliver more than writing new ones?",
@@ -687,13 +703,15 @@ export const measurementContentAnswers: AnswerPage[] = [
     primaryQuery: "is email marketing worth it",
     secondaryQueries: ["is email marketing still effective", "what is a good email open rate"],
     updated: "2026-12-24",
+    inShort:
+      "For most businesses with an opted-in list, yes: you own the channel and each send costs little. Relevance and list quality matter far more than list size.",
     shortAnswer:
-      "Email marketing is still worth it for most businesses with an opted-in list, because you own the channel, each send costs little, and it reaches customers without paying for every impression. It pays when messages fit where each person is in their relationship with you, and underperforms as a weekly blast to everyone. Its value depends on list quality and relevance far more than list size.",
+      "Most businesses with an opted-in list should keep sending: you own the channel, each send costs little, and email reaches customers without paying for every impression. It pays when messages fit where each person is in their relationship with you, and underperforms as a weekly blast to everyone. Its value depends on list quality and relevance far more than list size.",
     keyPoints: [
       "Email is an owned channel: you pay no bid price to reach subscribers who asked to hear from you, though inbox providers still filter and sort what you send.",
       "Automated flows triggered by behavior usually outperform one-off campaigns sent to the whole list.",
       "Open rates became unreliable once Apple began preloading email content for privacy; judge clicks, revenue and replies instead.",
-      "Deliverability depends on authentication, consent and engagement, not just what you write.",
+      "Deliverability depends on authentication, consent and engagement as much as on what you write.",
     ],
     sections: [
       {
@@ -770,8 +788,10 @@ export const measurementContentAnswers: AnswerPage[] = [
     primaryQuery: "what is lifecycle marketing",
     secondaryQueries: ["what is lifecycle email marketing", "what is customer lifecycle marketing"],
     updated: "2026-09-30",
+    inShort:
+      "Messages matched to where each customer stands, from new subscriber to lapsing buyer, sent mostly through email, SMS and messages inside the product.",
     shortAnswer:
-      "Lifecycle marketing is the practice of sending each customer the message that fits where they are in their relationship with you, such as new subscriber, first-time buyer, regular customer or lapsing, instead of the same message to everyone. It runs mostly through email, SMS and in-product messages triggered by behavior, and its aim is to move each person to the next stage and keep them longer.",
+      "Lifecycle marketing matches the message to the customer’s stage: new subscriber, first-time buyer, regular customer or lapsing. It runs mostly through email, SMS and in-product messages triggered by behavior, and its aim is to move each person to the next stage and keep them longer.",
     keyPoints: [
       "Lifecycle marketing organizes messages by customer stage rather than by campaign calendar.",
       "Most of it is automated: behavior such as signing up, buying or going quiet triggers the next message.",
@@ -792,7 +812,7 @@ export const measurementContentAnswers: AnswerPage[] = [
             ["First-time customer", "Confidence they chose well", "Setup help, usage tips, what to expect next", "Second purchase or activation"],
             ["Active customer", "Continued value", "Relevant recommendations and account news", "Repeat rate, expansion, referrals"],
             ["Lapsing customer", "A reason to come back", "Reminder, replenishment prompt or check-in", "Reactivation rate"],
-            ["Lost customer", "An honest invitation or a clean goodbye", "Win-back offer, then suppression", "Win-back revenue and list health"],
+            ["Lost customer", "A plain invitation or a clean goodbye", "Win-back offer, then suppression", "Win-back revenue and list health"],
           ],
         },
       },

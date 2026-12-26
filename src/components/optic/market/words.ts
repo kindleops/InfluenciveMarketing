@@ -29,5 +29,5 @@ export const listed = (xs: string[]) => (xs.length < 2 ? xs.join("") : `${xs.sli
 /** The same, for a narrow column: a compound never breaks at its hyphen. */
 export const whole = (t: string) => set(t).replace(/(\w)-(\w)/g, "$1\u2011$2");
 
-/** "December 24, 2026" */
-export const day = (iso: string) => new Intl.DateTimeFormat("en-US", { month: "long", day: "numeric", year: "numeric", timeZone: "UTC" }).format(new Date(`${iso}T12:00:00Z`));
+/** "December 2026": the month a page was last read through. The exact day stays in dateTime. */
+export const month = (iso: string) => new Intl.DateTimeFormat("en-US", { month: "long", year: "numeric", timeZone: "UTC" }).format(new Date(`${iso}T12:00:00Z`));

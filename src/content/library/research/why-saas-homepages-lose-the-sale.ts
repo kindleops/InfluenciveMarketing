@@ -37,7 +37,7 @@ export const saasHomepages: Research = {
     { type: "p", text: "Software buying has moved upstream. A buyer hears about a category, searches, asks peers, reads comparison pages and visits a handful of vendor sites. Most of that happens without a salesperson involved. Sales often meets the buyer only after a shortlist exists." },
     { type: "p", text: "It also rarely happens alone. A mid-market purchase usually involves a buying group: the person with the problem, their manager, someone from finance, often IT or security, and occasionally procurement. Each arrives at the homepage at a different moment, with a different question, and most will never talk to your sales team before the choice is made." },
     { type: "figure", title: "The buyer's path before the demo", caption: "Read top to bottom. The homepage sits at the second and third steps, where a vendor is kept or dropped. The demo request comes last, after the decision that matters has been made.", figure: { kind: "flow", steps: [
-      { label: "Trigger", detail: "A problem becomes costly enough that someone starts looking. They search the problem, not your category name." },
+      { label: "Trigger", detail: "A problem becomes costly enough that someone starts looking. They search the problem, often without knowing your category name." },
       { label: "Long list", detail: "Search, peers and comparison pages produce a handful of vendors. Each gets one homepage visit." },
       { label: "Five-second filter", detail: "The buyer decides whether this is for companies like theirs and their problem. Most vendors are dropped here." },
       { label: "Quiet evaluation", detail: "Pricing, product tour, security page, integrations. Links are shared with the rest of the group." },
@@ -66,7 +66,7 @@ export const saasHomepages: Research = {
       { label: "Where most visitors are", detail: "Early, curious, often not the decision-maker. Serve them with a tour, pricing, a short explainer or a sandbox." },
       { label: "Where most homepages put them", detail: "An early buyer is asked for a meeting. They leave, and the loss never shows up as a failed conversion." },
     ] } },
-    { type: "p", text: "The fix is a ladder of commitment, not a louder button. Each rung lets a buyer go one step further without talking to anyone until they choose to." },
+    { type: "p", text: "The fix is a ladder of commitment. Each rung lets a buyer go one step further without talking to anyone until they choose to." },
     { type: "ol", items: [
       "A short explainer: a two-minute video or a single page that says what the product does and for whom.",
       "An interactive product tour that shows the real interface doing the main job, with no form in front of it.",
@@ -81,7 +81,7 @@ export const saasHomepages: Research = {
     { type: "table", caption: "Decorative proof versus specific proof", columns: ["Decorative", "Specific", "Why the specific version works"], rows: [
       ["A row of logos", "Three customers the buyer's size, with the team and use case named", "The buyer can see themselves in it"],
       ["\"Loved by thousands of teams\"", "One customer story with the problem, the before and the change", "It answers \"does it work for this problem\""],
-      ["A five-star badge", "A quote that names a real friction the product removed", "It sounds like a person, not a campaign"],
+      ["A five-star badge", "A quote that names a real friction the product removed", "It sounds like a person wrote it"],
       ["\"Enterprise-grade security\"", "A security page listing what is actually in place, with a contact", "IT can check it without asking sales"],
       ["\"Integrates with everything\"", "The integrations this buyer's stack needs, with how deep each goes", "It removes a specific objection"],
     ] },
@@ -113,7 +113,7 @@ export const saasHomepages: Research = {
     { type: "ol", items: [
       "Rewrite the hero so it names what the product does and who it is for, then run the squint test with three people in your market.",
       "Replace the logo wall, or add beneath it, three customers who resemble your core buyer, each with the team and use case named.",
-      "Add an ungated product tour and link it next to the demo button as an equal, not a footnote.",
+      "Add an ungated product tour and link it next to the demo button as an equal.",
       "Publish pricing or pricing logic: what drives cost, where plans start, and what moves a deal to custom.",
       "Write a one-page overview for the champion to forward, and link it from the homepage and the pricing page.",
       "Put security, integrations and implementation on pages IT and finance can find without asking.",

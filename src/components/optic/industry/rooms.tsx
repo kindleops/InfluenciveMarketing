@@ -33,7 +33,7 @@ export function Market({ of: { p }, ground, set = "across", open = 1, lede, clas
         <h2 id="market-title" className={cx(o.headline, s.marketHead)}>
           {p.context.heading}
         </h2>
-        <p className={s.large}>{[lede, first].filter(Boolean).join(" ")}</p>
+        <p className={s.large}>{keepWhole([lede, first].filter(Boolean).join(" "))}</p>
         <Rest className={s.columns}>
           {[rest, ...more].filter(Boolean).map((t) => (
             <p key={t.slice(0, 40)}>{t}</p>
@@ -123,7 +123,7 @@ export function Start({ of, title, ground, className }: Common & { /** The first
           {title}
         </h2>
         <p className={s.large}>
-          {one.text} That is the work of {`weeks ${one.from} to ${one.to}`.replaceAll(" ", "\u00a0")}.
+          {keepWhole(one.text)} That is the work of {`weeks ${one.from} to ${one.to}`.replaceAll(" ", "\u00a0")}.
         </p>
         <Folds lists={[{ id: "weeks", title: "The rest of the first ninety days", rows: later.map((w) => ({ name: w.name, when: `Weeks ${w.from} to ${w.to}`, text: w.text })) }, ...channelsOf(of)]} />
       </div>

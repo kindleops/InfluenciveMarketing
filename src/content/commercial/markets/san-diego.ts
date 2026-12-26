@@ -38,7 +38,7 @@ export const sanDiego: LocationPage = {
     {
       title: "Technical content opens the funnel",
       detail:
-        "Scientists find vendors through application notes, protocols, publications and conference posters. Search programs for tools, reagents and contract research are built around methods and assay terms, not generic industry keywords.",
+        "Scientists find vendors through application notes, protocols, publications and conference posters. Search programs for tools, reagents and contract research are built around methods and assay terms.",
     },
     {
       title: "North County and the South Bay are different markets",
@@ -67,7 +67,7 @@ export const sanDiego: LocationPage = {
     },
     {
       industry: "professional-services",
-      note: "Engineering, government contracting and advisory firms whose buyers need evidence of capability and past performance, not slogans.",
+      note: "Engineering, government contracting and advisory firms whose buyers need evidence of capability and past performance.",
     },
     {
       industry: "b2b-saas",
@@ -78,17 +78,17 @@ export const sanDiego: LocationPage = {
     {
       title: "Medical privacy beyond HIPAA",
       detail:
-        "California’s Confidentiality of Medical Information Act reaches further than HIPAA in places, including businesses that offer apps or software designed to hold people’s medical information. Digital health products built here should be checked against it before pixels or retargeting are switched on.",
+        "California’s Confidentiality of Medical Information Act reaches further than HIPAA in places, including businesses that offer apps or software designed to hold people’s medical information. Digital health products built here should be checked against the act before pixels or retargeting are switched on.",
     },
     {
       title: "Health data is sensitive personal information",
       detail:
-        "Under the state privacy law, information about health is a sensitive category that consumers can ask a business to limit. Intake forms, symptom tools and condition-specific landing pages need consent and tagging designed with that right in mind.",
+        "Under the state privacy law, information about health is a sensitive category that consumers can ask a business to limit. Intake forms, symptom tools and condition-specific landing pages need consent and tagging designed around a person’s right to limit its use.",
     },
     {
       title: "Compliance programs for drug makers",
       detail:
-        "California requires pharmaceutical companies to adopt a compliance program for their dealings with health care professionals, aligned with federal guidance, and to publish a declaration that they follow it. Clinician-facing events, sponsored content and promotional spend belong inside that program.",
+        "California requires pharmaceutical companies to adopt a compliance program for their dealings with health care professionals, aligned with federal guidance, and to publish a declaration that they follow it. Clinician-facing events, sponsored content and promotional spend belong inside the compliance program.",
     },
     {
       title: "Export controls on technical content",
@@ -109,7 +109,7 @@ export const sanDiego: LocationPage = {
     "Temecula",
   ],
   howWeWork: {
-    heading: "Paced by review cycles, not just campaign calendars.",
+    heading: "Paced by review cycles and campaign calendars.",
     body: [
       "Work runs inside the Pacific workday, with one recurring working session a week and a written update every Monday: what shipped, what’s waiting in review and what the numbers say. Every clinical, legal, regulatory or export review follows a documented approval path. Drafts reach the right reviewer early, comments collect in one place, and nobody has to chase a signature through a long email thread.",
       "For life sciences companies the rhythm follows the medical-legal-regulatory cycle and the conference calendar: approved claims are stored with their references so later campaigns can reuse them, and launches line up with product news and major scientific meetings. For clinics and hospitality it runs faster, with weekly booking and occupancy reporting and a monthly plan that anticipates summer and convention peaks. A quarterly review decides which services and neighborhoods earn more budget. We work next to your scientists, business development leads or front-desk managers, depending on who actually talks to the buyer.",

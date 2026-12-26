@@ -1,9 +1,11 @@
+/* A card is as tall as its words: one that is longer than the window runs on past its foot. */
 .body {
   display: grid;
   grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
   gap: 14px;
   padding: 14px;
   min-height: 0;
+  grid-auto-rows: minmax(min-content, 1fr);
 }
 .canvas {
   position: relative;
@@ -15,8 +17,6 @@
   background-image: radial-gradient(circle, #d8d8da 1px, transparent 1.2px);
   background-size: 14px 14px;
   border: 1px solid var(--line);
-  min-height: 0;
-  overflow: hidden;
 }
 .flowName {
   font-weight: 600;
@@ -116,8 +116,6 @@
 .preview {
   display: flex;
   flex-direction: column;
-  min-height: 0;
-  overflow: hidden;
 }
 .pMeta {
   padding: 8px 12px;
@@ -144,8 +142,6 @@
   display: flex;
   flex-direction: column;
   gap: 8px;
-  overflow: hidden;
-  min-height: 0;
 }
 .mArt {
   position: relative;

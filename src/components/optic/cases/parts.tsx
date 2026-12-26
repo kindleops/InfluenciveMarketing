@@ -22,8 +22,8 @@ export const cx = (...c: (string | false | undefined)[]) => c.filter(Boolean).jo
 
 /* ---- Captures --------------------------------------------------------------- */
 
-/** One picture and the part of it to show: left, top, width and height in its own pixels. */
-export type Cut = { src: string; alt: string; caption?: string; w: number; h: number; at?: readonly [number, number, number, number]; look?: boolean };
+/** One picture and the part of it to show: left, top, width and height in its own pixels. `opens`: the whole capture, where the picture is a part saved on its own (it has an AVIF beside it). */
+export type Cut = { src: string; alt: string; caption?: string; w: number; h: number; at?: readonly [number, number, number, number]; look?: boolean; opens?: string };
 
 /** Finds a capture in the entry by its file name, so no path or alt text is typed twice. */
 export const cutsOf = (item: WorkItem) => (name: string, at?: Cut["at"]): Cut => {
@@ -40,6 +40,8 @@ export const inOrder = (item: WorkItem, names: string[]): WorkShot[] => {
   return [...lead, ...shots.filter((x) => !lead.includes(x))];
 };
 
+const avif = (c: Cut) => c.src.replace(/webp$/, "avif");
+
 const box = (c: Cut, p: string) => {
   const [x, y, w, h] = c.at ?? [0, 0, c.w, c.h];
   return { [`--${p}w`]: w, [`--${p}h`]: h, [`--${p}s`]: `${(c.w / w) * 100}%`, [`--${p}x`]: `${(-x / w) * 100}%`, [`--${p}y`]: `${(-y / h) * 100}%` };
@@ -47,17 +49,24 @@ const box = (c: Cut, p: string) => {
 
 /**
  * A capture, cut to what matters. `hand` is what a phone gets instead:
- * another part, or the product's own phone screen.
+ * another part, or the product's own phone screen. `framed`: whole on every
+ * side, in a frame of its own.
  */
-export function Capture({ wide, hand = wide, alt, first, className, children }: { wide: Cut; hand?: Cut; alt?: string; first?: boolean; className?: string; children?: ReactNode }) {
+export function Capture({ wide, hand = wide, alt, first, framed, className, children }: { wide: Cut; hand?: Cut; alt?: string; first?: boolean; framed?: boolean; className?: string; children?: ReactNode }) {
   return (
-    <div className={cx(s.cut, className)} data-form={!wide.src.includes("-mobile") ? "desk" : (wide.at?.[3] ?? wide.h) > 1000 ? "phone" : undefined} style={{ ...box(wide, "w"), ...box(hand, "h") } as CSSProperties}>
+    <div className={cx(s.cut, framed && s.framed, className)} data-form={!wide.src.includes("-mobile") ? "desk" : (wide.at?.[3] ?? wide.h) > 1000 ? "phone" : undefined} style={{ ...box(wide, "w"), ...box(hand, "h") } as CSSProperties}>
       <picture>
-        {hand.src !== wide.src && <source media="(max-width: 43.6875em)" srcSet={hand.src} width={hand.w} height={hand.h} />}
+        {hand.src !== wide.src && (
+          <>
+            {hand.opens && <source media="(max-width: 43.6875em)" type="image/avif" srcSet={avif(hand)} width={hand.w} height={hand.h} />}
+            <source media="(max-width: 43.6875em)" srcSet={hand.src} width={hand.w} height={hand.h} />
+          </>
+        )}
+        {wide.opens && <source type="image/avif" srcSet={avif(wide)} />}
         <img src={wide.src} alt={alt ?? wide.alt} width={wide.w} height={wide.h} loading={first ? "eager" : "lazy"} fetchPriority={first ? "high" : undefined} decoding="async" />
       </picture>
       {children}
-      {wide.look && <Look src={wide.src} label={wide.caption ?? wide.alt} />}
+      {(wide.look ?? !!wide.opens) && <Look src={wide.opens ?? wide.src} label={wide.caption ?? wide.alt} />}
     </div>
   );
 }

@@ -12,6 +12,7 @@ import { serviceBySlug } from "@/seo/registry";
 import { Content } from "./Content";
 import { Proof } from "./Proof";
 import s from "./contentpage.module.css";
+import { keepWhole } from "@/components/optic/whole";
 
 /*
  * /services/content-marketing. The page's own article, photographed on heavy
@@ -148,7 +149,7 @@ export function ContentPage() {
               </li>
             ))}
             <li data-own="">
-              <b>We cut into a nine-year-old roof and wrung water out of it</b>
+              <b>{keepWhole("We cut into a nine-year-old roof and wrung water out of it")}</b>
               <span>Tarrowby Roofing</span>
             </li>
           </ul>

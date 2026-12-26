@@ -77,8 +77,18 @@
 .six dt a:hover {
   text-decoration-color: color-mix(in oklab, currentColor 50%, transparent);
 }
+.six dt.name {
+  font-size: clamp(1.875rem, 1.2rem + 1.45vw, 2.75rem);
+  letter-spacing: -0.038em;
+  line-height: 1.1;
+}
 .six dd {
   margin: 0.45rem 0 0;
+}
+@media (min-width: 53.75em) {
+  .six dd {
+    font-size: 1.125rem;
+  }
 }
 @media (min-width: 53.75em) {
   .team,

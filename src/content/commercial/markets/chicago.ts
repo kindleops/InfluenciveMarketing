@@ -43,7 +43,7 @@ export const chicago: LocationPage = {
     {
       title: "Legal auctions in Cook County are heavy",
       detail:
-        "Personal injury, workers’ compensation and business litigation keywords are expensive here. Firms need a clear view of cost per signed case, not cost per call, before they scale spend.",
+        "Personal injury, workers’ compensation and business litigation keywords are expensive here. Firms need a clear view of cost per signed case before they scale spend.",
     },
     {
       title: "A natural test market",
@@ -78,7 +78,7 @@ export const chicago: LocationPage = {
     {
       title: "BIPA and biometric data",
       detail:
-        "The Illinois Biometric Information Privacy Act requires written notice, written consent and a public retention policy before a business collects biometric identifiers such as face geometry, fingerprints or voiceprints. It carries a private right of action and has produced a large volume of litigation. Virtual try-on, photo tools, voice features and some identity checks in a marketing stack can fall under it, so we review those before launch.",
+        "The Illinois Biometric Information Privacy Act requires written notice, written consent and a public retention policy before a business collects biometric identifiers such as face geometry, fingerprints or voiceprints. It carries a private right of action and has produced a large volume of litigation. Virtual try-on, photo tools, voice features and some identity checks in a marketing stack can fall under the act, so we review them before launch.",
     },
     {
       title: "Consumer Fraud and Deceptive Business Practices Act",

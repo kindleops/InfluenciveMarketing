@@ -626,7 +626,7 @@ export const COMBOS_C: Record<string, Demo> = {
               compare: [118, 115, 120, 117, 121, 118, 122, 119, 121, 120, 123, 121],
               compareLabel: "Metro-wide budgets, before",
               xs: ["Dec", "Jan", "Feb"],
-              mark: { i: 4, text: "Budgets set by studio" },
+              mark: { i: 2, text: "Budgets set by studio" },
             }}
             table={{
               head: ["Studio", "First classes", "Cost each"],

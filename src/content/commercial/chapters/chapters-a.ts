@@ -11,7 +11,7 @@ import type { ChapterSet } from "./types";
 export const chaptersA: ChapterSet = {
   "seo/ecommerce": [
     {
-      kicker: "Where shoppers land",
+      kicker: "",
       title: "A collection page, written as the answer to a search",
       body: [
         "Someone searching for a five-quart Dutch oven or a set of carbon steel pans is ready to compare products, and the page that meets them is almost always a collection, not a blog post.",
@@ -37,7 +37,7 @@ export const chaptersA: ChapterSet = {
       },
     },
     {
-      kicker: "Filter discipline",
+      kicker: "",
       title: "Which filter combinations deserve a page of their own",
       body: [
         "Each color, size and price filter can mint a fresh URL. A cookware catalog of a few hundred products can turn into tens of thousands of near-identical addresses, and crawlers spend their visits there instead of on pages able to rank.",
@@ -57,7 +57,7 @@ export const chaptersA: ChapterSet = {
       },
     },
     {
-      kicker: "Stock that moves",
+      kicker: "",
       title: "Sold-out and discontinued, decided in advance",
       body: [
         "A store’s catalog never holds still. Pans sell out before the holidays, colors get retired, new sizes arrive as variants. Dealing with each change by hand means a page that ranked vanishes the week its product runs out.",
@@ -80,7 +80,7 @@ export const chaptersA: ChapterSet = {
 
   "paid-media/ecommerce": [
     {
-      kicker: "Feed first",
+      kicker: "",
       title: "The product feed writes most of the ad",
       body: [
         "Shopping, Performance Max and Meta’s catalog ads assemble every ad from product data. A title that reads like a warehouse code, an empty GTIN field or availability a day out of date caps reach before a single bid is set.",
@@ -102,7 +102,7 @@ export const chaptersA: ChapterSet = {
       },
     },
     {
-      kicker: "Labels by margin",
+      kicker: "",
       title: "Custom labels keep hero boots apart from clearance",
       body: [
         "Under one return-on-ad-spend target, volume sellers starve the products that earn most. Custom labels in the feed tag each shoe by margin band, bestseller status and season, and campaigns are built on those labels, so hero lines, the long tail, clearance and new launches each get a budget and target of their own.",
@@ -122,7 +122,7 @@ export const chaptersA: ChapterSet = {
       },
     },
     {
-      kicker: "Profit, not ROAS",
+      kicker: "",
       title: "What the platforms claim, set beside the store’s orders",
       body: [
         "Return on ad spend rewards easy wins: cheap items sold to existing customers, or clicks on the store’s own name. Wendle’s account splits brand from non-brand and new customers from repeat buyers, with targets set on contribution margin.",
@@ -151,7 +151,7 @@ export const chaptersA: ChapterSet = {
 
   "cro/ecommerce": [
     {
-      kicker: "Ask first",
+      kicker: "",
       title: "Shoppers will tell you where they gave up",
       body: [
         "Few businesses record behavior as closely as a store. Each product view, cart addition, checkout screen and payment attempt is logged, which shows exactly where shoppers fall away, by device and by traffic source. It rarely says why.",
@@ -169,7 +169,7 @@ export const chaptersA: ChapterSet = {
       },
     },
     {
-      kicker: "The last questions",
+      kicker: "",
       title: "A buy box that answers before the cart has to",
       body: [
         "Nobody can pick up a bowl through a screen, so Saltmere’s product page has to stand in for the shop floor. Photos show scale and detail, care notes sit near the price, and delivery date, shipping cost and returns appear beside the add-to-cart button rather than later.",
@@ -194,7 +194,7 @@ export const chaptersA: ChapterSet = {
       },
     },
     {
-      kicker: "Tests that count",
+      kicker: "",
       title: "A test plan signed before the first visitor arrives",
       body: [
         "Many stores lack the orders to detect a small change in a sensible time. So tests are bolder, run on the busiest templates or measure an earlier step such as add-to-cart, and the sample size comes from real traffic before launch.",
@@ -234,7 +234,7 @@ export const chaptersA: ChapterSet = {
 
   "email-marketing/ecommerce": [
     {
-      kicker: "The flows",
+      kicker: "",
       title: "Flows that start from what each coffee drinker does",
       body: [
         "Most of a store’s email revenue arrives through messages nobody sends by hand. A welcome series, nudges after an abandoned browse or cart, post-purchase care, replenishment and win-back each begin with something a shopper did.",
@@ -253,7 +253,7 @@ export const chaptersA: ChapterSet = {
       },
     },
     {
-      kicker: "The inbox gate",
+      kicker: "",
       title: "What Gmail and Yahoo expect from a bulk sender",
       body: [
         "Inbox placement is now a condition of sending, not a bonus. Gmail and Yahoo hold anyone mailing in bulk to three things: a domain authenticated with SPF, DKIM and DMARC, an unsubscribe that takes a single click, and a low rate of spam complaints.",
@@ -272,7 +272,7 @@ export const chaptersA: ChapterSet = {
       },
     },
     {
-      kicker: "Fewer codes",
+      kicker: "",
       title: "A calendar people open for more than discounts",
       body: [
         "When every send carries a code, full-price orders shrink and the list learns to wait for the next one. Promotions blasted to everyone every few days also push complaints up, which hurts the very inbox placement the flows depend on.",
@@ -304,7 +304,7 @@ export const chaptersA: ChapterSet = {
 
   "marketing-automation/ecommerce": [
     {
-      kicker: "Product-timed",
+      kicker: "",
       title: "Reminders that follow each order’s own run-out date",
       body: [
         "A water filter lasts a predictable number of gallons; a bag of dog food, a predictable number of weeks. The workflow looks at what each order contained and how many, estimates when that household will run low, and sets a reminder just ahead of it.",
@@ -330,7 +330,7 @@ export const chaptersA: ChapterSet = {
       },
     },
     {
-      kicker: "Consent per channel",
+      kicker: "",
       title: "Texts and emails each need their own permission",
       body: [
         "Each channel answers to its own rules, so permission is recorded separately for text and email, noting where and when it was given. FCC rules under the TCPA call for the customer’s prior express written consent before automated marketing texts, a STOP reply ends them, and some states, Florida and Oklahoma among them, have telemarketing laws of their own.",
@@ -349,7 +349,7 @@ export const chaptersA: ChapterSet = {
       },
     },
     {
-      kicker: "Beyond the inbox",
+      kicker: "",
       title: "Rules that join the store, help desk and CRM",
       body: [
         "When an office orders twenty filters at once, that buyer is a business account and a salesperson should call. A customer waiting on a return shouldn’t get a cheerful upsell that afternoon. Review requests land better after delivery than after checkout.",
@@ -385,7 +385,7 @@ export const chaptersA: ChapterSet = {
 
   "marketing-analytics/ecommerce": [
     {
-      kicker: "Which number",
+      kicker: "",
       title: "Three revenue figures, each answering its own question",
       body: [
         "Each ad platform counts conversions inside its own attribution window, adds view-through and modeled conversions, and claims the same order its rivals claim. Add Meta, Google and TikTok together and the total usually beats what the store sold.",
@@ -404,7 +404,7 @@ export const chaptersA: ChapterSet = {
       },
     },
     {
-      kicker: "Server-side, carefully",
+      kicker: "",
       title: "Purchases sent from the server, with opt-outs intact",
       body: [
         "Ad blockers, consent banners and browser tracking limits mean some purchases never reach a browser tag. Server-side tagging reports the sale from the store’s own server, through routes such as the Conversions API on Meta and enhanced conversions on Google, matched on transaction ID so it isn’t counted twice.",
@@ -437,7 +437,7 @@ export const chaptersA: ChapterSet = {
       },
     },
     {
-      kicker: "Cause, after returns",
+      kicker: "",
       title: "Testing what a channel adds once the refunds land",
       body: [
         "In swimwear a large share of orders comes back, and not evenly: a campaign that sells try-on bundles may shine on gross sales and fade once the refunds come through. So reporting starts from revenue net of returns and discounts, split by new and returning customers.",
@@ -460,7 +460,7 @@ export const chaptersA: ChapterSet = {
 
   "social-media/ecommerce": [
     {
-      kicker: "The plumbing",
+      kicker: "",
       title: "Tagged posts can only sell what the site can ship",
       body: [
         "A harness sells when it’s on a dog that pulls; a rain shell, when it’s out in the rain. That footage mostly comes from creators and customers, and it travels as tagged posts across Instagram, Facebook, Pinterest and TikTok Shop.",
@@ -480,7 +480,7 @@ export const chaptersA: ChapterSet = {
       },
     },
     {
-      kicker: "Borrowed content",
+      kicker: "",
       title: "Customer photos, reviews and music come with rules",
       body: [
         "Anyone paid, sent a free product or earning a commission has to disclose it clearly under the FTC’s Endorsement Guides, said or shown in the video and not only written in the caption, and the brand briefs creators and checks their posts.",
@@ -499,7 +499,7 @@ export const chaptersA: ChapterSet = {
       },
     },
     {
-      kicker: "Three jobs",
+      kicker: "",
       title: "From organic test to paid ad, counted in orders",
       body: [
         "Organic reach rises and falls without warning, so a store’s own posts do three jobs: test which creative makes people stop scrolling, stay close to repeat buyers, and hand the winners to paid social as Meta partnership ads or TikTok Spark Ads.",
@@ -522,7 +522,7 @@ export const chaptersA: ChapterSet = {
 
   "web-design/ecommerce": [
     {
-      kicker: "The app budget",
+      kicker: "",
       title: "Every app weighed against what it earns on a phone",
       body: [
         "Most store design is template design. A single product template draws every item in the catalog, so the variant picker, the fabric guide, delivery dates, returns and reviews are designed once and filled from product fields and metafields. On Shopify, Online Store 2.0 sections let merchandisers rearrange them without a developer.",
@@ -548,7 +548,7 @@ export const chaptersA: ChapterSet = {
       },
     },
     {
-      kicker: "Accessible by design",
+      kicker: "",
       title: "Filters, swatches and a cart a screen reader can use",
       body: [
         "No kind of website draws more ADA accessibility lawsuits than an online store, and the failures cluster in the same places: filters without labels, color swatches drawn as images, cart drawers a keyboard can’t reach.",
@@ -567,7 +567,7 @@ export const chaptersA: ChapterSet = {
       },
     },
     {
-      kicker: "Launch duties",
+      kicker: "",
       title: "Old URLs redirected, cancellation kept online",
       body: [
         "Shopify files every product under /products/ and every category under /collections/, so leaving WooCommerce or Magento rewrites almost every address. Before launch, each old URL, images included, is mapped to the nearest new page and redirected. With checkout.liquid retired, checkout changes are built in Checkout Extensibility.",
@@ -589,7 +589,7 @@ export const chaptersA: ChapterSet = {
 
   "ai-automation/ecommerce": [
     {
-      kicker: "Sorted by cost",
+      kicker: "",
       title: "Lookups in plain code, drafts from the larger model",
       body: [
         "Stores start with an advantage: the order, shipment, stock and customer records already sit behind one platform’s API. An order question can be answered from the actual tracking record instead of a guess.",
@@ -609,7 +609,7 @@ export const chaptersA: ChapterSet = {
       },
     },
     {
-      kicker: "Firm limits",
+      kicker: "",
       title: "An agent that can’t be talked into a refund",
       body: [
         "Some customers will try to talk an agent into a refund or a discount; a few will paste text written to manipulate the model. Product data has gaps, and a model asked about a missing feature will happily invent one.",
@@ -628,7 +628,7 @@ export const chaptersA: ChapterSet = {
       },
     },
     {
-      kicker: "Alerts with reasons",
+      kicker: "",
       title: "Store problems reach the team already explained",
       body: [
         "The data that answers tickets can also watch the business. Stock running low ahead of a promotion, a carrier delay in one region, a product suddenly drawing complaints: each is spotted in orders, inventory and reviews and posted with a short summary and a suggested next step.",
@@ -649,7 +649,7 @@ export const chaptersA: ChapterSet = {
 
   "local-seo/multi-location": [
     {
-      kicker: "Small errors",
+      kicker: "",
       title: "Listing mistakes that surface as angry reviews",
       body: [
         "With dozens of locations, local SEO rarely fails on strategy. A shop shortens its hours and the profile never hears about it. A departing manager sets up a second profile. A closed shop keeps ranking and sends drivers to an empty lot.",
@@ -667,7 +667,7 @@ export const chaptersA: ChapterSet = {
       },
     },
     {
-      kicker: "Who owns what",
+      kicker: "",
       title: "Head office holds the name; managers supply the photos",
       body: [
         "Google gives chains tools a single shop never needs: bulk verification, business groups for shared access, bulk uploads keyed by store code, and an API for syncing from one central record. They only help once ownership is settled.",
@@ -687,7 +687,7 @@ export const chaptersA: ChapterSet = {
       },
     },
     {
-      kicker: "Open, move, close",
+      kicker: "",
       title: "Openings, moves and closures run from a checklist",
       body: [
         "Openings, relocations and closures are where duplicate and ghost listings are born, so each follows the same checklist. A new shop is verified before opening day, not after the first customer fails to find it. A move updates the existing profile instead of starting a new one, so its reviews come along.",
@@ -709,7 +709,7 @@ export const chaptersA: ChapterSet = {
 
   "paid-media/multi-location": [
     {
-      kicker: "One account",
+      kicker: "",
       title: "The brand name bid once, not by every franchisee",
       body: [
         "Franchise ad accounts may sit with head office, with each owner or with both. When several owners bid on the brand name from separate accounts, they meet each other and the franchisor in one auction and push up the price of clicks that brand searchers would have made regardless.",
@@ -742,7 +742,7 @@ export const chaptersA: ChapterSet = {
       },
     },
     {
-      kicker: "Before opening",
+      kicker: "",
       title: "A new studio’s budget starts weeks before opening",
       body: [
         "Every studio needs its own presence in each campaign. Linking each Business Profile as a location asset lets a search ad show the closest studio with its address, hours and distance, and each site gets its own radius instead of one circle over the metro, so neighbors a few miles apart don’t share a budget blindly.",
@@ -762,7 +762,7 @@ export const chaptersA: ChapterSet = {
       },
     },
     {
-      kicker: "Each owner’s question",
+      kicker: "",
       title: "Every owner sees their own studio, and only theirs",
       body: [
         "Reporting answers the one question each owner asks: what did my location get? Conversions are recorded per location, whether bookings, calls or, where the account qualifies, store visits, and costs are split the same way.",
@@ -783,7 +783,7 @@ export const chaptersA: ChapterSet = {
 
   "seo/multi-location": [
     {
-      kicker: "Local substance",
+      kicker: "",
       title: "Location pages with facts only that hospital has",
       body: [
         "Every location page comes from one design, so the decisions that let them rank happen once: which fields the location database supplies, what each hospital manager writes, how that site’s services are listed and how the page connects to its city and state pages.",
@@ -809,10 +809,10 @@ export const chaptersA: ChapterSet = {
       },
     },
     {
-      kicker: "Crawlable paths",
+      kicker: "",
       title: "A locator crawlers can follow, not only a map",
       body: [
-        "Locators are often where this breaks. A typical one is a JavaScript map with a search box and no ordinary links behind it, so a crawler reaches the locator but none of the hospitals.",
+        "Locators are often where crawling breaks. A typical one is a JavaScript map with a search box and no ordinary links behind it, so a crawler reaches the locator but none of the hospitals.",
         "Rendering state and city pages in plain HTML beside the map gives each hospital a route from the home page. Each page links to its nearest neighbors, and the XML sitemap comes from the same database that feeds the pages and their LocalBusiness markup.",
       ],
       visual: {
@@ -829,7 +829,7 @@ export const chaptersA: ChapterSet = {
       },
     },
     {
-      kicker: "Formerly known as",
+      kicker: "",
       title: "Acquired clinics, still searched by their old names",
       body: [
         "Groups that grow by acquisition, in veterinary, dental and physical therapy alike, take over independent clinics’ websites, each with years of inbound links and people still searching the old name. Folding each site into the brand’s location pages one page at a time, with redirects, keeps what the previous owner built.",

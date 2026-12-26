@@ -30,7 +30,7 @@ export const miami: LocationPage = {
     heading: "Wealth, trade and a bilingual default.",
     body: [
       "Miami is a gateway between the U.S. and Latin America. Trade, banking and logistics link it to the region, and in recent years a wave of financial firms, private investment firms and technology companies has moved into Brickell and nearby neighborhoods. Tourism, cruises and hospitality remain huge, and luxury residential real estate draws buyers from across the Americas and Europe.",
-      "Spanish is a working language of business here, not a niche audience, and Portuguese and Haitian Creole are common too. The metro stretches along the coast through Miami-Dade, Broward and Palm Beach counties, so a client in Boca Raton and one in Coral Gables share a region but not a daily routine.",
+      "Spanish is a working language of business here, and Portuguese and Haitian Creole are common too. The metro stretches along the coast through Miami-Dade, Broward and Palm Beach counties, so a client in Boca Raton and one in Coral Gables share a region but not a daily routine.",
       "For growth, this means an unusually wide range of buyers inside one metro: international purchasers researching from abroad, seasonal residents, recent arrivals from other states and long-established local families. Campaigns that treat them as one audience tend to speak clearly to none of them.",
     ],
   },
@@ -48,7 +48,7 @@ export const miami: LocationPage = {
     {
       title: "Seasonal swings in who is in town",
       detail:
-        "Winter brings seasonal residents and visitors; summer and hurricane season thin the audience. Budgets and creative should follow that calendar rather than stay flat all year.",
+        "Winter brings seasonal residents and visitors; summer and hurricane season thin the audience. Budgets and creative should follow that calendar.",
     },
     {
       title: "Luxury categories live on visuals",
@@ -88,12 +88,12 @@ export const miami: LocationPage = {
     {
       title: "Brokerage names in real estate ads",
       detail:
-        "Florida requires real estate advertising to show the licensed brokerage’s name, so an agent’s personal branding cannot stand alone. Social profiles and landing pages need that detail as much as print ads.",
+        "Florida requires real estate advertising to show the licensed brokerage’s name, so an agent’s personal branding cannot stand alone. Social profiles and landing pages need the brokerage’s name as much as print ads do.",
     },
     {
       title: "Florida’s privacy law has narrow reach",
       detail:
-        "The Florida Digital Bill of Rights applies mainly to very large companies, so its full duties do not reach most mid-sized businesses. One part does: a for-profit company operating in Florida generally needs consent before it sells sensitive personal data, such as a health diagnosis or precise location. Many still follow other states’ privacy rules because their audience is national and international.",
+        "The Florida Digital Bill of Rights applies mainly to very large companies, so its full duties do not reach most mid-sized businesses. One part does: a for-profit company operating in Florida generally needs consent before it sells sensitive personal data, such as a health diagnosis or precise location. Many mid-sized companies here still follow other states’ privacy rules, because their audience is national and international.",
     },
   ],
   serviceArea: [

@@ -1,5 +1,5 @@
 import Link from "next/link";
-import type { ReactNode } from "react";
+import type { CSSProperties, ReactNode } from "react";
 import { Onward, Questions as Asked, Room, type Ground, type LinkGroup } from "@/components/optic/Optic";
 import o from "@/components/optic/optic.module.css";
 import { JsonLd } from "@/components/seo/JsonLd";
@@ -24,7 +24,7 @@ export function Block({ id, title, lead, ground, beside, children }: { id: strin
           <h2 id={`${id}-title`} className={o.headline}>
             {title}
           </h2>
-          {lead && <p className={o.lede}>{lead}</p>}
+          {lead && <p className={o.lede}>{keepWhole(lead)}</p>}
         </header>
         <div className={s.body}>{children}</div>
       </div>
@@ -80,13 +80,20 @@ export function Lists({ lists }: { lists: [Plain, Plain] }) {
  * Two lists of unequal weight: the main one, its names in large type, and
  * beside it a smaller one. Each has a heading of its own, so the room needs
  * none over them. In a hand the smaller waits behind its heading, and so
- * does the main one where it only counts things off (`brief`).
+ * does the main one where it only counts things off (`brief`). Two brief
+ * lists are one ledger: their headings are of one size, and their rows
+ * stand on the same lines across the page.
  */
 export function Pair({ id, ground, main, side, turn, brief }: { id: string; ground: Ground; main: List; side: List; /** The smaller list stands to the left. */ turn?: boolean; brief?: boolean }) {
   const rows = <Rows items={main.items} large />;
   return (
     <Room id={id} ground={ground} aria-labelledby={`${id}-main-title`}>
-      <div className={`${o.wrap} ${s.pair}`} data-turn={turn ? "" : undefined}>
+      <div
+        className={`${o.wrap} ${s.pair}`}
+        data-turn={turn ? "" : undefined}
+        data-ledger={brief ? "" : undefined}
+        style={brief ? ({ "--rows": Math.max(main.items.length, side.items.length) } as CSSProperties) : undefined}
+      >
         {brief ? (
           <Tuck id={`${id}-main`} title={main.title} level="h2" className={o.headline}>
             {rows}
@@ -100,7 +107,7 @@ export function Pair({ id, ground, main, side, turn, brief }: { id: string; grou
           </div>
         )}
         <div className={s.second}>
-          <Tuck id={`${id}-side`} title={side.title} level="h2" className={o.title}>
+          <Tuck id={`${id}-side`} title={side.title} level="h2" className={brief ? o.headline : o.title}>
             <Rows items={side.items} />
           </Tuck>
         </div>
@@ -122,7 +129,7 @@ export function Statement({ id, ask, text, children }: { id: string; ask: string
         {unstopped(first)}
       </p>
       <div>
-        {rest && <p className={o.lede}>{rest}</p>}
+        {rest && <p className={o.lede}>{keepWhole(rest)}</p>}
         {children}
       </div>
     </div>
@@ -135,7 +142,9 @@ export function Rows({ items, large }: { items: List["items"]; large?: boolean }
     <ul className={s.rows} data-large={large ? "" : undefined} role="list">
       {items.map((it) =>
         typeof it === "string" ? (
-          <li key={it}>{it}</li>
+          <li key={it}>
+            <span>{keepWhole(it)}</span>
+          </li>
         ) : (
           <li key={it.title}>
             <h3 className={large ? o.title : o.sub}>{keepWhole(it.title)}</h3>
@@ -167,7 +176,7 @@ export function Steps({ steps }: { steps: { title: string; detail: string }[] })
  * (`stack`), follow each other. There every cell names its column, because
  * the names at the head are out of sight after a row or two.
  */
-export function Table({ columns, rows, stack }: { columns: { name: string; text?: string }[]; rows: { name: string; cells: string[] }[]; stack?: boolean }) {
+export function Table({ columns, rows, stack }: { columns: { name: string; /** The name in a hand, where it stands in every row. */ short?: string; text?: string }[]; rows: { name: string; cells: string[] }[]; stack?: boolean }) {
   return (
     <table className={s.table} data-stack={stack ? "" : undefined} role="table">
       <thead role="rowgroup">
@@ -186,7 +195,7 @@ export function Table({ columns, rows, stack }: { columns: { name: string; text?
             <td role="cell" />
             {columns.map((c) => (
               <td key={c.name} role="cell">
-                <span className={s.col}>{c.name}</span>
+                <span className={s.col}>{c.short ?? c.name}</span>
                 {c.text}
               </td>
             ))}
@@ -199,7 +208,7 @@ export function Table({ columns, rows, stack }: { columns: { name: string; text?
             </th>
             {r.cells.map((c, i) => (
               <td key={columns[i].name} role="cell">
-                <span className={s.col}>{columns[i].name}</span>
+                <span className={s.col}>{columns[i].short ?? columns[i].name}</span>
                 {c}
               </td>
             ))}

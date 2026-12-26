@@ -173,12 +173,6 @@
     grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
   }
 }
-/* A phrase kept together moves to the next line as one; only where a line is shorter than the phrase does it break. */
-.whole {
-  display: inline-block;
-  max-width: 100%;
-  text-decoration: inherit;
-}
 
 /* ---- After a photograph ---------------------------------------------------- */
 /* The picture leaves the title 36 of its 100 parts: these titles are longer than a discipline's name. */

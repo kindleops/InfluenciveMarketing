@@ -126,6 +126,10 @@
   font-weight: 530;
 }
 @container (max-width: 480px) {
+  [data-phase="a"] .cadence li[data-first]::after,
+  [data-phase="r"] .cadence li[data-first]::after {
+    transform: scaleY(0);
+  }
   .grid {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -133,8 +137,33 @@
     grid-template-columns: repeat(3, auto);
     justify-content: space-between;
   }
+  /* In a hand the days run down: a bar for each, the time, and the channel at the right. */
   .cadence.cadence {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    row-gap: 16px;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+    margin-top: 22px;
+  }
+  .cadence li {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: baseline;
+    gap: 16px;
+    padding: 10px 0 11px 16px;
+    font-size: 15px;
+  }
+  .cadence li::before,
+  .cadence li[data-first]::after {
+    inset: 5px auto 5px 0;
+    width: 3px;
+    height: auto;
+  }
+  .cadence li[data-first]::after {
+    transform-origin: top;
+  }
+  .cadence b {
+    font-weight: 510;
+    letter-spacing: -0.016em;
+  }
+  .cadence span {
+    text-align: right;
   }
 }

@@ -1,0 +1,979 @@
+{
+ "chicago": {
+  "name": "Chicago",
+  "center": [41.879, -87.63],
+  "road": {
+   "names": ["I-94"],
+   "label": "I-90 / I-94",
+   "join": {
+    "State Rte 394": [-87.586, -87.58, 41.5773, 41.5858]
+   },
+   "at": {
+    "wide": [41.935, -87.692, "right"],
+    "tall": [41.935, -87.692, "right"],
+    "day": [41.935, -87.692, "left"]
+   }
+  },
+  "towns": {
+   "The Loop": [41.8786, -87.63],
+   "Evanston": [42.0464, -87.6944],
+   "Oak Brook": [41.8364, -87.9532],
+   "Naperville": [41.7492, -88.162],
+   "Schaumburg": [42.0289, -88.0838],
+   "Deerfield": [42.1661, -87.8525]
+  },
+  "areas": {
+   "Cook County": [41.81, -87.8],
+   "DuPage County": [41.852, -88.086],
+   "Lake County": [42.325, -88.0],
+   "Northwest Indiana": [41.6, -87.33]
+  },
+  "wide": [42.28, -87.59, 12, 185, -9.4, 34],
+  "tall": [42.33, -87.68, 20, 182, -8.8, 58],
+  "day": [-88.45, -87.05, 41.3, 42.62],
+  "waters": {
+   "Lake Michigan": {
+    "wide": {
+     "pct": [22, 55]
+    },
+    "tall": {
+     "pct": [17, 80]
+    },
+    "day": [42.05, -87.35]
+   }
+  },
+  "levels": [
+   [41.5, -88.0, 46.0, -84.5, 176.0]
+  ],
+  "heart": [
+   [41.884, -87.632, 1.9, 6],
+   [41.89, -87.67, 11, 1.3]
+  ],
+  "porch": 0.25,
+  "even": 0.5,
+  "light": {
+   "lamp": 0.0001
+  },
+  "print": {
+   "town": 0.34,
+   "country": 0.16,
+   "water": 0.6
+  },
+  "alt": {
+   "wide": "Chicago at dusk from the air over Lake Michigan, looking south: the dark lake on the left, the lit street grid along the shore as far as Indiana, and Interstate 94 drawn in peach through the city.",
+   "tall": "Chicago at dusk from the air above the North Shore, looking south: the lit street grid beside dark Lake Michigan, with Interstate 94 in peach leading to the Loop.",
+   "day": "Map of the Chicago area by day from straight above, north up: streets in gray, Lake Michigan in pale lavender, and Interstate 94 in orange from Wisconsin past the Loop to Indiana."
+  }
+ },
+ "miami": {
+  "name": "Miami",
+  "center": [25.774, -80.193],
+  "road": {
+   "names": ["I-95"],
+   "label": "I-95"
+  },
+  "towns": {
+   "Miami": [25.7743, -80.1937],
+   "Miami Beach": [25.7907, -80.13],
+   "Coral Gables": [25.7215, -80.2684],
+   "Doral": [25.8195, -80.3553],
+   "Brickell": [25.76, -80.193],
+   "Aventura": [25.9565, -80.1392],
+   "Fort Lauderdale": [26.1224, -80.1373],
+   "Boca Raton": [26.3587, -80.0931],
+   "West Palm Beach": [26.7153, -80.0534]
+  },
+  "areas": {
+   "Miami-Dade County": [25.61, -80.5]
+  },
+  "wide": [26.32, -79.98, 11, 193, -9.6, 35],
+  "tall": [26.4, -80.05, 16, 190, -7.8, 58],
+  "day": [-80.75, -79.72, 25.62, 26.8],
+  "waters": {
+   "Atlantic Ocean": {
+    "wide": {
+     "pct": [24, 54]
+    },
+    "tall": {
+     "pct": [20, 72]
+    },
+    "day": [26.0, -79.86]
+   },
+   "The Everglades": {
+    "wide": {
+     "pct": [92, 41]
+    },
+    "tall": {
+     "pct": [91, 53]
+    },
+    "day": [26.0, -80.58]
+   }
+  },
+  "beyond": 1.0,
+  "heart": [
+   [25.774, -80.19, 2.0, 4],
+   [25.8, -80.2, 14, 1.0],
+   [25.79, -80.13, 2.5, 2.5],
+   [25.92, -80.122, 2.5, 3],
+   [26.13, -80.105, 3, 3]
+  ],
+  "light": {
+   "lamp": 0.00013
+  },
+  "dem_max": 14,
+  "print": {
+   "town": 0.34,
+   "country": 0.16,
+   "water": 0.6
+  },
+  "alt": {
+   "wide": "Miami at dusk from the air off Fort Lauderdale, looking south: the dark Atlantic on the left, one lit strip of streets along the coast, the Florida Keys on the horizon, and Interstate 95 drawn in peach to downtown.",
+   "tall": "South Florida at dusk from the air, looking south toward Miami: the Atlantic on the left, the lit coast on the right, and Interstate 95 in peach running down to downtown Miami.",
+   "day": "Map of South Florida by day from straight above, north up: a narrow gray strip of streets between the empty Everglades and the pale lavender Atlantic, with Interstate 95 in orange from West Palm Beach to Miami."
+  }
+ },
+ "seattle": {
+  "name": "Seattle",
+  "center": [47.606, -122.333],
+  "road": {
+   "names": ["I-5"],
+   "label": "I-5"
+  },
+  "towns": {
+   "Bellevue": [47.6144, -122.1923],
+   "Redmond": [47.674, -122.1215],
+   "Kirkland": [47.6815, -122.2087],
+   "Bothell": [47.7601, -122.2054],
+   "Issaquah": [47.5301, -122.0326],
+   "Renton": [47.4829, -122.2171],
+   "Everett": [47.979, -122.2021],
+   "Tacoma": [47.2529, -122.4443],
+   "Seattle": [47.6062, -122.3321]
+  },
+  "areas": {
+   "King County": [47.47, -121.83],
+   "Snohomish County": [48.03, -121.85]
+  },
+  "wide": [47.12, -122.48, 12, 5, -9.8, 34],
+  "tall": [46.98, -122.45, 22, 7, -8.6, 56],
+  "day": [-122.9, -121.75, 47.1, 48.08],
+  "waters": {
+   "Puget Sound": [47.55, -122.45],
+   "Lake Washington": [47.6, -122.26]
+  },
+  "heart": [
+   [47.608, -122.335, 1.6, 3.5],
+   [47.62, -122.27, 14, 1.0],
+   [47.58, -122.68, 8, -0.6]
+  ],
+  "light": {
+   "lamp": 0.00022
+  },
+  "print": {
+   "town": 0.38,
+   "country": 0.16,
+   "water": 0.6,
+   "ve": 2.2
+  },
+  "alt": {
+   "wide": "Seattle at dusk from the air near Tacoma, looking north: Puget Sound and its dark islands on the left, the city between the Sound and Lake Washington, and Interstate 5 drawn in peach toward Everett.",
+   "tall": "Seattle at dusk from the air south of Tacoma, looking north: the lit city between Puget Sound and Lake Washington, with Interstate 5 in peach leading toward Everett.",
+   "day": "Map of the Seattle area by day from straight above, north up: Puget Sound and Lake Washington in pale lavender, streets in gray, the Cascade foothills to the east, and Interstate 5 in orange from Tacoma to Everett."
+  }
+ },
+ "atlanta": {
+  "name": "Atlanta",
+  "center": [33.749, -84.388],
+  "road": {
+   "names": ["I-285"],
+   "label": "I-285, the Perimeter",
+   "at": {
+    "wide": [33.69, -84.26, "below"],
+    "tall": [33.62, -84.42, "below"],
+    "day": [33.8, -84.494, "left"]
+   }
+  },
+  "towns": {
+   "Atlanta": [33.749, -84.388],
+   "Alpharetta": [34.0754, -84.2941],
+   "Sandy Springs": [33.9243, -84.3785],
+   "Marietta": [33.9526, -84.5499],
+   "Decatur": [33.7748, -84.2963],
+   "Roswell": [34.0232, -84.3616],
+   "Duluth": [34.0029, -84.1446],
+   "Kennesaw": [34.0234, -84.6155]
+  },
+  "areas": {
+   "Cobb County": [33.94, -84.62],
+   "Gwinnett County": [33.96, -84.02]
+  },
+  "wide": [33.4, -83.84, 20, 297, -11.7, 34],
+  "tall": [33.28, -84.4, 24, 1, -9.4, 56],
+  "day": [-84.9, -83.85, 33.35, 34.38],
+  "waters": {
+   "Allatoona Lake": [34.15, -84.7],
+   "Lake Lanier": {
+    "tall": [34.25, -84.02],
+    "day": [34.25, -83.98]
+   }
+  },
+  "heart": [
+   [33.765, -84.387, 2.2, 2.2],
+   [33.8, -84.37, 14, 0.6],
+   [33.34, -84.68, 17, -0.5]
+  ],
+  "light": {
+   "lamp": 0.00025
+  },
+  "print": {
+   "town": 0.36,
+   "country": 0.13,
+   "ve": 3
+  },
+  "alt": {
+   "wide": "Atlanta at dusk from the air, looking northwest over dark woodland: the main roads meet in the bright center, and Interstate 285, the Perimeter, is drawn around it as a complete peach ring.",
+   "tall": "Atlanta at dusk from the air south of the city, looking north: lit roads run in to the bright center, and Interstate 285, the Perimeter, circles it as a complete peach ring.",
+   "day": "Map of the Atlanta area by day from straight above, north up: a wide net of gray streets on wooded hills, Lake Lanier and Allatoona Lake in pale lavender, and Interstate 285, the Perimeter, as an orange ring."
+  }
+ },
+ "new-york": {
+  "name": "New York",
+  "center": [40.754, -73.984],
+  "road": {
+   "names": ["I-495"],
+   "label": "I-495"
+  },
+  "towns": {
+   "Manhattan": [40.758, -73.9855],
+   "Brooklyn": [40.6782, -73.9442],
+   "Queens": [40.7282, -73.7949],
+   "The Bronx": [40.8448, -73.8648],
+   "Staten Island": [40.5795, -74.1502],
+   "Long Island": [40.7, -73.65],
+   "Jersey City": [40.7178, -74.0431],
+   "Hoboken": [40.744, -74.0324],
+   "Stamford": [41.0534, -73.5387]
+  },
+  "areas": {
+   "Westchester County": [41.12, -73.79]
+  },
+  "wide": [40.5, -73.4, 12, 296, -9.8, 34],
+  "tall": [40.5, -73.38, 20, 297, -8.8, 58],
+  "day": [-74.45, -73.25, 40.38, 41.3],
+  "waters": {
+   "Atlantic Ocean": {
+    "wide": {
+     "pct": [15, 68]
+    },
+    "tall": {
+     "pct": [15, 90]
+    },
+    "day": [40.55, -73.55]
+   },
+   "Long Island Sound": {
+    "wide": {
+     "pct": [91, 64.5]
+    },
+    "tall": {
+     "pct": [92, 75]
+    },
+    "day": [40.99, -73.45]
+   }
+  },
+  "light": {
+   "lamp": 0.000115
+  },
+  "heart": [
+   [40.755, -73.982, 1.9, 7],
+   [40.711, -74.009, 1.1, 5.5],
+   [40.754, -73.984, 13, 0.9]
+  ],
+  "beyond": 1.0,
+  "porch": 0.25,
+  "even": 0.5,
+  "print": {
+   "town": 0.34,
+   "country": 0.14,
+   "water": 0.6,
+   "ve": 3
+  },
+  "alt": {
+   "wide": "New York at dusk from the air off Long Island, looking west: the dark Atlantic on the left, Manhattan as a bright strip between the East River and the Hudson, and Interstate 495 drawn in peach across Queens.",
+   "tall": "New York at dusk from the air off Long Island, looking west: the lit streets of Queens and Brooklyn run toward bright Manhattan, with Interstate 495 in peach leading in from the right.",
+   "day": "Map of the New York area by day from straight above, north up: the Hudson, Long Island Sound and the Atlantic in pale lavender, dense gray streets, and Interstate 495 in orange from Manhattan east along Long Island."
+  }
+ },
+ "los-angeles": {
+  "name": "Los Angeles",
+  "center": [34.052, -118.244],
+  "road": {
+   "names": ["I-405"],
+   "label": "I-405"
+  },
+  "towns": {
+   "Santa Monica": [34.0195, -118.4912],
+   "Beverly Hills": [34.0736, -118.4004],
+   "West Hollywood": [34.09, -118.3617],
+   "Culver City": [34.0211, -118.3965],
+   "Pasadena": [34.1478, -118.1445],
+   "Burbank": [34.1808, -118.309],
+   "Glendale": [34.1425, -118.2551],
+   "Long Beach": [33.7701, -118.1937]
+  },
+  "areas": {
+   "San Fernando Valley": [34.21, -118.46],
+   "Orange County": [33.72, -117.83]
+  },
+  "wide": [33.48, -117.98, 12, 322, -9.6, 35],
+  "tall": [33.47, -118.02, 20, 327, -8.8, 58],
+  "day": [-118.75, -117.65, 33.5, 34.45],
+  "waters": {
+   "Pacific Ocean": {
+    "wide": {
+     "pct": [14, 56]
+    },
+    "tall": {
+     "pct": [18, 66]
+    },
+    "day": [33.75, -118.6]
+   },
+   "San Gabriel Mountains": {
+    "day": [34.32, -118.05]
+   }
+  },
+  "light": {
+   "lamp": 0.000125
+  },
+  "heart": [
+   [34.05, -118.25, 1.8, 5],
+   [34.06, -118.3, 12, 0.9],
+   [34.02, -118.485, 2.2, 1.2],
+   [33.77, -118.19, 1.6, 1.5]
+  ],
+  "beyond": 1.0,
+  "porch": 0.35,
+  "even": 0.6,
+  "print": {
+   "town": 0.36,
+   "country": 0.14,
+   "water": 0.6,
+   "ve": 1.7
+  },
+  "alt": {
+   "wide": "Los Angeles at dusk from the air off Orange County, looking northwest: the dark Pacific on the left, the lit basin between the coast and the mountains, and Interstate 405 drawn in peach from Irvine to the San Fernando Valley.",
+   "tall": "Los Angeles at dusk from the air over the Pacific, looking northwest: the lit basin behind Long Beach and the Palos Verdes hills, with Interstate 405 in peach running up to the San Fernando Valley.",
+   "day": "Map of the Los Angeles area by day from straight above, north up: the street grid between the Pacific and the San Gabriel Mountains, and Interstate 405 in orange from Irvine to the San Fernando Valley."
+  }
+ },
+ "san-francisco": {
+  "name": "San Francisco",
+  "center": [37.775, -122.419],
+  "road": {
+   "names": ["US Hwy 101", "US-101", "Bayshore Fwy"],
+   "label": "US-101",
+   "join": {
+    "James Lick Fwy": [-122.42, -122.39, 37.7, 37.7698],
+    "13th St": [-122.4195, -122.4, 37.766, 37.7735],
+    "S Van Ness Ave": [-122.4215, -122.417, 37.7695, 37.777],
+    "Van Ness Ave": [-122.428, -122.417, 37.77, 37.8007]
+   },
+   "cut": [
+    [-122.426, -122.4188, 37.768, 37.7742]
+   ]
+  },
+  "towns": {
+   "San Francisco": [37.7749, -122.4194],
+   "Oakland": [37.8044, -122.2712],
+   "Berkeley": [37.8715, -122.273],
+   "San Jose": [37.3382, -121.8863],
+   "Palo Alto": [37.4419, -122.143],
+   "Mountain View": [37.3861, -122.0839],
+   "Menlo Park": [37.453, -122.1817],
+   "Redwood City": [37.4852, -122.2364],
+   "Santa Clara": [37.3541, -121.9552]
+  },
+  "areas": {
+   "San Mateo County": [37.43, -122.35]
+  },
+  "wide": [37.1, -122.0, 12, 336, -9.8, 34],
+  "tall": [37.08, -122.05, 20, 340, -8.8, 58],
+  "day": [-122.75, -121.65, 37.15, 38.1],
+  "waters": {
+   "San Francisco Bay": [37.62, -122.25],
+   "Pacific Ocean": {
+    "wide": {
+     "pct": [14, 47]
+    },
+    "tall": {
+     "pct": [10, 57]
+    },
+    "day": [37.45, -122.65]
+   }
+  },
+  "light": {
+   "lamp": 0.00016
+  },
+  "heart": [
+   [37.782, -122.41, 1.8, 1.6],
+   [37.79, -122.35, 14, 0.6]
+  ],
+  "beyond": 1.0,
+  "print": {
+   "town": 0.36,
+   "country": 0.14,
+   "water": 0.6,
+   "ve": 2.4
+  },
+  "alt": {
+   "wide": "The San Francisco Bay Area at dusk from the air over the Santa Cruz Mountains, looking north: dark hills and the Pacific on the left, San Francisco beside the bay, and US-101 drawn in peach up the Peninsula and across the Golden Gate.",
+   "tall": "The San Francisco Bay Area at dusk from the air, looking north: lights around the bay, San Francisco beyond it, and US-101 in peach leading up the Peninsula.",
+   "day": "Map of the San Francisco Bay Area by day from straight above, north up: the bay in pale lavender between gray towns and hills, and US-101 in orange from Marin through San Francisco to San Jose."
+  }
+ },
+ "san-diego": {
+  "name": "San Diego",
+  "center": [32.716, -117.161],
+  "road": {
+   "names": ["I-5"],
+   "label": "I-5"
+  },
+  "towns": {
+   "La Jolla": [32.8328, -117.2713],
+   "Del Mar": [32.9595, -117.2653],
+   "Carlsbad": [33.1581, -117.3506],
+   "Encinitas": [33.037, -117.292],
+   "Oceanside": [33.1959, -117.3795],
+   "Escondido": [33.1192, -117.0864],
+   "Chula Vista": [32.6401, -117.0842],
+   "El Cajon": [32.7948, -116.9625],
+   "Coronado": [32.6859, -117.1831],
+   "Temecula": [33.4936, -117.1484]
+  },
+  "areas": {},
+  "wide": [32.38, -117.13, 12, 350, -9.7, 34],
+  "tall": [32.36, -117.09, 20, 350, -8.8, 58],
+  "day": [-117.55, -116.8, 32.5, 33.6],
+  "waters": {
+   "Pacific Ocean": {
+    "wide": {
+     "pct": [20, 60]
+    },
+    "tall": {
+     "pct": [15, 60]
+    },
+    "day": [32.9, -117.45]
+   },
+   "San Diego Bay": {
+    "wide": [32.655, -117.135],
+    "tall": [32.655, -117.135],
+    "day": [32.665, -117.15]
+   }
+  },
+  "light": {
+   "lamp": 0.00021
+  },
+  "heart": [
+   [32.716, -117.161, 1.9, 3],
+   [32.716, -117.161, 14, 0.7],
+   [32.698, -117.205, 1.9, -0.88]
+  ],
+  "beyond": 1.0,
+  "print": {
+   "town": 0.36,
+   "country": 0.15,
+   "water": 0.6,
+   "ve": 1.8
+  },
+  "alt": {
+   "wide": "San Diego at dusk from the air near the Mexican border, looking north: the dark Pacific on the left, Coronado and the bay in front of the lit city, and Interstate 5 drawn in peach along the coast to Los Angeles on the horizon.",
+   "tall": "San Diego at dusk from the air, looking north: the lit city beside its bay, and Interstate 5 in peach running up the Pacific coast.",
+   "day": "Map of the San Diego area by day from straight above, north up: gray towns between the pale lavender Pacific and the mountains, and Interstate 5 in orange along the coast from Chula Vista past Oceanside."
+  }
+ },
+ "denver": {
+  "name": "Denver",
+  "center": [39.739, -104.99],
+  "road": {
+   "names": ["I-25"],
+   "label": "I-25"
+  },
+  "towns": {
+   "Aurora": [39.7294, -104.8319],
+   "Lakewood": [39.7047, -105.0814],
+   "Centennial": [39.5807, -104.8772],
+   "Highlands Ranch": [39.548, -104.9739],
+   "Littleton": [39.6133, -105.0166],
+   "Westminster": [39.8367, -105.0372],
+   "Broomfield": [39.9205, -105.0867],
+   "Boulder": [40.015, -105.2705],
+   "Golden": [39.7555, -105.2211],
+   "Castle Rock": [39.3722, -104.8561]
+  },
+  "areas": {},
+  "wide": [39.2, -104.98, 13, 350, -10, 34],
+  "tall": [39.2, -104.93, 20, 355, -8.8, 58],
+  "day": [-105.5, -104.55, 39.28, 40.22],
+  "waters": {
+   "The Front Range": [39.75, -105.45]
+  },
+  "light": {
+   "lamp": 0.0002
+  },
+  "heart": [
+   [39.739, -104.99, 2.2, 3],
+   [39.739, -104.99, 14, 0.8]
+  ],
+  "print": {
+   "town": 0.36,
+   "country": 0.15,
+   "ve": 1.8
+  },
+  "alt": {
+   "wide": "Denver at dusk from the air, looking north along the foot of the Rocky Mountains: the dark Front Range on the left, the lit street grid on the plain, and Interstate 25 drawn in peach toward Wyoming.",
+   "tall": "Denver at dusk from the air south of the city, looking north: the lit grid at the foot of the dark Front Range, with Interstate 25 in peach leading through it.",
+   "day": "Map of the Denver area by day from straight above, north up: the Rocky Mountains on the left, the gray street grid on the plain, and Interstate 25 in orange from north to south."
+  }
+ },
+ "phoenix": {
+  "name": "Phoenix",
+  "center": [33.448, -112.074],
+  "road": {
+   "names": ["I-10"],
+   "label": "I-10"
+  },
+  "towns": {
+   "Phoenix": [33.4484, -112.074],
+   "Scottsdale": [33.4942, -111.9261],
+   "Tempe": [33.4255, -111.94],
+   "Mesa": [33.4152, -111.8315],
+   "Chandler": [33.3062, -111.8413],
+   "Gilbert": [33.3528, -111.789],
+   "Glendale": [33.5387, -112.186],
+   "Peoria": [33.5806, -112.2374],
+   "Surprise": [33.6292, -112.3679],
+   "Goodyear": [33.4353, -112.3577]
+  },
+  "areas": {
+   "Maricopa County": [33.35, -112.55]
+  },
+  "wide": [32.97, -111.98, 13, 343, -10, 34],
+  "tall": [32.93, -111.92, 20, 345, -8.8, 58],
+  "day": [-112.65, -111.55, 33.1, 34.05],
+  "waters": {
+   "South Mountain": [33.34, -112.06],
+   "Sierra Estrella": [33.25, -112.24]
+  },
+  "light": {
+   "lamp": 0.00021
+  },
+  "heart": [
+   [33.45, -112.073, 1.9, 4.5],
+   [33.448, -112.074, 14, 0.6],
+   [33.495, -111.925, 1.8, 1.5]
+  ],
+  "print": {
+   "town": 0.36,
+   "country": 0.14,
+   "ve": 2
+  },
+  "alt": {
+   "wide": "Phoenix at dusk from the air over the desert to the south, looking north: dark mountains in front, the wide lit street grid behind them, and Interstate 10 drawn in peach from the lower right into the city and west to the horizon.",
+   "tall": "Phoenix at dusk from the air over the desert, looking north: Interstate 10 in peach leads up into the wide lit street grid between dark mountains.",
+   "day": "Map of the Phoenix area by day from straight above, north up: a square gray street grid between desert mountains, crossed by Interstate 10 in orange."
+  }
+ },
+ "dallas": {
+  "name": "Dallas",
+  "center": [32.779, -96.809],
+  "road": {
+   "names": ["I-30"],
+   "label": "I-30"
+  },
+  "towns": {
+   "Dallas": [32.7767, -96.797],
+   "Fort Worth": [32.7555, -97.3308],
+   "Plano": [33.0198, -96.6989],
+   "Frisco": [33.1507, -96.8236],
+   "Arlington": [32.7357, -97.1081],
+   "Irving": [32.814, -96.9489],
+   "McKinney": [33.1972, -96.6398],
+   "Denton": [33.2148, -97.1331],
+   "Southlake": [32.9412, -97.1342]
+  },
+  "areas": {
+   "Collin County": [33.19, -96.57]
+  },
+  "wide": [32.62, -96.35, 13, 275, -10, 34],
+  "tall": [32.6, -96.32, 20, 284, -8.8, 58],
+  "day": [-97.55, -96.35, 32.45, 33.45],
+  "waters": {
+   "Joe Pool Lake": [32.61, -97.0],
+   "Lake Ray Hubbard": {
+    "day": [32.87, -96.52]
+   },
+   "Lewisville Lake": {
+    "day": [33.11, -96.97]
+   }
+  },
+  "light": {
+   "lamp": 0.00018
+  },
+  "heart": [
+   [32.781, -96.8, 2.0, 2.6],
+   [32.779, -96.809, 14, 0.7],
+   [32.754, -97.332, 2.2, 4]
+  ],
+  "print": {
+   "town": 0.36,
+   "country": 0.11,
+   "ve": 5
+  },
+  "alt": {
+   "wide": "Dallas at dusk from the air east of the city, looking west: dark farmland on the left, lit roads meeting in downtown Dallas, and Interstate 30 drawn in peach to Fort Worth near the horizon.",
+   "tall": "Dallas at dusk from the air, looking west: lit roads meet downtown, and Interstate 30 in peach leads on to Fort Worth.",
+   "day": "Map of the Dallas and Fort Worth area by day from straight above, north up: two gray cities grown together between pale lavender lakes, joined by Interstate 30 in orange."
+  }
+ },
+ "houston": {
+  "name": "Houston",
+  "center": [29.76, -95.37],
+  "road": {
+   "names": ["I-45"],
+   "label": "I-45",
+   "cut": [
+    [-98, -94, 30.74, 34]
+   ]
+  },
+  "towns": {
+   "Houston": [29.7604, -95.3698],
+   "The Woodlands": [30.1658, -95.4613],
+   "Sugar Land": [29.6197, -95.6349],
+   "Katy": [29.7858, -95.8245],
+   "Pearland": [29.5636, -95.286],
+   "Cypress": [29.9691, -95.6972],
+   "Pasadena": [29.6911, -95.2091],
+   "League City": [29.5075, -95.0949],
+   "Conroe": [30.3119, -95.4561]
+  },
+  "areas": {
+   "Fort Bend County": [29.53, -95.77]
+  },
+  "wide": [30.33, -95.22, 12, 185, -10, 34],
+  "tall": [29.25, -95.1, 20, 335, -8.8, 58],
+  "day": [-95.95, -94.65, 29.2, 30.4],
+  "waters": {
+   "The Gulf": {
+    "wide": [29.05, -94.75],
+    "day": [29.27, -94.72]
+   },
+   "Galveston Bay": {
+    "wide": [29.55, -94.88],
+    "day": [29.5, -94.85]
+   },
+   "Lake Houston": {
+    "wide": [29.97, -95.14],
+    "day": [29.97, -95.14]
+   }
+  },
+  "light": {
+   "lamp": 0.00021
+  },
+  "heart": [
+   [29.758, -95.366, 2.0, 3],
+   [29.755, -95.4, 13, 0.8],
+   [29.99, -95.15, 8, -0.45]
+  ],
+  "beyond": 1.0,
+  "print": {
+   "town": 0.36,
+   "country": 0.11,
+   "water": 0.6,
+   "ve": 5
+  },
+  "alt": {
+   "wide": "Houston at dusk from the air over the woods to the north, looking south: dark forest and Lake Houston on the left, freeways meeting in the bright center, and Interstate 45 drawn in peach from The Woodlands through downtown to Galveston and the Gulf.",
+   "tall": "Houston at dusk from the air, looking north: Interstate 45 in peach leads from the coast to the bright center and on toward The Woodlands.",
+   "day": "Map of the Houston area by day from straight above, north up: freeway rings around a gray city, Galveston Bay and the Gulf in pale lavender, and Interstate 45 in orange from Galveston to Conroe."
+  }
+ },
+ "charlotte": {
+  "name": "Charlotte",
+  "center": [35.227, -80.843],
+  "road": {
+   "names": ["I-77"],
+   "label": "I-77"
+  },
+  "towns": {
+   "Charlotte": [35.2271, -80.8431],
+   "Concord": [35.4088, -80.5795],
+   "Huntersville": [35.4107, -80.8428],
+   "Mooresville": [35.5849, -80.8101],
+   "Matthews": [35.1168, -80.7237],
+   "Gastonia": [35.2621, -81.1873],
+   "Fort Mill, SC": [35.0074, -80.9451],
+   "Rock Hill, SC": [34.9249, -81.0251]
+  },
+  "areas": {
+   "Mecklenburg County": [35.25, -80.83],
+   "Union County": [34.99, -80.53]
+  },
+  "wide": [34.8, -81.2, 12, 21, -10, 34],
+  "tall": [34.72, -81.08, 20, 12, -8.8, 58],
+  "day": [-81.35, -80.35, 34.8, 35.75],
+  "waters": {
+   "Lake Norman": [35.52, -80.94],
+   "Lake Wylie": [35.08, -81.04]
+  },
+  "light": {
+   "lamp": 0.00033
+  },
+  "heart": [
+   [35.227, -80.843, 1.9, 2.6],
+   [35.227, -80.843, 13, 0.8],
+   [35.26, -81.22, 12, -0.62],
+   [34.994, -81.242, 4, -0.75]
+  ],
+  "print": {
+   "town": 0.36,
+   "country": 0.11,
+   "ve": 4
+  },
+  "alt": {
+   "wide": "Charlotte at dusk from the air over South Carolina, looking north: dark woodland in front, lit roads meeting in the bright center, and Interstate 77 drawn in peach through it toward Lake Norman.",
+   "tall": "Charlotte at dusk from the air over the state line, looking north: Interstate 77 in peach leads up to the bright center and on toward Lake Norman.",
+   "day": "Map of the Charlotte area by day from straight above, north up: gray streets spreading from the center, Lake Norman and Lake Wylie in pale lavender, and Interstate 77 in orange from Rock Hill to Mooresville."
+  }
+ },
+ "boston": {
+  "name": "Boston",
+  "center": [42.36, -71.058],
+  "road": {
+   "names": ["I-95"],
+   "label": "Route 128 / I-95"
+  },
+  "towns": {
+   "Boston": [42.3601, -71.0589],
+   "Cambridge": [42.3736, -71.1097],
+   "Somerville": [42.3876, -71.0995],
+   "Brookline": [42.3318, -71.1212],
+   "Newton": [42.337, -71.2092],
+   "Waltham": [42.3765, -71.2356],
+   "Burlington": [42.5048, -71.1956],
+   "Quincy": [42.2529, -71.0023],
+   "Framingham": [42.2793, -71.4162],
+   "Worcester": [42.2626, -71.8023],
+   "Lowell": [42.6334, -71.3162]
+  },
+  "areas": {},
+  "wide": [42.7, -70.6, 13, 216, -9.8, 34],
+  "tall": [42.76, -70.62, 20, 226, -8.8, 58],
+  "day": [-71.95, -70.6, 41.95, 42.85],
+  "waters": {
+   "Massachusetts Bay": {
+    "wide": {
+     "pct": [20.63, 75.7]
+    },
+    "tall": {
+     "pct": [12, 78]
+    },
+    "day": [42.35, -70.78]
+   }
+  },
+  "light": {
+   "lamp": 0.0002
+  },
+  "heart": [
+   [42.357, -71.062, 2.0, 2.2],
+   [42.36, -71.08, 13, 0.7],
+   [42.6, -70.72, 9, -0.3]
+  ],
+  "beyond": 1.0,
+  "print": {
+   "town": 0.36,
+   "country": 0.12,
+   "water": 0.6,
+   "ve": 3
+  },
+  "alt": {
+   "wide": "Boston at dusk from the air off Cape Ann, looking southwest: the dark Atlantic on the left, the bright city on its harbor, and Route 128, Interstate 95, drawn in peach as an arc around it toward Providence.",
+   "tall": "Boston at dusk from the air off Cape Ann, looking southwest: the bright city beside Massachusetts Bay, with Route 128, Interstate 95, in peach as an arc around it.",
+   "day": "Map of the Boston area by day from straight above, north up: Massachusetts Bay in pale lavender, a fine net of gray streets, and Interstate 95 in orange from New Hampshire around the city to Providence."
+  }
+ },
+ "philadelphia": {
+  "name": "Philadelphia",
+  "center": [39.953, -75.164],
+  "road": {
+   "names": ["I-95"],
+   "label": "I-95"
+  },
+  "towns": {
+   "Center City": [39.9526, -75.1652],
+   "King of Prussia": [40.0893, -75.3963],
+   "Conshohocken": [40.0793, -75.3016],
+   "Cherry Hill": [39.9348, -75.0307],
+   "Wilmington": [39.7447, -75.5484]
+  },
+  "areas": {
+   "Montgomery County": [40.21, -75.37],
+   "Bucks County": [40.34, -75.11],
+   "Chester County": [39.97, -75.75],
+   "Delaware County": [39.92, -75.4],
+   "Camden County": [39.8, -74.96]
+  },
+  "wide": [40.25, -74.6, 12, 222, -10, 34],
+  "tall": [40.32, -74.6, 20, 221, -8.8, 58],
+  "day": [-75.75, -74.7, 39.6, 40.45],
+  "waters": {
+   "Delaware River": {
+    "wide": [40.03, -75.0],
+    "tall": [40.03, -75.0],
+    "day": [39.78, -75.45]
+   },
+   "The Pine Barrens": {
+    "wide": {
+     "pct": [14, 72]
+    },
+    "tall": {
+     "pct": [13, 78]
+    },
+    "day": [39.78, -74.75]
+   },
+   "Delaware Bay": {
+    "tall": [39.2, -75.25]
+   }
+  },
+  "light": {
+   "lamp": 0.00017
+  },
+  "heart": [
+   [39.952, -75.165, 1.8, 1.4],
+   [39.96, -75.15, 13, 0.35]
+  ],
+  "print": {
+   "town": 0.36,
+   "country": 0.12,
+   "ve": 4
+  },
+  "alt": {
+   "wide": "Philadelphia at dusk from the air over central New Jersey, looking southwest: the dark Pine Barrens on the left, the lit city along the Delaware River, and Interstate 95 drawn in peach through it toward Wilmington.",
+   "tall": "Philadelphia at dusk from the air, looking southwest: Interstate 95 in peach leads along the Delaware River through the bright city toward Delaware Bay.",
+   "day": "Map of the Philadelphia area by day from straight above, north up: a dense gray city on the pale lavender Delaware River, and Interstate 95 in orange along its bank."
+  },
+  "porch": 0.5,
+  "even": 0.7,
+  "level": 0.02
+ },
+ "washington-dc": {
+  "name": "Washington, D.C.",
+  "center": [38.907, -77.037],
+  "road": {
+   "names": ["I-495"],
+   "label": "I-495, the Beltway",
+   "at": {
+    "tall": [38.794, -77.1, "below"]
+   }
+  },
+  "towns": {
+   "Washington": [38.9072, -77.0369],
+   "Arlington": [38.8816, -77.091],
+   "Alexandria": [38.8048, -77.0469],
+   "Tysons": [38.9187, -77.2311],
+   "Reston": [38.9586, -77.357],
+   "Herndon": [38.9696, -77.3861],
+   "Bethesda": [38.9847, -77.0947],
+   "Rockville": [39.084, -77.1528],
+   "Silver Spring": [38.9907, -77.0261]
+  },
+  "areas": {
+   "Fairfax County": [38.83, -77.28],
+   "Prince George’s County": [38.83, -76.85]
+  },
+  "wide": [38.36, -77.24, 17, 5, -11.1, 34],
+  "tall": [38.42, -77.08, 22, 3, -9.2, 58],
+  "day": [-77.6, -76.6, 38.55, 39.35],
+  "waters": {
+   "Potomac River": {
+    "wide": {
+     "pct": [75, 83]
+    },
+    "tall": {
+     "pct": [56, 87]
+    },
+    "day": [38.6, -77.2]
+   }
+  },
+  "light": {
+   "lamp": 0.0002
+  },
+  "heart": [
+   [38.905, -77.035, 2.2, 3],
+   [38.907, -77.037, 14, 0.8],
+   [38.83, -77.55, 14, -0.6]
+  ],
+  "print": {
+   "town": 0.36,
+   "country": 0.12,
+   "ve": 3.5
+  },
+  "alt": {
+   "wide": "Washington at dusk from the air, looking north over dark Virginia: lit roads meet in the bright center on the Potomac, Baltimore glows behind, and Interstate 495, the Beltway, is drawn as a complete peach ring.",
+   "tall": "Washington at dusk from the air south of the city, looking north: the bright center beside the Potomac inside the complete peach ring of Interstate 495, the Beltway.",
+   "day": "Map of the Washington area by day from straight above, north up: the Potomac in pale lavender, a net of gray streets as far as Baltimore, and Interstate 495, the Beltway, as an orange ring."
+  },
+  "level": 0.05
+ },
+ "minneapolis": {
+  "name": "Minneapolis",
+  "center": [44.978, -93.265],
+  "road": {
+   "names": ["I-94"],
+   "label": "I-94"
+  },
+  "towns": {
+   "Minneapolis": [44.9778, -93.265],
+   "St. Paul": [44.9537, -93.09],
+   "Bloomington": [44.8408, -93.2983],
+   "Edina": [44.8897, -93.3499],
+   "Eden Prairie": [44.8547, -93.4708],
+   "Minnetonka": [44.9212, -93.4687],
+   "Plymouth": [45.0105, -93.4555],
+   "Maple Grove": [45.0725, -93.4558]
+  },
+  "areas": {
+   "Hennepin County": [45.0, -93.55],
+   "Ramsey County": [45.02, -93.1]
+  },
+  "wide": [45.4, -93.75, 13, 125, -10, 34],
+  "tall": [45.35, -93.75, 20, 135, -8.8, 58],
+  "day": [-93.75, -92.75, 44.6, 45.35],
+  "waters": {
+   "Lake Minnetonka": {
+    "day": [44.92, -93.58]
+   },
+   "Mississippi River": {
+    "wide": [45.2, -93.41],
+    "tall": [45.2, -93.41]
+   }
+  },
+  "light": {
+   "lamp": 0.00024
+  },
+  "heart": [
+   [44.977, -93.27, 1.9, 2.6],
+   [44.978, -93.265, 13, 0.6],
+   [44.948, -93.095, 1.7, 2.5]
+  ],
+  "print": {
+   "town": 0.36,
+   "country": 0.13,
+   "ve": 5
+  },
+  "alt": {
+   "wide": "Minneapolis and St. Paul at dusk from the air northwest of the cities: dark farmland on the left, the two bright centers, and Interstate 94 drawn in peach from the lower right through both toward Wisconsin.",
+   "tall": "Minneapolis and St. Paul at dusk from the air, looking southeast: Interstate 94 in peach leads through both bright centers toward Wisconsin.",
+   "day": "Map of the Minneapolis and St. Paul area by day from straight above, north up: many pale lavender lakes among gray streets, and Interstate 94 in orange through both cities."
+  },
+  "level": 0.27
+ }
+}

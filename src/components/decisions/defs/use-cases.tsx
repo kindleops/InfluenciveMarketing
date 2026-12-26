@@ -196,7 +196,7 @@ export const USE_CASE_DEMOS: Record<string, Demo> = {
               { label: "Total impressions", value: 1820000, from: 1790000, color: "impr" },
               { label: "Average position", value: 8.4, from: 8.9, decimals: 1, color: "pos" },
             ]}
-            chart={{ a: [40, 41, 42, 41, 43, 38, 40, 43, 44, 45, 46, 46], b: [60, 61, 62, 61, 63, 58, 60, 63, 64, 66, 66, 67], mark: { i: 5, text: "New platform live", at: 1500 } }}
+            chart={{ a: [40, 41, 42, 41, 43, 38, 40, 43, 44, 45, 46, 46], b: [60, 61, 62, 61, 63, 58, 60, 63, 64, 66, 66, 67], mark: { i: 4, text: "New platform live", at: 1500 } }}
             tab="Pages"
             rows={[
               { label: "/collections/2-person-tents", clicks: "4,910", impr: "88,200", delta: "+340" },
@@ -328,7 +328,7 @@ export const USE_CASE_DEMOS: Record<string, Demo> = {
               { label: "Total impressions", value: 11700000, from: 12200000, color: "impr" },
               { label: "Average position", value: 10.4, from: 6, decimals: 1, color: "pos" },
             ]}
-            chart={{ a: [70, 71, 72, 70, 71, 56, 46, 44, 43, 44, 43, 44], b: [80, 81, 80, 81, 82, 79, 78, 78, 79, 78, 79, 79], mark: { i: 5, text: "Template change shipped", at: 1600 } }}
+            chart={{ a: [70, 71, 72, 70, 71, 56, 46, 44, 43, 44, 43, 44], b: [80, 81, 80, 81, 82, 79, 78, 78, 79, 78, 79, 79], mark: { i: 4, text: "Template change shipped", at: 1600, main: true } }}
             tab="Pages"
             rows={[
               { label: "/recipes/ (all)", clicks: "212,000", impr: "9.1M", delta: "−176,000", tone: "bad" },
@@ -419,7 +419,7 @@ export const USE_CASE_DEMOS: Record<string, Demo> = {
       {
         key: "tests",
         label: "Tests",
-        caption: "Channels tested, not assumed",
+        caption: "Every test has a stop rule",
         duration: 4600,
         view: (
           <Board

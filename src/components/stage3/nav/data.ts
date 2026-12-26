@@ -220,7 +220,7 @@ export const NAV: NavSection[] = [
         href: "/insights",
         lead: "Short positions on how systems, AI and demand fit together.",
         links: [
-          { label: "AI is infrastructure, not a feature", href: "/insights/ai-is-infrastructure" },
+          { label: "Treat AI as infrastructure", href: "/insights/ai-is-infrastructure" },
           { label: "The website as an operating system", href: "/insights/website-as-operating-system" },
           { label: "The cost of a disconnected stack", href: "/insights/connected-systems" },
         ],

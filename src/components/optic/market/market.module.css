@@ -86,7 +86,7 @@ p.area {
   margin-top: 1.75rem;
 }
 
-/* A page of law with its margin: the text of the law stands beside what it changes. */
+/* Wide: the law's name to the left, on the edge of the room's title; beside it what it says, then what it changes. */
 @media (min-width: 62.5em) {
   .law,
   .rules section {
@@ -98,23 +98,24 @@ p.area {
   .rules {
     grid-column: 1 / -1;
   }
-  .law h2,
-  .rules h3,
-  .changes {
-    grid-column: 6 / -1;
-  }
   .rules section {
-    grid-template-rows: auto 1fr;
     align-items: first baseline;
   }
+  .rules h3 {
+    grid-column: 1 / 6;
+    max-width: 11em;
+  }
+  .says,
+  .changes {
+    grid-column: 6 / 12;
+  }
   .says {
-    grid-area: 1 / 1 / span 2 / 5;
-    max-width: 24em;
+    max-width: 32em;
     margin: 0;
-    font-size: var(--t-body);
   }
   .changes {
-    margin-top: 0.7rem;
+    max-width: 30em;
+    margin-top: 1.1rem;
   }
   p.updated {
     margin-left: calc(5 / 12 * (100% + var(--gap)));

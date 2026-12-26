@@ -194,7 +194,7 @@ export const COMBOS_E: Record<string, Demo> = {
               compare: [9, 9, 10, 9, 10, 10, 11, 10, 11, 11, 12, 11],
               compareLabel: "Same months last year",
               xs: ["Jul", "Sep", "Nov"],
-              mark: { i: 4, text: "Storage billing guide live" },
+              mark: { i: 2, text: "Storage billing guide live" },
             }}
             table={{
               head: ["Guide", "Deals", "Pipeline"],

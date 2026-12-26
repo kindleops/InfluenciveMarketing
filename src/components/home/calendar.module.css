@@ -1,0 +1,44 @@
+/*
+ * Google Calendar as the home page shows it, in the opening run, on a team's
+ * desk and in the flows. An hour stands on one line at every width: in a small
+ * window the labels take the strip of margin beside them as well.
+ */
+.hours [class*="gcHour"] {
+  white-space: nowrap;
+}
+@container win (max-width: 560px) {
+  .hours [class*="gcWeek"] {
+    margin-left: 0;
+    padding-left: 6px;
+  }
+  .hours [class*="gcHour"] {
+    left: -6px;
+    width: 39px;
+  }
+}
+/* The smallest phones: the month stands whole, and so does the booked day. */
+@container win (max-width: 260px) {
+  .hours [class*="gcal"] {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .hours [class*="gcTop"] {
+    gap: 8px;
+    padding: 0 8px;
+  }
+  .hours [class*="gcTop"] > [class*="dim"] {
+    display: none;
+  }
+  .hours [class*="gcMonth"] {
+    font-size: 14px;
+  }
+  .hours [class*="gcEv"] {
+    padding-inline: 3px;
+    letter-spacing: -0.04em;
+  }
+  .hours [class*="gcEv"] b {
+    font-weight: 560;
+  }
+  .hours [class*="gcWeek"] {
+    margin-right: 0;
+  }
+}

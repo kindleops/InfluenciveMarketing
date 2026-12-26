@@ -6,7 +6,7 @@ export const paidSearchEconomics: Research = {
   dek: "Many high-ticket paid search accounts are run to a cost-per-lead number nobody can trace back to what a customer is worth. This report works the economics from the customer backwards, so the bid ceiling comes from the business.",
   metaTitle: "Paid Search Economics for High-Ticket Services",
   metaDescription:
-    "Work out what you can afford per lead and per click from what a customer is worth, then feed won deals back to bidding so paid search buys customers, not forms.",
+    "Work out what you can afford per lead and per click from what a customer is worth, then feed won deals back to bidding so paid search learns to buy customers.",
   primaryQuery: "google ads cost per lead",
   secondaryQueries: [
     "target cost per lead calculator",
@@ -22,9 +22,9 @@ export const paidSearchEconomics: Research = {
   number: 2,
   keyPoints: [
     "A cost-per-lead target is only meaningful when it is derived from gross profit per customer, the share you will spend to win one, and your real close rates.",
-    "In low-volume, long-cycle businesses, bidding optimized on raw form fills learns to find cheap leads, not customers. Feed qualified and won outcomes back instead.",
+    "In low-volume, long-cycle businesses, bidding optimized on raw form fills learns to find cheap leads. Feed qualified and won outcomes back instead.",
     "Close rate and speed of follow-up move the affordable cost per click, and no bid change does, so sales capacity belongs in the model.",
-    "The account should be read weekly against cost per qualified lead and pipeline by intent tier, not against cost per lead alone.",
+    "The account should be read weekly against cost per qualified lead and pipeline by intent tier as well as cost per lead.",
   ],
   basis:
     "A model built from the arithmetic of acquisition and from how paid search accounts for high-ticket services are actually run. Every number in it is an illustrative input you can replace; it is not a survey and contains no client data.",
@@ -36,7 +36,7 @@ export const paidSearchEconomics: Research = {
     { type: "p", text: "High-ticket services make the gap expensive. When one customer is worth tens of thousands of dollars and a sales cycle runs for weeks, a few dollars of bid either way changes very little. What changes everything is whether the account is buying people who become customers." },
 
     { type: "h2", text: "Work backwards from what a customer is worth" },
-    { type: "p", text: "The honest ceiling for a click starts with the customer and walks back through the funnel. Each step uses a number the business already has, or can get from its CRM in an afternoon." },
+    { type: "p", text: "The ceiling for a click starts with the customer and walks back through the funnel. Each step uses a number the business already has, or can get from its CRM in an afternoon." },
     { type: "figure", title: "From customer value to allowable cost per click", caption: "Read top to bottom. Each cost takes a result from the lines above and applies one more rate from your own funnel. The last line is the most you can pay for a click and still acquire customers at the share of profit you chose.", figure: { kind: "formula", lines: [
       { label: "Gross profit per customer", expr: "Average deal value × Gross margin", means: "What a new customer leaves behind after the cost of delivering the work." },
       { label: "Allowable acquisition cost", expr: "Gross profit per customer × Acquisition allowance", means: "The share of that profit you are willing to spend to win the customer. This is for the owners to decide." },
@@ -110,7 +110,7 @@ export const paidSearchEconomics: Research = {
   ],
   faqs: [
     { q: "What is a good cost per lead for Google Ads in high-ticket services?", a: "There isn't a universal good figure, because a lead's worth depends on your deal size, margin and close rates. Work it out from the customer backwards: gross profit per customer, times the share you will spend to acquire one, times your lead-to-customer rate. That gives the most you can pay per lead, which is the number to manage to." },
-    { q: "How do I calculate the maximum cost per click I can afford?", a: "Multiply your allowable cost per lead by your landing-page conversion rate; the result is the most an average click can cost. Treat it as a ceiling across the account, not a bid for every keyword." },
+    { q: "How do I calculate the maximum cost per click I can afford?", a: "Multiply your allowable cost per lead by your landing-page conversion rate; the result is the most an average click can cost. Treat it as a ceiling across the account; each keyword still needs its own bid." },
     { q: "Should I optimize Google Ads for leads or for sales?", a: "Optimize for the deepest outcome you have enough volume to learn from. For most high-ticket services that is a qualified lead rather than a raw form fill, with won deals and their value imported as well. Optimizing on raw leads teaches bidding to find people who fill in forms." },
   ],
   related: {

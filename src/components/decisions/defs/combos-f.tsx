@@ -221,7 +221,7 @@ export const COMBOS_F: Record<string, Demo> = {
               compare: [44, 45, 44, 46, 45, 47, 46, 46, 48, 47, 49, 48],
               compareLabel: "Same weeks last year",
               xs: ["Oct", "Nov", "Dec"],
-              mark: { i: 3, text: "New site live" },
+              mark: { i: 2, text: "New site live" },
             }}
             table={{
               head: ["Hotel", "Revenue", "Change"],

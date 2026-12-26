@@ -12,7 +12,7 @@ export const chaptersB: ChapterSet = {
 
   "seo/real-estate": [
     {
-      kicker: "Beyond the feed",
+      kicker: "",
       title: "Knowledge the portals can’t copy from the MLS",
       body: [
         "Every broker in the MLS can show the same listings through IDX, with identical photos and remarks, and the portals show them with far more authority. A brokerage that pushes thousands of short-lived listing URLs into the index mostly adds pages that expire before they rank.",
@@ -43,7 +43,7 @@ export const chaptersB: ChapterSet = {
       },
     },
     {
-      kicker: "Fair housing",
+      kicker: "",
       title: "Community pages describe homes, never the neighbors",
       body: [
         "Once a page describes a place, the Fair Housing Act sits in on the edit. The law forbids copy that signals a preference by race, color, religion, sex, disability, familial status or national origin, and a line about the kind of buyer a street attracts can look like steering.",
@@ -83,7 +83,7 @@ export const chaptersB: ChapterSet = {
       },
     },
     {
-      kicker: "Sellers first",
+      kicker: "",
       title: "Seller searches are quieter and tend to pay back sooner",
       body: [
         "Sellers are the client a brokerage has fewer of, and far fewer sites compete for what they type: what a house is worth, how selling works in one part of town, which listing agent to pick. Someone referred by a neighbor often types the agent’s name before calling.",
@@ -106,7 +106,7 @@ export const chaptersB: ChapterSet = {
 
   "paid-media/real-estate": [
     {
-      kicker: "Housing category",
+      kicker: "",
       title: "Targeting goes wide, so each ad gets specific",
       body: [
         "Ads for listings, rentals and mortgages run in Meta’s Housing category, which drops age, gender and ZIP code targeting, holds a radius to at least fifteen miles and rules out lookalike audiences. Google’s housing policy in the United States and Canada bars much the same personalization.",
@@ -126,7 +126,7 @@ export const chaptersB: ChapterSet = {
       },
     },
     {
-      kicker: "Two campaigns",
+      kicker: "",
       title: "Seller budget kept away from cheap buyer forms",
       body: [
         "Buyer searches come in volume, often a year or more before anyone moves, and the portals are bidding on every one. People asking what their house would sell for, or who should list it, are far fewer, and each is worth more.",
@@ -146,7 +146,7 @@ export const chaptersB: ChapterSet = {
       },
     },
     {
-      kicker: "Signed, then sent",
+      kicker: "",
       title: "Bidding learns from signed agreements, not form fills",
       body: [
         "Since August 2024, practice changes from the NAR settlement have meant that in most states an MLS participant signs a written agreement with a buyer before they tour a home together. That signature is a clean sign of a real client.",
@@ -175,7 +175,7 @@ export const chaptersB: ChapterSet = {
 
   "web-design/real-estate": [
     {
-      kicker: "MLS display rules",
+      kicker: "",
       title: "Listing search built inside the MLS’s display rules",
       body: [
         "Buyers expect to search listings on a brokerage site, and the MLS decides how that feed may appear: the listing brokerage credited on every home, data refreshed on the schedule it sets, some fields and sold details held back where its rules say so.",
@@ -195,7 +195,7 @@ export const chaptersB: ChapterSet = {
       },
     },
     {
-      kicker: "Place, not people",
+      kicker: "",
       title: "Neighborhood guides that pass a fair housing review",
       body: [
         "Every word the site prints about a neighborhood is covered by the Fair Housing Act. Calling a street safe, or naming the kind of household an area fits, can push buyers toward or away from protected groups, and HUD has gone after ads that state a preference.",
@@ -230,7 +230,7 @@ export const chaptersB: ChapterSet = {
       },
     },
     {
-      kicker: "Warm hand-off",
+      kicker: "",
       title: "Every inquiry reaches an agent with its context",
       body: [
         "A buyer asked to register before seeing a single home goes back to the portal. Prandell’s site lets people browse freely and asks for an account only when they want to save a search or see sold data the MLS keeps behind a login.",
@@ -253,7 +253,7 @@ export const chaptersB: ChapterSet = {
 
   "social-media/real-estate": [
     {
-      kicker: "Agents’ reach",
+      kicker: "",
       title: "Most of the audience follows agents, not the brokerage",
       body: [
         "Buyers follow the agent who sold a neighbor’s house, watch that agent’s walkthrough, and DM to ask if the home is still on the market. Leave them waiting until tomorrow afternoon and most have messaged another agent.",
@@ -273,7 +273,7 @@ export const chaptersB: ChapterSet = {
       },
     },
     {
-      kicker: "License and MLS",
+      kicker: "",
       title: "A listing Reel is advertising before it is content",
       body: [
         "In California, the DRE wants the agent’s eight-digit license number and the responsible broker’s name wherever a client first makes contact, and it counts social profiles and video; most states at least require the brokerage’s name.",
@@ -313,7 +313,7 @@ export const chaptersB: ChapterSet = {
       },
     },
     {
-      kicker: "Captions",
+      kicker: "",
       title: "Captions about the porch, not the buyer",
       body: [
         "A caption is read the way any housing ad is read under the Fair Housing Act, so a phrase about the ideal occupant, or about the neighbors, can state a preference. Captions name the bedrooms, the lot, the porch and the walk to the park.",
@@ -343,7 +343,7 @@ export const chaptersB: ChapterSet = {
 
   "email-marketing/real-estate": [
     {
-      kicker: "Long silences",
+      kicker: "",
       title: "Past clients hear about their own house",
       body: [
         "Most owners keep a house for years, so the relationship has to survive long stretches with nothing to discuss. A general newsletter gets skimmed and deleted. What earns a reply concerns the reader’s own home: the purchase anniversary with a fresh value estimate, a sale on the street, a similar house just listed, a note before assessments go out.",
@@ -364,7 +364,7 @@ export const chaptersB: ChapterSet = {
       },
     },
     {
-      kicker: "Three audiences",
+      kicker: "",
       title: "Buyers, would-be sellers and past clients get different mail",
       body: [
         "Active buyers want alerts on the searches they saved, at the pace they picked, from the IDX site or the CRM. Owners who requested a valuation but aren’t ready to list want facts about their own area. Past clients want news about their house.",
@@ -384,7 +384,7 @@ export const chaptersB: ChapterSet = {
       },
     },
     {
-      kicker: "Every send",
+      kicker: "",
       title: "Opt-outs, addresses and authentication under every email",
       body: [
         "CAN-SPAM requires an opt-out that works and is honored within ten business days, a real postal address and truthful subject lines, and responsibility stays with the brokerage when an agent or a vendor does the sending. Gmail and Yahoo expect bulk senders to authenticate the domain and offer one-click unsubscribe.",
@@ -407,7 +407,7 @@ export const chaptersB: ChapterSet = {
 
   "local-seo/real-estate": [
     {
-      kicker: "Eligibility",
+      kicker: "",
       title: "Which offices, agents and homes Google allows a profile",
       body: [
         "An office with staff on hand during business hours can verify a Business Profile at its address. Agents who work with clients directly may have practitioner profiles in their own names, separate from the office’s. Homes for sale, model homes and open houses don’t qualify at all, and an agent based at home lists a service area and keeps the address hidden.",
@@ -447,7 +447,7 @@ export const chaptersB: ChapterSet = {
       },
     },
     {
-      kicker: "Texas names",
+      kicker: "",
       title: "A name both Google and TREC will accept",
       body: [
         "In Texas, the broker’s name has to appear in every ad at no less than half the size of the biggest agent or team name. A team’s name must end in “team” or “group”, be registered with TREC before it is used, and stay clear of words such as “company” or “brokerage”.",
@@ -482,7 +482,7 @@ export const chaptersB: ChapterSet = {
       },
     },
     {
-      kicker: "Replies and posts",
+      kicker: "",
       title: "Review replies that never mention who moved in",
       body: [
         "Fair housing covers every surface local SEO works on: the profile’s description, its posts, review replies and the area pages behind an office’s ranking. Trinbrook asks every client for a review after closing, not only the happy ones, and offers nothing for it, since Google bars incentives.",
@@ -527,7 +527,7 @@ export const chaptersB: ChapterSet = {
 
   "marketing-automation/real-estate": [
     {
-      kicker: "First to answer",
+      kicker: "",
       title: "Lead assignment that never waits for a manager",
       body: [
         "A buyer who hits “contact agent” on three listings tends to go with whoever responds first. Galebrook’s rules hand out each lead by area, price band and the language requested, and return anyone already working with a Galebrook agent to that agent instead of the rotation.",
@@ -569,7 +569,7 @@ export const chaptersB: ChapterSet = {
       },
     },
     {
-      kicker: "Their own search",
+      kicker: "",
       title: "Follow-up built from what the buyer saved",
       body: [
         "What a buyer saves and views on the IDX site is a better guide than any drip sequence: fresh matches, a price cut on a favorite, a fourth look at one house. The automation emails buyers what their search calls for and gives the agent a call task when attention spikes.",
@@ -604,7 +604,7 @@ export const chaptersB: ChapterSet = {
       },
     },
     {
-      kicker: "Consent first",
+      kicker: "",
       title: "Checks every automated message clears before sending",
       body: [
         "Under the Telephone Consumer Protection Act an automated text generally needs the recipient’s prior consent, the FCC’s consent rules have been in flux, and some states have telemarketing laws of their own. Each form stores the exact consent wording, a timestamp and the brokerage it covers.",
@@ -627,7 +627,7 @@ export const chaptersB: ChapterSet = {
 
   "ai-automation/real-estate": [
     {
-      kicker: "Mid-showing",
+      kicker: "",
       title: "A useful first reply while the agent is busy",
       body: [
         "Inquiries land at odd hours from listing portals, sign-in sheets, the website and texts off a yard sign, and the first useful reply tends to win the conversation. Orlinde’s response assistant answers within a minute, asks what an agent would ask (buying or selling, timeline, area, financing) and books a call or showing straight onto the agent’s calendar.",
@@ -647,7 +647,7 @@ export const chaptersB: ChapterSet = {
       },
     },
     {
-      kicker: "Guardrails",
+      kicker: "",
       title: "An assistant that won’t characterize a neighborhood",
       body: [
         "Fair housing law covers automated messages as fully as anything an agent says, so the assistant never describes an area by who lives there, never steers, and won’t discuss who attends a school or lives on a street. It points to objective sources and passes the question on.",
@@ -679,7 +679,7 @@ export const chaptersB: ChapterSet = {
       },
     },
     {
-      kicker: "Contract dates",
+      kicker: "",
       title: "Deadlines read from the contract, then confirmed by a person",
       body: [
         "Transactions run on paperwork and dates: deposits, due diligence and inspection windows, financing, closing tasks. That suits automation that reads the executed contract, builds the checklist and reminds the agent, client, lender and title contact.",
@@ -710,7 +710,7 @@ export const chaptersB: ChapterSet = {
 
   "seo/fintech": [
     {
-      kicker: "YMYL search",
+      kicker: "",
       title: "Winning the questions only the product can answer",
       body: [
         "Google holds financial topics to its “Your Money or Your Life” standard, and broad product searches belong to big banks and publishers with years of authority. Yardlow starts where it knows more than they do: daily compounding and what it does to APY, pass-through deposit insurance, how many days a transfer in from another bank takes, and what becomes of savings if the app company goes under.",
@@ -730,7 +730,7 @@ export const chaptersB: ChapterSet = {
       },
     },
     {
-      kicker: "Deposit ad rules",
+      kicker: "",
       title: "An explainer that promotes the account is an ad",
       body: [
         "Regulation DD’s advertising rules cover anyone promoting a deposit account. A rate shown has to be labeled annual percentage yield, a variable one has to say it can change, and minimums or fees that would reduce earnings must be disclosed; credit pages bring in Regulation Z’s triggering terms.",
@@ -770,7 +770,7 @@ export const chaptersB: ChapterSet = {
       },
     },
     {
-      kicker: "Rates move",
+      kicker: "",
       title: "Keeping a changing rate out of titles and snippets",
       body: [
         "Search results lag behind rate changes. Put a rate in a title tag or meta description and it keeps appearing in snippets and AI answers after it has gone stale, which is a disclosure problem before it is an SEO one.",
@@ -801,7 +801,7 @@ export const chaptersB: ChapterSet = {
 
   "content-marketing/fintech": [
     {
-      kicker: "Read before buying",
+      kicker: "",
       title: "Owners want the specifics before they pick a plan",
       body: [
         "Picture an owner with twelve employees comparing retirement plans: does the state mandate one, what is the cost per person, which credits apply to a new plan, how does it connect to payroll? Brimvale’s guides answer with worked examples, dates and limits stated plainly.",
@@ -832,7 +832,7 @@ export const chaptersB: ChapterSet = {
       },
     },
     {
-      kicker: "Rules for marketing",
+      kicker: "",
       title: "When an educational article counts as an advertisement",
       body: [
         "If the firm is a registered investment adviser, the SEC’s Marketing Rule governs its advertisements, testimonials, endorsements and performance figures included, and an article that promotes the adviser’s services may be one. Broker-dealers follow FINRA Rule 2210, under which a registered principal signs off many retail communications before they run.",
@@ -869,7 +869,7 @@ export const chaptersB: ChapterSet = {
       },
     },
     {
-      kicker: "Scheduled review",
+      kicker: "",
       title: "Compliance planned into the calendar, facts given an owner",
       body: [
         "At Brimvale, review is a slot in the production schedule, not a gate at the end. Each piece goes out with a named compliance reviewer, an approval on record and an archived copy of the live version.",
@@ -914,7 +914,7 @@ export const chaptersB: ChapterSet = {
 
   "paid-media/fintech": [
     {
-      kicker: "Policy map",
+      kicker: "",
       title: "What each platform allows, market by market",
       body: [
         "Google and Meta each run financial services policies, and the details shift by product and country. Depending on the market, the platform may have to verify or certify the advertiser before anything serves, landing pages may need set disclosures, and targeting can shrink: Meta files credit and some other financial ads under a special ad category that narrows who can be reached by age, gender or place in many markets.",
@@ -949,7 +949,7 @@ export const chaptersB: ChapterSet = {
       },
     },
     {
-      kicker: "Approved claims",
+      kicker: "",
       title: "A claims library so tests don’t queue for review",
       body: [
         "Claims about rates, fees, rewards, approval or deposit protection come under financial promotion and consumer protection rules, which generally ask for messages that are clear, fair and weighed against their risks. Penmoss’s compliance team approves every claim.",
@@ -991,7 +991,7 @@ export const chaptersB: ChapterSet = {
       },
     },
     {
-      kicker: "Funded accounts",
+      kicker: "",
       title: "Bidding on funded accounts, with the smallest signal",
       body: [
         "Many fintech sign-ups never finish identity checks or put money in, and bidding on the top of that funnel buys volume that goes nowhere and can draw fraud.",
@@ -1020,7 +1020,7 @@ export const chaptersB: ChapterSet = {
 
   "web-design/fintech": [
     {
-      kicker: "Rate and terms",
+      kicker: "",
       title: "A rate never appears without its name and date",
       body: [
         "Renwyck’s disclosures were designed into the layout from the start, not left for a footer. A savings rate is called the APY, says it can change and carries its conditions; a card rate is called the APR, shows whether it varies and links the full terms table.",
@@ -1040,7 +1040,7 @@ export const chaptersB: ChapterSet = {
       },
     },
     {
-      kicker: "Not a bank",
+      kicker: "",
       title: "Savings carries Member\u00a0FDIC; the card stays apart",
       body: [
         "Renwyck isn’t a bank, and the pages need to say so where it matters. Savings names Pindrel Bank as the institution holding the money and carries “Member FDIC”; the card, which deposit insurance doesn’t cover, stays visibly apart from that line.",
@@ -1073,7 +1073,7 @@ export const chaptersB: ChapterSet = {
       },
     },
     {
-      kicker: "Anyone can apply",
+      kicker: "",
       title: "An application that works by keyboard and screen reader",
       body: [
         "Among applicants are older customers, screen reader users and people on aging phones with weak signals, so the application, its error messages and the rate tables are built to WCAG 2.2 AA and tested with assistive technology.",

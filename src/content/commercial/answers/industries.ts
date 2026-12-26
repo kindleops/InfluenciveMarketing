@@ -11,8 +11,10 @@ export const industryAnswers: AnswerPage[] = [
     primaryQuery: "how do lawyers get clients",
     secondaryQueries: ["how do law firms get clients", "how do new lawyers get clients", "how do personal injury lawyers get clients"],
     updated: "2026-12-24",
+    inShort:
+      "Through referrals from past clients and other attorneys, and by being found in search and maps. The balance between the two depends on the practice area.",
     shortAnswer:
-      "Lawyers get clients mainly through referrals, from former clients, other attorneys and professionals such as accountants, and by being found online when someone searches for a lawyer nearby. The mix depends on the practice area: injury and criminal defense lean on search, maps and advertising because clients need help fast, while estate, business and family work lean more on reputation and referral networks.",
+      "Most lawyers live on two sources: referrals from former clients, other attorneys and professionals such as accountants, and being found online when someone searches for a lawyer nearby. The mix depends on the practice area: injury and criminal defense lean on search, maps and advertising because clients need help fast, while estate, business and family work lean more on reputation and referral networks.",
     keyPoints: [
       "Referrals from past clients and other lawyers are the backbone of most practices, but referred people still look you up before calling.",
       "Urgent matters such as an injury, an arrest or an eviction are won in search and maps, usually by whoever answers first.",
@@ -95,8 +97,10 @@ export const industryAnswers: AnswerPage[] = [
     primaryQuery: "how do dentists get patients",
     secondaryQueries: ["how do dentists get new patients", "how much does dental marketing cost"],
     updated: "2026-12-24",
+    inShort:
+      "Mostly from nearby searches on Google and Maps, word of mouth and insurance directories. Specialists depend on referrals from general dentists.",
     shortAnswer:
-      "Dentists get new patients mostly from people searching nearby on Google and Maps, word of mouth from existing patients, and insurance network directories. Which matters most depends on the practice: an in-network general office lives on proximity, reviews and plan listings; a fee-for-service or cosmetic practice depends more on search, reputation and financing; specialists depend on referrals from general dentists.",
+      "Nearby searches on Google and Maps, word of mouth from existing patients, and insurance network directories bring dentists most of their new patients. Which matters most depends on the practice: an in-network general office lives on proximity, reviews and plan listings; a fee-for-service or cosmetic practice depends more on search, reputation and financing; specialists depend on referrals from general dentists.",
     keyPoints: [
       "Most people choose among the practices closest to home or work, so map visibility and reviews outweigh most advertising.",
       "In-network status routes insured patients to you; leaving a network means replacing that flow with marketing.",
@@ -140,7 +144,7 @@ export const industryAnswers: AnswerPage[] = [
       {
         heading: "How much does dental marketing cost?",
         body: [
-          "No single figure is honest. Cost depends on local competition, how many services you promote, whether you run paid ads and how much your team does itself. A practice in a dense metro chasing implant cases spends very differently from a rural office with a full hygiene schedule.",
+          "No single figure fits every practice. Cost depends on local competition, how many services you promote, whether you run paid ads and how much your team does itself. A practice in a dense metro chasing implant cases spends very differently from a rural office with a full hygiene schedule.",
           "A sounder method is to decide what a new patient is worth, then what you will pay to win one. Take a general practice where a new patient produces about $900 a year in collections and stays around four years, roughly $3,600 in total. If the practice will spend a twelfth of that to acquire them, it can afford about $300 per new patient. Twenty extra new patients a month then implies a budget near $6,000 a month, fees and ad spend included.",
         ],
       },
@@ -152,7 +156,7 @@ export const industryAnswers: AnswerPage[] = [
       },
       {
         q: "Do new-patient specials work?",
-        a: "They bring volume, sometimes from price shoppers who never return. Judge a special by how many of those patients come back and accept recommended treatment, not by bookings. Some state boards regulate how free or discounted services are advertised.",
+        a: "They bring volume, sometimes from price shoppers who never return. Judge a special by how many of those patients come back and accept recommended treatment. Bookings alone flatter it. Some state boards regulate how free or discounted services are advertised.",
       },
       {
         q: "Should a dentist join insurance networks to get patients?",
@@ -179,10 +183,12 @@ export const industryAnswers: AnswerPage[] = [
     primaryQuery: "how do real estate agents get leads",
     secondaryQueries: ["how do new real estate agents get leads", "how do real estate agents find leads"],
     updated: "2026-09-30",
+    inShort:
+      "New agents work open houses, expired listings and their own circle. Established ones rely on past clients and referrals, and portals and ads add to either.",
     shortAnswer:
-      "Real estate agents get leads from their sphere of influence and past clients, open houses, listing portals, prospecting such as expired listings, for-sale-by-owner homes and neighborhood farming, referrals from other agents, and their own website, social media and ads. The right mix depends on experience and budget: new agents rely on time-heavy sources, established agents on referrals and repeat business.",
+      "Experience and budget decide where a real estate agent’s leads come from. New agents put in time: open houses, their sphere of influence, and prospecting such as expired listings, for-sale-by-owner homes and neighborhood farming. Established agents rely on past clients, repeat business and referrals from other agents. Listing portals, a website of their own, social media and ads can add to either.",
     keyPoints: [
-      "Past clients and personal contacts produce the cheapest closings, but only when you stay in touch for years, not weeks.",
+      "Past clients and personal contacts produce the cheapest closings, but only when you stay in touch for years.",
       "Portal leads are quick to buy and slow to convert; judge them by what each closing costs.",
       "Cold calling must respect the National Do Not Call Registry and federal and state telemarketing rules.",
       "New agents trade time for leads: open houses, floor duty, team leads and door-knocking.",
@@ -265,12 +271,14 @@ export const industryAnswers: AnswerPage[] = [
     primaryQuery: "how do contractors get leads",
     secondaryQueries: ["how do general contractors get leads", "how to get construction leads"],
     updated: "2026-12-24",
+    inShort:
+      "Homeowners find them through referrals, Google search, Maps and lead marketplaces. Commercial work comes through bid invitations, plan rooms and relationships.",
     shortAnswer:
-      "Contractors get leads from referrals and repeat customers, relationships with architects, designers and real estate agents, Google search and Maps, and lead marketplaces. For commercial and public work, leads come from bid invitations, plan rooms and procurement portals. Residential remodelers rely more on reviews, portfolios and search; general contractors on larger projects rely on relationships, prequalification and bidding.",
+      "For residential jobs, contractors get leads from referrals, repeat customers, Google search and Maps, and lead marketplaces. Commercial and public work comes from bid invitations, plan rooms and procurement portals. Relationships with architects, designers and real estate agents bring in projects too. Remodelers rely more on reviews, portfolios and search; general contractors on larger projects rely on relationships, prequalification and bidding.",
     keyPoints: [
       "Residential and commercial contractors find work in nearly opposite ways: homeowners search, while commercial owners invite bids.",
       "Architects, designers and developers who send repeat projects are worth more than any single lead source.",
-      "Lead marketplaces often sell one inquiry to several contractors; measure them by signed jobs, not leads.",
+      "Lead marketplaces often sell one inquiry to several contractors; measure them by signed jobs.",
       "Real project photos with scope and location sell better than any slogan.",
       "Prequalification with owners and larger general contractors is how firms get onto bid lists.",
     ],
@@ -351,8 +359,10 @@ export const industryAnswers: AnswerPage[] = [
     primaryQuery: "how do financial advisors get clients",
     secondaryQueries: ["how do new financial advisors get clients", "how do financial advisors find clients"],
     updated: "2026-12-24",
+    inShort:
+      "Referrals from clients, CPAs and estate attorneys come first, followed by a niche, seminars and content. New advisors start with their personal network.",
     shortAnswer:
-      "Financial advisors get clients mostly through referrals from existing clients and from professionals such as CPAs and estate attorneys, then through niche marketing, seminars, online content and advisor-matching services. What works depends on stage: new advisors start with their personal network and steady prospecting, while established practices grow by specializing and asking satisfied clients for specific introductions.",
+      "Referrals come first for most financial advisors, from existing clients and from professionals such as CPAs and estate attorneys. After that come niche marketing, seminars, online content and advisor-matching services. What works depends on stage: new advisors start with their personal network and steady prospecting, while established practices grow by specializing and asking satisfied clients for specific introductions.",
     keyPoints: [
       "Client referrals remain the main source for most practices, and they arrive more often when advisors ask for them directly.",
       "Accountants and estate attorneys meet people at money moments, which makes them the strongest professional referrers.",
@@ -412,7 +422,7 @@ export const industryAnswers: AnswerPage[] = [
       },
       {
         q: "Do seminars still work for financial advisors?",
-        a: "They can, especially on retirement and benefits topics and when hosted with an employer or community partner. Judge a seminar by the meetings booked afterward, not by attendance.",
+        a: "They can, especially on retirement and benefits topics and when hosted with an employer or community partner. Judge a seminar by the meetings booked afterward. A full room proves little.",
       },
       {
         q: "Are paid advisor lead services worth it?",
@@ -431,16 +441,18 @@ export const industryAnswers: AnswerPage[] = [
     topic: "Industries",
     metaTitle: "How Much Does Law Firm SEO Cost? What Sets the Price",
     metaDescription:
-      "Law firm SEO cost depends on practice area, market competition and the state of your site. How pricing works, and how to set a budget from signed-case value.",
+      "Practice area, market competition and the state of your site set the cost of law firm SEO. How pricing works, and how to budget from the value of a signed case.",
     primaryQuery: "how much does law firm seo cost",
     secondaryQueries: ["seo for lawyers", "law firm marketing cost"],
     updated: "2026-09-30",
+    inShort:
+      "Practice area, market and the state of the site decide it. An injury firm in a large city needs far more work than a solo estate planner in a small town.",
     shortAnswer:
-      "Law firm SEO cost depends on the practice area, the market and how much work the site needs. A solo estate planning attorney in a small town needs far less than an injury firm competing in a large city. You are paying for technical and local work, attorney-reviewed content and earned links, so judge any quote by how many signed cases it must produce to pay back.",
+      "An injury firm competing in a large city needs far more SEO work than a solo estate planning attorney in a small town, and the price follows the practice area, the market and the state of the site. You are paying for technical and local work, attorney-reviewed content and earned links, so judge any quote by how many signed cases it must produce to pay back.",
     keyPoints: [
       "Competition sets the price: injury and criminal defense in big cities demand far more work than niche or rural practices.",
       "Most law firm SEO is sold as a monthly retainer; audits and site rebuilds are usually separate projects.",
-      "Work backward from signed-case value to what you can afford, not forward from an agency’s package list.",
+      "Work backward from signed-case value to what you can afford, and only then look at an agency’s package list.",
       "Be wary of anyone who promises rankings or insists on a long contract before showing any work.",
       "Organic results build over many months, so budget for a year before judging.",
     ],

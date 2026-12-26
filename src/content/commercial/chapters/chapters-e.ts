@@ -13,7 +13,7 @@ export const chaptersE: ChapterSet = {
 
   "ai-automation/dental-medical-practices": [
     {
-      kicker: "Covered first",
+      kicker: "",
       title: "No patient data reaches a tool without a BAA",
       body: [
         "Almost everything a dental office touches counts as protected health information: appointments, insurance numbers, treatment plans, X-rays. So the first question about any AI tool is contractual, not technical. Is the exact product the practice would use covered by a business associate agreement, and on which plan?",
@@ -33,7 +33,7 @@ export const chaptersE: ChapterSet = {
       },
     },
     {
-      kicker: "System of record",
+      kicker: "",
       title: "What the practice software will let us touch",
       body: [
         "Every automation in the office reads from or writes to the practice management system, and those systems differ more than their brochures suggest. One version offers a modern API, another works only through approved partners, and an older install needs a connector running on the server in the back room.",
@@ -52,7 +52,7 @@ export const chaptersE: ChapterSet = {
       },
     },
     {
-      kicker: "The dentist signs",
+      kicker: "",
       title: "Drafts for the chart, decisions for the dentist",
       body: [
         "A dictated note becomes a draft in the chart’s format, and a treatment plan becomes a plain-language summary the patient can take home. Neither is final until the dentist reads it, corrects it and signs.",
@@ -89,7 +89,7 @@ export const chaptersE: ChapterSet = {
 
   "local-seo/dental-medical-practices": [
     {
-      kicker: "Near and far",
+      kicker: "",
       title: "Cleanings come from the block, implants from across town",
       body: [
         "For a checkup, distance decides. Few patients drive past three practices to reach a fourth, so the map pin and a complete profile do most of the work inside a short radius.",
@@ -109,7 +109,7 @@ export const chaptersE: ChapterSet = {
       },
     },
     {
-      kicker: "Careful replies",
+      kicker: "",
       title: "A thank-you that never mentions the crown",
       body: [
         "A review reply is public, permanent and written by the practice, which makes it the easiest place to disclose something by accident. Naming the reviewer’s crown, or the visit booked for next month, confirms that they are a patient, and federal regulators have taken action against dental offices over replies that revealed patient details.",
@@ -130,7 +130,7 @@ export const chaptersE: ChapterSet = {
       },
     },
     {
-      kicker: "Treatment searches",
+      kicker: "",
       title: "A procedure page that earns the longer drive",
       body: [
         "When the search is for implants rather than a cleaning, the pin matters less and the reading matters more. The winning page tells a patient whether the treatment fits their situation, how many visits it takes, how fees and financing work, and which dentist does it.",
@@ -156,7 +156,7 @@ export const chaptersE: ChapterSet = {
 
   "paid-media/dental-medical-practices": [
     {
-      kicker: "The real measure",
+      kicker: "",
       title: "Implant campaigns judged on treatment that starts",
       body: [
         "An implant consult and a cleaning are different purchases. A single full-arch case can outweigh many years of routine visits for a whole family, which is why those searches cost so much, and why counting form fills steers money toward whoever converts cheapest.",
@@ -182,7 +182,7 @@ export const chaptersE: ChapterSet = {
       },
     },
     {
-      kicker: "The same-day clock",
+      kicker: "",
       title: "Emergency ads that ring the front desk",
       body: [
         "Emergencies run to a different clock. Someone with a cracked molar wants a chair today, so the campaign uses search ads with call assets, a tight radius around the office and a schedule that stops when the front desk can no longer fit anyone in.",
@@ -203,7 +203,7 @@ export const chaptersE: ChapterSet = {
       },
     },
     {
-      kicker: "Signals and claims",
+      kicker: "",
       title: "What the ad account is never allowed to learn",
       body: [
         "Most of the risk sits in measurement. HHS has cautioned that tracking code on scheduling pages and forms can hand patient information to advertising platforms. A 2024 federal ruling set aside part of that guidance, but the details someone enters while booking remain protected, and Google and Meta each restrict what health advertisers can target or send back.",
@@ -241,7 +241,7 @@ export const chaptersE: ChapterSet = {
 
   "social-media/dental-medical-practices": [
     {
-      kicker: "Familiar faces",
+      kicker: "",
       title: "Posts that make a first visit feel known",
       body: [
         "A practice draws most patients from a short drive, many of them relatives of people it already treats. The posts that bring new-patient calls make the office familiar: a hygienist demonstrating the floss threader under a bridge, the front desk walking through a first appointment, an evening fitting mouthguards for the high school team.",
@@ -264,7 +264,7 @@ export const chaptersE: ChapterSet = {
       },
     },
     {
-      kicker: "Signed, not spoken",
+      kicker: "",
       title: "The form behind every smile on the feed",
       body: [
         "The most persuasive post a practice can make is a patient’s new smile, and HIPAA treats that post as marketing. It needs the patient’s written authorization, specific about where the photo will appear and revocable. Agreement in the chair, however enthusiastic, does not count.",
@@ -298,7 +298,7 @@ export const chaptersE: ChapterSet = {
       },
     },
     {
-      kicker: "Replies and DMs",
+      kicker: "",
       title: "Answering a comment without confirming a patient",
       body: [
         "Public replies are where a practice can disclose by accident. Confirming that a commenter is a patient, or hinting at the work done, counts as sharing health information, and the HHS Office for Civil Rights has reached settlements with dental offices over exactly this.",
@@ -325,7 +325,7 @@ export const chaptersE: ChapterSet = {
 
   "web-design/dental-medical-practices": [
     {
-      kicker: "Before the phone",
+      kicker: "",
       title: "The questions a new patient settles online",
       body: [
         "The website is usually where a new patient first meets the practice, often on a phone at night, and plenty of them would sooner book there than ring the office next morning. Four questions come first: is my insurance taken, what will it cost if it isn’t, is there an opening this week, and who will I see.",
@@ -345,7 +345,7 @@ export const chaptersE: ChapterSet = {
       },
     },
     {
-      kicker: "Real booking",
+      kicker: "",
       title: "A book button that books, not a callback form",
       body: [
         "Plenty of dental sites have a “book online” button that sends an email and waits for someone to call back the next day. That is slower than phoning, and a patient who wanted to book tonight books down the road instead.",
@@ -368,7 +368,7 @@ export const chaptersE: ChapterSet = {
       },
     },
     {
-      kicker: "Duty of care",
+      kicker: "",
       title: "Accessible booking, held to a published standard",
       body: [
         "Behind the forms sits protected health information, so intake runs through tools covered by a business associate agreement, and scheduling pages carry no advertising pixels or session replay.",
@@ -392,7 +392,7 @@ export const chaptersE: ChapterSet = {
 
   "paid-media/hospitality-luxury": [
     {
-      kicker: "The brand fight",
+      kicker: "",
       title: "Guests who searched the resort by name",
       body: [
         "Hotel advertising is largely a fight with the online travel agencies for travelers who have already chosen the property. Type a resort’s name into Google and an agency’s ad frequently sits on top, bought with the hotel’s own brand.",
@@ -415,7 +415,7 @@ export const chaptersE: ChapterSet = {
       },
     },
     {
-      kicker: "One total price",
+      kicker: "",
       title: "The feed, the ad and the engine agree",
       body: [
         "Hotel Ads are built from rates rather than headlines. The engine feeds prices and availability into Hotel Center, Google checks each advertised price against the booking page, and a property that keeps failing those checks may find its ads restricted.",
@@ -441,7 +441,7 @@ export const chaptersE: ChapterSet = {
       },
     },
     {
-      kicker: "Before they search",
+      kicker: "",
       title: "From a scroll in the city to a direct stay",
       body: [
         "Meta works earlier in the trip. It finds people in the cities that drive or fly to the resort before they have searched at all, and it reminds the ones who priced a weekend and closed the tab. Travel catalog ads can repeat the exact room and total for the dates someone viewed, provided the site sends those dates and the catalog holds all-in prices.",
@@ -464,7 +464,7 @@ export const chaptersE: ChapterSet = {
 
   "seo/hospitality-luxury": [
     {
-      kicker: "Winnable searches",
+      kicker: "",
       title: "Where a 22-room inn can actually win",
       body: [
         "The generic searches are spoken for. A query like “hotels in” a wine-country town opens on Google’s hotel module packed with agency rates, followed by the agencies’ pages and the big travel publishers, and a 22-room inn will rarely shift that order.",
@@ -484,7 +484,7 @@ export const chaptersE: ChapterSet = {
       },
     },
     {
-      kicker: "The checkout seam",
+      kicker: "",
       title: "Following the guest through a vendor’s checkout",
       body: [
         "Because the engine usually runs on its vendor’s domain, analytics drops the guest exactly when they pay, unless measurement follows them across and brings the booking value back. Left alone, the engine’s date and rate parameters also create thousands of URLs for crawlers to wander.",
@@ -504,7 +504,7 @@ export const chaptersE: ChapterSet = {
       },
     },
     {
-      kicker: "Fees up front",
+      kicker: "",
       title: "Room rates that already include the resort fee",
       body: [
         "How a rate is displayed is now a legal question. Under the FTC’s fee rule, effective May 2025, lodging prices must show the total with mandatory resort or destination fees built in, and that total must be the most prominent price; taxes may be listed apart. Hotels in California also fall under that state’s all-in pricing law.",
@@ -530,7 +530,7 @@ export const chaptersE: ChapterSet = {
 
   "social-media/hospitality-luxury": [
     {
-      kicker: "The first menu",
+      kicker: "",
       title: "An inbox that turns questions into covers",
       body: [
         "Diners now read a restaurant’s Instagram or TikTok the way they once read the menu in the window. They trust the photos other guests tag over the polished ones, and they message the account with plans: a birthday, an allergy, whether the patio is open.",
@@ -566,7 +566,7 @@ export const chaptersE: ChapterSet = {
       },
     },
     {
-      kicker: "Liquor rules",
+      kicker: "",
       title: "Age gates and liquor law on every account",
       body: [
         "Drinks carry the strictest rules. In the US, Meta lets alcohol ads reach only people 21 or older, and a business account on Instagram or Facebook can set an age floor so ordinary posts stay with adults too.",
@@ -585,7 +585,7 @@ export const chaptersE: ChapterSet = {
       },
     },
     {
-      kicker: "Earned praise",
+      kicker: "",
       title: "Creator visits and reviews that hold up",
       body: [
         "Hosting a food creator for free is a material connection under the FTC’s Endorsement Guides, so their post must say so plainly, and Instagram’s paid partnership label puts that disclosure on screen.",
@@ -611,7 +611,7 @@ export const chaptersE: ChapterSet = {
 
   "web-design/hospitality-luxury": [
     {
-      kicker: "The second look",
+      kicker: "",
       title: "From an agency listing to the hotel’s own site",
       body: [
         "By the time a guest lands on a hotel’s site, they have usually met it elsewhere: Google’s hotel results, an agency page, a friend’s feed. They come to check what those can’t tell them, like how the rooms actually look, what the courtyard is like, and the fine print on parking and dogs.",
@@ -631,7 +631,7 @@ export const chaptersE: ChapterSet = {
       },
     },
     {
-      kicker: "Across the seam",
+      kicker: "",
       title: "One engine, two hotels, no second search",
       body: [
         "The booking engine is a separate system, usually on the vendor’s domain, and a group often runs one engine with a code for each property. The design work covers both sides: the widget passes property, dates and guests straight through, the engine’s pages match the site, and analytics follows the guest across both domains.",
@@ -651,7 +651,7 @@ export const chaptersE: ChapterSet = {
       },
     },
     {
-      kicker: "Two rules",
+      kicker: "",
       title: "Total prices and accessible rooms, bookable online",
       body: [
         "Room pages now answer to two rules. The FTC’s fee rule, in force since May 2025, says any displayed price for a stay must already include mandatory resort, destination or amenity charges; taxes can be listed on their own. So even a “from” rate is an all-in number.",
@@ -676,7 +676,7 @@ export const chaptersE: ChapterSet = {
 
   "ai-automation/professional-services": [
     {
-      kicker: "Admin, drafted",
+      kicker: "",
       title: "A first draft of every engagement letter",
       body: [
         "The admin around professional work is predictable even when its inputs are messy. A model can read a phone photo of a W-2 or a forwarded contract, tell a signed copy from a draft and match it to the right client; plain rules then file it and ask for what is missing.",
@@ -706,7 +706,7 @@ export const chaptersE: ChapterSet = {
       },
     },
     {
-      kicker: "The line",
+      kicker: "",
       title: "Client data stays inside the firm’s agreements",
       body: [
         "Where automation stops is set by professional obligations. CPAs owe confidentiality under the AICPA code and their state boards, and anyone preparing returns is bound by section 7216 of the tax code on how return information is used and disclosed.",
@@ -726,7 +726,7 @@ export const chaptersE: ChapterSet = {
       },
     },
     {
-      kicker: "Busy season",
+      kicker: "",
       title: "Reminders that stop the moment a document arrives",
       body: [
         "Filing season and year-end close cram months into weeks, and most of the delay is waiting for clients. Automation helps by shrinking that wait: each request names the precise document, each reminder ends once it is uploaded, and a board separates engagements stalled on the client from those stalled inside the firm.",
@@ -771,7 +771,7 @@ export const chaptersE: ChapterSet = {
 
   "seo/professional-services": [
     {
-      kicker: "The referral check",
+      kicker: "",
       title: "A referred client looks up the partner first",
       body: [
         "In a firm, the practitioners are the product, and searches show it: a partner’s name, a practice area with a city, or a situation such as selling a business with an earnout. Even a warm referral looks the firm up before calling.",
@@ -790,7 +790,7 @@ export const chaptersE: ChapterSet = {
       },
     },
     {
-      kicker: "Bios that rank",
+      kicker: "",
       title: "A partner bio a search engine can read",
       body: [
         "A bio is often among the most-visited pages on a firm’s site, and among the thinnest. The version that gets found lists admissions and credentials, the matters the person focuses on, what they have published and where they have spoken, marked up as a Person in structured data.",
@@ -809,7 +809,7 @@ export const chaptersE: ChapterSet = {
       },
     },
     {
-      kicker: "Expert review",
+      kicker: "",
       title: "Advice pages read by the ethics lead first",
       body: [
         "Legal, tax and financial topics get the same scrutiny as health information, because a wrong answer costs people money. Every article needs a credentialed author, the jurisdiction stated plainly and the profession’s conduct rules respected; some bar rules, for instance, restrict “specialist” or how past results are described.",
@@ -831,7 +831,7 @@ export const chaptersE: ChapterSet = {
 
   "web-design/professional-services": [
     {
-      kicker: "The committee",
+      kicker: "",
       title: "How a school board shortlists its architects",
       body: [
         "An architecture firm sells its past buildings, which makes the portfolio the whole site. Public clients choose architects and engineers by qualifications, not fee, under the federal Brooks Act and comparable state statutes, and they comb project pages while drawing up a shortlist.",
@@ -851,7 +851,7 @@ export const chaptersE: ChapterSet = {
       },
     },
     {
-      kicker: "Credit, accurately",
+      kicker: "",
       title: "Projects credited the way the AIA code asks",
       body: [
         "Credit is where firms get into trouble. Members of the AIA agree, under its Code of Ethics, not to overstate their qualifications or experience and to describe truthfully how much of a claimed project was theirs.",
@@ -878,10 +878,10 @@ export const chaptersE: ChapterSet = {
       },
     },
     {
-      kicker: "Titles and images",
+      kicker: "",
       title: "Team titles and photo rights that match the paperwork",
       body: [
-        "The titles are regulated. States restrict “architect” and “engineer” to license holders, and many make a firm that offers those services register with the board, so every bio, team listing and firm description must line up with the licenses on file.",
+        "Professional titles are regulated. States restrict “architect” and “engineer” to license holders, and many make a firm that offers those services register with the board, so every bio, team listing and firm description must line up with the licenses on file.",
         "Images come with terms of their own. Architectural photographers typically license each picture for specific uses and require a credit, which means a photo approved for the portfolio may not be approved for ads or social posts.",
       ],
       visual: {
