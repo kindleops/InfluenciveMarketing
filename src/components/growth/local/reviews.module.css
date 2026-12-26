@@ -281,7 +281,7 @@
   font-size: 12px;
 }
 
-@media (max-width: 900px) {
+@container (max-width: 900px) {
   .app {
     grid-template-columns: minmax(0, 1fr) minmax(0, 300px);
   }

@@ -43,11 +43,20 @@
 /* The paper's own margin is the page's: what it holds starts under the title. */
 .layer.layer {
   --side: max(var(--edge), calc((100vw - var(--wide)) / 2));
+  --side-end: var(--side);
   zoom: 1;
 }
-@media (min-width: 100em) and (min-height: 60em) {
-  .layer.layer {
-    --side: calc(max(var(--edge), (100vw - var(--wide)) / 2) / 1.2);
-    zoom: 1.2;
+/* Beside the page's object only its left margin is the page's. */
+@media (min-width: 75em) {
+  [data-photo] .layer.layer {
+    --side-end: 1.75rem;
+  }
+}
+@media (min-height: 60em) {
+  @container (min-width: 1392px) {
+    .layer.layer {
+      --side: calc(max(var(--edge), (100vw - var(--wide)) / 2) / 1.2);
+      zoom: 1.2;
+    }
   }
 }

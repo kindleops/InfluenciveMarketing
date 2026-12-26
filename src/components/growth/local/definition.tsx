@@ -20,11 +20,8 @@ export const LOCAL: GrowthDef = {
     note: "Directories copy each other, so one wrong listing spreads.",
     node: <NapCheck />,
   },
-  scene: {
-    still: "local-town",
-    title: "Get chosen from the map’s short list",
-    lead: "When someone nearby searches, a few names light up. We work on what puts yours among them, and on what makes people pick it.",
-  },
+  photo: "local-town",
+  at: "72% 100%",
   scope: {
     title: "What we keep up on the map",
     set: "beside",

@@ -5,17 +5,15 @@ import o from "@/components/optic/optic.module.css";
 import { ServicePage } from "@/components/optic/ServicePage";
 import { startHref } from "@/components/optic/service";
 import { photograph } from "@/components/optic/stills";
-import { Scene } from "./Scene";
 import { Scope, type Area } from "./Scope";
 
 /*
  * The pages of paid media and local SEO. One order of rooms, a definition per
  * page, a different product in every part of it:
  *
- *   - the opening: the headline and the way in, then the page's film, the
- *     client's real tools with the work happening in them;
- *   - the photograph of the discipline, once it is taken: the page's object,
- *     by the second screen;
+ *   - the opening: the headline and the way in, the page's film (the client's
+ *     real tools with the work happening in them) and the photograph of the
+ *     discipline beside it;
  *   - the page's large instrument, the width and the height of the screen;
  *   - a working tool on the visitor's own numbers, on porcelain;
  *   - what the work covers, on black, with the tools each area runs in, and
@@ -39,7 +37,10 @@ export type GrowthDef = {
   /** The page's large instrument, between the film and the tool. */
   feature: ReactNode;
   tool: { title: string; lead: string; note: string; node: ReactNode };
-  scene: { still: string; title: string; lead: string };
+  /** The photograph beside the film (optic/series.ts), and which part of it stays in view there. */
+  photo: string;
+  at?: string;
+  atPhone?: string;
   scope: { title: string; lead?: string; areas: Area[]; set: "beside" | "pairs" };
   notFor: ReactNode[];
   close: { title: string; lead: string };
@@ -49,7 +50,6 @@ const PARTNER = { label: "How to choose the right partner", href: "/guides/how-t
 
 export function GrowthPage({ def }: { def: GrowthDef }) {
   const start = startHref(def.slug, true);
-  const photo = photograph(def.scene.still);
   return (
     <ServicePage
       slug={def.slug}
@@ -58,13 +58,11 @@ export function GrowthPage({ def }: { def: GrowthDef }) {
       close={def.close}
       asks="porcelain"
       opening={
-        <FilmOpening edges title={def.title} lead={def.lead} aside={{ label: def.toolLink, href: "#tool" }} href={start}>
+        <FilmOpening edges photo={photograph(def.photo)} at={def.at} atPhone={def.atPhone} title={def.title} lead={def.lead} aside={{ label: def.toolLink, href: "#tool" }} href={start}>
           {def.film}
         </FilmOpening>
       }
     >
-      <Scene photo={photo} id="scene-title" title={def.scene.title} lead={def.scene.lead} />
-
       {def.feature}
 
       <Room ground="porcelain" tight id="tool" aria-labelledby="tool-title">

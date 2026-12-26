@@ -28,3 +28,6 @@ export const INDUSTRY_STILL: Record<string, string> = {
   "professional-services": "professional-pen",
   "real-estate": "real-estate-house",
 };
+
+/** A service by industry page opens on the object of its industry. Every second page shows it from close up, once that view is taken. */
+export const industryStill = (industry: string, turn: number) => (turn % 2 ? photograph(`${INDUSTRY_STILL[industry]}-near`) : undefined) ?? photograph(INDUSTRY_STILL[industry]);

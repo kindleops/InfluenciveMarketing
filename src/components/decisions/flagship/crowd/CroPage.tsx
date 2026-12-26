@@ -2,16 +2,15 @@ import Link from "next/link";
 import { CRO } from "@/components/growth/cro/definition";
 import { Room } from "@/components/optic/Optic";
 import o from "@/components/optic/optic.module.css";
-import { Plate } from "../proof/Plate";
 import { Shell, list } from "../proof/Shell";
 import { Crowd } from "./Crowd";
 import s from "./page.module.css";
 
 /*
- * /services/cro. The film; the step a crowd trips on, photographed, which is
- * the research; the crowd itself; and then the part a testing tool never
- * shows: what the research finds goes one of two ways. The six areas are the
- * page's own (growth/cro/definition.tsx), set on that fork.
+ * /services/cro. The film beside the step a crowd trips on; the crowd itself;
+ * and then the part a testing tool never shows: the research, and what it
+ * finds going one of two ways. The six areas are the page's own
+ * (growth/cro/definition.tsx), set on that fork.
  */
 const area = (title: string) => CRO.areas.find((a) => a.title === title)!;
 const WAYS = [
@@ -23,18 +22,21 @@ export function CroPage() {
   const research = area("Research");
   return (
     <Shell of={CRO}>
-      <Plate id="research-title" still="cro-crowd" light="morning" title="Find the step they trip on">
-        <p className={o.lede}>{research.text}</p>
-        <p className={o.small}>
-          {list(research.items)}, in {research.tools.join(" and ")}.
-        </p>
-      </Plate>
       <Crowd industry="service" />
       <Room ground="porcelain" id="scope" aria-labelledby="scope-title">
         <div className={o.wrap}>
           <h2 id="scope-title" className={o.headline}>
             Not everything needs a test
           </h2>
+          <div className={s.first}>
+            <h3 className={o.headline}>First, find the step they trip on</h3>
+            <div>
+              <p className={o.lede}>{research.text}</p>
+              <p className={o.small}>
+                {list(research.items)}. <span>{research.tools.join(", ")}</span>
+              </p>
+            </div>
+          </div>
           <div className={s.ways}>
             {WAYS.map((w) => (
               <div key={w.title}>

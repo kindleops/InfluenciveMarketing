@@ -5,6 +5,13 @@ import { createContext, use, useEffect, useRef, useState } from "react";
 /* Shared by the console's acts and the live check. */
 
 export const reduced = () => typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/** A tool cut by the edge of the screen comes into view whole when its visitor chooses something in it. */
+export function showWhole(el: HTMLElement | null) {
+  const r = el?.getBoundingClientRect();
+  if (!el || !r || r.height > innerHeight || (r.top >= -2 && r.bottom <= innerHeight + 2)) return;
+  el.scrollIntoView({ block: "nearest", behavior: reduced() ? "auto" : "smooth" });
+}
 export const EASE = "cubic-bezier(0.2, 0.7, 0.2, 1)";
 
 /**

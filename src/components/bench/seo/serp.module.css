@@ -12,7 +12,7 @@
 .sheet {
   position: relative;
   height: 100%;
-  margin-right: calc(168px + var(--side));
+  margin-right: calc(168px + var(--side-end));
   border-radius: 8px 8px 0 0;
   background: #fff;
   color: #1f1f1f;
@@ -245,7 +245,7 @@
 .tracker {
   position: absolute;
   top: 44px;
-  right: var(--side);
+  right: var(--side-end);
   width: 238px;
   padding: 14px 16px 10px;
   border-radius: 14px;
@@ -360,16 +360,16 @@
   color: var(--c-fix);
 }
 
-@media (max-width: 1159px) {
+@container (max-width: 1159px) {
   .act {
     padding-left: var(--side);
   }
   .sheet {
-    margin-right: calc(150px + var(--side));
+    margin-right: calc(150px + var(--side-end));
   }
   .tracker {
     width: 214px;
-    right: var(--side);
+    right: var(--side-end);
   }
   .head {
     padding-left: 18px;

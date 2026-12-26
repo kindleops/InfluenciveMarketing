@@ -8,7 +8,6 @@ import lower from "@/components/bench/seo/lower.module.css";
 import { SeoClose } from "@/components/bench/seo/Close";
 import { SITE } from "@/components/bench/seo/model";
 import { SearchEngineering } from "@/components/decisions/flagship/organic/SearchEngineering";
-import { Scene } from "@/components/growth/Scene";
 import { FilmOpening } from "@/components/optic/FilmOpening";
 import { Onward, Optic, Room } from "@/components/optic/Optic";
 import o from "@/components/optic/optic.module.css";
@@ -24,8 +23,8 @@ import { pageMetadata } from "@/seo/site";
  * docs/handoff/PHASE-II-DIRECTIVE.md §L):
  *   - the hero: our search workspace, open on one site, played as a short
  *     film in three acts (the crawl and its fixes, the results page and its
- *     AI answer, a year of rankings), which the visitor can take over;
- *   - the photograph of the discipline: a drawer of cards, one of them pulled;
+ *     AI answer, a year of rankings), which the visitor can take over, and
+ *     beside it a drawer of cards, one of them pulled;
  *   - the search engineering instrument, on the film's site, in the
  *     visitor's hands: nine stages over one page graph;
  *   - "Check your own site": the same workspace pointed at the visitor's own
@@ -79,6 +78,9 @@ export default function SeoServicePage() {
       <Optic>
         <FilmOpening
           edges
+          className={lower.opening}
+          photo={photograph("seo-drawer")}
+          at="86% 100%"
           id="seo-title"
           title={["Show up in search", "and in the answer"]}
           lead="We fix what stops search engines reading your site, then build the pages that rank and get quoted in AI answers."
@@ -87,8 +89,6 @@ export default function SeoServicePage() {
         >
           <Console id="demo-aeo" />
         </FilmOpening>
-
-        <Scene photo={photograph("seo-drawer")} id="drawer-title" title="One page that answers the search" lead="A search pulls one card out of a full drawer. We work on that card being yours." />
 
         <SearchEngineering service={SLUG} industry="service" identity={{ mark: SITE.initial, name: SITE.name, color: "#2f45c8" }} />
 

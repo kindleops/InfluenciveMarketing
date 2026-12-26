@@ -291,7 +291,7 @@
   color: var(--r-ink-2);
 }
 
-@media (max-width: 1159px) {
+@container (max-width: 1159px) {
   .meta {
     display: none;
   }
@@ -299,7 +299,7 @@
     grid-template-columns: minmax(0, 1fr) 280px;
   }
 }
-@media (max-width: 900px) {
+@container (max-width: 900px) {
   .body {
     grid-template-columns: minmax(0, 1fr) 240px;
   }

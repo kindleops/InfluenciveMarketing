@@ -38,7 +38,8 @@ function Tool() {
       const raf = requestAnimationFrame(() => setAt(0));
       return () => cancelAnimationFrame(raf);
     }
-    const seq = [1, 2, 4];
+    // Where less motion is asked for, the last of them stands at once.
+    const seq = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? [4] : [1, 2, 4];
     const ids = seq.map((m, i) => window.setTimeout(() => !touched.current && setAt(m), 80 + i * 720));
     return () => ids.forEach((id) => window.clearTimeout(id));
   }, [phase]);

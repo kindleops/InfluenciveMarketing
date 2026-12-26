@@ -173,3 +173,8 @@
     break-inside: avoid;
   }
 }
+
+/* The opening on a phone: the map of the site shows on the first screen, so its points can be tapped at once. */
+.opening {
+  --foot: 34rem;
+}

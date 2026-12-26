@@ -272,7 +272,7 @@
   font-weight: 600;
 }
 
-@media (max-width: 900px) {
+@container (max-width: 900px) {
   .app {
     grid-template-columns: 1fr;
   }

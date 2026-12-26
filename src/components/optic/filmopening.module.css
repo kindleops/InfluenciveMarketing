@@ -20,6 +20,7 @@
 }
 .lead {
   max-width: 25em;
+  text-wrap: balance;
 }
 .film {
   min-width: 0;
@@ -92,5 +93,124 @@
   .opening[data-edges] > .film {
     display: grid;
     grid-area: 2 / 1;
+  }
+}
+
+/* ---- With the page's object ---------------------------------------------- */
+.photo {
+  position: relative;
+  z-index: -1;
+  overflow: clip;
+}
+.still,
+.still img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.still img {
+  color: transparent;
+  object-fit: cover;
+  background: var(--soft-tall, none) 50% 50% / cover no-repeat;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .still img {
+    transform-origin: 50% 70%;
+    animation: settle 1.9s var(--e-settle) both;
+  }
+}
+@keyframes settle {
+  from {
+    transform: scale(1.035);
+  }
+}
+.opening[data-photo] .title {
+  font-size: var(--t-display);
+}
+@media (max-width: 43.6875em) {
+  /* Both ways in on one line, from the narrowest iPhone up. */
+  .opening[data-photo] .actions {
+    column-gap: 0.85rem;
+    font-size: 0.9375rem;
+  }
+}
+/* Words, then the object under them, then the film: the object runs out into the page's ground above and below. */
+@media (max-width: 74.9375em) {
+  /* As tall as the first screen lets it be, up to a square: words, object, and the film's head under them.
+     A page whose film has to show more of itself there asks for more room (--foot). */
+  .photo {
+    height: clamp(78vw, 100svh - var(--foot, 28rem), 100vw);
+    margin-top: calc(1.25rem - max(0, var(--rise) - 14) * 1.2vw);
+    mask-image: linear-gradient(transparent, #000 max(5%, calc((var(--rise) - 14) * 1%))), linear-gradient(#000 82%, transparent);
+    mask-composite: intersect;
+  }
+  .still img {
+    object-position: var(--at-phone, 50% 100%);
+  }
+  .opening[data-photo] > .film {
+    margin-top: 0.5rem;
+  }
+}
+@media (max-width: 22.4375em) {
+  .photo {
+    height: 78vw;
+  }
+}
+@media (min-width: 43.75em) and (max-width: 74.9375em) {
+  .photo {
+    height: auto;
+    aspect-ratio: 2 / 1;
+    margin-top: -2vw;
+    mask-image: linear-gradient(transparent, #000 13%), linear-gradient(#000 86%, transparent);
+  }
+  .still img {
+    object-position: 100% 24%;
+    background-image: var(--soft-wide, none);
+  }
+}
+@media (min-width: 60em) {
+  .opening[data-photo] .title {
+    font-size: min(5.2vw, 5.25rem);
+  }
+}
+@media (min-width: 60em) and (max-width: 74.9375em) {
+  .opening[data-photo] {
+    grid-template-rows: auto auto minmax(0, 1fr);
+  }
+  .photo {
+    grid-area: 2 / 1;
+    aspect-ratio: 5 / 2;
+  }
+  .opening[data-photo] > .film {
+    grid-area: 3 / 1;
+  }
+}
+/* Beside the film: one edge for the lead, the way in and the object under them. */
+@media (min-width: 75em) {
+  .opening[data-photo] {
+    --beside: clamp(25rem, 34vw, 46rem);
+    --inset: max(var(--edge), calc((100vw - var(--wide)) / 2));
+    --inset-end: 1.75rem;
+    grid-template-columns: minmax(0, 1fr) var(--beside);
+  }
+  .opening[data-photo] > .grid {
+    grid-area: 1 / 1 / 2 / -1;
+    grid-template-columns: minmax(0, 1fr) calc(var(--beside) - var(--inset));
+    column-gap: 2rem;
+  }
+  .opening[data-photo] > .film {
+    grid-area: 2 / 1;
+  }
+  .photo {
+    grid-area: 2 / 2;
+    margin-top: -8.5rem;
+    mask-image: linear-gradient(transparent, #000 9.5rem);
+  }
+  .still {
+    position: absolute;
+    inset: 0;
+  }
+  .still img {
+    object-position: var(--at, 50% 100%);
   }
 }

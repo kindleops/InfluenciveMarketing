@@ -42,6 +42,7 @@
 .lead {
   margin-top: clamp(1.1rem, 0.8rem + 0.9vw, 1.75rem);
   max-width: 21em;
+  text-wrap: balance;
 }
 .actions {
   margin-top: clamp(1.6rem, 1.2rem + 1.2vw, 2.5rem);
@@ -104,8 +105,8 @@
   }
   /* A light picture needs only a haze there: the ink of the menu reads on it, and the object keeps its head. */
   .opening[data-light="morning"] .scene::before {
-    height: calc(var(--header-h) * 1.9);
-    background: linear-gradient(rgb(var(--shade) / 0.9), rgb(var(--shade) / 0.55) 48%, transparent);
+    height: calc(var(--header-h) * 1.2);
+    background: linear-gradient(rgb(var(--shade) / 0.88), rgb(var(--shade) / 0.66) 58%, transparent);
   }
   .scene > * {
     translate: var(--shift, 0) var(--drop, 0);

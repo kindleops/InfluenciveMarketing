@@ -4,8 +4,22 @@
   gap: clamp(3.5rem, 8vw, 5rem) clamp(2.5rem, 6vw, 6.5rem);
   margin-top: clamp(2.5rem, 1.6rem + 3.6vw, 5rem);
 }
-.ways h3 {
+.ways h3,
+.first h3 {
   font-size: var(--t-title);
+}
+.first {
+  display: grid;
+  gap: 1.1rem clamp(2.5rem, 6vw, 6.5rem);
+  margin-top: clamp(2.5rem, 1.6rem + 3.6vw, 5rem);
+}
+.first p + p {
+  margin-top: 0.9rem;
+  color: var(--ink-3);
+}
+.first p > span {
+  color: var(--ink);
+  white-space: nowrap;
 }
 .ways ul,
 .fit ul {
@@ -48,12 +62,10 @@
   text-decoration-color: currentColor;
 }
 @media (min-width: 53.75em) {
+  .first,
   .ways,
   .fit {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  .ways h3 {
-    font-size: var(--t-title);
   }
 }
 @media (min-width: 70em) {

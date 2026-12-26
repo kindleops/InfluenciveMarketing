@@ -3,10 +3,12 @@ import { FilmOpening } from "@/components/optic/FilmOpening";
 import type { Ground } from "@/components/optic/Optic";
 import { ServicePage } from "@/components/optic/ServicePage";
 import { startHref } from "@/components/optic/service";
+import { photograph } from "@/components/optic/stills";
 
 /*
- * What the conversion, email and analytics pages share: the film on the first
- * screen, then the page's own rooms (children), and the lower page every
+ * What the conversion, email and analytics pages share: the film and the
+ * page's photograph on the first screen, then the page's own rooms (children),
+ * and the lower page every
  * service has (optic/ServicePage).
  */
 
@@ -19,6 +21,9 @@ export type Definition = {
   title: string;
   lead: string;
   film: ReactNode;
+  /** The photograph beside the film (optic/series.ts), and which part of it stays in view there. */
+  photo: string;
+  at?: string;
   /** The link beside "Start a project", to the instrument. */
   toolLink: string;
   areas: Area[];
@@ -38,7 +43,7 @@ export function Shell({ of, asks, children }: { of: Definition; /** The ground o
       close={of.close}
       asks={asks}
       opening={
-        <FilmOpening edges title={of.title} lead={of.lead} aside={{ label: of.toolLink, href: "#tool" }} href={start}>
+        <FilmOpening edges photo={photograph(of.photo)} at={of.at} title={of.title} lead={of.lead} aside={{ label: of.toolLink, href: "#tool" }} href={start}>
           {of.film}
         </FilmOpening>
       }

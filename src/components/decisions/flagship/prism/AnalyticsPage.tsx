@@ -1,23 +1,19 @@
 import { ANALYTICS } from "@/components/growth/analytics/definition";
 import { Room } from "@/components/optic/Optic";
 import o from "@/components/optic/optic.module.css";
-import { Plate } from "../proof/Plate";
 import { Shell, list } from "../proof/Shell";
 import { Prism } from "./Prism";
 import s from "./page.module.css";
 
 /*
- * /services/marketing-analytics. The film; one month of one shop:
- * photographed, taken apart on the bench, and its credit split on paper; then
+ * /services/marketing-analytics. The film beside one month of one shop,
+ * photographed; that month taken apart on the bench and its credit split; then
  * the work as a ledger of its own, in the order it is done. The six areas are
  * the page's own (growth/analytics/definition.tsx).
  */
 export function AnalyticsPage() {
   return (
     <Shell of={ANALYTICS} asks="porcelain">
-      <Plate id="once-title" still="analytics-prism" light="night" place="high" title="One sale, counted once">
-        <p className={o.lede}>The ad platforms, the site’s analytics and the shop’s books each count a month by their own rules.</p>
-      </Plate>
       <Prism industry="service" />
       <Room id="scope" aria-labelledby="scope-title">
         <div className={o.wrap}>

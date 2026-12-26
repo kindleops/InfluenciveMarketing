@@ -7,7 +7,7 @@ Every public page now follows `DIRECTION.md`. It began with nine pages that were
 | Family | Pages | What it opens on | What comes next | Code |
 | --- | --- | --- | --- | --- |
 | Home | 1 | The approved hero, unchanged in structure and character | The same story and the same demonstrations, each repaired and redrawn in one light | `components/home` |
-| Services | 18 and their index | One photographed object, or the working film where the film is the picture | An instrument of its own on each page, then what the work covers | `decisions/flagship`, `growth`, `optic/{backend,ai,brand}` |
+| Services | 18 and their index | One photographed object. Six pages keep a working film on the first screen as well: the object stands beside it, and above it on a phone | An instrument of its own on each page, then what the work covers | `decisions/flagship`, `growth`, `optic/{backend,ai,brand}` |
 | Service by industry | 62 | The object of the industry and a plain title: the service, for whom | The software of that trade, four chapters drawn as printed matter, both halves of the advice | `decisions/{page,chapters,material}` |
 | Industries | 11 and their index | An object from the trade: a vase, a safe's dial, a street of shops | The trade's own instrument, its problems in its own words, ninety days, a calculator where leads are bought by the click | `optic/industry`, `industry-hub` |
 | Solutions, use cases, comparisons, alternatives | 22 and their indexes | One object taken literally: a river gauge, a knife switch, a row of keys | The question worked through once, with real arithmetic | `decisions/page`, `optic/leads` |
@@ -32,6 +32,8 @@ The header, the footer and the logo keep their identity. They were repaired, not
 **Shared defaults weigh nothing.** The framework joins the style files of a page in an order that changes from build to build. When a shared part and a page set the same property with the same weight, that order decides, and nobody notices until a corner or a tint is wrong. A shared part puts its defaults in `:where(.root)`, as `optic.module.css` and `controls.module.css` do. A page that overrides a shared class writes its own class twice (`.note.note`) or names its parent as well. Then the order of the files no longer matters. A headline on two lines instead of one, a room that lost its padding and a jump of the page on phones all came from such ties.
 
 **The first frame is complete.** A film's first frame is in the HTML and says what the film is about. It starts when most of it is in view, plays once, holds while it is off the screen, rests on the outcome and gives way to the visitor's hand. `optic/film.tsx` does this. With reduced motion the outcome stands there from the start.
+
+**A film and a photograph can share a first screen.** `optic/FilmOpening.tsx` takes the page's `photo`. On a laptop the film stands to its left, so everything inside a film answers to the width of the film (`@container`), never to the width of the window. On a phone the photograph comes first, as tall as the screen allows; `at` and `atPhone` name the part of it that stays in view, and `--foot` asks for more room for the film's head.
 
 **A resting mouse is not a hand.** The browser reports a pointer when a page scrolls under it. Only a mouse that moved may stop a film: `byHand` in `optic/film.tsx`.
 

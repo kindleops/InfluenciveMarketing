@@ -10,7 +10,7 @@ import { Kept, Page } from "@/components/decisions/page/Page";
 import { HEIGHTS } from "@/components/decisions/stage/heights";
 import { Stage } from "@/components/decisions/stage/Stage";
 import { Close } from "@/components/optic/Optic";
-import { INDUSTRY_STILL, photograph } from "@/components/optic/stills";
+import { industryStill } from "@/components/optic/stills";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { CHAPTERS } from "@/content/commercial/chapters";
 import { INDUSTRY_IN_WORDS, SERVICE_IN_WORDS, comboClose } from "@/content/commercial/combos-words";
@@ -93,9 +93,8 @@ export default async function ComboLanding({ params }: Props) {
   const sameService = combosFor({ service: c.service }).filter(
     (x) => x.industry !== c.industry,
   );
-  const sameIndustry = combosFor({ industry: c.industry }).filter(
-    (x) => x.service !== c.service,
-  );
+  const inIndustry = combosFor({ industry: c.industry });
+  const sameIndustry = inIndustry.filter((x) => x.service !== c.service);
   // The service's and the industry's own pages are in the first group already.
   const related = resolveRelated(pick(service.related, ind.related), path).slice(
     0,
@@ -134,7 +133,7 @@ export default async function ComboLanding({ params }: Props) {
           lead={c.lead}
           primary={{ label: "Start a project", href: start }}
           secondary={{ label: "Where we start", href: "#priorities" }}
-          photo={photograph(INDUSTRY_STILL[c.industry])}
+          photo={industryStill(c.industry, inIndustry.indexOf(c))}
           business={demo.identity?.name}
           ground={ground.film}
         >

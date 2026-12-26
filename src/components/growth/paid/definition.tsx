@@ -19,11 +19,9 @@ export const PAID: GrowthDef = {
     note: "Auction prices decide whether you win the click. This says where to stop.",
     node: <BidCeiling guide="/research/paid-search-economics-high-ticket-services" />,
   },
-  scene: {
-    still: "paid-lightbox",
-    title: "One budget across\u00a0every place\u00a0you advertise",
-    lead: "The same offer runs in search, in a feed and on a shopping page, and each place sells its space by auction. We decide where it is worth the price.",
-  },
+  photo: "paid-lightbox",
+  at: "42% 100%",
+  atPhone: "50% 45%",
   scope: {
     title: "What we run in the account",
     set: "pairs",

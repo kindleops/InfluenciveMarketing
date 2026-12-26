@@ -381,7 +381,7 @@
   margin-top: 12px;
 }
 
-@media (max-width: 900px) {
+@container (max-width: 900px) {
   .body {
     grid-template-columns: 250px minmax(0, 1fr);
     padding-left: 14px;

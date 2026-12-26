@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type KeyboardEvent, type ReactNode } from "react";
-import { Held, reduced } from "@/components/bench/seo/motion";
+import { Held, reduced, showWhole } from "@/components/bench/seo/motion";
 import { Mark, type MarkName } from "../Mark";
 import s from "./film.module.css";
 
@@ -49,6 +49,8 @@ export function Film({ id, label, account, acts, tall, children }: { id: string;
   const last = (a: number) => acts[a].beats.length;
   const [film, setFilm] = useState<State>({ act: 0, beat: 0 });
   const [playing, setPlaying] = useState(false);
+  /* Not seen and not touched yet: it will start by itself, so its button offers to hold it. */
+  const [waiting, setWaiting] = useState(true);
   /* Stopped by the visitor, not at rest: figures under way stop too. */
   const [paused, setPaused] = useState(false);
   const [until, setUntil] = useState(acts.length - 1);
@@ -68,6 +70,7 @@ export function Film({ id, label, account, acts, tall, children }: { id: string;
     if (reduced()) {
       const raf = requestAnimationFrame(() => {
         setStill(true);
+        setWaiting(false);
         if (!touched.current) setFilm((f) => ({ ...f, beat: acts[f.act].beats.length }));
       });
       return () => cancelAnimationFrame(raf);
@@ -76,6 +79,7 @@ export function Film({ id, label, account, acts, tall, children }: { id: string;
       ([entry]) => {
         if (!entry?.isIntersecting) return;
         io.disconnect();
+        setWaiting(false);
         if (!touched.current) setPlaying(true);
       },
       { threshold: 0.4 },
@@ -161,6 +165,8 @@ export function Film({ id, label, account, acts, tall, children }: { id: string;
   const choose = useCallback(
     (act: number) => {
       touched.current = true;
+      showWhole(root.current);
+      setWaiting(false);
       setPaused(false);
       if (reduced()) {
         setPlaying(false);
@@ -193,6 +199,7 @@ export function Film({ id, label, account, acts, tall, children }: { id: string;
   }, [taken]);
   const setBeat = useCallback((beat: number) => {
     setTaken(true);
+    setWaiting(false);
     setPaused(false);
     setPlaying(false);
     setFilm((f) => ({ ...f, beat }));
@@ -201,8 +208,9 @@ export function Film({ id, label, account, acts, tall, children }: { id: string;
   const ended = !playing && film.act === n - 1 && film.beat >= last(n - 1);
   const toggle = () => {
     touched.current = true;
-    setPaused(playing);
-    if (playing) return setPlaying(false);
+    setWaiting(false);
+    setPaused(playing || waiting);
+    if (playing || waiting) return setPlaying(false);
     if (ended) setFilm({ act: 0, beat: 0 });
     setUntil(n - 1);
     setPlaying(true);
@@ -276,8 +284,8 @@ export function Film({ id, label, account, acts, tall, children }: { id: string;
           </div>
           <div className={s.controls}>
             {!still && (
-              <button type="button" className={s.play} onClick={toggle} aria-label={playing ? "Pause" : ended ? "Replay" : "Play"}>
-                {playing ? (
+              <button type="button" className={s.play} onClick={toggle} aria-label={playing || waiting ? "Pause" : ended ? "Replay" : "Play"}>
+                {playing || waiting ? (
                   <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true">
                     <path d="M3.5 2.5v7M8.5 2.5v7" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
                   </svg>

@@ -9,6 +9,7 @@ export const CRO: Definition = {
   title: "Find what’s in the way, then prove it’s gone",
   lead: "We find out why visitors stop, test the fix, and call the result only when the sample set in advance is in.",
   film: <CroFilm id="demo" />,
+  photo: "cro-crowd",
   toolLink: "Size a test",
   areas: [
     { title: "Research", text: "Where visitors stall and why, from their own sessions and words.", tools: ["Hotjar", "GA4"], items: ["Funnels", "Heatmaps", "Recordings", "Surveys"] },

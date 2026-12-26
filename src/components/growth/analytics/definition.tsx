@@ -9,6 +9,8 @@ export const ANALYTICS: Definition = {
   title: "One set of numbers that everyone works from",
   lead: "We join your orders to the marketing behind them, test the data before anyone reads it, and report it in one place.",
   film: <AnalyticsFilm id="demo" />,
+  photo: "analytics-prism",
+  at: "6% 100%",
   toolLink: "Split a sale",
   areas: [
     { title: "Tracking plan", text: "The events and fields that matter, named once and used everywhere.", tools: ["Tag Manager"], items: ["Event map", "Naming rules", "Consent states"] },

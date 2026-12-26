@@ -396,7 +396,7 @@
   transform: none;
 }
 
-@media (max-width: 1159px) {
+@container (max-width: 1159px) {
   .colStrategy {
     display: none;
   }
@@ -407,7 +407,7 @@
     display: none;
   }
 }
-@media (max-width: 900px) {
+@container (max-width: 900px) {
   .nav {
     display: none;
   }

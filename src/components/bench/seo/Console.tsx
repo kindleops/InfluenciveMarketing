@@ -6,7 +6,7 @@ import { CrawlAct } from "./CrawlAct";
 import { SearchAct } from "./SearchAct";
 import { TrackAct } from "./TrackAct";
 import { ISSUES, SITE } from "./model";
-import { Held, reduced } from "./motion";
+import { Held, reduced, showWhole } from "./motion";
 import f from "@/components/growth/film/film.module.css";
 import s from "./console.module.css";
 
@@ -35,8 +35,8 @@ export type Film = { act: Act; fixed: number; serp: 0 | 1 | 2; month: number };
 const F = ISSUES.length;
 const START: Film = { act: 0, fixed: 0, serp: 0, month: 0 };
 const ACTS = [
-  { key: "crawl", label: "Crawl", caption: "Find and fix what blocks search" },
-  { key: "search", label: "Search", caption: "From page two into the answer" },
+  { key: "crawl", label: "Crawl", caption: "Fix what blocks search" },
+  { key: "search", label: "Search", caption: "Page two to the answer" },
   { key: "tracking", label: "Tracking", caption: "A year of rankings" },
 ] as const;
 
@@ -72,6 +72,8 @@ const SLIDE = { duration: 520, easing: "cubic-bezier(0.65, 0, 0.35, 1)" };
 export function Console({ id }: { id: string }) {
   const [film, setFilm] = useState<Film>(START);
   const [playing, setPlaying] = useState(false);
+  /* Not seen and not touched yet: it will start by itself, so its button offers to hold it. */
+  const [waiting, setWaiting] = useState(true);
   /* Stopped by the visitor, not at rest: figures under way stop too. */
   const [paused, setPaused] = useState(false);
   const [until, setUntil] = useState<Act>(2);
@@ -88,6 +90,7 @@ export function Console({ id }: { id: string }) {
     if (reduced()) {
       const raf = requestAnimationFrame(() => {
         setStill(true);
+        setWaiting(false);
         if (!touched.current) setFilm((f) => endOf(f.act, f));
       });
       return () => cancelAnimationFrame(raf);
@@ -96,6 +99,7 @@ export function Console({ id }: { id: string }) {
       ([entry]) => {
         if (!entry?.isIntersecting) return;
         io.disconnect();
+        setWaiting(false);
         if (!touched.current) setPlaying(true);
       },
       { threshold: 0.4 },
@@ -133,6 +137,8 @@ export function Console({ id }: { id: string }) {
 
   const choose = useCallback((act: Act) => {
     touched.current = true;
+    showWhole(root.current);
+    setWaiting(false);
     setPaused(false);
     if (reduced()) {
       setPlaying(false);
@@ -161,6 +167,7 @@ export function Console({ id }: { id: string }) {
 
   const scrub = useCallback((month: number) => {
     touched.current = true;
+    setWaiting(false);
     setPaused(false);
     setPlaying(false);
     setFilm((f) => ({ ...f, act: 2, month }));
@@ -169,8 +176,9 @@ export function Console({ id }: { id: string }) {
   const ended = !playing && film.act === 2 && film.month === 11;
   const toggle = () => {
     touched.current = true;
-    setPaused(playing);
-    if (playing) return setPlaying(false);
+    setWaiting(false);
+    setPaused(playing || waiting);
+    if (playing || waiting) return setPlaying(false);
     if (ended) setFilm(START);
     setUntil(2);
     setPlaying(true);
@@ -225,8 +233,8 @@ export function Console({ id }: { id: string }) {
           </div>
           <div className={f.controls}>
             {!still && (
-              <button type="button" className={f.play} onClick={toggle} aria-label={playing ? "Pause" : ended ? "Replay" : "Play"}>
-                {playing ? (
+              <button type="button" className={f.play} onClick={toggle} aria-label={playing || waiting ? "Pause" : ended ? "Replay" : "Play"}>
+                {playing || waiting ? (
                   <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true">
                     <path d="M3.5 2.5v7M8.5 2.5v7" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
                   </svg>
