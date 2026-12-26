@@ -31,7 +31,7 @@ milled([(1.33, .655, 0), (1.352, .668, 0), (1.360, .680, .6), (1.360, .692, 1), 
 ZB = .850
 bezel = T.lathe([(1.095, .66), (1.342, .66), (1.342, ZB - .018), (1.322, ZB), (1.120, ZB), (1.090, ZB - .030), (1.090, .70)], steel, bevel=.004, seg=360, closed=True, name="bezel")
 T.paint(bezel, mirror, lambda c, n: (np.hypot(c[:, 0], c[:, 1]) < 1.121) & (n[:, 2] > .3) & (n[:, 2] < .95))
-E = T.on_ring(T.words("EIGHT STATIONS", "inter-600", cap=.088, depth=.006, chamfer=.003, track=.18, align="center", mat=dark), 1.178, 158, ZB); T.cut(bezel, E)
+E = T.on_ring(T.words("NIGHT WATCH", "inter-600", cap=.088, depth=.006, chamfer=.003, track=.20, align="center", mat=dark), 1.178, 158, ZB); T.cut(bezel, E)
 # ---- the paper dial, punched by the keys
 img = T.paper(T.TEX + "managed-watchclock/dial.png", "dial paper", tooth=.7, scale=1.4); nt = img.node_tree; tx = next(x for x in nt.nodes if x.type == "TEX_IMAGE"); co = nt.nodes.new("ShaderNodeTexCoord"); mp = nt.nodes.new("ShaderNodeMapping"); mp.inputs["Scale"].default_value = (1 / 2.2,) * 3; mp.inputs["Location"].default_value = (.5, .5, 0); nt.links.new(co.outputs["Object"], mp.inputs[0]); nt.links.new(mp.outputs[0], tx.inputs[0])
 ZP = .700; paper = T.lathe([(0, .665), (1.094, .665), (1.094, ZP), (0, ZP)], img, bevel=.001, seg=240, name="paper"); tools = []

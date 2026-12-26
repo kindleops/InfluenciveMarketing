@@ -44,12 +44,13 @@ rad = math.radians
 
 # ---- The job: what the command line asks for ---------------------------------
 def job(id, **par):
-    """run.sh scenes/still_<id>.py [wide|tall] [sketch|proof|final] [crop=x0,y0,x1,y1] [spp=n] [tag=x] [key=value …]
+    """run.sh scenes/still_<id>.py [wide|tall] [near] [sketch|proof|final] [crop=x0,y0,x1,y1] [spp=n] [tag=x] [key=value …]
+    near: the second photograph of the same thing, from closer and from another side; the scene sees it as j.near, the file is called <id>-near.
     par are the scene's own numbers with their defaults; key=value overrides one. Read them as j.p.key."""
-    a = sys.argv[1:]; kind = "tall" if "tall" in a else "wide"; q = next((x for x in a if x in SIZES), "sketch"); kv = dict(x.split("=", 1) for x in a if "=" in x)
-    w, h = SIZES[q][kind == "tall"]; j = NS(id=id, kind=kind, q=q, w=w, h=h, spp=int(kv.pop("spp", SIZES[q][2])), crop=None, tag=kv.pop("tag", ""), t0=time.time())
+    a = sys.argv[1:]; near = "near" in a; id += "-near" * near; kind = "tall" if "tall" in a else "wide"; q = next((x for x in a if x in SIZES), "sketch"); kv = dict(x.split("=", 1) for x in a if "=" in x)
+    w, h = SIZES[q][kind == "tall"]; j = NS(id=id, near=near, kind=kind, q=q, w=w, h=h, spp=int(kv.pop("spp", SIZES[q][2])), crop=None, tag=kv.pop("tag", ""), t0=time.time())
     if "crop" in kv: j.crop = [float(v) for v in kv.pop("crop").split(",")]
-    j.given = {}
+    j.given = {}; par = dict(gx=0., gy=0., gz=0., ox=0., oy=0., oz=0.) | par if near else par      # g: what the near camera looks at, o: what it is sharp on
     for k, v in kv.items():
         assert k in par, f"unknown {k}: {list(par)}"
         par[k] = j.given[k] = type(par[k])(v) if not isinstance(par[k], (int, float)) else float(v)
@@ -232,6 +233,11 @@ def _spare(st, light, floor):
     if floor != "yes" and getattr(st, "floor", None):
         c = bpy.data.collections.new("link-" + light.name); c.objects.link(st.floor); light.light_linking.receiver_collection = c; c.collection_objects[0].light_linking.link_state = "INCLUDE" if floor == "only" else "EXCLUDE"
     return light
+def far(st, k=25):
+    """For a low camera: the outermost edge of the surface moves out to the horizon; everything on it stays where it is."""
+    me = st.floor.data; a = np.empty(len(me.vertices) * 3, np.float32); me.vertices.foreach_get("co", a); a = a.reshape(-1, 3); m = np.abs(a).max(0)
+    for i in (0, 1): e = np.abs(a[:, i]) > .97 * m[i]; a[e, i] *= k
+    me.vertices.foreach_set("co", a.ravel()); me.update()
 def _rim(h, ground, left, bottom, top):
     """The last stretch before the frame's edge is the page's own ground: the sweep of the studio, seen by the camera only."""
     w = h.at(space="Window"); x = h.node("SeparateXYZ", Vector=w); y = h.node("SeparateXYZ", out=1, Vector=w); keep = 1.0

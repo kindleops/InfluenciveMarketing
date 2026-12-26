@@ -1,41 +1,38 @@
-"""A black fountain pen laid down on an engagement letter, its steel nib at the end of the signature, where the ink is still wet. The line that was signed is printed in peach.
+"""A black fountain pen laid down on an engagement letter, its steel nib at the end of the signature. One lamp stands behind the desk to the left; its light runs out along the sheet, whose edges are in the picture. The line that was signed is printed in peach.
 run.sh scenes/still_professional-pen.py [wide|tall] [sketch|proof|final] [key=value …]"""
 import math, os, bpy, numpy as np
 from mathutils import Matrix, Vector
 from PIL import Image, ImageDraw, ImageFont
 from lib import sky as S, still as T
-j = T.job("professional-pen", el=36, az=0, h=1.80, ax=.73, ay=.56, lens=90, blur=8, roll=0, turn=24, pa=42, nroll=-14, key=1, back=.6, warm=.8, fill=1, xh=.053, bk=3.2, baz=0, bel=36, bw=.26, bh=3.2, nk=1.1, nel=45, naz=0, nw=1.2, nh=1.0, tone=.62, fx=.06, fy=0, wet=1, kaz=-118, kel=28, rx0=.36, rx1=.60, lean=.05, spot=.7, sa=24, sx=.55, mx=-.70, ind=.12, sy=.22, kk=.10)
-if j.kind == "tall": vars(j.p).update(dict(h=2.15, ax=.575, ay=.67) | j.given)
+j = T.job("professional-pen", el=38, az=0, h=1.94, ax=.765, ay=.515, lens=90, blur=8, roll=0, turn=13, pa=41, nroll=-14, key=1, back=.6, warm=.8, fill=1, xh=.053, bk=3.2, baz=0, bel=36, bw=.26, bh=3.2, nk=1.1, nel=45, naz=0, nw=1.2, nh=1.0, tone=.62, fx=.06, fy=0, kaz=-138, kel=30, spot=.95, sa=29, dist=6.2, sx=.40, sy=.38, mx=-.70, ind=.12, kk=.05, nib=.16, left=.35, foot=.96, head=2.2, desk=.3, lift=.05, soft=.42)
+if j.kind == "tall": vars(j.p).update(dict(h=2.42, ax=.575, ay=.66, head=.30) | j.given)
+if j.near: vars(j.p).update(dict(az=80, pa=70, el=28, h=1.15, foot=.5, ax=.76, ay=.62, sa=17, sx=-.1, sy=0, spot=1.1) | (dict(el=26, h=1.5, ax=.58, ay=.52, sa=20) if j.kind == "tall" else {}) | j.given)      # the second photograph: closer, from another side, in another light
 p = j.p; j.spp = min(j.spp, 30); r = math.radians; I = lambda x, y, z=0: Matrix.Translation((x, y, z)); RX = lambda a: Matrix.Rotation(r(a), 4, "X"); RY = lambda a: Matrix.Rotation(r(a), 4, "Y"); RZ = lambda a: Matrix.Rotation(r(a), 4, "Z")
-D = T.TEX + "professional-pen/"; exec(open(T.ROOT + "scenes/still_professional-pen_sign.py").read().split("if __name__")[0])
-# ---- the letter: 5 x 5 units around the end of the signature, which is the origin
-Q, PX, SS = 5.2, 820, 2; X0 = p.mx
+D = D_ = T.TEX + "professional-pen/"; exec(open(T.ROOT + "scenes/still_professional-pen_sign.py").read().split("if __name__")[0])
+# ---- the letter: a whole sheet around the end of the signature, which is the origin
+PW, PH, X0 = 4.4, 1.72 + p.head + p.foot, p.mx; XL, YL = X0 - p.left, -p.foot; PX = (1700 if j.near else 1150) if j.q == "final" else 620; SHEET = "letter-%s-%s%s.png" % (j.kind, j.q, "-near" * j.near)
 def letter():
-    K = PX * SS; W = int(Q * K); im = Image.new("RGB", (W, W), (255, 255, 255)); d = ImageDraw.Draw(im); at = lambda x, y: ((x + Q / 2) * K, (Q / 2 - y) * K); F = lambda n, cap: ImageFont.truetype(T.FONTS + n + ".ttf", int(cap / .66 * K))
+    """Printed words and, in the same skin of the paper, the signature: ink that has gone in, without any height."""
+    SS = 2; K = PX * SS; W, H = int(PW * K), int(PH * K); im = Image.new("RGB", (W, H), (255, 255, 255)); d = ImageDraw.Draw(im); at = lambda x, y: ((x - XL) * K, (YL + PH - y) * K); F = lambda n, cap: ImageFont.truetype(T.FONTS + n + ".ttf", int(cap / .66 * K))
     body = F("news-text-400", .058)
-    for y, t in ((1.06, "An independent valuation of the business"), (.90, "Running the investor process, data room included"), (.68, "Legal documents stay with your own counsel."), (.47, "We’ll begin on the day this letter is signed.")): d.text(at(X0 + (p.ind if y > .8 else 0), y), t, font=body, fill=(14, 14, 20), anchor="ls")
+    for y, s, dx in ((1.72, "Dear Mara,", 0), (1.50, "This letter sets out the work we have agreed.", 0), (1.28, "An independent valuation of the business", p.ind), (1.12, "Running the investor process", p.ind), (.90, "Legal documents stay with your counsel.", 0), (.68, "We’ll begin on the day this letter is signed.", 0)): d.text(at(X0 + dx, y), s, font=body, fill=(14, 14, 20), anchor="ls")
     d.text(at(X0, -.262), "Mara Ellison", font=F("news-text-500", .052), fill=(14, 14, 20), anchor="ls"); d.text(at(X0, -.372), "Finch Row Bakeries", font=F("news-text-400", .047), fill=(60, 60, 74), anchor="ls")
-    a, b = at(X0, RULE), at(1.9, RULE - .016); d.rectangle((a[0], a[1], b[0], b[1]), fill=(255, 184, 146)); im.resize((W // SS, W // SS), Image.LANCZOS).save(D + "letter.png")
-END = np.array((13.35 + .30 * .80, .80)) * p.xh; RULE = -END[1] - .045
-if j.crop is None and not os.path.exists(D + "letter.png") or j.q == "sketch": letter()
+    a, b = at(X0, RULE + .0035), at(1.55, RULE - .0035); d.rectangle((a[0], a[1], b[0], b[1]), fill=(255, 176, 138)); im = im.resize((W // SS, H // SS), Image.LANCZOS); K = PX
+    box = (-1.0, -.16, .06, .16); D = ink([(c - END, w, l) for c, w, l in strokes(nib=p.nib, scale=p.xh)], K, box)[..., None]; x, y = int((box[0] - XL) * K), int((YL + PH - box[3]) * K); a = np.asarray(im).astype(np.float32).copy(); q = a[y:y + D.shape[0], x:x + D.shape[1]]; a[y:y + D.shape[0], x:x + D.shape[1]] = q * (1 - D) + np.array((13, 15, 44)) * D; Image.fromarray(np.uint8(np.clip(a + .5, 0, 255))).save(D_ + SHEET)
+END = np.array(END0) * p.xh; RULE = -END[1] - .040
+letter()
 st = T.night(j.w, j.h, j.spp, size=2.6, key=0, pool=0, back=p.back, warm=p.warm, boxes=0, fill=p.fill, crop=j.crop)
 T.lamp(st, "key", p.kaz, p.kel, 2.4, 2.0, 1.4, T.LAVENDER, 2.0 * p.key * p.kk)
-d = bpy.data.lights.new("spot", "SPOT"); d.color = S.rgb(T.LAVENDER); d.spot_size = r(p.sa); d.spot_blend = 1.0; d.shadow_soft_size = .42; sp = bpy.data.objects.new("spot", d); bpy.context.collection.objects.link(sp); at_ = Vector((p.sx, p.sy, 0)); sp.location = at_ + T._dir(p.kaz, p.kel + 8) * 6.2; S.look_at(sp, at_); d.energy = 3.4 * p.spot * 4 * math.pi ** 2 * 6.2 ** 2      # one lamp over the desk: its light ends before the headline
-m = T.paper(D + "letter.png", "letter", tooth=1.1, scale=1.4); b = next(n for n in m.node_tree.nodes if n.type == "BSDF_PRINCIPLED"); b.inputs["Specular IOR Level"].default_value = .08; b.inputs["Sheen Weight"].default_value = 0
+d = bpy.data.lights.new("spot", "SPOT"); d.color = S.rgb(T.LAVENDER); d.spot_size = r(p.sa); d.spot_blend = 1.0; d.shadow_soft_size = p.soft; sp = bpy.data.objects.new("spot", d); bpy.context.collection.objects.link(sp); at_ = Vector((p.sx, p.sy, 0)); sp.location = at_ + T._dir(p.kaz, p.kel) * p.dist; S.look_at(sp, at_); d.energy = 3.4 * p.spot * 4 * math.pi ** 2 * p.dist ** 2      # the one lamp of the desk
+q = next(n for n in st.floor.data.materials[0].node_tree.nodes if n.type == "BSDF_PRINCIPLED"); q.inputs["Base Color"].default_value = (.0085 * p.desk, .0085 * p.desk, .0115 * p.desk, 1); q.inputs["Specular IOR Level"].default_value = .40 * p.desk      # the desk drinks the light: only the sheet is lit
+m = T.paper(D + SHEET, "letter", tooth=1.1, scale=1.4); b = next(n for n in m.node_tree.nodes if n.type == "BSDF_PRINCIPLED"); b.inputs["Specular IOR Level"].default_value = .08; b.inputs["Sheen Weight"].default_value = 0
 for n in list(m.node_tree.nodes):
     if n.type == "MIX" and n.data_type == "RGBA" and abs(n.inputs[7].default_value[0] - .55) < .01: [m.node_tree.links.remove(l) for l in list(n.inputs[0].links)]; n.inputs[0].default_value = 0
 g = next(n for n in m.node_tree.nodes if n.type == "MIX" and n.blend_type == "MULTIPLY"); q = m.node_tree.nodes.new("ShaderNodeMix"); q.data_type = "RGBA"; q.blend_type = "MULTIPLY"; q.inputs[0].default_value = 1; q.inputs[7].default_value = (p.tone, p.tone * .97, p.tone * .93, 1); to = [l.to_socket for l in g.outputs[2].links]; m.node_tree.links.new(g.outputs[2], q.inputs[6]); [m.node_tree.links.new(q.outputs[2], t) for t in to]
-h = T.Hand.__new__(T.Hand); h.m = m; h.n = m.node_tree.nodes; h.l = m.node_tree.links; h.p = b; h.out = next(n for n in h.n if n.type == "OUTPUT_MATERIAL"); T._rim(h, st.ground, None if st.tall else (p.rx0, p.rx1), None if st.tall else (.0, .16), (.15, .37) if st.tall else None)
-if not st.tall:      # the edge of the light leans with the letter's margin: it stands further right at the foot of the picture
-    x_ = next(n for n in h.n if n.type == "MAP_RANGE" and abs(n.inputs[1].default_value - p.rx0) < 1e-5 and abs(n.inputs[2].default_value - p.rx1) < 1e-5); a_ = x_.inputs[0].links[0].from_socket; y_ = h.node("SeparateXYZ", out=1, Vector=h.at(space="Window")); h.l.new(h.math("ADD", a_, h.math("MULTIPLY", h.math("SUBTRACT", y_, .5), p.lean)), x_.inputs[0])
-ZP = .010; page = T.sheet(Q, Q, m, thick=ZP, wave=0, n=12, name="letter"); PG = RZ(p.turn); page.matrix_world = PG
-# ---- the signature: a ribbon of ink with a belly; it dries from the first letter on
-h = T.Hand("ink", color=(.0022, .0030, .020), spec=.5, coat_rough=.02); w = h.node("Attribute", {"attribute_name": "wet"}, out=2); h.set(rough=h.range(w, 0, 1, .75, .05), coat=w, spec=h.range(w, 0, 1, .12, .6)); V, F, WET = [], [], []
-S3 = strokes(nib=.165, scale=p.xh); o = np.linspace(-1, 1, 9)
-for k, (c, wd) in enumerate(S3):
-    c = c - END; t = np.gradient(c, axis=0); t /= np.maximum(np.hypot(*t.T), 1e-9)[:, None]; n = np.stack([-t[:, 1], t[:, 0]], 1); wet = np.clip((c[:, 0] + .52) / .34, 0, 1) if k else np.zeros(len(c)); wet = wet * p.wet; H = .0009 + wet * (.0042 + .0035 * np.clip((c[:, 0] + .20) / .2, 0, 1)); wd = wd * (1 + .25 * wet)
-    P = np.concatenate([(c[:, None] + n[:, None] * (o[None, :, None] * wd[:, None, None] / 2)), (ZP + .0004 + H[:, None] * (1 - o[None] ** 2) ** .6)[..., None]], -1); a = len(V); V += P.reshape(-1, 3).tolist(); WET += np.repeat(wet, 9).tolist(); L = len(c); i = np.arange((L - 1) * 9).reshape(L - 1, 9)[:, :-1].ravel() + a; F += np.stack([i, i + 9, i + 10, i + 1], 1)[:, ::-1].tolist()
-sig = T.mesh(V, F, h.m, "signature", sharp=80); sig.data.attributes.new("wet", "FLOAT", "POINT").data.foreach_set("value", np.array(WET, np.float32)); sig.matrix_world = PG
+ZP = .010; page = T.sheet(PW, PH, m, thick=ZP, wave=.006, lift={"bl": p.lift}, n=140, name="letter"); PG = RZ(p.turn); page.matrix_world = PG @ I(XL + PW / 2, YL + PH / 2)
+def low(q):      # flat where the pen lies: the paper is only free at its margins
+    x, y = q[:, 0] + XL + PW / 2, q[:, 1] + YL + PH / 2; f = np.clip(np.maximum(np.abs(x) - .8, np.abs(y - .1) - .55) / .5, 0, 1); q = q.copy(); q[:, 2] = ZP + (q[:, 2] - ZP) * f; return q
+T.bend(page, low)
 # ---- the pen, along +x from its tip
 LN, RHO = .68, .150; ub = [0, .1, .25, .40, .55, .66, .72, .78, .85, 1]; hb = [.013, .028, .054, .088, .126, .147, .146, .131, .120, .118]
 half = lambda u: np.interp(u, np.linspace(0, 1, 200), np.convolve(np.pad(np.interp(np.linspace(0, 1, 200), ub, hb), 9, "edge"), np.ones(19) / 19, "valid")); top = lambda u: -.018 + .118 * (1 - (1 - np.clip(u / .95, 0, 1)) ** 1.55)
@@ -67,5 +64,5 @@ T.box(st, 'nibbox', 180 + p.az + p.naz, p.nel, 2.2, p.nw, p.nh, T.LAVENDER, p.nk
 # ---- light: one long strip that runs down the barrel
 T.box(st, "panel", 180 + p.az + p.baz, p.el + p.bel, 2.4, p.bh, p.bw, T.LAVENDER, p.bk, hard="left", falloff=.7)
 T.cam(j.kind, (0, 0, ZP), p.h, az=p.az, el=p.el, lens=p.lens, at=(p.ax, p.ay), focus=PEN @ Vector((p.fx, p.fy, .03)), blur=p.blur, roll=p.roll)
-s0 = PG @ Vector((S3[0][0][0][0] - END[0], S3[0][0][0][1] - END[1], 0)); print("index sign from", T.where(s0), "tip", T.where((0, 0, ZP)), "band", T.where(PEN @ Vector((1.06, 0, 0))), "barrel 2.3", T.where(PEN @ Vector((2.3, 0, 0))), "name", T.where(PG @ Vector((X0, -.262, 0))), "text", T.where(PG @ Vector((X0, .47, 0))))
+print("index sheet left low top", *[T.where(PG @ Vector(q)) for q in ((XL, YL, 0), (XL, YL + PH, 0), (XL, .9, 0))], "tip", T.where((0, 0, ZP)), "band", T.where(PEN @ Vector((1.06, 0, 0))), "barrel 2.3", T.where(PEN @ Vector((2.3, 0, 0))), "name", T.where(PG @ Vector((X0, -.262, 0))), "text", T.where(PG @ Vector((X0, .68, 0))))
 T.finish(j.path, st)

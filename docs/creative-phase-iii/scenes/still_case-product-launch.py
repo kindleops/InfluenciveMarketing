@@ -3,8 +3,8 @@ run.sh scenes/still_case-product-launch.py [wide|tall] [sketch|proof|final] [key
 import math, bpy, numpy as np
 from mathutils import Matrix, Vector
 from lib import sky as S, still as T
-j = T.job("case-product-launch", h=2.14, el=8, lens=85, ax=.64, ay=.857, blur=7, key=1, kaz=-70, kel=30, panel=1, back=1, warm=1, strip=1, saz=-84, sw=.34, front=1, ior=1.8, swing=-10, lean=-3, gap=.30, word=-5, amp=.55, wave=.155, rough=.17, age=.5, cap=.222, zt=.972, bg=1, cord=.26, dusk=1, faz=-14, fw=2.2)
-if j.kind == "tall": vars(j.p).update(dict(h=3.08, ax=.58, ay=.885, word=-5) | j.given)
+j = T.job("case-product-launch", h=2.76, el=8, lens=85, ax=.645, ay=.875, blur=7, key=1, kaz=-70, kel=30, panel=1, back=1, warm=1, strip=1, saz=-84, sw=.34, front=1, ior=1.8, swing=-10, lean=-3, gap=.22, up=.08, word=-3, amp=.55, wave=.155, rough=.17, age=.5, cap=.198, zt=.985, bg=1, cord=.26, dusk=1, faz=-14, fw=2.2)
+if j.kind == "tall": vars(j.p).update(dict(h=3.12, ax=.58, ay=.885) | j.given)
 def ease(path, a, b):
     """The tall picture's upper fifth goes back to the page's ground, as if the light ended there."""
     from PIL import Image
@@ -60,7 +60,12 @@ order = np.argsort(OUTER[:, 1]); radius = lambda z: np.interp(z, OUTER[order, 1]
 w = T.words("Day one", "news-500", cap=p.cap, depth=.028, chamfer=.006, align="center", mat=T.Hand("cut", metal=1.0, color=(.024, .013, .008), rough=.36).m, track=.012)
 def wrap(a): z = p.zt + a[:, 1]; r = radius(z); t = math.radians(-90 + p.word) + a[:, 0] / .715; r = r + a[:, 2]; return np.stack([r * np.cos(t), r * np.sin(t), z], 1)
 T.bend(w, wrap); count = len(bell.data.polygons); T.cut(bell, w); assert len(bell.data.polygons) != count, "the words are missing"
-crown = T.lathe([(0, 1.60), (.20, 1.60), (.20, 1.70), (.12, 1.76), (.10, 1.95), (.17, 2.0), (.17, 2.1), (0, 2.1)], metal, bevel=.02, seg=128, name="crown")
+# the crown: a stepped boss, the eye cast in one with it, and the first links of the chain it hangs from
+crown = [T.lathe([(0, 1.60), (.255, 1.60), (.255, 1.665, .012), (.215, 1.690, .02), (.150, 1.705, .03), (.118, 1.745, .03), (.118, 1.785), (0, 1.80)], metal, bevel=.008, seg=160, name="crown")]
+eye = turned([(.105 + .040 * math.sin(t), .040 * math.cos(t)) for t in np.linspace(math.pi, -math.pi, 49)], metal, "eye", 128); eye["at"] = 1; EYE = Vector((0, 0, 1.878)); crown.append(eye)
+iron = T.brushed_steel("iron", grain="blasted", color=(.20, .20, .235), rough=.34); links = []
+for k in range(4):      # oval links, each a quarter turn from the one before; the first goes through the eye
+    a, b, rr = .070, .125, .026; q = np.linspace(0, math.tau, 33)[:-1]; pts = [(a * math.cos(t), 0, b * np.sign(math.sin(t)) * abs(math.sin(t)) ** .72) for t in q]; o = T.tube(pts, rr, iron, "link", closed=True, res=8); o["k"] = k; links.append(o)
 steel = T.brushed_steel("clapper steel", grain="blasted", color=(.30, .29, .31), rough=.28); peach = T.weave("line", color=(.86, .47, .33), thread=.012, sheen=.5); q = next(n for n in peach.node_tree.nodes if n.type == "BSDF_PRINCIPLED"); peach.node_tree.links.new(q.inputs["Base Color"].links[0].from_socket, q.inputs["Emission Color"]); q.inputs["Emission Strength"].default_value = p.cord
 clap = turned([(0, -.135)] + [(.125 * math.sin(t), -.01 - .125 * math.cos(t)) for t in np.linspace(.25, 2.85, 40)] + [(.03, .16), (.026, 1.45), (0, 1.45)], steel, "clapper", 96)
 # the clapper's line: a braided peach cord with a knot at its end
@@ -71,8 +76,11 @@ for u, v, w0 in (((1, 0, 0), (0, 1, 0), (0, 0, 1)), ((0, 1, 0), (0, 0, 1), (1, 0
     for q in (-1, 0, 1):
         tw = Matrix.Rotation(.5, 3, "Z") @ Matrix.Rotation(.35, 3, "X"); R0 = .051 + .004 * abs(sum(u)) * (u[0] - u[1]); rr = math.sqrt(max(R0 ** 2 - (q * .021) ** 2, 0)); knot.append(T.tube([K + tw @ (Vector(u) * rr * math.cos(a) + Vector(v) * rr * math.sin(a) + Vector(w0) * q * .021) for a in np.linspace(0, 2 * math.pi, 25)[:-1]], .0125, peach, "knot", closed=True, res=5))
 pivot = Vector((0, 0, 2.05)); base = Matrix.Translation((0, 0, p.gap)); swing = Matrix.Translation(pivot) @ Matrix.Rotation(math.radians(p.lean), 4, "X") @ Matrix.Rotation(math.radians(p.swing), 4, "Y") @ Matrix.Translation(-pivot)
-late = Matrix.Translation(pivot) @ Matrix.Rotation(math.radians(p.swing * .25), 4, "Y") @ Matrix.Translation(-pivot)
-for o in (bell, crown): o.matrix_world = base @ swing
+late = Matrix.Translation((0, 0, p.up)) @ Matrix.Translation(pivot) @ Matrix.Rotation(math.radians(p.swing * .25), 4, "Y") @ Matrix.Translation(-pivot)
+for o in (bell, crown[0]): o.matrix_world = base @ swing
+crown[1].matrix_world = base @ swing @ Matrix.Translation(EYE) @ Matrix.Rotation(math.radians(24), 4, "Z") @ Matrix.Rotation(math.radians(90), 4, "X")
+hang = (base @ swing) @ (EYE + Vector((0, 0, .105)))
+for o in links: k = o["k"]; o.matrix_world = Matrix.Translation(hang) @ Matrix.Rotation(math.radians(p.swing * .55), 4, "Y") @ Matrix.Translation((0, 0, .098 + k * .197)) @ Matrix.Rotation(math.radians(24 + 90 * ((k + 1) % 2)), 4, "Z")
 for o in [clap] + line + knot: o.matrix_world = base @ late
 # ---- the water: rings that run out from under the bell
 h = T.Hand("black water", color=(.0012, .0012, .0022), rough=.004, spec=.5, ior=p.ior); T._rim(h, st.ground, None if st.tall else (.03, .42), None if st.tall else (0, .10), (.05, .5))

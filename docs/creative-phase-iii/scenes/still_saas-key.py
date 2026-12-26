@@ -5,11 +5,12 @@ from mathutils import Matrix, Vector
 from lib import sky as S, still as T
 j = T.job("saas-key", el=33, az=18, h=2.2, ax=.64, ay=.62, tx=1.1, ty=0, lens=85, blur=9, key=.8, pool=.35, back=.14, warm=.35, boxes=1, roll=-8.5, glow=1, rough=.34, pel=36, paz=184, pk=.55, ph=.62, pw=2.0, ek=.7, lk=1, lel=78, spill=2.4, leg=1, lx=0)
 if j.kind == "tall": vars(j.p).update(dict(h=3.1, ax=.54, ay=.765, tx=1.25, az=14, el=36) | j.given)
+if j.near: vars(j.p).update(dict(az=60, el=19, h=1.4, ax=.70, ay=.58, roll=0, gx=1.125, gz=.58, ox=1.3, oy=-.1, oz=.58, key=.04, pool=.04, leg=.5) | (dict(az=56, h=2.0, ax=.52, ay=.62) if j.kind == "tall" else {}) | j.given)      # the second photograph: closer, from another side, in another light
 p = j.p; st = T.night(j.w, j.h, j.spp, size=3.0, key=p.key, pool=p.pool, back=p.back, warm=p.warm, boxes=0, crop=j.crop)
 T.lamp(st, "back", 165, 15, 2.6, 2.4, .5, (150, 152, 240), .7 * p.back)
 T.box(st, "panel", p.paz, p.pel, 2.6, p.pw, p.ph, (214, 214, 252), 1.9 * p.pk, hard="left", falloff=.95); T.box(st, "line", 8, p.lel, 2.4, 3.6, .20, (214, 214, 252), 3.2 * p.lk, hard="left", falloff=.8); T.box(st, "edge", -70, 46, 2.4, .9, 2.2, (214, 214, 252), 2.2 * p.ek, hard="left", falloff=.7)
 # ---- finishes
-cap = T.Hand("cap", color=(.0095, .0095, .0120), spec=.46); cap.set(rough=cap.range(cap.noise(2.2, 3), .3, .7, p.rough - .02, p.rough + .03), normal=cap.bump(cap.noise(210, 3, .6), .0011, .45)); cap = cap.m; silver = T.Hand("legend", color=(.50, .50, .60), rough=.7, spec=.2, emit=(.30, .31, .52), emit_k=.10 * p.leg).m; ink = T.ink("fill", (.006, .003, .0026)); wall = T.Hand("wall", color=(.05, .015, .01), rough=.6, spec=.1, emit=T.unfilm((52, 25, 21)), emit_k=1.0).m
+cap = T.Hand("cap", color=(.0095, .0095, .0120), spec=.46); cap.set(rough=cap.range(cap.noise(2.2, 3), .3, .7, p.rough - .02, p.rough + .03), normal=cap.bump(cap.noise(210, 3, .6), .0011, .45)); cap = cap.m; silver = T.Hand("legend", color=(.09, .09, .11) if j.near else (.50, .50, .60), rough=.7, spec=.2, emit=(.30, .31, .52), emit_k=.10 * p.leg).m; ink = T.ink("fill", (.006, .003, .0026)); wall = T.Hand("wall", color=(.05, .015, .01), rough=.6, spec=.1, emit=T.unfilm((52, 25, 21)), emit_k=1.0).m
 case = T.brushed_steel("case", "blasted", (.040, .040, .050), .30); well = T.satin_black("well", (.004, .004, .005), .6)
 def lit():
     """Frosted resin over a lamp: brightest above the lamp and low on the walls, a cool gloss on top."""
@@ -67,6 +68,6 @@ for y, tilt, keys in ROWS:
         seed += 1; lit_ = s == "Release"
         keycap(w, s, .235 if lit_ else .125 if s and len(s) > 1 else .165, peach if lit_ else cap, ink if lit_ else silver, (x + w / 2, y), tilt, font="inter-600" if lit_ else "inter-500", where="c" if lit_ else "tl", seed=seed); x += w
 W, D = 9.0, 5.0; M = .17; x0, x1, y0, y1 = -M, W, -1.5 - M, 3.5 + M; box = S.rounded_slab(x1 - x0, y1 - y0, .40, r=.16, bevel=.022, mat=case, name="case", loc=((x0 + x1) / 2, (y0 + y1) / 2, .20)); hole = S.rounded_slab(W + .8, D + .03, .6, r=.05, bevel=0, mat=well, name="hole", loc=((W + .8) / 2 - .015, 1.0, .43)); T.cut(box, hole)
-T.cam(j.kind, (p.tx, p.ty, .5), p.h, az=p.az, el=p.el, lens=p.lens, at=(p.ax, p.ay), focus=(.95, -.1, .58), blur=p.blur, roll=p.roll)
+T.cam(j.kind, Vector((p.gx, p.gy, p.gz)) if j.near else (p.tx, p.ty, .5), p.h, az=p.az, el=p.el, lens=p.lens, at=(p.ax, p.ay), focus=Vector((p.ox, p.oy, p.oz)) if j.near else (.95, -.1, .58), blur=p.blur, roll=p.roll)
 print("release", T.where((1.125, 0, .58)), "corner", T.where((x0, y0, .4)), T.where((x0, y1, .4)))
 T.finish(j.path, st)

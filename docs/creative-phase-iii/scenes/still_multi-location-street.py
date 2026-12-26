@@ -6,7 +6,9 @@ from lib import sky as S, still as T
 exec(open(T.ROOT + "scenes/still_local-town_kit.py").read())
 j = T.job("multi-location-street", turn=-62, h=2.3, el=15, ax=.71, ay=.495, lens=54, blur=5, key=.20, pool=.35, back=.45, warm=.0, boxes=1, fill=1.0, shop=4.4, spill=4.2, roll=0, kaz=-133, kel=20, pitch=1.13, on="", dark=5, aim=5.0, first=1, awn=0)
 if j.kind == "tall": vars(j.p).update(dict(h=2.75, ax=.50, ay=.63, turn=-62, el=17) | j.given)
+if j.near: vars(j.p).update(dict(turn=-74, el=8.5, lens=85, h=1.4, ax=.72, ay=.52, back=.1, pool=.1, fill=.35, key=.12, shop=6, spill=6) | (dict(el=9, h=2, ax=.50, ay=.69) if j.kind == "tall" else {}) | j.given)      # the second photograph: closer, from another side, in another light
 p = j.p; st = T.night(j.w, j.h, j.spp, size=3.0, key=p.key, pool=p.pool, back=p.back, warm=p.warm, boxes=p.boxes, fill=p.fill, crop=j.crop)
+if j.near: T.far(st)
 T.lamp(st, "key", p.kaz, p.kel, 4.0, 3.0, 2.0, T.LAVENDER, 2.0 * p.key)
 T.lamp(st, "face", 34, 10, 2.6, .9, .9, T.LAVENDER, .028)      # without it every end that looks to the right is a black notch
 RIM = dict(rim=(None, None, (.12, .30)), st=st) if j.kind == "tall" else dict(rim=((.24, .44), None, None), st=st)

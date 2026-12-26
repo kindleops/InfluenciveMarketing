@@ -5,7 +5,7 @@ from mathutils import Matrix, Vector
 from lib import sky as S, still as T
 for _c in ("_FACES", "_GLYPHS", "PROFILES"):
     for _l in (S, T): getattr(_l, _c, {}).clear()
-j = T.job("locations-relief", el=26, az=0, rot=50, h=1.78, tx=.7, ty=-.35, ax=.73, ay=.56, lens=50, blur=4, sun_el=10.5, sun_az=-105, soft=1.2, shade=.058, cool=1.3, low=.07, alb=.75, rough=.5, thick=.085, ex=.0215, hi=.34, ff=.35, warm=1, k=1.1, step=2, flag=1.0, bul=.0050, wav=.0030, br=.50)
+j = T.job("locations-relief", el=26, az=0, rot=50, h=2.04, tx=.7, ty=-.35, ax=.70, ay=.57, lens=50, blur=4, sun_el=10.5, sun_az=-105, soft=1.2, shade=.058, cool=1.3, low=.07, alb=.75, rough=.5, thick=.085, ex=.0215, hi=.34, ff=.35, warm=1, k=1.1, step=2, flag=1.0, bul=.0050, wav=.0030, br=.50)
 if j.kind == "tall": vars(j.p).update(dict(h=2.4, rot=48, el=33, ax=.565, ay=.64, tx=.55, ty=-.35) | j.given)
 p = j.p; st = T.morning(j.w, j.h, j.spp, size=3.0, sun_el=p.sun_el, sun_az=p.sun_az, soft=p.soft, shade=p.shade, cool=p.cool, low=p.low, warm=p.warm, crop=j.crop)
 SC = 4 / 975; D = np.load(T.TEX + "locations-relief/us.npz"); K = int(D["K"])

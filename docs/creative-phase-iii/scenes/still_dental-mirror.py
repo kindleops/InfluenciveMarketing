@@ -1,10 +1,11 @@
-"""A dentist's steel mirror lying on Tuesday's printed schedule: the mirror shows one line of it, magnified, the empty 9:00.
+"""A dentist's steel mirror standing on Tuesday's printed schedule: what lies in front of it stands in it, turned over as a mirror turns it, the open 9:00 among it.
 run.sh scenes/still_dental-mirror.py [wide|tall] [sketch|proof|final] [key=value …]"""
 import math, bpy, numpy as np
 from mathutils import Matrix, Vector
 from lib import sky as S, still as T
-j = T.job("dental-mirror", el=35, az=-9, h=1.68, ax=.58, ay=.43, lens=85, blur=5, turn=-6, sun=1, shade=.13, sel=26, saz=-106, soft=1.8, warm=.5, blush=.8, cool=1.35, boxes=1, tone=.80, nel=-6, naz=-13, haz=56, R=.50, mx=.66, my=.43, focal=1.5)
-if j.kind == "tall": vars(j.p).update(dict(h=2.4, ax=.42, ay=.485) | j.given)
+j = T.job("dental-mirror", el=35, az=-9, h=1.70, ax=.60, ay=.405, lens=85, blur=5, turn=-6, sun=1, shade=.13, sel=26, saz=-106, soft=1.8, warm=.5, blush=.8, cool=1.35, boxes=1, tone=.80, nel=-6, naz=-13, haz=56, R=.54, mx=.74, my=.43, focal=7)
+if j.kind == "tall": vars(j.p).update(dict(h=2.4, ax=.445, ay=.475) | j.given)
+if j.near: vars(j.p).update(dict(az=-58, el=17, h=1.56, ax=.63, ay=.44, saz=157, sel=25, sun=1.9, shade=.30) | (dict(h=2.05, ax=.41, ay=.51) if j.kind == "tall" else {}) | j.given)      # the second photograph: closer, from another side, in another light
 p = j.p; j.spp = min(j.spp, 28)
 st = T.morning(j.w, j.h, j.spp, size=3.0, sun=p.sun, shade=p.shade, sun_el=p.sel, sun_az=p.saz, soft=p.soft, warm=p.warm, boxes=p.boxes, blush=p.blush, crop=j.crop, cool=p.cool); st.floor.visible_glossy = False
 rad = math.radians
@@ -21,8 +22,6 @@ for k in range(4):
     def curl(q, f=.4 + .2 * k): x, y = q[:, 0] + PW / 2, q[:, 1] + PH / 2; s = np.clip((1.3 - (x * .9 + y * .4)) / 1.3, 0, 1); q = q.copy(); q[:, 2] += f * (.22 * s ** 2.2 + .035 * np.clip(1 - x / .7, 0, 1) ** 2 * (1 + np.sin(y * 1.7))); return q
     T.bend(o, curl); o.matrix_world = A @ Matrix.Translation((PW / 2 + (0, .03, -.02, 0)[k], -PH / 2 + (0, -.02, .015, 0)[k], z)) @ Matrix.Rotation(rad((0, -.7, .5, 0)[k]), 4, "Z"); z += .0095
 ZP = z + .004
-seen = o.copy(); seen.data = o.data.copy(); bpy.context.collection.objects.link(seen); seen.data.materials[0] = ivory(T.paper(T.TEX + "dental-mirror/seen.png", "seen", tooth=1.0), p.tone); seen.location.z += .0012; o.visible_glossy = False      # what the mirror sees: the same sheet, its letters turned over, so that they read the right way round in the glass
-for a in ("camera", "diffuse", "shadow", "transmission", "volume_scatter"): setattr(seen, "visible_" + a, False)
 # ---- the instrument: it stands on the rim of its head and on the far end of its handle, as such a mirror does when it is put down
 R = p.R; steel = T.polished("steel", rough=.075, bevel=.003); satin = T.brushed_steel("satin", rough=.2, lines=.5, bevel=.003); black = T.Hand("silicone", color=(.003, .003, .004), rough=.55, spec=.18).m; glass = T.Hand("mirror", metal=1.0, color=(.92, .93, .95), rough=.006).m
 n = T._dir(p.naz, p.nel); u = Vector((0, 0, 1)).cross(n).normalized(); v = n.cross(u); cz = ZP + (R + .004) * math.cos(rad(p.nel)); ctr = Vector((0, 0, cz)); H = Matrix(((u.x, v.x, n.x, 0), (u.y, v.y, n.y, 0), (u.z, v.z, n.z, cz), (0, 0, 0, 1)))
@@ -43,7 +42,7 @@ m = 220; lz = np.linspace(KN0 + .03, KN0 + 1.07, 420); th = np.arange(m * 3) / (
 V = np.stack([rr * np.cos(TT), rr * np.sin(TT), ZZ], -1).reshape(-1, 3); w = m * 3; F = [(a * w + i, a * w + (i + 1) % w, (a + 1) * w + (i + 1) % w, (a + 1) * w + i) for a in range(len(lz) - 1) for i in range(w)]; kn = T.mesh(V, F, T.polished("knurl", rough=.16), "knurl", sharp=0)
 HM = Matrix.Translation(s0) @ hd.to_track_quat("Z", "Y").to_matrix().to_4x4(); hand.matrix_world = HM; kn.matrix_world = HM
 # ---- the camera
-cam = T.cam(j.kind, tuple(ctr), p.h, az=p.az, el=p.el, lens=p.lens, at=(p.ax, p.ay), focus=(0, .15, ZP + .4), blur=p.blur)
+cam = T.cam(j.kind, tuple(ctr + Vector((p.gx, p.gy, p.gz))) if j.near else tuple(ctr), p.h, az=p.az, el=p.el, lens=p.lens, at=(p.ax, p.ay), focus=ctr + Vector((p.ox, p.oy, p.oz)) if j.near else (0, .15, ZP + .4), blur=p.blur)
 dark = T.Hand("flag", color=(0, 0, 0), rough=1, spec=0).m      # black cards that only the steel sees, so that it is drawn by dark lines
 for az_, el_, w_, h_ in ((-52, 34, .9, 4.0), (38, 30, 1.0, 4.0), (118, 40, 1.4, 3.0)):
     q_ = T._dir(az_, el_); s_ = Vector((0, 0, 1)).cross(q_).normalized(); t_ = q_.cross(s_); o = T.mesh([tuple(ctr + q_ * 5 + s_ * a_ * w_ / 2 + t_ * b_ * h_ / 2) for a_, b_ in ((-1, -1), (1, -1), (1, 1), (-1, 1))], [(0, 1, 2, 3)], dark, "flag", smooth=False)

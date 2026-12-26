@@ -5,8 +5,9 @@ from mathutils import Matrix, Vector
 from lib import sky as S, still as T
 j = T.job("ecommerce-vase", h=3.12, el=15, az=-6, ax=.545, ay=.54, tz=1.42, lens=85, blur=7, shade=.09, sun_el=25, sun_az=-85, soft=1.6, warm=.12, sun=1, bx=2.0, by=1.35, bt=-14, bh=1.95, sx=1.52, sy=-.40, st=-14, lean=70, sw=1.32, tis=1, dx=0, ta=-62, boxes=0, deep=.72, win=95, waz=-62, wel=20, ww=.42, wh=1.9, roll=0, cool=1)
 if j.kind == "tall": vars(j.p).update(dict(h=4.2, ax=.36, ay=.63, el=19) | j.given)
+if j.near: vars(j.p).update(dict(az=34, el=10, h=1.8, ax=.72, ay=.56, gz=2.25, ox=.25, oy=-.45, oz=2.0, sun_az=-60, waz=-22, bx=.35, by=2.9, bt=26) | (dict(el=11, h=2.45, ax=.516, ay=.54, lens=135) if j.kind == "tall" else {}) | j.given)      # the second photograph: closer, from another side, in another light
 p = j.p; st = T.morning(j.w, j.h, j.spp, size=3.0, sun=p.sun, sun_el=p.sun_el, sun_az=p.sun_az, soft=p.soft, shade=p.shade, warm=p.warm, boxes=p.boxes, cool=p.cool, crop=j.crop, blush=.6)
-st.floor.visible_glossy = False          # a dark floor in the glaze: no horizon across the belly
+T.far(st) if j.near else None; st.floor.visible_glossy = False          # a dark floor in the glaze: no horizon across the belly
 if p.win: T.box(st, 'window', p.waz, p.wel, 2.6, p.ww, p.wh, (246, 246, 255), p.win, hard='left', falloff=.92, at=(0, 0, 1.5))
 X = T.TEX + "ecommerce-vase/"; sm = lambda t: (lambda q: q * q * (3 - 2 * q))(np.clip(t, 0, 1))
 
@@ -64,7 +65,7 @@ def panel(w, hh, mtx, seed=1, wave=.012):
 front = Matrix(((1, 0, 0, 0), (0, 0, -1, 0), (0, 1, 0, 0), (0, 0, 0, 1)))          # x right, y up, z towards the camera
 fm = Matrix.Translation((0, -BD / 2, .02)) @ front; bm_ = Matrix.Translation((0, BD / 2, .02)) @ Matrix.Rotation(math.pi, 4, "Z") @ front; lm = Matrix.Translation((-BW / 2, 0, .02)) @ Matrix.Rotation(-math.pi / 2, 4, "Z") @ front; rm = Matrix.Translation((BW / 2, 0, .02)) @ Matrix.Rotation(math.pi / 2, 4, "Z") @ front
 flap = lambda deg: Matrix.Translation((0, BH + .012, 0)) @ Matrix.Rotation(math.radians(deg), 4, "X")
-for mm, w, deg, sd in ((fm, BW, 128, 1), (bm_, BW, 38, 2), (lm, BD - .12, 66, 3), (rm, BD - .12, 70, 4)): panel(w, BH, mm, sd); (panel(w - .05, 1.12, mm @ flap(deg), sd + 10, .03) if sd > 1 else None)
+for mm, w, deg, sd in ((fm, BW, 128, 1), (bm_, BW, 38, 2), (lm, BD - .12, 158 if j.near else 66, 3), (rm, BD - .12, 70, 4)): panel(w, BH, mm, sd); (panel(w - .05, 1.12, mm @ flap(deg), sd + 10, .03) if sd > 1 else None)
 # tissue in the carton, rising over its near left corner
 n = 240; x, y = np.meshgrid(np.linspace(-BW / 2 + .07, BW / 2 - .07, n), np.linspace(-BD / 2 + .07, BD / 2 - .07, 190)); cr = crush(x, y, 33, .95); hill = np.exp(-(((x + .55) / 1.0) ** 2 + ((y + .25) / .9) ** 2)); o = grid(np.stack([x + .10 * crush(y, x, 8, 1.3), y - .10 * crush(x, y, 9, 1.3), BH - .30 + .40 * cr + .10 * crush(x, y, 41, 2.6) + .26 * hill], -1), white, "fill"); o.matrix_world = box
 # a corner of the tissue hangs over the front edge
@@ -85,6 +86,6 @@ for sg in (-1, 1): T.tube([tuple(Matrix.Rotation(ta, 3, "Z") @ Vector(v)) for v 
 # ---- the packing slip, leaning on the carton ----
 slip = T.sheet(p.sw, p.sw * 1.4, T.paper(X + "slip.png", "slip", tooth=.8), thick=.004, wave=.012, bow=-.035, lift={"tr": .05}, seed=6, n=80); slip.data.transform(Matrix.Translation((0, p.sw * .7, 0))); slip.matrix_world = Matrix.Translation((p.sx, p.sy, .008)) @ Matrix.Rotation(math.radians(p.st), 4, "Z") @ Matrix.Rotation(math.radians(p.lean), 4, "X")
 b = slip.data.materials[0].node_tree.nodes['Principled BSDF'].inputs; b['Specular IOR Level'].default_value = .03; b['Sheen Weight'].default_value = 0       # ink has to stay black
-T.cam(j.kind, (0, 0, p.tz), p.h, az=p.az, el=p.el, lens=p.lens, at=(p.ax, p.ay), focus=(.2, -.55, 1.0), blur=p.blur, roll=p.roll)
+T.cam(j.kind, Vector((p.gx, p.gy, p.gz)) if j.near else (0, 0, p.tz), p.h, az=p.az, el=p.el, lens=p.lens, at=(p.ax, p.ay), focus=Vector((p.ox, p.oy, p.oz)) if j.near else (.2, -.55, 1.0), blur=p.blur, roll=p.roll)
 print("vase", T.where((0, 0, 1.5)), "top", T.where((0, 0, 3.02)), "foot", T.where((0, 0, 0)), "slip", T.where(slip.matrix_world @ Vector((0, p.sw * .7, 0))))
 T.finish(j.path, st)

@@ -3,8 +3,9 @@ run.sh scenes/still_healthcare-clipboard.py [wide|tall] [sketch|proof|final] [ke
 import math, bpy, numpy as np
 from mathutils import Matrix, Vector
 from lib import sky as S, still as T
-j = T.job("healthcare-clipboard", el=40, az=-12, h=1.96, ax=.72, ay=.565, lens=85, blur=5, turn=-10, sun=1, shade=.12, sel=22, saz=-128, soft=1.8, warm=.5, blush=.8, cool=1.35, boxes=1, tx=0, ty=.35, tone=.80, px=.53, py=-.60, pang=81)
+j = T.job("healthcare-clipboard", el=40, az=-12, h=1.96, ax=.72, ay=.565, lens=85, blur=5, turn=-10, sun=1, shade=.12, sel=22, saz=-128, soft=1.8, warm=.5, blush=.8, cool=1.35, boxes=1, tx=0, ty=.35, tone=.80, px=.53, py=-.60, pang=81, nb=2.2, naz=104, nel=50, nw=1.0, nh=1.4)
 if j.kind == "tall": vars(j.p).update(dict(h=2.75, ax=.62, ay=.64, turn=-5, az=-10, ty=.35) | j.given)
+if j.near: vars(j.p).update(dict(az=-40, el=22, h=1.9, ax=.73, ay=.5, gy=1.5, gz=.15, oy=1.45, oz=.1, saz=-124, sel=16, turn=-10) | (dict(h=1.95, ax=.49, nel=42, nb=1.4) if j.kind == "tall" else {}) | j.given)      # the second photograph: closer, from another side, in another light
 p = j.p; j.spp = min(j.spp, 28)
 st = T.morning(j.w, j.h, j.spp, size=3.0, sun=p.sun, shade=p.shade, sun_el=p.sel, sun_az=p.saz, soft=p.soft, warm=p.warm, boxes=p.boxes, blush=p.blush, crop=j.crop, cool=p.cool)
 rad = math.radians; M = Matrix.Rotation(rad(p.turn), 4, "Z")
@@ -76,6 +77,7 @@ e = M.inverted() @ PEN @ Vector((0, 0, PL + .03)); cr = .021; zc = ZP + cr + .00
 C2 = [tuple(e), (e.x + fx * .05, e.y + fy * .05, ZP + .045)] + [(x, y, zc) for x, y in ((e.x + .06, e.y + .14), (e.x + .16, e.y + .17), (e.x + .25, e.y + .08), (e.x + .27, e.y - .08), (e.x + .25, e.y - .26), (e.x + .30, e.y - .42))] + [(edge - .10, e.y - .50, ZT + cr + .003), (edge + .01, e.y - .55, ZT + cr + .004), (edge + .10, e.y - .57, ZT * .55), (edge + .20, e.y - .56, cr + .002), (edge + .42, e.y - .50, cr), (edge + .8, e.y - .42, cr), (edge + 1.4, e.y - .44, cr)]
 ch = T.chain([M @ Vector(v) for v in C2], cr, shine)
 # ---- the camera
-w = lambda x, y, zz=ZP: T.where(M @ Vector((x, y, zz))); T.cam(j.kind, M @ Vector((p.tx, p.ty, ZP)), p.h, az=p.az, el=p.el, lens=p.lens, at=(p.ax, p.ay), focus=M @ Vector((-.35, .15, ZP)), blur=p.blur)
+if j.near: T.box(st, "bench", p.naz, p.nel, 2.6, p.nw, p.nh, (246, 246, 255), p.nb, hard="left", falloff=.95, at=C @ Vector((0, .2, .1)))      # what the lever sees from here: a window, not the dark of the room
+w = lambda x, y, zz=ZP: T.where(M @ Vector((x, y, zz))); T.cam(j.kind, M @ Vector((p.gx, p.gy, ZP + p.gz)) if j.near else M @ Vector((p.tx, p.ty, ZP)), p.h, az=p.az, el=p.el, lens=p.lens, at=(p.ax, p.ay), focus=M @ Vector((p.ox, p.oy, ZP + p.oz)) if j.near else M @ Vector((-.35, .15, ZP)), blur=p.blur)
 print("board bl br tl tr", w(-BW / 2, -BH / 2), w(BW / 2, -BH / 2), w(-BW / 2, BH / 2), w(BW / 2, BH / 2), "tick", w(-.68, -.22), "clip", T.where(C @ Vector((0, -.1, .1))), "lever", T.where(C @ Vector((0, .66, .4))), "pen", T.where(PEN @ Vector((0, 0, 0))), T.where(PEN @ Vector((0, 0, PL))))
 T.finish(j.path, st)

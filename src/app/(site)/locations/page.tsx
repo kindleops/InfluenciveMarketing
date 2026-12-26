@@ -56,12 +56,11 @@ export default function MarketsHub() {
       <Optic>
         <Opening
           still="locations-relief"
-          alt="The United States in white plaster relief, seen from the southeast in low morning light, with Florida in front. Brass pins with small flags stand at the cities, among them Miami, Atlanta, Houston, Dallas, Denver and Chicago, and throw long shadows. The flag of Austin is peach."
+          alt="The United States in white plaster relief, seen from the southeast in low morning light, with Florida in front. Brass pins with small flags stand at the cities, among them Miami, Charlotte, Atlanta, Houston, Dallas, Denver and Chicago, and throw long shadows. The flag of Austin is peach."
           light="morning"
           trail={TRAIL}
           title={`Marketing in ${markets.length} US markets, city by city`}
           measure={[10, 9]}
-          shift={3}
           rise={24}
           lead="Each page covers the city’s economy, how people search there, its main industries and the state rules that shape the marketing."
           href="/start"

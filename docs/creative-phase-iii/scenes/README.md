@@ -13,7 +13,12 @@ They ran with `bpy` 5.2.6 on Python 3.13, plus numpy and Pillow. The scenes read
 ```
 ./run.sh scenes/still_ecommerce-vase.py wide sketch     # a small one, seconds
 ./run.sh scenes/still_ecommerce-vase.py wide final      # the finished size, minutes
+./run.sh scenes/still_ecommerce-vase.py near wide final # the second photograph: public/optic/still/ecommerce-vase-near
 ```
+
+The eleven objects of the industry pages have a second photograph each, closer, from another side and in another light. The word `near` takes it; its camera and lamps stand in the line `if j.near:` of the scene, and `still_near_sheet.py` puts several of them on one sheet.
+
+Some finished frames get one more step, a print curve or a lamp that falls off to the page’s ground: `still_finish.py <name>-wide` does it, once for each frame.
 
 `sketches.sh` takes several small ones with different values and puts them on one sheet. Everything a scene lets you change stands in its first call, `T.job(...)`, and can be given on the command line as `name=value`.
 

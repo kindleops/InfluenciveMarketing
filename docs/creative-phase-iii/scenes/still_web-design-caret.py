@@ -1,11 +1,12 @@
 """Letterpress in heavy cotton paper, and after the last letter the text cursor: a bar of warm light lying on the sheet. It is the light of the picture.
-run.sh scenes/still_web-design-caret.py [wide|tall] [sketch|proof|final] [key=value …]   units: 1 = one em of the type"""
+run.sh scenes/still_web-design-caret.py [wide|tall] [sketch|proof|final] [key=value …]   units: 1 = one em of the type
+The small picture in the menu has its own frame, because the panel cuts more off the sides: tall final h=4.2 ay=.60 ax=.80 tag=menu, then 923 x 1200 from the left edge 50."""
 import math, json, bpy, numpy as np
 from mathutils import Matrix, Vector
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 from lib import sky as S, still as T
-j = T.job("web-design-caret", text="Good/tools,/kept", font="news-400", lead=.88, el=45, az=-15, h=2.3, ax=.925, ay=.72, roll=0, lens=85, blur=9, depth=.034, ink=1, lamp=.85, up=.20, reach=1, key=.03, back=.05, near=.05, right=.9, warm=0, tooth=1, fx=-.35, cw=.034, core=1.3, fine=0, x0=.32, x1=.50)
-if j.kind == "tall": vars(j.p).update(dict(h=3.15, ax=.915, ay=.73, az=-12, x0=0, x1=0) | j.given)
+j = T.job("web-design-caret", text="Good/tools,/kept", font="news-400", lead=.88, el=45, az=-12, h=2.5, ax=.895, ay=.665, roll=0, lens=85, blur=9, depth=.034, ink=1, lamp=.85, up=.20, reach=1, key=.03, back=.05, near=.05, right=.9, warm=0, tooth=1, fx=-.35, cw=.034, core=1.3, fine=0, x0=.32, x1=.50)
+if j.kind == "tall": vars(j.p).update(dict(h=3.15, ax=.915, ay=.73, x0=0, x1=0) | j.given)
 p = j.p; st = T.night(j.w, j.h, j.spp, size=1.6, key=p.key, pool=0.001, back=p.back, warm=max(p.warm, .001), boxes=.001, crop=j.crop)
 bpy.data.objects.remove(st.floor); st.floor = None
 # ---- type, drawn once at 700 px per em, then a height map: a die pressed into a soft sheet

@@ -6,6 +6,7 @@ from mathutils import Matrix, Vector
 from lib import sky as S, still as T
 j = T.job("law-nameplate", yaw=34, pitch=-14, h=2.55, tx=-1.55, ty=0, ax=.396, ay=.55, lens=85, blur=9, roll=0, key=1, back=.6, warm=1, fill=1, baz=10, bel=0, bw=1.6, bh=2.6, bk=1, city=.12, caz=0, cel=0, age=.22, rough=.17, glow=.5, lamp=.02, fx=-.75, fy=.15, panel=1.18, spin=0, door=2.8, cap=.30, kf=1, bc=1, dk=.14, rx0=.32, rx1=.50, db=0, dw=1, mp=1)
 if j.kind == "tall": vars(j.p).update(dict(h=3.45, ax=.078, ay=.64, fx=-.40, blur=7, tx=-1.55, ty=0) | j.given)
+if j.near: vars(j.p).update(dict(yaw=-48, pitch=-18, h=1.8, tx=-1.05, ty=-.35, ax=.56, ay=.65, fx=-1.05, fy=-.50, baz=-16) | (dict(h=2.4, ax=.28, ay=.66) if j.kind == "tall" else {}) | j.given)      # the second photograph: closer, from another side, in another light
 p = j.p; j.spp = min(j.spp, 30); st = T.night(j.w, j.h, j.spp, size=3.0, key=p.key, pool=0, back=p.back, warm=p.warm, boxes=0, fill=p.fill, crop=j.crop)
 r = math.radians; d = Vector((math.sin(r(p.yaw)) * math.cos(r(p.pitch)), math.sin(r(p.pitch)), math.cos(r(p.yaw)) * math.cos(r(p.pitch)))); EL = math.degrees(math.asin(d.z)); AZ = math.degrees(math.atan2(d.x, -d.y))
 # ---- the door: lacquer in many coats, a raised panel's molding around the plate

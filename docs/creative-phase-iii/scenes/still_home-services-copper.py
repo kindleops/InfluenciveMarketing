@@ -5,6 +5,7 @@ from mathutils import Matrix, Vector
 from lib import sky as S, still as T
 j = T.job("home-services-copper", el=9, az=16, h=3.4, ax=.505, ay=.54, tx=.35, tz=0, lens=90, blur=8, vx=2.98, turn=34, key=.5, warm=.25, back=.6, top=1, tel=80, th=.85, side=1, wide_=.4, low=1.0, haze=.8, drop=1.2, da=5, de=10, ds=.56, under=.15, roll=0, lever=1, tk=1, dk=1)
 if j.kind == "tall": vars(j.p).update(dict(h=4.25, ax=.29, ay=.60, vx=2.8) | j.given)
+if j.near: vars(j.p).update(dict(az=44, el=-7, h=2.1, ax=.84, ay=.60, gx=1.285, gz=-.55, ox=1.285, oy=-.25, oz=-.7, vx=2.98, lever=0) | (dict(h=2.8, ax=.70, ay=.66) if j.kind == "tall" else {}) | j.given)      # the second photograph: closer, from another side, in another light
 p = j.p; st = T.night(j.w, j.h, j.spp, size=3.0, key=p.key, warm=p.warm, back=p.back, boxes=0, surface=False, crop=j.crop)
 # ---- the wall behind
 h = T.Hand("wall", color=(.0085, .0085, .012), spec=.35); h.set(rough=h.range(h.smudge(.5), 0, 1, .42, .56), normal=h.bump(h.noise(60, 5, .6), .004, .35)); T._rim(h, st.ground, None if st.tall else (.05, .46), (.0, .16), (.04, .30) if st.tall else (.0, .12)); st.floor = T.mesh([(-40, 1.35, -40), (40, 1.35, -40), (40, 1.35, 40), (-40, 1.35, 40)], [(0, 1, 2, 3)], h.m, "wall", smooth=False)
@@ -74,6 +75,6 @@ if p.drop:
 g = np.random.default_rng(5)
 for x, a_, r in [(E + .50, 188, .040), (E + .62, 196, .022), (E - .20, 200, .030), (E + .30, 215, .018), (E - .32, 176, .020), (E + .86, 184, .028)]:      # beads that the pipe sweats, near the leak
     r *= 1.4; rr = ro if x < E else rp; t = math.radians(a_); n = Vector((0, math.sin(t) * -1 if False else -math.sin(math.radians(a_ - 180)), math.cos(t))); o = T.lathe([(0, -r * .6), (r * .75, -r * .5), (r, 0), (r * .80, r * .55), (0, r * .85)], wm, bevel=r * .5, seg=40); o.matrix_world = Matrix.Translation(Vector((x, 0, 0)) + n * rr) @ n.to_track_quat("Z", "Y").to_matrix().to_4x4()
-T.cam(j.kind, (p.tx, 0, p.tz), p.h, az=p.az, el=p.el, lens=p.lens, at=(p.ax, p.ay), focus=(E, -.35, -.2), blur=p.blur, roll=p.roll)
+T.cam(j.kind, Vector((p.gx, p.gy, p.gz)) if j.near else (p.tx, 0, p.tz), p.h, az=p.az, el=p.el, lens=p.lens, at=(p.ax, p.ay), focus=Vector((p.ox, p.oy, p.oz)) if j.near else (E, -.35, -.2), blur=p.blur, roll=p.roll)
 print("drop", T.where((dx, 0, top - .25)), "elbow", T.where((.2, 0, -.2)), "valve", T.where((p.vx, 0, 0)))
 T.finish(j.path, st)

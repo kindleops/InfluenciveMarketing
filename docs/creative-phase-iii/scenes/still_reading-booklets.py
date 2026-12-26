@@ -5,7 +5,7 @@ from mathutils import Matrix, Vector
 from lib import sky as S, still as T
 for _c in ("_FACES", "_GLYPHS", "PROFILES"):
     for _l in (S, T): getattr(_l, _c, {}).clear()
-j = T.job("reading-booklets", el=30, az=-10, h=2.9, tx=.9, ty=.2, ax=.805, ay=.72, lens=85, blur=3.2, sun_el=19, sun_az=-112, soft=1.4, shade=.13, cool=1.15, warm=1, fz=.2, fy=-.1, fx=0, lay=0, crough=.5, dx=0, dy=0)
+j = T.job("reading-booklets", el=30, az=-10, h=3.8, tx=.9, ty=.2, ax=.785, ay=.806, lens=85, blur=3.2, sun_el=19, sun_az=-112, soft=1.4, shade=.13, cool=1.15, warm=1, fz=.2, fy=-.1, fx=0, lay=0, crough=.5, dx=0, dy=0)
 if j.kind == "tall": vars(j.p).update(dict(h=4.3, ax=.735, ay=.80, el=32) | j.given)
 p = j.p; st = T.morning(j.w, j.h, j.spp, size=3.2, sun_el=p.sun_el, sun_az=p.sun_az, soft=p.soft, shade=p.shade, cool=p.cool, warm=p.warm, crop=j.crop)
 W, H = 1.48, 2.10; TEX = T.TEX + "reading-booklets/"; rng = np.random.default_rng(11)

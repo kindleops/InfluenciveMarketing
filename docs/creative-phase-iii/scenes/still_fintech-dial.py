@@ -5,6 +5,7 @@ from mathutils import Matrix, Vector
 from lib import sky as S, still as T
 j = T.job("fintech-dial", el=40, az=-18, h=1.56, ax=.94, ay=.625, idx=134, set=21, lens=85, blur=9, key=1, pool=1, back=.85, warm=1, boxes=1, roll=-8, fr=1.05, fa=0, kr=.47, kh=.40, waz=52, wk=.45, wel=11, ww=.42, wh=.9)
 if j.kind == "tall": vars(j.p).update(dict(h=2.05, ax=.935, ay=.665, az=-14, idx=130) | j.given)
+if j.near: vars(j.p).update(dict(az=20, el=64, h=1.34, ax=.731, ay=.441, idx=170, roll=0, fr=.95) | (dict(h=1.5, ax=.71, ay=.592, idx=132) if j.kind == "tall" else {}) | j.given)      # the second photograph: closer, from another side, in another light
 p = j.p; st = T.night(j.w, j.h, j.spp, size=3.0, key=p.key, pool=p.pool, back=p.back, warm=p.warm, boxes=p.boxes, crop=j.crop)
 T.lamp(st, "warm", p.waz, p.wel, 1.8, p.ww, p.wh, T.PEACH, p.wk)
 turned = T.brushed_steel("turned", bevel=.004); black = T.lacquer("fill", (.004, .004, .005), .3); peach = T.enamel("index", glow=.10, rough=.5, gloss=.1); knurl = T.brushed_steel("knurl", rough=.2, lines=.5); mirror = T.brushed_steel("chamfer", rough=.13, lines=.25)
@@ -38,6 +39,6 @@ def knob(r0, r1, z0, z1, n=48, seg=18, depth=.022):
     return T.mesh(V, F, knurl, "knob", sharp=28)
 knob(p.kr, p.kr - .035, ZD + .07, ZD + .07 + p.kh)
 t = math.radians(A + p.fa); foc = Vector((p.fr * math.cos(t), p.fr * math.sin(t), ZD))
-T.cam(j.kind, (0, 0, .12), p.h, az=p.az, el=p.el, lens=p.lens, at=(p.ax, p.ay), focus=foc, blur=p.blur, roll=p.roll)
+T.cam(j.kind, foc if j.near else (0, 0, .12), p.h, az=p.az, el=p.el, lens=p.lens, at=(p.ax, p.ay), focus=foc, blur=p.blur, roll=p.roll)
 t = math.radians(A); print("index", T.where((1.32 * math.cos(t), 1.32 * math.sin(t), ZR)), "center", T.where((0, 0, .3)))
 T.finish(j.path, st)

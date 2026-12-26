@@ -63,7 +63,6 @@ export const SERIES: Record<string, Omit<Photograph, "still">> = {
     light: "night",
     alt: "The words “Good tools, kept” pressed deep into heavy cotton paper, and after the last letter a thin upright bar of light, the text cursor, that rakes across them.",
     rise: 29,
-    shift: 7,
   },
   "frontend-button": {
     light: "morning",
@@ -96,7 +95,7 @@ export const SERIES: Record<string, Omit<Photograph, "still">> = {
   "reading-booklets": {
     light: "morning",
     alt: "Slim booklets in morning sun, some standing, some fanned out. Each cover carries the title of a report, guide, playbook or essay from this library; the peach one is Speed to lead.",
-    shift: 4,
+    shift: 3,
     rise: 16,
   },
   "grow-lens": {
@@ -106,7 +105,7 @@ export const SERIES: Record<string, Omit<Photograph, "still">> = {
   },
   "managed-watchclock": {
     light: "night",
-    alt: "A night watchman’s clock in brushed steel, in a stitched leather case, with a numbered brass key in its lock. The paper dial names the stations of the round, among them Security, Automations and AI agents, and the last punched mark is peach.",
+    alt: "A night watchman’s clock in brushed steel, its rim engraved “Night watch”, in a stitched leather case, with a numbered brass key in its lock. The paper dial names the stations of the round, among them Security, Automations and AI agents, and the last punched mark is peach.",
     shift: 7,
     rise: 21,
   },
@@ -201,7 +200,7 @@ export const SERIES: Record<string, Omit<Photograph, "still">> = {
   },
   "case-product-launch": {
     light: "night",
-    alt: "A bronze bell as large as the picture, the words “Day one” cut deep into its side, swung out over dark water. Rings spread on the surface under the peach cord of its clapper.",
+    alt: "A bronze bell on an iron chain, swung out over dark water, the words “Day one” cut deep into its side. Rings spread on the surface under the peach cord of its clapper.",
     rise: 11,
   },
   "case-post-funding-growth": {
@@ -306,9 +305,8 @@ export const SERIES: Record<string, Omit<Photograph, "still">> = {
   },
   "dental-mirror": {
     light: "morning",
-    alt: "A dentist’s mirror stands on Tuesday’s printed schedule and magnifies one line of it: 9:00, with the space beside it open, marked in peach.",
-    shift: 6,
-    rise: 29,
+    alt: "A dentist’s mirror stands on Tuesday’s printed schedule and shows the lines in front of it turned over, as a mirror does. On the paper, between a walk-in at 8:00 and a cleaning at 11:00, the space beside 9:00 is open, marked in peach.",
+    rise: 25,
   },
   "hospitality-key": {
     light: "night",
@@ -317,7 +315,64 @@ export const SERIES: Record<string, Omit<Photograph, "still">> = {
   },
   "professional-pen": {
     light: "night",
-    alt: "A black fountain pen rests its nib at the end of a fresh signature on an engagement letter: Mara Ellison, for Finch Row Bakeries. The line she signed on is peach.",
-    rise: 16,
+    alt: "A black fountain pen rests its nib at the end of a signature on an engagement letter: Mara Ellison, for Finch Row Bakeries. The sheet lies alone on a dark desk; the line she signed on is peach.",
+    rise: 18,
+  },
+  // The eleven objects of the industries once more, closer, from another side and in another light: every second service page of an industry opens on these.
+  "saas-key-near": {
+    light: "night",
+    alt: "One wide key of the keyboard, low and close, glows peach from within between black ones. It is engraved with the word “Release”.",
+    rise: 35,
+    shift: 6,
+  },
+  "ecommerce-vase-near": {
+    light: "morning",
+    alt: "The neck and shoulder of the blue-green vase, seen close, with the peach tag that reads “Tide” tied around it. Out of focus behind it, the open carton and its white tissue.",
+    rise: 19,
+  },
+  "home-services-copper-near": {
+    light: "night",
+    alt: "The copper elbow seen from below: a ring of fresh solder, and under it one clear drop of water that holds a peach light.",
+    rise: 10,
+  },
+  "law-nameplate-near": {
+    light: "night",
+    alt: "The law firm’s brass plate from the left and from below: “Oxenhurst Law”, the lit bell push under the name, and beside it the words “After hours, ring”.",
+    rise: 11,
+  },
+  "real-estate-house-near": {
+    light: "morning",
+    alt: "The front of the porcelain house, still in the cool shade of the morning. Its door stands open, and warm light from the hall falls over the steps.",
+    rise: 9,
+  },
+  "multi-location-street-near": {
+    light: "night",
+    alt: "The model street at eye level, at night: shop after shop with warm windows and light on the pavement, and between No. 4 and No. 6 the dark front of No. 5.",
+    rise: 13,
+  },
+  "fintech-dial-near": {
+    light: "night",
+    alt: "The dial of the safe from above, very close: black numerals and fine ticks in turned steel, the maker’s name Tolvane on the dark ring around it, and the peach mark at 21.",
+    rise: 22,
+  },
+  "healthcare-clipboard-near": {
+    light: "morning",
+    alt: "The steel clip of the clinic’s clipboard, seen close: engraved “Location 3”, with a coil spring at each end, it holds a form titled “Your visit”.",
+    rise: 26,
+  },
+  "dental-mirror-near": {
+    light: "morning",
+    alt: "The dentist’s mirror from the other side, closer. In its glass Tuesday’s schedule stands upside down, and its shadow falls across the open 9:00 line, marked in peach.",
+    rise: 21,
+  },
+  "hospitality-key-near": {
+    light: "night",
+    alt: "The brass tag of the hotel key, low and close on dark leather, engraved “The Vellamy, 214, Savannah”. Behind it lie the steel ring and the green silk tassel.",
+    rise: 34,
+  },
+  "professional-pen-near": {
+    light: "night",
+    alt: "The nib of the fountain pen from the side, still on the last stroke of the signature Mara Ellison. The edges of the sheet run off into the dark.",
+    rise: 17,
   },
 };

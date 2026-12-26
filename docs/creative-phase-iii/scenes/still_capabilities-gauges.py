@@ -3,7 +3,7 @@ run.sh scenes/still_capabilities-gauges.py [wide|tall] [sketch|proof|final] [key
 import math, bpy, bmesh, numpy as np
 from mathutils import Matrix, Vector, Euler
 from lib import sky as S, still as T
-j = T.job("capabilities-gauges", el=36, az=24, h=2.85, ax=.86, ay=.49, tx=0, ty=-.3, lens=85, blur=3.6, chf=.003, sol="MANIFOLD", raw=0, key=1, pool=1, back=.9, warm=1, boxes=.62, kick=.25, baz=180, bel=38, roll=0, lx=-.98, ly=-1.78, lr=1.5, cap=.135, fk=.22, bw=1.5, bh=1.6)
+j = T.job("capabilities-gauges", el=36, az=24, h=2.85, ax=.86, ay=.49, tx=0, ty=-.3, lens=85, blur=2.8, chf=.003, sol="MANIFOLD", raw=0, key=1, pool=1, back=.9, warm=1, boxes=.62, kick=.25, baz=186, bel=38, roll=0, lx=-.98, ly=-1.78, lr=1.5, cap=.135, pl=.16, fk=.22, bw=1.8, bh=1.6)
 if j.kind == "tall": vars(j.p).update(dict(h=3.6, ax=.89, ay=.66) | j.given)
 p = j.p; j.spp = min(j.spp, 22); st = T.night(j.w, j.h, j.spp, size=3.0, key=p.key, pool=p.pool, back=p.back, warm=p.warm, boxes=p.boxes, crop=j.crop)
 T.lamp(st, "warm", 70, 13, 1.9, .5, 1.0, T.PEACH, .28 * p.warm); T.lamp(st, "kick", -58, 12, 2.2, 1.0, 1.0, T.LAVENDER, p.kick); T.lamp(st, "front", 6, 9, 2.4, 1.6, .7, T.LAVENDER, p.fk)
@@ -27,7 +27,7 @@ def walnut(name, seed=0.0):
 def felt():
     h = T.Hand("felt", rough=1.0, spec=.05, sheen=.55, sheen_rough=.45, sheen_tint=S.rgb((150, 146, 255))); f = h.noise(95, 5, .75, .8); g = h.noise(7, 4, .6)
     return h.set(color=h.mix(h.range(f, .3, .7, 0, 1), (.012, .010, .055), h.mix(g, (.040, .034, .185), (.028, .024, .135))), normal=h.bump(f, .012, .8)).m
-felt_m = felt(); steel = T.brushed_steel("lapped", grain="along", color=(.66, .67, .71), rough=.16, aniso=.5, lines=.22, bevel=.007, pitch=2.4); side = T.brushed_steel("ground side", grain="along", color=(.56, .57, .61), rough=.36, aniso=.85, lines=.5, bevel=.007, pitch=1.6); fill = T.Hand("fill", color=(.0035, .0035, .0045), rough=.85, spec=.06).m; peach = T.enamel("line", glow=.45, rough=.5, gloss=.1); brass = T.brass("brass", age=.2, rough=.18)
+felt_m = felt(); steel = T.brushed_steel("lapped", grain="along", color=(.66, .67, .71), rough=.16, aniso=.5, lines=.22, pitch=2.4); side = T.brushed_steel("ground side", grain="along", color=(.56, .57, .61), rough=.36, aniso=.85, lines=.5, bevel=.007, pitch=1.6); fill = T.Hand("fill", color=(.0035, .0035, .0045), rough=.85, spec=.06).m; peach = T.enamel("line", glow=.45, rough=.5, gloss=.1); brass = T.brass("brass", age=.2, rough=.18)
 
 # the case: rails with the felt bed between them; two columns of six
 COLS = [["Brand", "Web", "Growth", "Paid media", "Analytics", "Automation"], ["Content", "Product", "SEO", "Conversion", "Intelligence", "AI"]]
@@ -43,8 +43,7 @@ lip = [block(X0, -X0, Y0 - .001, Y0 + .022, .1, ZR - .035, felt_m, .008, 2), blo
 def gauge(name, w, line=False):
     """One block, its engraved face up at z = 0, centred."""
     o = block(-L / 2, L / 2, -w / 2, w / 2, -.44, 0, steel, .010, 2, name, div=14); T.paint(o, side, lambda c, n: np.abs(n[:, 2]) < .5); k = [T.shift(T.words(name, "inter-600", cap=p.cap, depth=.010, chamfer=p.chf, mat=fill), -L / 2 + .11, -p.cap / 2, 0)]
-    n = T.words("%02d" % (1 + sum([[a, b] for a, b in zip(*COLS)], []).index(name)), "mono-500", cap=.066, depth=.006, chamfer=.002, align="right", mat=fill); k.append(T.shift(n, L / 2 - .10, -p.cap / 2, 0))
-    if line: k.append(T.bars([(Matrix.Translation((L / 2 - .30, -w / 2 - .02, 0)), .034, w + .04)], .007, slope=.2, mat=peach))
+    if line: k.append(T.bars([(Matrix.Translation((L / 2 - p.pl, -w / 2 - .02, 0)), .034, w + .04)], .007, slope=.2, mat=peach))
     return T.cut(o, k, solver=p.sol)
 OUT = "Automation"; holes = []; G = {}
 for c in (0, 1):

@@ -3,8 +3,9 @@ run.sh scenes/still_hospitality-key.py [wide|tall] [sketch|proof|final] [key=val
 import math, bpy, numpy as np
 from mathutils import Matrix, Vector
 from lib import sky as S, still as T
-j = T.job("hospitality-key", el=40, az=-8, h=2.05, ax=.632, ay=.55, lens=85, blur=8, roll=0, lean=14, key=1, back=.7, warm=.7, pool=1.2, bk=1.5, baz=12, bc=.4, bel=0, bw=1.5, bh=2.4, age=.3, rough=.17, tas=-40, kang=-9, tx0=.42, ty0=-.02, n=620, leath=1, green=1, fx=0, fy=-.15, seed=4, tx=0, ty=0, sk=4, sel=80, saz=0, tl=1.1, tx_=.5, ty_=-.3, rx0=.24, rx1=.52)
+j = T.job("hospitality-key", el=40, az=-8, h=2.05, ax=.632, ay=.55, lens=85, blur=8, roll=0, lean=14, key=1, back=.7, warm=.7, pool=1.2, bk=1.5, baz=12, bc=.4, bel=0, bw=1.5, bh=2.4, age=.3, rough=.17, tas=-40, kang=-9, tx0=.42, ty0=-.02, n=620, leath=1, green=1, fx=0, fy=-.15, seed=4, tx=0, ty=0, sk=4, sel=80, saz=0, silk=1.6, tl=1.1, tx_=.5, ty_=-.3, rx0=.24, rx1=.52)
 if j.kind == "tall": vars(j.p).update(dict(h=2.85, ax=.41, ay=.60) | j.given)
+if j.near: vars(j.p).update(dict(az=38, el=20, h=1.85, ax=.69, ay=.56, gx=.1, ox=-.2, key=.12, pool=.3, tl=.5, green=2) | (dict(h=2.6, ax=.49, ay=.60) if j.kind == "tall" else {}) | j.given)      # the second photograph: closer, from another side, in another light
 p = j.p; j.spp = min(j.spp, 30); st = T.night(j.w, j.h, j.spp, size=3.0, key=p.key, pool=p.pool, back=p.back, warm=p.warm, boxes=0, crop=j.crop); r = math.radians; rng = np.random.default_rng(int(p.seed)); I = lambda x, y, z=0: Matrix.Translation((x, y, z)); RZ = lambda a: Matrix.Rotation(r(a), 4, "Z")
 def rim(m):      # a finished material becomes the ground: it falls to the page's black at the frame's edges
     h = T.Hand.__new__(T.Hand); h.m = m; h.n = m.node_tree.nodes; h.l = m.node_tree.links; h.p = next(n for n in h.n if n.type == "BSDF_PRINCIPLED"); h.out = next(n for n in h.n if n.type == "OUTPUT_MATERIAL")
@@ -52,6 +53,9 @@ if p.sk:      # one long strip above the key: a single clean line down its shank
     for o in (sh, bow, bit): c.objects.link(o)
     [setattr(q.light_linking, "link_state", "EXCLUDE" if q == c.collection_objects[0] else "INCLUDE") for q in c.collection_objects]
 if p.tl: T.lamp(st, "tray", 180 + p.az, p.el + 14, 1.9, 1.5, 1.1, T.LAVENDER, p.tl, floor="only", at=(p.tx_, p.ty_, 0), edge=.45, fall=.2)      # the leather around the tag
-T.cam(j.kind, (p.tx, p.ty, Z), p.h, az=p.az, el=p.el, lens=p.lens, at=(p.ax, p.ay), focus=base @ Vector((p.fy, p.fx, Z)), blur=p.blur, roll=p.roll)
+if j.near:      # from this side the silk would mirror the panel and turn grey: it has a small lamp of its own instead
+    c = st.panel.light_linking.receiver_collection; [c.objects.link(o) for o in (skirt, head, core)]; [setattr(q.light_linking, "link_state", "EXCLUDE") for q in c.collection_objects]
+    T.lamp(st, "silk", 100, 40, 1.6, .7, .7, (226, 240, 228), p.silk, floor="no", at=(TA @ Vector((NX + L * .4, 0, 0)))); c = st.silk.light_linking.receiver_collection; [c.objects.link(o) for o in (skirt, head, core, b)]; [setattr(q.light_linking, "link_state", "INCLUDE") for q in list(c.collection_objects)[1:]]
+T.cam(j.kind, base @ Vector((p.gx, p.gy, Z + p.gz)) if j.near else (p.tx, p.ty, Z), p.h, az=p.az, el=p.el, lens=p.lens, at=(p.ax, p.ay), focus=base @ Vector((p.ox, p.oy, Z + p.oz)) if j.near else base @ Vector((p.fy, p.fx, Z)), blur=p.blur, roll=p.roll)
 print("index tag", T.where(base @ Vector((-D / 2 - R, 0, 0))), T.where(base @ Vector((0, 0, Z))), "hole", T.where(base @ Vector((HX, 0, Z))), "tassel", T.where(TA @ Vector((NX, 0, HB))), T.where(TA @ Vector((NX + L, 0, 0))), "key", T.where(K @ Vector((.8, 0, 0))), T.where(K @ Vector((2.7, 0, 0))))
 T.finish(j.path, st)
