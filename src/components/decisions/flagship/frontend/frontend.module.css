@@ -879,3 +879,13 @@
     column-gap: 2px;
   }
 }
+
+/* The four accents are colors to choose from, so they keep theirs in a contrast theme. */
+@media (forced-colors: active) {
+  .colors i {
+    forced-color-adjust: none;
+  }
+  .colors input:checked + i {
+    outline-color: Highlight;
+  }
+}

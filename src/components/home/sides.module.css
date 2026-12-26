@@ -576,3 +576,15 @@ p.note {
     --u: min(1rem, 4.7vw);
   }
 }
+
+/* A contrast theme drops fills and shadows, so whatever can be pressed draws its own edge. */
+@media (forced-colors: active) {
+  .compose button:not(:focus-visible),
+  .keys button:not(:focus-visible) {
+    outline: 1px solid ButtonText;
+    outline-offset: -1px;
+  }
+  .keys button[aria-pressed="true"]:not(:focus-visible) {
+    outline-width: 3px;
+  }
+}
