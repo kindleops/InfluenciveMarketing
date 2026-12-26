@@ -72,6 +72,15 @@ function Choice<T extends string>({ label, value, set, items, className, name }:
 const vars = (b: Identity) => ({ "--b-ground": colorOf(b, b.ground), "--b-ink": colorOf(b, b.ink) }) as CSSProperties;
 const size = (mm: number) => (mm <= 4.2 ? "16 px" : mm < 1000 ? `${Math.round(mm)} mm` : `${(mm / 1000).toFixed(1)} m`);
 
+/** Whether a value has changed since the page came. What hangs on it may then arrive with a movement, and never while the page loads out of sight. */
+function useTurned(value: string) {
+  const [first] = useState(value);
+  const [turned, setTurned] = useState(false);
+  const now = turned || value !== first;
+  if (now !== turned) setTurned(now);
+  return now ? "" : undefined;
+}
+
 /* ---- The studio ----------------------------------------------------------- */
 
 export function Studio({ intro }: { intro: React.ReactNode }) {
@@ -167,6 +176,7 @@ function Table({ b, p, uid, setPosition }: Props & { setPosition: (v: string) =>
   const lines = useRef<HTMLDivElement>(null);
   useEarlyChoice(lines, p.id, setPosition);
   const beside = SETS[b.id].beside;
+  const turned = useTurned(b.id);
   const card = SETS[b.id].sizes[1].thing;
 
   const board = useRef<HTMLDivElement>(null);
@@ -274,7 +284,7 @@ function Table({ b, p, uid, setPosition }: Props & { setPosition: (v: string) =>
         </ol>
       </div>
 
-      <div className={s.beside} key={b.id}>
+      <div className={s.beside} key={b.id} data-turned={turned}>
         <Scene thing={card} v={v} />
         <Scene thing={beside.thing} v={v} view={beside.view} className={s.besideThing} />
       </div>
@@ -482,6 +492,8 @@ function Voice({ b, p, uid }: Props) {
   const [say, setSay] = useState<Moment>("news");
   const [grid, setGrid] = useState(false);
   const text = p.says[say];
+  const key = `${b.id}${p.id}${say}`;
+  const turned = useTurned(key);
   return (
     <div style={vars(b)} data-board="voice">
       <div className={s.band} data-id={b.id} data-grid={grid ? "" : undefined}>
@@ -502,7 +514,7 @@ function Voice({ b, p, uid }: Props) {
             <Choice name={`${uid}-say`} label="What it has to say" value={say} set={setSay} items={MOMENTS} className={s.onBrand} />
           </div>
           <p className={s.speech} style={voice(b, p)} aria-live="polite">
-            <span key={`${b.id}${p.id}${say}`} style={{ fontSize: `${p.type.size * (say === "door" ? 1.5 : 1)}em` }}>
+            <span key={key} data-turned={turned} style={{ fontSize: `${p.type.size * (say === "door" ? 1.5 : 1)}em` }}>
               {text}
             </span>
           </p>
@@ -678,6 +690,7 @@ function Work({ b, p, uid }: Props) {
   const shape = useTween(p.shape, b.id, near);
   const [rule, setRule] = useState<Rule>("none");
   const row = useRef<HTMLDivElement>(null);
+  const turned = useTurned(b.id);
   // In the row one piece is seen at a time. If the mark stands on it alone, there is nothing to crowd: the nearest piece with a name comes up.
   useEffect(() => {
     const el = row.current;
@@ -700,7 +713,7 @@ function Work({ b, p, uid }: Props) {
           </p>
         </div>
       </div>
-      <div ref={row} className={s.spread} data-id={b.id} key={b.id} data-board="spread" {...slides}>
+      <div ref={row} className={s.spread} data-id={b.id} key={b.id} data-board="spread" data-turned={turned} {...slides}>
         {SETS[b.id].spread.map(({ thing, at }) => (
           <Panel key={thing.id} thing={thing} at={at} b={b} p={p} shape={shape} rule={rule} uid={uid} />
         ))}

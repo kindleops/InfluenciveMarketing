@@ -533,6 +533,9 @@
   gap: 36px;
   align-content: start;
   padding-top: 12px;
+}
+.beside[data-turned],
+.spread[data-turned] {
   animation: settle 700ms var(--ease);
 }
 .beside svg {
@@ -872,6 +875,8 @@
   display: block;
   max-width: 17em;
   text-wrap: balance;
+}
+.speech > span[data-turned] {
   animation: say 520ms var(--ease);
 }
 @keyframes say {
@@ -1151,7 +1156,6 @@
   --cap: 46px;
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  animation: settle 700ms var(--ease);
 }
 .panel {
   --ar: var(--h);
